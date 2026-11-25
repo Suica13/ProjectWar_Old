@@ -1,0 +1,8 @@
+node_modules/
+build/
+tmp/
+client.html
+*.log
+.env
+.env.*
+!.env.example

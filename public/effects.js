@@ -1,0 +1,265 @@
+import { unitData } from "./catalog.js";
+import { muzzlePosition } from "./skeleton.js";
+import { TUNING } from "./simulation.js";
+import { assetUrl } from "./assets.js";
+
+export const effectDuration = (e) =>
+  e.duration ?? (e.endFrame - e.startFrame + 1) / e.fps;
+export function effectFrame(e, age) {
+  return age < 0 || age >= effectDuration(e)
+    ? null
+    : Math.min(e.endFrame, e.startFrame + Math.floor(age * e.fps));
+}
+export function eventEffects(data, event) {
+  data = unitData(data, event);
+  if (event.type === "boostStart") return [];
+  if (event.type === "fire") {
+    const w = event.skill ? data.skills[0] : data.weapons[event.slot];
+    return event.slot === 0
+      ? w.combos?.[event.comboIndex || 0]?.swingEffects ||
+          (w.attack?.steps || []).flatMap((s) => s.swingEffects || [])
+      : w.muzzleEffects || [];
+  }
+  if (["hit", "block", "stun"].includes(event.type))
+    return event.effect ? [event.effect] : [];
+  if (event.type === "destroy") return [data.unit.presentation.deathEffect];
+  if (event.type === "buildingDestroyed")
+    return [data.unit.presentation.deathEffect];
+  return [];
+}
+export async function loadEffects(data) {
+  const files = new Set(
+    Object.values(data.effects).map((e) => "effects/" + e.texture),
+  );
+  for (const w of [data, ...Object.values(data.roster || {})].flatMap(
+    (d) => d.weapons,
+  ))
+    if (w.projectile) files.add(w.projectile.texture.replace("../../", ""));
+  const images = {};
+  await Promise.all(
+    [...files].map(async (file) => {
+      const img = new Image();
+      img.src = assetUrl(file);
+      await img.decode();
+      images[file] = img;
+    }),
+  );
+  return images;
+}
+export function drawEffect(
+  ctx,
+  data,
+  images,
+  id,
+  x,
+  y,
+  age,
+  angle = 0,
+  scale = TUNING.scale,
+) {
+  const effect = data.effects[id];
+  if (!effect) return false;
+  const frame = effectFrame(effect, age);
+  if (frame === null) return false;
+  const image = images["effects/" + effect.texture],
+    width = image.width / effect.frames,
+    height = image.height;
+  const size =
+    scale *
+    (effect.scaleFrom +
+      ((effect.scaleTo - effect.scaleFrom) * age) / effectDuration(effect));
+  const forward = effect.offset.y + effect.drift * age,
+    lateral = effect.offset.x;
+  ctx.save();
+  ctx.translate(
+    x + (Math.cos(angle) * forward - Math.sin(angle) * lateral) * scale,
+    y + (Math.sin(angle) * forward + Math.cos(angle) * lateral) * scale,
+  );
+  ctx.rotate(angle + ((effect.rotation + 90) * Math.PI) / 180);
+  ctx.scale(size, size);
+  ctx.globalAlpha *= effect.alpha;
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(
+    image,
+    frame * width,
+    0,
+    width,
+    height,
+    -width / 2,
+    -height / 2,
+    width,
+    height,
+  );
+  ctx.restore();
+  return true;
+}
+export function drawProjectile(ctx, data, images, p, elapsed = 0) {
+  data = unitData(data, p);
+  const config = data.weapons[p.slot].projectile,
+    img = images[config.texture.replace("../../", "")];
+  const distance =
+    Math.min(elapsed, p.life) * p.speed +
+    (config.forwardOffset || 0) * TUNING.scale;
+  ctx.save();
+  ctx.translate(
+    p.x + Math.cos(p.angle) * distance,
+    p.y + Math.sin(p.angle) * distance,
+  );
+  ctx.rotate(p.angle + Math.PI / 2 + ((config.rotation || 0) * Math.PI) / 180);
+  if (config.tracer) {
+    ctx.strokeStyle = "#ffe8aa";
+    ctx.lineWidth = 4;
+    ctx.shadowColor = "#ffbb55";
+    ctx.shadowBlur = 8;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, Math.min(65, p.speed * 0.035));
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+  }
+  ctx.scale(TUNING.scale * config.scale, TUNING.scale * config.scale);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(img, -img.width / 2, -img.height / 2);
+  ctx.restore();
+}
+export class CombatEffects {
+  constructor(data, images, audio) {
+    this.data = data;
+    this.images = images;
+    this.audio = audio;
+    this.events = new Map();
+    this.seen = new Map();
+    this.drawn = 0;
+  }
+  ingest(events, time, listener, enabled) {
+    for (const e of events)
+      if (!this.seen.has(e.id)) {
+        this.seen.set(e.id, time);
+        this.events.set(e.id, { ...e, soundPlayed: false });
+        if (
+          enabled &&
+          time - e.t < 0.2 &&
+          e.type === "dryFire" &&
+          e.actor === listener?.id
+        )
+          this.audio.dryFire();
+        if (
+          enabled &&
+          time - e.t < 0.5 &&
+          e.type === "kill" &&
+          e.actor === listener?.id
+        )
+          this.audio.play(this.data.audio.kill, listener, listener);
+        if (enabled && time - e.t < 0.2 && e.type === "fire")
+          this.audio.play(
+            (e.skill
+              ? unitData(this.data, e).skills[0]
+              : unitData(this.data, e).weapons[e.slot]
+            ).sound,
+            e,
+            listener,
+            e.actor === listener?.id ? 1 : 0.6,
+          );
+        if (
+          enabled &&
+          time - e.t < 0.2 &&
+          ["reloadStart", "reloadEnd", "switchMelee", "switchRanged"].includes(
+            e.type,
+          )
+        )
+          this.audio.play(this.data.audio[e.type], e, listener);
+        if (enabled && time - e.t < 0.2 && e.type === "landing")
+          this.audio.play(this.data.audio.landing, e, listener);
+        if (enabled && time - e.t < 0.2 && e.type === "boostStart")
+          this.audio.play(this.data.audio.boostStart, e, listener);
+        if (enabled && time - e.t < 0.2 && e.type === "destroy")
+          this.audio.play(this.data.audio.death, e, listener, 0.4);
+      }
+    for (const [id, t] of this.seen) if (time - t > 8) this.seen.delete(id);
+    for (const [id, e] of this.events)
+      if (time - e.t > 5) this.events.delete(id);
+  }
+  draw(ctx, actors, time, listener, enabled) {
+    this.drawn = 0;
+    for (const e of this.events.values()) {
+      const ids = eventEffects(this.data, e),
+        delay = e.type === "destroy" ? this.data.presentation.deathDelay : 0,
+        age = time - e.t - delay;
+      if (age < 0) continue;
+      if (!e.soundPlayed) {
+        e.soundPlayed = true;
+        if (enabled && age < 0.2) {
+          const sounds = ids.flatMap(
+            (id) => this.data.effects[id]?.sounds || [],
+          );
+          if (sounds.length)
+            this.audio.play(
+              sounds[Math.abs(e.id) % sounds.length],
+              e,
+              listener,
+            );
+        }
+      }
+      for (const id of ids) {
+        const effect = this.data.effects[id];
+        let point = e,
+          angle = e.angle || 0;
+        const actor = actors.find((a) => a.id === e.actor);
+        if (e.type === "stun" && actor) point = actor;
+        if (e.type === "fire" && e.slot === 0 && actor?.hp > 0) {
+          point = actor;
+          angle = actor.angle;
+        }
+        if (e.type === "fire" && e.slot > 0 && actor?.hp > 0) {
+          if (e.slot !== 2 && actor.slot !== e.slot) continue;
+          const ammo = [...actor.ammo];
+          ammo[2] = e.barrel;
+          point = muzzlePosition(
+            this.data,
+            { ...actor, ammo, secondaryBarrel: e.barrel },
+            e.slot,
+            time,
+          );
+          point.y -= actor.elevation || 0;
+          angle = actor.angle;
+        }
+        if (
+          drawEffect(
+            ctx,
+            this.data,
+            this.images,
+            id,
+            point.x,
+            point.y,
+            age,
+            angle,
+          )
+        )
+          this.drawn++;
+      }
+    }
+    for (const a of actors) {
+      const low = this.data.presentation.lowHp;
+      const deadAge = time - a.clipStart;
+      const effect =
+        a.hp <= 0 && deadAge < this.data.presentation.deathDelay
+          ? this.data.presentation.deathElectricEffect
+          : a.hp > 0 &&
+              a.hp < unitData(this.data, a).unit.stats.hp * low.threshold
+            ? low.effect
+            : null;
+      if (effect) {
+        drawEffect(
+          ctx,
+          this.data,
+          this.images,
+          effect,
+          a.x,
+          a.y,
+          time % effectDuration(this.data.effects[effect]),
+        );
+        this.drawn++;
+      }
+    }
+  }
+}

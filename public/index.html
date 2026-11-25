@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ProjectWar</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main id="viewport">
+      <canvas id="game" width="1920" height="1080"></canvas>
+      <header>
+        <button id="menuButton">⚙ 设置</button>
+        <div class="mission">
+          <div id="battleScore">
+            <div class="score-clock">
+              <small>TIME</small><b id="matchTime">10:00</b>
+            </div>
+            <div class="score-teams">
+              <div class="score-team">
+                <i id="teamABar"></i><span>队伍 A</span
+                ><b id="teamAValue">5000 / 5000</b>
+              </div>
+              <div class="score-team team-b">
+                <i id="teamBBar"></i><span>队伍 B</span
+                ><b id="teamBValue">5000 / 5000</b>
+              </div>
+            </div>
+          </div>
+          <small id="connection">OFFLINE</small>
+        </div>
+        <span></span>
+      </header>
+      <div id="target" class="target"></div>
+      <section class="telemetry">
+        <div class="eyebrow" id="unitHudName">RGM-79 / 吉姆</div>
+        <div class="meter">
+          <label>耐久 <b id="hpText"></b></label>
+          <div><i id="hpBar"></i></div>
+        </div>
+        <div class="meter shield">
+          <label>盾牌 <b id="shieldText"></b></label>
+          <div><i id="shieldBar"></i></div>
+        </div>
+        <div class="meter">
+          <label>DP <b id="dpText">0 / 1000</b></label>
+          <div><i id="dpBar"></i></div>
+        </div>
+        <p id="status"></p>
+        <div class="unit-energy">
+          <label
+            >EN <b id="energyState"></b><span id="supplyNotice"></span
+          ></label>
+          <div><i id="weaponEnergyBar"></i></div>
+        </div>
+      </section>
+      <section class="heat meter boost">
+        <label>BOOST / 推进器过热槽 <b id="enText"></b></label>
+        <div><i id="enBar"></i></div>
+      </section>
+      <section class="weapons">
+        <div class="weapon-heading">WEAPON</div>
+        <button data-slot="0">
+          <img id="meleeIcon" class="weapon-icon" alt="" />
+          <kbd>1</kbd
+          ><span
+            ><span id="meleeWeaponName">光束军刀</span
+            ><small>近接格斗</small></span
+          ><b id="meleeEnergy">100%</b></button
+        ><button data-slot="1" class="selected">
+          <img id="primaryIcon" class="weapon-icon" alt="" />
+          <kbd>2</kbd
+          ><span id="primaryWeaponName">光束喷枪<small>光束弹</small></span
+          ><b id="ammoBeam">8 / 8</b></button
+        ><button id="secondaryButton">
+          <img id="secondaryIcon" class="weapon-icon" alt="" />
+          <kbd>Q</kbd
+          ><span
+            ><span id="secondaryWeaponName">头部火神炮</span
+            ><small>副武器 1</small></span
+          ><b id="ammoVulcan">60 / 60</b>
+        </button>
+      </section>
+      <section id="chat">
+        <div class="eyebrow">ROOM / 房间通讯</div>
+        <div id="chatLog" aria-live="polite"></div>
+        <form id="chatForm">
+          <input
+            id="chatInput"
+            maxlength="180"
+            placeholder="Enter 输入消息"
+          /><button>发送</button>
+        </form>
+      </section>
+      <footer>
+        WASD 移动　鼠标 瞄准　左键 开火　右键 锁定　1 / 2 切换武器　Q
+        副武器　Shift 推进　Space 防御　E 冲撞
+      </footer>
+      <div id="notice"></div>
+      <div id="death" hidden></div>
+      <section id="start">
+        <div class="menu-brand">
+          PROJECT WAR<small>ONLINE MOBILE SUIT COMBAT</small>
+        </div>
+        <div class="shell-primary">
+          <button data-section="lobby">大厅<small>LOBBY</small></button
+          ><button data-section="base">基地<small>BASE</small></button>
+        </div>
+        <nav id="baseNav">
+          <button data-page="lobby">大厅 <small>LOBBY</small></button>
+          <button data-page="room">房间 <small>ROOM</small></button>
+          <button data-page="facilities">设施 <small>FACILITIES</small></button>
+          <button data-page="storage">格纳库 <small>STORAGE</small></button>
+          <button data-page="hangar">客制化 <small>CUSTOMIZE</small></button>
+        </nav>
+        <div id="shellProfile">
+          <div id="playerCurrency" aria-label="玩家货币">
+            资金 <b>0</b>　物资 <b>0</b>
+          </div>
+          <label
+            >玩家名称
+            <input id="pilotName" placeholder="玩家 ID" maxlength="24"
+          /></label>
+        </div>
+        <button id="shellSettings" aria-label="设置">⚙ 设置</button>
+        <div class="base-heading">
+          <h2 id="baseTitle">作战大厅</h2>
+          <span id="baseStatus">离线 · 待命</span>
+        </div>
+        <div class="start-card" id="lobbyView" data-base-page="lobby">
+          <div id="battleEntry">
+            <div class="eyebrow">PROJECT WAR / OPERATIONS</div>
+            <h2>作战大厅</h2>
+            <button id="openBattle" class="primary">开始游戏</button>
+          </div>
+          <section id="networkLobby" hidden>
+            <div class="lobby-heading">
+              <div>
+                <h2>房间列表</h2>
+                <span id="connectedServer"></span>
+                <p id="serverMetrics">在线玩家 —　PING —</p>
+              </div>
+              <button id="refreshRooms" disabled>刷新服务器列表</button>
+            </div>
+            <div class="room-list-scroll">
+              <table class="room-list">
+                <thead>
+                  <tr>
+                    <th>房间名</th>
+                    <th>当前游戏状态</th>
+                    <th>玩家人数</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="roomList"></tbody>
+              </table>
+            </div>
+            <div class="lobby-actions">
+              <button id="disconnectLobby">断开连接</button
+              ><button id="createRoom" disabled>创建房间</button>
+            </div>
+          </section>
+        </div>
+        <section data-base-page="room" hidden class="base-panel">
+          <div id="roomEmpty">尚未加入房间，请前往大厅。</div>
+          <div id="roomPanel" hidden>
+            <h2 id="currentRoomName"></h2>
+            <div class="room-main">
+              <div class="room-tabs">
+                <button id="roomSeatsTab" class="selected">队伍席位</button
+                ><button id="roomSettingsTab">房间设置</button>
+              </div>
+              <div id="roomSeats">
+                <div id="roster"></div>
+                <button id="addAllyAI">队伍 A + AI</button
+                ><button id="addEnemyAI">队伍 B + AI</button>
+              </div>
+              <div id="roomSettings" hidden>
+                <h3>城市对战 · PVP_HK_01</h3>
+                <canvas id="roomMapPreview" width="560" height="420"></canvas>
+                <dl>
+                  <dt>战斗时间</dt>
+                  <dd>10 分钟</dd>
+                  <dt>初始战力</dt>
+                  <dd>5000 / 5000</dd>
+                  <dt>地图尺寸</dt>
+                  <dd>4800 × 6000</dd>
+                </dl>
+              </div>
+            </div>
+            <div class="roomActions">
+              <button id="ready">准备</button
+              ><button id="sortie">开始作战</button
+              ><button id="roomHangar">客制化</button
+              ><button id="leaveRoom">离开房间</button>
+            </div>
+          </div>
+        </section>
+        <dialog id="battleChoice">
+          <h2>创建对战</h2>
+          <div class="net-buttons">
+            <button id="createOfflineRoom">创建离线房间</button
+            ><button id="openServers">多人房间</button
+            ><button data-close="battleChoice">返回</button>
+          </div>
+        </dialog>
+        <dialog id="serverConnect">
+          <h2>连接服务器</h2>
+          <div id="presetServers"></div>
+          <button id="refreshServerStatus">刷新状态</button>
+          <h3>自定义服务器</h3>
+          <label
+            >服务器 IP : 端口<input
+              id="serverAddress"
+              placeholder="192.168.1.10:13450"
+              autocomplete="off"
+          /></label>
+          <p id="serverStatus"></p>
+          <div class="net-buttons">
+            <button id="launch" disabled>资源加载中</button
+            ><button data-close="serverConnect">返回主菜单</button>
+          </div>
+        </dialog>
+        <dialog id="roomCreate">
+          <h2 id="roomCreateTitle">创建房间</h2>
+          <label
+            >房间名<input id="roomName" value="ROOM-01" maxlength="32"
+          /></label>
+          <div class="net-buttons">
+            <button id="confirmCreateRoom">创建房间</button
+            ><button data-close="roomCreate">取消</button>
+          </div>
+        </dialog>
+        <section data-base-page="hangar" hidden class="base-panel">
+          <div id="hangarContent"></div>
+        </section>
+        <section data-base-page="facilities" hidden class="base-panel">
+          <div id="facilityCards" class="base-grid"></div>
+        </section>
+        <section data-base-page="storage" hidden class="base-panel">
+          <div class="storage-toolbar">
+            <span id="storageCapacity"></span
+            ><button id="exportProfile">导出客制化存档</button
+            ><label class="file-button"
+              >导入存档<input
+                id="importProfile"
+                type="file"
+                accept="application/json,.json"
+                hidden
+            /></label>
+          </div>
+          <div id="storageCards" class="base-grid"></div>
+          <div id="storagePages"></div>
+        </section>
+        <p id="menuNotice"></p>
+      </section>
+      <dialog id="playerIdentity">
+        <form id="identityForm">
+          <h2>输入玩家 ID</h2>
+          <input
+            id="identityInput"
+            aria-label="玩家 ID"
+            maxlength="24"
+            required
+            autofocus
+            autocomplete="nickname"
+          />
+          <button type="submit">确认</button>
+        </form>
+      </dialog>
+      <dialog id="facilityDialog">
+        <div class="dialog-title">
+          <h2 id="facilityTitle"></h2>
+          <button id="closeFacility" aria-label="关闭">×</button>
+        </div>
+        <div class="facility-dialog-body">
+          <canvas id="facilityArt" width="320" height="230"></canvas>
+          <div id="facilityContent"></div>
+        </div>
+      </dialog>
+      <dialog id="battleMenu">
+        <div class="dialog-title">
+          <h2>&#35774;&#32622;</h2>
+          <button id="resume">&#20851;&#38381;</button>
+        </div>
+        <div id="audioSettings"></div>
+        <label
+          ><span>&#21160;&#24577;&#38452;&#24433;</span
+          ><input id="dynamicShadows" type="checkbox" checked
+        /></label>
+        <label
+          ><span>BGM</span
+          ><select id="musicSelect">
+            <option value="0">BATTLE 01</option>
+            <option value="1">BATTLE 02</option>
+          </select></label
+        >
+        <button id="inspect" hidden>
+          &#26426;&#20307;&#21160;&#30011;&#26816;&#35270;
+        </button>
+        <button id="leaveBattle">&#36820;&#22238;&#33756;&#21333;</button>
+      </dialog>
+      <dialog id="inspector">
+        <div class="dialog-title">
+          <h2>RGM-79 资源检视</h2>
+          <button id="closeInspect">关闭</button>
+        </div>
+        <p>原始 MOD 贴图、骨骼和关键帧 · 1× 播放</p>
+        <canvas id="preview" width="640" height="420"></canvas
+        ><label>动画<select id="clipSelect"></select></label
+        ><label
+          >武装<select id="previewSlot">
+            <option value="0">光束军刀</option>
+            <option value="1" selected>光束喷枪</option>
+            <option value="2">头部火神炮</option>
+          </select></label
+        >
+        <p id="assetInfo"></p>
+      </dialog>
+    </main>
+    <script type="module" src="/game.js"></script>
+  </body>
+</html>

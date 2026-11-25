@@ -1,0 +1,603 @@
+import { unitData } from "./catalog.js";
+import { LOWER_BONES, locomotionKey, clipTime } from "./animation-state.js";
+import {
+  localizePose,
+  resolveRig,
+  retargetPose,
+  migrateRig,
+  BONE_NAMES,
+} from "./rig.js";
+import { assetUrl } from "./assets.js";
+const resolved = new WeakMap();
+const reloadRigs = new WeakMap();
+export function sample(animation, time) {
+  const result = {};
+  for (const [bone, fields] of Object.entries(animation?.curves || {})) {
+    result[bone] = {};
+    for (const [field, points] of Object.entries(fields)) {
+      let value = points.at(-1)[1];
+      if (time <= points[0][0]) value = points[0][1];
+      else
+        for (let j = 0; j < points.length - 1; j++) {
+          const [s, a] = points[j],
+            [e, b] = points[j + 1];
+          if (time >= s && time <= e) {
+            const u = (time - s) / (e - s);
+            if (
+              points[j].length >= 4 &&
+              (points[j][3] === null || points[j + 1][2] === null)
+            ) {
+              value = a;
+              break;
+            }
+            value =
+              points[j].length >= 4 && points[j + 1].length >= 4
+                ? (2 * u ** 3 - 3 * u * u + 1) * a +
+                  (u ** 3 - 2 * u * u + u) * (e - s) * points[j][3] +
+                  (-2 * u ** 3 + 3 * u * u) * b +
+                  (u ** 3 - u * u) * (e - s) * points[j + 1][2]
+                : a + (b - a) * u;
+            break;
+          }
+        }
+      result[bone][field] = value;
+    }
+  }
+  return result;
+}
+export function transform(unit, layer, angle, pose) {
+  if (unit.rig?.version === 2) {
+    if (pose.$space !== "local") pose = localizePose(unit, pose);
+    if (!resolved.has(pose)) resolved.set(pose, resolveRig(unit, pose));
+    const b = resolved.get(pose)[layer.bone];
+    if (!b) throw Error(`Missing bone: ${layer.bone}`);
+    const r = angle + (b.dir * Math.PI) / 180,
+      o = layer.offset || {};
+    return {
+      x:
+        Math.cos(angle) * b.y -
+        Math.sin(angle) * b.x +
+        Math.cos(r) * (o.y || 0) -
+        Math.sin(r) * (o.x || 0),
+      y:
+        Math.sin(angle) * b.y +
+        Math.cos(angle) * b.x +
+        Math.sin(r) * (o.y || 0) +
+        Math.cos(r) * (o.x || 0) -
+        (layer.height || 0) -
+        b.height,
+      rotation: r + Math.PI / 2 + ((layer.rotation || 0) * Math.PI) / 180,
+      scaleX: (layer.scale ?? 1) * (layer.scaleX ?? 1),
+      scaleY: (layer.scale ?? 1) * (layer.scaleY ?? 1),
+    };
+  }
+  const b = unit.skeleton[layer.bone],
+    p = pose[layer.bone] || {},
+    rad = Math.PI / 180;
+  const bx = b.x + (p.x || 0),
+    by = b.y + (p.y || 0),
+    r =
+      angle +
+      ((b.endDirOffset || 0) + (b.drawDirOffset || 0) + (p.dir || 0)) * rad,
+    o = layer.offset || {};
+  return {
+    x:
+      Math.cos(angle) * by -
+      Math.sin(angle) * bx +
+      Math.cos(r) * (o.y || 0) -
+      Math.sin(r) * (o.x || 0),
+    y:
+      Math.sin(angle) * by +
+      Math.cos(angle) * bx +
+      Math.sin(r) * (o.y || 0) +
+      Math.cos(r) * (o.x || 0) -
+      (layer.height || 0) -
+      (p.height || 0),
+    rotation: r + Math.PI / 2 + (layer.rotation || 0) * rad,
+    scaleX: (layer.scale ?? 1) * (layer.scaleX ?? 1),
+    scaleY: (layer.scale ?? 1) * (layer.scaleY ?? 1),
+  };
+}
+export function actorPose(data, a, time) {
+  const clip = data.animations[a.attack?.slot === 0 ? "Common_Idle" : a.clip],
+    elapsed = Math.max(0, time - a.clipStart);
+  const pose = sample(
+    clip,
+    clip
+      ? a.clipOnce || (a.attack && a.attack.slot !== 2) || a.hp <= 0
+        ? Math.min(elapsed, clip.duration)
+        : elapsed % clip.duration
+      : 0,
+  );
+  // Native MOD keys at 1x. No extra lower-body steering.
+  if (a.moving && !a.boosting && !a.stun && a.hp > 0) {
+    const walk = data.animations.OnMovingWalk;
+    const legs = sample(walk, Math.max(0, time - a.walkStart) % walk.duration);
+    for (const bone of ["LeftFoot", "RightFoot", "LeftLeg", "RightLeg"])
+      pose[bone] = legs[bone] || {};
+  }
+  return pose;
+}
+export function runtimePose(data, key, elapsed, loop = false) {
+  const clip = data.runtimeAnimations?.[key];
+  if (!clip)
+    return localizePose(data.unit, sample(data.animations[key], elapsed));
+  return retargetPose(
+    data.unit,
+    clip,
+    sample(clip, clipTime(clip, elapsed, loop)),
+  );
+}
+export function actorLocalPose(data, a, time) {
+  data = unitData(data, a);
+  if (data.unit.rig?.version === 1) return originalPose(data, a, time);
+  if (!data.runtimeAnimations)
+    return localizePose(data.unit, actorPose(data, a, time));
+  const elapsed = Math.max(0, time - a.clipStart);
+  const locomotion = locomotionKey(a);
+  const locomotionElapsed =
+    a.moving && !a.boosting
+      ? Math.max(0, time - a.walkStart)
+      : a.boosting
+        ? Math.max(0, time - (a.locomotionStart ?? a.clipStart))
+        : elapsed;
+  let key =
+    a.hp <= 0
+      ? "Common_Dead"
+      : a.stun
+        ? a.stun === "down"
+          ? "Common_Stagger"
+          : "Common_Daze"
+        : a.guarding && !a.boosting && !a.moving
+          ? "Guard"
+          : locomotion;
+  // Preview explicitly selected clips, including source fallback clips.
+  if (a.preview) key = a.clip;
+  let pose = runtimePose(
+    data,
+    key,
+    a.preview ? elapsed : locomotionElapsed,
+    !!a.preview || (!a.stun && a.hp > 0 && !a.boosting),
+  );
+  if (a.hp <= 0 || a.stun || a.preview) return pose;
+  if (a.guarding) {
+    const guard = runtimePose(data, "Guard", elapsed, true);
+    for (const bone of Object.keys(guard))
+      if (bone !== "$space" && !LOWER_BONES.includes(bone))
+        pose[bone] = guard[bone];
+  }
+  let action = null,
+    actionElapsed = elapsed;
+  if (a.switchUntil > time) {
+    action = "Switch";
+    actionElapsed =
+      ((time - a.switchStart) * data.runtimeAnimations.Switch.duration) /
+      (a.switchUntil - a.switchStart);
+  } else if (a.reload > 0) {
+    action = "Reload";
+    const age = Math.max(0, time - (a.reloadStart || 0));
+    actionElapsed =
+      (data.runtimeAnimations.Reload.duration * age) /
+      Math.max(0.001, age + a.reload);
+  } else if (a.attack?.slot === 0) {
+    action =
+      data.weapons[0].combos?.[a.attack.comboIndex]?.clip || "Common_Melee_A";
+    actionElapsed =
+      (elapsed * data.runtimeAnimations[action].duration) /
+      (a.attack.duration || data.melee.duration);
+  } else if (a.attack?.slot === 1 && !a.attack.emitted) {
+    action = "ShootStart";
+    actionElapsed =
+      (elapsed * data.runtimeAnimations.ShootStart.duration) /
+      Math.max(0.001, a.attack.windup || 0.15);
+  } else if (
+    a.slot === 1 &&
+    !a.guarding &&
+    a.lastShot &&
+    time - a.lastShot[1] < 1.05
+  ) {
+    const since = time - a.lastShot[1];
+    if (since < 0.9) {
+      action = "Common_Shoot_A2";
+      actionElapsed =
+        Math.min(1, since / 0.15) *
+        data.runtimeAnimations.Common_Shoot_A2.duration;
+    } else {
+      action = "ShootEnd";
+      actionElapsed =
+        ((since - 0.9) / 0.15) * data.runtimeAnimations.ShootEnd.duration;
+    }
+  }
+
+  if (action) {
+    let upper = runtimePose(data, action, actionElapsed);
+    if (a.attack?.slot === 0 && elapsed < 0.08) {
+      const previousCombo = data.weapons[0].combos?.[a.lastMeleeCombo];
+      const from =
+        previousCombo && time - a.lastMeleeEnd < 0.2
+          ? runtimePose(
+              data,
+              previousCombo.clip,
+              data.runtimeAnimations[previousCombo.clip].duration,
+            )
+          : pose;
+      upper = blendPose(from, upper, elapsed / 0.08);
+    }
+    for (const [bone, values] of Object.entries(upper))
+      if (bone !== "$space" && !LOWER_BONES.includes(bone)) pose[bone] = values;
+  } else if (!a.guarding && time - a.lastMeleeEnd < 0.14) {
+    const combo = data.weapons[0].combos?.[a.lastMeleeCombo];
+    if (combo) {
+      const end = runtimePose(
+        data,
+        combo.clip,
+        data.runtimeAnimations[combo.clip].duration,
+      );
+      const faded = blendPose(end, pose, (time - a.lastMeleeEnd) / 0.14);
+      for (const bone of Object.keys(faded))
+        if (bone !== "$space" && !LOWER_BONES.includes(bone))
+          pose[bone] = faded[bone];
+    }
+  }
+  return pose;
+}
+export function originalPose(data, a, time) {
+  let key = a.preview
+    ? a.clip
+    : a.hp <= 0
+      ? "Common_Dead"
+      : a.stun
+        ? a.stun === "down"
+          ? "Common_Stagger"
+          : "Common_Daze"
+        : a.guarding
+          ? "Guard"
+          : a.boosting
+            ? Math.cos((a.moveAngle || 0) - a.angle) < 0
+              ? "OnMovingReversing"
+              : "OnMoving"
+            : a.moving
+              ? "OnMovingWalk"
+              : "Common_Idle";
+  let elapsed = Math.max(
+    0,
+    time - (a.moving && !a.boosting ? a.walkStart : a.clipStart),
+  );
+  let once = a.hp <= 0 || !!a.stun;
+  const locomotion = data.animations[key] || data.animations.Common_Idle;
+  const restingPose = sample(locomotion, elapsed % locomotion.duration);
+  let shotAge = null;
+  const shotHold =
+    a.slot > 0 && !/MG|Vulcan/i.test(data.weapons[a.slot]?.id || "") ? 2 : 0.2;
+  if (!a.preview && a.attack?.slot === 0) {
+    const combo = data.weapons[0].combos[a.attack.comboIndex || 0];
+    key = a.attack.skill ? data.skills[0].clip : combo.clip;
+    const age = Math.max(0, time - a.clipStart);
+    elapsed = combo.sourceWindup
+      ? age < combo.hitStart
+        ? (age / combo.hitStart) * combo.sourceWindup
+        : combo.sourceWindup + (age - combo.hitStart) * combo.playbackRate
+      : age * (combo.playbackRate || 1);
+    if (a.attack.skill) elapsed = Math.max(0, time - a.clipStart) * 1.25;
+    once = true;
+  } else if (
+    !a.preview &&
+    !a.guarding &&
+    !a.stun &&
+    a.hp > 0 &&
+    a.slot > 0 &&
+    time - a.lastShot?.[a.slot] >= 0 &&
+    time - a.lastShot?.[a.slot] < shotHold + 0.12
+  ) {
+    key = data.weapons[a.slot].clip;
+    elapsed = time - a.lastShot[a.slot];
+    shotAge = elapsed;
+    once = true;
+  }
+  const clip = data.animations[key] || data.animations.Common_Idle;
+  let pose = sample(
+    clip,
+    once ? Math.min(elapsed, clip.duration) : elapsed % clip.duration,
+  );
+  if (shotAge !== null && shotAge > shotHold)
+    pose = blendPose(pose, restingPose, (shotAge - shotHold) / 0.12);
+  if (
+    a.attack?.slot === 0 &&
+    a.meleeTransition &&
+    time - a.meleeTransition.start < 0.1
+  ) {
+    const from = data.animations[a.meleeTransition.clip];
+    pose = blendPose(
+      sample(from, a.meleeTransition.sourceTime),
+      pose,
+      (time - a.meleeTransition.start) / 0.1,
+    );
+  }
+  if (!a.preview && !a.attack && !a.guarding && time - a.lastMeleeEnd < 0.14) {
+    const endClip =
+      data.animations[
+        a.lastAttackSkill
+          ? data.skills[0].clip
+          : data.weapons[0].combos[a.lastMeleeCombo || 0].clip
+      ];
+    pose = blendPose(
+      sample(endClip, endClip.duration),
+      pose,
+      (time - a.lastMeleeEnd) / 0.14,
+    );
+  }
+  if (
+    !a.preview &&
+    a.moving &&
+    !a.stun &&
+    a.hp > 0 &&
+    a.attack?.slot !== 0 &&
+    (a.guarding || key.startsWith("Common_Shoot"))
+  ) {
+    const legClip = data.animations[a.boosting ? "OnMoving" : "OnMovingWalk"];
+    const legs = sample(
+      legClip,
+      Math.max(0, time - a.walkStart) % legClip.duration,
+    );
+    for (const bone of [
+      "Pelvis",
+      "LeftLeg",
+      "RightLeg",
+      "LeftFoot",
+      "RightFoot",
+    ])
+      if (legs[bone]) pose[bone] = legs[bone];
+  }
+  if (
+    !a.preview &&
+    a.hp > 0 &&
+    !a.stun &&
+    !a.attack &&
+    time > a.switchStart &&
+    time < a.switchUntil
+  ) {
+    // Add a smooth draw/ready gesture without restarting locomotion. Rotate
+    // both legacy model-space tracks around the same shoulder so the sword
+    // and hand retain their relative placement throughout the gesture.
+    const u = Math.max(
+      0,
+      Math.min(1, (time - a.switchStart) / (a.switchUntil - a.switchStart)),
+    );
+    // Reach back smoothly, then follow Duel's authored 125 -> -5 -> 0 draw.
+    const reach = Math.min(1, u / 0.22);
+    const draw = sample(
+      data.switchAnimation,
+      Math.max(0, (u - 0.22) / 0.78) * data.switchAnimation.duration,
+    );
+    const degrees =
+      (draw.RightArm?.dir || 0) * reach * reach * (3 - 2 * reach) * 0.7;
+    const weight = Math.sin(Math.PI * u) ** 2;
+    const radians = (degrees * Math.PI) / 180;
+    const arm = data.unit.skeleton.RightArm;
+    const px = arm.x + (pose.RightArm?.x || 0);
+    const py = arm.y + (pose.RightArm?.y || 0);
+    for (const name of ["RightArm", "RightWeapon", "RightShoulder"]) {
+      const base = data.unit.skeleton[name],
+        p = pose[name] || {};
+      const x = base.x + (p.x || 0) - px;
+      const y = base.y + (p.y || 0) - py;
+      pose[name] = {
+        ...p,
+        x:
+          px +
+          Math.cos(radians) * x +
+          Math.sin(radians) * y -
+          base.x -
+          2 * weight,
+        y:
+          py -
+          Math.sin(radians) * x +
+          Math.cos(radians) * y -
+          base.y -
+          3 * weight,
+        dir: (p.dir || 0) + degrees,
+      };
+    }
+  }
+  if (
+    !a.preview &&
+    a.hp > 0 &&
+    !a.stun &&
+    a.reload > 0 &&
+    a.reloadSlot === a.slot &&
+    !(a.switchUntil > time)
+  ) {
+    if (!reloadRigs.has(data.unit)) {
+      const unit = structuredClone(data.unit);
+      migrateRig(unit);
+      reloadRigs.set(data.unit, unit);
+    }
+    const unit = reloadRigs.get(data.unit),
+      clip = data.runtimeAnimations.Reload;
+    const age = Math.max(0, time - a.reloadStart);
+    const keys = sample(
+      clip,
+      (clip.duration * age) / Math.max(0.001, age + a.reload),
+    );
+    const worlds = resolveRig(unit, retargetPose(unit, clip, keys));
+    const action = { ...pose };
+    for (const [old, name] of Object.entries(BONE_NAMES)) {
+      if (
+        ["Pelvis", "LeftLeg", "RightLeg", "LeftFoot", "RightFoot"].includes(old)
+      )
+        continue;
+      const b = data.unit.skeleton[old],
+        w = worlds[name];
+      action[old] = {
+        x: w.x - b.x,
+        y: w.y - b.y,
+        dir: w.dir - (b.endDirOffset || 0) - (b.drawDirOffset || 0),
+        height: w.height,
+      };
+    }
+    pose = blendPose(pose, action, Math.min(1, age / 0.06, a.reload / 0.1));
+  }
+  return pose;
+}
+export function blendPose(from, to, weight) {
+  const u = Math.max(0, Math.min(1, weight)),
+    t = u * u * (3 - 2 * u);
+  const result = { $space: "local" };
+  for (const bone of new Set([...Object.keys(from), ...Object.keys(to)])) {
+    if (bone === "$space") continue;
+    result[bone] = {};
+    for (const field of ["x", "y", "dir", "height"]) {
+      const a = from[bone]?.[field] || 0,
+        b = to[bone]?.[field] || 0;
+      const delta =
+        field === "dir" ? ((((b - a + 540) % 360) + 360) % 360) - 180 : b - a;
+      result[bone][field] = a + delta * t;
+    }
+  }
+  return result;
+}
+export function muzzlePosition(data, a, slot, time, scale = 2.6) {
+  data = unitData(data, a);
+  const m = data.weapons[slot].muzzle,
+    pose = actorLocalPose(data, a, time);
+  if (m.layer) {
+    const l = data.unit.layers.find((l) => l.name === m.layer),
+      t = transform(data.unit, l, a.angle, pose);
+    const x = m.point.x * t.scaleX,
+      y = m.point.y * t.scaleY;
+    return {
+      x:
+        a.x +
+        (t.x + Math.cos(t.rotation) * x - Math.sin(t.rotation) * y) * scale,
+      y:
+        a.y +
+        (t.y + Math.sin(t.rotation) * x + Math.cos(t.rotation) * y) * scale,
+    };
+  }
+  const offset = { ...m.offset };
+  if (slot === 2 && (a.secondaryBarrel ?? a.ammo[2]) % 2)
+    offset.x += m.alternatingOffsetX || 0;
+  const t = transform(data.unit, { bone: m.bone, offset }, a.angle, pose);
+  return { x: a.x + t.x * scale, y: a.y + t.y * scale };
+}
+export function visible(layer, a, data) {
+  const vars = {
+    kit: a.kit || "beam_spray",
+    heldWeapon:
+      data?.weapons[a.slot === 0 ? 0 : data.kitSlots?.[a.kit] || 1]?.id,
+    weaponDisplayIndex:
+      a.slot === 0
+        ? a.unitId === "MS_06F" && a.attack?.slot === 0 && !a.attack.skill
+          ? 11
+          : 1
+        : 0,
+    shieldVisible: a.shield > 0,
+    visorClosed: false,
+    thrustActive: false,
+    moving: !!a.moving && a.hp > 0 && (a.unitId !== "MS_09" || a.boosting),
+    onLand: true,
+    sustainedThrust: a.unitId === "MS_09" && a.boosting && a.moving && a.hp > 0,
+  };
+  return Object.entries(layer.visibleWhen || {}).every(([k, v]) =>
+    Array.isArray(v)
+      ? v.includes(vars[k])
+      : v && typeof v === "object"
+        ? vars[k] !== v.not
+        : vars[k] === v,
+  );
+}
+export async function loadImages(data) {
+  const units = {};
+  for (const model of [data, ...Object.values(data.roster || {})]) {
+    const images = (units[model.unit.id] = {});
+    await Promise.all(
+      Object.entries(model.unit.materials.textures).map(
+        async ([name, file]) => {
+          const image = new Image();
+          image.src = assetUrl(`units/${model.unit.id}/${file}`);
+          await image.decode();
+          images[name] = image;
+        },
+      ),
+    );
+  }
+  return { ...units[data.unit.id], units };
+}
+export function drawActor(ctx, data, images, a, time, scale = 2.6) {
+  data = unitData(data, a);
+  images = images.units?.[data.unit.id] || images;
+  const pose = a.staticPose ? {} : actorLocalPose(data, a, time);
+  ctx.save();
+  ctx.translate(a.x, a.y - (a.elevation || 0));
+  ctx.scale(scale, scale);
+  let thrustDrawn = false;
+  ctx.imageSmoothingEnabled = false;
+  for (const layer of [...data.unit.layers].sort((a, b) => a.order - b.order)) {
+    if (
+      !thrustDrawn &&
+      layer.order >=
+        (data.unit.layers.find((l) => l.name === "Body")?.order ?? 5)
+    ) {
+      thrustDrawn = true;
+      if (a.boosting && a.hp > 0) drawThrusters(ctx, data, pose, a, time);
+    }
+    if (!visible(layer, a, data)) continue;
+    const img = images[layer.texture],
+      t = transform(data.unit, layer, a.angle, pose),
+      frames = layer.frames || 1,
+      fw = img.width / frames,
+      fh = img.height;
+    const frame = layer.frameFps
+      ? Math.floor(time * layer.frameFps) % frames
+      : layer.frame || 0;
+    ctx.save();
+    ctx.translate(t.x, t.y);
+    ctx.rotate(t.rotation);
+    const hoverScale =
+      a.unitId === "MS_09" &&
+      (layer.visibleWhen?.moving || layer.visibleWhen?.sustainedThrust)
+        ? 0.9
+        : 1;
+    ctx.scale(t.scaleX * hoverScale, t.scaleY * hoverScale);
+    ctx.globalAlpha = layer.alpha ?? 1;
+    ctx.drawImage(img, frame * fw, 0, fw, fh, -fw / 2, -fh / 2, fw, fh);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function drawThrusters(ctx, data, pose, a, time) {
+  const mount = transform(data.unit, { bone: "Body" }, a.angle, pose);
+  ctx.save();
+  ctx.translate(mount.x, mount.y);
+  ctx.rotate(mount.rotation - Math.PI / 2);
+  ctx.globalCompositeOperation = "lighter";
+  ctx.globalAlpha *= 0.62;
+  const pulse = 1 + 0.05 * Math.sin(time * 39) + 0.03 * Math.sin(time * 67);
+  const ignition = Math.max(0, 1 - (a.boostAge || 0) / 0.25);
+  for (const side of [-5, 5]) {
+    const reversing = Math.cos((a.moveAngle ?? a.angle) - a.angle) < -0.25;
+    const length = (17 + ignition * 6) * pulse * (reversing ? 0.5 : 1);
+    ctx.save();
+    ctx.translate(-7, side);
+    const glow = ctx.createRadialGradient(-4, 0, 0, -4, 0, length * 0.55);
+    glow.addColorStop(0, "rgba(110,220,255,.2)");
+    glow.addColorStop(1, "rgba(50,120,255,0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(-length * 2, -length, length * 2, length * 2);
+    const jet = ctx.createLinearGradient(0, 0, -length, 0);
+    jet.addColorStop(0, "rgba(255,255,255,1)");
+    jet.addColorStop(0.2, "rgba(170,245,255,.95)");
+    jet.addColorStop(0.65, "rgba(70,160,255,.55)");
+    jet.addColorStop(1, "rgba(40,100,255,0)");
+    ctx.fillStyle = jet;
+    ctx.beginPath();
+    ctx.moveTo(0, -1.7);
+    ctx.bezierCurveTo(-length * 0.4, -3.2, -length * 0.8, -1, -length, 0);
+    ctx.bezierCurveTo(-length * 0.8, 1, -length * 0.4, 3.2, 0, 1.7);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+}

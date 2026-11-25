@@ -1,0 +1,7 @@
+{
+  "defaultServerAddress": "",
+  "presetServers": [
+    { "id": "primary", "name": "主要服务器", "address": "64.83.48.234:13450" },
+    { "id": "test", "name": "测试服务器", "address": "126.227.168.176:13450" }
+  ]
+}

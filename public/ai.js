@@ -1,0 +1,295 @@
+import { circleHitsMap, mapRayHit } from "./battle-map.js";
+export const AI_UNITS = ["RGM_79", "MS_06F", "RGM_79_G", "MS_09"];
+export function randomBot(data, serial, team = 1, random = Math.random) {
+  const unit =
+    AI_UNITS[
+      Math.min(AI_UNITS.length - 1, Math.floor(random() * AI_UNITS.length))
+    ];
+  const model = unit === data.unit.id ? data : data.roster[unit];
+  const kits = model.unit.weaponKits,
+    kit =
+      kits[Math.min(kits.length - 1, Math.floor(random() * kits.length))].id;
+  return {
+    id: `ai-${serial}`,
+    name: `AI-${serial}`,
+    bot: true,
+    team,
+    ready: true,
+    loadout: { unit, kit },
+  };
+}
+const grids = new WeakMap();
+function route(world, a, goal) {
+  const map = world.map;
+  if (!map) return [goal];
+  const size = 100,
+    cols = Math.ceil(map.width / size),
+    rows = Math.ceil(map.height / size);
+  let grid = grids.get(map);
+  if (!grid || grid.version !== world.navigationVersion) {
+    grid = { version: world.navigationVersion, blocked: new Set() };
+    for (let y = 0; y < rows; y++)
+      for (let x = 0; x < cols; x++)
+        if (circleHitsMap(map, x * size + 50, y * size + 50, 42))
+          grid.blocked.add(y * cols + x);
+    grids.set(map, grid);
+  }
+  const cell = (p) =>
+    Math.max(0, Math.min(rows - 1, Math.floor(p.y / size))) * cols +
+    Math.max(0, Math.min(cols - 1, Math.floor(p.x / size)));
+  const start = cell(a);
+  let end = cell(goal);
+  if (grid.blocked.has(end)) {
+    let best = Infinity;
+    for (let i = 0; i < cols * rows; i++)
+      if (!grid.blocked.has(i)) {
+        const d = Math.hypot(
+          (i % cols) * size + 50 - goal.x,
+          Math.floor(i / cols) * size + 50 - goal.y,
+        );
+        if (d < best) {
+          best = d;
+          end = i;
+        }
+      }
+  }
+  const h = (i) =>
+    Math.abs((i % cols) - (end % cols)) +
+    Math.abs(Math.floor(i / cols) - Math.floor(end / cols));
+  const open = [start],
+    cost = new Map([[start, 0]]),
+    parent = new Map(),
+    closed = new Set();
+  while (open.length) {
+    open.sort((a, b) => cost.get(a) + h(a) - cost.get(b) - h(b));
+    const n = open.shift();
+    if (n === end) {
+      const result = [];
+      let v = end;
+      while (v !== start) {
+        result.push({
+          x: (v % cols) * size + 50,
+          y: Math.floor(v / cols) * size + 50,
+        });
+        v = parent.get(v);
+      }
+      return result.reverse();
+    }
+    if (closed.has(n)) continue;
+    closed.add(n);
+    for (const [dx, dy] of [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+    ]) {
+      const x = (n % cols) + dx,
+        y = Math.floor(n / cols) + dy,
+        k = y * cols + x;
+      if (
+        x < 0 ||
+        y < 0 ||
+        x >= cols ||
+        y >= rows ||
+        grid.blocked.has(k) ||
+        closed.has(k)
+      )
+        continue;
+      const next = cost.get(n) + 1;
+      if (next < (cost.get(k) ?? Infinity)) {
+        cost.set(k, next);
+        parent.set(k, n);
+        open.push(k);
+      }
+    }
+  }
+  return [];
+}
+export function botInput(world, a, model) {
+  if (!a.aiStyle) {
+    let seed = 2166136261;
+    for (const ch of a.id)
+      seed = Math.imul(seed ^ ch.charCodeAt(0), 16777619) >>> 0;
+    const random = () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    a.aiStyle = {
+      phase: random() * 20,
+      range: 0.72 + random() * 0.16,
+      strafe: 0.9 + random() * 1.5,
+      volley: 0.8 + random() * 0.8,
+      secondary: 4 + random() * 2,
+      side: random() < 0.5 ? -1 : 1,
+      personality: ["balanced", "brawler", "ranged"][Math.floor(random() * 3)],
+      dodgeChance: 0.15 + random() * 0.15,
+      reaction: 0.12 + random() * 0.12,
+      seed: Math.floor(random() * 4294967296),
+    };
+  }
+  const style = a.aiStyle,
+    clock = world.time + style.phase;
+  const distance = (b) => Math.hypot(b.x - a.x, b.y - a.y);
+  let target = world.actors.get(a.aiTarget);
+  if (
+    !target ||
+    target.hp <= 0 ||
+    !world.enemy(a, target) ||
+    world.time >= (a.aiRetargetAt || 0)
+  ) {
+    target = [...world.actors.values()]
+      .filter((b) => b.hp > 0 && world.enemy(a, b))
+      .sort((b, c) => distance(b) - distance(c))[0];
+    a.aiTarget = target?.id;
+    a.aiRetargetAt = world.time + 1.5 + style.strafe * 0.3;
+  }
+  const goal =
+    target ||
+    [...world.points]
+      .filter((p) => p.owner !== a.team)
+      .sort((b, c) => distance(b) - distance(c))[0];
+  if (!goal) return { slot: a.primarySlot, aim: a.angle };
+  const dist = distance(goal),
+    clear = mapRayHit(world.map, a.x, a.y, goal.x, goal.y) === Infinity;
+  const gun = model.weapons[a.primarySlot],
+    range = gun.tuning.range;
+  const meleeRange = model.weapons[0].tuning.range * 1.35;
+  const pursuingMelee =
+    !!target && (a.en <= 0 || style.personality === "brawler");
+  if (
+    target &&
+    clear &&
+    (dist < meleeRange + 30 || (target.stun && dist < 330)) &&
+    world.time >= (a.aiMeleeReady || 0)
+  ) {
+    a.aiMeleeUntil = world.time + 1.4;
+    a.aiMeleeReady = world.time + 2.8;
+  }
+  const melee =
+    (pursuingMelee && (a.en <= 0 || dist < meleeRange + 120)) ||
+    (!!a.attack && a.attack.slot === 0) ||
+    (!!target && clear && world.time < (a.aiMeleeUntil || 0));
+  const slot = melee ? 0 : a.primarySlot;
+  const dx = (goal.x - a.x) / Math.max(1, dist),
+    dy = (goal.y - a.y) / Math.max(1, dist);
+  let x = 0,
+    y = 0;
+  if (
+    !target ||
+    !clear ||
+    dist >
+      (melee || pursuingMelee ? meleeRange * 0.7 : range * style.range * 1.08)
+  ) {
+    if (!a.aiPath || world.time >= (a.aiPathAt || 0)) {
+      a.aiPath = route(world, a, goal);
+      a.aiPathAt = world.time + 0.65 + style.strafe * 0.2;
+    }
+    while (a.aiPath.length && distance(a.aiPath[0]) < 35) a.aiPath.shift();
+    const next = clear ? goal : a.aiPath[0];
+    if (next) {
+      const d = Math.max(1, distance(next));
+      x = (next.x - a.x) / d;
+      y = (next.y - a.y) / d;
+    }
+  } else if (target && !melee) {
+    const side = (Math.floor(clock / style.strafe) % 2 ? 1 : -1) * style.side;
+    const retreat = dist < range * style.range * 0.8 ? -0.8 : 0;
+    x = dx * retreat - dy * side;
+    y = dy * retreat + dx * side;
+  }
+  let dodging = false;
+  a.aiDodgeDecisions ||= {};
+  for (const [key, decision] of Object.entries(a.aiDodgeDecisions))
+    if (world.time - decision.at > 5) delete a.aiDodgeDecisions[key];
+  for (const p of world.projectiles) {
+    const owner = world.actors.get(p.owner);
+    if (!owner || !world.enemy(a, owner)) continue;
+    const vx = Math.cos(p.angle) * p.speed,
+      vy = Math.sin(p.angle) * p.speed;
+    const rx = a.x - p.x,
+      ry = a.y - p.y;
+    const t = (rx * vx + ry * vy) / (p.speed * p.speed || 1);
+    if (
+      t < 0 ||
+      t > 0.65 ||
+      t > p.life ||
+      Math.hypot(rx - vx * t, ry - vy * t) > 85
+    )
+      continue;
+    const key = p.id ?? `${p.owner}:${p.x}:${p.y}`;
+    let decision = a.aiDodgeDecisions[key];
+    if (!decision) {
+      style.seed = (Math.imul(style.seed || 1, 1664525) + 1013904223) >>> 0;
+      decision = a.aiDodgeDecisions[key] = {
+        at: world.time,
+        accepted: style.seed / 4294967296 < (style.dodgeChance ?? 0.22),
+      };
+    }
+    if (
+      !decision.accepted ||
+      world.time - decision.at < (style.reaction ?? 0.18) ||
+      world.time < (a.aiDodgeReady || 0)
+    )
+      continue;
+    a.aiDodgeUntil = world.time + 0.3;
+    a.aiDodgeReady = world.time + 1.6;
+    const side = Math.sign(rx * -vy + ry * vx) || style.side;
+    x = -Math.sin(p.angle) * side;
+    y = Math.cos(p.angle) * side;
+    a.aiDodgeVector = { x, y };
+    dodging = true;
+    break;
+  }
+  if (world.time < (a.aiDodgeUntil || 0)) {
+    ({ x, y } = a.aiDodgeVector);
+    dodging = true;
+  }
+  const length = Math.max(1, Math.hypot(x, y));
+  x /= length;
+  y /= length;
+  if (circleHitsMap(world.map, a.x + x * 90, a.y + y * 90, 34)) {
+    const alternatives = [
+      [-y, x],
+      [y, -x],
+      [-x, -y],
+    ];
+    const next = alternatives.find(
+      ([vx, vy]) => !circleHitsMap(world.map, a.x + vx * 90, a.y + vy * 90, 34),
+    );
+    [x, y] = next || [0, 0];
+  }
+  const flight = dist / Math.max(1, gun.tuning.speed);
+  const aim =
+    target && !melee
+      ? Math.atan2(
+          goal.y + (target.vy || 0) * flight - a.y,
+          goal.x + (target.vx || 0) * flight - a.x,
+        )
+      : Math.atan2(goal.y - a.y, goal.x - a.x);
+  return {
+    x,
+    y,
+    aim,
+    slot,
+    lock:
+      gun.category === "missile" &&
+      target &&
+      dist < (a.lock === target.id ? 1100 : 1000)
+        ? target.id
+        : null,
+    fire:
+      !!target &&
+      clear &&
+      dist < (melee ? meleeRange + 25 : range * 0.95) &&
+      (melee || clock % style.volley < style.volley * 0.76),
+    reload: !gun.infiniteAmmo && a.ammo[a.primarySlot] === 0,
+    boost:
+      (dodging ||
+        ((melee || pursuingMelee) && dist > meleeRange) ||
+        dist > range * 0.95) &&
+      a.heat < 75 &&
+      !a.overheated,
+    secondary:
+      !!target && clear && dist < 720 && clock % style.secondary < 0.15,
+  };
+}

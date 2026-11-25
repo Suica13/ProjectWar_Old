@@ -1,0 +1,232 @@
+import { volume } from "./settings.js";
+import { unitData } from "./catalog.js";
+import { locomotionKey } from "./animation-state.js";
+import { assetUrl } from "./assets.js";
+export function audioPath(file) {
+  return assetUrl(file);
+}
+export class BattleAudio {
+  constructor(data) {
+    this.data = data;
+    this.context = null;
+    this.buffers = new Map();
+    this.steps = new Map();
+    this.loops = new Map();
+    this.errors = [];
+    this.counts = {
+      footsteps: 0,
+      landings: 0,
+      shots: 0,
+      impacts: 0,
+      dryFire: 0,
+      reloadStart: 0,
+      reloadEnd: 0,
+    };
+  }
+  async unlock() {
+    if (this.context) {
+      await this.context.resume();
+      return;
+    }
+    this.context = new AudioContext();
+    await this.context.resume();
+    const sounds = [
+      ...Object.values(this.data.audio),
+      ...[this.data, ...Object.values(this.data.roster || {})]
+        .flatMap((d) => [...d.weapons, ...(d.skills || [])])
+        .map((w) => w.sound)
+        .filter(Boolean),
+      ...Object.values(this.data.effects).flatMap((e) => e.sounds || []),
+    ];
+    await Promise.all(
+      [...new Set(sounds.map((s) => s.file))].map(async (file) => {
+        const url = audioPath(file);
+        try {
+          const r = await fetch(url);
+          if (!r.ok) throw Error(url);
+          this.buffers.set(
+            url,
+            await this.context.decodeAudioData(await r.arrayBuffer()),
+          );
+        } catch (e) {
+          this.errors.push(String(e));
+        }
+      }),
+    );
+  }
+  play(sound, point, listener, multiplier = 1, loop = false) {
+    if (!this.context || this.context.state !== "running" || !sound)
+      return null;
+    const buffer = this.buffers.get(audioPath(sound.file));
+    if (!buffer) return null;
+    const distance = listener
+      ? Math.hypot(point.x - listener.x, point.y - listener.y)
+      : 0;
+    if (distance > 1500) return null;
+    const source = this.context.createBufferSource(),
+      gain = this.context.createGain(),
+      pan = this.context.createStereoPanner();
+    source.buffer = buffer;
+    source.loop = loop;
+    gain.gain.value = Math.min(
+      1,
+      ((sound.volume ?? 0.5) *
+        multiplier *
+        volume(
+          /Foot|Landing/.test(sound.file)
+            ? "footsteps"
+            : /Boost/.test(sound.file)
+              ? "propulsion"
+              : "sfx",
+        )) /
+        (1 + (distance / 650) ** 2),
+    );
+    pan.pan.value = listener
+      ? Math.max(-0.85, Math.min(0.85, (point.x - listener.x) / 900))
+      : 0;
+    source.connect(gain).connect(pan).connect(this.context.destination);
+    source.start();
+    if (sound === this.data.audio.reloadStart) this.counts.reloadStart++;
+    else if (sound === this.data.audio.reloadEnd) this.counts.reloadEnd++;
+    else if (/Landing/.test(sound.file)) this.counts.landings++;
+    else if (/Foot/.test(sound.file)) this.counts.footsteps++;
+    else if (/Hit|Dead/.test(sound.file)) this.counts.impacts++;
+    else this.counts.shots++;
+    const voice = {
+      source,
+      gain,
+      pan,
+      stopped: false,
+      stop: () => {
+        if (voice.stopped) return;
+        voice.stopped = true;
+        gain.gain.setTargetAtTime(0, this.context.currentTime, 0.015);
+        source.stop(this.context.currentTime + 0.06);
+      },
+    };
+    source.onended = () => {
+      source.disconnect();
+      gain.disconnect();
+      pan.disconnect();
+    };
+    return voice;
+  }
+  dryFire() {
+    if (this.play(this.data.audio.empty, { x: 0, y: 0 }, null))
+      this.counts.dryFire++;
+  }
+  update(actors, listener, time, enabled) {
+    const threatened =
+      enabled &&
+      listener?.hp > 0 &&
+      actors.some(
+        (a) => a.hp > 0 && a.team !== listener.team && a.lock === listener.id,
+      );
+    if (threatened && time - (this.lastWarning ?? -Infinity) >= 4) {
+      this.play(this.data.audio.warning, listener, listener);
+      this.lastWarning = time;
+    }
+    this.wasThreatened = threatened;
+    const active = new Set();
+    for (const a of actors) {
+      active.add(a.id);
+      const walking = enabled && a.hp > 0 && a.moving && !a.boosting;
+      const previous = this.steps.get(a.id);
+      if (walking) {
+        const clip =
+          this.data.unit.rig?.version === 1
+            ? null
+            : this.data.runtimeAnimations?.[locomotionKey(a)];
+        const cycle =
+            clip?.duration ||
+            unitData(this.data, a).animations.OnMovingWalk.duration,
+          elapsed = Math.max(0, time - a.walkStart);
+        const contacts = clip?.events?.length
+          ? clip.events
+              .filter((e) => e.name === "PlayFootstep")
+              .map((e) => (clip.reverse ? (cycle - e.time) % cycle : e.time))
+              .sort((a, b) => a - b)
+          : this.data.audio.footstep.contacts;
+        const serial =
+          Math.floor(elapsed / cycle) * contacts.length +
+          contacts.filter((t) => elapsed % cycle >= t).length;
+        if (
+          previous &&
+          previous.start === a.walkStart &&
+          serial > previous.serial &&
+          (!clip || time - (previous.lastSound ?? -10) >= 0.6)
+        ) {
+          previous.voice?.stop();
+          const voice = this.play(
+            ["MS_06F", "MS_09"].includes(a.unitId)
+              ? this.data.audio.zakuFootstep
+              : this.data.audio.footstep,
+            a,
+            listener,
+            a.id === listener?.id
+              ? 1
+              : this.data.audio.footstep.remoteVolumeMultiplier,
+          );
+          this.steps.set(a.id, {
+            start: a.walkStart,
+            serial,
+            voice,
+            lastSound: time,
+          });
+        } else if (!previous || previous.start !== a.walkStart)
+          this.steps.set(a.id, { start: a.walkStart, serial });
+      } else if (previous) {
+        previous.voice?.stop();
+        this.steps.delete(a.id);
+      }
+      if (enabled && a.hp > 0 && a.boosting && a.moving) {
+        if (!this.loops.has(a.id)) {
+          const voice = this.play(
+            this.data.audio.boost,
+            a,
+            listener,
+            0.35,
+            true,
+          );
+          if (voice) this.loops.set(a.id, voice);
+        }
+        const voice = this.loops.get(a.id);
+        if (voice && listener && this.context) {
+          const distance = Math.hypot(a.x - listener.x, a.y - listener.y);
+          voice.gain.gain.setTargetAtTime(
+            (this.data.audio.boost.volume * 0.35 * volume("propulsion")) /
+              (1 + (distance / 650) ** 2),
+            this.context.currentTime,
+            0.03,
+          );
+          voice.pan.pan.setTargetAtTime(
+            Math.max(-0.85, Math.min(0.85, (a.x - listener.x) / 900)),
+            this.context.currentTime,
+            0.03,
+          );
+        }
+      } else {
+        this.loops.get(a.id)?.stop();
+        this.loops.delete(a.id);
+      }
+    }
+    for (const [id, step] of this.steps)
+      if (!active.has(id)) {
+        step.voice?.stop();
+        this.steps.delete(id);
+      }
+    for (const [id, voice] of this.loops)
+      if (!active.has(id)) {
+        voice.stop();
+        this.loops.delete(id);
+      }
+  }
+  silence() {
+    this.lastWarning = undefined;
+    this.wasThreatened = false;
+    for (const s of this.steps.values()) s.voice?.stop();
+    for (const v of this.loops.values()) v.stop();
+    this.steps.clear();
+    this.loops.clear();
+  }
+}

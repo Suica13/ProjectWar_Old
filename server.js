@@ -1,0 +1,293 @@
+import { teamSpawn } from "./public/battle-map.js";
+import { normalizeLoadout } from "./public/catalog.js";
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import { WebSocketServer, WebSocket } from "ws";
+import { World, TUNING } from "./public/simulation.js";
+import { muzzlePosition } from "./public/skeleton.js";
+import { randomBot } from "./public/ai.js";
+const root = path.join(import.meta.dirname, "public");
+const data = JSON.parse(
+  fs.readFileSync(path.join(root, "assets/rgm79.json"), "utf8"),
+);
+export const server = http.createServer((req, res) => {
+  res.writeHead(200, {
+    "Content-Type": "application/json",
+    "Cache-Control": "no-store",
+  });
+  res.end(
+    JSON.stringify({
+      service: "ProjectWar Server",
+      websocket: "/ws",
+      rooms: rooms.size,
+    }),
+  );
+});
+const wss = new WebSocketServer({ server, path: "/ws", maxPayload: 4096 });
+let serial = 0;
+const rooms = new Map();
+const send = (ws, msg) => {
+  if (ws.readyState === WebSocket.OPEN && ws.bufferedAmount < 256000)
+    ws.send(JSON.stringify(msg));
+};
+function lobby(room) {
+  const message = {
+    type: "room",
+    name: room.name,
+    host: room.host,
+    playing: !!room.world,
+    players: [
+      ...[...room.clients].map((ws) => ({
+        id: ws.id,
+        name: ws.name,
+        ready: ws.ready,
+        team: ws.team,
+        loadout: ws.loadout,
+      })),
+      ...(room.bots || []),
+    ],
+  };
+  for (const ws of room.clients) send(ws, message);
+  for (const client of wss.clients) if (!client.room) roomList(client);
+}
+function returnRoom(room, destination = "room") {
+  room.world = null;
+  for (const ws of room.clients) {
+    ws.ready = false;
+    send(ws, { type: "returned", destination });
+  }
+  lobby(room);
+}
+function roomList(ws) {
+  send(ws, {
+    type: "rooms",
+    onlinePlayers: [...wss.clients].filter((c) => !c.probe).length,
+    rooms: [...rooms.values()].map((r) => ({
+      name: r.name,
+      players: r.clients.size,
+      bots: r.bots?.length || 0,
+      playing: !!r.world,
+    })),
+  });
+}
+function loadout(value) {
+  return normalizeLoadout(data, value);
+}
+function leave(ws) {
+  const room = ws.room;
+  if (!room) return;
+  room.clients.delete(ws);
+  room.world?.actors.delete(ws.id);
+  ws.room = null;
+  if (!room.clients.size) rooms.delete(room.name);
+  else {
+    if (room.host === ws.id) room.host = [...room.clients][0].id;
+    lobby(room);
+  }
+  for (const client of wss.clients) if (!client.room) roomList(client);
+}
+wss.on("connection", (ws) => {
+  if (wss.clients.size > 16) {
+    ws.close(1013, "Server full");
+    return;
+  }
+  ws.id = `pilot-${++serial}`;
+  ws.last = Date.now();
+  ws.ready = false;
+  send(ws, { type: "welcome", id: ws.id });
+  let count = 0,
+    windowStart = Date.now(),
+    chatAt = 0;
+  ws.on("message", (raw) => {
+    const now = Date.now();
+    if (now - windowStart >= 1000) {
+      count = 0;
+      windowStart = now;
+    }
+    if (++count > 100) {
+      ws.close(1008, "Rate exceeded");
+      return;
+    }
+    try {
+      const m = JSON.parse(raw);
+      if (m.type === "list_rooms") {
+        ws.probe = !!m.statusOnly;
+        roomList(ws);
+      } else if (m.type === "ping") send(ws, { type: "pong" });
+      else if (
+        m.type === "return_lobby" &&
+        ws.room?.world?.requestReturn(ws.room.host === ws.id)
+      ) {
+        returnRoom(ws.room, "lobby");
+      } else if (
+        m.type === "add_bot" &&
+        ws.room?.host === ws.id &&
+        !ws.room.world
+      ) {
+        const team = m.team === 0 ? 0 : 1;
+        const members = [...ws.room.clients, ...ws.room.bots];
+        if (
+          members.length < 10 &&
+          members.filter((p) => p.team === team).length < 5
+        ) {
+          ws.room.bots.push(randomBot(data, ++serial, team));
+          for (const c of ws.room.clients) c.ready = false;
+          lobby(ws.room);
+        }
+      } else if (
+        m.type === "remove_bot" &&
+        ws.room?.host === ws.id &&
+        !ws.room.world
+      ) {
+        ws.room.bots = ws.room.bots.filter((b) => b.id !== m.id);
+        for (const c of ws.room.clients) c.ready = false;
+        lobby(ws.room);
+      } else if (m.type === "loadout" && ws.room && !ws.room.world) {
+        ws.loadout = loadout(m.loadout);
+        ws.ready = false;
+        lobby(ws.room);
+      } else if (m.type === "join") {
+        if (ws.room) return;
+        const name = String(m.room || "ROOM-01").slice(0, 32);
+        let room = rooms.get(name);
+        if (m.create && room) {
+          send(ws, { type: "error", message: "房间名称已存在" });
+          return;
+        }
+        if (
+          room?.world ||
+          (room?.clients.size || 0) + (room?.bots.length || 0) >= 10
+        ) {
+          send(ws, { type: "error", message: "Room in battle or full" });
+          return;
+        }
+        if (!room) {
+          room = {
+            name,
+            host: ws.id,
+            clients: new Set(),
+            bots: [],
+            world: null,
+          };
+          rooms.set(name, room);
+        }
+        ws.name = String(m.name || ws.id).slice(0, 24);
+        ws.loadout = loadout(m.loadout);
+        const counts = [0, 1].map(
+          (team) =>
+            [...room.clients, ...room.bots].filter((p) => p.team === team)
+              .length,
+        );
+        ws.team = counts[0] <= counts[1] ? 0 : 1;
+        ws.room = room;
+        ws.ready = false;
+        room.clients.add(ws);
+        lobby(room);
+      } else if (m.type === "ready" && ws.room && !ws.room.world) {
+        if (ws.room.host !== ws.id) ws.ready = !ws.ready;
+        lobby(ws.room);
+      } else if (
+        m.type === "start" &&
+        ws.room?.host === ws.id &&
+        !ws.room.world
+      ) {
+        const room = ws.room;
+        if (![...room.clients].every((c) => c.id === room.host || c.ready)) {
+          send(ws, { type: "error", message: "All pilots must be ready" });
+          return;
+        }
+        const world = new World(data, false, data.battleMap);
+        room.world = world;
+        world.muzzle = (a, slot) =>
+          muzzlePosition(data, a, slot, world.time, TUNING.scale);
+        let n = 0;
+        for (const c of room.clients) {
+          const spawn = teamSpawn(data.battleMap, c.team, n++, [
+            ...world.actors.values(),
+          ]);
+          const a = world.add(c.id, false, spawn.x, spawn.y);
+          a.team = c.team;
+          world.equip(a, c.loadout);
+          a.angle = spawn.angle;
+          a.name = c.name;
+          world.awaitDeployment(a);
+        }
+        for (const bot of room.bots) {
+          const a = world.add(bot.id, true);
+          a.team = bot.team;
+          world.equip(a, bot.loadout);
+          a.name = bot.name;
+          world.awaitDeployment(a);
+          world.deploy(a.id, bot.loadout);
+        }
+        lobby(room);
+        for (const c of room.clients) send(c, { type: "started" });
+      } else if (m.type === "deploy" && ws.room?.world) {
+        const ok = ws.room.world.deploy(ws.id, m.loadout, m.spawnId);
+        send(ws, { type: "deployment", ok });
+      } else if (m.type === "input" && ws.room?.world) {
+        ws.room.world.input(ws.id, m);
+        ws.last = now;
+      } else if (m.type === "leave") leave(ws);
+      else if (m.type === "chat" && ws.room && now - chatAt > 400) {
+        chatAt = now;
+        const text = String(m.text || "")
+          .trim()
+          .slice(0, 180);
+        if (text)
+          for (const c of ws.room.clients)
+            send(c, { type: "chat", name: ws.name, text });
+      }
+    } catch {
+      ws.close(1007, "Invalid JSON");
+    }
+  });
+  ws.on("error", () => {});
+  ws.on("close", () => leave(ws));
+});
+let lastTick = performance.now(),
+  accumulator = 0;
+const timer = setInterval(() => {
+  const now = performance.now();
+  accumulator += Math.min(0.25, (now - lastTick) / 1000);
+  lastTick = now;
+  for (const ws of wss.clients)
+    if (Date.now() - ws.last > 500) ws.room?.world?.input(ws.id, {});
+  let advanced = false;
+  while (accumulator >= 1 / 60) {
+    for (const room of rooms.values()) room.world?.step(1 / 60);
+    accumulator -= 1 / 60;
+    advanced = true;
+  }
+  if (advanced)
+    for (const room of rooms.values())
+      if (room.world) {
+        if (room.world.match.ended && room.world.match.returnRemaining === 0) {
+          returnRoom(room);
+          continue;
+        }
+        const state = room.world.snapshot();
+        for (const ws of room.clients) send(ws, state);
+      }
+}, 1000 / 60);
+server.on("close", () => {
+  clearInterval(timer);
+  for (const ws of wss.clients) ws.terminate();
+  wss.close();
+});
+const config = JSON.parse(
+  fs.readFileSync(path.join(import.meta.dirname, "cfg.json"), "utf8"),
+);
+const port = Number(process.env.PORT ?? config.port),
+  host = process.env.HOST || "0.0.0.0";
+if (
+  !Number.isInteger(port) ||
+  port < 0 ||
+  port > 65535 ||
+  (!process.env.PORT && port === 0)
+)
+  throw Error("cfg.json 的 port 必须是 1–65535 的整数");
+server.listen(port, host, () =>
+  console.log(`ProjectWar V0.1 — http://${host}:${server.address().port}`),
+);

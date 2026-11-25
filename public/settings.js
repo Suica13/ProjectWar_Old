@@ -1,0 +1,25 @@
+const defaults = {
+  master: 1,
+  music: 0.25,
+  sfx: 1,
+  footsteps: 1,
+  propulsion: 1,
+  shadows: true,
+};
+export const settings = { ...defaults };
+try {
+  const saved = JSON.parse(localStorage.getItem("projectwar.settings"));
+  for (const key of Object.keys(defaults)) {
+    if (key === "shadows") settings[key] = saved?.[key] ?? defaults[key];
+    else if (Number.isFinite(saved?.[key]))
+      settings[key] = Math.max(0, Math.min(1, saved[key]));
+  }
+} catch {}
+export function volume(category) {
+  return settings.master * (settings[category] ?? settings.sfx);
+}
+export function saveSettings() {
+  try {
+    localStorage.setItem("projectwar.settings", JSON.stringify(settings));
+  } catch {}
+}

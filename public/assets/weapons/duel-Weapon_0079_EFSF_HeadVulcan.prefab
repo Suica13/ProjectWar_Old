@@ -1,0 +1,305 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &762012283044373957
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6423218399832576072}
+  m_Layer: 6
+  m_Name: Sprite
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6423218399832576072
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 762012283044373957}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7668065864730109163}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1498117387507220026
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2326261620310263917}
+  m_Layer: 6
+  m_Name: R
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2326261620310263917
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1498117387507220026}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.03, y: 0.005, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7754361215542984988}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3362552912297543687
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5785811636368058740}
+  m_Layer: 6
+  m_Name: L
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5785811636368058740
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3362552912297543687}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.03, y: 0.005, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7754361215542984988}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3933228581661044445
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7668065864730109163}
+  - component: {fileID: 8540519854024991874}
+  - component: {fileID: 5267016971699102196}
+  - component: {fileID: 6840337288968049513}
+  - component: {fileID: 8424290360843242908}
+  m_Layer: 6
+  m_Name: Weapon_0079_EFSF_HeadVulcan
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7668065864730109163
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3933228581661044445}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6423218399832576072}
+  - {fileID: 7754361215542984988}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8540519854024991874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3933228581661044445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b552e71d7cfce374a83822326dd090f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponInfo
+  aiUsage:
+    role: 0
+    meleeStyle: 0
+    selectionWeight: 1
+    minDistance: 0
+    maxDistance: 20
+  weaponID: Weapon_0079_EFSF_HeadVulcan
+  weaponNameKey: Core.Weapon.0079_EFSF_HeadVulcan.Name
+  weaponIcon: {fileID: 21300000, guid: c16bbc075c9cc32409c16e801575aa6a, type: 3}
+  weaponFireMode: {fileID: 5267016971699102196}
+  weaponReloadMode: {fileID: 6840337288968049513}
+  weaponBullet: {fileID: 8424290360843242908}
+  weaponAction: {fileID: 0}
+  allowUseWhileMainWeaponBusy: 1
+  allowUseDuringHardStun: 0
+  overrideOtherWeaponFireOnUse: 0
+  preventWeaponOverrideInterruption: 0
+--- !u!114 &5267016971699102196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3933228581661044445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ffae21d6eafe04f97e03742d98abec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponFire_FullAuto
+  weaponSpriteRoot: {fileID: 6423218399832576072}
+  switchInActionTime: 0.5
+  startActionTime: 0.15
+  endActionTime: 0.15
+  actionSpeedModifiers:
+    startMoveSpeedMultiplier: 1
+    startRotateSpeedMultiplier: 1
+    fireMoveSpeedMultiplier: 1
+    fireRotateSpeedMultiplier: 1
+    endMoveSpeedMultiplier: 1
+    endRotateSpeedMultiplier: 1
+  firePoints:
+  - {fileID: 5785811636368058740}
+  - {fileID: 2326261620310263917}
+  fireFromAllPoints: 0
+  switchInAnimation: {fileID: 0}
+  startAnimation: {fileID: 0}
+  fireAnimation: {fileID: 0}
+  endAnimation: {fileID: 0}
+  animationBlendTime: 0.05
+  switchInActionSound: {fileID: 8300000, guid: 9e8a22704f272f64ea7d82e7b9787b7f, type: 3}
+  startActionSound: {fileID: 0}
+  endActionSound: {fileID: 0}
+  switchInActionSoundVolume: 0.1
+  startActionSoundVolume: 0.1
+  endActionSoundVolume: 0.1
+  hitFeedbackStrength: 0.5
+  muzzleCorrectionAngle: 5
+  crosshairPrefab: {fileID: 5844692855568115989, guid: 5d0aa2335ebc7d84fbfa3da4a7c052da, type: 3}
+  lockAimRadius: 0.5
+  fireSound: {fileID: 8300000, guid: d3de72d8899bf0e4580f7bde4d41af67, type: 3}
+  fireSoundVolume: 0.075
+  emptyFireSound: {fileID: 8300000, guid: 70f22c960da62894ba1d075bf805b1f7, type: 3}
+  emptyFireSoundVolume: 0.15
+  firePoint: {fileID: 7754361215542984988}
+  fireEffectPrefab: {fileID: 6303200581062306810, guid: 15d12fb02d43a854785f3eb8ff846125, type: 3}
+  fireEffectOffset: {x: 0, y: -0.175}
+  fireEffectSkipSound: 0
+  fireEffectAdditionalScale: {x: 0.35, y: 0.35}
+  fireInterval: 0.075
+  spreadAngle: 5
+  postFireActionInterval: 0
+--- !u!114 &6840337288968049513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3933228581661044445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e00f19d2880112a40ab6aa51df57e6f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponReload_Magazine
+  continueReloadWhenWeaponDeselected: 1
+  reloadImmediatelyAfterEmptyFire: 1
+  weaponIconPrefab: {fileID: 4191292056550182671, guid: 113cb43ba3b0ba946ad9cd2eebc27610, type: 3}
+  reloadTime: 1.5
+  reloadStartSound: {fileID: 8300000, guid: e133efc9be4effc44acdb0e3b834f371, type: 3}
+  reloadEndSound: {fileID: 8300000, guid: b7f7ccfebcdd6194887791feb0c46099, type: 3}
+  reloadStartSoundVolume: 0.05
+  reloadEndSoundVolume: 0.05
+  reloadAnimation: {fileID: 0}
+  animationBlendTime: 0.05
+  fixedReload: 0
+  autoReloadWhenEmpty: 1
+  spareMagazines: 3
+  magazineCapacity: 50
+  currentSpareMagazines: 0
+  currentMagazineAmmo: 0
+--- !u!114 &8424290360843242908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3933228581661044445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f653a90661d77a7419390c0489f58455, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponBullet_MG
+  endOfLifeMod: {fileID: 0}
+  beamDamage: 0
+  shellDamage: 65
+  cqbDamage: 0
+  dpDamage: 25
+  partBreakMultiplierPercent: 100
+  hitEffectSkipSound: 0
+  hitEffectAdditionalScale: {x: 1, y: 1}
+  hitFeedbackStrength: 0.1
+  canHitEnemyMissiles: 1
+  bulletPrefab: {fileID: 5561617502127227664, guid: d9586aeabac0fff4c8f2869e4c20748a, type: 3}
+  bulletSpeed: 6
+  bulletLifetime: 0.75
+  penetrationCount: 1
+  penetrationDamageReductionPercent: 0
+  predictLockedTarget: 1
+  showPredictPointMarker: 0
+--- !u!1 &9214987558939053167
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7754361215542984988}
+  m_Layer: 6
+  m_Name: FirePointRoot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7754361215542984988
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9214987558939053167}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5785811636368058740}
+  - {fileID: 2326261620310263917}
+  m_Father: {fileID: 7668065864730109163}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

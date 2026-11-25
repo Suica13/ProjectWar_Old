@@ -1,0 +1,226 @@
+﻿import { assetUrl } from "./assets.js";
+export function circleHitsMap(map, x, y, radius = 32) {
+  return !!map?.obstacles.some((o) => {
+    if (o.hp === 0) return false;
+    const c = Math.cos(o.angle),
+      s = Math.sin(o.angle),
+      dx = x - o.x,
+      dy = y - o.y,
+      lx = dx * c + dy * s,
+      ly = -dx * s + dy * c;
+    const nx = Math.max(-o.width / 2, Math.min(o.width / 2, lx)),
+      ny = Math.max(-o.height / 2, Math.min(o.height / 2, ly));
+    return Math.hypot(lx - nx, ly - ny) < radius;
+  });
+}
+export function resolveMapCollision(map, actor, radius = 32) {
+  if (!map) return;
+  for (let pass = 0; pass < 3; pass++)
+    for (const o of map.obstacles) {
+      if (o.hp === 0) continue;
+      const c = Math.cos(o.angle),
+        s = Math.sin(o.angle),
+        dx = actor.x - o.x,
+        dy = actor.y - o.y;
+      let x = dx * c + dy * s,
+        y = -dx * s + dy * c;
+      const hx = o.width / 2,
+        hy = o.height / 2,
+        nx = Math.max(-hx, Math.min(hx, x)),
+        ny = Math.max(-hy, Math.min(hy, y));
+      const d = Math.hypot(x - nx, y - ny);
+      if (d >= radius) continue;
+      if (d > 0) {
+        x = nx + ((x - nx) * radius) / d;
+        y = ny + ((y - ny) * radius) / d;
+      } else if (hx - Math.abs(x) < hy - Math.abs(y))
+        x = (x >= 0 ? 1 : -1) * (hx + radius);
+      else y = (y >= 0 ? 1 : -1) * (hy + radius);
+      actor.x = o.x + x * c - y * s;
+      actor.y = o.y + x * s + y * c;
+    }
+  actor.x = Math.max(radius, Math.min(map.width - radius, actor.x));
+  actor.y = Math.max(radius, Math.min(map.height - radius, actor.y));
+}
+export function mapRayHit(map, x, y, endX, endY) {
+  return mapRayContact(map, x, y, endX, endY).t;
+}
+export function mapRayContact(map, x, y, endX, endY) {
+  let nearest = Infinity;
+  let obstacle = null;
+  for (const o of map?.obstacles || []) {
+    if (o.hp === 0) continue;
+    const c = Math.cos(o.angle),
+      s = Math.sin(o.angle),
+      dx = x - o.x,
+      dy = y - o.y,
+      px = dx * c + dy * s,
+      py = -dx * s + dy * c,
+      vx = (endX - x) * c + (endY - y) * s,
+      vy = -(endX - x) * s + (endY - y) * c;
+    let low = 0,
+      high = 1;
+    for (const [p, v, h] of [
+      [px, vx, o.width / 2],
+      [py, vy, o.height / 2],
+    ]) {
+      if (Math.abs(v) < 1e-9) {
+        if (Math.abs(p) > h) {
+          high = -1;
+          break;
+        }
+      } else {
+        let a = (-h - p) / v,
+          b = (h - p) / v;
+        if (a > b) [a, b] = [b, a];
+        low = Math.max(low, a);
+        high = Math.min(high, b);
+      }
+    }
+    if (low <= high && low >= 0 && low <= 1 && low < nearest) {
+      nearest = low;
+      obstacle = o;
+    }
+  }
+  return { t: nearest, obstacle };
+}
+export function nearestBuildingPoint(o, x, y) {
+  const c = Math.cos(o.angle),
+    s = Math.sin(o.angle),
+    dx = x - o.x,
+    dy = y - o.y;
+  const lx = Math.max(-o.width / 2, Math.min(o.width / 2, dx * c + dy * s));
+  const ly = Math.max(-o.height / 2, Math.min(o.height / 2, -dx * s + dy * c));
+  return { x: o.x + lx * c - ly * s, y: o.y + lx * s + ly * c };
+}
+export function teamSpawn(map, team, index = 0, occupied = []) {
+  const origin = map.spawns[team];
+  for (let radius = 100; radius <= 300; radius += 50)
+    for (let i = 0; i < 16; i++) {
+      const angle = ((index + i) * Math.PI) / 8,
+        x = origin.x + Math.cos(angle) * radius,
+        y = origin.y + Math.sin(angle) * radius;
+      if (
+        x > 40 &&
+        x < map.width - 40 &&
+        y > 40 &&
+        y < map.height - 40 &&
+        !circleHitsMap(map, x, y, 40) &&
+        !occupied.some((a) => a.hp > 0 && Math.hypot(a.x - x, a.y - y) < 70)
+      )
+        return { x, y, angle: origin.angle };
+    }
+  throw Error("No clear team spawn " + team);
+}
+export async function loadBattleMap(map) {
+  const files = new Set([
+      ...map.tilesets.map((t) => t.file),
+      ...map.sprites.map((s) => s.file),
+    ]),
+    images = {};
+  await Promise.all(
+    [...files].map(async (file) => {
+      const image = new Image();
+      image.src = assetUrl(file);
+      await image.decode();
+      images[file] = image;
+    }),
+  );
+  const canvas = document.createElement("canvas");
+  canvas.width = map.width;
+  canvas.height = map.height;
+  const ctx = canvas.getContext("2d");
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = "#36383b";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  for (const layer of map.layers)
+    for (let index = 0; index < layer.tiles.length; index++) {
+      const raw = layer.tiles[index] >>> 0,
+        gid = raw & 0x1fffffff;
+      if (!gid) continue;
+      const ts = [...map.tilesets].reverse().find((t) => t.firstgid <= gid),
+        n = gid - ts.firstgid,
+        x = (index % map.columns) * map.tileWidth,
+        y = Math.floor(index / map.columns) * map.tileHeight;
+      ctx.save();
+      ctx.translate(x + map.tileWidth / 2, y + map.tileHeight / 2);
+      if (raw & 0x20000000) ctx.transform(0, 1, 1, 0, 0, 0);
+      ctx.scale(raw & 0x80000000 ? -1 : 1, raw & 0x40000000 ? -1 : 1);
+      ctx.drawImage(
+        images[ts.file],
+        (n % ts.columns) * ts.tileWidth,
+        Math.floor(n / ts.columns) * ts.tileHeight,
+        ts.tileWidth,
+        ts.tileHeight,
+        -map.tileWidth / 2,
+        -map.tileHeight / 2,
+        map.tileWidth,
+        map.tileHeight,
+      );
+      ctx.restore();
+    }
+  const terrain = document.createElement("canvas");
+  terrain.width = canvas.width;
+  terrain.height = canvas.height;
+  terrain.getContext("2d").drawImage(canvas, 0, 0);
+  canvas.terrain = terrain;
+  canvas.spriteImages = images;
+  paintBuildings(ctx, map, images, []);
+  return canvas;
+}
+function paintBuildings(ctx, map, images, destroyed) {
+  for (const sprite of map.sprites) {
+    if (destroyed.includes(sprite.buildingId)) continue;
+    ctx.save();
+    ctx.translate(sprite.x, sprite.y);
+    ctx.rotate(sprite.angle);
+    ctx.drawImage(
+      images[sprite.file],
+      -sprite.width * sprite.pivotX,
+      -sprite.height * sprite.pivotY,
+      sprite.width,
+      sprite.height,
+    );
+    ctx.restore();
+  }
+}
+export function drawBattleMap(ctx, map, canvas, buildings = []) {
+  const destroyed = buildings.filter((b) => b.hp === 0).map((b) => b.id),
+    key = destroyed.join(",");
+  if (canvas.terrain && canvas.destroyedKey !== key) {
+    const paint = canvas.getContext("2d");
+    paint.drawImage(canvas.terrain, 0, 0);
+    paintBuildings(paint, map, canvas.spriteImages, destroyed);
+    canvas.destroyedKey = key;
+    for (const o of map.obstacles.filter((o) => destroyed.includes(o.id))) {
+      paint.save();
+      paint.translate(o.x, o.y);
+      paint.rotate(o.angle);
+      paint.fillStyle = "#181b1cc0";
+      paint.fillRect(-o.width / 2, -o.height / 2, o.width, o.height);
+      paint.fillStyle = "#626464";
+      for (let i = 0; i < 12; i++)
+        paint.fillRect(
+          Math.sin(i * 13) * o.width * 0.42,
+          Math.cos(i * 7) * o.height * 0.42,
+          12 + (i % 4) * 5,
+          8 + (i % 3) * 4,
+        );
+      paint.restore();
+    }
+  }
+  ctx.drawImage(canvas, 0, 0);
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = "#bd585b";
+  ctx.strokeRect(2, 2, map.width - 4, map.height - 4);
+  map.spawns.forEach((spawn, team) => {
+    ctx.strokeStyle = team ? "#eb686e" : "#62c8ff";
+    ctx.fillStyle = team ? "#eb686e" : "#62c8ff";
+    ctx.beginPath();
+    ctx.arc(spawn.x, spawn.y, 110, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.font = "bold 18px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(team ? "B" : "A", spawn.x, spawn.y - 125);
+  });
+}

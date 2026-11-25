@@ -1,0 +1,55 @@
+﻿# ProjectWar
+
+JavaScript + WebSocket 俯视角对战游戏。1920×1080 基准，固定摄像机，16:9 自动缩放。当前机体：吉姆、扎古ⅡF、陆战型吉姆、大魔、试作型高达、格鲁古古。
+
+## 启动与构建
+
+已打包客户端为根目录 `client.html`，或 `build/ProjectWar-Client/client.html`，双击即可用 Edge / Chrome 打开，无需 CMD。首次进入须填写玩家 ID，之后保存在本机浏览器。
+
+服务端为 `build/ProjectWar-Server-13450/ProjectWar-Server.exe`，通过窗口启动、停止和修改端口。复制服务端时保留完整目录。默认端口 **13450**，配置为 `cfg.json`；客户端预设服务器配置在 `public/config.json`，界面只显示预设名称及状态。
+
+源码仓库包含运行所需资源，不需要来源项目才能构建。生成文件和 Node 运行时不提交：
+
+```powershell
+npm.cmd ci
+npm.cmd test
+node tools/package-windows.mjs ProjectWar-Server-13450
+```
+
+仅生成独立 HTML：`npm.cmd run package:client`。开发服务：`npm.cmd run client`（客户端 4174），`npm.cmd start`（联机 13450）。
+
+## 对战与操作
+
+开始游戏后选择离线或多人房间。最多 5v5，房主可向两边添加 AI；其他玩家全部准备后房主开始。进入部署面板，选择机体、套件及友方基地或已占据点，再确认出击。格纳库选择客制化目标，切换套件自动保存。
+
+- WASD：四向移动；鼠标：瞄准；左键：主武器开火；右键：锁定，射击朝向预判点。
+- 1 / 2：格斗 / 套件射击武器；Q：固定副武器；E：冲撞；R：换弹。
+- Shift：推进；Space：防御，可与推进同时使用；滚轮：视野缩放；Enter：聊天。
+- 阵亡后等待 10 秒可重新部署。自己的爆炸播放完再等 1 秒转为队友视角，左键切换存活队友；重新部署按钮闪烁。
+
+单位头顶显示队伍色 ID、耐久条，血条左侧是保留原色的属性图标，自机不显示。硬直或死亡立即停止移动并封锁输入。硬直、倒地采用战斗行动 2 MOD 的特效和音效。
+
+## 数值与规则
+
+- 耐久为 Greed 原值 75%，盾牌耐久为原值两倍；其余基础属性及 EN 沿用 Greed。
+- 格斗伤害为原值两倍；机枪伤害为原值 125%，DP 为原值 150%；其他武器 DP 为原值 125%。实际伤害仍经过攻击加成和防御计算。
+- 光束步枪 / 光束喷枪发射间隔 0.75 秒，每发过热 30%。光束冷却速度 7.5%/秒，过热恢复 10%/秒。
+- EN 不自动恢复；弹匣武器换弹扣原攻击 EN 的三倍；过热武器逐发扣 EN。火神炮无限弹量，16 发一轮。
+- 火箭筒 5 发、90mm 机枪 30 发、100mm/120mm 机枪 25 发、导弹发射器 3 发。火箭筒及 180mm 加农炮间隔 1 秒。
+- 大魔胸炮单发过热 80%，冷却 5 秒，弹丸寿命 0.5 秒。
+- 双方初始战力 5000，时限 10 分钟，击毁扣对方 250 战力。复活 3 秒无敌，开火立即失效。
+- 比赛结束先演出 3 秒，再显示积分榜；30 秒后返回房间，房主可提前带领所有人返回大厅。
+
+AI 随机使用吉姆、扎古ⅡF、陆战型吉姆、大魔及其套件。具有远程、均衡、格斗偏好，按不同节奏走位与开火；回避有反应延迟、概率和冷却，EN 耗尽主动接近格斗。锁定警告至少间隔 4 秒。
+
+## 资源与验证
+
+模型、骨架、动画、地图和视听素材来源于 ProjectGreed、ProjectDuel 与战斗行动 2 MOD。`public/assets/import-manifest.json` 保存导入来源和 SHA-256。重新导入需本机来源目录：
+
+```powershell
+node tools/import-rgm79.mjs F:/ProjectGreed F:/unity3D/UnityProject/ProjectDuel
+```
+
+硬直素材默认从 `E:/RustedWarfare_Reunion/mods/GundamWars_BattleOperation2_V5` 读取，可通过 `BATTLE_OPERATION_MOD` 覆盖。普通构建无需重新导入。
+
+`npm.cmd test` 覆盖战斗模拟、资源、动画、AI、部署和真实 WebSocket。浏览器专项检查：`tests/identity-spectator-browser.mjs`、`tests/results-browser.mjs`、`tests/lobby-browser.mjs`。这些脚本使用本机 Edge 和打包后的 `client.html`；截图保存至不提交的 `tmp/verification/`。尚未验证公网高延迟或满房长时间负载。

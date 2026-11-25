@@ -1,0 +1,1492 @@
+import {
+  teamSpawn,
+  resolveMapCollision,
+  mapRayHit,
+  mapRayContact,
+  nearestBuildingPoint,
+} from "./battle-map.js";
+import { unitData, kitSlot, normalizeLoadout } from "./catalog.js";
+import { movementDirection, locomotionKey } from "./animation-state.js";
+import { botInput } from "./ai.js";
+// Real-time adaptations live here; imported source data remains unmodified.
+export const TUNING = Object.freeze({
+  world: 3200,
+  radius: 32,
+  scale: 2.6,
+  speedScale: 240,
+  boostDrain: 190,
+  energyRegen: 0,
+  lockRange: 1100,
+  respawn: 10,
+});
+export const WEAPON_TUNING = [
+  { magazine: 0, reload: 0, interval: 0.75, windup: 0, range: 140, speed: 0 },
+  {
+    magazine: 8,
+    reload: 2.2,
+    interval: 0.5,
+    windup: 0.25,
+    range: 1000,
+    speed: 1500,
+  },
+  {
+    magazine: 60,
+    reload: 2.8,
+    interval: 0.1,
+    windup: 0,
+    range: 750,
+    speed: 1800,
+  },
+];
+export const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+export function cleanInput(v = {}) {
+  return {
+    x: clamp(Number(v.x) || 0, -1, 1),
+    y: clamp(Number(v.y) || 0, -1, 1),
+    aim: Number.isFinite(v.aim) ? wrap(v.aim) : -Math.PI / 2,
+    fire: v.fire === true,
+    boost: v.boost === true,
+    guard: v.guard === true,
+    reload: v.reload === true,
+    secondary: v.secondary === true,
+    skill: v.skill === true,
+    slot: Number.isInteger(v.slot)
+      ? [0, 1, 3, 4].includes(v.slot)
+        ? v.slot
+        : 1
+      : 1,
+    lock: typeof v.lock === "string" ? v.lock.slice(0, 40) : null,
+  };
+}
+// Fixed screen axes, independent of aim and lock. Diagonals retain the same speed.
+export function weaponTuning(data, slot) {
+  return data.weapons[slot].tuning || WEAPON_TUNING[slot];
+}
+export function movementVelocity(unit, actor, input) {
+  if (actor.stun) return { x: 0, y: 0 };
+  const length = Math.max(1, Math.hypot(input.x, input.y));
+  let speed;
+  if (unit.mobility || (unit.duel && unit.balanceSource !== "ProjectGreed")) {
+    const d = unit.mobility || unit.duel,
+      direction = movementDirection({
+        ...actor,
+        moveAngle: Math.atan2(input.y, input.x),
+      });
+    const prefix = actor.boosting ? "boost" : "move";
+    const modifier =
+      d[
+        prefix +
+          (direction === "Front"
+            ? "Front"
+            : direction === "Back"
+              ? "Back"
+              : "Side") +
+          "SpeedModifier"
+      ];
+    speed = actor.boosting ? d.boostSpeed : d.moveSpeed;
+    if (actor.boosting && actor.boostAge != null) {
+      const age = actor.boostAge,
+        a = d.boostStartForceAccelerationTime,
+        h = d.boostStartForceHoldTime,
+        z = d.boostStartForceDecelerationTime;
+      const amount =
+        age < a
+          ? age / a
+          : age < a + h
+            ? 1
+            : z > 0
+              ? Math.max(0, 1 - (age - a - h) / z)
+              : 0;
+      speed += (d.boostStartForceSpeed - d.boostSpeed) * amount;
+    }
+    if (actor.shield > 0)
+      speed =
+        speed *
+          (d.shield[
+            actor.boosting
+              ? "shieldBoostSpeedPerBuff"
+              : "shieldMoveSpeedPerBuff"
+          ] ?? 1) +
+        (d.shield[
+          actor.boosting
+            ? "shieldBoostSpeedFixedBuff"
+            : "shieldMoveSpeedFixedBuff"
+        ] || 0);
+    speed *=
+      d.worldScale * modifier * (actor.guarding && !actor.boosting ? 0.65 : 1);
+  } else
+    speed =
+      (actor.boosting
+        ? unit.sourceStats.boostSpeed
+        : unit.sourceStats.walkSpeed) *
+      TUNING.speedScale *
+      (actor.guarding && !actor.boosting ? 0.65 : 1);
+  return { x: (input.x / length) * speed, y: (input.y / length) * speed };
+}
+export class World {
+  constructor(data, bots = true, map = null) {
+    this.map = map ? structuredClone(map) : null;
+    this.width = map?.width || TUNING.world;
+    this.height = map?.height || TUNING.world;
+    this.data = data;
+    this.time = 0;
+    this.match = { remaining: 600, gauge: [5000, 5000], ended: false };
+    this.actors = new Map();
+    this.projectiles = [];
+    this.events = [];
+    this.serial = 0;
+    this.points = (map?.points || []).map((p) => ({
+      ...p,
+      owner: null,
+      progress: 0,
+      capturing: null,
+    }));
+    this.killFeed = [];
+    if (bots)
+      for (let i = 0; i < 3; i++)
+        this.add(
+          `drone-${i + 1}`,
+          true,
+          map ? null : 1300 + i * 300,
+          map ? null : 1300,
+        );
+  }
+  add(id, bot = false, x = null, y = null, unitId = "RGM_79") {
+    const spawn = this.map
+      ? teamSpawn(this.map, bot ? 1 : 0, this.actors.size, [
+          ...this.actors.values(),
+        ])
+      : { x: 1600, y: 1750 };
+    x ??= spawn.x;
+    y ??= spawn.y;
+    const data = unitData(this.data, unitId);
+    const u = data.unit;
+    const a = {
+      id,
+      unitId,
+      bot,
+      team: bot ? 1 : 0,
+      heat: 0,
+      boostHeld: false,
+      boostCooldown: 0,
+      dp: 0,
+      dpLast: -10,
+      stun: null,
+      disabledMotion: null,
+      stunUntil: 0,
+      dpProtection: 0,
+      switchUntil: 0,
+      switchStart: 0,
+      vx: 0,
+      vy: 0,
+      x,
+      y,
+      spawnX: x,
+      spawnY: y,
+      angle: spawn.angle ?? -Math.PI / 2,
+      hp: u.stats.hp,
+      shield: u.shield.hp,
+      en: u.stats.en,
+      slot: 1,
+      ammo: data.weapons.map((w, slot) => weaponTuning(data, slot).magazine),
+      spareMagazines: data.weapons[2].duel?.spareMagazines ?? 3,
+      weaponHeat: data.weapons.map(() => 0),
+      weaponHeatLocked: data.weapons.map(() => false),
+      weaponCooling: data.weapons[1].duel?.coolingCapacity ?? 100,
+      weaponOverheated: false,
+      boostAge: 0,
+      elevation: 32,
+      moveVX: 0,
+      moveVY: 0,
+      comboIndex: -1,
+      lastMeleeEnd: -10,
+      lastShot: data.weapons.map(() => -10),
+      kit: data.unit.weaponKits[0].id,
+      primarySlot: 1,
+      secondaryEnabled: !data.weapons[2].disabled,
+      cooldown: 0,
+      weaponReady: data.weapons.map(() => 0),
+      reload: 0,
+      reloadPending: false,
+      reloadSlot: null,
+      secondaryHeld: false,
+      secondaryPending: false,
+      secondaryNext: 0,
+      secondaryReady: 0,
+      secondaryRemaining: 0,
+      lock: null,
+      moving: false,
+      walkStart: 0,
+      walkSpeed: 0,
+      moveAngle: -Math.PI / 2,
+      boosting: false,
+      guarding: false,
+      overheated: false,
+      dead: 0,
+      kills: 0,
+      score: 0,
+      spawnProtectedUntil: 0,
+      deaths: 0,
+      damageDealt: 0,
+      clip: "Common_Idle",
+      clipStart: 0,
+      animationEnd: 0,
+      clipOnce: false,
+      attack: null,
+      input: cleanInput(),
+      aiTimer: 1.5 + this.actors.size,
+    };
+    this.actors.set(id, a);
+    return a;
+  }
+  awaitDeployment(a) {
+    a.hp = 0;
+    a.dead = 0;
+    a.awaitingSortie = true;
+    a.attack = null;
+    a.boosting = a.moving = false;
+  }
+  deploy(id, loadout, spawnId = "base") {
+    const a = this.actors.get(id);
+    if (!a || a.hp > 0 || a.dead > 0 || this.match.ended) return false;
+    const point = this.points.find((p) => p.id === spawnId);
+    if (spawnId !== "base" && (!point || point.owner !== a.team)) return false;
+    const map = point
+      ? {
+          ...this.map,
+          spawns: this.map.spawns.map((s, t) =>
+            t === a.team ? { ...point, angle: s.angle } : s,
+          ),
+        }
+      : this.map;
+    let spawn;
+    try {
+      spawn = teamSpawn(map, a.team, this.actors.size, [
+        ...this.actors.values(),
+      ]);
+    } catch {
+      return false;
+    }
+    const stats = {
+      kills: a.kills,
+      score: a.score,
+      deaths: a.deaths,
+      damageDealt: a.damageDealt,
+      name: a.name,
+    };
+    this.equip(a, loadout);
+    Object.assign(a, stats, spawn, {
+      spawnX: spawn.x,
+      spawnY: spawn.y,
+      awaitingSortie: false,
+      spawnProtectedUntil: this.time + 3,
+    });
+    return true;
+  }
+  equip(a, value) {
+    const config = normalizeLoadout(this.data, value);
+    const team = a.team;
+    const fresh = this.add(a.id, a.bot, a.spawnX, a.spawnY, config.unit);
+    const data = unitData(this.data, config.unit);
+    Object.assign(a, fresh, {
+      team,
+      kit: config.kit,
+      primarySlot: kitSlot(data, config.kit),
+      secondaryEnabled: config.secondary,
+    });
+    a.slot = a.primarySlot;
+    a.input.slot = a.slot;
+    this.actors.set(a.id, a);
+    return a;
+  }
+  input(id, value) {
+    const a = this.actors.get(id);
+    if (a && a.hp > 0 && !a.stun) {
+      const data = unitData(this.data, a);
+      const next = cleanInput(value);
+      if (next.slot > 0) next.slot = a.primarySlot || 1;
+      if (
+        next.fire &&
+        !a.input.fire &&
+        a.hp > 0 &&
+        next.slot > 0 &&
+        (a.en < (data.weapons[next.slot].energyCost || 0) ||
+          (!data.weapons[next.slot].infiniteAmmo && a.ammo[next.slot] === 0))
+      )
+        this.event("dryFire", { actor: a.id, x: a.x, y: a.y });
+      if (next.skill && !a.input.skill) a.skillPending = true;
+      if (next.secondary && !a.input.secondary) a.secondaryPending = true;
+      if (next.slot !== 0 || next.guard) a.meleeBuffered = false;
+      if (
+        next.fire &&
+        !a.input.fire &&
+        data.weapons[0].combos.length > 1 &&
+        a.attack?.slot === 0 &&
+        !a.attack.skill &&
+        a.attack.comboIndex < data.weapons[0].combos.length - 1 &&
+        this.time - a.clipStart >= (a.attack.hitStart ?? 0.2)
+      )
+        a.meleeBuffered = true;
+      a.input = next;
+      if (a.input.reload) a.reloadPending = true;
+    }
+  }
+  event(type, extra) {
+    this.events.push({ id: ++this.serial, type, t: this.time, ...extra });
+  }
+  enemy(a, b) {
+    return a.id !== b.id && a.team !== b.team;
+  }
+  clip(a, clip) {
+    if (a.clip !== clip) {
+      a.clip = clip;
+      a.clipStart = this.time;
+      a.clipOnce = false;
+      a.animationEnd = 0;
+    }
+  }
+  damage(target, owner, weapon, angle, contact = null) {
+    if (target.hp <= 0 || this.time < (target.spawnProtectedUntil || 0)) return;
+    const attackerData = unitData(this.data, owner);
+    const data = unitData(this.data, target);
+    let damage = 0;
+    const bonus =
+      attackerData.unit.attackBonuses[
+        weapon.type === "melee" ? "melee" : "shooting"
+      ] || 0;
+    const frontal =
+      Math.abs(wrap(angle + Math.PI - target.angle)) < Math.PI * 0.42;
+    const shield = target.guarding && target.shield > 0 && frontal;
+    const defenses = shield ? data.unit.shield.defenses : data.unit.defenses;
+    const stats =
+      data.unit.balanceSource === "ProjectGreed" ? null : data.unit.duel;
+    for (const [kind, amount] of Object.entries(weapon.damageComponents)) {
+      const defense = defenses[kind === "meleeBeam" ? "beam" : kind] || {};
+      const melee = kind === "melee";
+      let attack = 1 + bonus / 100;
+      if (stats)
+        attack =
+          weapon.type === "melee"
+            ? melee
+              ? stats.cqbAtkPower / 100
+              : 1
+            : melee
+              ? stats.cqbAtkPower / 100
+              : (((kind === "shell"
+                  ? stats.shellAtkPower
+                  : stats.beamAtkPower) /
+                  100) *
+                  stats.shootAtkPower) /
+                100;
+      const typeDefense = stats
+        ? shield
+          ? stats.shield[melee ? "shieldCQBDefPower" : "shieldShootDefPower"]
+          : stats[melee ? "cqbDefPower" : "shootDefPower"]
+        : 0;
+      const finalDefense =
+        stats && target.guarding && !shield
+          ? stats[
+              melee
+                ? "defenseModeCqbFinalDefPower"
+                : "defenseModeShootFinalDefPower"
+            ]
+          : 0;
+      damage +=
+        Math.max(
+          0,
+          amount *
+            attack *
+            (1 - (melee && stats ? 0 : defense.percent || 0) / 100) -
+            (defense.flat || 0),
+        ) *
+        (1 - (typeDefense || 0) / 100) *
+        (1 - (finalDefense || 0) / 100);
+    }
+    damage = Math.round(damage);
+    if (owner) owner.damageDealt += Math.min(target.hp, damage);
+    if (shield) {
+      const absorbed = Math.min(target.shield, damage);
+      target.shield -= absorbed;
+      damage -= absorbed;
+    }
+    target.hp = Math.max(0, target.hp - damage);
+    this.event(shield ? "block" : "hit", {
+      x: contact?.x ?? target.x,
+      y: contact?.y ?? target.y,
+      angle,
+      effect: weapon.hitEffect,
+      target: target.id,
+      owner: owner?.id,
+      damage,
+    });
+    if (
+      target.hp > 0 &&
+      !shield &&
+      target.stun !== "down" &&
+      this.time >= target.dpProtection
+    ) {
+      const defense = data.unit.defenses.dp || {};
+      const dp = Math.max(
+        0,
+        (weapon.nativePayload?.DpDamage || 0) *
+          (stats && weapon.type !== "melee" ? stats.shootAtkPower / 100 : 1) *
+          (1 - (defense.percent || 0) / 100) -
+          (defense.flat || 0),
+      );
+      const before = target.dp;
+      const d = data.unit.duel,
+        max = d?.dpMax ?? 1000,
+        threshold = max * (d?.dazeThresholdRate ?? 0.75);
+      target.dp = Math.min(
+        max,
+        target.dp +
+          dp *
+            (target.guarding && stats
+              ? 1 - stats.defenseModeDpFinalDefPower / 100
+              : 1),
+      );
+      target.dpLast = this.time;
+      if (target.dp >= max || (before < threshold && target.dp >= threshold)) {
+        this.freezeMotion(target);
+        target.stun = target.dp >= max ? "down" : "daze";
+        this.event("stun", {
+          actor: target.id,
+          unitId: target.unitId,
+          x: target.x,
+          y: target.y,
+          effect: target.stun === "down" ? "Stagger_1" : "Daze_1",
+        });
+        target.stunUntil =
+          this.time +
+          (target.stun === "down"
+            ? (d?.staggerDuration ?? 2)
+            : (d?.dazeDuration ?? 1));
+        target.attack = null;
+        target.meleeBuffered = false;
+        target.reload = 0;
+        target.switchUntil = 0;
+        target.guarding = false;
+        this.clip(
+          target,
+          target.stun === "down" ? "Common_Stagger" : "Common_Daze",
+        );
+        target.clipOnce = true;
+      }
+    }
+    if (target.hp === 0) {
+      this.freezeMotion(target);
+      this.match.gauge[target.team] = Math.max(
+        0,
+        this.match.gauge[target.team] - 250,
+      );
+      target.dead = TUNING.respawn;
+      target.deaths++;
+      target.awaitingSortie = true;
+      this.killFeed.push({
+        id: ++this.serial,
+        t: this.time,
+        killer: owner?.name || owner?.id || "—",
+        team: owner?.team,
+        victim: target.name || target.id,
+        victimTeam: target.team,
+        icon: weapon.icon,
+      });
+      this.killFeed = this.killFeed.slice(-8);
+      target.attack = null;
+      target.meleeBuffered = false;
+      target.lock = null;
+      target.reload = 0;
+      target.guarding = false;
+      this.clip(target, "Common_Dead");
+      if (owner) {
+        owner.kills++;
+        owner.score = (owner.score || 0) + 250;
+        this.event("kill", {
+          actor: owner.id,
+          victim: target.id,
+          points: 250,
+          x: owner.x,
+          y: owner.y,
+        });
+      }
+      target.moving = false;
+      this.event("destroy", {
+        unitId: target.unitId,
+        actor: target.id,
+        x: target.x,
+        y: target.y,
+        angle: target.angle,
+      });
+    }
+  }
+  damageBuilding(building, owner, weapon, factor = 1) {
+    if (!building?.id || building.hp <= 0) return;
+    const bonus =
+      unitData(this.data, owner).unit.attackBonuses[
+        weapon.type === "melee" ? "melee" : "shooting"
+      ] || 0;
+    const amount =
+      Object.values(weapon.damageComponents).reduce((sum, v) => sum + v, 0) *
+      (1 + bonus / 100) *
+      factor;
+    building.hp = Math.max(0, building.hp - Math.round(amount));
+    if (!building.hp) {
+      this.navigationVersion = (this.navigationVersion || 0) + 1;
+      this.event("buildingDestroyed", {
+        x: building.x,
+        y: building.y,
+        angle: 0,
+        unitId: "RGM_79",
+      });
+    }
+  }
+  emit(a, slot, secondary = false, followup = false) {
+    a.spawnProtectedUntil = 0;
+    const data = unitData(this.data, a);
+    const w =
+        a.attack?.skill && slot === 0 ? data.skills[0] : data.weapons[slot],
+      t = weaponTuning(data, slot);
+    if (slot > 0) {
+      if (w.energyMode === "heat") {
+        if (a.weaponHeatLocked[slot] || a.en < w.energyCost) return;
+        a.en -= w.energyCost;
+        a.lastEnergyUse = this.time;
+      }
+      if (!w.infiniteAmmo) a.ammo[slot]--;
+      else if (slot === 2) a.secondaryBarrel = (a.secondaryBarrel || 0) + 1;
+      if (w.heat) {
+        a.weaponHeat[slot] = Math.min(100, a.weaponHeat[slot] + w.heat.perShot);
+        a.weaponHeatLocked[slot] = a.weaponHeat[slot] >= 100;
+      }
+      a.lastShot[slot] = this.time;
+      if (!secondary && !followup) {
+        a.cooldown = Math.max(
+          0,
+          t.interval -
+            (/Bazooka|BeamSpray|BeamRifle|180mmCannon|_BR$/i.test(w.id)
+              ? a.attack?.windup || 0
+              : 0),
+        );
+        a.weaponReady[slot] = this.time + a.cooldown;
+      }
+      if (!secondary && !followup && w.volley) {
+        a.primaryRemaining = w.volley.count - 1;
+        a.primaryNext = this.time + w.volley.interval;
+        a.primaryBurstSlot = slot;
+      }
+    }
+    const muzzle = this.muzzle?.(a, slot) || {
+      x: a.x + Math.cos(a.angle) * 38,
+      y: a.y + Math.sin(a.angle) * 38,
+    };
+    this.event("fire", {
+      actor: a.id,
+      unitId: a.unitId,
+      skill: !!a.attack?.skill,
+      comboIndex: a.attack?.comboIndex,
+      slot,
+      x: slot === 0 ? a.x : muzzle.x,
+      y: slot === 0 ? a.y : muzzle.y,
+      angle: a.angle,
+      barrel: a.secondaryBarrel ?? a.ammo[2],
+    });
+    if (slot === 0) return;
+    const spread = ((w.duel?.spreadAngle || 0) * Math.PI) / 180;
+    const shotAngle =
+      a.angle +
+      ((Math.sin((this.serial + 1) * 127.1) * 43758.5453) % 1) * spread;
+    // Use the same animated attachment transform as the renderer for emission.
+    for (let pellet = 0; pellet < (w.pellets || 1); pellet++)
+      this.projectiles.push({
+        id: ++this.serial,
+        owner: a.id,
+        target: w.projectile?.homingTurnRate ? a.lock : null,
+        unitId: a.unitId,
+        slot,
+        x: muzzle.x,
+        y: muzzle.y,
+        angle:
+          shotAngle +
+          (w.pellets > 1
+            ? ((pellet / (w.pellets - 1) - 0.5) *
+                (w.projectile.spreadDegrees || 24) *
+                Math.PI) /
+              180
+            : 0),
+        life: t.lifetime ?? t.range / t.speed,
+        t: this.time,
+        speed: t.speed,
+      });
+  }
+  freezeMotion(a) {
+    a.disabledMotion = { x: 0, y: 0 };
+    this.moveDisabled(a);
+    a.input = cleanInput({ slot: a.slot, aim: a.angle });
+    a.input.slot = a.slot;
+    a.reloadPending = a.skillPending = a.secondaryPending = false;
+    a.primaryRemaining = a.secondaryRemaining = 0;
+  }
+  moveDisabled(a) {
+    a.vx = a.vy = a.moveVX = a.moveVY = a.walkSpeed = 0;
+    a.moving = a.boosting = false;
+  }
+  requestReturn(isHost) {
+    return !!isHost && this.match.ended && this.match.endElapsed >= 3;
+  }
+  finishMatch() {
+    if (
+      this.match.ended ||
+      (this.match.remaining > 0 && this.match.gauge.every((v) => v > 0))
+    )
+      return;
+    this.match.ended = true;
+    this.match.winner =
+      this.match.gauge[0] === this.match.gauge[1]
+        ? null
+        : this.match.gauge[0] > this.match.gauge[1]
+          ? 0
+          : 1;
+    this.match.endElapsed = 0;
+    this.match.returnRemaining = 33;
+  }
+  step(dt) {
+    if (this.match.ended) {
+      this.match.endElapsed = (this.match.endElapsed || 0) + dt;
+      this.match.returnRemaining = Math.max(
+        0,
+        (this.match.returnRemaining ?? 33) - dt,
+      );
+      return;
+    }
+    this.time += dt;
+    this.match.remaining = Math.max(0, this.match.remaining - dt);
+    this.finishMatch();
+    if (this.match.ended) return;
+    this.events = this.events.filter((e) => this.time - e.t < 0.6);
+    for (const p of this.points) {
+      const teams = new Set(
+        [...this.actors.values()]
+          .filter((a) => a.hp > 0 && distance(a, p) < p.radius)
+          .map((a) => a.team),
+      );
+      if (teams.size === 0) {
+        p.progress =
+          p.owner == null
+            ? Math.max(0, p.progress - dt / 24)
+            : Math.min(1, p.progress + dt / 24);
+        if (!p.progress) p.capturing = null;
+        continue;
+      }
+      if (teams.size !== 1) continue;
+      const team = [...teams][0];
+      if (p.owner === team) {
+        p.progress = Math.min(1, p.progress + dt / 8);
+        continue;
+      }
+      if (p.owner != null) {
+        p.progress = Math.max(0, p.progress - dt / 8);
+        if (!p.progress) {
+          p.owner = null;
+          p.capturing = team;
+        }
+        continue;
+      }
+      if (p.capturing !== team) {
+        p.progress = Math.max(0, p.progress - dt / 8);
+        if (!p.progress) p.capturing = team;
+      } else p.progress = Math.min(1, p.progress + dt / 8);
+      if (p.progress >= 1) {
+        p.owner = team;
+        p.progress = 1;
+        p.capturing = null;
+      }
+    }
+    for (const a of this.actors.values()) {
+      const data = unitData(this.data, a);
+      if (a.hp <= 0) {
+        if (a.dead > 0) this.moveDisabled(a, Math.min(dt, a.dead));
+        else {
+          a.vx = a.vy = 0;
+          a.moving = a.boosting = false;
+        }
+        a.dead = Math.max(0, a.dead - dt);
+        if (this.map && !a.bot) continue;
+        if (this.map && a.bot && a.dead <= 0) {
+          this.deploy(a.id, { unit: a.unitId, kit: a.kit });
+          continue;
+        }
+        if (a.dead <= 0) {
+          const kills = a.kills,
+            score = a.score,
+            team = a.team,
+            secondaryEnabled = a.secondaryEnabled,
+            kit = a.kit,
+            primarySlot = a.primarySlot;
+          Object.assign(a, this.add(a.id, a.bot, a.spawnX, a.spawnY, a.unitId));
+          a.kills = kills;
+          a.score = score;
+          a.spawnProtectedUntil = this.time + 3;
+          a.secondaryEnabled = secondaryEnabled;
+          a.kit = kit;
+          a.primarySlot = primarySlot;
+          a.slot = primarySlot;
+          a.input.slot = primarySlot;
+          a.team = team;
+          if (this.map) a.angle = this.map.spawns[team].angle;
+          this.actors.set(a.id, a);
+        }
+        continue;
+      }
+      const previousElevation = a.elevation || 0;
+      const desiredElevation = a.boosting && !a.stun ? 8 : 0;
+      a.elevation =
+        previousElevation +
+        clamp(desiredElevation - previousElevation, -80 * dt, 45 * dt);
+      if (previousElevation > 0 && a.elevation === 0)
+        this.event("landing", {
+          x: a.x,
+          y: a.y,
+          actor: a.id,
+          unitId: a.unitId,
+        });
+      if (a.stun && this.time >= a.stunUntil) {
+        if (a.stun === "down") {
+          a.dp = 0;
+          a.dpProtection =
+            this.time +
+            (data.unit.duel?.staggerRecoveryProtectionDuration ?? 3);
+        }
+        a.stun = null;
+        a.disabledMotion = null;
+        a.boosting = false;
+      }
+      if (a.stun) {
+        a.primaryRemaining = 0;
+        a.skillPending = false;
+        a.secondaryRemaining = 0;
+        a.secondaryPending = false;
+        this.moveDisabled(a, dt);
+        a.guarding = false;
+        continue;
+      }
+      if (this.time - a.dpLast >= (data.unit.duel?.dpRecoveryDelay ?? 3))
+        a.dp = Math.max(
+          0,
+          a.dp - (data.unit.duel?.dpRecoverySpeed ?? 500) * dt,
+        );
+      a.disabledMotion = null;
+      if (a.bot) {
+        this.input(a.id, botInput(this, a, data));
+      }
+      const i = a.input;
+      a.cooldown = Math.max(0, a.cooldown - dt);
+      for (let slot = 0; slot < data.weapons.length; slot++) {
+        const heat = data.weapons[slot].heat;
+        if (!heat) continue;
+        a.weaponHeat[slot] = Math.max(
+          0,
+          a.weaponHeat[slot] -
+            (a.weaponHeatLocked[slot] ? heat.overheatRecovery : heat.recovery) *
+              dt,
+        );
+        if (a.weaponHeat[slot] === 0) a.weaponHeatLocked[slot] = false;
+      }
+      if (a.reload > 0) {
+        a.reload = Math.max(0, a.reload - dt);
+        if (!a.reload) {
+          a.ammo[a.reloadSlot] = weaponTuning(data, a.reloadSlot).magazine;
+          if (a.reloadSlot === 2) a.spareMagazines--;
+          this.event("reloadEnd", {
+            actor: a.id,
+            unitId: a.unitId,
+            x: a.x,
+            y: a.y,
+            slot: a.reloadSlot,
+          });
+          a.reloadSlot = null;
+        }
+      }
+      if (a.switchUntil && this.time >= a.switchUntil) {
+        a.switchUntil = 0;
+      }
+      if (!a.attack && !a.switchUntil && a.slot !== i.slot) {
+        a.lastShot[a.slot] = -10;
+        a.switchStart = this.time;
+        this.event(i.slot === 0 ? "switchMelee" : "switchRanged", {
+          actor: a.id,
+          x: a.x,
+          y: a.y,
+        });
+        a.switchUntil =
+          this.time + (weaponTuning(data, i.slot).switchTime ?? 0.2);
+        a.switchSlot = i.slot;
+        a.slot = i.slot;
+        a.cooldown = Math.max(0, (a.weaponReady[a.slot] || 0) - this.time);
+        a.reloadPending = false;
+        a.meleeBuffered = false;
+      }
+      let target = this.actors.get(i.lock);
+      if (
+        !target ||
+        target.hp <= 0 ||
+        !this.enemy(a, target) ||
+        distance(a, target) >
+          (data.unit.duel?.lockRange * data.unit.duel?.worldScale ||
+            TUNING.lockRange)
+      )
+        target = null;
+      a.lock = target?.id || null;
+      const aimOrigin =
+        target && a.slot > 0 ? this.muzzle?.(a, a.slot) || a : a;
+      const aimPoint = target ? lockAimPoint(data, a, target, aimOrigin) : null;
+      const aim = aimPoint
+        ? Math.atan2(aimPoint.y - aimOrigin.y, aimPoint.x - aimOrigin.x)
+        : i.aim;
+      const turn =
+        (data.unit.mobility
+          ? data.unit.mobility[
+              a.boosting ? "boostRotateSpeed" : "moveRotateSpeed"
+            ]
+          : data.unit.balanceSource === "ProjectGreed"
+            ? (data.unit.sourceStats.turnSpeed * 180) / Math.PI
+            : a.boosting
+              ? data.unit.duel?.boostRotateSpeed
+              : data.unit.duel?.moveRotateSpeed) ?? 110;
+      const turnStep =
+        ((turn * (a.attack?.slot === 0 ? 0.5 : 1) * Math.PI) / 180) * dt;
+      a.angle = a.attack?.skill
+        ? a.attack.angle
+        : wrap(a.angle + clamp(wrap(aim - a.angle), -turnStep, turnStep));
+      const length = Math.hypot(i.x, i.y);
+      const wasWalking = a.moving && !a.boosting;
+      a.moving = length > 0;
+      const d = data.unit.duel;
+      a.boostAge = a.boosting ? a.boostAge + dt : 0;
+      a.boostCooldown = Math.max(0, a.boostCooldown - dt);
+      const boostEdge = i.boost && !a.boostHeld;
+      a.boostHeld = i.boost;
+      if (boostEdge && a.moving && !a.overheated && !a.boostCooldown) {
+        a.boosting = true;
+        a.heat = Math.min(
+          d?.boostFuelMax ?? 100,
+          a.heat + (d?.boostFuelStartUse ?? 20),
+        );
+        this.event("boostStart", {
+          actor: a.id,
+          x: a.x,
+          y: a.y,
+          angle: a.angle,
+        });
+      }
+      if (a.boosting && (!i.boost || !a.moving)) {
+        a.boosting = false;
+        a.boostCooldown = d?.boostUseCD ?? 1;
+      }
+      a.heat = clamp(
+        a.heat +
+          (a.boosting
+            ? (d?.boostFuelUsePerSecond ?? 10)
+            : a.overheated
+              ? -(d?.boostOverHeatRecoverSpeed ?? 30)
+              : -(d?.boostRecoverSpeed ?? 20)) *
+            dt,
+        0,
+        100,
+      );
+      if (a.heat >= 100) {
+        a.overheated = true;
+        a.boosting = false;
+        a.boostCooldown = d?.boostUseCD ?? 1;
+      }
+      if (a.heat <= 0) a.overheated = false;
+      a.guarding = i.guard && a.shield > 0 && !a.attack;
+      if (a.guarding) a.lastShot[1] = -10;
+      if (a.primaryRemaining && (a.guarding || a.slot !== a.primaryBurstSlot))
+        a.primaryRemaining = 0;
+      if (a.primaryRemaining && this.time >= a.primaryNext) {
+        this.emit(a, a.primaryBurstSlot, false, true);
+        a.primaryRemaining--;
+        a.primaryNext =
+          this.time + data.weapons[a.primaryBurstSlot].volley.interval;
+      }
+      if (a.skillPending) {
+        a.skillPending = false;
+        if (
+          data.skills?.length &&
+          !a.attack &&
+          !a.guarding &&
+          !a.switchUntil &&
+          this.time >= (a.skillReady || 0) &&
+          a.en >= (data.skills[0].energyCost || 0)
+        ) {
+          a.en -= data.skills[0].energyCost || 0;
+          a.lastEnergyUse = this.time;
+          a.skillReady =
+            this.time + (data.skills[0].nativeTiming?.cooldown || 3);
+          a.clipStart = this.time;
+          a.clip = data.skills[0].clip;
+          a.comboIndex = 0;
+          a.spawnProtectedUntil = 0;
+          a.attack = {
+            slot: 0,
+            skill: true,
+            comboIndex: 0,
+            emitted: false,
+            hitAt: this.time + 0.24,
+            endAt: this.time + 1.16,
+            duration: 1.16,
+            hitStart: 0.24,
+            hitEnd: 0.44,
+            hitIds: [],
+            angle: a.angle,
+            lungeEnd: 0.24,
+            lungeDistance: 70,
+          };
+        }
+      }
+      const burst = data.weapons[2].burst || {
+        count: 16,
+        interval: 0.1,
+        cooldown: 4,
+      };
+      if (a.secondaryPending) {
+        if (
+          a.secondaryEnabled !== false &&
+          this.time >= a.secondaryReady &&
+          !a.secondaryRemaining &&
+          !a.guarding &&
+          !a.weaponHeatLocked[2] &&
+          a.en >= (data.weapons[2].energyCost || 0) &&
+          a.reloadSlot !== 2
+        ) {
+          a.secondaryRemaining = burst.count;
+          a.secondaryNext = this.time;
+          a.secondaryReady = this.time + burst.cooldown;
+        }
+        a.secondaryPending = false;
+      }
+      if (a.guarding) a.secondaryRemaining = 0;
+      if (a.secondaryRemaining && this.time + 1e-8 >= a.secondaryNext) {
+        this.emit(a, 2, true);
+        a.secondaryRemaining--;
+        a.secondaryNext += burst.interval;
+      }
+      if (
+        ((i.reload &&
+          (a.slot < 3 ||
+            a.ammo[a.slot] === weaponTuning(data, a.slot).magazine)) ||
+          a.ammo[2] === 0) &&
+        !data.weapons[2].infiniteAmmo &&
+        !a.secondaryRemaining &&
+        !a.reload &&
+        a.ammo[2] < weaponTuning(data, 2).magazine &&
+        a.spareMagazines > 0 &&
+        a.en >= (data.weapons[2].reloadEnergy || 0)
+      ) {
+        a.en -= data.weapons[2].reloadEnergy || 0;
+        a.lastEnergyUse = this.time;
+        a.reload = weaponTuning(data, 2).reload;
+        a.reloadStart = this.time;
+        a.reloadSlot = 2;
+        this.event("reloadStart", {
+          actor: a.id,
+          unitId: a.unitId,
+          x: a.x,
+          y: a.y,
+          slot: 2,
+        });
+      }
+      const desired = movementVelocity(data.unit, a, i);
+      const hover = a.unitId === "MS_09" && a.boosting;
+      const tau = hover ? (length ? 0.38 : 0.65) : length ? 0.12 : 0.18;
+      const blend = 1 - Math.exp(-dt / tau);
+      a.moveVX += (desired.x - a.moveVX) * blend;
+      a.moveVY += (desired.y - a.moveVY) * blend;
+      if (!length && Math.hypot(a.moveVX, a.moveVY) < 0.5)
+        a.moveVX = a.moveVY = 0;
+      if (a.attack?.skill) a.moveVX = a.moveVY = 0;
+      const velocity = { x: a.moveVX, y: a.moveVY };
+      if (a.attack?.slot === 0) {
+        const elapsed = this.time - a.clipStart,
+          m = {
+            ...data.melee,
+            lungeEnd: a.attack.lungeEnd ?? data.melee.lungeEnd,
+          };
+        const slice = Math.max(
+          0,
+          Math.min(elapsed, m.lungeEnd) -
+            Math.min(Math.max(0, elapsed - dt), m.lungeEnd),
+        );
+        velocity.x +=
+          (((Math.cos(a.attack.angle) * a.attack.lungeDistance) / m.lungeEnd) *
+            slice) /
+          dt;
+        velocity.y +=
+          (((Math.sin(a.attack.angle) * a.attack.lungeDistance) / m.lungeEnd) *
+            slice) /
+          dt;
+      }
+      const oldX = a.x,
+        oldY = a.y;
+      a.x = clamp(a.x + velocity.x * dt, 50, this.width - 50);
+      a.y = clamp(a.y + velocity.y * dt, 50, this.height - 50);
+      resolveMapCollision(this.map, a, TUNING.radius);
+      a.vx = (a.x - oldX) / dt;
+      a.vy = (a.y - oldY) / dt;
+      a.walkSpeed = Math.hypot(a.x - oldX, a.y - oldY) / dt;
+      a.moving = a.walkSpeed > 0.01;
+      if (a.moving) a.moveAngle = Math.atan2(a.y - oldY, a.x - oldX);
+      if (a.moving && !a.boosting && !wasWalking) a.walkStart = this.time;
+      const movement = locomotionKey(a);
+      if (a.locomotion !== movement) {
+        a.locomotion = movement;
+        a.locomotionStart = this.time;
+      }
+      if (a.attack) {
+        if (!a.attack.emitted && this.time >= a.attack.hitAt) {
+          this.emit(a, a.attack.slot);
+          a.attack.emitted = true;
+        }
+        const combo = data.weapons[0].combos[a.attack.comboIndex];
+        const chain =
+          a.attack.slot === 0 &&
+          !a.attack.skill &&
+          a.attack.comboIndex < data.weapons[0].combos.length - 1 &&
+          (a.meleeBuffered || i.fire) &&
+          !i.guard &&
+          i.slot === 0 &&
+          this.time - a.clipStart >= combo.hitEnd + 0.08;
+        if (chain) {
+          const age = this.time - a.clipStart;
+          a.meleeTransition = {
+            clip: combo.clip,
+            sourceTime:
+              combo.sourceWindup + (age - combo.hitStart) * combo.playbackRate,
+            start: this.time,
+          };
+          a.cooldown = 0;
+        }
+        if (chain || this.time >= a.attack.endAt) {
+          if (!chain) a.meleeBuffered = false;
+          if (a.attack.slot === 0) {
+            a.lastAttackSkill = !!a.attack.skill;
+            a.lastMeleeEnd = this.time;
+            a.lastMeleeCombo = a.attack.comboIndex;
+            if (a.attack.comboIndex === data.weapons[0].combos.length - 1)
+              a.cooldown = Math.max(
+                a.cooldown,
+                data.weapons[0].duel?.postFireActionInterval ??
+                  data.weapons[0].recovery ??
+                  1,
+              );
+            if (!a.attack.skill) a.weaponReady[0] = this.time + a.cooldown;
+          }
+          a.attack = null;
+        }
+      }
+      const t = weaponTuning(data, a.slot);
+      if (
+        (a.reloadPending || i.reload || (a.slot === 2 && a.ammo[2] === 0)) &&
+        !(a.slot === 1 && data.weapons[1].duel) &&
+        (a.slot !== 2 || a.spareMagazines > 0) &&
+        !a.switchUntil &&
+        (!a.attack || a.attack.emitted) &&
+        !a.reload &&
+        t.magazine &&
+        a.ammo[a.slot] < t.magazine &&
+        a.en >= (data.weapons[a.slot].reloadEnergy || 0)
+      ) {
+        a.en -= data.weapons[a.slot].reloadEnergy || 0;
+        a.lastEnergyUse = this.time;
+        a.reload = t.reload;
+        a.reloadStart = this.time;
+        a.reloadSlot = a.slot;
+        a.lastShot[a.slot] = -10;
+        this.event("reloadStart", {
+          actor: a.id,
+          unitId: a.unitId,
+          x: a.x,
+          y: a.y,
+          slot: a.slot,
+        });
+        a.reloadPending = false;
+      }
+      if (!t.magazine || a.ammo[a.slot] === t.magazine) a.reloadPending = false;
+      if (
+        (i.fire || (a.meleeBuffered && a.slot === 0)) &&
+        !a.switchUntil &&
+        !a.guarding &&
+        !a.weaponHeatLocked[a.slot] &&
+        !(a.reload && a.reloadSlot === a.slot) &&
+        !a.attack &&
+        a.cooldown <= 0 &&
+        (!t.magazine || a.ammo[a.slot] > 0) &&
+        a.en >= (data.weapons[a.slot].energyCost || 0)
+      ) {
+        if (a.slot === 0)
+          a.comboIndex =
+            this.time - a.lastMeleeEnd < 0.5
+              ? (a.comboIndex + 1) % data.weapons[0].combos.length
+              : 0;
+        const combo =
+          a.slot === 0 ? data.weapons[0].combos?.[a.comboIndex] : null;
+        a.meleeBuffered = false;
+        const last = a.lastShot[a.slot];
+        const skip =
+          a.slot === 1 && data.weapons[1].duel
+            ? this.time - last <=
+              data.weapons[1].duel.skipStartWindow +
+                data.weapons[1].duel.fireInterval
+            : a.slot === 2 && this.time - last < 0.2;
+        const windup =
+          a.slot === 0 ? (combo?.hitStart ?? 0.6) : skip ? 0 : t.windup;
+        const duration =
+          a.slot === 0
+            ? (combo?.animationDuration ?? data.melee.duration)
+            : t.interval;
+        a.cooldown = duration;
+        a.weaponReady[a.slot] = this.time + duration;
+        const clip = combo?.clip || data.weapons[a.slot].clip;
+        if (clip) {
+          a.clip = clip;
+          a.clipStart = this.time;
+          a.clipOnce = true;
+          a.animationEnd =
+            this.time +
+            (a.slot === 0
+              ? duration
+              : a.slot === 1
+                ? 0.45
+                : data.animations[clip].duration);
+        }
+        a.spawnProtectedUntil = 0;
+        a.attack = {
+          slot: a.slot,
+          hitAt: this.time + windup,
+          windup,
+          endAt:
+            this.time +
+            (a.slot === 2
+              ? windup + 0.001
+              : a.slot > 0
+                ? windup + 0.001
+                : duration),
+          duration,
+          comboIndex: a.comboIndex,
+          lungeEnd: combo
+            ? Math.min(combo.additionalMovementEnd * duration, combo.hitStart)
+            : data.melee.lungeEnd,
+          hitStart: combo?.hitStart,
+          hitEnd: combo?.hitEnd,
+          angle: a.angle,
+          hitIds: [],
+          lungeDistance: Math.min(
+            data.melee.lungeMax,
+            data.melee.lungeBase + a.walkSpeed * data.melee.lungeSpeedFactor,
+          ),
+          emitted: false,
+        };
+        if (windup === 0) {
+          this.emit(a, a.slot);
+          a.attack.emitted = true;
+        }
+      }
+      if (
+        (!a.attack || a.attack.slot === 2) &&
+        (a.guarding || this.time >= a.animationEnd)
+      )
+        this.clip(
+          a,
+          a.guarding
+            ? "Guard"
+            : a.boosting
+              ? i.x * Math.cos(a.angle) + i.y * Math.sin(a.angle) < -0.1
+                ? "OnMovingReversing"
+                : "OnMoving"
+              : a.moving
+                ? "OnMovingWalk"
+                : "Common_Idle",
+        );
+    }
+    const live = [...this.actors.values()].filter((a) => a.hp > 0);
+    for (let pass = 0; pass < 4; pass++)
+      for (let i = 0; i < live.length; i++)
+        for (let j = i + 1; j < live.length; j++) {
+          const a = live[i],
+            b = live[j],
+            dx = b.x - a.x,
+            dy = b.y - a.y,
+            d = Math.hypot(dx, dy);
+          if (d >= TUNING.radius * 2) continue;
+          const nx = d ? dx / d : 1,
+            ny = d ? dy / d : 0,
+            push = (TUNING.radius * 2 - d) / 2;
+          a.x = clamp(a.x - nx * push, 50, this.width - 50);
+          a.y = clamp(a.y - ny * push, 50, this.height - 50);
+          b.x = clamp(b.x + nx * push, 50, this.width - 50);
+          b.y = clamp(b.y + ny * push, 50, this.height - 50);
+        }
+    for (const a of live) resolveMapCollision(this.map, a, TUNING.radius);
+    // Continuous active window; each target can be damaged only once per swing.
+    for (const a of live) {
+      const data = unitData(this.data, a);
+      if (a.attack?.slot !== 0) continue;
+      const elapsed = this.time - a.clipStart,
+        m = data.melee;
+      if (
+        elapsed < (a.attack.hitStart ?? m.hitStart) ||
+        elapsed >= (a.attack.hitEnd ?? m.hitEnd)
+      )
+        continue;
+      for (const b of live) {
+        if (a.attack.hitIds.length >= m.maxTargets) break;
+        if (
+          b.hp <= 0 ||
+          !this.enemy(a, b) ||
+          a.attack.hitIds.includes(b.id) ||
+          mapRayHit(this.map, a.x, a.y, b.x, b.y) !== Infinity ||
+          distance(a, b) >=
+            weaponTuning(data, 0).range * (a.attack.skill ? 1.2 : 1.35) +
+              (a.attack.skill ? 0 : TUNING.radius)
+        )
+          continue;
+        if (
+          (a.attack.skill || distance(a, b) > TUNING.radius * 2 + 30) &&
+          Math.abs(wrap(Math.atan2(b.y - a.y, b.x - a.x) - a.angle)) >=
+            (a.attack.skill ? 1.3 : 1.7)
+        )
+          continue;
+        a.attack.hitIds.push(b.id);
+        const c = data.weapons[0].combos?.[a.attack.comboIndex];
+        const weapon = a.attack.skill
+          ? data.skills[0]
+          : c
+            ? {
+                ...data.weapons[0],
+                damageComponents: data.weapons[0].damageComponents,
+                nativePayload: { DpDamage: c.dpDamage },
+              }
+            : data.weapons[0];
+        this.damage(b, a, weapon, a.angle);
+      }
+      for (const building of this.map?.obstacles || []) {
+        if (
+          !building.id ||
+          !building.hp ||
+          a.attack.hitBuildings?.includes(building.id)
+        )
+          continue;
+        const point = nearestBuildingPoint(building, a.x, a.y);
+        if (
+          distance(a, point) >= weaponTuning(data, 0).range * 1.2 ||
+          Math.abs(wrap(Math.atan2(point.y - a.y, point.x - a.x) - a.angle)) >=
+            1.3
+        )
+          continue;
+        const obstruction = mapRayContact(
+          this.map,
+          a.x,
+          a.y,
+          building.x,
+          building.y,
+        );
+        if (obstruction.obstacle?.id !== building.id) continue;
+        (a.attack.hitBuildings ||= []).push(building.id);
+        this.damageBuilding(
+          building,
+          a,
+          a.attack.skill ? data.skills[0] : data.weapons[0],
+        );
+      }
+    }
+    for (const p of this.projectiles) {
+      const data = unitData(this.data, p);
+      const x = p.x,
+        y = p.y;
+      const target = this.actors.get(p.target);
+      const turnRate = data.weapons[p.slot].projectile?.homingTurnRate || 0;
+      if (target?.hp > 0 && turnRate) {
+        const delta = wrap(
+          Math.atan2(target.y - p.y, target.x - p.x) - p.angle,
+        );
+        p.angle = wrap(p.angle + clamp(delta, -turnRate * dt, turnRate * dt));
+      }
+      p.x += Math.cos(p.angle) * p.speed * dt;
+      p.y += Math.sin(p.angle) * p.speed * dt;
+      p.life -= dt;
+      const owner = this.actors.get(p.owner);
+      if (!owner) {
+        p.life = 0;
+        continue;
+      }
+      const contact = mapRayContact(this.map, x, y, p.x, p.y),
+        wall = contact.t;
+      let hit = null,
+        nearest = wall;
+      for (const b of this.actors.values())
+        if (b.hp > 0 && this.enemy(owner, b)) {
+          const dx = p.x - x,
+            dy = p.y - y,
+            k = clamp(
+              ((b.x - x) * dx + (b.y - y) * dy) / (dx * dx + dy * dy || 1),
+              0,
+              1,
+            );
+          if (
+            Math.hypot(b.x - x - k * dx, b.y - y - k * dy) < TUNING.radius &&
+            k < nearest
+          ) {
+            hit = b;
+            nearest = k;
+          }
+        }
+      if (hit) {
+        const dx = p.x - x,
+          dy = p.y - y,
+          length = Math.hypot(dx, dy);
+        const projection = ((hit.x - x) * dx + (hit.y - y) * dy) / length;
+        const perpendicular2 = Math.max(
+          0,
+          (hit.x - x) ** 2 + (hit.y - y) ** 2 - projection ** 2,
+        );
+        const along = clamp(
+          projection -
+            Math.sqrt(Math.max(0, TUNING.radius ** 2 - perpendicular2)),
+          0,
+          length,
+        );
+        this.damage(hit, owner, data.weapons[p.slot], p.angle, {
+          x: x + (dx / length) * along,
+          y: y + (dy / length) * along,
+        });
+        p.x = x + (dx / length) * along;
+        p.y = y + (dy / length) * along;
+        p.directHit = hit.id;
+        p.life = 0;
+      }
+      const weapon = data.weapons[p.slot];
+      if (!hit && wall !== Infinity) {
+        this.damageBuilding(contact.obstacle, owner, weapon);
+        p.directBuilding = contact.obstacle?.id;
+        p.x = x + (p.x - x) * wall;
+        p.y = y + (p.y - y) * wall;
+        p.life = 0;
+        this.event("hit", {
+          x: p.x,
+          y: p.y,
+          angle: p.angle,
+          unitId: p.unitId,
+          effect: weapon.hitEffect,
+        });
+      }
+      if (p.life <= 0 && weapon.nativePayload?.ProjectileExplosionRange) {
+        this.event("hit", {
+          x: p.x,
+          y: p.y,
+          angle: p.angle,
+          effect: weapon.hitEffect,
+          owner: owner?.id,
+          damage: 0,
+        });
+        const payload = weapon.nativePayload;
+        const inner = payload.ProjectileExplosionRange * TUNING.scale;
+        const outer =
+          (payload.ProjectileBlastRange || payload.ProjectileExplosionRange) *
+          TUNING.scale;
+        for (const building of this.map?.obstacles || []) {
+          if (!building.id || building.id === p.directBuilding || !building.hp)
+            continue;
+          const point = nearestBuildingPoint(building, p.x, p.y),
+            dist = distance(point, p);
+          if (dist <= outer)
+            this.damageBuilding(
+              building,
+              owner,
+              weapon,
+              dist <= inner
+                ? 1
+                : (payload.ProjectileBlastDamageModifier ?? 0.2),
+            );
+        }
+        for (const victim of this.actors.values()) {
+          if (
+            victim.hp <= 0 ||
+            victim.id === p.directHit ||
+            !owner ||
+            !this.enemy(owner, victim)
+          )
+            continue;
+          const dist = Math.hypot(victim.x - p.x, victim.y - p.y);
+          if (dist > outer) continue;
+          const factor =
+            dist <= inner ? 1 : (payload.ProjectileBlastDamageModifier ?? 0.2);
+          this.damage(
+            victim,
+            owner,
+            {
+              ...weapon,
+              damageComponents: Object.fromEntries(
+                Object.entries(weapon.damageComponents).map(([k, v]) => [
+                  k,
+                  v * factor,
+                ]),
+              ),
+            },
+            Math.atan2(victim.y - p.y, victim.x - p.x),
+            p,
+          );
+        }
+      }
+    }
+    this.projectiles = this.projectiles.filter((p) => p.life > 0);
+    this.finishMatch();
+  }
+  snapshot() {
+    return {
+      type: "state",
+      time: this.time,
+      match: structuredClone(this.match),
+      points: structuredClone(this.points),
+      buildings: (this.map?.obstacles || [])
+        .filter((o) => o.id)
+        .map((o) => ({ id: o.id, hp: o.hp })),
+      killFeed: this.killFeed,
+      actors: [...this.actors.values()].map(
+        ({ input, aiPath, aiPathAt, aiDodgeDecisions, ...a }) => a,
+      ),
+      projectiles: this.projectiles,
+      events: this.events,
+    };
+  }
+}
+
+export function intercept(origin, target, speed) {
+  if (!(speed > 0)) return null;
+  const x = target.x - origin.x,
+    y = target.y - origin.y,
+    vx = target.vx || 0,
+    vy = target.vy || 0;
+  const a = vx * vx + vy * vy - speed * speed,
+    b = 2 * (x * vx + y * vy),
+    c = x * x + y * y;
+  let roots;
+  if (Math.abs(a) < 1e-8) roots = Math.abs(b) < 1e-8 ? [] : [-c / b];
+  else {
+    const d = b * b - 4 * a * c;
+    if (d < 0) return null;
+    roots = [(-b - Math.sqrt(d)) / (2 * a), (-b + Math.sqrt(d)) / (2 * a)];
+  }
+  const t = roots.filter((t) => t >= 0).sort((a, b) => a - b)[0];
+  return t === undefined
+    ? null
+    : { x: target.x + vx * t, y: target.y + vy * t, t };
+}
+
+export function lockAimPoint(data, actor, target, origin = actor) {
+  if (actor.slot === 0) return target;
+  const tune = weaponTuning(data, actor.slot);
+  const point = intercept(origin, target, tune.speed);
+  return point && point.t * tune.speed <= tune.range ? point : target;
+}
