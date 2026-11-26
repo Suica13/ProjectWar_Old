@@ -121,7 +121,7 @@ test(
       await new Promise((r) => setTimeout(r, 200));
       const observed = b.states.at(-1).actors.find((p) => p.id === a.id);
       assert.ok(observed.y < 1750);
-      assert.equal(observed.hp, 14250);
+      assert.equal(observed.hp, 19000);
       assert.equal(observed.slot, 1);
       assert.equal(observed.kit, "machine_gun");
       assert.equal(a.states.at(-1).actors.find((p) => p.id === b.id).slot, 1);

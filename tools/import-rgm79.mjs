@@ -445,7 +445,7 @@ const roles = JSON.parse(
   fs.readFileSync(path.join(source, "shared/unit-roles.json")),
 );
 for (const model of [output, ...Object.values(output.roster)]) {
-  model.unit.stats.hp = Math.round(model.unit.stats.hp * 0.75);
+  model.unit.boostCapacity = (model.unit.duel?.boostFuelMax ?? 100) + (model.unit.id === "MS_09" ? 50 : 0);
   if (model.unit.shield) model.unit.shield.hp *= 2;
   model.unit.combatRole = roles.units[model.unit.id]?.role || "normal";
   for (const weapon of [...model.weapons, ...(model.skills || [])]) {
@@ -598,6 +598,106 @@ for (const [id, frames, volume] of [
     sounds: [{ file: `sounds/${id}.ogg`, volume }],
     source: "BattleOperation2/Resource/Image/Fx/Unit/Common_Unit_1.gw",
   };
+}
+const trailFiles = [
+  ["RocketTrailLine_1", "Shell/Image"],
+  ...["Pink", "Yellow"].flatMap((color) => [
+    [`Beam_TrailLine_1_${color}`, "Beam/Common/Image"],
+    [`Beam_TrailLine_1_S_${color}`, "Beam/Common/Image"],
+  ]),
+];
+for (const [name, folder] of trailFiles)
+  copy(
+    path.join(battleMod, `Resource/Image/Fx/Weapon/${folder}/${name}.png`),
+    `effects/trails/${name}.png`,
+    "BattleOperation2",
+    battleMod,
+  );
+for (const model of [output, ...Object.values(output.roster)])
+  for (const weapon of model.weapons) {
+    if (!weapon.projectile) continue;
+    const beam = weapon.type === "beam",
+      smoke = ["bazooka", "missile"].includes(weapon.category);
+    const color = weapon.projectile.texture.includes("Yellow")
+      ? "Yellow"
+      : "Pink";
+    const small =
+      weapon.category === "beam_gun" || weapon.category === "beam_shotgun";
+    weapon.projectile.trail = {
+      kind: beam ? "beam" : smoke ? "smoke" : "tracer",
+      texture: beam
+        ? `effects/trails/Beam_TrailLine_1_${small ? "S_" : ""}${color}.png`
+        : smoke
+          ? "effects/trails/RocketTrailLine_1.png"
+          : weapon.projectile.texture.replace("../../", ""),
+      color: beam
+        ? color === "Yellow"
+          ? "#ffe16b"
+          : "#ff78c7"
+        : smoke
+          ? "#dddddd"
+          : "#ffe4a0",
+      lifetime: beam ? (small ? 5 / 60 : 10 / 60) : smoke ? 15 / 60 : 0.065,
+      alpha: beam ? 0.35 : smoke ? 0.3 : 0.5,
+      width: beam
+        ? small
+          ? 7
+          : 11
+        : smoke
+          ? 17
+          : /Vulcan/.test(weapon.id)
+            ? 2
+            : 3,
+      glow: beam ? 16 : smoke ? 0 : 4,
+    };
+  }
+// A/F movesets retain the established balance, with the original MOD's A then F animations.
+for (const model of [output, ...Object.values(output.roster)]) {
+  if (model.unit.id === "RX_78_1") continue;
+  const weapon = model.weapons[0], oldId = weapon.id;
+  const variant = oldId.replace(/_A$/, "_AF");
+  const nativeFile = path.join(battleMod, `Units/BattleUnits/Weapon/Cqb/${variant}.gw`);
+  const nativeText = fs.readFileSync(nativeFile, "utf8");
+  const swings = [...nativeText.matchAll(/^spawnEffects:(Cqb_[^\r\n]+)/gm)].map(m => m[1].trim());
+  weapon.id = variant;
+  weapon.sourceVariant = { id: variant, source: path.relative(battleMod, nativeFile).replaceAll("\\", "/") };
+  model.unit.weapons[variant] = model.unit.weapons[oldId];
+  delete model.unit.weapons[oldId];
+  for (const kit of model.unit.weaponKits) kit.weapons = kit.weapons.map(id => id === oldId ? variant : id);
+  for (const layer of model.unit.layers) {
+    if (layer.visibleWhen?.heldWeapon === oldId) layer.visibleWhen.heldWeapon = variant;
+  }
+  for (const clip of ["Common_Melee_A", "Common_Melee_F"]) {
+    if (!model.animations[clip]) {
+      const file = path.join(source, `assets/animations/${clip}.json`);
+      model.animations[clip] = JSON.parse(fs.readFileSync(file, "utf8"));
+      copy(file, `animations/${model.unit.id}/${clip}.json`);
+    }
+  }
+  weapon.combos = ["Common_Melee_A", "Common_Melee_F"].map((clip, index) => ({
+    ...weapon.combos[0], clip, sourceWindup: index ? .3 : .6,
+    hitStart: index ? .16 : .24, hitEnd: index ? .36 : .44,
+    animationDuration: (index ? .16 : .24) + (model.animations[clip].duration-(index ? .3 : .6))/1.25,
+    swingEffects: [swings[index]],
+  }));
+  weapon.attack = { startAnimation: "Common_Melee_A", steps: weapon.combos.flatMap(c => [
+    { animation: c.clip, delay: 0 },
+    { shots: 1, muzzleIndex: 0, swingEffects: c.swingEffects, delay: c.sourceWindup },
+  ]) };
+  for (const id of swings) {
+    if (!id || output.effects[id]) continue;
+    const effect = catalog[id];
+    if (!effect) throw new Error(`Missing AF effect: ${id}`);
+    output.effects[id] = {...effect, duration: effect.duration ?? (effect.endFrame-effect.startFrame+1)/effect.fps};
+    copy(path.join(source,"assets/effects",effect.texture), `effects/${effect.texture}`);
+  }
+  if (model.unit.id === "MS_06F") {
+    const layer = structuredClone(model.unit.layers.find(l => l.visibleWhen?.weaponDisplayIndex === 11 && l.texture === "ZN_HeatHawk.png"));
+    layer.name = "ZN_HeatHawk_AF_F";
+    layer.scaleX = -1; layer.rotation = 0; layer.offset = {x:4,y:18};
+    layer.visibleWhen.weaponDisplayIndex = 12;
+    model.unit.layers.push(layer);
+  }
 }
 output.battleMap = JSON.parse(
   fs.readFileSync(path.join(root, "public/assets/maps/PVP_HK_01/map.json")),

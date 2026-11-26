@@ -1,4 +1,4 @@
-import { unitData, UNIT_IDS, kitSlot, normalizeLoadout } from "./catalog.js";
+import { unitData, UNIT_IDS, kitSlot, normalizeLoadout, normalizeFormation } from "./catalog.js";
 import { assetUrl } from "./assets.js";
 import { drawActor } from "./skeleton.js";
 const $ = (id) => document.getElementById(id);
@@ -20,6 +20,7 @@ export const primarySlot = (profile) =>
   })[profile.unit]?.[profile.kit] || 1;
 const fresh = () => ({
   version: 1,
+  formation: UNIT_IDS.slice(0, 4),
   unit: "RGM_79",
   name: "吉姆",
   main: 1,
@@ -51,6 +52,7 @@ export function validateProfile(value) {
   return {
     ...fresh(),
     name: value.name.trim(),
+    formation: normalizeFormation(value.formation, value.unit),
     unit: value.unit,
     loadouts: Object.fromEntries(
       UNIT_IDS.filter((id) =>
@@ -136,6 +138,7 @@ export class BaseUI {
   }
   go(page) {
     this.page = page;
+    if (page === "formation") this.formation();
     const section = ["lobby", "room"].includes(page) ? "lobby" : "base";
     document.querySelectorAll("#baseNav [data-page]").forEach((b) => {
       b.hidden =
@@ -167,11 +170,13 @@ export class BaseUI {
       hangar: "客制化 · CUSTOMIZE",
       facilities: "基地设施",
       storage: "格纳库",
+      formation: "编组",
     }[page];
   }
   render() {
     this.hangar();
     this.storage();
+    this.formation();
     this.facilities();
   }
   hangar() {
@@ -256,7 +261,7 @@ export class BaseUI {
       ["实弹固定减伤", u.defenses.shell.flat],
       ["格斗固定减伤", u.defenses.melee.flat],
       ["DP减伤", `${u.defenses.dp.percent}% + ${u.defenses.dp.flat}`],
-      ["推进器容量", u.duel?.boostFuelMax ?? 100],
+      ["推进器容量", u.boostCapacity ?? 100],
       ["推进消耗 / 秒", u.duel?.boostFuelUsePerSecond ?? 10],
       ["推进恢复 / 秒", u.duel?.boostRecoverSpeed ?? 20],
       ["过热恢复 / 秒", u.duel?.boostOverHeatRecoverSpeed ?? 30],
@@ -495,6 +500,38 @@ export class BaseUI {
       };
       $("storagePages").append(b);
     }
+  }
+  formation() {
+    const host = $("formationCards");
+    if (!host) return;
+    this.profile.formation = normalizeFormation(this.profile.formation, this.profile.unit);
+    host.replaceChildren();
+    this.profile.formation.forEach((id, index) => {
+      const model = unitData(this.data, id), u = model.unit;
+      const card = document.createElement("article");
+      card.className = "storage-card formation-card";
+      card.innerHTML = '<span class="formation-number"></span><div class="storage-preview"><canvas width="320" height="250"></canvas><b class="card-cost"></b><b class="card-role"></b></div><strong></strong><small></small><select class="formation-unit" aria-label="\u9009\u62e9\u673a\u4f53"></select><div class="formation-pilot"><i>+</i><span>\u9a7e\u9a76\u5458</span></div>';
+      card.querySelector('.formation-number').textContent = `MS ${String(index + 1).padStart(2, '0')}`;
+      card.querySelector('.storage-preview').style.backgroundImage = `url("${assetUrl('ui/warehouse-unit-topdown.webp')}")`;
+      card.querySelector('.card-cost').textContent = `COST ${u.stats.cost}`;
+      const role = card.querySelector('.card-role');
+      role.dataset.role = u.combatRole;
+      role.textContent = {raid:'\u7a81\u51fb',general:'\u6cdb\u7528',support:'\u652f\u63f4',normal:'\u4e00\u822c'}[u.combatRole];
+      card.querySelector('strong').textContent = u.name;
+      const kit = id === this.profile.unit ? this.profile.kit : this.profile.loadouts?.[id] || u.weaponKits[0].id;
+      card.querySelector('small').textContent = u.weaponKits.find(k => k.id === kit)?.name || kit;
+      const select = card.querySelector('select');
+      for (const unit of UNIT_IDS) select.add(new Option(unitData(this.data, unit).unit.name, unit));
+      select.value = id;
+      select.onchange = () => {
+        const previous = this.profile.formation.indexOf(select.value);
+        if (previous >= 0) this.profile.formation[previous] = id;
+        this.profile.formation[index] = select.value;
+        this.save(); this.formation();
+      };
+      host.append(card);
+      this.draw(card.querySelector('canvas'), 0, 4, id);
+    });
   }
   facilities() {
     const descriptions = {

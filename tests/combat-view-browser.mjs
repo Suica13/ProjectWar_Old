@@ -1,0 +1,37 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {startOffline} from './browser-helpers.mjs';
+const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
+const page=await browser.newPage({viewport:{width:1920,height:1080}}),errors=[];
+page.on('pageerror',e=>errors.push(e.message));
+try {
+ await page.goto('file:///F:/ProjectWar/client.html');await page.waitForFunction(()=>window.ProjectWar?.data);
+ await page.evaluate(async()=>{const {World}=await import('projectwar/simulation.js'),step=World.prototype.step;World.prototype.step=function(dt){window.testWorld=this;step.call(this,dt)};
+ const fill=CanvasRenderingContext2D.prototype.fillText;window.heatPaints=0;CanvasRenderingContext2D.prototype.fillText=function(text,...args){if(text==='OVERHEAT')window.heatPaints++;return fill.call(this,text,...args)};});
+ await startOffline(page,0);await page.click('#confirmDeployment');
+ assert.equal(await page.evaluate(()=>ProjectWar.camera.zoom),.5);
+ await page.mouse.move(1870,550);await page.waitForTimeout(700);
+ const cam=await page.evaluate(()=>ProjectWar.camera);
+ assert.ok(cam.pan.x>150);const worldX=(cam.cursor.x-960)/cam.zoom+cam.pan.x;
+ assert.ok(worldX<=960/(.4/.9)+cam.pan.x+.001);
+ await page.mouse.wheel(0,-3000);await page.waitForTimeout(150);assert.equal(await page.evaluate(()=>ProjectWar.camera.zoom),1.25);
+ await page.mouse.wheel(0,3000);await page.waitForTimeout(250);assert.equal(await page.evaluate(()=>ProjectWar.camera.zoom),.4/.9);
+ await page.mouse.wheel(0,-510);await page.waitForTimeout(200);
+ await page.evaluate(()=>{const w=testWorld,a=w.actors.get(ProjectWar.playerId);a.x=1000;a.y=1600;a.weaponHeat[1]=100;a.weaponHeatLocked[1]=true;const b=w.add('target',false,a.x+1500,a.y-100);b.team=1;w.input(a.id,{slot:1,lock:b.id});});
+ await page.waitForFunction(()=>ProjectWar.state.actors.some(a=>a.id==="target"));
+ await page.mouse.click(1200,580,{button:"right"});
+ await page.waitForFunction(()=>ProjectWar.state.actors.find(a=>a.id===ProjectWar.playerId).lock==="target");
+ await page.waitForTimeout(150);assert.ok(await page.evaluate(()=>heatPaints)>0);
+ await page.screenshot({path:'tmp/verification/aim-lock-overheat.png'});
+ await page.evaluate(()=>{const a=testWorld.actors.get(ProjectWar.playerId);a.stun='down';a.stunUntil=testWorld.time+3;});
+ await page.waitForTimeout(100);await page.screenshot({path:'tmp/verification/stagger-warning.png'});
+ await page.evaluate(()=>{const a=testWorld.actors.get(ProjectWar.playerId);a.stun=null;a.stunUntil=0});
+ await page.keyboard.down('KeyD');await page.keyboard.down('ShiftLeft');await page.waitForTimeout(200);
+ await page.screenshot({path:'tmp/verification/boost-streaks.png'});
+ await page.evaluate(()=>{testWorld.match.gauge[1]=0;testWorld.finishMatch()});await page.waitForTimeout(120);
+ const frozen=await page.evaluate(async()=>{const out=[];for(let i=0;i<30;i++){await new Promise(r=>requestAnimationFrame(r));out.push({time:ProjectWar.animationTime,camera:ProjectWar.camera});}return out});
+ for(const s of frozen)assert.deepEqual(s,frozen[0]);
+ await page.screenshot({path:'tmp/verification/result-frozen.png'});
+ await page.keyboard.up('KeyD');await page.keyboard.up('ShiftLeft');
+ assert.deepEqual(errors,[]);console.log('PASS zoom, bounded aim, camera follow, overheat draw, lock/stun/boost rendering, frozen CUTIN camera and animation clock');
+}finally{await browser.close()}

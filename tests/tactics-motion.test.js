@@ -37,7 +37,7 @@ test("stagger stops immediately and ignores new movement, aim and attacks until 
   assert.equal(a.x, x);
   assert.equal(a.angle, angle);
   assert.equal(a.attack, null);
-  step(w, 60);
+  step(w, 75);
   assert.equal(a.stun, null);
   w.input(a.id, { x: -1, aim: 0 });
   step(w, 30);

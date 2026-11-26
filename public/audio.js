@@ -54,6 +54,22 @@ export class BattleAudio {
       }),
     );
   }
+  notifyChat() {
+    if (!this.context || this.context.state !== "running") return;
+    const now = this.context.currentTime;
+    // A brief two-note communication chime, governed by the existing SFX volume.
+    for (const [delay, frequency] of [[0, 660], [.09, 880]]) {
+      const oscillator = this.context.createOscillator(), gain = this.context.createGain();
+      oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(0, now+delay);
+      gain.gain.linearRampToValueAtTime(.07*volume("sfx"), now+delay+.012);
+      gain.gain.exponentialRampToValueAtTime(.0001, now+delay+.14);
+      oscillator.connect(gain).connect(this.context.destination);
+      oscillator.start(now+delay); oscillator.stop(now+delay+.15);
+      oscillator.onended=()=>{oscillator.disconnect();gain.disconnect()};
+    }
+    this.counts.chat = (this.counts.chat || 0) + 1;
+  }
   play(sound, point, listener, multiplier = 1, loop = false) {
     if (!this.context || this.context.state !== "running" || !sound)
       return null;
@@ -130,7 +146,7 @@ export class BattleAudio {
     const active = new Set();
     for (const a of actors) {
       active.add(a.id);
-      const walking = enabled && a.hp > 0 && a.moving && !a.boosting;
+      const walking = enabled && a.hp > 0 && a.moving && !a.boosting && a.unitId !== "MS_09";
       const previous = this.steps.get(a.id);
       if (walking) {
         const clip =
@@ -179,7 +195,7 @@ export class BattleAudio {
         previous.voice?.stop();
         this.steps.delete(a.id);
       }
-      if (enabled && a.hp > 0 && a.boosting && a.moving) {
+      if (enabled && a.hp > 0 && (a.boosting || a.unitId === "MS_09") && a.moving) {
         if (!this.loops.has(a.id)) {
           const voice = this.play(
             this.data.audio.boost,

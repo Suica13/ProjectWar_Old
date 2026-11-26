@@ -26,3 +26,13 @@ export function normalizeLoadout(root, value = {}) {
     : data.unit.weaponKits[0].id;
   return { unit: id, kit, main: 1, secondary: !data.weapons[2].disabled };
 }
+
+export function normalizeFormation(value, selected = "RGM_79") {
+  const ids = Array.isArray(value) ? value : [selected, ...UNIT_IDS];
+  return [...new Set([...ids.filter(id => UNIT_IDS.includes(id)), ...UNIT_IDS])].slice(0, 4);
+}
+export function formationLoadouts(root, profile) {
+  return normalizeFormation(profile.formation, profile.unit).map(unit => normalizeLoadout(root, {
+    unit, kit: unit === profile.unit ? profile.kit : profile.loadouts?.[unit],
+  }));
+}

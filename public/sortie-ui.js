@@ -1,4 +1,4 @@
-import { UNIT_IDS, unitData } from "./catalog.js";
+import { UNIT_IDS, unitData, normalizeFormation } from "./catalog.js";
 import { assetUrl } from "./assets.js";
 
 export class SortieUI {
@@ -90,6 +90,8 @@ export class SortieUI {
     };
   }
   kit(id) {
+    const locked = this.me?.deploymentRoster?.find(c => c.unit === id);
+    if (locked) return locked.kit;
     return id === this.base.profile.unit
       ? this.base.profile.kit
       : this.base.profile.loadouts?.[id] ||
@@ -101,7 +103,9 @@ export class SortieUI {
     this.panel.hidden = false;
     const cards = document.getElementById("sortieCards");
     cards.replaceChildren();
-    for (const id of UNIT_IDS) {
+    const units = this.me?.deploymentRoster?.map(c => c.unit) || normalizeFormation(this.base.profile.formation, this.base.profile.unit);
+    if (!units.includes(this.selected)) this.selected = units[0];
+    for (const id of units) {
       const model = unitData(this.data, id),
         u = model.unit,
         card = document.createElement("button");
@@ -207,14 +211,14 @@ export class SortieUI {
     const toast = document.getElementById("killToast");
     for (const event of state.events || [])
       if (
-        event.type === "kill" &&
+        ["kill", "capture"].includes(event.type) &&
         event.actor === me.id &&
         !this.killSeen.has(event.id)
       ) {
         this.killSeen.add(event.id);
         if (state.time - event.t > 1) continue;
         this.killToastUntil = state.time + 2.5;
-        toast.textContent = `\u51fb\u7834 +${event.points}`;
+        toast.textContent = `${event.type === "capture" ? "\u5360\u9886" : "\u51fb\u7834"} +${event.points}`;
         toast.style.animation = "none";
         void toast.offsetWidth;
         toast.style.animation = "killReveal 2.5s ease-out both";

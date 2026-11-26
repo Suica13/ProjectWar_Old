@@ -3289,6 +3289,72 @@
       "source": "Resource/Sound/SE/Unit/Stagger_1.ogg",
       "file": "sounds/Stagger_1.ogg",
       "sha256": "4d6c41a0afe4840973a1ace868ccd51765668484b91259147ea519ad35895540"
+    },
+    {
+      "sourceProject": "BattleOperation2",
+      "source": "Resource/Image/Fx/Weapon/Shell/Image/RocketTrailLine_1.png",
+      "file": "effects/trails/RocketTrailLine_1.png",
+      "sha256": "1b4453395cd257c9df6dd66bd30715e0a707f303c01c7cff824a117f28d43809"
+    },
+    {
+      "sourceProject": "BattleOperation2",
+      "source": "Resource/Image/Fx/Weapon/Beam/Common/Image/Beam_TrailLine_1_Pink.png",
+      "file": "effects/trails/Beam_TrailLine_1_Pink.png",
+      "sha256": "d94bcd801d51a5e33bcdac7e3fa64bd96888fca1a7c7049953412c7c96be0535"
+    },
+    {
+      "sourceProject": "BattleOperation2",
+      "source": "Resource/Image/Fx/Weapon/Beam/Common/Image/Beam_TrailLine_1_S_Pink.png",
+      "file": "effects/trails/Beam_TrailLine_1_S_Pink.png",
+      "sha256": "08c3fcdbfa50ac0e0dcf381596b8605a2b353e33b172c56a39b3ef6c2b5d8e80"
+    },
+    {
+      "sourceProject": "BattleOperation2",
+      "source": "Resource/Image/Fx/Weapon/Beam/Common/Image/Beam_TrailLine_1_Yellow.png",
+      "file": "effects/trails/Beam_TrailLine_1_Yellow.png",
+      "sha256": "ac9287d2a2c1799087e424c58d987eef33e451bc336a3d450ac81a32c8fcd42a"
+    },
+    {
+      "sourceProject": "BattleOperation2",
+      "source": "Resource/Image/Fx/Weapon/Beam/Common/Image/Beam_TrailLine_1_S_Yellow.png",
+      "file": "effects/trails/Beam_TrailLine_1_S_Yellow.png",
+      "sha256": "3158d7626422dfbe901655ae6c897633e8c7ae45b01bbb0711cab23526e65177"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/animations/Common_Melee_F.json",
+      "file": "animations/MS_06F/Common_Melee_F.json",
+      "sha256": "87448fdbf322488dfe7d1fcf27ac4e29ed569ad39625099088a6120d11c1a5dc"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/Cqb_Fire_1_White_R.png",
+      "file": "effects/textures/Cqb_Fire_1_White_R.png",
+      "sha256": "25d4e655332c86b08f0e3041c1b7af3c130d5cc8ea453ace8e15e0804ffd70bb"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/Cqb_Fire_1_White_L.png",
+      "file": "effects/textures/Cqb_Fire_1_White_L.png",
+      "sha256": "8e3f0c51e2bfd228e4917ee8e66393b5a2c1d249103e8958d604fa8f40e8204e"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/animations/Common_Melee_F.json",
+      "file": "animations/MS_09/Common_Melee_F.json",
+      "sha256": "87448fdbf322488dfe7d1fcf27ac4e29ed569ad39625099088a6120d11c1a5dc"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/Cqb_Fire_1_Yellow_L.png",
+      "file": "effects/textures/Cqb_Fire_1_Yellow_L.png",
+      "sha256": "574cf89ac9337c469287c44a7287d9d1bbb0f5684e3cc04ca46c606fd9ce3500"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/animations/Common_Melee_F.json",
+      "file": "animations/MS_14A/Common_Melee_F.json",
+      "sha256": "87448fdbf322488dfe7d1fcf27ac4e29ed569ad39625099088a6120d11c1a5dc"
     }
   ]
 }

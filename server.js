@@ -1,5 +1,5 @@
 import { teamSpawn } from "./public/battle-map.js";
-import { normalizeLoadout } from "./public/catalog.js";
+import { normalizeLoadout, normalizeFormation, formationLoadouts } from "./public/catalog.js";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -7,6 +7,7 @@ import { WebSocketServer, WebSocket } from "ws";
 import { World, TUNING } from "./public/simulation.js";
 import { muzzlePosition } from "./public/skeleton.js";
 import { randomBot } from "./public/ai.js";
+const version = JSON.parse(fs.readFileSync(new URL("./package.json",import.meta.url),"utf8")).version;
 const root = path.join(import.meta.dirname, "public");
 const data = JSON.parse(
   fs.readFileSync(path.join(root, "assets/rgm79.json"), "utf8"),
@@ -19,6 +20,7 @@ export const server = http.createServer((req, res) => {
   res.end(
     JSON.stringify({
       service: "ProjectWar Server",
+      version,
       websocket: "/ws",
       rooms: rooms.size,
     }),
@@ -72,7 +74,8 @@ function roomList(ws) {
   });
 }
 function loadout(value) {
-  return normalizeLoadout(data, value);
+  const profile = { ...value, ...normalizeLoadout(data, value) };
+  return { ...normalizeLoadout(data, profile), formation: normalizeFormation(profile.formation, profile.unit), loadouts: Object.fromEntries(formationLoadouts(data, profile).map(c => [c.unit, c.kit])) };
 }
 function leave(ws) {
   const room = ws.room;
@@ -228,6 +231,8 @@ wss.on("connection", (ws) => {
         send(ws, { type: "deployment", ok });
       } else if (m.type === "input" && ws.room?.world) {
         ws.room.world.input(ws.id, m);
+        const actor = ws.room.world.actors.get(ws.id);
+        if (actor && Number.isSafeInteger(m.seq) && m.seq >= 0) actor.inputSeq = m.seq;
         ws.last = now;
       } else if (m.type === "leave") leave(ws);
       else if (m.type === "chat" && ws.room && now - chatAt > 400) {
@@ -262,13 +267,16 @@ const timer = setInterval(() => {
   }
   if (advanced)
     for (const room of rooms.values())
-      if (room.world) {
+      if (room.world && now - (room.lastSnapshot || 0) >= 1000 / 30) {
+        room.lastSnapshot = (room.lastSnapshot || now - 1000 / 30) + 1000 / 30;
+        if (now - room.lastSnapshot > 1000 / 30) room.lastSnapshot = now;
         if (room.world.match.ended && room.world.match.returnRemaining === 0) {
           returnRoom(room);
           continue;
         }
-        const state = room.world.snapshot();
-        for (const ws of room.clients) send(ws, state);
+        const payload = JSON.stringify(room.world.snapshot());
+        for (const ws of room.clients)
+          if (ws.readyState === WebSocket.OPEN && ws.bufferedAmount === 0) ws.send(payload);
       }
 }, 1000 / 60);
 server.on("close", () => {

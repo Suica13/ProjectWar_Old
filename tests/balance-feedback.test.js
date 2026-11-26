@@ -12,7 +12,7 @@ const data = JSON.parse(
   fs.readFileSync(new URL("../public/assets/rgm79.json", import.meta.url)),
 );
 
-test("all models use 75% source HP and double source shields; beam interval and DP changes", () => {
+test("all models use full source HP and double source shields; beam interval and DP changes", () => {
   for (const model of [data, ...Object.values(data.roster)]) {
     const source = JSON.parse(
       fs.readFileSync(
@@ -22,7 +22,7 @@ test("all models use 75% source HP and double source shields; beam interval and 
         ),
       ),
     );
-    assert.equal(model.unit.stats.hp, Math.round(source.stats.hp * 0.75));
+    assert.equal(model.unit.stats.hp, source.stats.hp);
     if (source.shield) assert.equal(model.unit.shield.hp, source.shield.hp * 2);
     for (const weapon of model.weapons) {
       if (/BeamSpray|BeamRifle|_BR$/i.test(weapon.id))

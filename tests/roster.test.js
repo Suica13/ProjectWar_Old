@@ -34,7 +34,7 @@ test("all four owned models retain source skeleton, textures and base attributes
       "defenses",
       "sourceStats",
     ])
-      assert.deepEqual(model.unit[field], field === "stats" ? {...source.stats, hp: Math.round(source.stats.hp * 0.75)} : field === "shield" && source.shield ? {...source.shield, hp: source.shield.hp * 2} : source[field]);
+      assert.deepEqual(field === "layers" ? model.unit.layers.filter(l => l.name !== "ZN_HeatHawk_AF_F") : model.unit[field], field === "stats" ? {...source.stats, hp: source.stats.hp} : field === "shield" && source.shield ? {...source.shield, hp: source.shield.hp * 2} : source[field]);
     for (const file of Object.values(model.unit.materials.textures))
       assert.ok(
         fs.existsSync(
@@ -144,7 +144,9 @@ test("ground GM missile launcher fires a three-round volley and skill deals dama
   w.input(a.id, { slot, skill: true });
   step(w, 0.3);
   assert.ok(b.hp < data.unit.stats.hp);
-  assert.ok(a.attack.skill);
+  assert.equal(a.attack, null);
+  assert.equal(a.boosting, false);
+  assert.equal(a.overheated, true);
   step(w, 4);
   assert.equal(a.attack, null);
 });

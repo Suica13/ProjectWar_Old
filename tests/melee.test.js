@@ -9,7 +9,7 @@ const data = JSON.parse(
 const step = (w, t) => {
   for (let n = 0; n < Math.ceil(t * 60); n++) w.step(1 / 60);
 };
-test("single melee lunges at 1.25x, rejects chaining and releases switching after shortened windup", () => {
+test("AF melee lunges at 1.25x, chains once and releases switching after recovery", () => {
   const w = new World(data, false),
     a = w.add("a");
   a.slot = 0;
@@ -24,9 +24,11 @@ test("single melee lunges at 1.25x, rejects chaining and releases switching afte
   w.input("a", { slot: 0, fire: true });
   w.input("a", { slot: 0 });
   step(w, 0.55);
+  assert.equal(a.attack.comboIndex, 1);
+  step(w, 1.2);
   assert.equal(a.attack, null);
   assert.equal(a.meleeBuffered, false);
-  assert.equal(a.comboIndex, 0);
+  assert.equal(a.comboIndex, 1);
   w.input("a", { slot: 1 });
   step(w, 0.6);
   assert.equal(a.slot, 1);
@@ -45,14 +47,14 @@ test("melee active window catches entering targets, then closes; every rendered 
   b.x = a.x;
   b.y = a.y - 110;
   step(w, 0.04);
-  assert.ok(b.hp < 19875);
+  assert.ok(b.hp < 26500);
   const hp = b.hp;
   step(w, 0.25);
   assert.equal(b.hp, hp);
   const c = w.add("c", false, a.x, a.y - 100);
   c.team = 1;
   step(w, 0.1);
-  assert.equal(c.hp, 19875);
+  assert.equal(c.hp, 26500);
   for (let t = 0; t <= 2; t += 0.01) {
     const pose = actorLocalPose(
       data,

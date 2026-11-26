@@ -43,7 +43,7 @@ test("Duel movement differentiates models and handles zero-duration Dom boost de
     );
   }
 });
-test("Dom and Zaku walking play the same Duel footstep", () => {
+test("Dom glides with looping propulsion while Zaku retains footsteps", () => {
   for (const id of ["MS_06F", "MS_09"]) {
     const w = new World(data, false),
       a = w.add(id, false, 1600, 1600, id);
@@ -57,7 +57,7 @@ test("Dom and Zaku walking play the same Duel footstep", () => {
     };
     audio.update([a], a, 0.2, true);
     audio.update([a], a, 0.26, true);
-    assert.deepEqual(played, ["sounds/duel-MechFoot_2.ogg"]);
+    assert.deepEqual(played, [id === "MS_09" ? "sounds/duel-Boost_1.ogg" : "sounds/duel-MechFoot_2.ogg"]);
   }
 });
 test("buffered second slash cancels recovery and begins from the previous sampled pose", () => {

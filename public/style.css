@@ -2150,48 +2150,50 @@ header .mission {
 
 #touchControls { display: none; }
 @media (any-pointer: coarse) {
-  #touchControls:not([hidden]) {
-    display: block;
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 5;
-  }
-  #touchControls button {
-    position: absolute;
-    pointer-events: auto;
-    touch-action: none;
-    user-select: none;
-    color: #e5f7ff;
-    border: 3px solid #9acdda99;
-    background: #112934bd;
-    border-radius: 50%;
-    font-size: 26px;
-  }
-  .stick {
-    width: 216px;
-    height: 216px;
-    padding: 0;
-    display: grid;
-    place-items: center;
-  }
-  .stick span {
-    display: grid;
-    place-items: center;
-    width: 46%;
-    height: 46%;
-    border-radius: 50%;
-    background: #467387bf;
-    pointer-events: none;
-  }
-  #movePad { left: 62px; bottom: 44px; }
-  #aimPad { right: 72px; bottom: 312px; }
-  #lockPad { right: 309px; bottom: 354px; width: 108px; height: 108px; }
-  #boostPad { right: 510px; bottom: 72px; width: 116px; height: 116px; }
-  .telemetry { bottom: 282px; }
-  .weapons { bottom: 18px; }
-  .weapons button { min-height: 78px; touch-action: manipulation; font-size: 22px; }
-  .weapons button > b { font-size: 20px; }
-  #start button, #battleMenu button, #menuButton { min-height: 70px; }
-  #start input, #start select { min-height: 60px; font-size: 26px; }
+  #touchControls:not([hidden]) { display:block; position:absolute; inset:0; pointer-events:none; z-index:5; }
+  #touchControls button { pointer-events:auto; touch-action:none; user-select:none; color:#e5f7ff; border:2px solid #9acdda99; background:#112934c9; border-radius:50%; font-size:26px; width:136px; height:136px; padding:0; }
+  #touchControls button.held { background:#3a7a8bd9; border-color:#b4f5ff; box-shadow:0 0 18px #7cdef377; }
+  .touch-actions { position:absolute; right:44px; bottom:350px; display:grid; grid-template-columns:repeat(3,136px); gap:16px; }
+  #touchControls #firePad { border-color:#ffb381; background:#70442cbb; font-size:32px; }
+  #touchControls #firePad.held { background:#b56b38dd; }
+  #touchControls #boostPad { position:absolute; right:504px; bottom:70px; }
+  .dynamic-stick { position:absolute; width:224px; height:224px; transform:translate(-50%,-50%); border:2px solid #9acdda88; border-radius:50%; background:#11293460; pointer-events:none; }
+  .dynamic-stick[hidden] { display:none; }
+  .dynamic-stick span { position:absolute; width:84px; height:84px; left:calc(50% - 42px); top:calc(50% - 42px); border:2px solid #b4e5efb0; border-radius:50%; background:#53899c99; }
+  #aimPad { border-color:#ffd2a599; }
+  #aimPad span { background:#b1814a99; border-color:#ffd2a5bb; }
+
 }
+
+#viewport.combat-cursor, #viewport.combat-cursor * { cursor:none; }
+#viewport.combat-cursor :is(button,button *,select,a,[role="button"]) { cursor:pointer; }
+#viewport.combat-cursor :is(input,textarea) { cursor:text; }
+
+#formationCards {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding:30px 12px}
+.formation-card {display:flex;flex-direction:column;gap:12px;text-align:left;padding:18px;min-width:0;height:auto;cursor:default}
+.formation-card .storage-preview {width:100%;height:260px}
+.formation-card canvas {width:100%;height:100%;object-fit:contain}
+.formation-card strong {font-size:24px}.formation-card small {min-height:38px;color:#b7cbd7}
+.formation-unit {width:100%;padding:12px;background:#0c2434;color:#e0f2ff;border:1px solid #527488;font-size:19px}
+.formation-pilot {height:130px;border:1px dashed #516b7b;display:flex;align-items:center;justify-content:center;gap:20px;color:#88a1b3;background:#0b1b2b99}
+.formation-pilot i {font-size:44px;font-style:normal}
+#playerCurrency {display:flex;align-items:center;gap:16px}
+#playerCurrency span {display:inline-flex;align-items:center;gap:6px}
+#playerCurrency svg {width:20px;height:20px;fill:currentColor}
+#playerCurrency .resource-money {color:#f2cb65}
+#playerCurrency .resource-supplies {color:#83d49a}
+
+.formation-card .formation-pilot {width:100%}
+.formation-card .formation-pilot span {align-self:center}
+#start .formation-card .formation-unit {width:100%;max-width:none}
+
+/* Mouse input passes through the weapon readout; touch retains its weapon controls. */
+@media (pointer: fine) {
+  .weapons, .weapons * { pointer-events: none !important; }
+}
+.heat.meter.boost { transform: scale(1.25); transform-origin: center bottom; }
+#chat { opacity:0; visibility:hidden; pointer-events:none; transition:opacity .3s ease, visibility 0s linear .3s; }
+#chat.chat-visible { opacity:1; visibility:visible; transition:opacity .3s ease; }
+#chat:not(.chat-editing) #chatForm { display:none; }
+#chat.chat-editing, #chat.chat-editing * { pointer-events:auto; }
+#chat:not(.chat-editing), #chat:not(.chat-editing) * { pointer-events:none !important; }

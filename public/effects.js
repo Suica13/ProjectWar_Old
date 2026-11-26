@@ -12,7 +12,7 @@ export function effectFrame(e, age) {
 }
 export function eventEffects(data, event) {
   data = unitData(data, event);
-  if (event.type === "boostStart") return [];
+  if (event.type === "boostStart") return ["Boost_Start"];
   if (event.type === "fire") {
     const w = event.skill ? data.skills[0] : data.weapons[event.slot];
     return event.slot === 0
@@ -34,7 +34,10 @@ export async function loadEffects(data) {
   for (const w of [data, ...Object.values(data.roster || {})].flatMap(
     (d) => d.weapons,
   ))
-    if (w.projectile) files.add(w.projectile.texture.replace("../../", ""));
+    if (w.projectile) {
+      files.add(w.projectile.texture.replace("../../", ""));
+      if (w.projectile.trail) files.add(w.projectile.trail.texture);
+    }
   const images = {};
   await Promise.all(
     [...files].map(async (file) => {
@@ -78,6 +81,11 @@ export function drawEffect(
   ctx.rotate(angle + ((effect.rotation + 90) * Math.PI) / 180);
   ctx.scale(size, size);
   ctx.globalAlpha *= effect.alpha;
+  if (/Cqb_(Fire|Hit)|Beam_Fire|MG_Fire|BZ_Fire/.test(id)) {
+    ctx.shadowColor = /Pink/.test(id) ? "#ff83cf66" : /Yellow/.test(id) ? "#ffe57966" : /Cqb_Hit/.test(id) ? "#fff1b740" : "#ffd38a66";
+    ctx.shadowBlur = /Cqb_Hit/.test(id) ? 4 : 6;
+    ctx.globalCompositeOperation = "source-over";
+  }
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(
     image,
@@ -106,11 +114,16 @@ export function drawProjectile(ctx, data, images, p, elapsed = 0) {
     p.y + Math.sin(p.angle) * distance,
   );
   ctx.rotate(p.angle + Math.PI / 2 + ((config.rotation || 0) * Math.PI) / 180);
-  if (config.tracer) {
+  if (config.trail?.kind === "beam") {
+    ctx.shadowColor = config.trail.color + "66";
+    ctx.shadowBlur = config.trail.glow * 0.4;
+    ctx.globalCompositeOperation = "source-over";
+  }
+  if (config.tracer && !config.trail) {
     ctx.strokeStyle = "#ffe8aa";
     ctx.lineWidth = 4;
     ctx.shadowColor = "#ffbb55";
-    ctx.shadowBlur = 8;
+    ctx.shadowBlur = 3;
     ctx.beginPath();
     ctx.moveTo(0, 0);
     ctx.lineTo(0, Math.min(65, p.speed * 0.035));
@@ -218,7 +231,7 @@ export class CombatEffects {
             this.data,
             { ...actor, ammo, secondaryBarrel: e.barrel },
             e.slot,
-            time,
+            actor.renderTime ?? time,
           );
           point.y -= actor.elevation || 0;
           angle = actor.angle;

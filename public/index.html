@@ -3,7 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>ProjectWar</title>
+    <meta name="application-version" content="0.2.0" />
+    <title>ProjectWar 0.2.0</title>
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
@@ -59,10 +60,19 @@
         <div><i id="enBar"></i></div>
       </section>
       <section id="touchControls" aria-label="战斗操作" hidden>
-        <button id="movePad" class="stick"><span>移动</span></button>
-        <button id="aimPad" class="stick"><span>瞄准</span></button>
-        <button id="lockPad">锁定</button>
-        <button id="boostPad">推进</button>
+        <div id="movePad" class="dynamic-stick" hidden><span></span></div>
+        <div id="aimPad" class="dynamic-stick" hidden><span></span></div>
+        <div class="touch-actions">
+          <button id="lockPad" data-touch-action="lock">锁定</button>
+          <button id="secondaryPad" data-touch-action="secondary">
+            副武器
+          </button>
+          <button id="reloadPad" data-touch-action="reload">换弹</button>
+          <button id="guardPad" data-touch-action="guard">防御</button>
+          <button id="skillPad" data-touch-action="skill">技能</button>
+          <button id="firePad" data-touch-action="fire">开火</button>
+        </div>
+        <button id="boostPad" data-touch-action="boost">推进</button>
       </section>
       <section class="weapons">
         <div class="weapon-heading">WEAPON</div>
@@ -117,11 +127,12 @@
           <button data-page="room">房间 <small>ROOM</small></button>
           <button data-page="facilities">设施 <small>FACILITIES</small></button>
           <button data-page="storage">格纳库 <small>STORAGE</small></button>
+          <button data-page="formation">编组 <small>FORMATION</small></button>
           <button data-page="hangar">客制化 <small>CUSTOMIZE</small></button>
         </nav>
         <div id="shellProfile">
           <div id="playerCurrency" aria-label="玩家货币">
-            资金 <b>0</b>　物资 <b>0</b>
+            <span class="resource-money" title="资金"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 4v1h3v2h-6v2h4a3 3 0 0 1 0 6h-1v1h-2v-1H8v-2h6v-2h-4a3 3 0 0 1 0-6h1V6Z"/></svg><b>0</b></span><span class="resource-supplies" title="物资"><svg viewBox="0 0 24 24"><path d="M3 7 12 2l9 5v11l-9 5-9-5Zm2 1v9l6 3v-9Zm8 3v9l6-3V8ZM7 7l5 3 5-3-5-3Z"/></svg><b>0</b></span>
           </div>
           <label
             >玩家名称
@@ -237,6 +248,7 @@
             ><button data-close="roomCreate">取消</button>
           </div>
         </dialog>
+        <section data-base-page="formation" hidden class="base-panel"><div id="formationCards"></div></section>
         <section data-base-page="hangar" hidden class="base-panel">
           <div id="hangarContent"></div>
         </section>

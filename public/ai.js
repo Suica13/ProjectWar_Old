@@ -118,13 +118,16 @@ export function botInput(world, a, model) {
       phase: random() * 20,
       range: 0.72 + random() * 0.16,
       strafe: 0.9 + random() * 1.5,
-      volley: 0.8 + random() * 0.8,
-      secondary: 4 + random() * 2,
+      volley: 2.2 + random() * 1.3,
+      secondary: 7 + random() * 4,
       side: random() < 0.5 ? -1 : 1,
       personality: ["balanced", "brawler", "ranged"][Math.floor(random() * 3)],
       dodgeChance: 0.15 + random() * 0.15,
       reaction: 0.12 + random() * 0.12,
       seed: Math.floor(random() * 4294967296),
+      aimDelay: 0.25 + random() * 0.2,
+      aimError: 0.055 + random() * 0.055,
+      prediction: 0.55 + random() * 0.2,
     };
   }
   const style = a.aiStyle,
@@ -258,18 +261,41 @@ export function botInput(world, a, model) {
     );
     [x, y] = next || [0, 0];
   }
-  const flight = dist / Math.max(1, gun.tuning.speed);
+  if (
+    target &&
+    (!a.aiObservation ||
+      a.aiObservation.id !== target.id ||
+      world.time >= a.aiObserveAt)
+  ) {
+    a.aiObservation = {
+      id: target.id,
+      x: target.x,
+      y: target.y,
+      vx: target.vx || 0,
+      vy: target.vy || 0,
+    };
+    a.aiObserveAt = world.time + (style.aimDelay || 0.35);
+  }
+  const observed = a.aiObservation || goal;
+  const flight =
+    (dist / Math.max(1, gun.tuning.speed)) * (style.prediction || 0.65);
+  const origin = target && !melee ? world.muzzle?.(a,slot) || a : a;
   const aim =
     target && !melee
       ? Math.atan2(
-          goal.y + (target.vy || 0) * flight - a.y,
-          goal.x + (target.vx || 0) * flight - a.x,
+          observed.y + observed.vy * flight - origin.y,
+          observed.x + observed.vx * flight - origin.x,
         )
       : Math.atan2(goal.y - a.y, goal.x - a.x);
   return {
     x,
     y,
-    aim,
+    aim:
+      aim +
+      (target && !melee
+        ? Math.min(style.aimError || .08, Math.atan2((12+(style.aimError||.08)*100)*(Math.hypot(observed.vx||0,observed.vy||0)<5?.55:1),Math.max(1,dist))) *
+          (Math.sin(clock * 1.7) + 0.35 * Math.sin(clock * 3.1))
+        : 0),
     slot,
     lock:
       gun.category === "missile" &&
@@ -281,13 +307,13 @@ export function botInput(world, a, model) {
       !!target &&
       clear &&
       dist < (melee ? meleeRange + 25 : range * 0.95) &&
-      (melee || clock % style.volley < style.volley * 0.76),
+      (melee || clock % style.volley < style.volley * 0.35),
     reload: !gun.infiniteAmmo && a.ammo[a.primarySlot] === 0,
     boost:
       (dodging ||
         ((melee || pursuingMelee) && dist > meleeRange) ||
         dist > range * 0.95) &&
-      a.heat < 75 &&
+      a.heat < (model.unit.boostCapacity ?? 100) * .75 &&
       !a.overheated,
     secondary:
       !!target && clear && dist < 720 && clock % style.secondary < 0.15,

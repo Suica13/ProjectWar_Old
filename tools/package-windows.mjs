@@ -30,6 +30,7 @@ for (const kind of ["Server"]) {
     fs.mkdirSync(path.join(dest, "public/assets"), { recursive: true });
     for (const file of [
       "simulation.js",
+      "combat-view.js",
       "ai.js",
       "battle-map.js",
       "skeleton.js",

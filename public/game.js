@@ -1,3 +1,7 @@
+import { inLockView, MIN_ZOOM, boundedViewAim, drawLockFrame, drawMotionFeedback } from "./combat-view.js";
+import { SnapshotTimeline, LocalMotion } from "./network-motion.js";
+import { ProjectileTrails } from "./projectile-trails.js";
+import { TouchControls } from "./touch-controls.js";
 import { drawRoleBadge } from "./unit-badge.js";
 import { Spectator } from "./spectator.js";
 import { loadBattleMap, drawBattleMap } from "./battle-map.js";
@@ -8,7 +12,6 @@ import {
   weaponTuning,
   lockAimPoint,
   TUNING,
-  movementVelocity,
   wrap,
 } from "./simulation.js";
 import { muzzlePosition, drawActor, loadImages } from "./skeleton.js";
@@ -35,7 +38,9 @@ const W = 1920,
   anchor = { x: 960, y: 640 };
 let scale = 1;
 let mapCanvas;
-let cameraZoom = 0.75;
+let cameraZoom = 0.5;
+const cameraPan = { x: 0, y: 0 };
+const pointerAim = { x: 960, y: 380 };
 const spectator = new Spectator();
 let cameraAnchor = null;
 const cursor = { x: 960, y: 380 };
@@ -57,9 +62,9 @@ let data,
   images,
   effectImages,
   effects,
+  projectileTrails,
   audio,
   state = null,
-  previous = null,
   received = 0,
   id = null,
   ws = null,
@@ -70,6 +75,8 @@ let data,
   mouseDown = false,
   retry = null;
 const keys = new Set();
+const timeline = new SnapshotTimeline();
+let localMotion = null, hudAt = 0;
 let visualTime = 0,
   lastFrame = performance.now(),
   fps = 60;
@@ -172,70 +179,23 @@ const blocked = () =>
   $("inspector").open ||
   $("battleMenu").open ||
   document.activeElement?.tagName === "INPUT";
-const touch = { x: 0, y: 0, fire: false, boost: false };
-const heldPads = new Map();
 const touchScreen = matchMedia("(any-pointer: coarse)");
+const touchControls = new TouchControls({
+  canvas,
+  layer: $("touchControls"),
+  blocked,
+  onChange: () => send(),
+  onAim: (angle) => {
+    aim = angle;
+    pointerAim.x = anchor.x + 300 * Math.cos(aim);
+    pointerAim.y = anchor.y + 300 * Math.sin(aim);
+  },
+  onLock: () => toggleLock(),
+});
+const touch = touchControls.input;
 function clearPads() {
-  for (const [pad, pointer] of heldPads) {
-    if (pad.hasPointerCapture(pointer)) pad.releasePointerCapture(pointer);
-    pad.firstElementChild?.style.removeProperty("transform");
-  }
-  heldPads.clear();
-  Object.assign(touch, { x: 0, y: 0, fire: false, boost: false });
+  touchControls.clear();
 }
-function readPad(pad, event) {
-  if (pad.id === "boostPad") {
-    touch.boost = true;
-    return;
-  }
-  const rect = pad.getBoundingClientRect();
-  const x = (event.clientX - rect.left) * 2 / rect.width - 1;
-  const y = (event.clientY - rect.top) * 2 / rect.height - 1;
-  const distance = Math.hypot(x, y);
-  const limit = Math.max(1, distance);
-  pad.firstElementChild.style.transform =
-    `translate(${x / limit * 55}%, ${y / limit * 55}%)`;
-  if (pad.id === "movePad") {
-    touch.x = Math.abs(x / limit) > 0.32 ? Math.sign(x) : 0;
-    touch.y = Math.abs(y / limit) > 0.32 ? Math.sign(y) : 0;
-  } else {
-    touch.fire = distance > 0.25;
-    if (touch.fire) {
-      aim = Math.atan2(y, x);
-      cursor.x = anchor.x + 400 * Math.cos(aim);
-      cursor.y = anchor.y + 400 * Math.sin(aim);
-    }
-  }
-}
-for (const pad of [$("movePad"), $("aimPad"), $("boostPad")]) {
-  pad.onpointerdown = (event) => {
-    if (blocked() || heldPads.has(pad)) return;
-    event.preventDefault();
-    heldPads.set(pad, event.pointerId);
-    pad.setPointerCapture(event.pointerId);
-    readPad(pad, event);
-    send();
-  };
-  pad.onpointermove = (event) => {
-    if (heldPads.get(pad) !== event.pointerId || blocked()) return;
-    readPad(pad, event);
-    send();
-  };
-  pad.onpointerup = pad.onpointercancel = pad.onlostpointercapture = (event) => {
-    if (heldPads.get(pad) !== event.pointerId) return;
-    heldPads.delete(pad);
-    pad.firstElementChild?.style.removeProperty("transform");
-    if (pad.id === "movePad") touch.x = touch.y = 0;
-    if (pad.id === "aimPad") touch.fire = false;
-    if (pad.id === "boostPad") touch.boost = false;
-    send();
-  };
-}
-$("lockPad").onclick = () => {
-  if (blocked()) return;
-  toggleLock();
-  send();
-};
 function transmit(msg) {
   if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify(msg));
 }
@@ -243,20 +203,30 @@ function send() {
   const active = !blocked();
   const input = {
     type: "input",
-    x: active ? (touch.x || Number(keys.has("KeyD")) - Number(keys.has("KeyA"))) : 0,
-    y: active ? (touch.y || Number(keys.has("KeyS")) - Number(keys.has("KeyW"))) : 0,
+    x: active
+      ? touch.x || Number(keys.has("KeyD")) - Number(keys.has("KeyA"))
+      : 0,
+    y: active
+      ? touch.y || Number(keys.has("KeyS")) - Number(keys.has("KeyW"))
+      : 0,
     aim,
     slot,
     fire: active && (mouseDown || touch.fire),
-    boost: active && (touch.boost || keys.has("ShiftLeft") || keys.has("ShiftRight")),
-    guard: active && keys.has("Space"),
-    reload: active && keys.has("KeyR"),
-    secondary: active && keys.has("KeyQ"),
-    skill: active && keys.has("KeyE"),
+    boost:
+      active &&
+      (touch.boost || keys.has("ShiftLeft") || keys.has("ShiftRight")),
+    guard: active && (touch.guard || keys.has("Space")),
+    reload: active && (touch.reload || keys.has("KeyR")),
+    secondary: active && (touch.secondary || keys.has("KeyQ")),
+    skill: active && (touch.skill || keys.has("KeyE")),
     lock,
+    viewX: cameraPan.x, viewY: cameraPan.y,
   };
   if (localWorld) localWorld.input(id, input);
-  else if (started) transmit(input);
+  else if (started) {
+    input.seq = localMotion?.input(id, input, performance.now());
+    transmit(input);
+  }
 }
 function begin() {
   started = true;
@@ -268,15 +238,26 @@ function begin() {
   sortieUI.open();
 }
 function acceptState(msg) {
-  previous = state;
   state = msg;
   received = performance.now();
+  if (!localWorld) {
+    timeline.push(msg, received);
+    localMotion ??= new LocalMotion(data);
+    localMotion.accept(msg, id, received);
+  }
   if (lock && !state.actors.some((a) => a.id === lock && a.hp > 0)) lock = null;
+}
+let chatUntil = 0;
+function refreshChat() {
+  const editing = document.activeElement === $("chatInput");
+  $("chat").classList.toggle("chat-editing", editing);
+  $("chat").classList.toggle("chat-visible", started && (editing || performance.now() < chatUntil));
 }
 function chat(name, message) {
   const line = document.createElement("div");
   line.textContent = `${name}: ${message}`;
   $("chatLog").append(line);
+  if (started) { chatUntil = performance.now() + 5300; audio?.notifyChat(); refreshChat(); }
   while ($("chatLog").children.length > 60) $("chatLog").firstChild.remove();
   $("chatLog").scrollTop = 99999;
   if ($("roomChatLog")) {
@@ -326,6 +307,7 @@ function connect(address = $("serverAddress").value, presetName = null) {
     if (m.type === "welcome") {
       id = m.id;
       effects.events.clear();
+      projectileTrails?.clear();
       effects.seen.clear();
       audio.silence();
     }
@@ -379,7 +361,10 @@ function leave(close = true) {
   resetInput();
   started = false;
   localWorld = null;
-  state = previous = null;
+  state = null;
+  timeline.reset();
+  visualTime = 0;
+  localMotion?.reset();
   lock = null;
   slot = 1;
   aim = -Math.PI / 2;
@@ -387,6 +372,7 @@ function leave(close = true) {
   music.pause();
   playMenuMusic();
   effects.events.clear();
+  projectileTrails?.clear();
   effects.seen.clear();
   $("start").hidden = false;
   $("death").hidden = true;
@@ -518,7 +504,10 @@ function returnToRoom(destination = "room") {
   resetInput();
   started = false;
   localWorld = null;
-  state = previous = null;
+  state = null;
+  timeline.reset();
+  visualTime = 0;
+  localMotion?.reset();
   sortieUI.close();
   $("death").hidden = true;
   $("start").hidden = false;
@@ -533,7 +522,9 @@ function returnToRoom(destination = "room") {
 }
 $("menuButton").onclick = openSettings;
 $("resume").onclick = () => $("battleMenu").close();
+$("chatInput").onblur = refreshChat;
 $("chatInput").onfocus = () => {
+  refreshChat();
   resetInput();
   send();
 };
@@ -583,21 +574,32 @@ canvas.addEventListener(
     if (!started || blocked()) return;
     e.preventDefault();
     cameraZoom = Math.max(
-      0.5,
+      MIN_ZOOM,
       Math.min(1.25, cameraZoom * Math.exp(-e.deltaY * 0.001)),
     );
   },
   { passive: false },
 );
 canvas.addEventListener("contextmenu", (e) => e.preventDefault());
-addEventListener("mousemove", (e) => {
-  if (!started || $("inspector").open || e.target !== canvas) return;
-  const rect = canvas.getBoundingClientRect();
-  cursor.x = (e.clientX - rect.left) / scale;
-  cursor.y = (e.clientY - rect.top) / scale;
-  if (Math.hypot(cursor.x - anchor.x, cursor.y - anchor.y) > 5)
-    aim = Math.atan2(cursor.y - anchor.y, cursor.x - anchor.x);
-});
+addEventListener(
+  "pointermove",
+  (e) => {
+    if (e.pointerType !== "mouse" || blocked()) return;
+    const rect = canvas.getBoundingClientRect();
+    if (
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom
+    )
+      return;
+    pointerAim.x = (e.clientX - rect.left) / scale;
+    pointerAim.y = (e.clientY - rect.top) / scale;
+    if (Math.hypot(cursor.x - anchor.x, cursor.y - anchor.y) > 5)
+      aim = Math.atan2(cursor.y - anchor.y + cameraPan.y * cameraZoom, cursor.x - anchor.x + cameraPan.x * cameraZoom);
+  },
+  { capture: true },
+);
 addEventListener("keydown", (e) => {
   if (
     e.code === "Enter" &&
@@ -605,9 +607,12 @@ addEventListener("keydown", (e) => {
     document.activeElement !== $("chatInput")
   ) {
     e.preventDefault();
+    if ($( "battleMenu").open || $("inspector").open || document.activeElement?.tagName === "INPUT") return;
+    $("chat").classList.add("chat-visible", "chat-editing");
     $("chatInput").focus();
     return;
   }
+  if (e.code === "Escape" && document.activeElement === $("chatInput")) { $("chatInput").blur(); return; }
   if (blocked()) return;
   if (["Space", "Tab", "ArrowUp", "ArrowDown"].includes(e.code))
     e.preventDefault();
@@ -651,7 +656,7 @@ function toggleLock() {
   if (!me) return;
   if (lock) {
     lock = null;
-    aim = Math.atan2(cursor.y - anchor.y, cursor.x - anchor.x);
+    aim = Math.atan2(cursor.y - anchor.y + cameraPan.y * cameraZoom, cursor.x - anchor.x + cameraPan.x * cameraZoom);
     return;
   }
   const candidates = state.actors
@@ -660,10 +665,7 @@ function toggleLock() {
         a.id !== id &&
         a.team !== me.team &&
         a.hp > 0 &&
-        Math.hypot(a.x - me.x, a.y - me.y) <
-          ((unitData(data, me).unit.duel?.lockRange || 0) *
-            (unitData(data, me).unit.duel?.worldScale || 0) ||
-            TUNING.lockRange),
+        inLockView(me, a, cameraPan),
     )
     .map((a) => ({
       a,
@@ -696,8 +698,8 @@ function text(t, x, y, size = 16, color = "#aec8d1", align = "center") {
 }
 function screen(a, me) {
   return {
-    x: anchor.x + (a.x - me.x) * cameraZoom,
-    y: anchor.y + (a.y - me.y) * cameraZoom,
+    x: anchor.x + (a.x - me.x - cameraPan.x) * cameraZoom,
+    y: anchor.y + (a.y - me.y - cameraPan.y) * cameraZoom,
   };
 }
 function updateHud(me) {
@@ -716,8 +718,8 @@ function updateHud(me) {
   $("enText").textContent =
     me.boostCooldown > 0
       ? `CD ${me.boostCooldown.toFixed(1)}s`
-      : `${Math.ceil(me.heat)} / 100`;
-  $("enBar").style.width = `${me.heat}%`;
+      : `${Math.ceil(me.heat)} / ${unitData(data, me).unit.boostCapacity ?? 100}`;
+  $("enBar").style.width = `${me.heat / (unitData(data, me).unit.boostCapacity ?? 100) * 100}%`;
   $("enBar").style.background = me.overheated ? "#ff785b" : "#e7c875";
   $("dpText").textContent = `${Math.ceil(me.dp)} / 1000`;
   $("dpBar").style.width = `${me.dp / 10}%`;
@@ -808,14 +810,17 @@ function updateHud(me) {
     const remaining =
       slotId === 2
         ? Math.max(0, (me.secondaryReady || 0) - state.time)
-        : Math.max(0, (me.weaponReady[slotId] || 0) - state.time);
+        : weapon.category === "machine_gun"
+          ? 0
+          : Math.max(0, (me.weaponReady[slotId] || 0) - state.time);
     const duration =
       slotId === 2
         ? weapon.burst?.cooldown || 1
         : slotId === 0
           ? model.melee.duration
           : weapon.tuning.interval;
-    const progress = reloading
+    const heatLocked = !!me.weaponHeatLocked?.[me.slot];
+  const progress = heatLocked ? (me.weaponHeat?.[me.slot] || 0) / 100 : reloading
       ? 1 - me.reload / weapon.tuning.reload
       : remaining / duration;
     button.style.setProperty(
@@ -830,6 +835,8 @@ function updateHud(me) {
     ? me.stun === "down"
       ? "倒地 / 恢复中"
       : "失衡 / 硬直"
+    : me.attack?.skill
+      ? "\u51b2\u649e / DP \u6297\u6027 +500"
     : me.switchUntil > state.time
       ? "切换武器"
       : me.overheated
@@ -849,7 +856,7 @@ function drawWorld(me, actors, time) {
   ctx.save();
   ctx.translate(anchor.x, anchor.y);
   ctx.scale(cameraZoom, cameraZoom);
-  ctx.translate(-me.x, -me.y);
+  ctx.translate(-me.x - cameraPan.x, -me.y - cameraPan.y);
   drawBattleMap(ctx, data.battleMap, mapCanvas, state.buildings);
   for (const p of state.points || []) {
     ctx.strokeStyle =
@@ -877,6 +884,8 @@ function drawWorld(me, actors, time) {
     ctx.fillText(p.name, p.x, p.y - 80);
   }
   for (const a of actors) {
+    const viewportPoint = screen(a, me);
+    if (viewportPoint.x < -220 || viewportPoint.x > W + 220 || viewportPoint.y < -220 || viewportPoint.y > H + 220) continue;
     if (a.hp <= 0 && time - a.clipStart >= data.presentation.deathDelay)
       continue;
     if (settings.shadows) {
@@ -885,7 +894,7 @@ function drawWorld(me, actors, time) {
       ctx.ellipse(a.x + 6, a.y + 12, 35, 27, 0, 0, Math.PI * 2);
       ctx.fill();
     }
-    drawActor(ctx, data, images, a, time);
+    drawActor(ctx, data, images, a, a.renderTime ?? time);
     if (a.hp > 0 && (a.spawnProtectedUntil || 0) > state.time) {
       ctx.strokeStyle = "#8beaffaa";
       ctx.lineWidth = 2;
@@ -894,6 +903,12 @@ function drawWorld(me, actors, time) {
       ctx.stroke();
     }
   }
+  projectileTrails.draw(
+    ctx,
+    state.projectiles,
+    time,
+    Math.max(0, time - state.time),
+  );
   for (const p of state.projectiles)
     drawProjectile(ctx, data, effectImages, p, Math.max(0, time - state.time));
   effects.draw(ctx, actors, time, me, started && !document.hidden);
@@ -919,16 +934,7 @@ function drawWorld(me, actors, time) {
     );
     drawRoleBadge(ctx, unitData(data, a).unit.combatRole, p.x - 68, p.y - 74);
     if (a.id === me.lock) {
-      ctx.strokeStyle = "#ffb77c";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(p.x - 55, p.y - 55, 110, 110);
-      text(
-        `${Math.round(Math.hypot(a.x - me.x, a.y - me.y))} u`,
-        p.x,
-        p.y + 82,
-        14,
-        "#ffbd85",
-      );
+      drawLockFrame(ctx, p, Math.hypot(a.x - me.x, a.y - me.y));
     }
   }
   ctx.strokeStyle = me.lock ? "#ffb77c" : "#9bd3d2";
@@ -943,16 +949,17 @@ function drawWorld(me, actors, time) {
         me.slot > 0 ? muzzlePosition(data, me, me.slot, time) : me,
       )
     : null;
-  const reticle = target ? screen(lead, me) : cursor;
-  ctx.moveTo(reticle.x - 6, reticle.y);
-  ctx.lineTo(reticle.x + 6, reticle.y);
-  ctx.moveTo(reticle.x, reticle.y - 6);
-  ctx.lineTo(reticle.x, reticle.y + 6);
+  const limitedLead = lead ? boundedViewAim(lead.x - me.x, lead.y - me.y, cameraPan) : null;
+  const reticle = limitedLead ? screen({x:me.x+limitedLead.x,y:me.y+limitedLead.y}, me) : cursor;
+  ctx.moveTo(reticle.x - 11.25, reticle.y);
+  ctx.lineTo(reticle.x + 11.25, reticle.y);
+  ctx.moveTo(reticle.x, reticle.y - 11.25);
+  ctx.lineTo(reticle.x, reticle.y + 11.25);
   for (const side of [-1, 1]) {
-    ctx.moveTo(reticle.x + side * 14, reticle.y - 12);
-    ctx.lineTo(reticle.x + side * 22, reticle.y - 12);
-    ctx.lineTo(reticle.x + side * 22, reticle.y + 12);
-    ctx.lineTo(reticle.x + side * 14, reticle.y + 12);
+    ctx.moveTo(reticle.x + side * 26.25, reticle.y - 22.5);
+    ctx.lineTo(reticle.x + side * 40, reticle.y - 22.5);
+    ctx.lineTo(reticle.x + side * 40, reticle.y + 22.5);
+    ctx.lineTo(reticle.x + side * 26.25, reticle.y + 22.5);
   }
   ctx.stroke();
   const weapon = unitData(data, me).weapons[me.slot],
@@ -960,7 +967,7 @@ function drawWorld(me, actors, time) {
   const reloading = me.reload > 0 && me.reloadSlot === me.slot;
   const remaining = Math.max(
     0,
-    (me.weaponReady?.[me.slot] || 0) - state.time,
+    weapon.category === "machine_gun" ? 0 : (me.weaponReady?.[me.slot] || 0) - state.time,
     (me.switchUntil || 0) - state.time,
   );
   const blocked =
@@ -970,21 +977,23 @@ function drawWorld(me, actors, time) {
     me.weaponHeatLocked?.[me.slot] ||
     (tune.magazine && me.ammo[me.slot] <= 0) ||
     me.en < (weapon.energyCost || 0);
-  const progress = reloading
+  const heatLocked = !!me.weaponHeatLocked?.[me.slot];
+  const progress = heatLocked ? (me.weaponHeat?.[me.slot] || 0) / 100 : reloading
     ? 1 - me.reload / tune.reload
     : blocked
       ? 0
       : 1 - Math.min(1, remaining / Math.max(0.01, tune.interval));
   ctx.fillStyle = "#0a1829dd";
-  ctx.fillRect(reticle.x - 27, reticle.y + 23, 54, 6);
+  ctx.fillRect(reticle.x - 45.0, reticle.y + 38.75, 90, 8.75);
   ctx.fillStyle = reloading
     ? "#edcf68"
     : blocked || remaining > 0
       ? "#e97676"
       : "#83eee3";
-  ctx.fillRect(reticle.x - 27, reticle.y + 23, 54 * Math.max(0, progress), 6);
+  ctx.fillRect(reticle.x - 45.0, reticle.y + 38.75, 90 * Math.max(0, progress), 8.75);
+  if (heatLocked) text("OVERHEAT", reticle.x, reticle.y + 66.25, 12, "#ff7777");
   if (!blocked && !reloading && remaining <= 0)
-    text("OK", reticle.x, reticle.y + 43, 11, "#a4f6ed");
+    text("OK", reticle.x, reticle.y + 66.25, 11, "#a4f6ed");
   if (target && me.slot > 0 && lead !== target) {
     const center = screen(target, me);
     ctx.strokeStyle = "#7de4d4";
@@ -1011,11 +1020,12 @@ function drawWorld(me, actors, time) {
       [1, -1],
       [1, 1],
     ]) {
-      ctx.moveTo(reticle.x + x * 12, reticle.y + y * 12);
-      ctx.lineTo(reticle.x + x * 24, reticle.y + y * 24);
+      ctx.moveTo(reticle.x + x * 15, reticle.y + y * 15);
+      ctx.lineTo(reticle.x + x * 30, reticle.y + y * 30);
     }
     ctx.stroke();
   }
+  drawMotionFeedback(ctx, me, time, screen(me, me), state.match.ended);
   // North-up radar follows the player, independent of camera zoom.
   const radar = { x: 44, y: 36, size: 250, range: 1000 };
   ctx.fillStyle = "#0a1722df";
@@ -1071,6 +1081,8 @@ function drawWorld(me, actors, time) {
   }
 }
 function frame(now) {
+  refreshChat();
+  view.classList.toggle("combat-cursor", started && !blocked());
   const hidePads = !touchScreen.matches || Boolean(blocked());
   if ($("touchControls").hidden !== hidePads) {
     $("touchControls").hidden = hidePads;
@@ -1094,57 +1106,48 @@ function frame(now) {
   }
   fps = fps * 0.95 + Math.min(240, 1 / Math.max(dt, 0.001)) * 0.05;
   if (state && images) {
-    const elapsed = Math.min(0.1, Math.max(0, (now - received) / 1000)),
-      alpha = Math.min(
-        1,
-        elapsed / Math.max(1 / 60, state.time - (previous?.time ?? state.time)),
-      ),
-      old = new Map(previous?.actors.map((a) => [a.id, a]) || []);
-    const actors = state.actors.map((a) => {
-      if (a.id === id && a.hp > 0) {
-        const active = !blocked();
-        const input = {
-          x: active ? (touch.x || Number(keys.has("KeyD")) - Number(keys.has("KeyA"))) : 0,
-          y: active ? (touch.y || Number(keys.has("KeyS")) - Number(keys.has("KeyW"))) : 0,
-        };
-        const velocity = movementVelocity(unitData(data, a).unit, a, input);
-        const x = a.x;
-        const y = a.y;
-        const target = state.actors.find((b) => b.id === lock && b.hp > 0);
-        return {
-          ...a,
-          x,
-          y,
-          angle: a.angle,
-        };
-      }
-      const b = old.get(a.id);
-      return b && a.hp > 0 && b.hp > 0
-        ? {
-            ...a,
-            x: b.x + (a.x - b.x) * alpha,
-            y: b.y + (a.y - b.y) * alpha,
-            angle: b.angle + wrap(a.angle - b.angle) * alpha,
-          }
-        : a;
-    });
-    const me = actors.find((a) => a.id === id);
-    // Physics stays at 60 Hz; animation uses the continuous render clock.
-    visualTime = state.time + (localWorld ? localAccumulator : elapsed);
+    const elapsed = Math.min(0.1, Math.max(0, (now - received) / 1000));
+    const sampled = !localWorld ? timeline.sample(now) : null;
+    const actors = state.match.ended ? state.actors.map(a => ({...a})) : localWorld ? state.actors.map(a => ({...a,
+      x:a.x+(a.hp>0&&!a.stun?(a.vx||0)*localAccumulator:0),
+      y:a.y+(a.hp>0&&!a.stun?(a.vy||0)*localAccumulator:0)
+    })) : sampled.actors.map(a => a.id===id ? localMotion.render(state.actors.find(b=>b.id===id)||a,now) : a);
+    const me = actors.find(a => a.id === id);
+    visualTime = state.match.ended ? state.time : localWorld ? state.time + localAccumulator : Math.max(visualTime, sampled.time + .07);
+    for (const a of actors) a.renderTime = state.match.ended || localWorld || a.id===id ? visualTime : sampled.time;
     if (me) {
       effects.ingest(state.events, visualTime, me, started && !document.hidden);
       cameraAnchor = spectator.view(data, me, actors, visualTime);
+      if (!state.match.ended) {
+        const target = actors.find(a => a.id === me.lock && a.hp > 0);
+        const lead = target ? lockAimPoint(unitData(data, me), me, target, me) : null;
+        let offset = boundedViewAim(
+          lead ? lead.x-me.x : (pointerAim.x-anchor.x)/cameraZoom+cameraPan.x,
+          lead ? lead.y-me.y : (pointerAim.y-anchor.y)/cameraZoom+cameraPan.y, cameraPan);
+        const follow = me.hp > 0 && sortieUI?.panel.hidden ? .32 : 0;
+        const blend = 1-Math.exp(-Math.min(dt,.1)/.14);
+        cameraPan.x += (offset.x*follow-cameraPan.x)*blend;
+        cameraPan.y += (offset.y*follow-cameraPan.y)*blend;
+        // Reproject with the updated camera, so camera smoothing never drags the cursor inward.
+        offset = boundedViewAim(
+          lead ? lead.x-me.x : (pointerAim.x-anchor.x)/cameraZoom+cameraPan.x,
+          lead ? lead.y-me.y : (pointerAim.y-anchor.y)/cameraZoom+cameraPan.y, cameraPan);
+        cursor.x = anchor.x+(offset.x-cameraPan.x)*cameraZoom;
+        cursor.y = anchor.y+(offset.y-cameraPan.y)*cameraZoom;
+        if (Math.hypot(offset.x,offset.y)>10 && !target) aim=Math.atan2(offset.y,offset.x);
+      }
       drawWorld(cameraAnchor, actors, visualTime);
       audio.update(
         actors,
         me,
         visualTime,
         started &&
+          !state.match.ended &&
           !document.hidden &&
           !$("inspector").open &&
           performance.now() - received < 300,
       );
-      updateHud(me);
+      if (now >= hudAt) { updateHud(me); hudAt = now + 50; }
     }
   }
   if ($("inspector").open && images) {
@@ -1180,6 +1183,7 @@ try {
   effectImages = await loadEffects(data);
   audio = new BattleAudio(data);
   effects = new CombatEffects(data, effectImages, audio);
+  projectileTrails = new ProjectileTrails(data, effectImages);
   for (const name of Object.keys(data.animations))
     $("clipSelect").add(new Option(`${name} [ProjectGreed / MOD]`, name));
   $("clipSelect").value = "Common_Idle";
@@ -1329,8 +1333,10 @@ window.ProjectWar = {
       ? {
           spectating: spectator.target,
           angle: 0,
-          x: a.x,
-          y: a.y,
+          x: a.x + cameraPan.x,
+          y: a.y + cameraPan.y,
+          pan: { ...cameraPan },
+          cursor: { ...cursor },
           zoom: cameraZoom,
         }
       : null;

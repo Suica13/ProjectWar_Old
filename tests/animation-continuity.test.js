@@ -31,9 +31,10 @@ test("live skeleton and layers equal original Greed model, including the indepen
         { ...a, clipStart: 0, attack: { slot: 0, comboIndex } },
         t,
       );
+      const combo = data.weapons[0].combos[comboIndex];
       const raw = sample(
         data.animations[data.weapons[0].combos[comboIndex].clip],
-        t < 0.24 ? (t / 0.24) * 0.6 : 0.6 + (t - 0.24) * 1.25,
+        t < combo.hitStart ? (t / combo.hitStart) * combo.sourceWindup : combo.sourceWindup + (t - combo.hitStart) * 1.25,
       );
       assert.deepEqual(pose, raw);
       const sword = data.unit.layers.find((l) => l.name === "EF_BeamSaber_A");

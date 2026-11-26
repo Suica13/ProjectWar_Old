@@ -33,15 +33,15 @@ test("Greed unit stats and archived Duel standard weapon values are imported", (
       .split("--- !u!")[0],
   );
   for (const [k, v] of Object.entries(cfg)) assert.equal(data.unit.duel[k], v);
-  assert.equal(data.unit.stats.hp, 19875);
+  assert.equal(data.unit.stats.hp, 26500);
   assert.equal(data.unit.shield.hp, 8000);
   assert.equal(data.weapons[1].damagePerShot,5000);
   assert.equal(data.weapons[2].damagePerShot,187.5);
   assert.equal(data.weapons[1].energyCost,25);
   assert.equal(data.weapons[2].energyCost,0);
   assert.deepEqual(
-    data.weapons[0].combos.map((c) => c.animationDuration),
-    [1.36],
+    data.weapons[0].combos.map((c) => +c.animationDuration.toFixed(2)),
+    [1.36, 1.52],
   );
 });
 test("Duel priority, explicit original-MOD fallback, and eight movement states are executable", () => {
@@ -118,7 +118,7 @@ test("Greed attack bonuses and defenses determine live damage", () => {
     a = w.add("a");
   w.damage(a, null, data.weapons[1], 0);
   const expected = Math.round(5000 * 1.2 * 0.95);
-  assert.equal(a.hp, 19875 - expected);
+  assert.equal(a.hp, 26500 - expected);
   assert.ok(Math.abs(a.dp - (250 * 1.25 * 0.9 - 15)) < 1e-9);
 });
 test("directional lower body remains active during shooting; all weapon mounts stay finite", () => {

@@ -97,7 +97,7 @@ test("DP staggers, knocks down, blocks actions and grants recovery protection", 
   assert.equal(a.en, data.unit.stats.en);
   w.damage(a, null, weapon, 0);
   assert.equal(a.stun, "down");
-  step(w, 2.1);
+  step(w, 2.6);
   assert.equal(a.stun, null);
   assert.equal(a.dp, 0);
   w.damage(a, null, weapon, 0);

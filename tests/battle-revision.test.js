@@ -57,7 +57,7 @@ test("units accelerate and coast, Dom walking uses normal inertia and show hover
     if (id === "MS_09") {
       const model = unitData(data, id),
         layer = model.unit.layers.find((l) => l.name === "Hover");
-      assert.equal(visible(layer, a, model), false);
+      assert.equal(visible(layer, a, model), true);
       assert.equal(visible(layer, { ...a, boosting: true }, model), true);
     }
   }

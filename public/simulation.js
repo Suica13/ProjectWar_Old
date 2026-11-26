@@ -1,3 +1,4 @@
+import { inLockView, lockViewPan } from "./combat-view.js";
 import {
   teamSpawn,
   resolveMapCollision,
@@ -5,7 +6,7 @@ import {
   mapRayContact,
   nearestBuildingPoint,
 } from "./battle-map.js";
-import { unitData, kitSlot, normalizeLoadout } from "./catalog.js";
+import { unitData, kitSlot, normalizeLoadout, formationLoadouts } from "./catalog.js";
 import { movementDirection, locomotionKey } from "./animation-state.js";
 import { botInput } from "./ai.js";
 // Real-time adaptations live here; imported source data remains unmodified.
@@ -15,6 +16,7 @@ export const TUNING = Object.freeze({
   scale: 2.6,
   speedScale: 240,
   boostDrain: 190,
+  boostCooldown: 0.1,
   energyRegen: 0,
   lockRange: 1100,
   respawn: 10,
@@ -57,6 +59,8 @@ export function cleanInput(v = {}) {
         ? v.slot
         : 1
       : 1,
+    viewX: lockViewPan(v.viewX,v.viewY).x,
+    viewY: lockViewPan(v.viewX,v.viewY).y,
     lock: typeof v.lock === "string" ? v.lock.slice(0, 40) : null,
   };
 }
@@ -251,6 +255,11 @@ export class World {
   deploy(id, loadout, spawnId = "base") {
     const a = this.actors.get(id);
     if (!a || a.hp > 0 || a.dead > 0 || this.match.ended) return false;
+    if (a.deploymentRoster) {
+      const chosen = a.deploymentRoster.find(c => c.unit === loadout?.unit);
+      if (!chosen || (loadout.kit && loadout.kit !== chosen.kit)) return false;
+      loadout = chosen;
+    }
     const point = this.points.find((p) => p.id === spawnId);
     if (spawnId !== "base" && (!point || point.owner !== a.team)) return false;
     const map = point
@@ -286,12 +295,14 @@ export class World {
     return true;
   }
   equip(a, value) {
+    const deploymentRoster = a.deploymentRoster || (Array.isArray(value?.formation) ? formationLoadouts(this.data, value) : null);
     const config = normalizeLoadout(this.data, value);
     const team = a.team;
     const fresh = this.add(a.id, a.bot, a.spawnX, a.spawnY, config.unit);
     const data = unitData(this.data, config.unit);
     Object.assign(a, fresh, {
       team,
+      deploymentRoster,
       kit: config.kit,
       primarySlot: kitSlot(data, config.kit),
       secondaryEnabled: config.secondary,
@@ -316,6 +327,12 @@ export class World {
           (!data.weapons[next.slot].infiniteAmmo && a.ammo[next.slot] === 0))
       )
         this.event("dryFire", { actor: a.id, x: a.x, y: a.y });
+      if (
+        next.fire && !a.input.fire && next.slot > 0 &&
+        next.slot === a.slot && !a.reload &&
+        weaponTuning(data, next.slot).magazine > 0 &&
+        !data.weapons[next.slot].infiniteAmmo && a.ammo[next.slot] === 0
+      ) a.reloadPending = true;
       if (next.skill && !a.input.skill) a.skillPending = true;
       if (next.secondary && !a.input.secondary) a.secondaryPending = true;
       if (next.slot !== 0 || next.guard) a.meleeBuffered = false;
@@ -413,10 +430,10 @@ export class World {
     }
     target.hp = Math.max(0, target.hp - damage);
     this.event(shield ? "block" : "hit", {
-      x: contact?.x ?? target.x,
-      y: contact?.y ?? target.y,
+      x: contact?.x ?? (weapon.type === "melee" && owner ? target.x - Math.cos(angle) * TUNING.radius : target.x),
+      y: contact?.y ?? (weapon.type === "melee" && owner ? target.y - Math.sin(angle) * TUNING.radius - (target.elevation || 0) : target.y),
       angle,
-      effect: weapon.hitEffect,
+      effect: weapon.hitEffect || (weapon.type === "melee" ? "Cqb_Hit_1" : null),
       target: target.id,
       owner: owner?.id,
       damage,
@@ -433,7 +450,7 @@ export class World {
         (weapon.nativePayload?.DpDamage || 0) *
           (stats && weapon.type !== "melee" ? stats.shootAtkPower / 100 : 1) *
           (1 - (defense.percent || 0) / 100) -
-          (defense.flat || 0),
+          (defense.flat || 0) - (target.attack?.skill ? 500 : 0),
       );
       const before = target.dp;
       const d = data.unit.duel,
@@ -461,8 +478,8 @@ export class World {
         target.stunUntil =
           this.time +
           (target.stun === "down"
-            ? (d?.staggerDuration ?? 2)
-            : (d?.dazeDuration ?? 1));
+            ? (d?.staggerDuration ?? 2) + 0.25
+            : (d?.dazeDuration ?? 1) + 0.25);
         target.attack = null;
         target.meleeBuffered = false;
         target.reload = 0;
@@ -479,7 +496,7 @@ export class World {
       this.freezeMotion(target);
       this.match.gauge[target.team] = Math.max(
         0,
-        this.match.gauge[target.team] - 250,
+        this.match.gauge[target.team] - unitData(this.data, target).unit.stats.cost,
       );
       target.dead = TUNING.respawn;
       target.deaths++;
@@ -502,11 +519,11 @@ export class World {
       this.clip(target, "Common_Dead");
       if (owner) {
         owner.kills++;
-        owner.score = (owner.score || 0) + 250;
+        owner.score = (owner.score || 0) + unitData(this.data, target).unit.stats.cost;
         this.event("kill", {
           actor: owner.id,
           victim: target.id,
-          points: 250,
+          points: unitData(this.data, target).unit.stats.cost,
           x: owner.x,
           y: owner.y,
         });
@@ -521,7 +538,7 @@ export class World {
       });
     }
   }
-  damageBuilding(building, owner, weapon, factor = 1) {
+  damageBuilding(building, owner, weapon, factor = 1, contact = null) {
     if (!building?.id || building.hp <= 0) return;
     const bonus =
       unitData(this.data, owner).unit.attackBonuses[
@@ -532,6 +549,10 @@ export class World {
       (1 + bonus / 100) *
       factor;
     building.hp = Math.max(0, building.hp - Math.round(amount));
+    if (weapon.type === "melee") {
+      const point = contact || nearestBuildingPoint(building, owner.x, owner.y);
+      this.event("hit", { ...point, angle: owner.angle, owner: owner.id, unitId: owner.unitId, damage: Math.round(amount), effect: weapon.hitEffect || "Cqb_Hit_1" });
+    }
     if (!building.hp) {
       this.navigationVersion = (this.navigationVersion || 0) + 1;
       this.event("buildingDestroyed", {
@@ -620,7 +641,15 @@ export class World {
         speed: t.speed,
       });
   }
+  finishTackle(a) {
+    const unit = unitData(this.data, a).unit;
+    a.heat = unit.boostCapacity ?? 100;
+    a.overheated = true;
+    a.boostCooldown = TUNING.boostCooldown;
+    this.moveDisabled(a);
+  }
   freezeMotion(a) {
+    if (a.attack?.skill) this.finishTackle(a);
     a.disabledMotion = { x: 0, y: 0 };
     this.moveDisabled(a);
     a.input = cleanInput({ slot: a.slot, aim: a.angle });
@@ -698,6 +727,12 @@ export class World {
         if (!p.progress) p.capturing = team;
       } else p.progress = Math.min(1, p.progress + dt / 8);
       if (p.progress >= 1) {
+        for (const actor of this.actors.values()) {
+          if (actor.hp > 0 && actor.team === team && distance(actor, p) < p.radius) {
+            actor.score += 200;
+            this.event("capture", {actor: actor.id, point: p.id, points: 200});
+          }
+        }
         p.owner = team;
         p.progress = 1;
         p.capturing = null;
@@ -832,18 +867,20 @@ export class World {
         !target ||
         target.hp <= 0 ||
         !this.enemy(a, target) ||
-        distance(a, target) >
-          (data.unit.duel?.lockRange * data.unit.duel?.worldScale ||
-            TUNING.lockRange)
+        (a.bot ? distance(a, target) >
+          (data.unit.duel?.lockRange * data.unit.duel?.worldScale || TUNING.lockRange) :
+          !inLockView(a,target,{x:i.viewX,y:i.viewY}))
       )
         target = null;
       a.lock = target?.id || null;
       const aimOrigin =
         target && a.slot > 0 ? this.muzzle?.(a, a.slot) || a : a;
       const aimPoint = target ? lockAimPoint(data, a, target, aimOrigin) : null;
-      const aim = aimPoint
-        ? Math.atan2(aimPoint.y - aimOrigin.y, aimPoint.x - aimOrigin.x)
-        : i.aim;
+      const aim = a.bot
+        ? i.aim
+        : aimPoint
+          ? Math.atan2(aimPoint.y - aimOrigin.y, aimPoint.x - aimOrigin.x)
+          : i.aim;
       const turn =
         (data.unit.mobility
           ? data.unit.mobility[
@@ -867,10 +904,12 @@ export class World {
       a.boostCooldown = Math.max(0, a.boostCooldown - dt);
       const boostEdge = i.boost && !a.boostHeld;
       a.boostHeld = i.boost;
+      if (!a.attack?.skill) {
       if (boostEdge && a.moving && !a.overheated && !a.boostCooldown) {
         a.boosting = true;
+        a.boostAge = 0;
         a.heat = Math.min(
-          d?.boostFuelMax ?? 100,
+          data.unit.boostCapacity ?? 100,
           a.heat + (d?.boostFuelStartUse ?? 20),
         );
         this.event("boostStart", {
@@ -882,7 +921,7 @@ export class World {
       }
       if (a.boosting && (!i.boost || !a.moving)) {
         a.boosting = false;
-        a.boostCooldown = d?.boostUseCD ?? 1;
+        a.boostCooldown = TUNING.boostCooldown;
       }
       a.heat = clamp(
         a.heat +
@@ -893,14 +932,15 @@ export class World {
               : -(d?.boostRecoverSpeed ?? 20)) *
             dt,
         0,
-        100,
+        data.unit.boostCapacity ?? 100,
       );
-      if (a.heat >= 100) {
+      if (a.heat >= (data.unit.boostCapacity ?? 100)) {
         a.overheated = true;
         a.boosting = false;
-        a.boostCooldown = d?.boostUseCD ?? 1;
+        a.boostCooldown = TUNING.boostCooldown;
       }
       if (a.heat <= 0) a.overheated = false;
+      } else { a.boosting = true; a.moving = true; }
       a.guarding = i.guard && a.shield > 0 && !a.attack;
       if (a.guarding) a.lastShot[1] = -10;
       if (a.primaryRemaining && (a.guarding || a.slot !== a.primaryBurstSlot))
@@ -915,6 +955,7 @@ export class World {
         a.skillPending = false;
         if (
           data.skills?.length &&
+          !a.overheated && !a.boostCooldown &&
           !a.attack &&
           !a.guarding &&
           !a.switchUntil &&
@@ -925,6 +966,13 @@ export class World {
           a.lastEnergyUse = this.time;
           a.skillReady =
             this.time + (data.skills[0].nativeTiming?.cooldown || 3);
+          this.event("boostStart", {actor:a.id, x:a.x, y:a.y, angle:a.angle});
+          a.boosting = true;
+          a.boostAge = 0;
+          const forwardSpeed = Math.max(0, a.moveVX * Math.cos(a.angle) + a.moveVY * Math.sin(a.angle));
+          a.moveVX = Math.cos(a.angle) * forwardSpeed;
+          a.moveVY = Math.sin(a.angle) * forwardSpeed;
+          a.moving = true;
           a.clipStart = this.time;
           a.clip = data.skills[0].clip;
           a.comboIndex = 0;
@@ -934,15 +982,15 @@ export class World {
             skill: true,
             comboIndex: 0,
             emitted: false,
-            hitAt: this.time + 0.24,
-            endAt: this.time + 1.16,
-            duration: 1.16,
-            hitStart: 0.24,
-            hitEnd: 0.44,
+            hitAt: this.time,
+            endAt: this.time + 1,
+            duration: 1,
+            hitStart: 0,
+            hitEnd: 1,
             hitIds: [],
             angle: a.angle,
-            lungeEnd: 0.24,
-            lungeDistance: 70,
+            lungeEnd: 1,
+            lungeDistance: 0,
           };
         }
       }
@@ -998,27 +1046,29 @@ export class World {
           slot: 2,
         });
       }
-      const desired = movementVelocity(data.unit, a, i);
+      const drive = a.attack?.skill ? {x:Math.cos(a.attack.angle), y:Math.sin(a.attack.angle)} : i;
+      const desired = movementVelocity(data.unit, a, drive);
       const hover = a.unitId === "MS_09" && a.boosting;
-      const tau = hover ? (length ? 0.38 : 0.65) : length ? 0.12 : 0.18;
+      const driving = a.attack?.skill || length;
+      const tau = hover ? (driving ? 0.38 : 0.65) : driving ? 0.12 : 0.18;
       const blend = 1 - Math.exp(-dt / tau);
       a.moveVX += (desired.x - a.moveVX) * blend;
       a.moveVY += (desired.y - a.moveVY) * blend;
-      if (!length && Math.hypot(a.moveVX, a.moveVY) < 0.5)
+      if (!driving && Math.hypot(a.moveVX, a.moveVY) < 0.5)
         a.moveVX = a.moveVY = 0;
-      if (a.attack?.skill) a.moveVX = a.moveVY = 0;
+
       const velocity = { x: a.moveVX, y: a.moveVY };
-      if (a.attack?.slot === 0) {
+      if (a.attack?.slot === 0 && !a.attack.skill) {
         const elapsed = this.time - a.clipStart,
           m = {
             ...data.melee,
             lungeEnd: a.attack.lungeEnd ?? data.melee.lungeEnd,
           };
-        const slice = Math.max(
-          0,
-          Math.min(elapsed, m.lungeEnd) -
-            Math.min(Math.max(0, elapsed - dt), m.lungeEnd),
-        );
+        const travel = (age) => {
+          const t = clamp(age / m.lungeEnd, 0, 1);
+          return a.attack.skill ? t * t * (3 - 2 * t) : t;
+        };
+        const slice = (travel(elapsed) - travel(elapsed - dt)) * m.lungeEnd;
         velocity.x +=
           (((Math.cos(a.attack.angle) * a.attack.lungeDistance) / m.lungeEnd) *
             slice) /
@@ -1033,6 +1083,26 @@ export class World {
       a.x = clamp(a.x + velocity.x * dt, 50, this.width - 50);
       a.y = clamp(a.y + velocity.y * dt, 50, this.height - 50);
       resolveMapCollision(this.map, a, TUNING.radius);
+      if (a.attack?.skill) {
+        // Sweep the actual circular body, not the melee cone. Select the first contact.
+        const dx=a.x-oldX, dy=a.y-oldY, length2=dx*dx+dy*dy;
+        let first=null, fraction=Infinity;
+        for (const b of this.actors.values()) {
+          if (b.id===a.id || b.hp<=0) continue;
+          const ox=oldX-b.x, oy=oldY-b.y;
+          const c=ox*ox+oy*oy-(TUNING.radius*2)**2;
+          const projection=ox*dx+oy*dy;
+          const discriminant=projection*projection-length2*c;
+          const t=c<=0 ? 0 : length2>0 && discriminant>=0 ? (-projection-Math.sqrt(discriminant))/length2 : Infinity;
+          if (t>=0 && t<=1 && t<fraction) { first=b; fraction=t; }
+        }
+        if (first) {
+          a.x=oldX+dx*fraction; a.y=oldY+dy*fraction;
+          a.attack.hitIds.push(first.id);
+          a.attack.endAt=this.time;
+          if (this.enemy(a,first)) this.damage(first,a,data.skills[0],a.attack.angle);
+        }
+      }
       a.vx = (a.x - oldX) / dt;
       a.vy = (a.y - oldY) / dt;
       a.walkSpeed = Math.hypot(a.x - oldX, a.y - oldY) / dt;
@@ -1069,12 +1139,13 @@ export class World {
           a.cooldown = 0;
         }
         if (chain || this.time >= a.attack.endAt) {
+          if (a.attack.skill) this.finishTackle(a);
           if (!chain) a.meleeBuffered = false;
           if (a.attack.slot === 0) {
             a.lastAttackSkill = !!a.attack.skill;
             a.lastMeleeEnd = this.time;
             a.lastMeleeCombo = a.attack.comboIndex;
-            if (a.attack.comboIndex === data.weapons[0].combos.length - 1)
+            if (!a.attack.skill && a.attack.comboIndex === data.weapons[0].combos.length - 1)
               a.cooldown = Math.max(
                 a.cooldown,
                 data.weapons[0].duel?.postFireActionInterval ??
@@ -1232,7 +1303,7 @@ export class World {
     // Continuous active window; each target can be damaged only once per swing.
     for (const a of live) {
       const data = unitData(this.data, a);
-      if (a.attack?.slot !== 0) continue;
+      if (a.attack?.slot !== 0 || a.attack.skill) continue;
       const elapsed = this.time - a.clipStart,
         m = data.melee;
       if (
@@ -1248,12 +1319,11 @@ export class World {
           a.attack.hitIds.includes(b.id) ||
           mapRayHit(this.map, a.x, a.y, b.x, b.y) !== Infinity ||
           distance(a, b) >=
-            weaponTuning(data, 0).range * (a.attack.skill ? 1.2 : 1.35) +
-              (a.attack.skill ? 0 : TUNING.radius)
+            (weaponTuning(data, 0).range * 1.35 + TUNING.radius) * 0.9
         )
           continue;
         if (
-          (a.attack.skill || distance(a, b) > TUNING.radius * 2 + 30) &&
+          (a.attack.skill || distance(a, b) > (TUNING.radius * 2 + 30) * 0.9) &&
           Math.abs(wrap(Math.atan2(b.y - a.y, b.x - a.x) - a.angle)) >=
             (a.attack.skill ? 1.3 : 1.7)
         )
@@ -1280,17 +1350,17 @@ export class World {
           continue;
         const point = nearestBuildingPoint(building, a.x, a.y);
         if (
-          distance(a, point) >= weaponTuning(data, 0).range * 1.2 ||
-          Math.abs(wrap(Math.atan2(point.y - a.y, point.x - a.x) - a.angle)) >=
-            1.3
+          distance(a, point) >= (weaponTuning(data, 0).range * 1.35 + TUNING.radius) * 0.9 ||
+          (distance(a, point) > (TUNING.radius * 2 + 30) * 0.9 && Math.abs(wrap(Math.atan2(point.y - a.y, point.x - a.x) - a.angle)) >=
+            1.7)
         )
           continue;
         const obstruction = mapRayContact(
           this.map,
           a.x,
           a.y,
-          building.x,
-          building.y,
+          point.x + (point.x - a.x) * 0.001,
+          point.y + (point.y - a.y) * 0.001,
         );
         if (obstruction.obstacle?.id !== building.id) continue;
         (a.attack.hitBuildings ||= []).push(building.id);
@@ -1298,6 +1368,7 @@ export class World {
           building,
           a,
           a.attack.skill ? data.skills[0] : data.weapons[0],
+          1, point,
         );
       }
     }
@@ -1378,7 +1449,7 @@ export class World {
           y: p.y,
           angle: p.angle,
           unitId: p.unitId,
-          effect: weapon.hitEffect,
+          effect: weapon.hitEffect || (weapon.type === "melee" ? "Cqb_Hit_1" : null),
         });
       }
       if (p.life <= 0 && weapon.nativePayload?.ProjectileExplosionRange) {
@@ -1386,7 +1457,7 @@ export class World {
           x: p.x,
           y: p.y,
           angle: p.angle,
-          effect: weapon.hitEffect,
+          effect: weapon.hitEffect || (weapon.type === "melee" ? "Cqb_Hit_1" : null),
           owner: owner?.id,
           damage: 0,
         });
@@ -1454,7 +1525,15 @@ export class World {
         .map((o) => ({ id: o.id, hp: o.hp })),
       killFeed: this.killFeed,
       actors: [...this.actors.values()].map(
-        ({ input, aiPath, aiPathAt, aiDodgeDecisions, ...a }) => a,
+        ({
+          input,
+          aiPath,
+          aiPathAt,
+          aiDodgeDecisions,
+          aiObservation,
+          aiObserveAt,
+          ...a
+        }) => a,
       ),
       projectiles: this.projectiles,
       events: this.events,

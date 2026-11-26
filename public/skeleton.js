@@ -111,7 +111,7 @@ export function actorPose(data, a, time) {
   );
   // Native MOD keys at 1x. No extra lower-body steering.
   if (a.moving && !a.boosting && !a.stun && a.hp > 0) {
-    const walk = data.animations.OnMovingWalk;
+    const walk = data.animations[a.unitId === "MS_09" ? "OnMoving" : "OnMovingWalk"];
     const legs = sample(walk, Math.max(0, time - a.walkStart) % walk.duration);
     for (const bone of ["LeftFoot", "RightFoot", "LeftLeg", "RightLeg"])
       pose[bone] = legs[bone] || {};
@@ -252,7 +252,7 @@ export function originalPose(data, a, time) {
           : "Common_Daze"
         : a.guarding
           ? "Guard"
-          : a.boosting
+          : (a.boosting || (a.unitId === "MS_09" && a.moving))
             ? Math.cos((a.moveAngle || 0) - a.angle) < 0
               ? "OnMovingReversing"
               : "OnMoving"
@@ -278,7 +278,10 @@ export function originalPose(data, a, time) {
         ? (age / combo.hitStart) * combo.sourceWindup
         : combo.sourceWindup + (age - combo.hitStart) * combo.playbackRate
       : age * (combo.playbackRate || 1);
-    if (a.attack.skill) elapsed = Math.max(0, time - a.clipStart) * 1.25;
+    if (a.attack.skill) {
+      const age = Math.max(0, time - a.clipStart);
+      elapsed = Math.min(age, 0.24) * 1.25;
+    }
     once = true;
   } else if (
     !a.preview &&
@@ -299,6 +302,11 @@ export function originalPose(data, a, time) {
     clip,
     once ? Math.min(elapsed, clip.duration) : elapsed % clip.duration,
   );
+  if (a.attack?.skill) {
+    const age = Math.max(0, time - a.clipStart);
+    const weight = Math.min(1, age / 0.06, Math.max(0, (a.attack.duration - age) / 0.12));
+    pose = blendPose(restingPose, pose, weight);
+  }
   if (shotAge !== null && shotAge > shotHold)
     pose = blendPose(pose, restingPose, (shotAge - shotHold) / 0.12);
   if (
@@ -313,7 +321,7 @@ export function originalPose(data, a, time) {
       (time - a.meleeTransition.start) / 0.1,
     );
   }
-  if (!a.preview && !a.attack && !a.guarding && time - a.lastMeleeEnd < 0.14) {
+  if (!a.preview && !a.attack && !a.lastAttackSkill && !a.guarding && time - a.lastMeleeEnd < 0.14) {
     const endClip =
       data.animations[
         a.lastAttackSkill
@@ -334,7 +342,7 @@ export function originalPose(data, a, time) {
     a.attack?.slot !== 0 &&
     (a.guarding || key.startsWith("Common_Shoot"))
   ) {
-    const legClip = data.animations[a.boosting ? "OnMoving" : "OnMovingWalk"];
+    const legClip = data.animations[a.boosting || a.unitId === "MS_09" ? "OnMoving" : "OnMovingWalk"];
     const legs = sample(
       legClip,
       Math.max(0, time - a.walkStart) % legClip.duration,
@@ -488,15 +496,15 @@ export function visible(layer, a, data) {
     weaponDisplayIndex:
       a.slot === 0
         ? a.unitId === "MS_06F" && a.attack?.slot === 0 && !a.attack.skill
-          ? 11
+          ? a.attack.comboIndex === 1 ? 12 : 11
           : 1
         : 0,
     shieldVisible: a.shield > 0,
     visorClosed: false,
     thrustActive: false,
-    moving: !!a.moving && a.hp > 0 && (a.unitId !== "MS_09" || a.boosting),
+    moving: !!a.moving && a.hp > 0,
     onLand: true,
-    sustainedThrust: a.unitId === "MS_09" && a.boosting && a.moving && a.hp > 0,
+    sustainedThrust: a.unitId === "MS_09" && a.moving && a.hp > 0,
   };
   return Object.entries(layer.visibleWhen || {}).every(([k, v]) =>
     Array.isArray(v)
@@ -539,7 +547,7 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6) {
         (data.unit.layers.find((l) => l.name === "Body")?.order ?? 5)
     ) {
       thrustDrawn = true;
-      if (a.boosting && a.hp > 0) drawThrusters(ctx, data, pose, a, time);
+      if (a.boosting && !a.overheated && a.hp > 0) drawThrusters(ctx, data, pose, a, time);
     }
     if (!visible(layer, a, data)) continue;
     const img = images[layer.texture],
@@ -563,6 +571,8 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6) {
     ctx.drawImage(img, frame * fw, 0, fw, fh, -fw / 2, -fh / 2, fw, fh);
     ctx.restore();
   }
+
+  if (a.overheated && a.hp > 0) drawOverheatSmoke(ctx, data, pose, a, time);
   ctx.restore();
 }
 
@@ -574,10 +584,9 @@ function drawThrusters(ctx, data, pose, a, time) {
   ctx.globalCompositeOperation = "lighter";
   ctx.globalAlpha *= 0.62;
   const pulse = 1 + 0.05 * Math.sin(time * 39) + 0.03 * Math.sin(time * 67);
-  const ignition = Math.max(0, 1 - (a.boostAge || 0) / 0.25);
   for (const side of [-5, 5]) {
     const reversing = Math.cos((a.moveAngle ?? a.angle) - a.angle) < -0.25;
-    const length = (17 + ignition * 6) * pulse * (reversing ? 0.5 : 1);
+    const length = 17 * pulse * (reversing ? 0.5 : 1);
     ctx.save();
     ctx.translate(-7, side);
     const glow = ctx.createRadialGradient(-4, 0, 0, -4, 0, length * 0.55);
@@ -598,6 +607,28 @@ function drawThrusters(ctx, data, pose, a, time) {
     ctx.closePath();
     ctx.fill();
     ctx.restore();
+  }
+  ctx.restore();
+}
+
+function drawOverheatSmoke(ctx, data, pose, a, time) {
+  // Same animated Body mount and twin nozzle positions as the propulsion jets.
+  const mount = transform(data.unit, {bone:"Body"}, a.angle, pose);
+  ctx.save();
+  ctx.translate(mount.x,mount.y);
+  ctx.rotate(mount.rotation-Math.PI/2);
+  ctx.globalCompositeOperation="source-over";
+  for (const side of [-5,5]) for (let i=0;i<7;i++) {
+    const phase=((time*.85+i/7+(side>0?.07:0))%1+1)%1;
+    const x=-7-phase*32, y=side+Math.sin(i*2.4+phase*3)*phase*5;
+    const radius=2.5+phase*9;
+    const opacity=Math.sin(phase*Math.PI)*.32;
+    const puff=ctx.createRadialGradient(x,y,0,x,y,radius);
+    puff.addColorStop(0,`rgba(125,132,140,${opacity})`);
+    puff.addColorStop(.5,`rgba(156,162,168,${opacity*.7})`);
+    puff.addColorStop(1,"rgba(156,162,168,0)");
+    ctx.fillStyle=puff;
+    ctx.fillRect(x-radius,y-radius,radius*2,radius*2);
   }
   ctx.restore();
 }
