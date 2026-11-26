@@ -1,0 +1,67 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { setTimeout as sleep } from "node:timers/promises";
+import { WebSocket } from "ws";
+import { restoreState, stateDelta } from "../public/state-stream.js";
+
+test("patches reconstruct actor order, removed fields and nested values", () => {
+  const old = { actors: [{ id:"a", lock:"b", hp:2 }, { id:"b" }], points:[1] };
+  const next = { actors: [{ id:"c" }, { id:"a", hp:1 }], points:[], events:[] };
+  assert.deepEqual(restoreState(old, stateDelta(old, next)), next);
+  assert.equal(old.actors[0].lock, "b");
+});
+
+test("2v2 slow receiver has bounded backlog and catches up with its saved slot", { timeout:10000 }, async () => {
+  const server = spawn(process.execPath, ["server.js"], {cwd:new URL("..", import.meta.url), env:{...process.env,PORT:"0"}});
+  const peers = [];
+  const send = (ws, message) => ws.send(JSON.stringify(message));
+  async function until(check) {
+    const deadline = Date.now()+4000;
+    while (!check()) { assert.ok(Date.now()<deadline, "timed out"); await sleep(10); }
+  }
+  try {
+    const [log] = await once(server.stdout, "data");
+    const port = String(log).match(/:(\d+)/)[1];
+    for (let i=0;i<4;i++) {
+      const ws = new WebSocket(`ws://127.0.0.1:${port}/ws?stream=1`);
+      peers.push(ws);
+      Object.assign(ws,{frames:0,bytes:0,fullBytes:0,paused:i===3});
+      ws.on("message", raw => {
+        const m=JSON.parse(raw);
+        if (m.type==="room") ws.room=m;
+        if (m.type==="welcome") ws.id=m.id;
+        if (m.type==="state_full" || m.type==="state_patch") {
+          ws.state=m.state || restoreState(ws.state,m.delta);
+          ws.frames++;
+          ws.frame=m.frame;
+          ws.bytes+=raw.length;
+          ws.fullBytes+=Buffer.byteLength(JSON.stringify(ws.state));
+          if (!ws.paused) send(ws,{type:"frame_ack",frame:m.frame});
+        }
+      });
+      await once(ws,"open");
+      send(ws,{type:"join",room:"sync",create:i===0,loadout:{unit:"RGM_79",kit:"beam_spray",inventory:{RGM_79:2},formation:["RGM_79","RGM_79","RX_77_2","MS_09"],formationKits:["beam_spray","bazooka","kit_4","machine_gun"]}});
+      await until(()=>ws.room);
+      if(i) send(ws,{type:"ready"});
+    }
+    const [host,,,slow]=peers;
+    await until(()=>host.room.players.filter(p=>p.ready).length>=3);
+    send(host,{type:"start"});
+    await until(()=>host.frames>=12);
+    assert.equal(slow.frames,3);
+    assert.equal(host.state.actors.filter(a=>a.team===0).length,2);
+    const actor=host.state.actors.find(a=>a.id===slow.id);
+    assert.deepEqual(actor.deploymentRoster.map(a=>a.kit),["beam_spray","bazooka","kit_4","machine_gun"]);
+    send(slow,{type:"deploy",loadout:{unit:"RGM_79",kit:"bazooka",formationSlot:1}});
+    slow.paused=false;
+    send(slow,{type:"frame_ack",frame:slow.frame});
+    await until(()=>slow.state.actors.some(a=>a.id===slow.id&&a.deploymentSlot===1&&a.kit==="bazooka"));
+    assert.ok(host.bytes < host.fullBytes*.7);
+    console.log(`2v2 selection: ${host.frames} frames, ${host.bytes} wire bytes vs ${host.fullBytes} full-state bytes`);
+  } finally {
+    for(const ws of peers)ws.terminate();
+    server.kill();await once(server,"exit");
+  }
+});

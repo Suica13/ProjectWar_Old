@@ -6,19 +6,26 @@ export class SnapshotTimeline {
   samples = [];
   clock = null;
   lastNow = null;
-  reset() { this.samples = []; this.clock = this.lastNow = null; }
+  jitter = 0;
+  delay = .07;
+  reset() { this.jitter = 0; this.delay = .07; this.samples = []; this.clock = this.lastNow = null; }
   push(state, now) {
     const last = this.samples.at(-1);
     if (last && state.time < last.state.time) this.reset();
     if (this.samples.at(-1)?.state.time === state.time) return;
+    if (last && state.time > last.state.time) {
+      const variation = Math.abs((now - last.now) / 1000 - (state.time - last.state.time));
+      this.jitter += (Math.min(.25, variation) - this.jitter) * .15;
+      this.delay = Math.min(.20, .07 + 2 * this.jitter);
+    }
     this.samples.push({ state, now });
     if (this.samples.length > 40) this.samples.shift();
   }
   sample(now) {
     const latest = this.samples.at(-1);
     if (!latest) return null;
-    const target = latest.state.time + Math.min(.1, Math.max(0, (now-latest.now)/1000)) - .07;
-    if (this.clock === null) this.clock = target;
+    const target = latest.state.time + Math.min(.1, Math.max(0, (now-latest.now)/1000)) - this.delay;
+    if (this.clock === null || target - this.clock > .4) this.clock = target;
     else {
       const dt = Math.max(0, Math.min(.1, (now-this.lastNow)/1000));
       this.clock += dt * Math.max(.8, Math.min(1.2, 1 + (target-this.clock)*4));
@@ -80,7 +87,12 @@ export class LocalMotion {
   }
   advance(id,input,dt) {
     this.world.input(id,this.motionInput(input));
-    if (dt > 0) this.world.step(dt);this.world.projectiles=[];this.world.events=[];
+    while (dt > 0.000001) {
+      const step = Math.min(1/60, dt);
+      this.world.step(step);
+      dt -= step;
+    }
+    this.world.projectiles=[];this.world.events=[];
   }
   input(id,input,now) {
     const dt=this.lastSend==null?1/60:Math.max(0,Math.min(.05,(now-this.lastSend)/1000));

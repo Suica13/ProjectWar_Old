@@ -1,3 +1,4 @@
+import { restoreState } from "./state-stream.js";
 import {drawMapMarker,mapMarkers} from "./map-markers.js";
 import { inLockView, MIN_ZOOM, boundedViewAim, drawLockFrame, drawMotionFeedback } from "./combat-view.js";
 import { SnapshotTimeline, LocalMotion } from "./network-motion.js";
@@ -45,10 +46,21 @@ const pointerAim = { x: 960, y: 380 };
 const spectator = new Spectator();
 let cameraAnchor = null;
 const cursor = { x: 960, y: 380 };
+let renderQuality = 1, qualityAt = 0;
+function resizeSurface() {
+  const ratio = Math.min(1, scale * (devicePixelRatio || 1)) * renderQuality;
+  const width = Math.max(1, Math.round(W * ratio)), height = Math.max(1, Math.round(H * ratio));
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width;
+    canvas.height = height;
+  }
+  ctx.setTransform(width / W, 0, 0, height / H, 0, 0);
+}
 function resize() {
   const width = document.documentElement.clientWidth;
   const height = document.documentElement.clientHeight;
   scale = Math.min(width / W, height / H);
+  resizeSurface();
   view.style.transform = `scale(${scale})`;
   view.style.position = "fixed";
   view.style.margin = "0";
@@ -77,7 +89,7 @@ let data,
   retry = null;
 const keys = new Set();
 const timeline = new SnapshotTimeline();
-let localMotion = null, hudAt = 0;
+let localMotion = null, hudAt = 0, lastHudState, lastEffectsState;
 let visualTime = 0,
   lastFrame = performance.now(),
   fps = 60;
@@ -202,6 +214,7 @@ function clearPads() {
 function transmit(msg) {
   if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify(msg));
 }
+let lastEdge = "", lastInputAt = -Infinity;
 function send() {
   const active = !blocked();
   const input = {
@@ -230,6 +243,12 @@ function send() {
   };
   if (localWorld) localWorld.input(id, input);
   else if (started) {
+    if (ws?.readyState !== WebSocket.OPEN) return;
+    const now = performance.now();
+    const edge = [input.x,input.y,input.slot,input.fire,input.boost,input.guard,input.reload,input.secondary,input.skill,input.lock].join("|");
+    if (edge === lastEdge && (now - lastInputAt < 32 || ws.bufferedAmount > 4096)) return;
+    lastEdge = edge;
+    lastInputAt = now;
     input.seq = localMotion?.input(id, input, performance.now());
     transmit(input);
   }
@@ -241,7 +260,8 @@ function begin() {
   audio.unlock().catch(console.error);
   playMusic();
   sortieUI.selected = base.profile.unit;
-  sortieUI.open();
+  sortieUI.close();
+  sortieUI.selectedIndex = undefined;
 }
 function acceptState(msg) {
   const before=state?.actors.find(a=>a.id===id),after=msg.actors?.find(a=>a.id===id);
@@ -305,6 +325,7 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
   $("menuNotice").textContent = "CONNECTING...";
   try {
     const target=new URL(endpoint);
+    target.searchParams.set("stream","1");
     if(retry && resumeToken)target.searchParams.set("resume",resumeToken);
     ws = new WebSocket(target);
     const peer=ws;
@@ -331,7 +352,10 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
     localStorage.setItem("projectwar-server-address", $("serverAddress").value);
     $("menuNotice").textContent = "选择房间加入，或创建新房间";
   };
+  let wireState = null;
+  const connection = ws;
   ws.onmessage = (e) => {
+    if (connection !== ws) return;
     lastPacket=performance.now();
     const m = JSON.parse(e.data);
     if(m.type === "resume_failed"){leave();$("menuNotice").textContent="\u91cd\u8fde\u5931\u8d25\uff1a\u539f\u4f1a\u8bdd\u5df2\u7ed3\u675f";return;}
@@ -341,7 +365,7 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
         if(!started)begin();
         started=true;$("start").hidden=true;
         const actor=state?.actors.find(a=>a.id===id);slot=actor?.slot??1;
-        if(actor?.awaitingSortie)sortieUI.open();else sortieUI.close();
+        sortieUI.resume(state, actor);
         $("connection").textContent="ONLINE / "+room.name;
       }else if(started)returnToRoom("room");
       else if(room)base.go("room");
@@ -381,6 +405,10 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
       begin();
       $("connection").textContent = "ONLINE / " + room.name;
     }
+    if (m.type === "state_full" || m.type === "state_patch") {
+      wireState = m.type === "state_full" ? m.state : restoreState(wireState, m.delta);
+      pendingFrame = { state: wireState, frame: m.frame, connection };
+    }
     if (m.type === "state") acceptState(m);
     if (m.type === "deployment" && m.ok) {
       slot = primarySlot({
@@ -406,6 +434,7 @@ function leave(close = true) {
   started = false;
   localWorld = null;
   state = null;
+  pendingFrame = null;
   timeline.reset();
   visualTime = 0;
   localMotion?.reset();
@@ -448,13 +477,16 @@ $("ready").onclick = () => {
     renderRoom(room);
   } else transmit({ type: "ready" });
 };
+function battleProfile({unit, kit, inventory, formation, formationKits, loadouts}) {
+  return {unit, kit, inventory, formation, formationKits, loadouts};
+}
 function joinRoom(name, create = false) {
   transmit({
     type: "join",
     room: name,
     name: $("pilotName").value,
     create,
-    loadout: base.profile,
+    loadout: battleProfile(base.profile),
   });
 }
 $("createRoom").onclick = () => joinRoom($("roomName").value, true);
@@ -551,6 +583,7 @@ function returnToRoom(destination = "room") {
   started = false;
   localWorld = null;
   state = null;
+  pendingFrame = null;
   timeline.reset();
   visualTime = 0;
   localMotion?.reset();
@@ -898,6 +931,7 @@ function updateHud(me) {
   $("target").style.color = me.lock ? "#ffb277" : "#9ab5bc";
   sortieUI.update(state, me);
 }
+let radarTerrain, radarTerrainKey;
 function drawWorld(me, actors, time) {
   ctx.fillStyle = "#14222c";
   ctx.fillRect(0, 0, W, H);
@@ -905,7 +939,11 @@ function drawWorld(me, actors, time) {
   ctx.translate(anchor.x, anchor.y);
   ctx.scale(cameraZoom, cameraZoom);
   ctx.translate(-me.x - cameraPan.x, -me.y - cameraPan.y);
-  drawBattleMap(ctx, data.battleMap, mapCanvas, state.buildings);
+  drawBattleMap(ctx, data.battleMap, mapCanvas, state.buildings, {
+    x: me.x + cameraPan.x - anchor.x / cameraZoom,
+    y: me.y + cameraPan.y - anchor.y / cameraZoom,
+    width: W / cameraZoom, height: H / cameraZoom,
+  });
   for (const p of state.points || []) {
     ctx.strokeStyle =
       p.owner == null ? "#b9bcc2" : p.owner ? "#ff707b" : "#65cfff";
@@ -1117,8 +1155,15 @@ function drawWorld(me, actors, time) {
   ctx.rect(radar.x + 3, radar.y + 3, radar.size - 6, radar.size - 6);
   ctx.clip();
   ctx.globalAlpha = 0.7;
+  if (!radarTerrain || radarTerrainKey !== mapCanvas.destroyedKey) {
+    radarTerrain ??= document.createElement("canvas");
+    radarTerrain.width = Math.ceil(mapCanvas.width * 120 / radar.range);
+    radarTerrain.height = Math.ceil(mapCanvas.height * 120 / radar.range);
+    radarTerrain.getContext("2d").drawImage(mapCanvas, 0, 0, radarTerrain.width, radarTerrain.height);
+    radarTerrainKey = mapCanvas.destroyedKey;
+  }
   ctx.drawImage(
-    mapCanvas,
+    radarTerrain,
     radar.x + 125 - (me.x / radar.range) * 120,
     radar.y + 125 - (me.y / radar.range) * 120,
     (data.battleMap.width / radar.range) * 120,
@@ -1161,7 +1206,16 @@ function drawWorld(me, actors, time) {
     ctx.restore();
   }
 }
+let pendingFrame = null;
 function frame(now) {
+  if (pendingFrame) {
+    const packet = pendingFrame;
+    pendingFrame = null;
+    if (packet.connection === ws && started) {
+      acceptState(packet.state);
+      transmit({type:"frame_ack", frame:packet.frame});
+    }
+  }
   refreshChat();
   view.classList.toggle("combat-cursor", started && !blocked());
   const hidePads = !touchScreen.matches || Boolean(blocked());
@@ -1186,6 +1240,12 @@ function frame(now) {
     if (state.match.ended && state.match.returnRemaining === 0) returnToRoom();
   }
   fps = fps * 0.95 + Math.min(240, 1 / Math.max(dt, 0.001)) * 0.05;
+  if (started && state && !document.hidden && now >= qualityAt) {
+    qualityAt = now + 2000;
+    const next = fps < 38 ? Math.max(.55, renderQuality - .15) :
+      fps > 57 ? Math.min(1, renderQuality + .05) : renderQuality;
+    if (next !== renderQuality) { renderQuality = next; resizeSurface(); }
+  }
   if (state && images) {
     const elapsed = Math.min(0.1, Math.max(0, (now - received) / 1000));
     const sampled = !localWorld ? (timeline.sample(now) || state) : null;
@@ -1194,10 +1254,13 @@ function frame(now) {
       y:a.y+(a.hp>0&&!a.stun?(a.vy||0)*localAccumulator:0)
     })) : sampled.actors.map(a => a.id===id ? localMotion.render(state.actors.find(b=>b.id===id)||a,now) : a);
     const me = actors.find(a => a.id === id);
-    visualTime = state.match.ended ? state.time : localWorld ? state.time + localAccumulator : Math.max(visualTime, sampled.time + .07);
+    visualTime = state.match.ended ? state.time : localWorld ? state.time + localAccumulator : Math.max(visualTime, sampled.time + timeline.delay);
     for (const a of actors) a.renderTime = state.match.ended || localWorld || a.id===id ? visualTime : sampled.time;
     if (me) {
-      effects.ingest(state.events, visualTime, me, started && !document.hidden);
+      if (lastEffectsState !== state) {
+        effects.ingest(state.events, visualTime, me, started && !document.hidden);
+        lastEffectsState = state;
+      }
       cameraAnchor = spectator.view(data, me, actors, visualTime);
       const opening=state.match.phase&&state.match.phase!=="active";
       const cameraArrival=state.match.introElapsed==null?Infinity:opening?state.match.introElapsed-14:state.time-(state.match.actionStartedAt||state.time)+2.5;
@@ -1237,7 +1300,7 @@ function frame(now) {
           !$("inspector").open &&
           performance.now() - received < 300,
       );
-      if (now >= hudAt) { updateHud(me); hudAt = now + 50; }
+      if (now >= hudAt && state !== lastHudState) { updateHud(me); lastHudState = state; hudAt = now + 50; }
     }
   }
   if ($("inspector").open && images) {
@@ -1285,7 +1348,7 @@ try {
     inRoom:()=>!!room,
     loadout: (profile) => {
       slot = profile.main === 0 ? 0 : primarySlot(profile);
-      transmit({ type: "loadout", loadout: profile });
+      transmit({ type: "loadout", loadout: battleProfile(profile) });
       if (room?.local) {
         const p = room.players.find((p) => p.id === id);
         p.loadout = { ...profile };

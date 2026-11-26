@@ -1,5 +1,5 @@
 import {drawMapMarker} from "./map-markers.js";
-import { costLabel, UNIT_IDS, unitData, normalizeFormation, formationLoadouts } from "./catalog.js";
+import { costLabel, unitData, formationLoadouts } from "./catalog.js";
 import { assetUrl } from "./assets.js";
 
 export class SortieUI {
@@ -112,19 +112,34 @@ export class SortieUI {
       : this.base.profile.loadouts?.[id] ||
           unitData(this.data, id).unit.weaponKits[0].id;
   }
-  open() {
+  resume(state, actor) {
+    this.close();
+    if (!actor) return;
+    this.me = actor;
+    this.phase = state.match.phase;
+    this.time = state.time;
+    const choice = actor.deploymentChoice;
+    this.selectedIndex = choice?.formationSlot ?? actor.deploymentSlot;
+    this.selected = actor.deploymentRoster?.[this.selectedIndex]?.unit ?? actor.unitId;
+    if (actor.awaitingSortie || this.phase === "selection") this.open(true);
+  }
+  open(restoring = false) {
     this.reset();
-    this.spawnId = "base";
+    this.spawnId = restoring ? this.me?.deploymentChoice?.spawnId || "base" : "base";
     this.panel.hidden = false;
     const cards = document.getElementById("sortieCards");
     cards.replaceChildren();
-    const units = this.me?.deploymentRoster?.map(c => c.unit) || normalizeFormation(this.base.profile.formation, this.base.profile.unit);
+    const roster = this.me?.deploymentRoster ?? formationLoadouts(this.data,this.base.profile);
+    this.rosterKey = JSON.stringify(roster.map(c => [c.unit,c.kit]));
+    const units = roster.map(c => c.unit);
     const ready=this.available();
     if(!ready.some(c=>c.formationSlot===this.selectedIndex)&&ready.length){this.selectedIndex=ready[0].formationSlot;this.selected=ready[0].unit;}
     if (!units.includes(this.selected)) this.selected = units[0];
     if (units[this.selectedIndex] !== this.selected) this.selectedIndex = units.indexOf(this.selected);
-    if(this.phase==="selection")this.deploy({unit:this.selected,kit:this.kit(this.selected),formationSlot:this.selectedIndex},this.spawnId);
-    this.syncChoice();
+    if (!restoring) {
+      if(this.phase==="selection")this.deploy({unit:this.selected,kit:this.kit(this.selected),formationSlot:this.selectedIndex},this.spawnId);
+      this.syncChoice();
+    }
     for (const [index,id] of units.entries()) {
       const model = unitData(this.data, id),
         u = model.unit,
@@ -154,6 +169,10 @@ export class SortieUI {
     }
   }
   close() {
+    this.me = null;
+    this.phase = null;
+    this.rosterKey = null;
+    this.readyDeath = null;
     this.panel.hidden =
       this.results.hidden =
       this.button.hidden =
@@ -161,6 +180,7 @@ export class SortieUI {
         true;
     document.getElementById("killToast").hidden = true;
     for(const id of ["battleFade","battleStartCutin","selectionCountdown"])document.getElementById(id).hidden=true;
+    this.feedKey = null;
     this.killSeen.clear();
     this.killToastUntil = 0;
     document.getElementById("killFeed").replaceChildren();
@@ -168,6 +188,7 @@ export class SortieUI {
   update(state, me) {
     this.me = me;
     this.phase=state.match.phase;this.time=state.time;
+    if (!this.panel.hidden && me.deploymentRoster && this.rosterKey !== JSON.stringify(me.deploymentRoster.map(c => [c.unit,c.kit]))) this.open();
     const intro=state.match.introElapsed||0,selection=this.phase==="selection",preparing=!!this.phase&&this.phase!=="active";
     const fade=document.getElementById("battleFade"),start=document.getElementById("battleStartCutin"),count=document.getElementById("selectionCountdown");
     count.hidden=true;
@@ -275,10 +296,12 @@ export class SortieUI {
     death.hidden = ended || me.hp > 0 || me.dead <= 0;
     death.textContent = `等待复活中 ${Math.ceil(me.dead)}`;
     const feed = document.getElementById("killFeed");
-    feed.replaceChildren();
-    for (const k of (state.killFeed || []).filter(
-      (k) => state.time - k.t < 10,
-    )) {
+    const entries = (state.killFeed || []).filter(k => state.time - k.t < 10);
+    const feedKey = JSON.stringify(entries);
+    if (feedKey !== this.feedKey) {
+      this.feedKey = feedKey;
+      feed.replaceChildren();
+      for (const k of entries) {
       const row = document.createElement("div");
       const name = (value, team) => {
         const s = document.createElement("span");
@@ -290,6 +313,7 @@ export class SortieUI {
       if (k.icon) icon.src = assetUrl(k.icon);
       row.append(name(k.killer, k.team), icon, name(k.victim, k.victimTeam));
       feed.append(row);
+      }
     }
     if (!this.panel.hidden) {
       const c = document.getElementById("deploymentMap"),

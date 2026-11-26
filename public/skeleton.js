@@ -535,6 +535,7 @@ export async function loadImages(data) {
   }
   return { ...units[data.unit.id], units };
 }
+const sortedLayers = new WeakMap();
 export function drawActor(ctx, data, images, a, time, scale = 2.6) {
   data = unitData(data, a);
   images = images.units?.[data.unit.id] || images;
@@ -544,7 +545,9 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6) {
   ctx.scale(scale, scale);
   let thrustDrawn = false;
   ctx.imageSmoothingEnabled = false;
-  for (const layer of [...data.unit.layers].sort((a, b) => a.order - b.order)) {
+  const layers = data.unit.layers;
+  if (!sortedLayers.has(layers)) sortedLayers.set(layers, [...layers].sort((a,b) => a.order-b.order));
+  for (const layer of sortedLayers.get(layers)) {
     if (
       !thrustDrawn &&
       layer.order >=

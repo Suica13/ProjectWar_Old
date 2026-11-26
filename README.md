@@ -1,4 +1,4 @@
-﻿# ProjectWar 0.3.0
+﻿# ProjectWar 0.3.1
 
 JavaScript + WebSocket 俯视角对战游戏。1920×1080 基准，固定摄像机，16:9 自动缩放。当前机体：吉姆、扎古ⅡF、陆战型吉姆、大魔、试作型高达、格鲁古古、钢加农。
 
@@ -54,6 +54,10 @@ node tools/import-rgm79.mjs F:/ProjectGreed F:/unity3D/UnityProject/ProjectDuel
 
 `npm.cmd test` 覆盖战斗模拟、资源、动画、AI、部署和真实 WebSocket。浏览器专项检查：`tests/identity-spectator-browser.mjs`、`tests/results-browser.mjs`、`tests/lobby-browser.mjs`。这些脚本使用本机 Edge 和打包后的 `client.html`；截图保存至不提交的 `tmp/verification/`。尚未验证公网高延迟或满房长时间负载。
 
+## 0.3.1
+
+联机部署按本局服务端确认的编组槽位和套件显示。新客户端使用增量快照，慢客户端最多积压三份未确认状态。旧客户端仍可接收完整快照。
+
 ## 0.3.0
 
 - 钢加农蓄力光束步枪：2 秒蓄力，普通射击 50% 过热，满蓄力 90%，间隔 1.25 秒。
@@ -62,4 +66,4 @@ node tools/import-rgm79.mjs F:/ProjectGreed F:/unity3D/UnityProject/ProjectDuel
 - 单位排序后重新编号，编组同步库存编号。名称同行显示最终 COST 与复活时间，例如 `375C 37.5S`。
 - 开场 10 秒选择机体后自动出击；死亡机体保留碰撞和受击直至爆炸，负耐久达 -25% 立即爆炸。
 
-运行 `npm.cmd run release` 生成 `build/v0.3.0` 的独立 HTML、Windows 服务端、版本清单与 SHA-256 校验值。
+运行 `npm.cmd run release` 生成 `build/v0.3.1` 的独立 HTML、Windows 服务端、版本清单与 SHA-256 校验值。

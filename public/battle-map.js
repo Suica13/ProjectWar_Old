@@ -166,6 +166,7 @@ export async function loadBattleMap(map) {
   canvas.terrain = terrain;
   canvas.spriteImages = images;
   paintBuildings(ctx, map, images, []);
+  canvas.destroyedKey = "";
   return canvas;
 }
 function paintBuildings(ctx, map, images, destroyed) {
@@ -184,7 +185,7 @@ function paintBuildings(ctx, map, images, destroyed) {
     ctx.restore();
   }
 }
-export function drawBattleMap(ctx, map, canvas, buildings = []) {
+export function drawBattleMap(ctx, map, canvas, buildings = [], bounds) {
   const destroyed = buildings.filter((b) => b.hp === 0).map((b) => b.id),
     key = destroyed.join(",");
   if (canvas.terrain && canvas.destroyedKey !== key) {
@@ -209,7 +210,12 @@ export function drawBattleMap(ctx, map, canvas, buildings = []) {
       paint.restore();
     }
   }
-  ctx.drawImage(canvas, 0, 0);
+  if (bounds) {
+    const x = Math.max(0, Math.floor(bounds.x)), y = Math.max(0, Math.floor(bounds.y));
+    const w = Math.min(map.width, Math.ceil(bounds.x + bounds.width)) - x;
+    const h = Math.min(map.height, Math.ceil(bounds.y + bounds.height)) - y;
+    if (w > 0 && h > 0) ctx.drawImage(canvas, x, y, w, h, x, y, w, h);
+  } else ctx.drawImage(canvas, 0, 0);
   ctx.lineWidth = 4;
   ctx.strokeStyle = "#bd585b";
   ctx.strokeRect(2, 2, map.width - 4, map.height - 4);

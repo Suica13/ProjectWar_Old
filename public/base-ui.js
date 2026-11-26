@@ -116,7 +116,8 @@ export class BaseUI {
   save() {
     this.profile.formation = normalizeFormation(this.profile.formation, this.profile.unit, this.profile.inventory);
     this.profile.formationKits = formationLoadouts(this.data,this.profile).map(c=>c.kit);
-    this.profile.loadouts = {...this.profile.loadouts, [this.profile.unit]:this.profile.kit};
+    // Inspecting one formation copy must preserve the model-wide kit preference.
+    this.profile.loadouts = { [this.profile.unit]: this.profile.kit, ...this.profile.loadouts };
     try {
       localStorage.setItem("projectwar-profile", JSON.stringify(this.profile));
       $("menuNotice").textContent = "配置已保存";
@@ -150,7 +151,10 @@ export class BaseUI {
     $("formationPicker").hidden=true;
     this.page = page;
     if (page === "formation") this.formation();
-    if (page === "customize") this.hangar();
+    if (page === "customize") {
+      this.profile.kit = this.profile.loadouts?.[this.profile.unit] || this.profile.kit;
+      this.hangar();
+    }
     const section = ["lobby", "room"].includes(page) ? "lobby" : "base";
     document.querySelectorAll("#baseNav [data-page]").forEach((b) => {
       b.hidden =

@@ -1,3 +1,4 @@
+import { stateDelta } from "./public/state-stream.js";
 import { randomBytes } from "node:crypto";
 import { teamSpawn } from "./public/battle-map.js";
 import { normalizeLoadout, normalizeFormation, formationLoadouts, normalizeInventory } from "./public/catalog.js";
@@ -61,6 +62,7 @@ function returnRoom(room, destination = "room") {
   room.world = null;
   for (const ws of room.clients) {
     ws.ready = false;
+    ws.streamBase = null;
     send(ws, { type: "returned", destination });
   }
   lobby(room);
@@ -86,6 +88,7 @@ function leave(ws) {
   if(ws.readyState !== WebSocket.OPEN)sessions.delete(ws.token);
   const room = ws.room;
   if (!room) return;
+  ws.streamBase = null;
   room.clients.delete(ws);
   room.world?.actors.delete(ws.id);
   ws.room = null;
@@ -102,6 +105,8 @@ wss.on("connection", (ws, req) => {
     return;
   }
   const token = new URL(req.url, "http://localhost").searchParams.get("resume");
+  ws.deltaStream = new URL(req.url, "http://localhost").searchParams.get("stream") === "1";
+  ws.sentFrame = ws.ackedFrame = 0;
   const previous = token && sessions.get(token);
   if (token && (!previous || (previous.disconnectedAt && Date.now()-previous.disconnectedAt >= reconnectGrace))) {
     send(ws,{type:"resume_failed"});ws.close(1008,"Session expired");return;
@@ -140,7 +145,9 @@ wss.on("connection", (ws, req) => {
     }
     try {
       const m = JSON.parse(raw);
-      if (m.type === "list_rooms") {
+      if (m.type === "frame_ack") {
+        if (Number.isInteger(m.frame) && m.frame > ws.ackedFrame && m.frame <= ws.sentFrame) ws.ackedFrame = m.frame;
+      } else if (m.type === "list_rooms") {
         ws.probe = !!m.statusOnly;
         roomList(ws);
       } else if (m.type === "ping") send(ws, { type: "pong" });
@@ -256,7 +263,11 @@ wss.on("connection", (ws, req) => {
         }
         lobby(room);
         world.beginIntro();
-        for (const c of room.clients) send(c, { type: "started" });
+        for (const c of room.clients) {
+          c.streamBase = null;
+          c.ackedFrame = c.sentFrame;
+          send(c, { type: "started" });
+        }
       } else if(m.type === "select_deployment" && ws.room?.world){
         ws.room.world.selectDeployment(ws.id,m.loadout,m.spawnId);
       } else if (m.type === "deploy" && ws.room?.world) {
@@ -306,16 +317,30 @@ const timer = setInterval(() => {
   }
   if (advanced)
     for (const room of rooms.values())
-      if (room.world && now - (room.lastSnapshot || 0) >= 1000 / 30) {
-        room.lastSnapshot = (room.lastSnapshot || now - 1000 / 30) + 1000 / 30;
-        if (now - room.lastSnapshot > 1000 / 30) room.lastSnapshot = now;
+      if (room.world && now - (room.lastSnapshot || 0) >= 1000 / 20) {
+        room.lastSnapshot = (room.lastSnapshot || now - 1000 / 20) + 1000 / 20;
+        if (now - room.lastSnapshot > 1000 / 20) room.lastSnapshot = now;
         if (room.world.match.ended && room.world.match.returnRemaining === 0) {
           returnRoom(room);
           continue;
         }
-        const payload = JSON.stringify(room.world.snapshot());
-        for (const ws of room.clients)
-          if (ws.readyState === WebSocket.OPEN && ws.bufferedAmount === 0) ws.send(payload);
+        const peers = [...room.clients].filter(ws => ws.readyState === WebSocket.OPEN &&
+          !ws.bufferedAmount && (!ws.deltaStream || ws.sentFrame - ws.ackedFrame < 3));
+        if (!peers.length) continue;
+        const full = JSON.stringify(room.world.snapshot());
+        const current = peers.some(ws => ws.deltaStream) ? JSON.parse(full) : null;
+        const patches = new Map();
+        for (const ws of peers) {
+          if (!ws.deltaStream) { ws.send(full); continue; }
+          const frame = ++ws.sentFrame;
+          if (ws.streamBase) {
+            if (!patches.has(ws.streamBase)) patches.set(ws.streamBase, JSON.stringify(stateDelta(ws.streamBase, current)));
+            ws.send('{"type":"state_patch","frame":' + frame + ',"delta":' + patches.get(ws.streamBase) + '}');
+          } else {
+            ws.send('{"type":"state_full","frame":' + frame + ',"state":' + full + '}');
+          }
+          ws.streamBase = current;
+        }
       }
 }, 1000 / 60);
 const heartbeat=setInterval(()=>{
