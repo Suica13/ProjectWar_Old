@@ -74,6 +74,7 @@ let visualTime = 0,
   lastFrame = performance.now(),
   fps = 60;
 function resetInput() {
+  clearPads();
   keys.clear();
   mouseDown = false;
   audio?.silence();
@@ -171,6 +172,70 @@ const blocked = () =>
   $("inspector").open ||
   $("battleMenu").open ||
   document.activeElement?.tagName === "INPUT";
+const touch = { x: 0, y: 0, fire: false, boost: false };
+const heldPads = new Map();
+const touchScreen = matchMedia("(any-pointer: coarse)");
+function clearPads() {
+  for (const [pad, pointer] of heldPads) {
+    if (pad.hasPointerCapture(pointer)) pad.releasePointerCapture(pointer);
+    pad.firstElementChild?.style.removeProperty("transform");
+  }
+  heldPads.clear();
+  Object.assign(touch, { x: 0, y: 0, fire: false, boost: false });
+}
+function readPad(pad, event) {
+  if (pad.id === "boostPad") {
+    touch.boost = true;
+    return;
+  }
+  const rect = pad.getBoundingClientRect();
+  const x = (event.clientX - rect.left) * 2 / rect.width - 1;
+  const y = (event.clientY - rect.top) * 2 / rect.height - 1;
+  const distance = Math.hypot(x, y);
+  const limit = Math.max(1, distance);
+  pad.firstElementChild.style.transform =
+    `translate(${x / limit * 55}%, ${y / limit * 55}%)`;
+  if (pad.id === "movePad") {
+    touch.x = Math.abs(x / limit) > 0.32 ? Math.sign(x) : 0;
+    touch.y = Math.abs(y / limit) > 0.32 ? Math.sign(y) : 0;
+  } else {
+    touch.fire = distance > 0.25;
+    if (touch.fire) {
+      aim = Math.atan2(y, x);
+      cursor.x = anchor.x + 400 * Math.cos(aim);
+      cursor.y = anchor.y + 400 * Math.sin(aim);
+    }
+  }
+}
+for (const pad of [$("movePad"), $("aimPad"), $("boostPad")]) {
+  pad.onpointerdown = (event) => {
+    if (blocked() || heldPads.has(pad)) return;
+    event.preventDefault();
+    heldPads.set(pad, event.pointerId);
+    pad.setPointerCapture(event.pointerId);
+    readPad(pad, event);
+    send();
+  };
+  pad.onpointermove = (event) => {
+    if (heldPads.get(pad) !== event.pointerId || blocked()) return;
+    readPad(pad, event);
+    send();
+  };
+  pad.onpointerup = pad.onpointercancel = pad.onlostpointercapture = (event) => {
+    if (heldPads.get(pad) !== event.pointerId) return;
+    heldPads.delete(pad);
+    pad.firstElementChild?.style.removeProperty("transform");
+    if (pad.id === "movePad") touch.x = touch.y = 0;
+    if (pad.id === "aimPad") touch.fire = false;
+    if (pad.id === "boostPad") touch.boost = false;
+    send();
+  };
+}
+$("lockPad").onclick = () => {
+  if (blocked()) return;
+  toggleLock();
+  send();
+};
 function transmit(msg) {
   if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify(msg));
 }
@@ -178,12 +243,12 @@ function send() {
   const active = !blocked();
   const input = {
     type: "input",
-    x: active ? Number(keys.has("KeyD")) - Number(keys.has("KeyA")) : 0,
-    y: active ? Number(keys.has("KeyS")) - Number(keys.has("KeyW")) : 0,
+    x: active ? (touch.x || Number(keys.has("KeyD")) - Number(keys.has("KeyA"))) : 0,
+    y: active ? (touch.y || Number(keys.has("KeyS")) - Number(keys.has("KeyW"))) : 0,
     aim,
     slot,
-    fire: active && mouseDown,
-    boost: active && (keys.has("ShiftLeft") || keys.has("ShiftRight")),
+    fire: active && (mouseDown || touch.fire),
+    boost: active && (touch.boost || keys.has("ShiftLeft") || keys.has("ShiftRight")),
     guard: active && keys.has("Space"),
     reload: active && keys.has("KeyR"),
     secondary: active && keys.has("KeyQ"),
@@ -1006,6 +1071,14 @@ function drawWorld(me, actors, time) {
   }
 }
 function frame(now) {
+  const hidePads = !touchScreen.matches || Boolean(blocked());
+  if ($("touchControls").hidden !== hidePads) {
+    $("touchControls").hidden = hidePads;
+    if (hidePads) {
+      clearPads();
+      send();
+    }
+  }
   const dt = (now - lastFrame) / 1000;
   lastFrame = now;
   if (!started) base?.frame(now / 1000);
@@ -1031,8 +1104,8 @@ function frame(now) {
       if (a.id === id && a.hp > 0) {
         const active = !blocked();
         const input = {
-          x: active ? Number(keys.has("KeyD")) - Number(keys.has("KeyA")) : 0,
-          y: active ? Number(keys.has("KeyS")) - Number(keys.has("KeyW")) : 0,
+          x: active ? (touch.x || Number(keys.has("KeyD")) - Number(keys.has("KeyA"))) : 0,
+          y: active ? (touch.y || Number(keys.has("KeyS")) - Number(keys.has("KeyW"))) : 0,
         };
         const velocity = movementVelocity(unitData(data, a).unit, a, input);
         const x = a.x;

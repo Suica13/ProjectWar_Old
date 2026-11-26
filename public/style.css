@@ -2147,3 +2147,51 @@ header .mission {
 #identityForm { display: grid; gap: 20px; }
 #identityInput { padding: 12px; }
 @media (prefers-reduced-motion: reduce) { #redeploy:not([hidden]) { animation: none; } }
+
+#touchControls { display: none; }
+@media (any-pointer: coarse) {
+  #touchControls:not([hidden]) {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+  }
+  #touchControls button {
+    position: absolute;
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+    color: #e5f7ff;
+    border: 3px solid #9acdda99;
+    background: #112934bd;
+    border-radius: 50%;
+    font-size: 26px;
+  }
+  .stick {
+    width: 216px;
+    height: 216px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+  }
+  .stick span {
+    display: grid;
+    place-items: center;
+    width: 46%;
+    height: 46%;
+    border-radius: 50%;
+    background: #467387bf;
+    pointer-events: none;
+  }
+  #movePad { left: 62px; bottom: 44px; }
+  #aimPad { right: 72px; bottom: 312px; }
+  #lockPad { right: 309px; bottom: 354px; width: 108px; height: 108px; }
+  #boostPad { right: 510px; bottom: 72px; width: 116px; height: 116px; }
+  .telemetry { bottom: 282px; }
+  .weapons { bottom: 18px; }
+  .weapons button { min-height: 78px; touch-action: manipulation; font-size: 22px; }
+  .weapons button > b { font-size: 20px; }
+  #start button, #battleMenu button, #menuButton { min-height: 70px; }
+  #start input, #start select { min-height: 60px; font-size: 26px; }
+}
