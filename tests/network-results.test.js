@@ -5,10 +5,10 @@ import { once } from "node:events";
 import { WebSocket } from "ws";
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 test(
-  "only host can return every participant to lobby after the three-second cutin",
+  "only host can return every participant to room after the cutin and two-second blackout",
   { timeout: 12000 },
   async () => {
-    const script = `import {World} from './public/simulation.js';const original=World.prototype.step;World.prototype.step=function(dt){if(!this.match.ended)this.match.remaining=Math.min(this.match.remaining,.3);return original.call(this,dt);};await import('./server.js');`;
+    const script = `import {World} from './public/simulation.js';World.prototype.beginIntro=function(){};const original=World.prototype.step;World.prototype.step=function(dt){if(!this.match.ended)this.match.remaining=Math.min(this.match.remaining,.3);return original.call(this,dt);};await import('./server.js');`;
     const child = spawn(
       process.execPath,
       ["--input-type=module", "-e", script],
@@ -45,7 +45,7 @@ test(
       assert.ok(
         clients.every((c) => !c.messages.some((m) => m.type === "returned")),
       );
-      await wait(2900);
+      await wait(4900);
       send(guest, { type: "return_lobby" });
       await wait(80);
       assert.ok(
@@ -56,7 +56,7 @@ test(
       for (const c of clients) {
         assert.equal(
           c.messages.find((m) => m.type === "returned")?.destination,
-          "lobby",
+          "room",
         );
         const room = c.messages.filter((m) => m.type === "room").at(-1);
         assert.equal(room.playing, false);

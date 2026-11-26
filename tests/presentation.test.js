@@ -7,6 +7,7 @@ import {
   actorPose,
   muzzlePosition,
   drawActor,
+  OverheatSmoke,
 } from "../public/skeleton.js";
 import {
   effectFrame,
@@ -169,4 +170,19 @@ test("walking legs retain their clock during shooting; boosting and death stop f
   audio.update([{ ...walker, hp: 0 }], walker, 1.25, true);
   assert.equal(audio.steps.size, 0);
   assert.equal(audio.loops.size, 0);
+});
+
+
+test("overheat puffs stay in world space and start only after tackle",()=>{
+  const smoke=new OverheatSmoke();
+  const actor={id:"player",unitId:"RGM_79",x:100,y:100,angle:0,hp:100,shield:100,slot:1,kit:"beam_spray",overheated:true,attack:{skill:true},clip:"Common_Idle",clipStart:0};
+  smoke.update(data,[actor],1);assert.equal(smoke.particles.length,0);
+  actor.attack=null;smoke.update(data,[actor],1.1);assert.equal(smoke.particles.length,2);
+  const first={...smoke.particles[0]};
+  actor.x+=500;actor.y+=200;actor.angle=Math.PI;
+  smoke.update(data,[actor],1.2);assert.deepEqual(smoke.particles[0],first);
+  assert.ok(Math.abs(smoke.particles[2].x-first.x)>400);
+  actor.overheated=false;smoke.update(data,[actor],1.3);assert.equal(smoke.particles.length,4);
+  smoke.update(data,[actor],2);assert.equal(smoke.particles.length,0);
+  actor.overheated=true;smoke.update(data,[actor],2.1);smoke.clear();assert.equal(smoke.particles.length,0);
 });

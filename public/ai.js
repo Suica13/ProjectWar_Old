@@ -11,7 +11,8 @@ export function randomBot(data, serial, team = 1, random = Math.random) {
       kits[Math.min(kits.length - 1, Math.floor(random() * kits.length))].id;
   return {
     id: `ai-${serial}`,
-    name: `AI-${serial}`,
+    name: `AI-Normal[${String.fromCharCode(65+Math.floor(random()*26))}${Math.floor(random()*100).toString().padStart(2,"0")}]`,
+    difficulty: "normal",
     bot: true,
     team,
     ready: true,
@@ -207,17 +208,20 @@ export function botInput(world, a, model) {
   for (const p of world.projectiles) {
     const owner = world.actors.get(p.owner);
     if (!owner || !world.enemy(a, owner)) continue;
+    const ground=p.groundTarget,remaining=p.flightRemaining??p.life;
+    const blast=ground?((world.data.roster?.[p.unitId]||world.data).weapons[p.slot].nativePayload.ProjectileExplosionRange||35)*3:0;
+    if(ground&&(remaining>1.4||Math.hypot(a.x+(a.vx||0)*Math.min(remaining,.4)-ground.x,a.y+(a.vy||0)*Math.min(remaining,.4)-ground.y)>blast+65))continue;
     const vx = Math.cos(p.angle) * p.speed,
       vy = Math.sin(p.angle) * p.speed;
     const rx = a.x - p.x,
       ry = a.y - p.y;
     const t = (rx * vx + ry * vy) / (p.speed * p.speed || 1);
-    if (
+    if (!ground && (
       t < 0 ||
       t > 0.65 ||
       t > p.life ||
       Math.hypot(rx - vx * t, ry - vy * t) > 85
-    )
+    ))
       continue;
     const key = p.id ?? `${p.owner}:${p.x}:${p.y}`;
     let decision = a.aiDodgeDecisions[key];
@@ -234,11 +238,12 @@ export function botInput(world, a, model) {
       world.time < (a.aiDodgeReady || 0)
     )
       continue;
-    a.aiDodgeUntil = world.time + 0.3;
+    a.aiDodgeUntil = world.time + (ground?Math.min(1.2,remaining+.15):.3);
     a.aiDodgeReady = world.time + 1.6;
     const side = Math.sign(rx * -vy + ry * vx) || style.side;
     x = -Math.sin(p.angle) * side;
     y = Math.cos(p.angle) * side;
+    if(ground){const awayX=a.x-ground.x,awayY=a.y-ground.y,d=Math.hypot(awayX,awayY);if(d>1){x=awayX/d;y=awayY/d;}}
     a.aiDodgeVector = { x, y };
     dodging = true;
     break;
@@ -297,17 +302,18 @@ export function botInput(world, a, model) {
           (Math.sin(clock * 1.7) + 0.35 * Math.sin(clock * 3.1))
         : 0),
     slot,
+    aimX:target?observed.x:undefined,aimY:target?observed.y:undefined,
     lock:
       gun.category === "missile" &&
       target &&
-      dist < (a.lock === target.id ? 1100 : 1000)
+      dist < range
         ? target.id
         : null,
     fire:
       !!target &&
       clear &&
       dist < (melee ? meleeRange + 25 : range * 0.95) &&
-      (melee || clock % style.volley < style.volley * 0.35),
+      (melee || (gun.chargeSeconds ? (a.chargeElapsed||0)<gun.chargeSeconds : (!gun.lockSeconds || a.missileLockProgress>=1) && clock % style.volley < style.volley * 0.35)),
     reload: !gun.infiniteAmmo && a.ammo[a.primarySlot] === 0,
     boost:
       (dodging ||

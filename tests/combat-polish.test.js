@@ -76,6 +76,8 @@ test("locked missiles steer toward a moving target after launch", () => {
   b.team = 1;
   w.equip(a, { unit: "RGM_79_G", kit: "missile_launcher" });
   a.angle = 0;
+  w.input(a.id, { slot: 1, lock: b.id, aim: 0 });
+  step(w,181);
   w.input(a.id, { slot: 1, fire: true, lock: b.id, aim: 0 });
   step(w, 22);
   const p = w.projectiles[0];

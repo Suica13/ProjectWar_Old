@@ -4,7 +4,7 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { WebSocket } from "ws";
 test(
-  "two real WebSocket clients share authoritative state and disconnect cleanup",
+  "two real WebSocket clients share authoritative state and reconnect retention and explicit leave cleanup",
   { timeout: 15000 },
   async () => {
     const child = spawn(process.execPath, ["server.js"], {
@@ -17,12 +17,12 @@ test(
       const port = String(out).match(/:(\d+)/)[1];
       const status = await (await fetch(`http://127.0.0.1:${port}/`)).json();
       assert.equal(status.service, "ProjectWar Server");
-      async function client() {
-        const ws = new WebSocket(`ws://127.0.0.1:${port}/ws`);
+      async function client(token = "") {
+        const ws = new WebSocket(`ws://127.0.0.1:${port}/ws${token ? "?resume="+token : ""}`);
         ws.states = [];
         ws.on("message", (raw) => {
           const m = JSON.parse(raw);
-          if (m.type === "welcome") ws.id = m.id;
+          if (m.type === "welcome") {ws.id = m.id;ws.token = m.token;}
           else if (m.type === "state") ws.states.push(m);
           else (ws.messages ||= []).push(m);
         });
@@ -56,14 +56,14 @@ test(
         a.messages.filter((m) => m.type === "room").at(-1).players.length,
         2,
       );
-      for (let i = 0; i < 5; i++)
+      for (let i = 0; i < 15; i++)
         for (const team of [0, 1])
           a.send(JSON.stringify({ type: "add_bot", team }));
       await new Promise((r) => setTimeout(r, 80));
       const full = a.messages.filter((m) => m.type === "room").at(-1);
-      assert.equal(full.players.length, 10);
+      assert.equal(full.players.length, 30);
       for (const team of [0, 1])
-        assert.equal(full.players.filter((p) => p.team === team).length, 5);
+        assert.equal(full.players.filter((p) => p.team === team).length, 15);
       c = await client();
       c.send(JSON.stringify({ type: "join", room: "test" }));
       a.send(JSON.stringify({ type: "start" }));
@@ -131,11 +131,19 @@ test(
         "MS_09",
       );
       assert.equal(observed.input, undefined);
-      const id = a.id;
+      const id = a.id, token = a.token;
       a.close();
       await once(a, "close");
       await new Promise((r) => setTimeout(r, 100));
-      assert.ok(!b.states.at(-1).actors.some((p) => p.id === id));
+      assert.ok(b.states.at(-1).actors.some((p) => p.id === id));
+      assert.ok(b.messages.filter(m=>m.type==='room').at(-1).players.find(p=>p.id===id).disconnected);
+      a = await client(token);
+      await new Promise(r=>setTimeout(r,100));
+      assert.equal(a.id,id);
+      assert.ok(a.states.at(-1).actors.some(p=>p.id===id));
+      a.send(JSON.stringify({type:'leave'}));
+      await new Promise(r=>setTimeout(r,100));
+      assert.ok(!b.states.at(-1).actors.some(p=>p.id===id));
       const res = await fetch(`http://127.0.0.1:${port}/`);
       assert.equal(res.status, 200);
       assert.match(await res.text(), /ProjectWar/);

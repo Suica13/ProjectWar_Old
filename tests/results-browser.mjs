@@ -51,7 +51,7 @@ try {
   await p.keyboard.up("Shift");
   await p.keyboard.up("d");
   await p.waitForFunction(() =>
-    document.getElementById("enText").textContent.includes("CD"),
+    document.querySelector(".heat.meter.boost").classList.contains("faded"),
   );
   await p.screenshot({ path: "tmp/verification/reticle-boost-cd.png" });
   await p.evaluate(() => {

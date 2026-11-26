@@ -43,8 +43,9 @@ test("reload emits one start/end event and animates upper body without replacing
       (k) => model.weapons[model.kitSlots[k]].energyMode === "magazine",
     );
     w.equip(a, { unit: id, kit });
-    a.ammo[a.primarySlot]--;
-    w.input(a.id, { slot: 1, reload: true, x: 1 });
+    const slot=id === "RX_77_2" ? 3 : a.primarySlot;
+    a.slot=slot;a.input.slot=slot;a.ammo[slot]--;
+    w.input(a.id, { slot, reload: true, x: 1 });
     step(w, 7);
     assert.ok(a.reload > 0);
     assert.equal(w.events.filter((e) => e.type === "reloadStart").length, 1);
@@ -78,27 +79,24 @@ test("reload emits one start/end event and animates upper body without replacing
   }
 });
 
-test("empty magazine requires releasing held fire and pressing again to reload once", () => {
-  for (const kit of ["machine_gun", "bazooka"]) {
+test("empty magazines automatically reload without another press and charge EN once", () => {
+  for (const hold of [true,false]) for (const kit of ["machine_gun", "bazooka"]) {
     const w = new World(data, false), a = w.add("a");
     w.equip(a, {unit:"RGM_79", kit});
-    const slot=a.primarySlot, weapon=unitData(data,a).weapons[slot];
+    const slot=a.primarySlot, weapon=unitData(data,a).weapons[slot],energy=a.en;
     a.ammo[slot]=1;
     w.input(a.id,{slot:1,fire:true});
     for(let i=0;i<120&&a.ammo[slot];i++)w.step(1/60);
     assert.equal(a.ammo[slot],0);
-    for(let i=0;i<100;i++){w.input(a.id,{slot:1,fire:true});w.step(1/60)}
-    assert.equal(a.reload,0);assert.equal(a.reloadPending,false);
-    const energy=a.en;
-    w.input(a.id,{slot:1,fire:false});w.input(a.id,{slot:1,fire:true});step(w,1);
+    w.input(a.id,{slot:1,fire:hold});step(w,2);
     assert.ok(a.reload>0);assert.equal(a.en,energy-weapon.reloadEnergy);
-    const start=a.reloadStart;
-    w.input(a.id,{slot:1,fire:false});w.input(a.id,{slot:1,fire:true});step(w,2);
+    const start=a.reloadStart;step(w,10);
     assert.equal(a.reloadStart,start);assert.equal(a.en,energy-weapon.reloadEnergy);
     w.input(a.id,{slot:1,fire:false});step(w,240);
     assert.equal(a.ammo[slot],weapon.tuning.magazine);
   }
 });
+
 test("empty-trigger reload respects EN and does not reload heat or infinite-ammo weapons",()=>{
  const w=new World(data,false),a=w.add('a');w.equip(a,{unit:'RGM_79',kit:'machine_gun'});
  a.ammo[a.primarySlot]=0;a.en=0;

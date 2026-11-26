@@ -1,3 +1,4 @@
+import {drawMapMarker,mapMarkers} from "./map-markers.js";
 import { inLockView, MIN_ZOOM, boundedViewAim, drawLockFrame, drawMotionFeedback } from "./combat-view.js";
 import { SnapshotTimeline, LocalMotion } from "./network-motion.js";
 import { ProjectileTrails } from "./projectile-trails.js";
@@ -6,7 +7,7 @@ import { drawRoleBadge } from "./unit-badge.js";
 import { Spectator } from "./spectator.js";
 import { loadBattleMap, drawBattleMap } from "./battle-map.js";
 import { settings, volume, saveSettings } from "./settings.js";
-import { unitData } from "./catalog.js";
+import { unitData, mainSlots } from "./catalog.js";
 import {
   World,
   weaponTuning,
@@ -172,6 +173,8 @@ $("dynamicShadows").onchange = (e) => {
   saveSettings();
 };
 const blocked = () =>
+  (state?.match.phase && state.match.phase!=="active") ||
+  reconnecting ||
   !started ||
   !sortieUI?.panel.hidden ||
   state?.match.ended ||
@@ -210,6 +213,9 @@ function send() {
       ? touch.y || Number(keys.has("KeyS")) - Number(keys.has("KeyW"))
       : 0,
     aim,
+    aimX: (state?.actors.find(a=>a.id===id)?.x||0)+(cursor.x-anchor.x)/cameraZoom+cameraPan.x,
+    aimY: (state?.actors.find(a=>a.id===id)?.y||0)+(cursor.y-anchor.y)/cameraZoom+cameraPan.y,
+    aimZoom:cameraZoom,
     slot,
     fire: active && (mouseDown || touch.fire),
     boost:
@@ -238,6 +244,8 @@ function begin() {
   sortieUI.open();
 }
 function acceptState(msg) {
+  const before=state?.actors.find(a=>a.id===id),after=msg.actors?.find(a=>a.id===id);
+  if(after?.hp>0&&after.deployedAt!=null&&after.deployedAt!==before?.deployedAt){slot=after.slot;resetInput();}
   state = msg;
   received = performance.now();
   if (!localWorld) {
@@ -267,7 +275,21 @@ function chat(name, message) {
     $("roomChatLog").scrollTop = 99999;
   }
 }
-function connect(address = $("serverAddress").value, presetName = null) {
+let reconnecting=false, resumeToken=null, reconnectTimer=null, reconnectSince=0, reconnectAttempt=0, lastPacket=0;
+const reconnectPanel=document.createElement("div");
+reconnectPanel.id="reconnectPanel";reconnectPanel.hidden=true;
+reconnectPanel.innerHTML='<span></span><button type="button">\u8fd4\u56de\u5927\u5385</button>';
+document.body.append(reconnectPanel);
+reconnectPanel.querySelector("button").onclick=()=>leave();
+function retryConnection(endpoint,presetName){
+  if(!reconnecting){reconnecting=true;reconnectSince=Date.now();reconnectAttempt=0;resetInput();audio.silence();}
+  if(Date.now()-reconnectSince>=60000){leave();$("menuNotice").textContent="\u91cd\u8fde\u8d85\u65f6\uff0c\u8bf7\u91cd\u65b0\u8fdb\u5165\u670d\u52a1\u5668";return;}
+  reconnectPanel.hidden=false;
+  reconnectPanel.querySelector("span").textContent="\u8fde\u63a5\u4e2d\u65ad\uff0c\u6b63\u5728\u91cd\u8fde\u2026";
+  clearTimeout(reconnectTimer);
+  reconnectTimer=setTimeout(()=>connect(endpoint,presetName,true),Math.min(5000,500*2**reconnectAttempt++));
+}
+function connect(address = $("serverAddress").value, presetName = null, retry = false) {
   let endpoint;
   try {
     endpoint = serverEndpoint(address);
@@ -275,19 +297,26 @@ function connect(address = $("serverAddress").value, presetName = null) {
     $("serverStatus").textContent = e.message;
     return;
   }
+  if(!retry){clearTimeout(reconnectTimer);reconnecting=false;resumeToken=null;reconnectPanel.hidden=true;}
   if (ws) {
     ws.onclose = null;
     ws.close();
   }
   $("menuNotice").textContent = "CONNECTING...";
   try {
-    ws = new WebSocket(endpoint);
+    const target=new URL(endpoint);
+    if(retry && resumeToken)target.searchParams.set("resume",resumeToken);
+    ws = new WebSocket(target);
+    const peer=ws;
+    setTimeout(()=>{if(peer.readyState===WebSocket.CONNECTING)peer.close();},8000);
     $("serverStatus").textContent = "连接中…";
   } catch (e) {
     $("serverStatus").textContent = e.message;
     return;
   }
   ws.onopen = () => {
+    lastPacket=performance.now();
+    if(retry && resumeToken)return;
     transmit({ type: "list_rooms" });
     $("createRoom").disabled = $("refreshRooms").disabled = false;
     $("baseStatus").textContent =
@@ -303,10 +332,26 @@ function connect(address = $("serverAddress").value, presetName = null) {
     $("menuNotice").textContent = "选择房间加入，或创建新房间";
   };
   ws.onmessage = (e) => {
+    lastPacket=performance.now();
     const m = JSON.parse(e.data);
+    if(m.type === "resume_failed"){leave();$("menuNotice").textContent="\u91cd\u8fde\u5931\u8d25\uff1a\u539f\u4f1a\u8bdd\u5df2\u7ed3\u675f";return;}
+    if(m.type === "resumed"){
+      reconnecting=false;reconnectPanel.hidden=true;clearTimeout(reconnectTimer);resetInput();
+      if(m.playing){
+        if(!started)begin();
+        started=true;$("start").hidden=true;
+        const actor=state?.actors.find(a=>a.id===id);slot=actor?.slot??1;
+        if(actor?.awaitingSortie)sortieUI.open();else sortieUI.close();
+        $("connection").textContent="ONLINE / "+room.name;
+      }else if(started)returnToRoom("room");
+      else if(room)base.go("room");
+    }
     if (m.type === "welcome") {
-      id = m.id;
+      id = m.id;resumeToken=m.token;
+      timeline.reset();localMotion?.reset();
+      if(!m.resumed){reconnecting=false;reconnectPanel.hidden=true;}
       effects.events.clear();
+  effects.smoke.clear();
       projectileTrails?.clear();
       effects.seen.clear();
       audio.silence();
@@ -342,20 +387,19 @@ function connect(address = $("serverAddress").value, presetName = null) {
         unit: sortieUI.selected,
         kit: sortieUI.kit(sortieUI.selected),
       });
-      sortieUI.panel.hidden = true;
+      if(state?.match.phase!=="selection")sortieUI.panel.hidden = true;
     }
     if (m.type === "returned") returnToRoom(m.destination || "room");
     if (m.type === "chat") chat(m.name, m.text);
     if (m.type === "error") $("menuNotice").textContent = m.message;
   };
-  ws.onclose = () => {
-    leave(false);
-    $("menuNotice").textContent = "连接已断开，请重新连接";
-  };
+  ws.onclose = () => retryConnection(endpoint,presetName);
   ws.onerror = () =>
     ($("serverStatus").textContent = "连接失败，请检查服务器地址");
 }
 function leave(close = true) {
+  clearTimeout(reconnectTimer);reconnecting=false;resumeToken=null;reconnectPanel.hidden=true;
+  if(close)transmit({type:"leave"});
   lobbyUI?.disconnected();
   sortieUI?.close();
   resetInput();
@@ -372,6 +416,7 @@ function leave(close = true) {
   music.pause();
   playMenuMusic();
   effects.events.clear();
+  effects.smoke.clear();
   projectileTrails?.clear();
   effects.seen.clear();
   $("start").hidden = false;
@@ -444,7 +489,7 @@ function renderRoom(m) {
   lobbyUI?.room(m, id);
   $("sortie").disabled =
     m.host !== id ||
-    !m.players.every((p) => p.id === m.host || p.ready) ||
+    !m.players.every((p) => !p.disconnected && (p.id === m.host || p.ready)) ||
     m.playing;
   $("ready").hidden = m.host === id;
   $("sortie").hidden = m.host !== id;
@@ -491,6 +536,7 @@ function startLocal() {
     localWorld.awaitDeployment(a);
     if (p.bot) localWorld.deploy(a.id, p.loadout);
   }
+  localWorld.beginIntro();
   slot = localWorld.actors.get(id).slot;
   room.playing = true;
   localWorld.muzzle = (a, s) =>
@@ -618,12 +664,12 @@ addEventListener("keydown", (e) => {
     e.preventDefault();
   if (e.repeat) return;
   keys.add(e.code);
-  if (["Digit1", "Digit2"].includes(e.code))
-    slot =
-      e.code === "Digit1"
-        ? 0
-        : (state?.actors.find((a) => a.id === id)?.primarySlot ??
-          primarySlot(base.profile));
+  if (/^Digit[1-5]$/.test(e.code)) {
+    const actor=state?.actors.find(a=>a.id===id);
+    const equipped=mainSlots(unitData(data,actor||base.profile.unit),actor?.kit||base.profile.kit);
+    const selected=equipped[Number(e.code.slice(-1))-1];
+    if(selected!=null)slot=selected;
+  }
   send();
 });
 addEventListener("keyup", (e) => {
@@ -643,11 +689,10 @@ document.addEventListener("visibilitychange", () => {
 document.querySelectorAll("[data-slot]").forEach(
   (b) =>
     (b.onclick = () => {
-      slot =
-        Number(b.dataset.slot) === 0
-          ? 0
-          : (state?.actors.find((a) => a.id === id)?.primarySlot ??
-            primarySlot(base.profile));
+      if(blocked())return;
+      const me=state?.actors.find(a=>a.id===id);
+      const equipped=mainSlots(unitData(data,me||base.profile.unit),me?.kit||base.profile.kit);
+      slot=equipped[(equipped.indexOf(me?.slot??slot)+1)%equipped.length];
       send();
     }),
 );
@@ -704,25 +749,24 @@ function screen(a, me) {
 }
 function updateHud(me) {
   const model = unitData(data, me);
+  const shownPrimary=me.slot>0?me.slot:me.primarySlot||1;
+  const keyIndex=mainSlots(model,me.kit).indexOf(shownPrimary)+1;
+  document.querySelector('[data-slot="1"] kbd').textContent=String(keyIndex);
   $("unitHudName").textContent = model.unit.id + " / " + model.unit.name;
   $("meleeWeaponName").textContent = model.weapons[0].name;
   $("secondaryWeaponName").textContent = model.weapons[2].name;
   for (const [key, max, label] of [
     ["hp", model.unit.stats.hp, "hp"],
-    ["shield", model.unit.shield.hp, "shield"],
   ]) {
     $(`${label}Text`).textContent =
       `${Math.ceil(me[key]).toLocaleString()} / ${max.toLocaleString()}`;
     $(`${label}Bar`).style.width = `${max ? (100 * me[key]) / max : 0}%`;
   }
-  $("enText").textContent =
-    me.boostCooldown > 0
-      ? `CD ${me.boostCooldown.toFixed(1)}s`
-      : `${Math.ceil(me.heat)} / ${unitData(data, me).unit.boostCapacity ?? 100}`;
+  $("hpText").closest(".meter").classList.toggle("low", me.hp / model.unit.stats.hp < 0.25);
+  document.querySelector(".unit-energy").classList.toggle("low", me.en / model.unit.stats.en < 0.25);
+  document.querySelector(".heat.meter.boost").classList.toggle("faded", !me.boosting && !me.overheated && me.heat <= 0);
   $("enBar").style.width = `${me.heat / (unitData(data, me).unit.boostCapacity ?? 100) * 100}%`;
-  $("enBar").style.background = me.overheated ? "#ff785b" : "#e7c875";
-  $("dpText").textContent = `${Math.ceil(me.dp)} / 1000`;
-  $("dpBar").style.width = `${me.dp / 10}%`;
+  $("enBar").style.background = me.overheated ? "#ff785b" : me.heat / (model.unit.boostCapacity ?? 100) >= 0.75 ? "#e7c875" : "#58bfff";
   const match = state.match;
   if (match) {
     const secs = Math.ceil(match.remaining);
@@ -732,15 +776,15 @@ function updateHud(me) {
       ["A", 0],
       ["B", 1],
     ]) {
-      $(`team${key}Value`).textContent = `${match.gauge[team]} / 5000`;
+      $(`team${key}Value`).textContent = `${match.gauge[team]} / ${match.maxGauge?.[team]??5000}`;
       $(`team${key}Bar`).style.width =
-        `${Math.max(0, Math.min(100, match.gauge[team] / 50))}%`;
+        `${Math.max(0, Math.min(100, match.gauge[team] / (match.maxGauge?.[team]??5000)*100))}%`;
     }
     if (match.ended)
       $("notice").textContent =
         `作战结束 / ${match.gauge[0] === match.gauge[1] ? "平局" : match.gauge[0] > match.gauge[1] ? "队伍 A 获胜" : "队伍 B 获胜"}`;
   }
-  $("primaryWeaponName").textContent = model.weapons[me.primarySlot || 1].name;
+  $("primaryWeaponName").textContent = model.weapons[shownPrimary].name;
   const energyPercent = Math.max(
     0,
     Math.min(100, Math.floor((me.en / model.unit.stats.en) * 100)),
@@ -753,12 +797,14 @@ function updateHud(me) {
       return `${me.ammo[slot]}/${w.tuning.magazine}`;
     return "∞";
   };
-  $("ammoBeam").textContent = weaponPercent(me.primarySlot || 1);
+  document.querySelector('[data-slot="0"]').hidden = me.slot !== 0;
+  document.querySelector('[data-slot="1"]').hidden = me.slot === 0;
+  $("ammoBeam").textContent = weaponPercent(shownPrimary);
   $("ammoVulcan").textContent =
     me.secondaryEnabled === false ? "--" : weaponPercent(2);
   $("meleeEnergy").textContent = weaponPercent(0);
   for (const [el, slot] of [
-    ["ammoBeam", me.primarySlot || 1],
+    ["ammoBeam", shownPrimary],
     ["ammoVulcan", 2],
   ]) {
     $(el).classList.toggle("overheat", !!me.weaponHeatLocked?.[slot]);
@@ -774,13 +820,13 @@ function updateHud(me) {
   $("weaponEnergyBar").style.width = `${energyPercent}%`;
   $("weaponEnergyBar").classList.toggle(
     "low",
-    me.en / model.unit.stats.en <= 0.25,
+    me.en / model.unit.stats.en < 0.25,
   );
   $("energyState").textContent =
     `${Math.floor(me.en)} / ${model.unit.stats.en}`;
   for (const [iconId, slotId] of [
     ["meleeIcon", 0],
-    ["primaryIcon", me.primarySlot || 1],
+    ["primaryIcon", shownPrimary],
     ["secondaryIcon", 2],
   ]) {
     const icon = model.weapons[slotId].icon;
@@ -796,13 +842,13 @@ function updateHud(me) {
     .forEach((b) =>
       b.classList.toggle(
         "selected",
-        (Number(b.dataset.slot) === 0 ? 0 : me.primarySlot || 1) === me.slot,
+        (Number(b.dataset.slot) === 0 ? 0 : shownPrimary) === me.slot,
       ),
     );
   $("supplyNotice").textContent = me.en <= 0 ? "需要补给" : "";
   for (const [button, slotId] of [
     [document.querySelector('[data-slot="0"]'), 0],
-    [document.querySelector('[data-slot="1"]'), me.primarySlot || 1],
+    [document.querySelector('[data-slot="1"]'), shownPrimary],
     [$("secondaryButton"), 2],
   ]) {
     const weapon = model.weapons[slotId];
@@ -819,16 +865,18 @@ function updateHud(me) {
         : slotId === 0
           ? model.melee.duration
           : weapon.tuning.interval;
-    const heatLocked = !!me.weaponHeatLocked?.[me.slot];
-  const progress = heatLocked ? (me.weaponHeat?.[me.slot] || 0) / 100 : reloading
-      ? 1 - me.reload / weapon.tuning.reload
+    const heatLocked = !!me.weaponHeatLocked?.[slotId];
+    const noEnergy = me.en <= 0 && (weapon.energyMode === "heat" || weapon.energyMode === "magazine");
+    const redFill = noEnergy || heatLocked;
+    const progress = redFill ? 1
+      : reloading ? 1 - me.reload / weapon.tuning.reload
       : remaining / duration;
     button.style.setProperty(
       "--action-fill",
       `${Math.max(0, Math.min(1, progress)) * 100}%`,
     );
-    button.classList.toggle("reloading", reloading);
-    button.classList.toggle("cooling", !reloading && remaining > 0);
+    button.classList.toggle("reloading", reloading && !redFill);
+    button.classList.toggle("cooling", redFill || (!reloading && remaining > 0));
     button.dataset.actionProgress = String(Math.max(0, Math.min(1, progress)));
   }
   $("status").textContent = me.stun
@@ -881,12 +929,13 @@ function drawWorld(me, actors, time) {
     ctx.fillStyle = ctx.strokeStyle;
     ctx.font = "bold 32px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(p.name, p.x, p.y - 80);
+
   }
+  for(const p of mapMarkers(data.battleMap,state.points))drawMapMarker(ctx,p.x,p.y,30,p.base,p.number,p.owner==null?"#bbb":p.owner===me.team?"#65cfff":"#ff707b");
   for (const a of actors) {
     const viewportPoint = screen(a, me);
     if (viewportPoint.x < -220 || viewportPoint.x > W + 220 || viewportPoint.y < -220 || viewportPoint.y > H + 220) continue;
-    if (a.hp <= 0 && time - a.clipStart >= data.presentation.deathDelay)
+    if (a.hp <= 0 && (a.exploded || time - a.clipStart >= data.presentation.deathDelay))
       continue;
     if (settings.shadows) {
       ctx.fillStyle = "#0005";
@@ -937,11 +986,12 @@ function drawWorld(me, actors, time) {
       drawLockFrame(ctx, p, Math.hypot(a.x - me.x, a.y - me.y));
     }
   }
+  if(!state.match.phase||state.match.phase==="active"){
   ctx.strokeStyle = me.lock ? "#ffb77c" : "#9bd3d2";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   const target = actors.find((a) => a.id === me.lock);
-  const lead = target
+  const lead = target && !unitData(data,me).weapons[me.slot].projectile?.groundTarget
     ? lockAimPoint(
         unitData(data, me),
         me,
@@ -951,19 +1001,46 @@ function drawWorld(me, actors, time) {
     : null;
   const limitedLead = lead ? boundedViewAim(lead.x - me.x, lead.y - me.y, cameraPan) : null;
   const reticle = limitedLead ? screen({x:me.x+limitedLead.x,y:me.y+limitedLead.y}, me) : cursor;
+  const hoveringEnemy = actors.some(a=>{
+    if(a.id===me.id||a.team===me.team||a.hp<=0)return false;
+    const p=screen({x:a.x,y:a.y-(a.elevation||0)},me);
+    return Math.hypot(reticle.x-p.x,reticle.y-p.y)<=TUNING.radius*cameraZoom;
+  });
+  ctx.save();
+  if(hoveringEnemy){
+    ctx.translate(reticle.x,reticle.y);ctx.scale(1.18,1.18);ctx.translate(-reticle.x,-reticle.y);
+
+  }
+  ctx.beginPath();
+
   ctx.moveTo(reticle.x - 11.25, reticle.y);
   ctx.lineTo(reticle.x + 11.25, reticle.y);
   ctx.moveTo(reticle.x, reticle.y - 11.25);
   ctx.lineTo(reticle.x, reticle.y + 11.25);
+  ctx.stroke();
+  ctx.beginPath();
+  const aimingWeapon=unitData(data,me).weapons[me.slot];
+  const charge=aimingWeapon.chargeSeconds?Math.min(1,(me.chargeElapsed||0)/aimingWeapon.chargeSeconds):0;
+  const spread=1;
+  ctx.lineWidth = charge>=1?4: hoveringEnemy ? 3.5 : 1.5;
+  if(charge>=1)ctx.strokeStyle="#ff6262";
   for (const side of [-1, 1]) {
-    ctx.moveTo(reticle.x + side * 26.25, reticle.y - 22.5);
-    ctx.lineTo(reticle.x + side * 40, reticle.y - 22.5);
-    ctx.lineTo(reticle.x + side * 40, reticle.y + 22.5);
-    ctx.lineTo(reticle.x + side * 26.25, reticle.y + 22.5);
+    ctx.moveTo(reticle.x + side * 26.25 * spread, reticle.y - 22.5);
+    ctx.lineTo(reticle.x + side * 40 * spread, reticle.y - 22.5);
+    ctx.lineTo(reticle.x + side * 40 * spread, reticle.y + 22.5);
+    ctx.lineTo(reticle.x + side * 26.25 * spread, reticle.y + 22.5);
   }
   ctx.stroke();
+  ctx.restore();
   const weapon = unitData(data, me).weapons[me.slot],
     tune = weaponTuning(unitData(data, me), me.slot);
+  if(weapon.lockSeconds||weapon.chargeSeconds){
+    const progress=weapon.chargeSeconds?charge:me.missileLockProgress||0,empty=weapon.lockSeconds&&me.ammo[me.slot]<=0;
+    ctx.save();ctx.lineWidth=progress>=1&&!empty?3:2;
+    ctx.strokeStyle=empty?"#ffffff":progress>=1?"#ff6262":me.missileLockTarget?"#f6d463":"#76e5a1";
+    if(progress<1||empty){ctx.setLineDash([12,9]);ctx.lineDashOffset=-state.time*45;}
+    ctx.beginPath();ctx.arc(reticle.x,reticle.y,110-65*progress,0,Math.PI*2);ctx.stroke();ctx.restore();
+  }
   const reloading = me.reload > 0 && me.reloadSlot === me.slot;
   const remaining = Math.max(
     0,
@@ -983,6 +1060,7 @@ function drawWorld(me, actors, time) {
     : blocked
       ? 0
       : 1 - Math.min(1, remaining / Math.max(0.01, tune.interval));
+  if(!weapon.chargeSeconds){
   ctx.fillStyle = "#0a1829dd";
   ctx.fillRect(reticle.x - 45.0, reticle.y + 38.75, 90, 8.75);
   ctx.fillStyle = reloading
@@ -994,6 +1072,7 @@ function drawWorld(me, actors, time) {
   if (heatLocked) text("OVERHEAT", reticle.x, reticle.y + 66.25, 12, "#ff7777");
   if (!blocked && !reloading && remaining <= 0)
     text("OK", reticle.x, reticle.y + 66.25, 11, "#a4f6ed");
+  }
   if (target && me.slot > 0 && lead !== target) {
     const center = screen(target, me);
     ctx.strokeStyle = "#7de4d4";
@@ -1025,6 +1104,7 @@ function drawWorld(me, actors, time) {
     }
     ctx.stroke();
   }
+  }
   drawMotionFeedback(ctx, me, time, screen(me, me), state.match.ended);
   // North-up radar follows the player, independent of camera zoom.
   const radar = { x: 44, y: 36, size: 250, range: 1000 };
@@ -1045,6 +1125,7 @@ function drawWorld(me, actors, time) {
     (data.battleMap.height / radar.range) * 120,
   );
   ctx.globalAlpha = 1;
+  for(const p of mapMarkers(data.battleMap,state.points))drawMapMarker(ctx,radar.x+125+(p.x-me.x)/radar.range*120,radar.y+125+(p.y-me.y)/radar.range*120,11,p.base,p.number,p.owner==null?"#bbb":p.owner===me.team?"#65cfff":"#ff707b");
   for (const a of actors.filter((a) => a.hp > 0)) {
     const x = radar.x + 125 + ((a.x - me.x) / radar.range) * 120,
       y = radar.y + 125 + ((a.y - me.y) / radar.range) * 120;
@@ -1107,7 +1188,7 @@ function frame(now) {
   fps = fps * 0.95 + Math.min(240, 1 / Math.max(dt, 0.001)) * 0.05;
   if (state && images) {
     const elapsed = Math.min(0.1, Math.max(0, (now - received) / 1000));
-    const sampled = !localWorld ? timeline.sample(now) : null;
+    const sampled = !localWorld ? (timeline.sample(now) || state) : null;
     const actors = state.match.ended ? state.actors.map(a => ({...a})) : localWorld ? state.actors.map(a => ({...a,
       x:a.x+(a.hp>0&&!a.stun?(a.vx||0)*localAccumulator:0),
       y:a.y+(a.hp>0&&!a.stun?(a.vy||0)*localAccumulator:0)
@@ -1118,7 +1199,16 @@ function frame(now) {
     if (me) {
       effects.ingest(state.events, visualTime, me, started && !document.hidden);
       cameraAnchor = spectator.view(data, me, actors, visualTime);
-      if (!state.match.ended) {
+      const opening=state.match.phase&&state.match.phase!=="active";
+      const cameraArrival=state.match.introElapsed==null?Infinity:opening?state.match.introElapsed-14:state.time-(state.match.actionStartedAt||state.time)+2.5;
+      if(opening||cameraArrival<=2){
+        const progress=Math.max(0,Math.min(1,cameraArrival/2));
+        const eased=progress*progress*(3-2*progress);
+        cameraZoom=1.25+(.5-1.25)*eased;
+        cameraPan.x=cameraPan.y=0;
+      }
+      if(cameraArrival>2&&cameraArrival<2.15)cameraZoom=.5;
+      if (!state.match.ended && !opening) {
         const target = actors.find(a => a.id === me.lock && a.hp > 0);
         const lead = target ? lockAimPoint(unitData(data, me), me, target, me) : null;
         let offset = boundedViewAim(
@@ -1192,6 +1282,7 @@ try {
   $("serverAddress").value = await serverAddress();
   base = new BaseUI(data, images, {
     join: joinRoom,
+    inRoom:()=>!!room,
     loadout: (profile) => {
       slot = profile.main === 0 ? 0 : primarySlot(profile);
       transmit({ type: "loadout", loadout: profile });
@@ -1208,11 +1299,18 @@ try {
     disconnect: () => leave(),
     create: (name, offline) =>
       offline ? createOfflineRoom(name) : joinRoom(name, true),
+    joinTeam: (team) => {
+      if(room?.local){
+        if(room.playing || room.players.filter(p=>p.team===team).length>=15)return;
+        room.players.find(p=>p.id===id).team=team;
+        room.players.filter(p=>!p.bot).forEach(p=>p.ready=false);renderRoom(room);
+      }else transmit({type:"join_team",team});
+    },
     addBot: (team) => {
       if (room?.local) {
         if (
-          room.players.length >= 10 ||
-          room.players.filter((p) => p.team === team).length >= 5
+          room.players.length >= 30 ||
+          room.players.filter((p) => p.team === team).length >= 15
         )
           return;
         room.players.push(randomBot(data, ++botSerial, team));
@@ -1230,6 +1328,7 @@ try {
   });
   setInterval(() => {
     if (ws?.readyState === WebSocket.OPEN) {
+      if(performance.now()-lastPacket>15000){ws.close();return;}
       pingAt = performance.now();
       transmit({ type: "ping" });
     }
@@ -1249,21 +1348,22 @@ try {
       if (localWorld) {
         if (localWorld.deploy(id, loadout, spawnId)) {
           slot = primarySlot(loadout);
-          sortieUI.panel.hidden = true;
+          if(state?.match.phase!=="selection")sortieUI.panel.hidden = true;
         }
       } else transmit({ type: "deploy", loadout, spawnId });
     },
     resetInput,
     {
+      selectDeployment:(loadout,spawnId)=>localWorld?localWorld.selectDeployment(id,loadout,spawnId):transmit({type:"select_deployment",loadout,spawnId}),
       isHost: () => room?.host === id,
       returnLobby: () => {
         if (
           room?.host !== id ||
           !state?.match.ended ||
-          state.match.endElapsed < 3
+          state.match.endElapsed < 5
         )
           return;
-        if (localWorld) returnToRoom("lobby");
+        if (localWorld) returnToRoom("room");
         else transmit({ type: "return_lobby" });
       },
     },

@@ -1,6 +1,7 @@
-import { unitData, UNIT_IDS, kitSlot, normalizeLoadout, normalizeFormation } from "./catalog.js";
+import { loadoutCost,costLabel,orderedInventory,inventoryNumber,unitData, UNIT_IDS, kitSlot, normalizeLoadout, normalizeFormation, formationLoadouts, mainSlots, normalizeInventory, inventoryUnits } from "./catalog.js";
 import { assetUrl } from "./assets.js";
 import { drawActor } from "./skeleton.js";
+import { drawRoleBadge } from "./unit-badge.js";
 const $ = (id) => document.getElementById(id);
 export const KIT_SLOTS = { beam_spray: 1, machine_gun: 3, bazooka: 4 };
 export const primarySlot = (profile) =>
@@ -20,6 +21,7 @@ export const primarySlot = (profile) =>
   })[profile.unit]?.[profile.kit] || 1;
 const fresh = () => ({
   version: 1,
+  inventory: normalizeInventory(),
   formation: UNIT_IDS.slice(0, 4),
   unit: "RGM_79",
   name: "吉姆",
@@ -40,7 +42,7 @@ export function validateProfile(value) {
         "bazooka",
         "beam_rifle",
         "cannon",
-        "missile_launcher",
+        "missile_launcher", "kit_2", "kit_4",
       ].includes(value.kit)) ||
     typeof value.secondary !== "boolean" ||
     typeof value.name !== "string" ||
@@ -52,7 +54,14 @@ export function validateProfile(value) {
   return {
     ...fresh(),
     name: value.name.trim(),
-    formation: normalizeFormation(value.formation, value.unit),
+    inventory: normalizeInventory(value.inventory),
+    unitSort:["stock","cost-up","cost-down","name"].includes(value.unitSort)?value.unitSort:"stock",
+    formation: normalizeFormation(value.formation, value.unit, normalizeInventory(value.inventory)),
+    formationKits: Array.isArray(value.formationKits) ? value.formationKits.slice(0,4).map(k => typeof k === "string" ? k : null) : [],
+    unitPilots: Object.fromEntries(UNIT_IDS.filter(id=>{
+      const p=value.unitPilots?.[id];
+      return p && typeof p.portrait==="string" && /^(?:data:image\/(?:png|jpeg|webp);base64,|pilots\/)/.test(p.portrait);
+    }).map(id=>[id,{name:String(value.unitPilots[id].name||""),portrait:value.unitPilots[id].portrait}])),
     unit: value.unit,
     loadouts: Object.fromEntries(
       UNIT_IDS.filter((id) =>
@@ -62,7 +71,7 @@ export function validateProfile(value) {
           "bazooka",
           "beam_rifle",
           "cannon",
-          "missile_launcher",
+          "missile_launcher", "kit_2", "kit_4",
         ].includes(value.loadouts?.[id]),
       ).map((id) => [id, value.loadouts[id]]),
     ),
@@ -80,7 +89,7 @@ export class BaseUI {
     this.storagePage = 0;
     document.querySelectorAll("[data-section]").forEach((b) => {
       b.onclick = () =>
-        this.go(b.dataset.section === "lobby" ? "lobby" : "facilities");
+        this.go(b.dataset.section === "lobby" ? (this.actions.inRoom?.()?"room":"lobby") : "facilities");
     });
     this.profile = fresh();
     try {
@@ -90,36 +99,13 @@ export class BaseUI {
     document
       .querySelectorAll("[data-page]")
       .forEach((b) => (b.onclick = () => this.go(b.dataset.page)));
-    $("roomHangar").onclick = () => this.go("hangar");
-    $("exportProfile").onclick = () => {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(
-        new Blob([JSON.stringify(this.profile, null, 2)], {
-          type: "application/json",
-        }),
-      );
-      a.download = "ProjectWar-hangar.json";
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    };
-    $("importProfile").onchange = async (e) => {
-      try {
-        const file = e.target.files[0];
-        if (!file) return;
-        if (file.size > 65536) throw Error("存档文件过大");
-        this.profile = validateProfile(JSON.parse(await file.text()));
-        this.profile = {
-          ...this.profile,
-          ...normalizeLoadout(this.data, this.profile),
-        };
-        this.save();
-        this.render();
-        $("menuNotice").textContent = "客制化存档已导入";
-      } catch (error) {
-        $("menuNotice").textContent = error.message;
-      }
-      e.target.value = "";
-    };
+    $("roomHangar").onclick = () => this.go("customize");
+    $("closeFormationPicker").onclick = () => this.closeFormationPicker();
+    $("closeCustomize").onclick = () => this.closeCustomize();
+    document.addEventListener("keydown", e => {
+      if(e.code === "Escape" && !$("formationPicker").hidden) { e.preventDefault(); this.closeFormationPicker(); return; }
+      if(e.code === "Escape" && !$("customizePanel").hidden) { e.preventDefault(); this.closeCustomize(); }
+    });
     this.profile = {
       ...this.profile,
       ...normalizeLoadout(this.data, this.profile),
@@ -128,17 +114,43 @@ export class BaseUI {
     this.go("lobby");
   }
   save() {
+    this.profile.formation = normalizeFormation(this.profile.formation, this.profile.unit, this.profile.inventory);
+    this.profile.formationKits = formationLoadouts(this.data,this.profile).map(c=>c.kit);
+    this.profile.loadouts = {...this.profile.loadouts, [this.profile.unit]:this.profile.kit};
     try {
       localStorage.setItem("projectwar-profile", JSON.stringify(this.profile));
       $("menuNotice").textContent = "配置已保存";
     } catch {
-      $("menuNotice").textContent = "浏览器不允许本地保存，请使用导出存档";
+      $("menuNotice").textContent = "浏览器不允许本地保存，请检查存储权限";
     }
     this.actions.loadout(this.profile);
   }
+  openCustomize(unit, slot = null) {
+    const returnPage=this.page === "customize" ? this.customizeReturnPage : this.page;
+    if(this.page !== "customize")this.go("customize");
+    this.customizeReturnPage=returnPage;
+    this.profile.formationKits = formationLoadouts(this.data,this.profile).map(c=>c.kit);
+    this.customizeSlot = slot;
+    this.profile = {...this.profile, ...normalizeLoadout(this.data, {
+      unit, kit: slot == null ? this.profile.loadouts?.[unit] || (unit === this.profile.unit ? this.profile.kit : undefined) : this.profile.formationKits[slot],
+    })};
+    this.save(); this.hangar(); this.storage();
+    $("customizePanel").hidden = false;
+    $("closeCustomize").hidden = !this.customizeReturnPage;
+    if(this.customizeReturnPage)$("closeCustomize").focus();
+  }
+  closeCustomize() {
+    this.go(this.customizeReturnPage || "facilities");
+  }
   go(page) {
+    if(page === "hangar" || page === "storage")page="customize";
+    this.customizeReturnPage=null;
+    this.customizeSlot=null;
+    $("closeCustomize").hidden=true;
+    $("formationPicker").hidden=true;
     this.page = page;
     if (page === "formation") this.formation();
+    if (page === "customize") this.hangar();
     const section = ["lobby", "room"].includes(page) ? "lobby" : "base";
     document.querySelectorAll("#baseNav [data-page]").forEach((b) => {
       b.hidden =
@@ -167,9 +179,9 @@ export class BaseUI {
     $("baseTitle").textContent = {
       lobby: "作战大厅",
       room: "当前房间",
-      hangar: "客制化 · CUSTOMIZE",
+      hangar: "单位 · UNITS",
       facilities: "基地设施",
-      storage: "格纳库",
+      customize: "单位",
       formation: "编组",
     }[page];
   }
@@ -180,47 +192,83 @@ export class BaseUI {
     this.facilities();
   }
   hangar() {
-    const data = unitData(this.data, this.profile.unit),
+    const listScroll=$("customUnitList")?.scrollTop || 0;
+    const data = unitData(this.data, {unitId:this.profile.unit,kit:this.profile.kit}),
       u = data.unit;
     $("hangarContent").innerHTML = `
       <div class="custom-banner"><strong>Customize</strong><span id="customTarget"></span></div>
-      <div class="hangar-layout custom-selected">
-        <div class="unit-config"><div class="custom-panel-title">单位信息 <span>UNIT INFO</span></div><div class="eyebrow" id="customCost"></div><h2 id="customName"></h2><dl class="unit-stats"></dl><div class="custom-performance"></div><label>武器套件<select id="weaponKit"></select></label></div>
-        <div class="custom-armaments"><div class="custom-panel-title">武装与技能 <span>ARMAMENTS</span></div><div class="armament-tabs"><button data-armament="weapons">武器</button><button data-armament="skills">技能</button></div><div id="armamentList"></div></div>
-        <div class="unit-stage"><div class="custom-panel-title">MS PREVIEW <span id="previewModel"></span></div><canvas id="hangarPreview" width="600" height="560"></canvas><span id="previewCaption"></span></div>
+      <div class="hangar-layout customize-workspace">
+        <div class="custom-unit-list-panel"><div class="custom-panel-title">\u5355\u4f4d\u5217\u8868 <span id="customUnitCapacity">${inventoryUnits(this.profile).length}/20</span></div><div id="customUnitList"></div></div>
+        <div class="custom-armaments"><div class="custom-panel-title">\u6b66\u88c5\u4e0e\u6280\u80fd <span>ARMAMENTS</span></div><label class="custom-kit">\u6b66\u5668\u5957\u4ef6<select id="weaponKit"></select></label><div class="armament-tabs"><button data-armament="weapons">\u6b66\u5668</button><button data-armament="skills">\u6280\u80fd</button></div><div id="armamentList"></div></div>
+        <div class="custom-parts"><div class="custom-panel-title">\u96f6\u4ef6 <span>PARTS</span></div></div>
+        <div class="custom-right-column">
+          <div class="unit-stage"><div class="custom-panel-title">MS PREVIEW <span id="previewModel"></span></div><canvas id="hangarPreview" width="640" height="300"></canvas><span id="previewFaction"></span><span id="previewEra"></span><canvas id="previewRole" width="36" height="36"></canvas><div class="preview-equipment"><span id="previewShield"></span><span id="previewType"></span></div></div>
+          <div class="unit-config"><div class="custom-panel-title">\u5355\u4f4d\u4fe1\u606f <span>UNIT INFO</span></div><dl class="unit-stats"></dl><div class="custom-performance"></div></div>
+        </div>
       </div>`;
-    $("customTarget").textContent = "格纳库选中机体 / " + u.name;
-    $("customName").textContent = u.name;
-    $("customCost").textContent = `${u.id} · COST ${u.stats.cost}`;
-    $("previewModel").textContent = u.id;
-    $("previewCaption").textContent = u.name;
+    const filters=this.unitFilters||={query:"",role:"",faction:"",era:"",sort:this.profile.unitSort||"stock"};
+    const tools=document.createElement("div");tools.className="unit-list-tools";
+    tools.innerHTML='<input id="unitSearch" type="search" placeholder="\u641c\u7d22\u5355\u4f4d\u540d\u79f0 / ID"><select id="unitFaction" aria-label="Faction"></select><select id="unitEra" aria-label="Era"></select><select id="unitRole" aria-label="Role"></select><select id="unitSort" aria-label="Sort"></select>';
+    $("customUnitList").before(tools);
+    const options=(id,values,value)=>{for(const [key,label] of values)$(id).add(new Option(label,key));$(id).value=value;};
+    const tags=inventoryUnits(this.profile).flatMap(id=>unitData(this.data,id).unit.tags||[]);
+    options("unitFaction",[["","\u5168\u90e8\u9635\u8425"],...[...new Set(tags.filter(t=>['EFSF','ZEON','PMC'].includes(t)))].map(t=>[t,{EFSF:'\u5730\u7403\u8054\u90a6',ZEON:'\u5409\u7fc1',PMC:'PMC'}[t]])],filters.faction);
+    options("unitEra",[["","\u5168\u90e8\u5e74\u4ee3"],...[...new Set(tags.filter(t=>/^\d{4}T\d+$/.test(t)))].sort().map(t=>[t,`U.C. ${t.slice(0,4)} / ${t.slice(4)}`])],filters.era);
+    options("unitRole",[["","\u5168\u90e8\u5c5e\u6027"],["raid","\u7a81\u51fb"],["general","\u6cdb\u7528"],["support","\u652f\u63f4"],["normal","\u4e00\u822c"]],filters.role);
+    options("unitSort",[["stock","\u5e93\u5b58\u987a\u5e8f"],["cost-up","COST \u4f4e\u5230\u9ad8"],["cost-down","COST \u9ad8\u5230\u4f4e"],["name","\u540d\u79f0\u6392\u5e8f"]],filters.sort);
+    $("unitSearch").value=filters.query;
+    for(const [id,key] of [["unitSearch","query"],["unitFaction","faction"],["unitEra","era"],["unitRole","role"],["unitSort","sort"]])$(id).addEventListener(id==="unitSearch"?"input":"change",()=>{filters[key]=$(id).value;if(key==="sort"){this.profile.unitSort=filters.sort;this.save();this.formation();}this.storage();});
+    $("customTarget").textContent = (this.customizeSlot == null ? "" : `MS ${String(this.customizeSlot+1).padStart(2,"0")} / `) + u.name;
+    $("previewModel").textContent = u.name;
+    const faction=(u.tags||[]).find(t=>['EFSF','ZEON','PMC'].includes(t))||"";
+    $("previewFaction").textContent={EFSF:'\u5730\u7403\u8054\u90a6\u519b',ZEON:'\u5409\u7fc1\u516c\u56fd\u519b',PMC:'PMC'}[faction]||faction;
+    const era=(u.tags||[]).find(t=>/^\d{4}T\d+$/.test(t));
+    $("previewEra").textContent=era?`U.C. ${era.slice(0,4)} / ${era.slice(4)}`:"";
+    const role=$("previewRole");role.title={raid:'\u7a81\u51fb',general:'\u6cdb\u7528',support:'\u652f\u63f4',normal:'\u4e00\u822c'}[u.combatRole]||'';
+    role.setAttribute('aria-label',role.title);drawRoleBadge(role.getContext('2d'),u.combatRole,3,3,30);
+    const shield=$("previewShield");shield.title=`\u76fe\u724c ${u.shield.hp}`;shield.classList.toggle('unavailable',!u.shield.hp);
+    shield.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 7v10c0 6-11 12-11 12S5 23 5 17V7Z"/><path d="M16 7v17M9 10h14"/></svg>';
+    const type=$("previewType");type.title=(u.unitTags||['MS']).join(' / ');
+    type.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 10 6 4l10 5L26 4l-3 6 3 5v12H6V15Z"/><path d="M10 15h12v5H10ZM13 24h6"/></svg>';
+    shield.setAttribute('aria-label',shield.title);type.setAttribute('aria-label',type.title);
     document.querySelector(".unit-stage").style.backgroundImage =
       `linear-gradient(#07131b1a,#07131b33),url("${assetUrl("ui/warehouse-unit-topdown.webp")}")`;
     const stats = document.querySelector(".unit-stats");
     const infoTabs = document.createElement("div");
     infoTabs.className = "unit-info-tabs";
     stats.before(infoTabs);
-    for (const [key, value] of [
-      ["耐久", u.stats.hp],
-      ["盾牌", u.shield.hp],
-      ["EN", u.stats.en],
-      ["DP 上限", 1000],
-      ["机动", u.stats.mobility],
-      ["命中", u.stats.accuracy],
-      ["部位结构强度", u.stats.partStructuralStrength],
-    ]) {
-      const dt = document.createElement("dt"),
-        dd = document.createElement("dd");
-      dt.textContent = key;
-      dd.textContent = value;
-      stats.append(dt, dd);
-    }
+    const roster = UNIT_IDS.map(id=>unitData(this.data,id).unit);
+    const walk=v=>v.mobility?v.mobility.moveSpeed*v.mobility.worldScale:v.sourceStats.walkSpeed*240;
+    const boost=v=>v.mobility?v.mobility.boostSpeed*v.mobility.worldScale:v.sourceStats.boostSpeed*240;
+    // Weighted roster-relative ratings; raw values remain on the performance tab.
+    const rating=(v,parts)=>Math.round(100*parts.reduce((sum,[get,weight])=>sum+weight*Math.max(0,get(v))/Math.max(1,...roster.map(get)),0)/parts.reduce((sum,[,weight])=>sum+weight,0));
+    const axes = [
+      ["\u8010\u4e45",v=>rating(v,[[x=>x.stats.hp,.8],[x=>x.shield.hp,.2]])],
+      ["\u673a\u52a8",v=>rating(v,[[walk,.65],[x=>x.mobility?.moveRotateSpeed??110,.35]])],
+      ["\u653b\u51fb",v=>rating(v,[[x=>100+x.attackBonuses.shooting,.35],[x=>100+x.attackBonuses.beam,.075],[x=>100+x.attackBonuses.shell,.075],[x=>100+x.attackBonuses.melee,.5]])],
+      ["\u7eed\u822a",v=>rating(v,[[x=>x.stats.en,1]])],
+      ["\u9632\u5fa1",v=>rating(v,[[x=>['shell','beam','melee','dp'].reduce((n,k)=>n+(x.defenses[k]?.percent??0),0),.7],[x=>['shell','beam','melee','dp'].reduce((n,k)=>n+(x.defenses[k]?.flat??0),0),.3]])],
+      ["\u63a8\u8fdb",v=>rating(v,[[boost,.4],[x=>x.boostCapacity??100,.4],[x=>x.duel?.boostRecoverSpeed??20,.2]])],
+    ];
+    const point=(i,r)=>[200+Math.cos(-Math.PI/2+i*Math.PI/3)*r,160+Math.sin(-Math.PI/2+i*Math.PI/3)*r];
+    const polygon=r=>axes.map((_,i)=>point(i,r).join(",")).join(" ");
+    const values=axes.map(([,get],i)=>point(i,100*Math.max(0,Math.min(1,(get(u)||0)/100))).join(",")).join(" ");
+    stats.className="unit-radar";
+    stats.innerHTML=`<svg viewBox="0 0 400 320" role="img" aria-label="\u5355\u4f4d\u516d\u7ef4\u56fe">
+      ${[.25,.5,.75,1].map(r=>`<polygon class="radar-grid" points="${polygon(100*r)}"/>`).join("")}
+      ${axes.map((_,i)=>{const [x,y]=point(i,100);return `<line class="radar-grid" x1="200" y1="160" x2="${x}" y2="${y}"/>`}).join("")}
+      <polygon class="radar-values" points="${values}"/>
+      ${axes.map(([label,get],i)=>{const [x,y]=point(i,132);return `<text x="${x}" y="${y-3}" text-anchor="middle">${label}<tspan x="${x}" dy="19">${get(u)||0}</tspan></text>`}).join("")}
+    </svg>`;
+    const performance=document.querySelector(".custom-performance");
+    const addBar=(panel,label,value,max=100,suffix="")=>{
+      const row=document.createElement("div");
+      row.innerHTML=`<span>${label}</span><b>${value}${suffix}</b><i><em style="width:${Math.max(0,Math.min(100,value/Math.max(1,max)*100))}%"></em></i>`;
+      panel.append(row);
+    };
+    for(const [label,get] of [["\u8010\u4e45",v=>v.stats.hp],["\u76fe\u724c",v=>v.shield.hp],["EN",v=>v.stats.en]]) addBar(performance,label,get(u)||0,Math.max(1,...roster.map(get)));
+    addBar(performance,"DP \u4e0a\u9650",u.duel?.dpMax??1000,2000);
     for (const [label, value, max, suffix] of [
-      ["耐实弹", u.defenses.shell.percent, 100, "%"],
-      ["耐光束", u.defenses.beam.percent, 100, "%"],
-      ["耐格斗", u.defenses.melee.percent, 100, "%"],
-      ["射击加成", u.attackBonuses.shooting, 100, "%"],
-      ["格斗加成", u.attackBonuses.melee, 100, "%"],
       [
         "步行速度",
         Math.round(
@@ -246,35 +294,22 @@ export class BaseUI {
       row.innerHTML = `<span>${label}</span><b>${value}${suffix}</b><i><em style="width:${Math.min(100, (value / max) * 100)}%"></em></i>`;
       document.querySelector(".custom-performance").append(row);
     }
-    const extra = document.createElement("dl");
-    extra.className = "unit-detail-stats";
-    for (const [label, value] of [
-      ["COST", u.stats.cost],
-      [
-        "步行转向 / 秒",
-        `${Math.round(u.mobility?.moveRotateSpeed ?? (u.sourceStats.turnSpeed * 180) / Math.PI)}°`,
-      ],
-      [
-        "推进转向 / 秒",
-        `${Math.round(u.mobility?.boostRotateSpeed ?? (u.sourceStats.turnSpeed * 180) / Math.PI)}°`,
-      ],
-      ["实弹固定减伤", u.defenses.shell.flat],
-      ["格斗固定减伤", u.defenses.melee.flat],
-      ["DP减伤", `${u.defenses.dp.percent}% + ${u.defenses.dp.flat}`],
-      ["推进器容量", u.boostCapacity ?? 100],
-      ["推进消耗 / 秒", u.duel?.boostFuelUsePerSecond ?? 10],
-      ["推进恢复 / 秒", u.duel?.boostRecoverSpeed ?? 20],
-      ["过热恢复 / 秒", u.duel?.boostOverHeatRecoverSpeed ?? 30],
-    ]) {
-      const dt = document.createElement("dt"),
-        dd = document.createElement("dd");
-      dt.textContent = label;
-      dd.textContent = value;
-      extra.append(dt, dd);
+    for(const [label,value,max,suffix] of [
+      ["COST",loadoutCost(this.data,u.id,this.profile.kit),1000,""],
+      ["\u6b65\u884c\u8f6c\u5411",Math.round(u.mobility?.moveRotateSpeed??u.sourceStats.turnSpeed*180/Math.PI),360,"\u00b0/s"],
+      ["\u63a8\u8fdb\u8f6c\u5411",Math.round(u.mobility?.boostRotateSpeed??u.sourceStats.turnSpeed*180/Math.PI),360,"\u00b0/s"],
+      ["\u63a8\u8fdb\u5668\u5bb9\u91cf",u.boostCapacity??100,200,""],
+      ["\u63a8\u8fdb\u6d88\u8017",u.duel?.boostFuelUsePerSecond??10,100,"/s"],
+      ["\u63a8\u8fdb\u6062\u590d",u.duel?.boostRecoverSpeed??20,100,"/s"],
+      ["\u8fc7\u70ed\u6062\u590d",u.duel?.boostOverHeatRecoverSpeed??30,100,"/s"],
+    ])addBar(performance,label,value,max,suffix);
+    const bonuses=document.createElement("div");bonuses.className="custom-performance unit-bonuses";
+    for(const [key,label] of Object.entries({shooting:"\u5c04\u51fb\u52a0\u6210",melee:"\u683c\u6597\u52a0\u6210",beam:"\u5149\u675f\u52a0\u6210",shell:"\u5b9e\u5f39\u52a0\u6210"}))addBar(bonuses,label,u.attackBonuses[key]??0,100,"%");
+    for(const [key,label] of Object.entries({shell:"\u5b9e\u5f39",beam:"\u5149\u675f",melee:"\u683c\u6597",dp:"DP",sp:"SP"})) {
+      addBar(bonuses,`${label}\u6297\u6027`,u.defenses[key]?.percent??0,100,"%");
+      addBar(bonuses,`${label}\u56fa\u5b9a\u51cf\u4f24`,u.defenses[key]?.flat??0,500);
     }
-    stats.after(extra);
-    const terrain = document.createElement("dl");
-    terrain.className = "unit-detail-stats";
+    performance.after(bonuses);
     const terrainNames = {
       ground: "地面",
       space: "宇宙",
@@ -288,33 +323,32 @@ export class BaseUI {
       rubble: "废墟",
     };
     for (const [key, value] of Object.entries(u.stats.adaptability || {})) {
-      const dt = document.createElement("dt"),
-        dd = document.createElement("dd");
-      dt.textContent = terrainNames[key] || key;
-      dd.textContent = `${value}%`;
-      terrain.append(dt, dd);
+      if (["mountain","forest","snow","desert","rubble"].includes(key)) continue;
+      addBar(bonuses,terrainNames[key] || key,value,100,"%");
+      bonuses.lastElementChild.dataset.adaptability=key;
     }
-    extra.after(terrain);
     const panels = [
       stats,
       document.querySelector(".custom-performance"),
-      extra,
-      terrain,
+      bonuses,
     ];
+    const infoBody=document.createElement("div");infoBody.className="unit-info-body";
+    infoTabs.after(infoBody);infoBody.append(...panels);
     const selectInfo = (index) => {
+      infoBody.scrollTop=0;
       this.infoTab = index;
       panels.forEach((panel, n) => (panel.hidden = n !== index));
       [...infoTabs.children].forEach((button, n) =>
         button.setAttribute("aria-pressed", String(n === index)),
       );
     };
-    ["基础", "性能", "推进防御", "适应性"].forEach((label, index) => {
+    ["基础", "性能", "加成"].forEach((label, index) => {
       const button = document.createElement("button");
       button.textContent = label;
       button.onclick = () => selectInfo(index);
       infoTabs.append(button);
     });
-    selectInfo(this.infoTab || 0);
+    selectInfo(Math.min(this.infoTab || 0, panels.length - 1));
     for (const kit of u.weaponKits) {
       const option = document.createElement("option");
       option.value = kit.id;
@@ -330,17 +364,12 @@ export class BaseUI {
           kit: $("weaponKit").value,
         }),
       };
-      this.profile.loadouts = {
-        ...this.profile.loadouts,
-        [this.profile.unit]: this.profile.kit,
-      };
-      this.save();
+      this.setUnitKit(this.profile.unit,this.profile.kit,this.customizeSlot);
       this.hangar();
       this.storage();
     };
     const chosen = [
-      ["主武器 1", data.weapons[0]],
-      ["主武器 2", data.weapons[kitSlot(data, this.profile.kit)]],
+      ...mainSlots(data,this.profile.kit).map((slot,index)=>[`MAIN ${index+1}`,data.weapons[slot]]),
       ["副武器 1 / Q", data.weapons[2]],
       ...(data.skills || []).map((w) => ["技能", w]),
     ];
@@ -348,7 +377,7 @@ export class BaseUI {
       if (w.disabled) continue;
       const card = document.createElement("article");
       card.className = "armament-card";
-      card.dataset.kind = w.slot === "skill" ? "skills" : "weapons";
+      card.dataset.kind = "weapons";
       if (w.icon) {
         const icon = document.createElement("img");
         icon.className = "armament-icon";
@@ -359,24 +388,27 @@ export class BaseUI {
       const tag = document.createElement("small"),
         title = document.createElement("h3"),
         desc = document.createElement("p");
-      tag.textContent = slot;
+      tag.textContent = w.slot === "skill" ? "\u884c\u52a8 / E" : slot;
+      const slotBadge=document.createElement("b");slotBadge.className="armament-slot";
+      slotBadge.textContent=w.slot==="skill"?"E":w===data.weapons[2]?"Q":String(mainSlots(data,this.profile.kit).indexOf(data.weapons.indexOf(w))+1);
+      slotBadge.title=tag.textContent;card.append(slotBadge);
       title.textContent = w.name;
       desc.textContent = `伤害 ${w.damagePerShot || 0} · DP ${w.nativePayload?.DpDamage || 0}`;
-      card.append(tag, title, desc);
+      card.append(title, desc);
       const detail = document.createElement("p");
       detail.className = "armament-detail";
       detail.textContent =
         w.slot === "skill"
           ? "E · 冲撞"
           : w.type === "melee"
-            ? "单段格斗"
+            ? `${w.combos?.length||1} \u6bb5\u683c\u6597`
             : `${w.energyMode === "magazine" ? "换弹 EN " + w.reloadEnergy : "射击 EN " + (w.energyCost || 0)} · ${w.burst ? w.burst.count + " 发一轮" : "射击间隔 " + w.tuning.interval + " 秒"}`;
       card.append(detail);
       const resources = document.createElement("p");
       resources.className = "armament-detail";
       resources.textContent =
         w.energyMode === "heat"
-          ? `过热率 ${w.heat.perShot}% / 发 · 冷却 ${w.heat.recovery}% / 秒`
+          ? `过热率 ${w.heat.perShot}% / 发${w.heat.fullCharge?" / \u6ee1\u84c4\u529b "+w.heat.fullCharge+"%":""} · 冷却 ${w.heat.recovery}% / 秒`
           : w.energyMode === "magazine"
             ? `弹匣 ${w.tuning.magazine} / ${w.tuning.magazine} · 备弹 ${w.reloadEnergy ? Math.floor(u.stats.en / w.reloadEnergy) * w.tuning.magazine : "∞"}（EN）`
             : w.slot === "skill"
@@ -396,14 +428,16 @@ export class BaseUI {
         .filter(([, v]) => v > 0)
         .map(([k, v]) => `${types[k] || k} ${v}`)
         .join(" / ");
-      card.append(resources, damage);
+
       const more = document.createElement("details"),
         summary = document.createElement("summary");
       summary.textContent = "详细参数";
-      more.append(summary, detail);
+      more.append(summary, tag, detail, resources, damage);
       const parameters = document.createElement("p");
       parameters.className = "armament-detail";
       parameters.textContent = `射程 ${w.tuning?.range ?? "—"} · 弹速 ${w.tuning?.speed ?? 0} · 命中 ${w.hit ?? "—"} · 部位破坏 ${w.partBreakModifier ?? 1}×`;
+      if(w.chargeSeconds)parameters.textContent+=` / Charge ${w.chargeSeconds}s`;
+      if(w.lockSeconds)parameters.textContent+=` / Lock ${w.lockSeconds}s`;
       more.append(parameters);
       card.append(more);
       $("armamentList").append(card);
@@ -423,112 +457,103 @@ export class BaseUI {
       .querySelectorAll("[data-armament]")
       .forEach((b) => (b.onclick = () => selectTab(b.dataset.armament)));
     selectTab(this.armamentTab || "weapons");
+    this.storage();
+    $("customUnitList").scrollTop=listScroll;
     this.draw($("hangarPreview"), 0, 1.5, this.profile.unit);
   }
-  storage() {
-    const capacity = (this.profile.facilities.factory + 1) * 10;
-    $("storageCapacity").textContent =
-      `单位 ${UNIT_IDS.length} / ${capacity} · ${unitData(this.data, this.profile.unit).unit.name} 已选中`;
-    $("storageCards").replaceChildren();
-    for (
-      let n = this.storagePage * 8;
-      n < Math.min(capacity, (this.storagePage + 1) * 8);
-      n++
-    ) {
-      const card = document.createElement("button");
-      card.className = "storage-card";
-      if (n < UNIT_IDS.length) {
-        const id = UNIT_IDS[n],
-          model = unitData(this.data, id);
-        card.dataset.unitId = id;
-        card.classList.toggle("selected", id === this.profile.unit);
-        card.innerHTML =
-          '<span></span><div class="storage-preview"><canvas width="320" height="250"></canvas><b class="card-cost"></b><b class="card-role"></b></div><strong></strong><small></small>';
-        card.querySelector(".storage-preview").style.backgroundImage =
-          `url("${assetUrl("ui/warehouse-unit-topdown.webp")}")`;
-        card.querySelector(".card-cost").textContent =
-          `COST ${model.unit.stats.cost}`;
-        card.querySelector(".card-role").textContent = {
-          raid: "突击",
-          general: "泛用",
-          support: "支援",
-          normal: "一般",
-        }[model.unit.combatRole || "normal"];
-        card.querySelector(".card-role").dataset.role =
-          model.unit.combatRole || "normal";
-        card.querySelector("span").textContent =
-          id === this.profile.unit
-            ? "SELECTED"
-            : "MS " + String(n + 1).padStart(2, "0");
-        card.querySelector("strong").textContent = model.unit.name;
-        card.querySelector("small").textContent = id;
-        this.draw(card.querySelector("canvas"), 0, 4, id);
-        card.onclick = () => {
-          this.profile.loadouts = {
-            ...this.profile.loadouts,
-            [this.profile.unit]: this.profile.kit,
-          };
-          this.profile = {
-            ...this.profile,
-            ...normalizeLoadout(this.data, {
-              unit: id,
-              kit:
-                this.profile.loadouts?.[id] ||
-                (id === this.profile.unit ? this.profile.kit : undefined),
-            }),
-          };
-          this.save();
-          this.hangar();
-          this.storage();
-          this.go("hangar");
-        };
-      } else {
-        card.classList.add("empty");
-        card.textContent = String(n + 1).padStart(2, "0") + " · 空格纳库";
-        card.disabled = true;
+  storage(host=$("customUnitList"),pick=null) {
+    if(!host)return;
+    const scroll=host.scrollTop;host.replaceChildren();
+    let entries=[...orderedInventory(this.data,this.profile).entries()];
+    {
+      const own=this.unitFilters||{};
+      const role=pick!==null?$("formationFilter").value:own.role,query=(pick!==null?$("formationSearch").value:own.query||"").trim().toLocaleLowerCase(),sort=pick!==null?$("formationSort").value:own.sort;
+      entries=entries.filter(([serial,id])=>{const u=unitData(this.data,id).unit;return (pick!==null||((!own.faction||(u.tags||[]).includes(own.faction))&&(!own.era||(u.tags||[]).includes(own.era))))&&(!role||u.combatRole===role)&&(!query||`${u.name} ${id}`.toLocaleLowerCase().includes(query));});
+      entries.sort((a,b)=>{const x=unitData(this.data,a[1]).unit,y=unitData(this.data,b[1]).unit;return sort==="cost-up"?loadoutCost(this.data,a[1],a[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[a[1]])-loadoutCost(this.data,b[1],b[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[b[1]]):sort==="cost-down"?loadoutCost(this.data,b[1],b[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[b[1]])-loadoutCost(this.data,a[1],a[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[a[1]]):sort==="name"?x.name.localeCompare(y.name,"zh-CN"):a[0]-b[0];});
+    }
+    for(const [serial,id] of entries){
+      const u=unitData(this.data,id).unit,selected=id===this.profile.unit;
+      const kit=selected?this.profile.kit:this.profile.loadouts?.[id]||u.weaponKits[0].id;
+      const card=document.createElement("button");card.type="button";card.className="custom-unit-card";card.dataset.unit=id;
+      card.setAttribute("aria-pressed",String(selected));
+      const number=document.createElement("b");number.className="inventory-serial";number.textContent=String(serial+1);card.append(number);
+      const frame=document.createElement("span");frame.className="custom-card-portrait";
+      const icon=document.createElement("img");icon.src=assetUrl(`units/${id}/${u.materials.textures[u.materials.icon]}`);icon.alt=u.name;frame.append(icon);
+      const pilot=this.profile.unitPilots?.[id];
+      if(pilot?.portrait){const portrait=document.createElement("img");portrait.className="custom-card-pilot";portrait.alt=pilot.name||"Pilot";portrait.src=pilot.portrait.startsWith("data:")?pilot.portrait:assetUrl(pilot.portrait);frame.append(portrait);}
+      const body=document.createElement("span");body.className="custom-card-body";
+      const code=document.createElement("small");code.className="custom-card-id";code.textContent=u.name;
+      const heading=document.createElement("span");heading.className="custom-card-heading";
+      const badge=document.createElement("canvas");badge.className="custom-card-role";badge.width=48;badge.height=48;
+      badge.title={raid:'\u7a81\u51fb',general:'\u6cdb\u7528',support:'\u652f\u63f4',normal:'\u4e00\u822c'}[u.combatRole]||'';
+      badge.setAttribute('aria-label',badge.title);
+      const badgeContext=badge.getContext('2d');badgeContext.scale(2,2);drawRoleBadge(badgeContext,u.combatRole,0,0,24);
+      heading.append(badge,code);
+      const identity=document.createElement("span");identity.className="custom-card-identity";
+      const faction=(u.tags||[]).find(t=>['EFSF','ZEON','PMC'].includes(t))||"";
+      const era=(u.tags||[]).find(t=>/^\d{4}T\d+$/.test(t));
+      const factionTag=document.createElement("span");factionTag.dataset.faction=faction;factionTag.textContent={EFSF:'\u5730\u7403\u8054\u90a6\u519b',ZEON:'\u5409\u7fc1\u516c\u56fd\u519b',PMC:'PMC'}[faction]||faction;
+      const eraTag=document.createElement("span");eraTag.textContent=era?`U.C. ${era.slice(0,4)} / ${era.slice(4)}`:"\u2014";identity.append(factionTag,eraTag);
+      const tags=document.createElement("span");tags.className="custom-card-tags";
+      for(const label of [...(u.unitTags||[]),{raid:'\u7a81\u51fb',general:'\u6cdb\u7528',support:'\u652f\u63f4',normal:'\u4e00\u822c'}[u.combatRole]]){if(!label)continue;const tag=document.createElement("span");tag.textContent=label;tags.append(tag);}
+      const cost=document.createElement("b");cost.className="custom-card-cost";cost.textContent=costLabel(this.data,id,kit);heading.append(cost);
+      const loadout=document.createElement("span");loadout.className="custom-card-kit";loadout.textContent=u.weaponKits.find(k=>k.id===kit)?.name||kit;
+      body.append(heading,identity,tags,loadout);card.append(frame,body);
+      if(pick===null)card.onclick=()=>this.openCustomize(id,selected?this.customizeSlot:null);
+      else {
+        card.setAttribute("aria-pressed",String(this.profile.formation[pick]===id));
+        card.disabled=this.profile.formation.filter((unit,slot)=>slot!==pick&&unit===id).length>=this.profile.inventory[id];
+        card.onclick=()=>{if(card.disabled)return;if(this.profile.formation[pick]!==id){this.profile.formation[pick]=id;this.profile.formationKits[pick]=normalizeLoadout(this.data,{unit:id,kit:id===this.profile.unit?this.profile.kit:this.profile.loadouts?.[id]}).kit;this.save();this.formation();}this.closeFormationPicker();};
       }
-      $("storageCards").append(card);
+      host.append(card);
     }
-    $("storagePages").replaceChildren();
-    for (let n = 0; n < Math.ceil(capacity / 8); n++) {
-      const b = document.createElement("button");
-      b.textContent = String(n + 1);
-      b.disabled = n === this.storagePage;
-      b.onclick = () => {
-        this.storagePage = n;
-        this.storage();
-      };
-      $("storagePages").append(b);
-    }
+    host.scrollTop=scroll;
+  }
+  closeFormationPicker() {
+    $("formationPicker").hidden = true;
+    $("formationCards").querySelectorAll(".formation-switch")[this.formationPickerSlot]?.focus();
+  }
+  openFormationPicker(index) {
+    this.formationPickerSlot = index;
+    const render=()=>this.storage($("formationPickerCards"),index);
+    $("formationSearch").oninput=render;$("formationFilter").onchange=render;$("formationSort").onchange=render;
+    render();
+    $("formationPicker").hidden = false;
+    $("closeFormationPicker").focus();
+  }
+  setUnitKit(id,kit,index=null){
+    kit=normalizeLoadout(this.data,{unit:id,kit}).kit;
+    if(index!==null&&this.profile.formation[index]!==id)index=null;
+    this.profile.loadouts={...this.profile.loadouts,[id]:kit};
+    this.profile.formationKits=formationLoadouts(this.data,this.profile).map((c,i)=>c.unit===id&&(index===null||index===i)?kit:c.kit);
+    if(this.profile.unit===id)this.profile.kit=kit;
+    this.save();
   }
   formation() {
     const host = $("formationCards");
     if (!host) return;
-    this.profile.formation = normalizeFormation(this.profile.formation, this.profile.unit);
+    this.profile.formation = normalizeFormation(this.profile.formation, this.profile.unit, this.profile.inventory);
+    this.profile.formationKits = formationLoadouts(this.data,this.profile).map(c=>c.kit);
     host.replaceChildren();
     this.profile.formation.forEach((id, index) => {
       const model = unitData(this.data, id), u = model.unit;
       const card = document.createElement("article");
-      card.className = "storage-card formation-card";
-      card.innerHTML = '<span class="formation-number"></span><div class="storage-preview"><canvas width="320" height="250"></canvas><b class="card-cost"></b><b class="card-role"></b></div><strong></strong><small></small><select class="formation-unit" aria-label="\u9009\u62e9\u673a\u4f53"></select><div class="formation-pilot"><i>+</i><span>\u9a7e\u9a76\u5458</span></div>';
-      card.querySelector('.formation-number').textContent = `MS ${String(index + 1).padStart(2, '0')}`;
+      card.className = "storage-card formation-card";card.dataset.unit=id;
+      card.innerHTML = '<span class="formation-number"></span><div class="storage-preview"><canvas width="320" height="250"></canvas><b class="card-cost"></b><b class="card-role"></b></div><strong></strong><small></small><div class="formation-actions"><button class="formation-customize" type="button">整备</button><button class="formation-switch" type="button">切换</button></div><div class="formation-pilot"><i>+</i><span>\u9a7e\u9a76\u5458</span></div>';
+      card.querySelector('.formation-number').textContent = String(inventoryNumber(this.data,this.profile,id,this.profile.formation.slice(0,index).filter(x=>x===id).length));
       card.querySelector('.storage-preview').style.backgroundImage = `url("${assetUrl('ui/warehouse-unit-topdown.webp')}")`;
-      card.querySelector('.card-cost').textContent = `COST ${u.stats.cost}`;
+      card.querySelector('.card-cost').textContent = costLabel(this.data,id,this.profile.formationKits[index]);
       const role = card.querySelector('.card-role');
       role.dataset.role = u.combatRole;
       role.textContent = {raid:'\u7a81\u51fb',general:'\u6cdb\u7528',support:'\u652f\u63f4',normal:'\u4e00\u822c'}[u.combatRole];
-      card.querySelector('strong').textContent = u.name;
-      const kit = id === this.profile.unit ? this.profile.kit : this.profile.loadouts?.[id] || u.weaponKits[0].id;
+      const heading=document.createElement('div');heading.className='formation-heading';const name=card.querySelector('strong');name.textContent=u.name;name.before(heading);heading.append(name,card.querySelector('.card-cost'));
+      const kit = this.profile.formationKits[index];
       card.querySelector('small').textContent = u.weaponKits.find(k => k.id === kit)?.name || kit;
-      const select = card.querySelector('select');
-      for (const unit of UNIT_IDS) select.add(new Option(unitData(this.data, unit).unit.name, unit));
-      select.value = id;
-      select.onchange = () => {
-        const previous = this.profile.formation.indexOf(select.value);
-        if (previous >= 0) this.profile.formation[previous] = id;
-        this.profile.formation[index] = select.value;
-        this.save(); this.formation();
-      };
+      const select=document.createElement("select");select.className="formation-kit";select.setAttribute("aria-label","Weapon kit");
+      for(const k of u.weaponKits){const option=document.createElement("option");option.value=k.id;option.textContent=k.name;select.append(option);}select.value=kit;
+      select.onchange=()=>{this.setUnitKit(id,select.value,index);this.formation();};card.querySelector("small").replaceWith(select);
+      card.querySelector(".formation-switch").onclick = () => this.openFormationPicker(index);
+      card.querySelector(".formation-customize").onclick = () => this.openCustomize(id,index);
       host.append(card);
       this.draw(card.querySelector('canvas'), 0, 4, id);
     });
@@ -576,7 +601,7 @@ export class BaseUI {
           ["等级", "Lv.1"],
           ["功能", description],
           ...(id === "factory"
-            ? [["已用容量", `${UNIT_IDS.length} / 20`]]
+            ? [["已用容量", `${inventoryUnits(this.profile).length} / 20`]]
             : []),
         ];
     const table = document.createElement("dl");
@@ -660,7 +685,7 @@ export class BaseUI {
       ((Math.min(canvas.width, canvas.height) - 48) / 160) *
       1.5 *
       (data.unit.presentation?.mapScale ?? 1) *
-      (canvas.id === "hangarPreview" ? 0.85 : 0.9);
+      (canvas.id === "hangarPreview" ? 1.3 : 0.9);
     a.x = canvas.width / 2;
     a.y = canvas.height / 2;
     canvas.dataset.previewScale = String(scale);

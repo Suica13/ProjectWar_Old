@@ -6,7 +6,7 @@ import {normalizeFormation,formationLoadouts,unitData} from "../public/catalog.j
 import {drawEffect} from "../public/effects.js";
 const data=JSON.parse(fs.readFileSync(new URL('../public/assets/rgm79.json',import.meta.url)));
 const tick=(w,n)=>{for(let i=0;i<n;i++)w.step(1/60)};
-test('four-unit roster is unique, preserved over deployment and rejects unselected units or changed kits',()=>{
+test('four-unit roster is preserved over deployment and rejects unselected units or changed kits',()=>{
  assert.equal(normalizeFormation(['MS_09','MS_09','invalid']).length,4);
  const profile={unit:'RGM_79',kit:'beam_spray',formation:['RGM_79','MS_06F','RX_78_1','MS_14A'],loadouts:{RX_78_1:'beam_rifle'}};
  const roster=formationLoadouts(data,profile);assert.equal(roster[2].kit,'beam_rifle');
@@ -20,10 +20,10 @@ test('four-unit roster is unique, preserved over deployment and rejects unselect
 test('kill score and opposing gauge use victim COST, capturing awards 200 once per participant',()=>{
  const w=new World(data,false,data.battleMap),a=w.add('a',false,1000,1000),b=w.add('b',false,1500,1000,'RX_78_1');b.team=1;b.hp=1;
  w.damage(b,a,data.weapons[0],0);w.damage(b,a,data.weapons[0],0);
- assert.equal(a.score,700);assert.equal(w.match.gauge[1],4300);
+ assert.equal(a.score,600);assert.equal(w.match.gauge[1],4400);
  const p=w.points[0];a.x=p.x;a.y=p.y;p.capturing=a.team;p.progress=.99;
  const c=w.add('c',false,p.x+70,p.y);tick(w,10);
- assert.equal(a.score,900);assert.equal(c.score,200);tick(w,60);assert.equal(c.score,200);
+ assert.equal(a.score,800);assert.equal(c.score,200);tick(w,60);assert.equal(c.score,200);
  assert.equal(w.events.filter(e=>e.type==='capture').length,0);
 });
 test('all melee kits hit a nearby building edge and emit native hit feedback exactly once per swing',()=>{
@@ -45,4 +45,19 @@ test('Dom boost uses all 150 capacity and effect draws add colored glow',()=>{
   const e=data.effects[id];drawEffect(ctx,data,{['effects/'+e.texture]:{width:500,height:100}},id,0,0,.05);
  }
  assert.equal(calls.length,4);assert.ok(calls.every(c=>c[1]>0&&c[1]<=6&&c[2]==='source-over'));
+});
+
+test('duplicate units retain independent kits and each configured kit can deploy',()=>{
+ const profile={inventory:{RGM_79:4},unit:'RGM_79',kit:'beam_spray',formation:Array(4).fill('RGM_79'),formationKits:['beam_spray','bazooka','machine_gun','beam_spray']};
+ assert.deepEqual(normalizeFormation(profile.formation),profile.formation);
+ const roster=formationLoadouts(data,profile);
+ assert.deepEqual(roster.map(c=>c.kit),profile.formationKits);
+ const w=new World(data,false,data.battleMap),a=w.add('a');w.equip(a,profile);
+ for(const kit of profile.formationKits){w.awaitDeployment(a);assert.equal(w.deploy(a.id,{unit:'RGM_79',kit}),true);assert.equal(a.kit,kit)}
+ assert.deepEqual(a.deploymentRoster,roster);
+});
+
+test('legacy stock limits formation to one copy per model',()=>{
+ const profile={unit:'RX_77_2',kit:'kit_2',formation:Array(4).fill('RX_77_2')};
+ const roster=formationLoadouts(data,profile);assert.equal(roster.filter(c=>c.unit==='RX_77_2').length,1);assert.equal(new Set(roster.map(c=>c.unit)).size,4);
 });

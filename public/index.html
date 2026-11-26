@@ -39,14 +39,6 @@
           <label>耐久 <b id="hpText"></b></label>
           <div><i id="hpBar"></i></div>
         </div>
-        <div class="meter shield">
-          <label>盾牌 <b id="shieldText"></b></label>
-          <div><i id="shieldBar"></i></div>
-        </div>
-        <div class="meter">
-          <label>DP <b id="dpText">0 / 1000</b></label>
-          <div><i id="dpBar"></i></div>
-        </div>
         <p id="status"></p>
         <div class="unit-energy">
           <label
@@ -55,8 +47,7 @@
           <div><i id="weaponEnergyBar"></i></div>
         </div>
       </section>
-      <section class="heat meter boost">
-        <label>BOOST / 推进器过热槽 <b id="enText"></b></label>
+      <section class="heat meter boost faded" aria-label="BOOST">
         <div><i id="enBar"></i></div>
       </section>
       <section id="touchControls" aria-label="战斗操作" hidden>
@@ -75,7 +66,7 @@
         <button id="boostPad" data-touch-action="boost">推进</button>
       </section>
       <section class="weapons">
-        <div class="weapon-heading">WEAPON</div>
+
         <button data-slot="0">
           <img id="meleeIcon" class="weapon-icon" alt="" />
           <kbd>1</kbd
@@ -109,7 +100,7 @@
         </form>
       </section>
       <footer>
-        WASD 移动　鼠标 瞄准　左键 开火　右键 锁定　1 / 2 切换武器　Q
+        WASD 移动　鼠标 瞄准　左键 开火　右键 锁定　1–5 切换主武器　Q
         副武器　Shift 推进　Space 防御　E 冲撞
       </footer>
       <div id="notice"></div>
@@ -126,9 +117,8 @@
           <button data-page="lobby">大厅 <small>LOBBY</small></button>
           <button data-page="room">房间 <small>ROOM</small></button>
           <button data-page="facilities">设施 <small>FACILITIES</small></button>
-          <button data-page="storage">格纳库 <small>STORAGE</small></button>
+          <button data-page="customize">单位 <small>UNITS</small></button>
           <button data-page="formation">编组 <small>FORMATION</small></button>
-          <button data-page="hangar">客制化 <small>CUSTOMIZE</small></button>
         </nav>
         <div id="shellProfile">
           <div id="playerCurrency" aria-label="玩家货币">
@@ -199,7 +189,7 @@
                   <dt>战斗时间</dt>
                   <dd>10 分钟</dd>
                   <dt>初始战力</dt>
-                  <dd>5000 / 5000</dd>
+                  <dd>2000 × 参战人数</dd>
                   <dt>地图尺寸</dt>
                   <dd>4800 × 6000</dd>
                 </dl>
@@ -208,7 +198,7 @@
             <div class="roomActions">
               <button id="ready">准备</button
               ><button id="sortie">开始作战</button
-              ><button id="roomHangar">客制化</button
+              ><button id="roomHangar">单位</button
               ><button id="leaveRoom">离开房间</button>
             </div>
           </div>
@@ -249,26 +239,13 @@
           </div>
         </dialog>
         <section data-base-page="formation" hidden class="base-panel"><div id="formationCards"></div></section>
-        <section data-base-page="hangar" hidden class="base-panel">
+        <section id="formationPicker" hidden class="base-panel" role="dialog" aria-label="切换单位"><div class="formation-picker-header"><h2>格纳库</h2><button id="closeFormationPicker" type="button">返回</button></div><div class="formation-picker-tools"><input id="formationSearch" type="search" placeholder="搜索单位名称 / ID" aria-label="搜索单位"><select id="formationFilter" aria-label="属性筛选"><option value="">全部属性</option><option value="raid">突击</option><option value="general">泛用</option><option value="support">支援</option><option value="normal">一般</option></select><select id="formationSort" aria-label="排序"><option value="stock">库存顺序</option><option value="cost-up">COST 低到高</option><option value="cost-down">COST 高到低</option><option value="name">名称排序</option></select></div><div id="formationPickerCards"></div></section>
+        <section id="customizePanel" data-base-page="customize" hidden class="base-panel" aria-label="单位">
+          <button id="closeCustomize" type="button">← 返回</button>
           <div id="hangarContent"></div>
         </section>
         <section data-base-page="facilities" hidden class="base-panel">
           <div id="facilityCards" class="base-grid"></div>
-        </section>
-        <section data-base-page="storage" hidden class="base-panel">
-          <div class="storage-toolbar">
-            <span id="storageCapacity"></span
-            ><button id="exportProfile">导出客制化存档</button
-            ><label class="file-button"
-              >导入存档<input
-                id="importProfile"
-                type="file"
-                accept="application/json,.json"
-                hidden
-            /></label>
-          </div>
-          <div id="storageCards" class="base-grid"></div>
-          <div id="storagePages"></div>
         </section>
         <p id="menuNotice"></p>
       </section>

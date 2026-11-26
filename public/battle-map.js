@@ -95,7 +95,7 @@ export function nearestBuildingPoint(o, x, y) {
 }
 export function teamSpawn(map, team, index = 0, occupied = []) {
   const origin = map.spawns[team];
-  for (let radius = 100; radius <= 300; radius += 50)
+  for (let radius = 180; radius <= 600; radius += 70)
     for (let i = 0; i < 16; i++) {
       const angle = ((index + i) * Math.PI) / 8,
         x = origin.x + Math.cos(angle) * radius,
@@ -106,7 +106,7 @@ export function teamSpawn(map, team, index = 0, occupied = []) {
         y > 40 &&
         y < map.height - 40 &&
         !circleHitsMap(map, x, y, 40) &&
-        !occupied.some((a) => a.hp > 0 && Math.hypot(a.x - x, a.y - y) < 70)
+        !occupied.some((a) => a.hp > 0 && Math.hypot(a.x - x, a.y - y) < 150)
       )
         return { x, y, angle: origin.angle };
     }

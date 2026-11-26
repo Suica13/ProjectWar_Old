@@ -446,9 +446,12 @@ const roles = JSON.parse(
 );
 for (const model of [output, ...Object.values(output.roster)]) {
   model.unit.boostCapacity = (model.unit.duel?.boostFuelMax ?? 100) + (model.unit.id === "MS_09" ? 50 : 0);
+  const boostOverrides={RGM_79:115,RGM_79_G:115,RX_77_2:115,MS_14A:135,RX_78_1:145};
+  if(boostOverrides[model.unit.id])model.unit.boostCapacity=boostOverrides[model.unit.id];
+  if(model.unit.id==="RX_78_1"){model.unit.stats.cost=600;model.unit.stats.hp=50000;}
   if (model.unit.shield) model.unit.shield.hp *= 2;
   model.unit.combatRole = roles.units[model.unit.id]?.role || "normal";
-  for (const weapon of [...model.weapons, ...(model.skills || [])]) {
+  for (const weapon of new Set([...model.weapons,...Object.values(model.kitMelee||{}), ...(model.skills || [])])) {
     if (weapon.disabled) continue;
     const ref = model.unit.weapons[weapon.id];
     const native = merge(definitions[ref.ref], ref.overrides || {});
@@ -468,6 +471,7 @@ for (const model of [output, ...Object.values(output.roster)]) {
       );
       weapon.damagePerShot *= 2;
     }
+
     if (weapon.category === "machine_gun") {
       weapon.damageComponents = Object.fromEntries(
         Object.entries(weapon.damageComponents).map(([key, value]) => [
@@ -532,14 +536,31 @@ for (const model of [output, ...Object.values(output.roster)]) {
       weapon.tuning.interval = 1;
       weapon.damagePerShot = 7500;
       weapon.damageComponents = { shell: 7500 };
-      weapon.projectile.scale = 1;
+      weapon.projectile.texture = "../../projectiles/Cannon_1.png";
+      weapon.projectile.scale = .9;
       weapon.projectile.tracer = true;
     }
     if (weapon.category === "missile") {
       weapon.tuning.speed = 720;
+      weapon.lockSeconds = weapon.id === "EF_RX_77_2_MS" ? 3 : 2;
       weapon.projectile.homingTurnRate = 2.8;
     }
+    if(weapon.id === "EF_RX_77_2_MS") {
+      weapon.tuning.magazine=24;weapon.volley={count:12,interval:.1};
+      weapon.damagePerShot *= .5;
+      weapon.damageComponents=Object.fromEntries(Object.entries(weapon.damageComponents).map(([kind,value])=>[kind,value*.5]));
+    }
     if (weapon.category === "machine_gun") weapon.tuning.interval = 0.13;
+    if (weapon.id === "EF_RX_77_2_BR") {
+      weapon.name="\u84c4\u529b\u5149\u675f\u6b65\u67aa";weapon.chargeSeconds=2;
+      weapon.heat.perShot=50;weapon.heat.fullCharge=90;weapon.tuning.interval=1.25;
+      weapon.chargeEffect="Beam_Charge_1_Pink";weapon.chargeFullEffect="Beam_Charge_4_Pink";weapon.tuning.windup=0;
+    }
+    if(weapon.id === "Common_DoubleCannon") {
+      weapon.tuning.magazine=6;weapon.tuning.interval=1.5;weapon.tuning.windup=.15;
+      weapon.volley={count:2,interval:0};weapon.projectile.scale=.9;weapon.projectile.tracer=true;
+    }
+
     for (const combo of weapon.combos || []) {
       combo.beamDamage =
         weapon.damageComponents.meleeBeam || weapon.damageComponents.beam || 0;
@@ -566,6 +587,17 @@ for (const model of [output, ...Object.values(output.roster)]) {
 const battleMod =
   process.env.BATTLE_OPERATION_MOD ||
   "E:/RustedWarfare_Reunion/mods/GundamWars_BattleOperation2_V5";
+
+copy(path.join(battleMod,"Resource/Image/Fx/Weapon/Beam/Charge/Image/Beam_Charge_1_Pink.png"),"effects/textures/Beam_Charge_1_Pink.png","BattleOperation2",battleMod);
+copy(path.join(battleMod,"Resource/Sound/SE/Weapon/Fire/BeamCharge_1.ogg"),"sounds/BeamCharge_1.ogg","BattleOperation2",battleMod);
+output.effects.Beam_Charge_1_Pink={texture:"textures/Beam_Charge_1_Pink.png",frames:12,startFrame:0,endFrame:11,fps:4,duration:3,scaleFrom:.5,scaleTo:.5,alpha:.65,offset:{x:0,y:0},rotation:0,drift:0,sounds:[]};
+output.audio.chargeStart={file:"sounds/BeamCharge_1.ogg",volume:.45};
+copy(path.join(battleMod,"Resource/Sound/SE/Action/Common/CriticalAttack_1.wav"),"sounds/CriticalAttack_1.wav","BattleOperation2",battleMod);
+output.audio.chargeReady={file:"sounds/CriticalAttack_1.wav",volume:.45};
+copy(path.join(battleMod,"Resource/Sound/SE/Unit/Locked.ogg"),"sounds/missile-Locked.ogg","BattleOperation2",battleMod);
+output.audio.missileLockReady={file:"sounds/missile-Locked.ogg",volume:.5};
+copy(path.join(battleMod,"Resource/Image/Fx/Weapon/Beam/Charge/Image/Beam_Charge_4_Pink.png"),"effects/textures/Beam_Charge_4_Pink.png","BattleOperation2",battleMod);
+output.effects.Beam_Charge_4_Pink={texture:"textures/Beam_Charge_4_Pink.png",frames:12,startFrame:0,endFrame:11,fps:5,duration:2.4,scaleFrom:.45,scaleTo:.45,alpha:1,offset:{x:0,y:0},rotation:0,drift:0,sounds:[]};
 for (const [id, frames, volume] of [
   ["Daze_1", 5, 0.5],
   ["Stagger_1", 6, 0.75],
@@ -616,6 +648,7 @@ for (const [name, folder] of trailFiles)
 for (const model of [output, ...Object.values(output.roster)])
   for (const weapon of model.weapons) {
     if (!weapon.projectile) continue;
+    if(weapon.type==="shell"&&/Cannon/i.test(weapon.id))weapon.projectile.groundTarget=true;
     const beam = weapon.type === "beam",
       smoke = ["bazooka", "missile"].includes(weapon.category);
     const color = weapon.projectile.texture.includes("Yellow")
@@ -650,55 +683,8 @@ for (const model of [output, ...Object.values(output.roster)])
             : 3,
       glow: beam ? 16 : smoke ? 0 : 4,
     };
+    if(["EF_180mmCannon","Common_DoubleCannon"].includes(weapon.id)){weapon.projectile.alpha=.85;weapon.projectile.trail.alpha=.35;weapon.projectile.trail.glow=2;}
   }
-// A/F movesets retain the established balance, with the original MOD's A then F animations.
-for (const model of [output, ...Object.values(output.roster)]) {
-  if (model.unit.id === "RX_78_1") continue;
-  const weapon = model.weapons[0], oldId = weapon.id;
-  const variant = oldId.replace(/_A$/, "_AF");
-  const nativeFile = path.join(battleMod, `Units/BattleUnits/Weapon/Cqb/${variant}.gw`);
-  const nativeText = fs.readFileSync(nativeFile, "utf8");
-  const swings = [...nativeText.matchAll(/^spawnEffects:(Cqb_[^\r\n]+)/gm)].map(m => m[1].trim());
-  weapon.id = variant;
-  weapon.sourceVariant = { id: variant, source: path.relative(battleMod, nativeFile).replaceAll("\\", "/") };
-  model.unit.weapons[variant] = model.unit.weapons[oldId];
-  delete model.unit.weapons[oldId];
-  for (const kit of model.unit.weaponKits) kit.weapons = kit.weapons.map(id => id === oldId ? variant : id);
-  for (const layer of model.unit.layers) {
-    if (layer.visibleWhen?.heldWeapon === oldId) layer.visibleWhen.heldWeapon = variant;
-  }
-  for (const clip of ["Common_Melee_A", "Common_Melee_F"]) {
-    if (!model.animations[clip]) {
-      const file = path.join(source, `assets/animations/${clip}.json`);
-      model.animations[clip] = JSON.parse(fs.readFileSync(file, "utf8"));
-      copy(file, `animations/${model.unit.id}/${clip}.json`);
-    }
-  }
-  weapon.combos = ["Common_Melee_A", "Common_Melee_F"].map((clip, index) => ({
-    ...weapon.combos[0], clip, sourceWindup: index ? .3 : .6,
-    hitStart: index ? .16 : .24, hitEnd: index ? .36 : .44,
-    animationDuration: (index ? .16 : .24) + (model.animations[clip].duration-(index ? .3 : .6))/1.25,
-    swingEffects: [swings[index]],
-  }));
-  weapon.attack = { startAnimation: "Common_Melee_A", steps: weapon.combos.flatMap(c => [
-    { animation: c.clip, delay: 0 },
-    { shots: 1, muzzleIndex: 0, swingEffects: c.swingEffects, delay: c.sourceWindup },
-  ]) };
-  for (const id of swings) {
-    if (!id || output.effects[id]) continue;
-    const effect = catalog[id];
-    if (!effect) throw new Error(`Missing AF effect: ${id}`);
-    output.effects[id] = {...effect, duration: effect.duration ?? (effect.endFrame-effect.startFrame+1)/effect.fps};
-    copy(path.join(source,"assets/effects",effect.texture), `effects/${effect.texture}`);
-  }
-  if (model.unit.id === "MS_06F") {
-    const layer = structuredClone(model.unit.layers.find(l => l.visibleWhen?.weaponDisplayIndex === 11 && l.texture === "ZN_HeatHawk.png"));
-    layer.name = "ZN_HeatHawk_AF_F";
-    layer.scaleX = -1; layer.rotation = 0; layer.offset = {x:4,y:18};
-    layer.visibleWhen.weaponDisplayIndex = 12;
-    model.unit.layers.push(layer);
-  }
-}
 output.battleMap = JSON.parse(
   fs.readFileSync(path.join(root, "public/assets/maps/PVP_HK_01/map.json")),
 );

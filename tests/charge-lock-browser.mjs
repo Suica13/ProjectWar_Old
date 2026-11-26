@@ -1,0 +1,30 @@
+﻿import {chromium} from 'playwright';import assert from 'node:assert/strict';import {identify,startOffline} from './browser-helpers.mjs';
+const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
+const p=await browser.newPage({viewport:{width:1920,height:1080}}),errors=[];p.setDefaultTimeout(12000);p.on('pageerror',e=>errors.push(e.message));
+try{
+ await p.goto('file:///F:/ProjectWar/client.html');await identify(p);
+ await p.click('[data-section="base"]');await p.click('[data-page="customize"]');await p.click('.custom-unit-card[data-unit="RX_77_2"]');
+ assert.equal(await p.locator('.armament-card:visible').count(),5);await p.screenshot({path:'tmp/verification/guncannon-customize.png'});
+ await p.evaluate(async()=>{const {World}=await import('projectwar/simulation.js');const step=World.prototype.step;World.prototype.step=function(dt){window.fixtureWorld=this;return step.call(this,dt)}});
+ await startOffline(p,0);await p.waitForFunction(()=>ProjectWar.state.match.phase==='active',null,{timeout:25000});await p.waitForFunction(()=>window.fixtureWorld?.actors.has(ProjectWar.playerId));
+ await p.evaluate(()=>{const w=fixtureWorld,a=w.actors.get(ProjectWar.playerId);w.equip(a,{unit:'RX_77_2',kit:'kit_2'});w.map.obstacles=[];a.x=3600;a.y=3000;a.angle=0;});
+ await p.keyboard.press('Digit2');await p.mouse.move(1250,640);await p.mouse.down();
+ await p.waitForFunction(()=>fixtureWorld.actors.get(ProjectWar.playerId).chargeElapsed>.8);
+ assert.equal(await p.evaluate(()=>fixtureWorld.actors.get(ProjectWar.playerId).lastShot[1]),-10);
+ await p.screenshot({path:'tmp/verification/guncannon-charging.png'});
+ await p.waitForFunction(()=>fixtureWorld.actors.get(ProjectWar.playerId).chargeElapsed===2);
+ await p.screenshot({path:'tmp/verification/guncannon-charged.png'});await p.mouse.up();
+ await p.waitForFunction(()=>fixtureWorld.actors.get(ProjectWar.playerId).lastShot[1]>0);
+ await p.keyboard.press('Digit3');await p.waitForFunction(()=>fixtureWorld.actors.get(ProjectWar.playerId).slot===3);
+ await p.waitForTimeout(650);await p.mouse.click(1250,640,{delay:120});await p.waitForFunction(()=>fixtureWorld.actors.get(ProjectWar.playerId).lastShot[3]>0);
+ await p.evaluate(()=>{const w=fixtureWorld,a=w.actors.get(ProjectWar.playerId);w.equip(a,{unit:'RX_77_2',kit:'kit_4'});a.x=3600;a.y=3000;a.angle=0;const b=w.add('target',false,4400,3000);b.team=1;b.hp=100000;b.spawnProtectedUntil=0;});
+ await p.waitForFunction(()=>ProjectWar.state.actors.find(a=>a.id===ProjectWar.playerId)?.kit==='kit_4');
+ await p.keyboard.press('Digit3');await p.waitForFunction(()=>fixtureWorld.actors.get(ProjectWar.playerId).slot===4);
+ await p.waitForTimeout(650);await p.mouse.click(1250,640,{button:'right'});
+ await p.waitForFunction(()=>{const a=fixtureWorld.actors.get(ProjectWar.playerId);return a.missileLockTarget==='target'&&a.missileLockProgress>.1&&a.missileLockProgress<1});
+ await p.screenshot({path:'tmp/verification/guncannon-locking.png'});
+ await p.waitForFunction(()=>fixtureWorld.actors.get(ProjectWar.playerId).missileLockProgress===1);
+ await p.screenshot({path:'tmp/verification/guncannon-locked.png'});
+ await p.mouse.down();await p.waitForFunction(()=>fixtureWorld.projectiles.some(b=>b.target==='target'));await p.mouse.up();
+ assert.deepEqual(errors,[]);console.log('PASS Guncannon customization, charge/release, cannon, missile lock circle and guided launch');
+}finally{await browser.close()}

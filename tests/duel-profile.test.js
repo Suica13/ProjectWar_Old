@@ -41,7 +41,7 @@ test("Greed unit stats and archived Duel standard weapon values are imported", (
   assert.equal(data.weapons[2].energyCost,0);
   assert.deepEqual(
     data.weapons[0].combos.map((c) => +c.animationDuration.toFixed(2)),
-    [1.36, 1.52],
+    [1.36],
   );
 });
 test("Duel priority, explicit original-MOD fallback, and eight movement states are executable", () => {

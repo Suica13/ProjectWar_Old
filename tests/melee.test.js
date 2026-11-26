@@ -9,7 +9,7 @@ const data = JSON.parse(
 const step = (w, t) => {
   for (let n = 0; n < Math.ceil(t * 60); n++) w.step(1 / 60);
 };
-test("AF melee lunges at 1.25x, chains once and releases switching after recovery", () => {
+test("GM native single melee lunges at 1.25x and releases switching after recovery", () => {
   const w = new World(data, false),
     a = w.add("a");
   a.slot = 0;
@@ -20,15 +20,11 @@ test("AF melee lunges at 1.25x, chains once and releases switching after recover
   step(w, 0.55);
   assert.ok(y - a.y > 45);
   assert.ok(y - a.y < 60);
-  step(w, 0.55);
-  w.input("a", { slot: 0, fire: true });
-  w.input("a", { slot: 0 });
-  step(w, 0.55);
-  assert.equal(a.attack.comboIndex, 1);
-  step(w, 1.2);
+  step(w, 2.4);
   assert.equal(a.attack, null);
   assert.equal(a.meleeBuffered, false);
-  assert.equal(a.comboIndex, 1);
+  assert.equal(a.comboIndex, 0);
+  assert.equal(w.projectiles.length,0);
   w.input("a", { slot: 1 });
   step(w, 0.6);
   assert.equal(a.slot, 1);

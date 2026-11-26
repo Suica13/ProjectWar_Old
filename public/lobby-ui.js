@@ -33,6 +33,7 @@ export class LobbyUI {
     $("serverConnect").addEventListener("close", () => this.stopProbes());
     $("refreshServerStatus").onclick = () => this.checkStatuses();
     $("disconnectLobby").onclick = () => actions.disconnect();
+    this.aiButtons=[$("addAllyAI"),$("addEnemyAI")];
     $("addEnemyAI").onclick = () => actions.addBot(1);
     $("addAllyAI").onclick = () => actions.addBot(0);
     for (const [button, panel] of [
@@ -49,7 +50,7 @@ export class LobbyUI {
         );
       };
     const ctx = $("roomMapPreview").getContext("2d");
-    ctx.drawImage(mapCanvas, 112, 0, 336, 420);
+    ctx.drawImage(mapCanvas,112,0,336,420);
     this.configReady = clientConfig().then((config) => {
       this.config = config;
       this.buildPresets();
@@ -147,8 +148,14 @@ export class LobbyUI {
       const group = document.createElement("section");
       group.className = `team-slot team-${team}`;
       const h = document.createElement("h3");
-      h.textContent = `队伍 ${team ? "B" : "A"}  ${room.players.filter((p) => p.team === team).length} / 5`;
-      group.append(h);
+      h.textContent = `队伍 ${team ? "B" : "A"}  ${room.players.filter((p) => p.team === team).length} / 15`;
+      const header=document.createElement("div");header.className="team-header";
+      const join=document.createElement("button");join.textContent="\u52a0\u5165\u961f\u4f0d";join.dataset.joinTeam=team;
+      join.disabled=room.playing || room.players.find(p=>p.id===id)?.team===team || room.players.filter(p=>p.team===team).length>=15;
+      join.onclick=()=>this.actions.joinTeam(team);
+      const add=this.aiButtons[team];add.textContent="\u6dfb\u52a0 AI";
+      header.append(h,join,add);group.append(header);
+      const list=document.createElement("div");list.className="team-members";group.append(list);
       for (const player of room.players.filter((p) => p.team === team)) {
         const row = document.createElement("div");
         row.className = "room-player";
@@ -161,7 +168,7 @@ export class LobbyUI {
         name.textContent =
           player.name + (player.id === room.host ? " · 房主" : "");
         const info = document.createElement("small");
-        info.textContent = `${model.unit.name} · ${player.id === room.host ? "房主" : player.ready ? "已准备" : "未准备"}`;
+        info.textContent = `${model.unit.name} · ${player.disconnected ? "重连中" : player.id === room.host ? "房主" : player.ready ? "已准备" : "未准备"}`;
         const text = document.createElement("div");
         text.append(name, info);
         row.append(icon, text);
@@ -171,12 +178,12 @@ export class LobbyUI {
           remove.onclick = () => this.actions.removeBot(player.id);
           row.append(remove);
         }
-        group.append(row);
+        list.append(row);
       }
       if (!room.players.some((p) => p.team === team)) {
         const empty = document.createElement("p");
         empty.textContent = "空席位";
-        group.append(empty);
+        list.append(empty);
       }
       $("roster").append(group);
     }
@@ -186,7 +193,7 @@ export class LobbyUI {
     ])
       $(button).disabled =
         room.host !== id ||
-        room.players.filter((p) => p.team === team).length >= 5 ||
+        room.players.filter((p) => p.team === team).length >= 15 ||
         room.playing;
   }
 }

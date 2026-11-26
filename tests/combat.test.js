@@ -182,7 +182,7 @@ test("destroyed units respawn and input cannot assign health or position", () =>
   a.hp = 1;
   w.damage(a, null, data.weapons[1], 0);
   assert.equal(a.clip, "Common_Dead");
-  advance(w, 10.2);
+  advance(w, 32.7);
   assert.equal(a.hp, 26500);
 });
 test("all clips sample finite transforms; muzzle rotates with actor", () => {

@@ -16,8 +16,7 @@ export class Spectator {
     const effect =
       data.effects[unitData(data, me).unit.presentation.deathEffect];
     return (
-      time - me.clipStart >=
-      (data.presentation.deathDelay || 0) +
+      time - (me.explosionAt??(me.clipStart+(data.presentation.deathDelay||0))) >=
         (effect ? effectDuration(effect) : 0) +
         1
     );

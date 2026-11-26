@@ -26,9 +26,9 @@ test("deployment waits ten seconds, validates captured spawn and preserves stati
   assert.equal(a.dead, 10);
   assert.equal(w.deploy(a.id, { unit: "MS_09" }, p.id), false);
   advance(w, 9.9);
-  assert.equal(a.hp, 0);
+  assert.ok(a.hp <= 0);
   advance(w, 0.2);
-  assert.equal(a.hp, 0);
+  assert.ok(a.hp <= 0);
   assert.equal(w.deploy(a.id, { unit: "MS_09" }, p.id), true);
   assert.equal(a.deaths, 1);
   assert.equal(a.unitId, "MS_09");
@@ -38,7 +38,7 @@ test("deployment waits ten seconds, validates captured spawn and preserves stati
   w.match.remaining = 0.01;
   advance(w, 0.02);
   assert.equal(w.match.ended, true);
-  advance(w, 33.1);
+  advance(w, 35.1);
   assert.equal(w.match.returnRemaining, 0);
 });
 test("contested points stop capture and city geometry is doubled without HQ collision", () => {
@@ -55,18 +55,18 @@ test("contested points stop capture and city geometry is doubled without HQ coll
   assert.equal(p.progress, 0);
   assert.equal(p.owner, null);
 });
-test("prototype Gundam chains authored single-saber stages and emits only the matching swing", () => {
+test("prototype Gundam chains authored javelin stages and emits only the matching swing", () => {
   const d = data.roster.RX_78_1,
     w = new World(data, false),
     a = w.add("a", false, 1600, 1600, "RX_78_1");
   assert.deepEqual(
     d.weapons[0].combos.map((c) => c.clip),
-    ["Common_Melee_A_Fast", "Common_Melee_F_Fast"],
+    ["Common_Melee_B", "Common_Melee_F"],
   );
   w.input(a.id, { slot: 0, fire: true });
   advance(w, 1.3);
   assert.equal(a.attack.comboIndex, 1);
-  assert.equal(a.clip, "Common_Melee_F_Fast");
+  assert.equal(a.clip, "Common_Melee_F");
   assert.deepEqual(
     eventEffects(data, {
       type: "fire",

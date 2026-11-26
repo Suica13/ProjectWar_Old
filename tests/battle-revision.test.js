@@ -22,7 +22,7 @@ test("all imported magazines and reload EN follow weapon contracts", () => {
           : /120mm|100mm/i.test(w.id)
             ? 25
             : w.category === "missile"
-              ? 3
+              ? (w.id === "EF_RX_77_2_MS" ? 24 : 3)
               : null;
       if (cap) assert.equal(w.tuning.magazine, cap, w.id);
     }

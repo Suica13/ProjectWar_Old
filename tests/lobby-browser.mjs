@@ -33,13 +33,13 @@ try {
   await p.click("#addEnemyAI");
   await p.click("#addEnemyAI");
   assert.equal(await p.locator(".room-player").count(), 3);
-  for (let i = 0; i < 4; i++) await p.click("#addAllyAI");
-  for (let i = 0; i < 3; i++) await p.click("#addEnemyAI");
-  assert.equal(await p.locator(".room-player").count(), 10);
+  for (let i = 0; i < 14; i++) await p.click("#addAllyAI");
+  for (let i = 0; i < 13; i++) await p.click("#addEnemyAI");
+  assert.equal(await p.locator(".room-player").count(), 30);
   assert.ok(await p.locator("#addAllyAI").isDisabled());
   assert.ok(await p.locator("#addEnemyAI").isDisabled());
-  await p.screenshot({ path: "tmp/verification/room-5v5.png" });
-  for (let i = 0; i < 7; i++)
+  await p.screenshot({ path: "tmp/verification/room-15v15.png" });
+  for (let i = 0; i < 27; i++)
     await p.locator(".room-player button").last().click();
   await p.screenshot({ path: "tmp/verification/offline-room.png" });
   await p.click("#roomSettingsTab");
@@ -47,7 +47,7 @@ try {
   await p.click("#roomSeatsTab");
   assert.equal(await p.locator("#ready").isVisible(), false);
   await p.click("#sortie");
-  await p.click("#confirmDeployment");
+  await p.waitForFunction(()=>ProjectWar.state?.match.phase==="active",null,{timeout:25000});
   await p.waitForFunction(
     () => ProjectWar.state?.actors.filter((a) => a.bot).length === 2,
   );
@@ -107,7 +107,7 @@ try {
   assert.equal(await p.locator("#ready").isVisible(), false);
   await p.waitForFunction(() => !document.querySelector("#sortie").disabled);
   await p.click("#sortie");
-  await p.click("#confirmDeployment");
+  await p.waitForFunction(()=>ProjectWar.state?.match.phase==="active",null,{timeout:25000});
   await p.waitForFunction(
     () =>
       ProjectWar.state?.actors.find((a) => a.id === ProjectWar.playerId)?.hp >

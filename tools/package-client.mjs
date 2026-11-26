@@ -8,6 +8,7 @@ const mime = {
   ".webp": "image/webp",
   ".jpg": "image/jpeg",
   ".ogg": "audio/ogg",
+  ".wav": "audio/wav",
   ".mp3": "audio/mpeg",
 };
 function collect(dir) {
@@ -40,6 +41,7 @@ for (const file of fs.readdirSync(publicDir).filter((f) => f.endsWith(".js"))) {
 }
 const safeJson = (value) => JSON.stringify(value).replaceAll("<", "\\u003c");
 const pack = {
+  version:JSON.parse(fs.readFileSync(path.join(root,"package.json"),"utf8")).version,
   config: JSON.parse(fs.readFileSync(path.join(publicDir,'config.json'),'utf8')),
   data: JSON.parse(
     fs.readFileSync(path.join(publicDir, "assets/rgm79.json"), "utf8"),
@@ -47,6 +49,7 @@ const pack = {
   assets,
 };
 let html = fs.readFileSync(path.join(publicDir, "index.html"), "utf8");
+html=html.replace(/<title>.*?<\/title>/,`<title>ProjectWar ${pack.version}</title>`);
 html = html.replace(
   /<link rel="stylesheet" href="\/style.css"\s*\/>/,
   "<style>" +

@@ -35,18 +35,18 @@ export function drawMotionFeedback(ctx, a, time, origin, ended) {
   ctx.save();
   if (a.boosting) {
     // Deterministic, soft edge streaks; strongest during ignition.
-    const strength = .05 + .09 * Math.exp(-(a.boostAge || 0) * 4);
-    ctx.lineWidth = 1.2;
-    for (let i = 0; i < 28; i++) {
+    const strength = .15 + .15 * Math.exp(-(a.boostAge || 0) * 4);
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 40; i++) {
       const angle = i * 2.39996323;
       const phase = (time * 1.5 + i * .61803399) % 1;
       const dx = Math.cos(angle), dy = Math.sin(angle);
       const edge = Math.min(1040 / Math.max(.01, Math.abs(dx)), 630 / Math.max(.01, Math.abs(dy)));
-      const r = edge * (.72 + phase * .3);
+      const r = edge * (.64 + phase * .35);
       ctx.strokeStyle = `rgba(195,233,249,${strength * Math.sin(phase * Math.PI)})`;
       ctx.beginPath();
       ctx.moveTo(origin.x + dx * r, origin.y + dy * r);
-      ctx.lineTo(origin.x + dx * (r + 45 + phase * 65), origin.y + dy * (r + 45 + phase * 65));
+      ctx.lineTo(origin.x + dx * (r + 65 + phase * 90), origin.y + dy * (r + 65 + phase * 90));
       ctx.stroke();
     }
   }

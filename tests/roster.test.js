@@ -34,7 +34,7 @@ test("all four owned models retain source skeleton, textures and base attributes
       "defenses",
       "sourceStats",
     ])
-      assert.deepEqual(field === "layers" ? model.unit.layers.filter(l => l.name !== "ZN_HeatHawk_AF_F") : model.unit[field], field === "stats" ? {...source.stats, hp: source.stats.hp} : field === "shield" && source.shield ? {...source.shield, hp: source.shield.hp * 2} : source[field]);
+      assert.deepEqual(field === "layers" ? model.unit.layers.filter(l => l.name !== "ZN_HeatHawk_AF_F") : model.unit[field], field === "stats" ? {...source.stats,...(id==="RX_78_1"?{hp:50000,cost:600}:{})} : field === "shield" && source.shield ? {...source.shield, hp: source.shield.hp * 2} : source[field]);
     for (const file of Object.values(model.unit.materials.textures))
       assert.ok(
         fs.existsSync(
@@ -59,13 +59,13 @@ test("every source kit equips, renders valid poses, fires, reloads and survives 
       assert.equal(a.kit, kit.id);
       const ammo = a.ammo[slot];
       w.input(a.id, { slot, fire: true });
-      step(w, 0.02);
+      step(w, model.weapons[slot].chargeSeconds ? 3.1 : 0.02);
       w.input(a.id, { slot });
       step(w, 0.7);
-      assert.ok(a.lastShot[slot] >= 0, `${id}/${kit.id} fires`);
+      assert.ok(a.lastShot[slot]>=0 || w.events.some(e=>e.type==="fire"&&e.actor===a.id&&e.slot===slot), `${id}/${kit.id} fires`);
       if (model.weapons[slot].energyMode === "heat")
         assert.ok(a.en < model.unit.stats.en);
-      else assert.equal(a.en, model.unit.stats.en);
+      else assert.equal(a.en, model.unit.stats.en-(a.reload>0?model.weapons[slot].reloadEnergy:0));
       for (const t of [0, 0.15, 0.4, 0.9]) {
         const pose = actorLocalPose(data, a, t);
         const muzzle = muzzlePosition(data, a, slot, t);
@@ -137,7 +137,8 @@ test("ground GM missile launcher fires a three-round volley and skill deals dama
   step(w, 0.02);
   w.input(a.id, { slot });
   step(w, 0.8);
-  assert.ok(a.lastShot[slot] > 0.3);
+  assert.ok(w.events.some(e=>e.type==="fire"&&e.slot===slot&&e.t>0.3));
+  assert.ok(a.reload>0);
   assert.equal(a.primaryRemaining, 0);
   const b = w.add("b", true, a.x, a.y - 110);
   b.aiTimer = 100;

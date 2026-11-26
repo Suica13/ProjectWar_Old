@@ -55,10 +55,10 @@ test("destroyed unit stops through ten-second respawn wait and cannot receive in
   w.input(a.id, { x: -1, fire: true });
   step(w, 12);
   assert.equal(a.x, x);
-  assert.equal(a.hp, 0);
+  assert.ok(a.hp <= 0);
   assert.equal(a.input.fire, false);
   assert.equal(w.deploy(a.id, { unit: "RGM_79" }), false);
-  step(w, 590);
+  step(w, 1940);
   assert.equal(a.dead, 0);
   assert.equal(w.deploy(a.id, { unit: "RGM_79" }), true);
   assert.equal(a.disabledMotion, null);

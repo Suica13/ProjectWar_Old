@@ -104,7 +104,7 @@ test("charging grants 500 flat DP resistance only, and interruption also exhaust
  const plain=w.add('plain',false,100,200);w.damage(plain,b,weapon,0);
  assert.equal(plain.dp,885);assert.equal(hp-a.hp,data.unit.stats.hp-plain.hp);
  w.damage(a,b,{...weapon,nativePayload:{DpDamage:3000}},0);
- assert.equal(a.stun,'down');assert.equal(a.attack,null);assert.equal(a.heat,100);assert.equal(a.overheated,true);
+ assert.equal(a.stun,'down');assert.equal(a.attack,null);assert.equal(a.heat,115);assert.equal(a.overheated,true);
 });
 test("one-second tackle stops after one body contact",()=>{
  const w=new World(data,false),a=w.add('a',false,500,1600),b=w.add('b',false,600,1600);a.angle=0;b.team=1;b.hp=100000;

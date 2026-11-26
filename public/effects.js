@@ -1,5 +1,5 @@
 import { unitData } from "./catalog.js";
-import { muzzlePosition } from "./skeleton.js";
+import { muzzlePosition, OverheatSmoke } from "./skeleton.js";
 import { TUNING } from "./simulation.js";
 import { assetUrl } from "./assets.js";
 
@@ -132,6 +132,7 @@ export function drawProjectile(ctx, data, images, p, elapsed = 0) {
   }
   ctx.scale(TUNING.scale * config.scale, TUNING.scale * config.scale);
   ctx.imageSmoothingEnabled = false;
+  ctx.globalAlpha *= config.alpha ?? 1;
   ctx.drawImage(img, -img.width / 2, -img.height / 2);
   ctx.restore();
 }
@@ -143,6 +144,7 @@ export class CombatEffects {
     this.events = new Map();
     this.seen = new Map();
     this.drawn = 0;
+    this.smoke = new OverheatSmoke();
   }
   ingest(events, time, listener, enabled) {
     for (const e of events)
@@ -181,6 +183,8 @@ export class CombatEffects {
           )
         )
           this.audio.play(this.data.audio[e.type], e, listener);
+        if (enabled && time - e.t < 0.2 && ["chargeStart","chargeReady","missileLockReady"].includes(e.type) && (e.type!=="missileLockReady"||e.actor===listener?.id))
+          this.audio.play(this.data.audio[e.type],e,listener);
         if (enabled && time - e.t < 0.2 && e.type === "landing")
           this.audio.play(this.data.audio.landing, e, listener);
         if (enabled && time - e.t < 0.2 && e.type === "boostStart")
@@ -193,10 +197,12 @@ export class CombatEffects {
       if (time - e.t > 5) this.events.delete(id);
   }
   draw(ctx, actors, time, listener, enabled) {
+    this.smoke.update(this.data,actors,time);
+    this.smoke.draw(ctx,time);
     this.drawn = 0;
     for (const e of this.events.values()) {
       const ids = eventEffects(this.data, e),
-        delay = e.type === "destroy" ? this.data.presentation.deathDelay : 0,
+        delay = e.type === "destroy" && !e.immediate ? this.data.presentation.deathDelay : 0,
         age = time - e.t - delay;
       if (age < 0) continue;
       if (!e.soundPlayed) {
@@ -229,7 +235,7 @@ export class CombatEffects {
           ammo[2] = e.barrel;
           point = muzzlePosition(
             this.data,
-            { ...actor, ammo, secondaryBarrel: e.barrel },
+            { ...actor, ammo, secondaryBarrel: e.barrel, primaryBarrel:e.primaryBarrel },
             e.slot,
             actor.renderTime ?? time,
           );
@@ -252,10 +258,18 @@ export class CombatEffects {
       }
     }
     for (const a of actors) {
+      const model=unitData(this.data,a),weapon=model.weapons[a.slot];
+      if(a.charging&&a.hp>0&&!a.stun&&weapon.chargeEffect){
+        const point=muzzlePosition(this.data,a,a.slot,a.renderTime??time);
+        const full=a.chargeElapsed>=weapon.chargeSeconds&&weapon.chargeFullEffect;
+        const effect=full?weapon.chargeFullEffect:weapon.chargeEffect;
+        const age=full?Math.max(0,time-(a.chargeFullAt??time))%effectDuration(this.data.effects[effect]):Math.min(2.999,(a.chargeElapsed||0)/weapon.chargeSeconds*3);
+        drawEffect(ctx,this.data,this.images,effect,point.x,point.y-(a.elevation||0),age,a.angle);
+      }
       const low = this.data.presentation.lowHp;
       const deadAge = time - a.clipStart;
       const effect =
-        a.hp <= 0 && deadAge < this.data.presentation.deathDelay
+        a.hp <= 0 && !a.exploded && deadAge < this.data.presentation.deathDelay
           ? this.data.presentation.deathElectricEffect
           : a.hp > 0 &&
               a.hp < unitData(this.data, a).unit.stats.hp * low.threshold

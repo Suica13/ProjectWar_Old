@@ -267,6 +267,7 @@ export function originalPose(data, a, time) {
   const locomotion = data.animations[key] || data.animations.Common_Idle;
   const restingPose = sample(locomotion, elapsed % locomotion.duration);
   let shotAge = null;
+
   const shotHold =
     a.slot > 0 && !/MG|Vulcan/i.test(data.weapons[a.slot]?.id || "") ? 2 : 0.2;
   if (!a.preview && a.attack?.slot === 0) {
@@ -283,6 +284,8 @@ export function originalPose(data, a, time) {
       elapsed = Math.min(age, 0.24) * 1.25;
     }
     once = true;
+  } else if(a.charging && a.chargeSlot===a.slot && a.hp>0 && !a.stun && !a.guarding){
+    key=data.weapons[a.slot].clip;elapsed=.3;once=true;
   } else if (
     !a.preview &&
     !a.guarding &&
@@ -466,7 +469,8 @@ export function blendPose(from, to, weight) {
 }
 export function muzzlePosition(data, a, slot, time, scale = 2.6) {
   data = unitData(data, a);
-  const m = data.weapons[slot].muzzle,
+  const rawMuzzle = data.weapons[slot].muzzle,
+    m = rawMuzzle.mounts?.[(a.primaryBarrel||0)%rawMuzzle.mounts.length] || rawMuzzle,
     pose = actorLocalPose(data, a, time);
   if (m.layer) {
     const l = data.unit.layers.find((l) => l.name === m.layer),
@@ -492,12 +496,12 @@ export function visible(layer, a, data) {
   const vars = {
     kit: a.kit || "beam_spray",
     heldWeapon:
-      data?.weapons[a.slot === 0 ? 0 : data.kitSlots?.[a.kit] || 1]?.id,
+      data?.weapons[a.slot ?? data.kitSlots?.[a.kit] ?? 1]?.id,
     weaponDisplayIndex:
       a.slot === 0
         ? a.unitId === "MS_06F" && a.attack?.slot === 0 && !a.attack.skill
-          ? a.attack.comboIndex === 1 ? 12 : 11
-          : 1
+          ? 11
+          : (data?.weapons[0]?.displayIndex ?? 1)
         : 0,
     shieldVisible: a.shield > 0,
     visorClosed: false,
@@ -547,7 +551,7 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6) {
         (data.unit.layers.find((l) => l.name === "Body")?.order ?? 5)
     ) {
       thrustDrawn = true;
-      if (a.boosting && !a.overheated && a.hp > 0) drawThrusters(ctx, data, pose, a, time);
+      if (a.boosting && (!a.overheated || a.attack?.skill) && a.hp > 0) drawThrusters(ctx, data, pose, a, time);
     }
     if (!visible(layer, a, data)) continue;
     const img = images[layer.texture],
@@ -572,7 +576,6 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6) {
     ctx.restore();
   }
 
-  if (a.overheated && a.hp > 0) drawOverheatSmoke(ctx, data, pose, a, time);
   ctx.restore();
 }
 
@@ -611,24 +614,46 @@ function drawThrusters(ctx, data, pose, a, time) {
   ctx.restore();
 }
 
-function drawOverheatSmoke(ctx, data, pose, a, time) {
-  // Same animated Body mount and twin nozzle positions as the propulsion jets.
-  const mount = transform(data.unit, {bone:"Body"}, a.angle, pose);
-  ctx.save();
-  ctx.translate(mount.x,mount.y);
-  ctx.rotate(mount.rotation-Math.PI/2);
-  ctx.globalCompositeOperation="source-over";
-  for (const side of [-5,5]) for (let i=0;i<7;i++) {
-    const phase=((time*.85+i/7+(side>0?.07:0))%1+1)%1;
-    const x=-7-phase*32, y=side+Math.sin(i*2.4+phase*3)*phase*5;
-    const radius=2.5+phase*9;
-    const opacity=Math.sin(phase*Math.PI)*.32;
-    const puff=ctx.createRadialGradient(x,y,0,x,y,radius);
-    puff.addColorStop(0,`rgba(125,132,140,${opacity})`);
-    puff.addColorStop(.5,`rgba(156,162,168,${opacity*.7})`);
-    puff.addColorStop(1,"rgba(156,162,168,0)");
-    ctx.fillStyle=puff;
-    ctx.fillRect(x-radius,y-radius,radius*2,radius*2);
+export class OverheatSmoke {
+  constructor(){this.clear();}
+  clear(){this.particles=[];this.emitters=new Map();this.time=null;this.sequence=0;}
+  update(data,actors,time){
+    if(this.time!==null&&(time<this.time||time-this.time>2))this.clear();
+    this.time=time;
+    this.particles=this.particles.filter(p=>time-p.birth<p.life);
+    const active=new Set();
+    for(const a of actors){
+      if(!a.overheated||a.attack?.skill||a.hp<=0)continue;
+      active.add(a.id);
+      if(time<(this.emitters.get(a.id)??-Infinity))continue;
+      this.emitters.set(a.id,time+.07);
+      const model=unitData(data,a),pose=actorLocalPose(model,a,a.renderTime??time);
+      const mount=transform(model.unit,{bone:"Body"},a.angle,pose);
+      const angle=mount.rotation-Math.PI/2,c=Math.cos(angle),s=Math.sin(angle),scale=2.6;
+      for(const side of [-5,5]){
+        const n=this.sequence++,spread=Math.sin(n*2.399)*.35,speed=48+Math.sin(n*1.7)*8;
+        this.particles.push({
+          x:a.x+(mount.x-7*c-side*s)*scale,
+          y:a.y-(a.elevation||0)+(mount.y-7*s+side*c)*scale,
+          vx:-Math.cos(angle+spread)*speed,vy:-Math.sin(angle+spread)*speed,
+          birth:time,life:.75,radius:4+Math.sin(n*1.3)*.7,
+        });
+      }
+    }
+    for(const id of this.emitters.keys())if(!active.has(id))this.emitters.delete(id);
   }
-  ctx.restore();
+  draw(ctx,time){
+    ctx.save();ctx.globalCompositeOperation="source-over";
+    for(const p of this.particles){
+      const age=Math.max(0,time-p.birth),phase=age/p.life;
+      const x=p.x+p.vx*age,y=p.y+p.vy*age,r=p.radius+phase*8;
+      const opacity=Math.min(1,phase*12)*(1-phase)*.48;
+      const puff=ctx.createRadialGradient(x-r*.25,y-r*.3,r*.1,x,y,r);
+      puff.addColorStop(0,`rgba(205,210,214,${opacity})`);
+      puff.addColorStop(.65,`rgba(150,158,166,${opacity*.85})`);
+      puff.addColorStop(1,"rgba(130,140,150,0)");
+      ctx.fillStyle=puff;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+    }
+    ctx.restore();
+  }
 }

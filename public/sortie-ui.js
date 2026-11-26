@@ -1,4 +1,5 @@
-import { UNIT_IDS, unitData, normalizeFormation } from "./catalog.js";
+import {drawMapMarker} from "./map-markers.js";
+import { costLabel, UNIT_IDS, unitData, normalizeFormation, formationLoadouts } from "./catalog.js";
 import { assetUrl } from "./assets.js";
 
 export class SortieUI {
@@ -35,17 +36,25 @@ export class SortieUI {
       #deploymentMap{height:820px;background:radial-gradient(ellipse,#203d49,#081820);border:1px solid #3c6270;box-shadow:inset 0 0 45px #0008}
       #sortieCards{padding:4px 10px 4px 0;scrollbar-color:#527e88 #10232e}
       #sortieCards button{min-height:122px;flex-shrink:0;border:1px solid #436170;border-left:4px solid #436170;background:linear-gradient(100deg,#233f4c,#102431);transition:background .15s,border-color .15s;box-shadow:0 3px 9px #0004}
-      #sortieCards button:hover{background:#294b59;border-color:#92cbd4}
+      #sortieCards button:disabled{opacity:.4;cursor:not-allowed}
+      #sortieCards button:not(:disabled):hover{background:#294b59;border-color:#92cbd4}
       #sortieCards button.selected{border-color:#7de9df;background:linear-gradient(100deg,#286575,#173944);box-shadow:inset 0 0 20px #63d6d512,0 0 12px #55cfc522}
       #sortieCards img{background:radial-gradient(ellipse,#4f788977,#10202a88);border:1px solid #617f8c66}
       #sortieCards small{color:#adcbd6;font-size:16px;line-height:1.6}
       #confirmDeployment{margin:18px 0 0 auto;width:510px;background:linear-gradient(110deg,#26798a,#194754);border:1px solid #80dcdf;letter-spacing:6px;box-shadow:0 4px 16px #0008;color:#edffff}
-      #confirmDeployment:hover{background:#328b9a}
+      #confirmDeployment:not(:disabled):hover{background:#328b9a}
+      #confirmDeployment:disabled{opacity:.4;cursor:default}
+      #confirmDeployment.opening:disabled{opacity:1}
+      #battleFade{position:absolute;inset:0;background:#000;z-index:19;pointer-events:none}
+      #battleStartCutin{position:absolute;inset:40% 0 auto;z-index:21;text-align:center;font-size:78px;letter-spacing:16px;padding:30px;color:#e1faff;border-block:2px solid #7bddef;background:linear-gradient(90deg,transparent,#154563dd,transparent);pointer-events:none}
+      #selectionCountdown{position:absolute;top:26px;left:50%;transform:translateX(-50%);z-index:26;font-size:26px;color:#fff;pointer-events:none}
+      #battleFade[hidden],#battleStartCutin[hidden],#selectionCountdown[hidden]{display:none}
       #resultCutin{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;pointer-events:none;background:#020a1255}
       #resultCutin[hidden],#killToast[hidden],#returnLobby[hidden]{display:none}
       #resultCutin strong{width:100%;padding:36px;text-align:center;font-size:90px;letter-spacing:24px;color:#d6faff;border-block:2px solid #79d7ee;background:linear-gradient(90deg,transparent,#173d58ee 25%,#173d58ee 75%,transparent);text-shadow:0 0 28px #66dfff;animation:resultReveal .65s ease-out both}
       #resultCutin[data-result="loss"] strong{color:#ffc7cd;border-color:#de7584;text-shadow:0 0 28px #ed5c76;background:linear-gradient(90deg,transparent,#542333ee 25%,#542333ee 75%,transparent)}
       @keyframes resultReveal{from{opacity:0;transform:scaleX(1.12)}to{opacity:1;transform:scaleX(1)}}
+      #resultsOverlay{z-index:22;overflow:auto}
       #resultsOverlay h1{margin:18px;font-size:38px} #resultsOverlay table{margin:20px auto;font-size:20px} #resultsOverlay td,#resultsOverlay th{padding:12px 16px}
       #resultTeams{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:20px 5%}
       .result-team{position:relative;isolation:isolate;padding:18px 20px;border:1px solid #587b8d;background:#102330;overflow:hidden;display:flex;justify-content:space-between;font-size:24px;color:white}
@@ -62,8 +71,8 @@ export class SortieUI {
       `
       <section id="sortieOverlay" hidden><h2>选择出击地点</h2><div class="sortie-layout"><canvas id="deploymentMap" width="1100" height="820"></canvas><div id="sortieCards"></div></div><button id="confirmDeployment">确认出击</button></section>
       <button id="redeploy" hidden>打开重新出击面板</button><div id="killFeed"></div>
-      <div id="resultCutin" hidden><strong></strong></div><div id="killToast" hidden></div>
-      <section id="resultsOverlay" hidden><h1>战斗结束</h1><div id="resultTeams"></div><table><thead><tr><th>队伍</th><th>玩家</th><th>击杀</th><th>死亡</th><th>伤害</th><th>得分</th></tr></thead><tbody></tbody></table><p id="returnCountdown"></p><button id="returnLobby" hidden>返回大厅</button></section>`,
+      <div id="battleFade" hidden></div><div id="battleStartCutin" hidden>BATTLE START</div><div id="selectionCountdown" hidden></div><div id="resultCutin" hidden><strong></strong></div><div id="killToast" hidden></div>
+      <section id="resultsOverlay" hidden><h1>战斗结束</h1><div id="resultTeams"></div><table><thead><tr><th>队伍</th><th>玩家</th><th>击杀</th><th>死亡</th><th>伤害</th><th>得分</th></tr></thead><tbody></tbody></table><p id="returnCountdown"></p><button id="returnLobby" hidden>返回房间</button></section>`,
     );
     this.cutin = document.getElementById("resultCutin");
     document.getElementById("returnLobby").onclick = () =>
@@ -73,9 +82,9 @@ export class SortieUI {
     this.button = document.getElementById("redeploy");
     this.button.onclick = () => this.open();
     document.getElementById("confirmDeployment").onclick = () => {
-      if (!this.me || this.me.dead > 0) return;
+      if (!this.me || this.me.dead > 0 || this.phase === "selection" || !this.available().length) return;
       deploy(
-        { unit: this.selected, kit: this.kit(this.selected) },
+        { unit: this.selected, kit: this.kit(this.selected),formationSlot:this.selectedIndex },
         this.spawnId,
       );
     };
@@ -86,11 +95,17 @@ export class SortieUI {
       const marker = this.markers?.find(
         (p) => Math.hypot(p.px - x, p.py - y) < 30 && p.owner === this.me.team,
       );
-      if (marker) this.spawnId = marker.id;
+      if (marker) {
+        this.spawnId = marker.id;this.syncChoice();
+        if(this.phase==="selection")this.deploy({unit:this.selected,kit:this.kit(this.selected),formationSlot:this.selectedIndex},this.spawnId);
+      }
     };
   }
-  kit(id) {
-    const locked = this.me?.deploymentRoster?.find(c => c.unit === id);
+  available(){return (this.me?.deploymentRoster??formationLoadouts(this.data,this.base.profile)).map((c,formationSlot)=>({...c,formationSlot})).filter(c=>(this.me?.unitReadyAt?.[c.formationSlot]||0)<=(this.time||0));}
+  syncChoice(){if(this.phase!=="selection")this.actions.selectDeployment?.({unit:this.selected,kit:this.kit(this.selected),formationSlot:this.selectedIndex},this.spawnId);}
+  kit(id, index = this.selectedIndex) {
+    const roster = this.me?.deploymentRoster || formationLoadouts(this.data,this.base.profile);
+    const locked = roster[index]?.unit === id ? roster[index] : roster.find(c => c.unit === id);
     if (locked) return locked.kit;
     return id === this.base.profile.unit
       ? this.base.profile.kit
@@ -104,26 +119,35 @@ export class SortieUI {
     const cards = document.getElementById("sortieCards");
     cards.replaceChildren();
     const units = this.me?.deploymentRoster?.map(c => c.unit) || normalizeFormation(this.base.profile.formation, this.base.profile.unit);
+    const ready=this.available();
+    if(!ready.some(c=>c.formationSlot===this.selectedIndex)&&ready.length){this.selectedIndex=ready[0].formationSlot;this.selected=ready[0].unit;}
     if (!units.includes(this.selected)) this.selected = units[0];
-    for (const id of units) {
+    if (units[this.selectedIndex] !== this.selected) this.selectedIndex = units.indexOf(this.selected);
+    if(this.phase==="selection")this.deploy({unit:this.selected,kit:this.kit(this.selected),formationSlot:this.selectedIndex},this.spawnId);
+    this.syncChoice();
+    for (const [index,id] of units.entries()) {
       const model = unitData(this.data, id),
         u = model.unit,
         card = document.createElement("button");
       card.dataset.unit = id;
-      card.classList.toggle("selected", id === this.selected);
+      card.dataset.formationSlot = index;
+      card.classList.toggle("selected", index === this.selectedIndex);
       const icon = document.createElement("img");
       icon.src = assetUrl(
         `units/${id}/${u.materials.textures[u.materials.icon]}`,
       );
       const text = document.createElement("span");
-      text.textContent = u.name;
+      text.textContent = `${u.name}  ${costLabel(this.data,id,this.kit(id,index))}`;
       const detail = document.createElement("small");
-      detail.textContent = `COST ${u.stats.cost} · ${{ raid: "突击", general: "泛用", support: "支援", normal: "一般" }[u.combatRole]} · ${u.weaponKits.find((k) => k.id === this.kit(id))?.name || this.kit(id)}`;
-      text.append(detail);
+      detail.textContent = `${{ raid: "突击", general: "泛用", support: "支援", normal: "一般" }[u.combatRole]} · ${u.weaponKits.find((k) => k.id === this.kit(id,index))?.name || this.kit(id,index)}`;
+      const cooldown=document.createElement("small");cooldown.className="unit-ready-countdown";
+      text.append(detail,cooldown);
       card.append(icon, text);
       cards.append(card);
       card.onclick = () => {
         this.selected = id;
+        this.selectedIndex = index;this.syncChoice();
+        if(this.phase==="selection")this.deploy({unit:id,kit:this.kit(id,index),formationSlot:index},this.spawnId);
         for (const c of cards.children)
           c.classList.toggle("selected", c === card);
       };
@@ -136,16 +160,36 @@ export class SortieUI {
       this.cutin.hidden =
         true;
     document.getElementById("killToast").hidden = true;
+    for(const id of ["battleFade","battleStartCutin","selectionCountdown"])document.getElementById(id).hidden=true;
     this.killSeen.clear();
     this.killToastUntil = 0;
     document.getElementById("killFeed").replaceChildren();
   }
   update(state, me) {
     this.me = me;
+    this.phase=state.match.phase;this.time=state.time;
+    const intro=state.match.introElapsed||0,selection=this.phase==="selection",preparing=!!this.phase&&this.phase!=="active";
+    const fade=document.getElementById("battleFade"),start=document.getElementById("battleStartCutin"),count=document.getElementById("selectionCountdown");
+    count.hidden=true;
+    const confirm=document.getElementById("confirmDeployment");
+    const choices=this.available(),available=choices.length>0;
+    if(me.hp<=0&&!choices.some(c=>c.formationSlot===this.selectedIndex)&&available){this.selectedIndex=choices[0].formationSlot;this.selected=choices[0].unit;this.syncChoice();}
+    for(const card of document.querySelectorAll("#sortieCards button")){
+      const index=Number(card.dataset.formationSlot),left=Math.max(0,(me.unitReadyAt?.[index]||0)-state.time);
+      card.disabled=left>0;card.classList.toggle("selected",index===this.selectedIndex);
+      card.querySelector(".unit-ready-countdown").textContent=left>0?`\u6574\u5907\u4e2d ${Math.ceil(left)}S`:"";
+    }
+    if(!selection&&me.hp<=0&&me.dead<=0&&available&&this.readyDeath!==me.clipStart){this.readyDeath=me.clipStart;this.syncChoice();}
+    confirm.disabled=selection||!available||me.dead>0;confirm.classList.toggle("opening",selection&&available);
+    confirm.textContent=selection?`\u5f00\u59cb\u524d${Math.max(0,Math.ceil(10-intro))}\u79d2`:`\u786e\u8ba4\u51fa\u51fb${available&&me.hp<=0&&me.dead<=0?"-"+Math.ceil(me.deployRemaining??30):""}`;
+    start.hidden=this.phase!=="start";start.style.opacity=String(Math.max(0,Math.min(1,(intro-14)/.5,(16.5-intro)/.5)));
     const ended = state.match.ended;
     const elapsed = state.match.endElapsed || 0;
-    this.results.hidden = !ended || elapsed < 3;
-    this.cutin.hidden = !ended || elapsed >= 3;
+    fade.hidden=!ended&&(!preparing||intro>=13);
+    fade.style.zIndex=selection?"17":"19";
+    fade.style.opacity=String(ended?Math.min(1,elapsed/3):intro<11?1:Math.max(0,1-(intro-11)/2));
+    this.results.hidden = !ended || elapsed < 5;
+    this.cutin.hidden = !ended || elapsed >= 5;
     const winner =
       state.match.gauge[0] === state.match.gauge[1]
         ? null
@@ -162,7 +206,7 @@ export class SortieUI {
       winner == null ? "draw" : winner === me.team ? "win" : "loss";
     this.cutin.querySelector("strong").textContent = verdict;
     document.getElementById("returnLobby").hidden =
-      !ended || elapsed < 3 || !this.actions.isHost?.();
+      !ended || elapsed < 5 || !this.actions.isHost?.();
     if (ended) {
       this.panel.hidden = this.button.hidden = true;
       this.results.querySelector("h1").textContent = verdict;
@@ -174,9 +218,9 @@ export class SortieUI {
           label = document.createElement("span"),
           value = document.createElement("b");
         row.className = "result-team";
-        fill.style.width = `${Math.max(0, Math.min(100, state.match.gauge[team] / 50))}%`;
+        fill.style.width = `${Math.max(0, Math.min(100, state.match.gauge[team] / (state.match.maxGauge?.[team]??5000)*100))}%`;
         label.textContent = `${team ? "B" : "A"}  ${winner == null ? "\u5e73\u5c40" : winner === team ? "\u80dc\u5229" : "\u5931\u8d25"}`;
-        value.textContent = `${state.match.gauge[team]} / 5000`;
+        value.textContent = `${state.match.gauge[team]} / ${state.match.maxGauge?.[team]??5000}`;
         row.append(fill, label, value);
         teams.append(row);
       }
@@ -204,6 +248,9 @@ export class SortieUI {
       }
       document.getElementById("returnCountdown").textContent =
         `${Math.ceil(state.match.returnRemaining ?? 30)} 秒后返回房间`;
+    } else if(preparing){
+      this.button.hidden=true;
+      if(selection){if(this.panel.hidden)this.open();}else this.panel.hidden=true;
     } else {
       if (me.hp > 0) this.panel.hidden = true;
       this.button.hidden = me.hp > 0 || me.dead > 0 || !this.panel.hidden;
@@ -263,10 +310,10 @@ export class SortieUI {
         ...map.spawns.map((p, i) => ({
           ...p,
           id: i === me.team ? "base" : `enemy-base`,
-          owner: i,
+          owner: i,base:true,number:i+1,
           name: i === me.team ? "基地" : "敌方基地",
         })),
-        ...(state.points || []),
+        ...(state.points || []).map((p,i)=>({...p,number:i+1})),
       ].map((p) => ({ ...p, px: ox + p.x * scale, py: oy + p.y * scale }));
       if (
         !this.markers.some((p) => p.id === this.spawnId && p.owner === me.team)
@@ -279,18 +326,7 @@ export class SortieUI {
             : p.owner === me.team
               ? "#51cfff"
               : "#ff6a79";
-        ctx.beginPath();
-        ctx.arc(p.px, p.py, 17, 0, Math.PI * 2);
-        ctx.fill();
-        if (p.id === this.spawnId) {
-          ctx.strokeStyle = "#fff";
-          ctx.lineWidth = 4;
-          ctx.stroke();
-        }
-        ctx.fillStyle = "#fff";
-        ctx.font = "20px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(p.name, p.px, p.py - 25);
+        drawMapMarker(ctx,p.px,p.py,17,p.base,p.number,ctx.fillStyle,p.id===this.spawnId);
       }
     }
   }

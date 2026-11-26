@@ -9,7 +9,7 @@ const data = JSON.parse(
 const step = (w, n) => {
   for (let i = 0; i < n; i++) w.step(1 / 60);
 };
-test("time and strength endings freeze combat, present for three seconds and authorize only host return", () => {
+test("time and strength endings freeze combat, present for five seconds and authorize only host return", () => {
   for (const reason of ["time", "strength", "draw"]) {
     const w = new World(data, false);
     const a = w.add("a");
@@ -23,7 +23,7 @@ test("time and strength endings freeze combat, present for three seconds and aut
     assert.equal(w.match.winner, reason === "draw" ? null : 0);
     const time = w.time,
       hp = a.hp;
-    step(w, 179);
+    step(w, 299);
     assert.equal(w.requestReturn(true), false);
     step(w, 2);
     assert.equal(w.requestReturn(false), false);
@@ -76,7 +76,7 @@ test("guard retains 65 percent walking speed without slowing boost", () => {
     movementVelocity(data.unit, { ...actor, boosting: true }, input).x,
   );
 });
-test("kills award 250 points once and play the personal Duel cue once per event", () => {
+test("kills award 325 points once and play the personal Duel cue once per event", () => {
   const w = new World(data, false),
     a = w.add("a"),
     b = w.add("b");
@@ -85,7 +85,7 @@ test("kills award 250 points once and play the personal Duel cue once per event"
   w.damage(b, a, data.weapons[1], 0);
   w.damage(b, a, data.weapons[1], 0);
   assert.equal(a.kills, 1);
-  assert.equal(a.score, 250);
+  assert.equal(a.score, 325);
   const events = w.events.filter((e) => e.type === "kill");
   assert.equal(events.length, 1);
   const played = [],

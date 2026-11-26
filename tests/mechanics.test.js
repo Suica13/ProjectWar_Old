@@ -25,11 +25,11 @@ test("boost has one start per press, full overheat recovery and no held-key rest
   w.input("a", { x: 1, boost: true });
   step(w, 0.4);
   assert.equal(w.events.filter((e) => e.type === "boostStart").length, 1);
-  a.heat = 99.9;
+  a.heat = data.unit.boostCapacity-.1;
   step(w, 0.1);
   assert.equal(a.overheated, true);
   assert.equal(a.boosting, false);
-  step(w, 3.5);
+  step(w, 4.5);
   assert.equal(a.overheated, false);
   assert.equal(a.boosting, false);
   w.input("a", { x: -1 });

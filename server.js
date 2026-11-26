@@ -1,5 +1,6 @@
+import { randomBytes } from "node:crypto";
 import { teamSpawn } from "./public/battle-map.js";
-import { normalizeLoadout, normalizeFormation, formationLoadouts } from "./public/catalog.js";
+import { normalizeLoadout, normalizeFormation, formationLoadouts, normalizeInventory } from "./public/catalog.js";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -29,6 +30,8 @@ export const server = http.createServer((req, res) => {
 const wss = new WebSocketServer({ server, path: "/ws", maxPayload: 4096 });
 let serial = 0;
 const rooms = new Map();
+const sessions = new Map();
+const reconnectGrace = 60000;
 const send = (ws, msg) => {
   if (ws.readyState === WebSocket.OPEN && ws.bufferedAmount < 256000)
     ws.send(JSON.stringify(msg));
@@ -44,6 +47,7 @@ function lobby(room) {
         id: ws.id,
         name: ws.name,
         ready: ws.ready,
+        disconnected: ws.readyState !== WebSocket.OPEN,
         team: ws.team,
         loadout: ws.loadout,
       })),
@@ -75,9 +79,11 @@ function roomList(ws) {
 }
 function loadout(value) {
   const profile = { ...value, ...normalizeLoadout(data, value) };
-  return { ...normalizeLoadout(data, profile), formation: normalizeFormation(profile.formation, profile.unit), loadouts: Object.fromEntries(formationLoadouts(data, profile).map(c => [c.unit, c.kit])) };
+  return { ...normalizeLoadout(data, profile), inventory:normalizeInventory(profile.inventory), formation: normalizeFormation(profile.formation, profile.unit, normalizeInventory(profile.inventory)), formationKits: formationLoadouts(data,profile).map(c=>c.kit), loadouts: Object.fromEntries(formationLoadouts(data, profile).map(c => [c.unit, c.kit])) };
 }
 function leave(ws) {
+  clearTimeout(ws.expiry);
+  if(ws.readyState !== WebSocket.OPEN)sessions.delete(ws.token);
   const room = ws.room;
   if (!room) return;
   room.clients.delete(ws);
@@ -90,15 +96,35 @@ function leave(ws) {
   }
   for (const client of wss.clients) if (!client.room) roomList(client);
 }
-wss.on("connection", (ws) => {
-  if (wss.clients.size > 16) {
+wss.on("connection", (ws, req) => {
+  if (wss.clients.size > 64) {
     ws.close(1013, "Server full");
     return;
   }
-  ws.id = `pilot-${++serial}`;
-  ws.last = Date.now();
-  ws.ready = false;
-  send(ws, { type: "welcome", id: ws.id });
+  const token = new URL(req.url, "http://localhost").searchParams.get("resume");
+  const previous = token && sessions.get(token);
+  if (token && (!previous || (previous.disconnectedAt && Date.now()-previous.disconnectedAt >= reconnectGrace))) {
+    send(ws,{type:"resume_failed"});ws.close(1008,"Session expired");return;
+  }
+  ws.id = previous?.id || `pilot-${++serial}`;
+  ws.token = previous?.token || randomBytes(32).toString("hex");
+  ws.last = Date.now();ws.alive = true;
+  ws.ready = previous?.ready || false;
+  if (previous) {
+    clearTimeout(previous.expiry);
+    for (const key of ["name","team","loadout","room"]) ws[key] = previous[key];
+    if (ws.room) { ws.room.clients.delete(previous); ws.room.clients.add(ws); }
+    previous.room = null;
+    previous.terminate();
+  }
+  sessions.set(ws.token,ws);
+  send(ws, { type: "welcome", id: ws.id, token:ws.token, resumed:!!previous });
+  if (previous) {
+    if(ws.room) lobby(ws.room);
+    if(ws.room?.world) send(ws,ws.room.world.snapshot());
+    send(ws,{type:"resumed",playing:!!ws.room?.world});
+  }
+  ws.on("pong",()=>{ws.alive=true});
   let count = 0,
     windowStart = Date.now(),
     chatAt = 0;
@@ -122,7 +148,7 @@ wss.on("connection", (ws) => {
         m.type === "return_lobby" &&
         ws.room?.world?.requestReturn(ws.room.host === ws.id)
       ) {
-        returnRoom(ws.room, "lobby");
+        returnRoom(ws.room, "room");
       } else if (
         m.type === "add_bot" &&
         ws.room?.host === ws.id &&
@@ -131,8 +157,8 @@ wss.on("connection", (ws) => {
         const team = m.team === 0 ? 0 : 1;
         const members = [...ws.room.clients, ...ws.room.bots];
         if (
-          members.length < 10 &&
-          members.filter((p) => p.team === team).length < 5
+          members.length < 30 &&
+          members.filter((p) => p.team === team).length < 15
         ) {
           ws.room.bots.push(randomBot(data, ++serial, team));
           for (const c of ws.room.clients) c.ready = false;
@@ -146,6 +172,10 @@ wss.on("connection", (ws) => {
         ws.room.bots = ws.room.bots.filter((b) => b.id !== m.id);
         for (const c of ws.room.clients) c.ready = false;
         lobby(ws.room);
+      } else if(m.type === "join_team" && ws.room && !ws.room.world && [0,1].includes(m.team)) {
+        if([...ws.room.clients,...ws.room.bots].filter(p=>p.team===m.team).length<15){
+          ws.team=m.team;for(const c of ws.room.clients)c.ready=false;lobby(ws.room);
+        }
       } else if (m.type === "loadout" && ws.room && !ws.room.world) {
         ws.loadout = loadout(m.loadout);
         ws.ready = false;
@@ -160,7 +190,7 @@ wss.on("connection", (ws) => {
         }
         if (
           room?.world ||
-          (room?.clients.size || 0) + (room?.bots.length || 0) >= 10
+          (room?.clients.size || 0) + (room?.bots.length || 0) >= 30
         ) {
           send(ws, { type: "error", message: "Room in battle or full" });
           return;
@@ -196,7 +226,7 @@ wss.on("connection", (ws) => {
         !ws.room.world
       ) {
         const room = ws.room;
-        if (![...room.clients].every((c) => c.id === room.host || c.ready)) {
+        if (![...room.clients].every((c) => c.readyState === WebSocket.OPEN && (c.id === room.host || c.ready))) {
           send(ws, { type: "error", message: "All pilots must be ready" });
           return;
         }
@@ -225,7 +255,10 @@ wss.on("connection", (ws) => {
           world.deploy(a.id, bot.loadout);
         }
         lobby(room);
+        world.beginIntro();
         for (const c of room.clients) send(c, { type: "started" });
+      } else if(m.type === "select_deployment" && ws.room?.world){
+        ws.room.world.selectDeployment(ws.id,m.loadout,m.spawnId);
       } else if (m.type === "deploy" && ws.room?.world) {
         const ok = ws.room.world.deploy(ws.id, m.loadout, m.spawnId);
         send(ws, { type: "deployment", ok });
@@ -249,7 +282,13 @@ wss.on("connection", (ws) => {
     }
   });
   ws.on("error", () => {});
-  ws.on("close", () => leave(ws));
+  ws.on("close", () => {
+    if(sessions.get(ws.token)!==ws)return;
+    ws.disconnectedAt=Date.now();
+    ws.room?.world?.input(ws.id,{});
+    if(ws.room)lobby(ws.room);
+    ws.expiry=setTimeout(()=>leave(ws),reconnectGrace);ws.expiry.unref();
+  });
 });
 let lastTick = performance.now(),
   accumulator = 0;
@@ -257,8 +296,8 @@ const timer = setInterval(() => {
   const now = performance.now();
   accumulator += Math.min(0.25, (now - lastTick) / 1000);
   lastTick = now;
-  for (const ws of wss.clients)
-    if (Date.now() - ws.last > 500) ws.room?.world?.input(ws.id, {});
+  for (const ws of sessions.values())
+    if (ws.readyState !== WebSocket.OPEN || Date.now() - ws.last > 500) ws.room?.world?.input(ws.id, {});
   let advanced = false;
   while (accumulator >= 1 / 60) {
     for (const room of rooms.values()) room.world?.step(1 / 60);
@@ -279,7 +318,12 @@ const timer = setInterval(() => {
           if (ws.readyState === WebSocket.OPEN && ws.bufferedAmount === 0) ws.send(payload);
       }
 }, 1000 / 60);
+const heartbeat=setInterval(()=>{
+  for(const ws of wss.clients){if(!ws.alive){ws.terminate();continue;}ws.alive=false;ws.ping();}
+},10000);
 server.on("close", () => {
+  clearInterval(heartbeat);
+  for(const ws of sessions.values())clearTimeout(ws.expiry);
   clearInterval(timer);
   for (const ws of wss.clients) ws.terminate();
   wss.close();
@@ -297,5 +341,5 @@ if (
 )
   throw Error("cfg.json 的 port 必须是 1–65535 的整数");
 server.listen(port, host, () =>
-  console.log(`ProjectWar V0.1 — http://${host}:${server.address().port}`),
+  console.log(`ProjectWar ${version} — http://${host}:${server.address().port}`),
 );

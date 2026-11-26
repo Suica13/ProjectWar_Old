@@ -6,7 +6,7 @@ import {
   mapRayContact,
   nearestBuildingPoint,
 } from "./battle-map.js";
-import { unitData, kitSlot, normalizeLoadout, formationLoadouts } from "./catalog.js";
+import { loadoutCost,respawnSeconds,unitData, kitSlot, normalizeLoadout, formationLoadouts, mainSlots } from "./catalog.js";
 import { movementDirection, locomotionKey } from "./animation-state.js";
 import { botInput } from "./ai.js";
 // Real-time adaptations live here; imported source data remains unmodified.
@@ -55,10 +55,13 @@ export function cleanInput(v = {}) {
     secondary: v.secondary === true,
     skill: v.skill === true,
     slot: Number.isInteger(v.slot)
-      ? [0, 1, 3, 4].includes(v.slot)
+      ? [0, 1, 3, 4, 5, 6, 7, 8].includes(v.slot)
         ? v.slot
         : 1
       : 1,
+    aimX: Number.isFinite(v.aimX)?v.aimX:null,
+    aimY: Number.isFinite(v.aimY)?v.aimY:null,
+    aimZoom: clamp(Number(v.aimZoom)||.5,.4/.9,1.25),
     viewX: lockViewPan(v.viewX,v.viewY).x,
     viewY: lockViewPan(v.viewX,v.viewY).y,
     lock: typeof v.lock === "string" ? v.lock.slice(0, 40) : null,
@@ -229,6 +232,8 @@ export class World {
       guarding: false,
       overheated: false,
       dead: 0,
+      deathPending:false, exploded:false, explosionAt:null,
+      unitReadyAt:{},deploymentSlot:0,
       kills: 0,
       score: 0,
       spawnProtectedUntil: 0,
@@ -252,14 +257,25 @@ export class World {
     a.attack = null;
     a.boosting = a.moving = false;
   }
+  deployOptions(a){
+    return (a.deploymentRoster??[{unit:a.unitId,kit:a.kit}]).map((c,formationSlot)=>({...c,formationSlot})).filter(c=>(this.data.roster?.[c.unit]||c.unit===this.data.unit.id)&&(a.unitReadyAt?.[a.deploymentRoster?c.formationSlot:c.unit]||0)<=this.time);
+  }
+  selectDeployment(id,loadout,spawnId="base"){
+    const a=this.actors.get(id);if(!a||a.hp>0||this.match.ended)return false;
+    const chosen=this.deployOptions(a).find(c=>c.unit===loadout?.unit&&c.kit===loadout?.kit&&(loadout.formationSlot==null||c.formationSlot===loadout.formationSlot));if(!chosen)return false;
+    if(spawnId!=="base"&&!this.points.some(p=>p.id===spawnId&&p.owner===a.team))return false;
+    a.deploymentChoice={...chosen,spawnId};return true;
+  }
   deploy(id, loadout, spawnId = "base") {
     const a = this.actors.get(id);
-    if (!a || a.hp > 0 || a.dead > 0 || this.match.ended) return false;
+    if (!a || (a.hp > 0 && this.match.phase!=="selection") || a.dead > 0 || this.match.ended) return false;
+    if(this.match.phase&&this.match.phase!=="active"&&this.match.phase!=="selection")return false;
     if (a.deploymentRoster) {
-      const chosen = a.deploymentRoster.find(c => c.unit === loadout?.unit);
+      const chosen = this.deployOptions(a).find(c => c.unit === loadout?.unit && (!loadout.kit || c.kit === loadout.kit)&&(loadout.formationSlot==null||c.formationSlot===loadout.formationSlot));
       if (!chosen || (loadout.kit && loadout.kit !== chosen.kit)) return false;
       loadout = chosen;
     }
+    if(!a.deploymentRoster&&(a.unitReadyAt?.[loadout?.unit??a.unitId]||0)>this.time)return false;
     const point = this.points.find((p) => p.id === spawnId);
     if (spawnId !== "base" && (!point || point.owner !== a.team)) return false;
     const map = point
@@ -291,18 +307,21 @@ export class World {
       spawnY: spawn.y,
       awaitingSortie: false,
       spawnProtectedUntil: this.time + 3,
+      deployedAt:this.time,deployRemaining:null,deploymentChoice:null,
     });
     return true;
   }
   equip(a, value) {
     const deploymentRoster = a.deploymentRoster || (Array.isArray(value?.formation) ? formationLoadouts(this.data, value) : null);
+    const unitReadyAt=a.unitReadyAt||{};
+    const deploymentSlot=Number.isInteger(value?.formationSlot)?value.formationSlot:Math.max(0,deploymentRoster?.findIndex(c=>c.unit===value?.unit&&c.kit===value?.kit)??0);
     const config = normalizeLoadout(this.data, value);
     const team = a.team;
     const fresh = this.add(a.id, a.bot, a.spawnX, a.spawnY, config.unit);
     const data = unitData(this.data, config.unit);
     Object.assign(a, fresh, {
       team,
-      deploymentRoster,
+      deploymentRoster,unitReadyAt,deploymentSlot,
       kit: config.kit,
       primarySlot: kitSlot(data, config.kit),
       secondaryEnabled: config.secondary,
@@ -317,7 +336,8 @@ export class World {
     if (a && a.hp > 0 && !a.stun) {
       const data = unitData(this.data, a);
       const next = cleanInput(value);
-      if (next.slot > 0) next.slot = a.primarySlot || 1;
+      if (!mainSlots(data,a.kit).includes(next.slot)) next.slot = a.primarySlot || 1;
+      if(a.input.fire && !next.fire)a.chargeReleasePending=true;
       if (
         next.fire &&
         !a.input.fire &&
@@ -365,7 +385,8 @@ export class World {
     }
   }
   damage(target, owner, weapon, angle, contact = null) {
-    if (target.hp <= 0 || this.time < (target.spawnProtectedUntil || 0)) return;
+    if (!this.hittable(target) || this.time < (target.spawnProtectedUntil || 0)) return;
+    const wasAlive=target.hp>0;
     const attackerData = unitData(this.data, owner);
     const data = unitData(this.data, target);
     let damage = 0;
@@ -422,13 +443,13 @@ export class World {
         (1 - (finalDefense || 0) / 100);
     }
     damage = Math.round(damage);
-    if (owner) owner.damageDealt += Math.min(target.hp, damage);
+    if (owner) owner.damageDealt += Math.min(Math.max(0,target.hp), damage);
     if (shield) {
       const absorbed = Math.min(target.shield, damage);
       target.shield -= absorbed;
       damage -= absorbed;
     }
-    target.hp = Math.max(0, target.hp - damage);
+    target.hp = Math.max(-data.unit.stats.hp*.25, target.hp - damage);
     this.event(shield ? "block" : "hit", {
       x: contact?.x ?? (weapon.type === "melee" && owner ? target.x - Math.cos(angle) * TUNING.radius : target.x),
       y: contact?.y ?? (weapon.type === "melee" && owner ? target.y - Math.sin(angle) * TUNING.radius - (target.elevation || 0) : target.y),
@@ -492,13 +513,16 @@ export class World {
         target.clipOnce = true;
       }
     }
-    if (target.hp === 0) {
+    if (wasAlive && target.hp <= 0) {
+      target.deathPending=true;target.explosionAt=this.time+(this.data.presentation.deathDelay||0);
       this.freezeMotion(target);
       this.match.gauge[target.team] = Math.max(
         0,
-        this.match.gauge[target.team] - unitData(this.data, target).unit.stats.cost,
+        this.match.gauge[target.team] - loadoutCost(this.data,target),
       );
       target.dead = TUNING.respawn;
+      target.unitReadyAt??={};target.unitReadyAt[target.deploymentRoster?(target.deploymentSlot??0):target.unitId]=this.time+respawnSeconds(this.data,target);
+      target.deployRemaining=null;target.deploymentChoice=null;
       target.deaths++;
       target.awaitingSortie = true;
       this.killFeed.push({
@@ -519,24 +543,25 @@ export class World {
       this.clip(target, "Common_Dead");
       if (owner) {
         owner.kills++;
-        owner.score = (owner.score || 0) + unitData(this.data, target).unit.stats.cost;
+        owner.score = (owner.score || 0) + loadoutCost(this.data,target);
         this.event("kill", {
           actor: owner.id,
           victim: target.id,
-          points: unitData(this.data, target).unit.stats.cost,
+          points: loadoutCost(this.data,target),
           x: owner.x,
           y: owner.y,
         });
       }
       target.moving = false;
-      this.event("destroy", {
-        unitId: target.unitId,
-        actor: target.id,
-        x: target.x,
-        y: target.y,
-        angle: target.angle,
-      });
+
     }
+    if(target.deathPending && target.hp<=-data.unit.stats.hp*.25)this.explode(target);
+  }
+  hittable(a){return a.hp>0 || (a.deathPending&&!a.exploded);}
+  explode(a){
+    if(a.exploded)return;
+    a.exploded=true;a.explosionAt=this.time;
+    this.event("destroy",{unitId:a.unitId,actor:a.id,x:a.x,y:a.y,angle:a.angle,immediate:true});
   }
   damageBuilding(building, owner, weapon, factor = 1, contact = null) {
     if (!building?.id || building.hp <= 0) return;
@@ -563,6 +588,20 @@ export class World {
       });
     }
   }
+  updateMissileLock(a,weapon,input,dt){
+    if(!weapon.lockSeconds||a.guarding||a.reload||a.switchUntil||a.hp<=0||a.stun){a.missileLockTarget=null;a.missileLockProgress=0;return;}
+    const locked=this.actors.get(a.lock);
+    const point=locked||{x:input.aimX??a.x+Math.cos(input.aim)*700,y:input.aimY??a.y+Math.sin(input.aim)*700};
+    const radius=110/(input.aimZoom||.5);
+    const valid=b=>this.enemy(a,b)&&b.hp>0&&distance(a,b)<=weapon.tuning.range&&distance(point,b)<=radius&&(a.bot||inLockView(a,b,{x:input.viewX,y:input.viewY}))&&mapRayHit(this.map,a.x,a.y,b.x,b.y)===Infinity;
+    const target=locked&&valid(locked)?locked:[...this.actors.values()].filter(valid).sort((b,c)=>distance(point,b)-distance(point,c))[0];
+    if(!target){a.missileLockTarget=null;a.missileLockProgress=0;return;}
+    if(a.missileLockTarget!==target.id)a.missileLockProgress=0;
+    a.missileLockTarget=target.id;
+    const before=a.missileLockProgress||0;
+    a.missileLockProgress=Math.min(1,before+dt/weapon.lockSeconds);
+    if(before<1&&a.missileLockProgress>=1&&a.ammo[a.slot]>0)this.event("missileLockReady",{actor:a.id,unitId:a.unitId,x:a.x,y:a.y});
+  }
   emit(a, slot, secondary = false, followup = false) {
     a.spawnProtectedUntil = 0;
     const data = unitData(this.data, a);
@@ -570,6 +609,8 @@ export class World {
         a.attack?.skill && slot === 0 ? data.skills[0] : data.weapons[slot],
       t = weaponTuning(data, slot);
     if (slot > 0) {
+      if(!w.infiniteAmmo&&a.ammo[slot]<=0)return;
+      a.primaryBarrel=(a.primaryBarrel||0)+1;
       if (w.energyMode === "heat") {
         if (a.weaponHeatLocked[slot] || a.en < w.energyCost) return;
         a.en -= w.energyCost;
@@ -578,7 +619,7 @@ export class World {
       if (!w.infiniteAmmo) a.ammo[slot]--;
       else if (slot === 2) a.secondaryBarrel = (a.secondaryBarrel || 0) + 1;
       if (w.heat) {
-        a.weaponHeat[slot] = Math.min(100, a.weaponHeat[slot] + w.heat.perShot);
+        a.weaponHeat[slot] = Math.min(100, a.weaponHeat[slot] + (a.attack?.chargeMultiplier>1?(w.heat.fullCharge??w.heat.perShot):w.heat.perShot));
         a.weaponHeatLocked[slot] = a.weaponHeat[slot] >= 100;
       }
       a.lastShot[slot] = this.time;
@@ -596,6 +637,7 @@ export class World {
         a.primaryRemaining = w.volley.count - 1;
         a.primaryNext = this.time + w.volley.interval;
         a.primaryBurstSlot = slot;
+        a.primaryGuidanceTarget = a.attack?.guidanceTarget || null;
       }
     }
     const muzzle = this.muzzle?.(a, slot) || {
@@ -607,24 +649,38 @@ export class World {
       unitId: a.unitId,
       skill: !!a.attack?.skill,
       comboIndex: a.attack?.comboIndex,
+      kit:a.kit,
       slot,
       x: slot === 0 ? a.x : muzzle.x,
       y: slot === 0 ? a.y : muzzle.y,
       angle: a.angle,
       barrel: a.secondaryBarrel ?? a.ammo[2],
+      primaryBarrel:a.primaryBarrel,
     });
     if (slot === 0) return;
     const spread = ((w.duel?.spreadAngle || 0) * Math.PI) / 180;
-    const shotAngle =
+    let shotAngle =
       a.angle +
       ((Math.sin((this.serial + 1) * 127.1) * 43758.5453) % 1) * spread;
+    let groundTarget=null,flightTime=null;
+    if(w.projectile?.groundTarget){
+      const input=a.input, target=this.actors.get(a.lock);
+      const aimX=Number.isFinite(input.aimX)?input.aimX:target?.x??(muzzle.x+Math.cos(a.angle)*t.range);
+      const aimY=Number.isFinite(input.aimY)?input.aimY:target?.y??(muzzle.y+Math.sin(a.angle)*t.range);
+      let dx=aimX-muzzle.x,dy=aimY-muzzle.y;
+      const length=Math.hypot(dx,dy),limit=Math.min(1,t.range/Math.max(1,length));
+      groundTarget={x:muzzle.x+dx*limit,y:muzzle.y+dy*limit};
+      shotAngle=Math.atan2(groundTarget.y-muzzle.y,groundTarget.x-muzzle.x);
+      flightTime=Math.max(.001,Math.hypot(groundTarget.x-muzzle.x,groundTarget.y-muzzle.y)/t.speed);
+    }
     // Use the same animated attachment transform as the renderer for emission.
     for (let pellet = 0; pellet < (w.pellets || 1); pellet++)
       this.projectiles.push({
         id: ++this.serial,
         owner: a.id,
-        target: w.projectile?.homingTurnRate ? a.lock : null,
+        target: w.projectile?.homingTurnRate ? (followup?a.primaryGuidanceTarget:a.attack?.guidanceTarget) || null : null,
         unitId: a.unitId,
+        chargeMultiplier:a.attack?.chargeMultiplier||1,
         slot,
         x: muzzle.x,
         y: muzzle.y,
@@ -636,10 +692,25 @@ export class World {
                 Math.PI) /
               180
             : 0),
-        life: t.lifetime ?? t.range / t.speed,
+        hp: w.category === "missile" ? 100 : undefined,
+        groundTarget,
+        flightRemaining:flightTime,
+        life: (t.lifetime ?? t.range / t.speed)*(w.id==="ZN_MS_09_ChestBeam"?1:1.25),
         t: this.time,
-        speed: t.speed,
+        speed: t.speed*(w.chargeSeconds&&a.attack?.chargeMultiplier>1?1.25:1),
       });
+    if(!secondary&&!followup&&w.volley?.interval===0){
+      a.primaryRemaining=0;
+      for(let shot=1;shot<w.volley.count;shot++)this.emit(a,slot,false,true);
+    }
+  }
+  interceptProjectile(p, damage) {
+    if (p.life <= 0 || !(p.hp > 0)) return;
+    p.hp = Math.max(0,p.hp-damage);
+    if(p.hp === 0) {
+      p.life=0;p.intercepted=true;
+      this.event("hit",{x:p.x,y:p.y,angle:p.angle,unitId:p.unitId,effect:unitData(this.data,p).weapons[p.slot].hitEffect,damage:0});
+    }
   }
   finishTackle(a) {
     const unit = unitData(this.data, a).unit;
@@ -662,7 +733,7 @@ export class World {
     a.moving = a.boosting = false;
   }
   requestReturn(isHost) {
-    return !!isHost && this.match.ended && this.match.endElapsed >= 3;
+    return !!isHost && this.match.ended && this.match.endElapsed >= 5;
   }
   finishMatch() {
     if (
@@ -678,18 +749,40 @@ export class World {
           ? 0
           : 1;
     this.match.endElapsed = 0;
-    this.match.returnRemaining = 33;
+    this.match.returnRemaining = 35;
+  }
+  beginIntro(){
+    this.match.maxGauge=[0,1].map(team=>2000*Math.max(1,[...this.actors.values()].filter(a=>a.team===team).length));
+    this.match.gauge=[...this.match.maxGauge];
+    this.match.phase="selection";this.match.introElapsed=0;
+  }
+  stepIntro(dt){
+    const previous=this.match.introElapsed;
+    const t=this.match.introElapsed=previous+dt;
+    if(previous<10&&t>=10){
+      for(const a of [...this.actors.values()])if(a.hp<=0)this.deploy(a.id,a.deploymentRoster?.[0]||{unit:a.unitId,kit:a.kit});
+    }
+    this.match.phase=t<10?"selection":t<11?"blackout":t<13?"drop":t<14?"landing":t<16.5?"start":"active";
+    if(t>=16.5)this.match.actionStartedAt=this.time;
+    this.events=this.events.filter(e=>this.time-e.t<.6);
+    for(const a of this.actors.values()){
+      this.freezeMotion(a);a.attack=null;a.charging=false;a.chargeElapsed=0;
+      a.elevation=t<11?600:t<13?600*Math.pow(1-(t-11)/2,2):0;
+      if(previous<13&&t>=13&&a.hp>0)this.event("landing",{actor:a.id,unitId:a.unitId,x:a.x,y:a.y});
+      if(t>=16.5){a.spawnProtectedUntil=this.time+3;a.input=cleanInput({slot:a.slot});}
+    }
   }
   step(dt) {
     if (this.match.ended) {
       this.match.endElapsed = (this.match.endElapsed || 0) + dt;
       this.match.returnRemaining = Math.max(
         0,
-        (this.match.returnRemaining ?? 33) - dt,
+        (this.match.returnRemaining ?? 35) - dt,
       );
       return;
     }
     this.time += dt;
+    if(this.match.phase&&this.match.phase!=="active"){this.stepIntro(dt);return;}
     this.match.remaining = Math.max(0, this.match.remaining - dt);
     this.finishMatch();
     if (this.match.ended) return;
@@ -741,18 +834,33 @@ export class World {
     for (const a of this.actors.values()) {
       const data = unitData(this.data, a);
       if (a.hp <= 0) {
+        if(a.deathPending&&!a.exploded&&this.time>=a.explosionAt)this.explode(a);
+        a.charging=false;a.chargeElapsed=0;a.missileLockProgress=0;a.missileLockTarget=null;
         if (a.dead > 0) this.moveDisabled(a, Math.min(dt, a.dead));
         else {
           a.vx = a.vy = 0;
           a.moving = a.boosting = false;
         }
         a.dead = Math.max(0, a.dead - dt);
-        if (this.map && !a.bot) continue;
-        if (this.map && a.bot && a.dead <= 0) {
-          this.deploy(a.id, { unit: a.unitId, kit: a.kit });
+        if(this.map&&!a.bot){
+          const options=this.deployOptions(a);
+          if(a.dead>0||!options.length)a.deployRemaining=null;
+          else {
+            a.deployRemaining=Math.max(0,(a.deployRemaining??30)-dt);
+            if(a.deployRemaining<=0){
+              const choice=options.find(c=>c.unit===a.deploymentChoice?.unit&&c.kit===a.deploymentChoice?.kit&&(a.deploymentChoice.formationSlot==null||c.formationSlot===a.deploymentChoice.formationSlot))||options[0];
+              const point=a.deploymentChoice?.spawnId;
+              const spawn=point&&this.points.some(p=>p.id===point&&p.owner===a.team)?point:"base";
+              this.deploy(a.id,choice,spawn);
+            }
+          }
           continue;
         }
-        if (a.dead <= 0) {
+        if (this.map && a.bot && a.dead <= 0) {
+          const choices=this.deployOptions(a);if(choices.length)this.deploy(a.id,choices.find(c=>c.formationSlot===a.deploymentSlot)||choices[0]);
+          continue;
+        }
+        if (a.dead <= 0 && this.deployOptions(a).length) {
           const kills = a.kills,
             score = a.score,
             team = a.team,
@@ -798,6 +906,7 @@ export class World {
         a.boosting = false;
       }
       if (a.stun) {
+        a.charging=false;a.chargeElapsed=0;a.chargeReleasePending=false;a.missileLockProgress=0;a.missileLockTarget=null;
         a.primaryRemaining = 0;
         a.skillPending = false;
         a.secondaryRemaining = 0;
@@ -858,6 +967,8 @@ export class World {
           this.time + (weaponTuning(data, i.slot).switchTime ?? 0.2);
         a.switchSlot = i.slot;
         a.slot = i.slot;
+        a.charging=false;a.chargeElapsed=0;a.chargeReleasePending=false;
+        a.missileLockProgress=0;a.missileLockTarget=null;
         a.cooldown = Math.max(0, (a.weaponReady[a.slot] || 0) - this.time);
         a.reloadPending = false;
         a.meleeBuffered = false;
@@ -868,7 +979,7 @@ export class World {
         target.hp <= 0 ||
         !this.enemy(a, target) ||
         (a.bot ? distance(a, target) >
-          (data.unit.duel?.lockRange * data.unit.duel?.worldScale || TUNING.lockRange) :
+          (data.weapons[a.slot].lockSeconds?data.weapons[a.slot].tuning.range:(data.unit.duel?.lockRange * data.unit.duel?.worldScale || TUNING.lockRange)) :
           !inLockView(a,target,{x:i.viewX,y:i.viewY}))
       )
         target = null;
@@ -968,7 +1079,9 @@ export class World {
             this.time + (data.skills[0].nativeTiming?.cooldown || 3);
           this.event("boostStart", {actor:a.id, x:a.x, y:a.y, angle:a.angle});
           a.boosting = true;
-          a.boostAge = 0;
+          a.boostAge = data.unit.mobility?.boostStartForceAccelerationTime || 0.08;
+          a.heat = data.unit.boostCapacity ?? 100;
+          a.overheated = true;
           const forwardSpeed = Math.max(0, a.moveVX * Math.cos(a.angle) + a.moveVY * Math.sin(a.angle));
           a.moveVX = Math.cos(a.angle) * forwardSpeed;
           a.moveVY = Math.sin(a.angle) * forwardSpeed;
@@ -1048,9 +1161,10 @@ export class World {
       }
       const drive = a.attack?.skill ? {x:Math.cos(a.attack.angle), y:Math.sin(a.attack.angle)} : i;
       const desired = movementVelocity(data.unit, a, drive);
+      if(a.attack?.skill){desired.x*=1.5;desired.y*=1.5;}
       const hover = a.unitId === "MS_09" && a.boosting;
       const driving = a.attack?.skill || length;
-      const tau = hover ? (driving ? 0.38 : 0.65) : driving ? 0.12 : 0.18;
+      const tau = a.attack?.skill ? 0.025 : hover ? (driving ? 0.38 : 0.65) : driving ? 0.12 : 0.18;
       const blend = 1 - Math.exp(-dt / tau);
       a.moveVX += (desired.x - a.moveVX) * blend;
       a.moveVY += (desired.y - a.moveVY) * blend;
@@ -1088,7 +1202,7 @@ export class World {
         const dx=a.x-oldX, dy=a.y-oldY, length2=dx*dx+dy*dy;
         let first=null, fraction=Infinity;
         for (const b of this.actors.values()) {
-          if (b.id===a.id || b.hp<=0) continue;
+          if (b.id===a.id || !this.hittable(b)) continue;
           const ox=oldX-b.x, oy=oldY-b.y;
           const c=ox*ox+oy*oy-(TUNING.radius*2)**2;
           const projection=ox*dx+oy*dy;
@@ -1159,7 +1273,8 @@ export class World {
       }
       const t = weaponTuning(data, a.slot);
       if (
-        (a.reloadPending || i.reload || (a.slot === 2 && a.ammo[2] === 0)) &&
+        (a.reloadPending || i.reload || a.ammo[a.slot] === 0) &&
+        !a.primaryRemaining &&
         !(a.slot === 1 && data.weapons[1].duel) &&
         (a.slot !== 2 || a.spareMagazines > 0) &&
         !a.switchUntil &&
@@ -1185,8 +1300,24 @@ export class World {
         a.reloadPending = false;
       }
       if (!t.magazine || a.ammo[a.slot] === t.magazine) a.reloadPending = false;
+      const currentWeapon=data.weapons[a.slot];
+      this.updateMissileLock(a,currentWeapon,i,dt);
+      let wantsFire=i.fire,chargeMultiplier=1;
+      if(currentWeapon.chargeSeconds){
+        const available=!a.switchUntil&&!i.guard&&!a.guarding&&!a.attack&&!a.reload&&a.cooldown<=0&&!a.weaponHeatLocked[a.slot]&&a.en>=(currentWeapon.energyCost||0);
+        wantsFire=available&&a.chargeReleasePending&&a.charging;
+        if(wantsFire&&(a.chargeElapsed||0)>=currentWeapon.chargeSeconds)chargeMultiplier=1.5;
+        if(available&&i.fire){
+          if(!a.charging)this.event("chargeStart",{actor:a.id,unitId:a.unitId,x:a.x,y:a.y,slot:a.slot});
+          a.charging=true;a.chargeSlot=a.slot;
+          const previous=a.chargeElapsed||0;
+          a.chargeElapsed=Math.min(currentWeapon.chargeSeconds,previous+dt);
+          if(previous<currentWeapon.chargeSeconds&&a.chargeElapsed>=currentWeapon.chargeSeconds){a.chargeFullAt=this.time;this.event("chargeReady",{actor:a.id,unitId:a.unitId,x:a.x,y:a.y,slot:a.slot});}
+        }else{a.charging=false;a.chargeElapsed=0;}
+      }else{a.charging=false;a.chargeElapsed=0;}
+      a.chargeReleasePending=false;
       if (
-        (i.fire || (a.meleeBuffered && a.slot === 0)) &&
+        (wantsFire || (a.meleeBuffered && a.slot === 0)) &&
         !a.switchUntil &&
         !a.guarding &&
         !a.weaponHeatLocked[a.slot] &&
@@ -1235,6 +1366,8 @@ export class World {
         a.spawnProtectedUntil = 0;
         a.attack = {
           slot: a.slot,
+          chargeMultiplier,
+          guidanceTarget:a.missileLockProgress>=1?a.missileLockTarget:null,
           hitAt: this.time + windup,
           windup,
           endAt:
@@ -1281,7 +1414,7 @@ export class World {
                 : "Common_Idle",
         );
     }
-    const live = [...this.actors.values()].filter((a) => a.hp > 0);
+    const live = [...this.actors.values()].filter((a) => this.hittable(a));
     for (let pass = 0; pass < 4; pass++)
       for (let i = 0; i < live.length; i++)
         for (let j = i + 1; j < live.length; j++) {
@@ -1311,10 +1444,17 @@ export class World {
         elapsed >= (a.attack.hitEnd ?? m.hitEnd)
       )
         continue;
+      for(const p of this.projectiles) {
+        const owner=this.actors.get(p.owner);
+        if(p.hp>0 && p.life>0 && owner && this.enemy(a,owner) &&
+          distance(a,p)<(weaponTuning(data,0).range*1.35+TUNING.radius)*0.9 &&
+          (distance(a,p)<(TUNING.radius*2+30)*0.9 || Math.abs(wrap(Math.atan2(p.y-a.y,p.x-a.x)-a.angle))<1.7) &&
+          mapRayHit(this.map,a.x,a.y,p.x,p.y)===Infinity) this.interceptProjectile(p,100);
+      }
       for (const b of live) {
         if (a.attack.hitIds.length >= m.maxTargets) break;
         if (
-          b.hp <= 0 ||
+          !this.hittable(b) ||
           !this.enemy(a, b) ||
           a.attack.hitIds.includes(b.id) ||
           mapRayHit(this.map, a.x, a.y, b.x, b.y) !== Infinity ||
@@ -1335,8 +1475,8 @@ export class World {
           : c
             ? {
                 ...data.weapons[0],
-                damageComponents: data.weapons[0].damageComponents,
-                nativePayload: { DpDamage: c.dpDamage },
+                damageComponents: Object.fromEntries(Object.entries(data.weapons[0].damageComponents).map(([k,v])=>[k,v*(c.strikes||1)])),
+                nativePayload: { DpDamage: c.dpDamage*(c.strikes||1) },
               }
             : data.weapons[0];
         this.damage(b, a, weapon, a.angle);
@@ -1372,7 +1512,34 @@ export class World {
         );
       }
     }
+    // Relative swept segments catch fast vulcan rounds crossing a moving missile.
+    for(const bullet of this.projectiles) {
+      if(bullet.life<=0 || !/Vulcan/.test(unitData(this.data,bullet).weapons[bullet.slot].id))continue;
+      const shooter=this.actors.get(bullet.owner);
+      let nearest=null,nearestT=Infinity;
+      for(const missile of this.projectiles) {
+        const owner=this.actors.get(missile.owner);
+        if(!(missile.hp>0) || missile.life<=0 || !shooter || !owner || !this.enemy(shooter,owner))continue;
+        const dx=(Math.cos(bullet.angle)*bullet.speed-Math.cos(missile.angle)*missile.speed)*dt;
+        const dy=(Math.sin(bullet.angle)*bullet.speed-Math.sin(missile.angle)*missile.speed)*dt;
+        const x=bullet.x-missile.x,y=bullet.y-missile.y;
+        const t=clamp(-(x*dx+y*dy)/(dx*dx+dy*dy||1),0,1);
+        const bx=Math.cos(bullet.angle)*bullet.speed*dt,by=Math.sin(bullet.angle)*bullet.speed*dt;
+        const blocked=[...this.actors.values()].some(a=>{
+          if(!this.hittable(a) || !this.enemy(shooter,a))return false;
+          const k=clamp(((a.x-bullet.x)*bx+(a.y-bullet.y)*by)/(bx*bx+by*by||1),0,t);
+          return Math.hypot(a.x-bullet.x-bx*k,a.y-bullet.y-by*k)<TUNING.radius;
+        });
+        if(!blocked && Math.hypot(x+dx*t,y+dy*t)<24 && t<nearestT &&
+          mapRayHit(this.map,bullet.x,bullet.y,bullet.x+Math.cos(bullet.angle)*bullet.speed*dt*t,bullet.y+Math.sin(bullet.angle)*bullet.speed*dt*t)===Infinity){nearest=missile;nearestT=t;}
+      }
+      if(nearest){
+        this.interceptProjectile(nearest,Object.values(unitData(this.data,bullet).weapons[bullet.slot].damageComponents).reduce((a,b)=>a+b,0));
+        bullet.life=0;
+      }
+    }
     for (const p of this.projectiles) {
+      if(p.life<=0)continue;
       const data = unitData(this.data, p);
       const x = p.x,
         y = p.y;
@@ -1384,20 +1551,26 @@ export class World {
         );
         p.angle = wrap(p.angle + clamp(delta, -turnRate * dt, turnRate * dt));
       }
-      p.x += Math.cos(p.angle) * p.speed * dt;
-      p.y += Math.sin(p.angle) * p.speed * dt;
+      const travel=p.groundTarget?Math.min(dt,p.flightRemaining??p.life):dt;
+      p.x += Math.cos(p.angle) * p.speed * travel;
+      p.y += Math.sin(p.angle) * p.speed * travel;
+      if(p.groundTarget){
+        p.flightRemaining=(p.flightRemaining??p.life)-dt;
+        if(p.flightRemaining<=0){p.x=p.groundTarget.x;p.y=p.groundTarget.y;p.life=0;}
+      }
       p.life -= dt;
       const owner = this.actors.get(p.owner);
       if (!owner) {
+        this.event("hit",{x:p.x,y:p.y,angle:p.angle,unitId:p.unitId,effect:data.weapons[p.slot].hitEffect,damage:0});
         p.life = 0;
         continue;
       }
-      const contact = mapRayContact(this.map, x, y, p.x, p.y),
+      const contact = p.groundTarget?{t:Infinity}:mapRayContact(this.map, x, y, p.x, p.y),
         wall = contact.t;
       let hit = null,
         nearest = wall;
       for (const b of this.actors.values())
-        if (b.hp > 0 && this.enemy(owner, b)) {
+        if (!p.groundTarget && this.hittable(b) && this.enemy(owner, b)) {
           const dx = p.x - x,
             dy = p.y - y,
             k = clamp(
@@ -1428,7 +1601,7 @@ export class World {
           0,
           length,
         );
-        this.damage(hit, owner, data.weapons[p.slot], p.angle, {
+        this.damage(hit, owner, projectileWeapon(data.weapons[p.slot],p), p.angle, {
           x: x + (dx / length) * along,
           y: y + (dy / length) * along,
         });
@@ -1437,7 +1610,7 @@ export class World {
         p.directHit = hit.id;
         p.life = 0;
       }
-      const weapon = data.weapons[p.slot];
+      const weapon = projectileWeapon(data.weapons[p.slot],p);
       if (!hit && wall !== Infinity) {
         this.damageBuilding(contact.obstacle, owner, weapon);
         p.directBuilding = contact.obstacle?.id;
@@ -1452,6 +1625,8 @@ export class World {
           effect: weapon.hitEffect || (weapon.type === "melee" ? "Cqb_Hit_1" : null),
         });
       }
+      if(p.life<=0 && !hit && wall===Infinity && !weapon.nativePayload?.ProjectileExplosionRange)
+        this.event("hit",{x:p.x,y:p.y,angle:p.angle,unitId:p.unitId,effect:weapon.hitEffect,damage:0});
       if (p.life <= 0 && weapon.nativePayload?.ProjectileExplosionRange) {
         this.event("hit", {
           x: p.x,
@@ -1483,7 +1658,7 @@ export class World {
         }
         for (const victim of this.actors.values()) {
           if (
-            victim.hp <= 0 ||
+            !this.hittable(victim) ||
             victim.id === p.directHit ||
             !owner ||
             !this.enemy(owner, victim)
@@ -1564,8 +1739,14 @@ export function intercept(origin, target, speed) {
 }
 
 export function lockAimPoint(data, actor, target, origin = actor) {
-  if (actor.slot === 0) return target;
+  if (actor.slot === 0 || data.weapons[actor.slot]?.lockSeconds) return target;
   const tune = weaponTuning(data, actor.slot);
-  const point = intercept(origin, target, tune.speed);
-  return point && point.t * tune.speed <= tune.range ? point : target;
+  const speed=tune.speed*(data.weapons[actor.slot]?.chargeSeconds&&actor.chargeElapsed>=data.weapons[actor.slot].chargeSeconds?1.25:1);
+  const point = intercept(origin, target, speed);
+  return point && point.t * speed <= tune.range ? point : target;
+}
+
+function projectileWeapon(weapon,p){
+ const factor=p.chargeMultiplier||1;
+ return factor===1?weapon:{...weapon,damageComponents:Object.fromEntries(Object.entries(weapon.damageComponents).map(([k,v])=>[k,v*factor])),nativePayload:{...weapon.nativePayload,DpDamage:(weapon.nativePayload?.DpDamage||0)*factor}};
 }

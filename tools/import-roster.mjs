@@ -61,7 +61,7 @@ export function importRoster({ source, output, copy }) {
     .map((id) => resolveWeapon(gm, id))
     .filter((w) => w.slot === "skill");
   for (const w of output.skills) resources(gm, w);
-  for (const id of ["MS_06F", "RGM_79_G", "MS_09", "RX_78_1", "MS_14A"]) {
+  for (const id of ["MS_06F", "RGM_79_G", "MS_09", "RX_78_1", "MS_14A", "RX_77_2"]) {
     const dir = path.join(source, "assets/units", id);
     const unit = JSON.parse(fs.readFileSync(path.join(dir, "unit.json")));
     copy(path.join(dir, "unit.json"), `units/${id}/source-unit.json`);
@@ -72,15 +72,23 @@ export function importRoster({ source, output, copy }) {
       animations[name] = JSON.parse(fs.readFileSync(path.resolve(dir, file)));
       copy(path.resolve(dir, file), `animations/${id}/${name}.json`);
     }
+    if(id === "RX_77_2") {
+      for(const key of Object.keys(unit.weapons))if(/Mortar/.test(key))delete unit.weapons[key];
+      for(const kit of unit.weaponKits)kit.weapons=kit.weapons.filter(key=>!/Mortar/.test(key));
+      for(const kit of unit.weaponKits)kit.name=kit.id==="kit_2"?"\u84c4\u529b\u6b65\u67aa\uff0b\u52a0\u519c\u70ae":"\u84c4\u529b\u6b65\u67aa\uff0b\u5bfc\u5f39";
+
+    }
     const all = Object.keys(unit.weapons).map((name) =>
       resolveWeapon(unit, name),
     );
     for (const w of all) resources(unit, w);
-    const melee = all.find((w) => w.type === "melee" && w.slot !== "skill");
-    const primary = unit.weaponKits.map((k) =>
+    const kitMelee = id === "RX_78_1" ? Object.fromEntries(unit.weaponKits.map(k=>[k.id,all.find(w=>w.id===(k.id==="beam_rifle"?"EF_BeamSaber_Double_AALDF":"EF_BeamJavelin_BF_B"))])) : {};
+    if(id==="RX_78_1")for(const k of unit.weaponKits)k.weapons=k.weapons.filter(key=>!all.some(w=>w.id===key&&w.type==="melee"&&w.slot!=="skill")||key===kitMelee[k.id].id);
+    const melee = kitMelee[unit.weaponKits[0].id] || all.find((w) => w.type === "melee" && w.slot !== "skill");
+    const primary = id === "RX_77_2" ? ["EF_RX_77_2_BR","Common_DoubleCannon","EF_RX_77_2_MS"].map(key=>all.find(w=>w.id===key)) : unit.weaponKits.map((k) =>
       all.find((w) => k.weapons.includes(w.id) && w.slot === "primary"),
     );
-    const secondary = all.find(
+    const secondary = id === "RX_77_2" ? all.find(w=>/Vulcan/.test(w.id)) : all.find(
       (w) => w.slot !== "primary" && w.slot !== "skill" && w.type !== "melee",
     );
     const empty = {
@@ -105,7 +113,7 @@ export function importRoster({ source, output, copy }) {
       secondary || empty,
       ...primary.slice(1),
     ];
-    for (const w of weapons) {
+    for (const w of new Set([...weapons,...Object.values(kitMelee)])) {
       if (w.disabled) continue;
       w.en = 0;
       if (w.type === "melee") {
@@ -120,25 +128,22 @@ export function importRoster({ source, output, copy }) {
           },
         ];
         w.tuning = { ...output.weapons[0].tuning };
-        if (id === "RX_78_1") {
+        if (id === "RX_78_1" || id === "RX_77_2") {
           const stages = [];
           for (const step of w.attack.steps) {
             if (step.animation)
-              stages.push({ clip: step.animation, swingEffects: [] });
+              stages.push({ clip: step.animation, swingEffects: [], sourceWindup:0, strikes:0 });
+            if(step.shots){const stage=stages.at(-1);if(!stage.strikes)stage.sourceWindup=step.delay||.25;stage.strikes+=step.shots;}
             if (step.swingEffects)
               stages.at(-1).swingEffects.push(...step.swingEffects);
           }
           w.combos = stages.map((stage) => ({
             ...w.combos[0],
             ...stage,
-            sourceWindup: stage.clip === "Common_Melee_A_Fast" ? 0.51 : 0.25,
+            sourceWindup: stage.sourceWindup,
             hitStart: 0.2,
             hitEnd: 0.4,
-            animationDuration:
-              0.2 +
-              (animations[stage.clip].duration -
-                (stage.clip === "Common_Melee_A_Fast" ? 0.51 : 0.25)) /
-                1.25,
+            animationDuration:0.2+(animations[stage.clip].duration-stage.sourceWindup)/1.25,
           }));
         }
         w.recovery = 1;
@@ -177,8 +182,11 @@ export function importRoster({ source, output, copy }) {
     const kitSlots = Object.fromEntries(
       unit.weaponKits.map((k, i) => [k.id, i === 0 ? 1 : i + 2]),
     );
+    if(id === "RX_77_2") {kitSlots.kit_2=1;kitSlots.kit_4=1;}
     output.roster[id] = {
+      ...(id === "RX_77_2" ? {kitMainSlots:{kit_2:[0,1,3],kit_4:[0,1,4]}} : {}),
       unit,
+      kitMelee,
       animations,
       weapons,
       kitSlots,

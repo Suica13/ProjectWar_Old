@@ -3009,6 +3009,516 @@
       "sha256": "c44104bf66ac7621748818dd65c3c6696d2444c4741adfc7355efa5346186c21"
     },
     {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/units/RX_77_2/unit.json",
+      "file": "units/RX_77_2/source-unit.json",
+      "sha256": "0eb55204f10199868cd8e5b960617c1123ba8688f51288ac29fb9f2683b4e9c6"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/units/RX_77_2/textures/RX_77_2_Crotch_1.png",
+      "file": "units/RX_77_2/textures/RX_77_2_Crotch_1.png",
+      "sha256": "6f839031f2d364ce8b573386fec0aee87ebd48c17e820ac62e85ec72924161ca"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/units/RX_77_2/textures/RX_77_2_Body_1.png",
+      "file": "units/RX_77_2/textures/RX_77_2_Body_1.png",
+      "sha256": "385268765489f7576ab3f97bd96854567f91ab7ae3d0c12bd67620a62ca064fd"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/units/RX_77_2/textures/RX_77_2_ArmL_1.png",
+      "file": "units/RX_77_2/textures/RX_77_2_ArmL_1.png",
+      "sha256": "535d3aff51ba201435a545a5b125851d539a719ca7f2e7dc8e840f0b34e9d63a"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/units/RX_77_2/textures/RX_77_2_ArmR_1.png",
+      "file": "units/RX_77_2/textures/RX_77_2_ArmR_1.png",
+      "sha256": "8985c879901f2ff425fa0aad0b983d771775ff69843ae4e458621619a4faa363"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/units/RX_77_2/textures/RX_77_2_ShoulderL_1.png",
+      "file": "units/RX_77_2/textures/RX_77_2_ShoulderL_1.png",
+      "sha256": "f5f92a9f8229f79c3a43a197d9edf65b161f96bbfcfe0559551c691efa941b50"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/units/RX_77_2/textures/RX_77_2_ShoulderR_1.png",
+      "file": "units/RX_77_2/textures/RX_77_2_ShoulderR_1.png",
+      "sha256": "207273e0a8d57a265356ae420d206ca7cc7fe1115b7732c7affe7849690e6a60"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/units/RX_77_2/textures/RX_77_2_Head_1.png",
+      "file": "units/RX_77_2/textures/RX_77_2_Head_1.png",
+      "sha256": "b32f14720ba1f00f00ceb3d09aab499f4b726a10703fd1eb1498ff6f2d2db0cf"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/units/RX_77_2/textures/RX_77_2_Head_1_Close.png",
+      "file": "units/RX_77_2/textures/RX_77_2_Head_1_Close.png",
+      "sha256": "a6a45e6cfb6b78c1f0f167cb6e8579ddae8c316524e7b2a32bafc2aba09ff130"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/units/RX_77_2/textures/RX_77_2_Foot_1.png",
+      "file": "units/RX_77_2/textures/RX_77_2_Foot_1.png",
+      "sha256": "ad95dc784ffae6f240c2bf515520b2a0cff0b84438764a96874d572a91ef6a06"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/units/RX_77_2/textures/RX_77_2_LegL_1.png",
+      "file": "units/RX_77_2/textures/RX_77_2_LegL_1.png",
+      "sha256": "52bfe0aa5110b981f38c5f1d7354f42799f7950723738b8eaf4f0583f02998d4"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/units/RX_77_2/textures/RX_77_2_LegR_1.png",
+      "file": "units/RX_77_2/textures/RX_77_2_LegR_1.png",
+      "sha256": "38e63c30fed66289ff64c96f89f6984872795375b568523cd9a67a054a4dc1d5"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/units/RX_77_2/textures/EF_RX_77_2_BR.png",
+      "file": "units/RX_77_2/textures/EF_RX_77_2_BR.png",
+      "sha256": "01ca2b4f83fda9c90a9ea0d76cc893131bb6625e0beb69649fced287c0fe2ec6"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/units/RX_77_2/textures/RX_77_2_Cannon_1.png",
+      "file": "units/RX_77_2/textures/RX_77_2_Cannon_1.png",
+      "sha256": "4b5b48dec89292be60ffcdd253d0bd48f702de3e711c768042687cdef0db31a7"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/units/RX_77_2/textures/RX_77_2_SML_1.png",
+      "file": "units/RX_77_2/textures/RX_77_2_SML_1.png",
+      "sha256": "d0517d80158143d0d0c31f81c0725382aa5dfcde1db0de2c351546479d1a055e"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/units/RX_77_2/textures/RX_77_2.png",
+      "file": "units/RX_77_2/textures/RX_77_2.png",
+      "sha256": "66268482641a8927d3019902503a12fa4ff1edc8034ddc7a89814474ed64a265"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/units/RX_77_2/textures/Boost_1.png",
+      "file": "units/RX_77_2/textures/Boost_1.png",
+      "sha256": "cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/units/RX_77_2/textures/BoostReversing_1.png",
+      "file": "units/RX_77_2/textures/BoostReversing_1.png",
+      "sha256": "59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/animations/EnterPilot.json",
+      "file": "animations/RX_77_2/EnterPilot.json",
+      "sha256": "425e0e575aee08c2859922661cc3ebe0d84ee7860a7dd3ea11519ba21e6eccdd"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/animations/QuitPilot.json",
+      "file": "animations/RX_77_2/QuitPilot.json",
+      "sha256": "b67067a2ddea18510a7a095776383a17fdcf74299ac83e73133e2f30d17a4a0f"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/animations/NoPilotIdle.json",
+      "file": "animations/RX_77_2/NoPilotIdle.json",
+      "sha256": "f441f78c94a1262e09c7a2e842ba0f3729701f6e77479ccaaeec41dcb18a500c"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/animations/Common_Idle__EMS_10.json",
+      "file": "animations/RX_77_2/Common_Idle.json",
+      "sha256": "a3406fb474d8fa63d5960a8c6e7d899e49682fbc0ef3424b543568791335d2b1"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/animations/Common_Dodge_L.json",
+      "file": "animations/RX_77_2/Common_Dodge_L.json",
+      "sha256": "6c22024295de119888cc50fc3339a347125c72f8ba24688cf392f460dc047076"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/animations/Common_Dodge_R.json",
+      "file": "animations/RX_77_2/Common_Dodge_R.json",
+      "sha256": "f315a1e9713142abdba8cc4ce6e403423f149b8625e1c2dad961a6991cbe57fe"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/animations/OnMoving.json",
+      "file": "animations/RX_77_2/OnMoving.json",
+      "sha256": "5f5df5d678aedaa356f3b7caf3e07618641e63bbbd2a1aff4f08d0a736f67723"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/animations/OnMovingReversing.json",
+      "file": "animations/RX_77_2/OnMovingReversing.json",
+      "sha256": "c5def244690e0319b4c7c4ec4c767fa9f3db9d5c5651bcf9f0b6f17a09d0765a"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/animations/OnMovingWalk.json",
+      "file": "animations/RX_77_2/OnMovingWalk.json",
+      "sha256": "2ec8c870fa2a7aecb4fa1d0363828ee3ec1dcf6b3ac9927cc4c2365b73b15afd"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/animations/Guard__AMX_002.json",
+      "file": "animations/RX_77_2/Guard.json",
+      "sha256": "c3c401d30176b2c99ba9d54f55025428ec29c7ecbeecc54574bb09acff8410c5"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/animations/Common_Dead__AMX_002.json",
+      "file": "animations/RX_77_2/Common_Dead.json",
+      "sha256": "f8bb803a06e1a3413dbca4a66dfb5a7f5b087de01865b799d9b8c086d48eac1f"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/animations/Common_Stun__AMX_002.json",
+      "file": "animations/RX_77_2/Common_Stun.json",
+      "sha256": "da2b169a12ff1aed055f6204fd127626e590500baa0ab3fe4b1e07560f85782a"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/animations/Common_Daze__AMX_002.json",
+      "file": "animations/RX_77_2/Common_Daze.json",
+      "sha256": "88dec7d896e37ccd55c7e60df171700c622f3d6c848cbb2e1697e2a689edefc6"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/animations/Common_Stagger__AMX_002.json",
+      "file": "animations/RX_77_2/Common_Stagger.json",
+      "sha256": "f201dc8a8b50eb96608dac84566ff0a67e02fa4d20c5d5893e4c66f51b366479"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/animations/Common_Push_A__ApsarasII.json",
+      "file": "animations/RX_77_2/Common_Push_A.json",
+      "sha256": "534dcdddc87c329bcada3bf5bb12f0f6b02d26471ed6a72707968362d45557ce"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/animations/Common_Cannon_Shoot_A__AMX_002.json",
+      "file": "animations/RX_77_2/Common_Cannon_Shoot_A.json",
+      "sha256": "ac6e6ff3a9c7e33efb6a0d4dc328a8746d8a74ec965d47f49165b8b289a77d3d"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/animations/Common_Shoot_Two_Handed_A.json",
+      "file": "animations/RX_77_2/Common_Shoot_Two_Handed_A.json",
+      "sha256": "383206c98847309d558ee2075ca22e04b5b0151baed74830b78a7a29b00d8b99"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/animations/Common_Melee_B__MSM_04.json",
+      "file": "animations/RX_77_2/Common_Melee_B.json",
+      "sha256": "ab75cabde88e4adfe1431e79acd9b0fd0a96cf6bcbc8bbdde302a08ef54b1b8c"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/animations/Common_Melee_F__EMS_10.json",
+      "file": "animations/RX_77_2/Common_Melee_F.json",
+      "sha256": "516b13f3f782163e8017b5e9eaeaa6024d9d62516d3aa8e9457f057d04b01574"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/animations/ImportedIdle.json",
+      "file": "animations/RX_77_2/ImportedIdle.json",
+      "sha256": "44309a7860c395e4bfe188a72f2bd021aeec9eed0e7f29b8b17a00de30366bf3"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/sounds/Fist_2.ogg",
+      "file": "sounds/Fist_2.ogg",
+      "sha256": "fb4c7e9a09ed95826c235d2e55b690ec38bc174ef5beddc6d0492a79a59d6446"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/Cqb_Hit_1.png",
+      "file": "effects/textures/Cqb_Hit_1.png",
+      "sha256": "3de5e495b651de18f15e1dcfb2b8a45990be935d267de86e6e8b014475606be7"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/sounds/Cqb_Hit_1.ogg",
+      "file": "sounds/Cqb_Hit_1.ogg",
+      "sha256": "d6afcefdc94edd14160f6fae011971288202fab3e208d62718271f487d261200"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/sounds/Cqb_Hit_2.ogg",
+      "file": "sounds/Cqb_Hit_2.ogg",
+      "sha256": "3a1ac275a0ebad9d2ce42d804b44435e2bff7b4a82233149f28f77662852a153"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/sounds/Cqb_Hit_3.ogg",
+      "file": "sounds/Cqb_Hit_3.ogg",
+      "sha256": "23fd7f6872aaa79595ac50dae7fc52015aa163826e17db6fec88804f053b5bc3"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/Cqb_Fire_2_White.png",
+      "file": "effects/textures/Cqb_Fire_2_White.png",
+      "sha256": "c44104bf66ac7621748818dd65c3c6696d2444c4741adfc7355efa5346186c21"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/sounds/ShellCannon_1.ogg",
+      "file": "sounds/ShellCannon_1.ogg",
+      "sha256": "2b0c99ed68b4a4f444122a01515bfb2531a03b8473f831783e824d1cf00cec76"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/projectiles/Cannon_1.png",
+      "file": "projectiles/Cannon_1.png",
+      "sha256": "28f3704ae0d5bf6cd70c0a51595ca39611897bd53865f94567d3a8a3b16b2e73"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/Explosion_Hit_1.png",
+      "file": "effects/textures/Explosion_Hit_1.png",
+      "sha256": "732327ff01b753f408fc28567869a8967f0e4a5a9ea2c831807175f0c1a9dd15"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/sounds/Explosion_Hit_1.ogg",
+      "file": "sounds/Explosion_Hit_1.ogg",
+      "sha256": "6a851fb6232f14013b28e11ceb85303b29af1c64848770a44901be4c1e33c7b5"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/BZ_Fire_1.png",
+      "file": "effects/textures/BZ_Fire_1.png",
+      "sha256": "e653301c4fa1b99fe301ffcbc959d8b7d280dbbe41071434d69a9812edb0e3b5"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/BZ_Fire_1.png",
+      "file": "effects/textures/BZ_Fire_1.png",
+      "sha256": "e653301c4fa1b99fe301ffcbc959d8b7d280dbbe41071434d69a9812edb0e3b5"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/sounds/ShellCannon_1.ogg",
+      "file": "sounds/ShellCannon_1.ogg",
+      "sha256": "2b0c99ed68b4a4f444122a01515bfb2531a03b8473f831783e824d1cf00cec76"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/projectiles/Cannon_1.png",
+      "file": "projectiles/Cannon_1.png",
+      "sha256": "28f3704ae0d5bf6cd70c0a51595ca39611897bd53865f94567d3a8a3b16b2e73"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/Explosion_Hit_1.png",
+      "file": "effects/textures/Explosion_Hit_1.png",
+      "sha256": "732327ff01b753f408fc28567869a8967f0e4a5a9ea2c831807175f0c1a9dd15"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/sounds/Explosion_Hit_1.ogg",
+      "file": "sounds/Explosion_Hit_1.ogg",
+      "sha256": "6a851fb6232f14013b28e11ceb85303b29af1c64848770a44901be4c1e33c7b5"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/BZ_Fire_1.png",
+      "file": "effects/textures/BZ_Fire_1.png",
+      "sha256": "e653301c4fa1b99fe301ffcbc959d8b7d280dbbe41071434d69a9812edb0e3b5"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/BZ_Fire_1.png",
+      "file": "effects/textures/BZ_Fire_1.png",
+      "sha256": "e653301c4fa1b99fe301ffcbc959d8b7d280dbbe41071434d69a9812edb0e3b5"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/sounds/Missile_1.ogg",
+      "file": "sounds/Missile_1.ogg",
+      "sha256": "e7aef9811fe9db8769209c466cffb7da14793221328b8b8c525f37f2a627655d"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/projectiles/Missile_3.png",
+      "file": "projectiles/Missile_3.png",
+      "sha256": "106660411c71fc6633046b364a385f4aa5ff09a1662c29cd766f5e18d0cdcdd4"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/Explosion_Hit_1.png",
+      "file": "effects/textures/Explosion_Hit_1.png",
+      "sha256": "732327ff01b753f408fc28567869a8967f0e4a5a9ea2c831807175f0c1a9dd15"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/sounds/Explosion_Hit_1.ogg",
+      "file": "sounds/Explosion_Hit_1.ogg",
+      "sha256": "6a851fb6232f14013b28e11ceb85303b29af1c64848770a44901be4c1e33c7b5"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/BZ_Fire_1.png",
+      "file": "effects/textures/BZ_Fire_1.png",
+      "sha256": "e653301c4fa1b99fe301ffcbc959d8b7d280dbbe41071434d69a9812edb0e3b5"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/BZ_Fire_1.png",
+      "file": "effects/textures/BZ_Fire_1.png",
+      "sha256": "e653301c4fa1b99fe301ffcbc959d8b7d280dbbe41071434d69a9812edb0e3b5"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/sounds/Missile_1.ogg",
+      "file": "sounds/Missile_1.ogg",
+      "sha256": "e7aef9811fe9db8769209c466cffb7da14793221328b8b8c525f37f2a627655d"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/projectiles/Missile_3.png",
+      "file": "projectiles/Missile_3.png",
+      "sha256": "106660411c71fc6633046b364a385f4aa5ff09a1662c29cd766f5e18d0cdcdd4"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/Explosion_Hit_1.png",
+      "file": "effects/textures/Explosion_Hit_1.png",
+      "sha256": "732327ff01b753f408fc28567869a8967f0e4a5a9ea2c831807175f0c1a9dd15"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/sounds/Explosion_Hit_1.ogg",
+      "file": "sounds/Explosion_Hit_1.ogg",
+      "sha256": "6a851fb6232f14013b28e11ceb85303b29af1c64848770a44901be4c1e33c7b5"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/BZ_Fire_1.png",
+      "file": "effects/textures/BZ_Fire_1.png",
+      "sha256": "e653301c4fa1b99fe301ffcbc959d8b7d280dbbe41071434d69a9812edb0e3b5"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/BZ_Fire_1.png",
+      "file": "effects/textures/BZ_Fire_1.png",
+      "sha256": "e653301c4fa1b99fe301ffcbc959d8b7d280dbbe41071434d69a9812edb0e3b5"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/sounds/BeamCannon_1.ogg",
+      "file": "sounds/BeamCannon_1.ogg",
+      "sha256": "1de4255f25753d3aa7778e8f4d3753d663c9f98ffec62f79e10273573a9d77a2"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/projectiles/Beam_2.png",
+      "file": "projectiles/Beam_2.png",
+      "sha256": "a45dc5d7459906aedc0a4706f996d374dd143f7b809a74fdd551ce09e98a5a3b"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/Beam_Hit_2_Pink.png",
+      "file": "effects/textures/Beam_Hit_2_Pink.png",
+      "sha256": "6ae50ba32896e77d142b970fbb41af20d15f9b5f4aa81a51ba58790fcbf4ebd9"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/sounds/Beam_Hit_1.ogg",
+      "file": "sounds/Beam_Hit_1.ogg",
+      "sha256": "e17950dd57ba15c163c306ff5501392da1345aafbba3457a6989df41114c410f"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/Beam_Fire_1_Pink.png",
+      "file": "effects/textures/Beam_Fire_1_Pink.png",
+      "sha256": "85f43794e1b064203fd658e7c51e22e4b84a003fc48e52d2c2d6242af8099888"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/sounds/HeatHawk_1.ogg",
+      "file": "sounds/HeatHawk_1.ogg",
+      "sha256": "fbdea98ff5f3bc4b365492f564b244284d56f48c89cc9b835b4c3b1ae316be8e"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/Cqb_Hit_1.png",
+      "file": "effects/textures/Cqb_Hit_1.png",
+      "sha256": "3de5e495b651de18f15e1dcfb2b8a45990be935d267de86e6e8b014475606be7"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/sounds/Cqb_Hit_1.ogg",
+      "file": "sounds/Cqb_Hit_1.ogg",
+      "sha256": "d6afcefdc94edd14160f6fae011971288202fab3e208d62718271f487d261200"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/sounds/Cqb_Hit_2.ogg",
+      "file": "sounds/Cqb_Hit_2.ogg",
+      "sha256": "3a1ac275a0ebad9d2ce42d804b44435e2bff7b4a82233149f28f77662852a153"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/sounds/Cqb_Hit_3.ogg",
+      "file": "sounds/Cqb_Hit_3.ogg",
+      "sha256": "23fd7f6872aaa79595ac50dae7fc52015aa163826e17db6fec88804f053b5bc3"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/Cqb_Fire_2_White.png",
+      "file": "effects/textures/Cqb_Fire_2_White.png",
+      "sha256": "c44104bf66ac7621748818dd65c3c6696d2444c4741adfc7355efa5346186c21"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/Cqb_Fire_1_White_L.png",
+      "file": "effects/textures/Cqb_Fire_1_White_L.png",
+      "sha256": "8e3f0c51e2bfd228e4917ee8e66393b5a2c1d249103e8958d604fa8f40e8204e"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/sounds/Vulcan_1.ogg",
+      "file": "sounds/Vulcan_1.ogg",
+      "sha256": "3e0a3913f52c28065d0d8276e8e01897a5fcedb16ecfa0ef7ceb7ad68db5a7dc"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/projectiles/MG_1.png",
+      "file": "projectiles/MG_1.png",
+      "sha256": "d30ae88d4efd68d95e23d15f2e9cda499d5f81fa25ba95a789274c6dfc8e2b3c"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/MG_Hit_1.png",
+      "file": "effects/textures/MG_Hit_1.png",
+      "sha256": "3a075cdabdef14e25948edbfac2062d24c0d03ef26201388d62d6d320bfe7988"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/sounds/MachineGun_Hit_1.ogg",
+      "file": "sounds/MachineGun_Hit_1.ogg",
+      "sha256": "c75b05847514bccb165b5b91a0b3c877538db373de4a7c27bbfccbd49affc29d"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/effects/textures/MG_Fire_1.png",
+      "file": "effects/textures/MG_Fire_1.png",
+      "sha256": "5b69226f5c5d88af4bfaa63834f14b22869f0257eddb57f3a45747de9b177df3"
+    },
+    {
       "sourceProject": "ProjectDuel",
       "source": "Assets/Features/Battle/Audio/MechFoot_2.ogg",
       "file": "sounds/duel-MechFoot_2.ogg",
@@ -3043,6 +3553,12 @@
       "source": "Assets/Features/Battle/Prefabs/BattleObject/Unit/Mech/RX_78_1/Unit_RX_78_1.prefab",
       "file": "units/RX_78_1/source-mobility.prefab",
       "sha256": "4c4253929cb0dfa5f15cd83c527392d407096640c8cd0ff8ef349e2192713a94"
+    },
+    {
+      "sourceProject": "ProjectDuel",
+      "source": "Assets/Features/Battle/Prefabs/BattleObject/Unit/Mech/RX_77_2/Unit_RX_77_2.prefab",
+      "file": "units/RX_77_2/source-mobility.prefab",
+      "sha256": "177a9e7a9899a524f656d64ee86fab4c715272a3d143645234353221d1e91e31"
     },
     {
       "sourceProject": "ProjectGreed",
@@ -3244,6 +3760,12 @@
     },
     {
       "sourceProject": "ProjectGreed",
+      "source": "assets/ui/weapon-icons/Cqb_1.png",
+      "file": "ui/weapon-icons/Cqb_1.png",
+      "sha256": "addef2fcddcbafe75ce56d6726ea0e05bf6bfd8f0dec4d74b8cb9fe6f7469abe"
+    },
+    {
+      "sourceProject": "ProjectGreed",
       "source": "assets/ui/weapon-icons/BeamRifle_1.png",
       "file": "ui/weapon-icons/BeamRifle_1.png",
       "sha256": "1c39eb0a3865efd0d6c5e6bf2d87610df0780796ae72986c1e4a4c6501944ce8"
@@ -3265,6 +3787,72 @@
       "source": "assets/ui/weapon-icons/Cqb_1.png",
       "file": "ui/weapon-icons/Cqb_1.png",
       "sha256": "addef2fcddcbafe75ce56d6726ea0e05bf6bfd8f0dec4d74b8cb9fe6f7469abe"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/ui/weapon-icons/Cqb_1.png",
+      "file": "ui/weapon-icons/Cqb_1.png",
+      "sha256": "addef2fcddcbafe75ce56d6726ea0e05bf6bfd8f0dec4d74b8cb9fe6f7469abe"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/ui/weapon-icons/BeamRifle_1.png",
+      "file": "ui/weapon-icons/BeamRifle_1.png",
+      "sha256": "1c39eb0a3865efd0d6c5e6bf2d87610df0780796ae72986c1e4a4c6501944ce8"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/ui/weapon-icons/Ciws_1.png",
+      "file": "ui/weapon-icons/Ciws_1.png",
+      "sha256": "20a067616788210ad24bf19be9f29095c6634b96c26d24d24b37b988fd0d7ea8"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/ui/weapon-icons/ShellCannon_1.png",
+      "file": "ui/weapon-icons/ShellCannon_1.png",
+      "sha256": "9bda92aad9c47234edda5536f3fa8cf0d0ffd98e282b7e9ab94b5ffd28037386"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/ui/weapon-icons/Missile_1.png",
+      "file": "ui/weapon-icons/Missile_1.png",
+      "sha256": "c61742629d10875ff64518f9da83660c9e58f47f535c3e60a17b5f29a2245902"
+    },
+    {
+      "sourceProject": "ProjectGreed",
+      "source": "assets/ui/weapon-icons/Cqb_1.png",
+      "file": "ui/weapon-icons/Cqb_1.png",
+      "sha256": "addef2fcddcbafe75ce56d6726ea0e05bf6bfd8f0dec4d74b8cb9fe6f7469abe"
+    },
+    {
+      "sourceProject": "BattleOperation2",
+      "source": "Resource/Image/Fx/Weapon/Beam/Charge/Image/Beam_Charge_1_Pink.png",
+      "file": "effects/textures/Beam_Charge_1_Pink.png",
+      "sha256": "90e85d555dc4084de6fabcce9e61debe2fb1302d6bb4a39b6312562c2399f463"
+    },
+    {
+      "sourceProject": "BattleOperation2",
+      "source": "Resource/Sound/SE/Weapon/Fire/BeamCharge_1.ogg",
+      "file": "sounds/BeamCharge_1.ogg",
+      "sha256": "107d491afad93ebf04818c56e1d981b3d2f37c70c6aae9ef043f765801a95204"
+    },
+    {
+      "sourceProject": "BattleOperation2",
+      "source": "Resource/Sound/SE/Action/Common/CriticalAttack_1.wav",
+      "file": "sounds/CriticalAttack_1.wav",
+      "sha256": "ac0da894aa9618de8db9c970d24852995f43aa7f0e9197242ea2302b5b67a3bc"
+    },
+    {
+      "sourceProject": "BattleOperation2",
+      "source": "Resource/Sound/SE/Unit/Locked.ogg",
+      "file": "sounds/missile-Locked.ogg",
+      "sha256": "9de0f76403cac6c63636ce5095ea3595022e8acae80994bcad19996854ffbf8d"
+    },
+    {
+      "sourceProject": "BattleOperation2",
+      "source": "Resource/Image/Fx/Weapon/Beam/Charge/Image/Beam_Charge_4_Pink.png",
+      "file": "effects/textures/Beam_Charge_4_Pink.png",
+      "sha256": "de0abcdb05bb15a1303eb1748c0436630a27c2a4d5c9f20b752a7dad27da8099"
     },
     {
       "sourceProject": "BattleOperation2",
@@ -3319,42 +3907,6 @@
       "source": "Resource/Image/Fx/Weapon/Beam/Common/Image/Beam_TrailLine_1_S_Yellow.png",
       "file": "effects/trails/Beam_TrailLine_1_S_Yellow.png",
       "sha256": "3158d7626422dfbe901655ae6c897633e8c7ae45b01bbb0711cab23526e65177"
-    },
-    {
-      "sourceProject": "ProjectGreed",
-      "source": "assets/animations/Common_Melee_F.json",
-      "file": "animations/MS_06F/Common_Melee_F.json",
-      "sha256": "87448fdbf322488dfe7d1fcf27ac4e29ed569ad39625099088a6120d11c1a5dc"
-    },
-    {
-      "sourceProject": "ProjectGreed",
-      "source": "assets/effects/textures/Cqb_Fire_1_White_R.png",
-      "file": "effects/textures/Cqb_Fire_1_White_R.png",
-      "sha256": "25d4e655332c86b08f0e3041c1b7af3c130d5cc8ea453ace8e15e0804ffd70bb"
-    },
-    {
-      "sourceProject": "ProjectGreed",
-      "source": "assets/effects/textures/Cqb_Fire_1_White_L.png",
-      "file": "effects/textures/Cqb_Fire_1_White_L.png",
-      "sha256": "8e3f0c51e2bfd228e4917ee8e66393b5a2c1d249103e8958d604fa8f40e8204e"
-    },
-    {
-      "sourceProject": "ProjectGreed",
-      "source": "assets/animations/Common_Melee_F.json",
-      "file": "animations/MS_09/Common_Melee_F.json",
-      "sha256": "87448fdbf322488dfe7d1fcf27ac4e29ed569ad39625099088a6120d11c1a5dc"
-    },
-    {
-      "sourceProject": "ProjectGreed",
-      "source": "assets/effects/textures/Cqb_Fire_1_Yellow_L.png",
-      "file": "effects/textures/Cqb_Fire_1_Yellow_L.png",
-      "sha256": "574cf89ac9337c469287c44a7287d9d1bbb0f5684e3cc04ca46c606fd9ce3500"
-    },
-    {
-      "sourceProject": "ProjectGreed",
-      "source": "assets/animations/Common_Melee_F.json",
-      "file": "animations/MS_14A/Common_Melee_F.json",
-      "sha256": "87448fdbf322488dfe7d1fcf27ac4e29ed569ad39625099088a6120d11c1a5dc"
     }
   ]
 }
