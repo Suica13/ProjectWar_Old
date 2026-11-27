@@ -1,4 +1,5 @@
 // Run with node tools/bench-room.mjs. Uses the real server and thirty WebSocket clients.
+import net from "node:net";
 import { fork } from "node:child_process";
 import { once } from "node:events";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -10,6 +11,11 @@ const server = fork(new URL("../server.js", import.meta.url), [], {
   silent: true, env: { ...process.env, PORT: "0" }
 });
 const peers = [];
+let measuring = false;
+const summarize = values => {
+  const sorted = [...values].sort((a,b)=>a-b);
+  return {count:sorted.length,median:sorted[Math.floor(sorted.length*.5)],p95:sorted[Math.floor(sorted.length*.95)]};
+};
 const mixed = process.argv.includes("--mixed");
 const seconds = Number(process.env.BENCH_SECONDS || 30);
 assert.ok(Number.isFinite(seconds) && seconds >= 10 && seconds <= 600);
@@ -26,22 +32,55 @@ const snapBytes = () => peers.reduce((total,p) => total + p._socket.bytesRead,0)
 try {
   const [line] = await once(server.stdout,"data");
   const port = String(line).match(/:(\d+)/)[1];
+  // Shared downstream serialization models the VPS uplink. Five peers also
+  // have 110 ms propagation in each direction. TCP segment loss is not modeled.
+  let linkFree = 0, connections = 0;
+  const proxy = net.createServer(client => {
+    const delay = connections++ >= 25 ? 110 : 0;
+    client.setNoDelay(true);
+    const upstream = net.connect({port,host:"127.0.0.1",noDelay:true});
+    const timers = new Set();
+    const deliver = (dest,buf,ms) => {
+      const timer=setTimeout(()=>{timers.delete(timer);if(!dest.destroyed)dest.write(buf)},ms);
+      timers.add(timer);
+    };
+    client.on("data",buf=>deliver(upstream,buf,delay));
+    upstream.on("data",buf=>{
+      const now=performance.now();
+      linkFree=Math.max(now,linkFree)+buf.length*8/50000;
+      deliver(client,buf,linkFree-now+delay);
+    });
+    const close=()=>{for(const timer of timers)clearTimeout(timer);client.destroy();upstream.destroy();};
+    for(const sock of [client,upstream]){sock.on("error",close);sock.on("close",close);}
+  });
+  await new Promise(r=>proxy.listen(0,"127.0.0.1",r));
+  proxy.unref();
   for (let i=0;i<30;i++) {
-    const ws = new WebSocket(`ws://127.0.0.1:${port}/ws?stream=2`);
+    const ws = new WebSocket(`ws://127.0.0.1:${proxy.address().port}/ws?stream=2`);
     peers.push(ws);
     ws.frames = 0;
+    ws.pings = []; ws.gaps = [];
     ws.on("message", raw => {
       const m = JSON.parse(raw);
+      if (m.type === "pong" && ws.pingStart != null) {
+        assert.ok(m.sentAt == null || m.sentAt === ws.pingStart);
+        ws.pings.push(performance.now()-ws.pingStart);
+        ws.pingStart=null;
+      }
       if (m.type === "room") ws.room = m;
       if (m.type === "welcome") ws.id = m.id;
       if (m.type !== "state_patch" && m.type !== "state_full") return;
       ws.state = m.state || restoreFlightState(ws.state,m.delta);
+      if (measuring) {
+        const now=performance.now();
+        if (ws.received != null) ws.gaps.push(now-ws.received);
+        ws.received=now;
+      }
       ws.frames++;
       const ack = () => {
         if (ws.readyState === WebSocket.OPEN) send(ws,{type:"frame_ack",frame:m.frame});
       };
-      if (i >= 25) setTimeout(ack,220);
-      else ack();
+      ack();
     });
     await once(ws,"open");
     const [unit,kit] = kits[mixed ? i % kits.length : 0];
@@ -63,10 +102,15 @@ try {
   const start=performance.now(), initialTime=host.state.time, initialFrames=peers.map(p=>p.frames);
   let last=start, bytes=snapBytes(), maxMbps=0, samples=0;
   const initialBytes=bytes;
+  measuring = true;
   const fireEvents = new Set();
   while (performance.now()-start < seconds*1000) {
     for (const e of host.state.events) if (e.type === "fire") fireEvents.add(e.id);
     for (const [i,ws] of peers.entries()) {
+      if ((samples+i)%15===0 && ws.pingStart == null) {
+        ws.pingStart=performance.now();
+        send(ws,{type:"ping",sentAt:ws.pingStart});
+      }
       const actor = ws.state.actors.find(a=>a.id===ws.id);
       const dir = actor.team ? -1 : 1;
       const target = mixed && ws.state.actors.find(a=>a.team!==actor.team && a.hp>0);
@@ -88,6 +132,10 @@ try {
   const rates=peers.map((p,i)=>(p.frames-initialFrames[i])/elapsed);
   const stats={scenario:mixed?"mixed":"machine guns",players:30,seconds:elapsed,fireEvents:fireEvents.size,avgMbps:(snapBytes()-initialBytes)*8/1e6/elapsed,
     peakOneSecondMbps:maxMbps,simulationSecondsPerSecond:(host.state.time-initialTime)/elapsed,
+    normalRttMs:summarize(peers.slice(0,25).flatMap(p=>p.pings)),
+    slowRttMs:summarize(peers.slice(25).flatMap(p=>p.pings)),
+    normalGapMs:summarize(peers.slice(0,25).flatMap(p=>p.gaps)),
+    slowGapMs:summarize(peers.slice(25).flatMap(p=>p.gaps)),
     minimumNormalHz:Math.min(...rates.slice(0,25)),minimumSlowHz:Math.min(...rates.slice(25))};
   console.log(JSON.stringify(stats,null,2));
   assert.ok(fireEvents.size >= 30);

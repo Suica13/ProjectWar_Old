@@ -49,6 +49,38 @@ export async function loadEffects(data) {
   );
   return images;
 }
+// Bake reusable halo frames at native sprite resolution. Quantize the blur
+// radius so camera zoom cannot accumulate an unbounded set of variants.
+const halos = new WeakMap();
+const haloEntries = [];
+let haloBytes = 0;
+const haloByteLimit = 12 * 1024 * 1024;
+function haloFrame(image, frame, width, height, radius, color) {
+  let frames = halos.get(image);
+  if (!frames) halos.set(image, frames = new Map());
+  const key = frame + "/" + radius + "/" + color;
+  if (frames.has(key)) return frames.get(key);
+  const tile = document.createElement("canvas");
+  const pad = radius * 2;
+  tile.width = Math.ceil(width) + pad*2;
+  tile.height = height + pad*2;
+  const brush = tile.getContext("2d");
+  brush.shadowColor = color;
+  brush.shadowBlur = radius;
+  brush.drawImage(image,frame*width,0,width,height,pad,pad,width,height);
+  const bytes = tile.width * tile.height * 4;
+  while (haloEntries.length && haloBytes + bytes > haloByteLimit) {
+    const oldest = haloEntries.shift();
+    oldest.frames.delete(oldest.key);
+    haloBytes -= oldest.bytes;
+  }
+  if (bytes <= haloByteLimit) {
+    haloEntries.push({frames,key,bytes});
+    haloBytes += bytes;
+    frames.set(key,tile);
+  }
+  return tile;
+}
 export function drawEffect(
   ctx,
   data,
@@ -84,7 +116,17 @@ export function drawEffect(
   ctx.globalAlpha *= effect.alpha;
   if (!crowded && /Cqb_(Fire|Hit)|Beam_Fire|MG_Fire|BZ_Fire/.test(id)) {
     ctx.shadowColor = /Pink/.test(id) ? "#ff83cf66" : /Yellow/.test(id) ? "#ffe57966" : /Cqb_Hit/.test(id) ? "#fff1b740" : "#ffd38a66";
-    ctx.shadowBlur = /Cqb_Hit/.test(id) ? 4 : 6;
+    const blur = /Cqb_Hit/.test(id) ? 4 : 6;
+    if (typeof document !== "undefined" && ctx.getTransform) {
+      const transform = ctx.getTransform();
+      const radius = Math.min(20,Math.max(1,Math.round(blur/Math.max(.1,Math.hypot(transform.a,transform.b)))));
+      const tile = haloFrame(image,frame,width,height,radius,ctx.shadowColor);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(tile,-width/2-radius*2,-height/2-radius*2);
+      ctx.restore();
+      return true;
+    }
+    ctx.shadowBlur = blur;
     ctx.globalCompositeOperation = "source-over";
   }
   ctx.imageSmoothingEnabled = false;

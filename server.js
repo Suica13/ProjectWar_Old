@@ -126,6 +126,8 @@ wss.on("connection", (ws, req) => {
   const stream = new URL(req.url, "http://localhost").searchParams.get("stream");
   ws.deltaStream = stream === "2" ? 2 : stream === "1" ? 1 : 0;
   ws.sentFrame = ws.ackedFrame = 0;
+  ws.frameTimes = new Map();
+  ws.feedbackMs = 0;
   ws.snapshotBudget = { socket:req.socket, written:req.socket.bytesWritten, at:performance.now(), credit:0 };
   const previous = token && sessions.get(token);
   if (token && (!previous || (previous.disconnectedAt && Date.now()-previous.disconnectedAt >= reconnectGrace))) {
@@ -166,12 +168,18 @@ wss.on("connection", (ws, req) => {
     try {
       const m = JSON.parse(raw);
       if (m.type === "frame_ack") {
-        if (Number.isInteger(m.frame) && m.frame > ws.ackedFrame && m.frame <= ws.sentFrame) ws.ackedFrame = m.frame;
+        if (Number.isInteger(m.frame) && m.frame > ws.ackedFrame && ws.frameTimes.has(m.frame)) {
+          const sample = performance.now() - ws.frameTimes.get(m.frame);
+          ws.feedbackMs = ws.feedbackMs ? .85*ws.feedbackMs + .15*sample : sample;
+          ws.ackedFrame = m.frame;
+          for (const frame of ws.frameTimes.keys()) if (frame <= m.frame) ws.frameTimes.delete(frame);
+        }
       } else if (m.type === "list_rooms") {
         ws.probe = !!m.statusOnly;
         roomList(ws);
-      } else if (m.type === "ping") send(ws, { type: "pong" });
-      else if (
+      } else if (m.type === "ping") {
+        send(ws, Number.isFinite(m.sentAt) ? {type:"pong",sentAt:m.sentAt} : {type:"pong"});
+      } else if (
         m.type === "return_lobby" &&
         ws.room?.world?.requestReturn(ws.room.host === ws.id)
       ) {
@@ -286,6 +294,8 @@ wss.on("connection", (ws, req) => {
         for (const c of room.clients) {
           c.streamBase = null;
           c.ackedFrame = c.sentFrame;
+          c.frameTimes.clear();
+          c.feedbackMs = 0;
           send(c, { type: "started" });
         }
       } else if(m.type === "select_deployment" && ws.room?.world){
@@ -347,15 +357,22 @@ const timer = setInterval(() => {
           returnRoom(room);
           continue;
         }
-        const peers = [...room.clients].filter(ws => ws.readyState === WebSocket.OPEN &&
-          hasSnapshotBudget(ws,now,share) && !ws.bufferedAmount && (!ws.deltaStream || ws.sentFrame - ws.ackedFrame < 3));
+        const peers = [...room.clients].filter(ws => {
+          const window = Math.min(6, Math.max(3, Math.ceil(ws.feedbackMs / 50) + 1));
+          return ws.readyState === WebSocket.OPEN && !ws.snapshotPending && !ws.bufferedAmount &&
+            hasSnapshotBudget(ws,now,share) && (!ws.deltaStream || ws.sentFrame - ws.ackedFrame < window);
+        });
         if (!peers.length) continue;
         const full = JSON.stringify(room.world.snapshot());
         const current = peers.some(ws => ws.deltaStream) ? JSON.parse(full) : null;
         const legacyPatches = new Map(), flightPatches = new Map();
-        for (const ws of peers) {
-          if (!ws.deltaStream) { ws.send(full); continue; }
+        const world = room.world;
+        const deliver = ws => {
+          ws.snapshotPending = false;
+          if (ws.readyState !== WebSocket.OPEN || ws.bufferedAmount || ws.room !== room || room.world !== world) return;
+          if (!ws.deltaStream) { ws.send(full); return; }
           const frame = ++ws.sentFrame;
+          ws.frameTimes.set(frame,performance.now());
           if (ws.streamBase) {
             const patches = ws.deltaStream === 2 ? flightPatches : legacyPatches;
             const encode = ws.deltaStream === 2 ? flightDelta : stateDelta;
@@ -365,6 +382,15 @@ const timer = setInterval(() => {
             ws.send('{"type":"state_full","frame":' + frame + ',"state":' + full + '}');
           }
           ws.streamBase = current;
+        };
+        for (const [index,ws] of peers.entries()) {
+          // Spread a large broadcast across one update instead of filling the
+          // shared uplink at once. Control messages can pass between batches.
+          const delay = peers.length >= 16 ? Math.floor(index*32/peers.length) : 0;
+          if (delay) {
+            ws.snapshotPending = true;
+            setTimeout(deliver,delay,ws);
+          } else deliver(ws);
         }
       }
 }, 1000 / 60);

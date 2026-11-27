@@ -379,7 +379,7 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
     $("roomPanel").hidden = true;
     $("roomEmpty").hidden = false;
     pingAt = performance.now();
-    transmit({ type: "ping" });
+    transmit({ type: "ping", sentAt:pingAt });
     localStorage.setItem("projectwar-server-address", $("serverAddress").value);
     $("menuNotice").textContent = "选择房间加入，或创建新房间";
   };
@@ -424,7 +424,7 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
       updateServerMetrics();
     }
     if (m.type === "pong") {
-      serverPing = Math.round(performance.now() - pingAt);
+      serverPing = Math.round(performance.now() - (Number.isFinite(m.sentAt) ? m.sentAt : pingAt));
       updateServerMetrics();
     }
     if (m.type === "started") {
@@ -1445,7 +1445,7 @@ try {
     if (ws?.readyState === WebSocket.OPEN) {
       if(performance.now()-lastPacket>15000){ws.close();return;}
       pingAt = performance.now();
-      transmit({ type: "ping" });
+      transmit({ type: "ping", sentAt:pingAt });
     }
   }, 5000);
   slot =
