@@ -1,4 +1,4 @@
-// Run with node tools/bench-room.mjs. Uses the real server and thirty WebSocket clients.
+// Run with node tools/bench-room.mjs. Uses the real server and a full room of WebSocket clients.
 import net from "node:net";
 import { fork } from "node:child_process";
 import { once } from "node:events";
@@ -10,6 +10,9 @@ import { restoreFlightState } from "../public/state-stream.js";
 const server = fork(new URL("../server.js", import.meta.url), [], {
   silent: true, env: { ...process.env, PORT: "0" }
 });
+const players = Number(process.env.BENCH_PLAYERS || 50);
+assert.ok(Number.isInteger(players) && players >= 4 && players <= 50 && players%2 === 0);
+const normal = players - Math.ceil(players/6);
 const peers = [];
 let measuring = false;
 const summarize = values => {
@@ -32,30 +35,47 @@ const snapBytes = () => peers.reduce((total,p) => total + p._socket.bytesRead,0)
 try {
   const [line] = await once(server.stdout,"data");
   const port = String(line).match(/:(\d+)/)[1];
-  // Shared downstream serialization models the VPS uplink. Five peers also
+  // Shared downstream serialization models the VPS uplink. One sixth of peers also
   // have 110 ms propagation in each direction. TCP segment loss is not modeled.
   let linkFree = 0, connections = 0;
   const proxy = net.createServer(client => {
-    const delay = connections++ >= 25 ? 110 : 0;
+    const delay = connections++ >= normal ? 110 : 0;
     client.setNoDelay(true);
     const upstream = net.connect({port,host:"127.0.0.1",noDelay:true});
+    // TCP is ordered. Independent timers can reverse adjacent chunks when
+    // their deadlines land in the same millisecond and corrupt a deflate stream.
     const timers = new Set();
-    const deliver = (dest,buf,ms) => {
-      const timer=setTimeout(()=>{timers.delete(timer);if(!dest.destroyed)dest.write(buf)},ms);
-      timers.add(timer);
-    };
-    client.on("data",buf=>deliver(upstream,buf,delay));
+    function sender(dest) {
+      const queue = [];
+      let scheduled = false;
+      function flush() {
+        while (queue.length && queue[0].at <= performance.now()) {
+          const {buf} = queue.shift();
+          if (!dest.destroyed) dest.write(buf);
+        }
+        if (queue.length) {
+          const timer = setTimeout(() => { timers.delete(timer); flush(); }, Math.max(1,queue[0].at-performance.now()));
+          timers.add(timer);
+        } else scheduled = false;
+      }
+      return (buf,at) => {
+        queue.push({buf,at});
+        if (!scheduled) { scheduled = true; flush(); }
+      };
+    }
+    const toServer = sender(upstream), toClient = sender(client);
+    client.on("data",buf=>toServer(buf,performance.now()+delay));
     upstream.on("data",buf=>{
       const now=performance.now();
       linkFree=Math.max(now,linkFree)+buf.length*8/50000;
-      deliver(client,buf,linkFree-now+delay);
+      toClient(buf,linkFree+delay);
     });
     const close=()=>{for(const timer of timers)clearTimeout(timer);client.destroy();upstream.destroy();};
     for(const sock of [client,upstream]){sock.on("error",close);sock.on("close",close);}
   });
   await new Promise(r=>proxy.listen(0,"127.0.0.1",r));
   proxy.unref();
-  for (let i=0;i<30;i++) {
+  for (let i=0;i<players;i++) {
     const ws = new WebSocket(`ws://127.0.0.1:${proxy.address().port}/ws?stream=2`);
     peers.push(ws);
     ws.frames = 0;
@@ -91,14 +111,14 @@ try {
     if (i) send(ws,{type:"ready"});
   }
   const host = peers[0];
-  await until(()=>host.room.players.filter(p=>p.ready).length===29);
+  await until(()=>host.room.players.filter(p=>p.ready).length===players-1);
   send(host,{type:"start"});
   await until(()=>peers.every(p=>p.frames));
   for (const ws of peers) send(ws,{type:"deploy",loadout:{...ws.loadout,formationSlot:0}});
   await until(()=>host.state?.match.phase==="active",25000);
-  assert.equal(host.state.actors.length,30);
-  assert.equal(host.state.actors.filter(a=>a.team===0&&a.hp>0).length,15);
-  assert.equal(host.state.actors.filter(a=>a.team===1&&a.hp>0).length,15);
+  assert.equal(host.state.actors.length,players);
+  assert.equal(host.state.actors.filter(a=>a.team===0&&a.hp>0).length,players/2);
+  assert.equal(host.state.actors.filter(a=>a.team===1&&a.hp>0).length,players/2);
   const start=performance.now(), initialTime=host.state.time, initialFrames=peers.map(p=>p.frames);
   let last=start, bytes=snapBytes(), maxMbps=0, samples=0;
   const initialBytes=bytes;
@@ -130,13 +150,13 @@ try {
   }
   const elapsed=(performance.now()-start)/1000;
   const rates=peers.map((p,i)=>(p.frames-initialFrames[i])/elapsed);
-  const stats={scenario:mixed?"mixed":"machine guns",players:30,seconds:elapsed,fireEvents:fireEvents.size,avgMbps:(snapBytes()-initialBytes)*8/1e6/elapsed,
+  const stats={scenario:mixed?"mixed":"machine guns",players,seconds:elapsed,fireEvents:fireEvents.size,avgMbps:(snapBytes()-initialBytes)*8/1e6/elapsed,
     peakOneSecondMbps:maxMbps,simulationSecondsPerSecond:(host.state.time-initialTime)/elapsed,
-    normalRttMs:summarize(peers.slice(0,25).flatMap(p=>p.pings)),
-    slowRttMs:summarize(peers.slice(25).flatMap(p=>p.pings)),
-    normalGapMs:summarize(peers.slice(0,25).flatMap(p=>p.gaps)),
-    slowGapMs:summarize(peers.slice(25).flatMap(p=>p.gaps)),
-    minimumNormalHz:Math.min(...rates.slice(0,25)),minimumSlowHz:Math.min(...rates.slice(25))};
+    normalRttMs:summarize(peers.slice(0,normal).flatMap(p=>p.pings)),
+    slowRttMs:summarize(peers.slice(normal).flatMap(p=>p.pings)),
+    normalGapMs:summarize(peers.slice(0,normal).flatMap(p=>p.gaps)),
+    slowGapMs:summarize(peers.slice(normal).flatMap(p=>p.gaps)),
+    minimumNormalHz:Math.min(...rates.slice(0,normal)),minimumSlowHz:Math.min(...rates.slice(normal))};
   console.log(JSON.stringify(stats,null,2));
   assert.ok(fireEvents.size >= 30);
   assert.ok(stats.simulationSecondsPerSecond>.95 && stats.minimumNormalHz>=14 && stats.minimumSlowHz>=7);

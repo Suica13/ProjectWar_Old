@@ -1,3 +1,4 @@
+import { TEAM_CAPACITY } from "./room-limits.js";
 import { clientConfig, serverEndpoint, assetUrl } from "./assets.js";
 import { unitData } from "./catalog.js";
 const $ = (id) => document.getElementById(id);
@@ -148,10 +149,10 @@ export class LobbyUI {
       const group = document.createElement("section");
       group.className = `team-slot team-${team}`;
       const h = document.createElement("h3");
-      h.textContent = `队伍 ${team ? "B" : "A"}  ${room.players.filter((p) => p.team === team).length} / 15`;
+      h.textContent = `队伍 ${team ? "B" : "A"}  ${room.players.filter((p) => p.team === team).length} / ${TEAM_CAPACITY}`;
       const header=document.createElement("div");header.className="team-header";
       const join=document.createElement("button");join.textContent="\u52a0\u5165\u961f\u4f0d";join.dataset.joinTeam=team;
-      join.disabled=room.playing || room.players.find(p=>p.id===id)?.team===team || room.players.filter(p=>p.team===team).length>=15;
+      join.disabled=room.playing || room.players.find(p=>p.id===id)?.team===team || room.players.filter(p=>p.team===team).length>=TEAM_CAPACITY;
       join.onclick=()=>this.actions.joinTeam(team);
       const add=this.aiButtons[team];add.textContent="\u6dfb\u52a0 AI";
       header.append(h,join,add);group.append(header);
@@ -193,7 +194,7 @@ export class LobbyUI {
     ])
       $(button).disabled =
         room.host !== id ||
-        room.players.filter((p) => p.team === team).length >= 15 ||
+        room.players.filter((p) => p.team === team).length >= TEAM_CAPACITY ||
         room.playing;
   }
 }

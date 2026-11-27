@@ -1,3 +1,4 @@
+import { ROOM_CAPACITY, TEAM_CAPACITY } from "./public/room-limits.js";
 import { stateDelta, flightDelta } from "./public/state-stream.js";
 import { randomBytes } from "node:crypto";
 import { teamSpawn } from "./public/battle-map.js";
@@ -31,9 +32,9 @@ export const server = http.createServer((req, res) => {
 const wss = new WebSocketServer({
   server, path: "/ws", maxPayload: 4096,
   perMessageDeflate: {
-    serverNoContextTakeover: true, clientNoContextTakeover: true,
+    serverNoContextTakeover: false, clientNoContextTakeover: true,
     threshold: 1024, concurrencyLimit: 4,
-    zlibDeflateOptions: { level: 1 },
+    zlibDeflateOptions: { level: 2 },
   },
 });
 let serial = 0;
@@ -42,6 +43,23 @@ const sessions = new Map();
 const reconnectGrace = 60000;
 // Share 36 Mbit/s of snapshot traffic across all active battles on a 50 Mbit/s uplink.
 const snapshotBytesPerSecond = 36_000_000 / 8;
+// Only round the detached wire copy. The simulation, projectile trajectory
+// baselines and event identities retain full precision.
+function roundFields(object, fields, scale) {
+  for (const field of fields) {
+    const value = object[field];
+    if (Number.isFinite(value)) object[field] = Math.round(value * scale) / scale;
+  }
+}
+const motionFields = ["x","y","vx","vy","moveVX","moveVY","elevation","en","heat","walkSpeed"];
+const timingFields = ["angle","moveAngle","boostAge","cooldown","dead","reload","walkStart","clipStart","switchUntil","animationEnd","dpProtection"];
+function compactActors(state) {
+  for (const actor of state.actors) {
+    roundFields(actor,motionFields,10);
+    roundFields(actor,timingFields,1000);
+  }
+  return state;
+}
 function hasSnapshotBudget(ws, now, share) {
   const budget = ws.snapshotBudget;
   const written = budget.socket.bytesWritten;
@@ -192,8 +210,8 @@ wss.on("connection", (ws, req) => {
         const team = m.team === 0 ? 0 : 1;
         const members = [...ws.room.clients, ...ws.room.bots];
         if (
-          members.length < 30 &&
-          members.filter((p) => p.team === team).length < 15
+          members.length < ROOM_CAPACITY &&
+          members.filter((p) => p.team === team).length < TEAM_CAPACITY
         ) {
           ws.room.bots.push(randomBot(data, ++serial, team));
           for (const c of ws.room.clients) c.ready = false;
@@ -208,7 +226,7 @@ wss.on("connection", (ws, req) => {
         for (const c of ws.room.clients) c.ready = false;
         lobby(ws.room);
       } else if(m.type === "join_team" && ws.room && !ws.room.world && [0,1].includes(m.team)) {
-        if([...ws.room.clients,...ws.room.bots].filter(p=>p.team===m.team).length<15){
+        if([...ws.room.clients,...ws.room.bots].filter(p=>p.team===m.team).length<TEAM_CAPACITY){
           ws.team=m.team;for(const c of ws.room.clients)c.ready=false;lobby(ws.room);
         }
       } else if (m.type === "loadout" && ws.room && !ws.room.world) {
@@ -225,7 +243,7 @@ wss.on("connection", (ws, req) => {
         }
         if (
           room?.world ||
-          (room?.clients.size || 0) + (room?.bots.length || 0) >= 30
+          (room?.clients.size || 0) + (room?.bots.length || 0) >= ROOM_CAPACITY
         ) {
           send(ws, { type: "error", message: "Room in battle or full" });
           return;
@@ -364,7 +382,8 @@ const timer = setInterval(() => {
         });
         if (!peers.length) continue;
         const full = JSON.stringify(room.world.snapshot());
-        const current = peers.some(ws => ws.deltaStream) ? JSON.parse(full) : null;
+        const current = peers.some(ws => ws.deltaStream) ? compactActors(JSON.parse(full)) : null;
+        const keyframe = peers.some(ws => ws.deltaStream && !ws.streamBase) ? JSON.stringify(current) : null;
         const legacyPatches = new Map(), flightPatches = new Map();
         const world = room.world;
         const deliver = ws => {
@@ -379,7 +398,7 @@ const timer = setInterval(() => {
             if (!patches.has(ws.streamBase)) patches.set(ws.streamBase, JSON.stringify(encode(ws.streamBase, current)));
             ws.send('{"type":"state_patch","frame":' + frame + ',"delta":' + patches.get(ws.streamBase) + '}');
           } else {
-            ws.send('{"type":"state_full","frame":' + frame + ',"state":' + full + '}');
+            ws.send('{"type":"state_full","frame":' + frame + ',"state":' + keyframe + '}');
           }
           ws.streamBase = current;
         };

@@ -1,4 +1,4 @@
-﻿# ProjectWar 0.3.3
+﻿# ProjectWar 0.3.4
 
 JavaScript + WebSocket 俯视角对战游戏。1920×1080 基准，固定摄像机，16:9 自动缩放。当前机体：吉姆、扎古ⅡF、陆战型吉姆、大魔、试作型高达、格鲁古古、钢加农。
 
@@ -20,7 +20,7 @@ node tools/package-windows.mjs ProjectWar-Server-13450
 
 ## 对战与操作
 
-开始游戏后选择离线或多人房间。最多 15v15，房主可向两边添加 AI；其他玩家全部准备后房主开始。进入部署面板，选择机体、套件及友方基地或已占据点，再确认出击。格纳库选择客制化目标，切换套件自动保存。
+开始游戏后选择离线或多人房间。最多 25v25，房主可向两边添加 AI；其他玩家全部准备后房主开始。进入部署面板，选择机体、套件及友方基地或已占据点，再确认出击。格纳库选择客制化目标，切换套件自动保存。
 
 - WASD：四向移动；鼠标：瞄准；左键：主武器开火；右键：锁定，射击朝向预判点。
 - 1～5：切换当前套件主武器；Q：固定副武器；E：冲撞；R：换弹。
@@ -54,6 +54,10 @@ node tools/import-rgm79.mjs F:/ProjectGreed F:/unity3D/UnityProject/ProjectDuel
 
 `npm.cmd test` 覆盖战斗模拟、资源、动画、AI、部署和真实 WebSocket。浏览器专项检查：`tests/identity-spectator-browser.mjs`、`tests/results-browser.mjs`、`tests/lobby-browser.mjs`。这些脚本使用本机 Edge 和打包后的 `client.html`；截图保存至不提交的 `tmp/verification/`。尚未验证公网高延迟或满房长时间负载。
 
+## 0.3.4
+
+房间支持 25v25。服务端压缩连续快照，并对传输副本中的机体位置、速度和动画时间做精度取整。
+
 ## 0.3.3
 
 枪口闪光和命中特效复用带光晕的动画帧。服务端根据客机实际确认耗时调整同步窗口，保留带宽预算和积压上限。Ping 回复携带对应请求的时间戳。
@@ -76,4 +80,4 @@ node tools/import-rgm79.mjs F:/ProjectGreed F:/unity3D/UnityProject/ProjectDuel
 - 单位排序后重新编号，编组同步库存编号。名称同行显示最终 COST 与复活时间，例如 `375C 37.5S`。
 - 开场 10 秒选择机体后自动出击；死亡机体保留碰撞和受击直至爆炸，负耐久达 -25% 立即爆炸。
 
-运行 `npm.cmd run release` 生成 `build/v0.3.3` 的独立 HTML、Windows 服务端、版本清单与 SHA-256 校验值。
+运行 `npm.cmd run release` 生成 `build/v0.3.4` 的独立 HTML、Windows 服务端、版本清单与 SHA-256 校验值。

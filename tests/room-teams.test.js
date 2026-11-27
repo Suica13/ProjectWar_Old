@@ -13,15 +13,15 @@ test('guests can join teams, full teams reject changes and battle locks team sel
  send(a,{type:'join',room:'maps',create:true,name:'Host'});await wait(a,'room');send(b,{type:'join',room:'maps',name:'Guest'});await wait(b,'room');
  send(b,{type:'join_team',team:0});await wait(a,'room',r=>r.players.find(p=>p.id===bid)?.team===0);
  send(b,{type:'join_team',team:1});await wait(a,'room',r=>r.players.find(p=>p.id===bid)?.team===1);
- for(let i=0;i<14;i++)for(const team of [0,1])send(a,{type:'add_bot',team});
- const full=await wait(b,'room',r=>r.players.length===30);assert.equal(full.players.filter(p=>p.team===0).length,15);assert.ok(full.players.filter(p=>p.bot).every(p=>/^AI-Normal\[[A-Z][0-9]{2}\]$/.test(p.name)));
+ for(let i=0;i<24;i++)for(const team of [0,1])send(a,{type:'add_bot',team});
+ const full=await wait(b,'room',r=>r.players.length===50);assert.equal(full.players.filter(p=>p.team===0).length,25);assert.ok(full.players.filter(p=>p.bot).every(p=>/^AI-Normal\[[A-Z][0-9]{2}\]$/.test(p.name)));
  send(b,{type:'join_team',team:0});send(b,{type:'ready'});
  const ready=await wait(a,'room',r=>r.players.find(p=>p.id===bid)?.ready);assert.equal(ready.players.find(p=>p.id===bid).team,1);
  send(a,{type:'start'});await wait(a,'started');
  send(a,{type:'deploy',loadout:{unit:'RGM_79',kit:'beam_spray'}});send(b,{type:'deploy',loadout:{unit:'RGM_79',kit:'beam_spray'}});
  await wait(a,'deployment',m=>m.ok);await wait(b,'deployment',m=>m.ok);
  const state=await wait(a,'state',m=>m.actors.find(p=>p.id===bid)?.awaitingSortie===false);
- assert.equal(state.actors.length,30);assert.equal(state.actors.find(p=>p.id===aid).team,0);assert.equal(state.actors.find(p=>p.id===bid).team,1);
+ assert.equal(state.actors.length,50);assert.equal(state.actors.find(p=>p.id===aid).team,0);assert.equal(state.actors.find(p=>p.id===bid).team,1);
  send(b,{type:'join_team',team:0});const next=await wait(b,'state',m=>m.time>state.time);assert.equal(next.actors.find(p=>p.id===bid).team,1);
  }finally{for(const p of peers)p.terminate();child.kill();await once(child,'exit');}
 });

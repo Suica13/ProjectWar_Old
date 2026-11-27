@@ -1,3 +1,4 @@
+import { ROOM_CAPACITY, TEAM_CAPACITY } from "./room-limits.js";
 import { restoreState, restoreFlightState } from "./state-stream.js";
 import {drawMapMarker,mapMarkers} from "./map-markers.js";
 import { inLockView, MIN_ZOOM, boundedViewAim, drawLockFrame, drawMotionFeedback } from "./combat-view.js";
@@ -1416,7 +1417,7 @@ try {
       offline ? createOfflineRoom(name) : joinRoom(name, true),
     joinTeam: (team) => {
       if(room?.local){
-        if(room.playing || room.players.filter(p=>p.team===team).length>=15)return;
+        if(room.playing || room.players.filter(p=>p.team===team).length>=TEAM_CAPACITY)return;
         room.players.find(p=>p.id===id).team=team;
         room.players.filter(p=>!p.bot).forEach(p=>p.ready=false);renderRoom(room);
       }else transmit({type:"join_team",team});
@@ -1424,8 +1425,8 @@ try {
     addBot: (team) => {
       if (room?.local) {
         if (
-          room.players.length >= 30 ||
-          room.players.filter((p) => p.team === team).length >= 15
+          room.players.length >= ROOM_CAPACITY ||
+          room.players.filter((p) => p.team === team).length >= TEAM_CAPACITY
         )
           return;
         room.players.push(randomBot(data, ++botSerial, team));

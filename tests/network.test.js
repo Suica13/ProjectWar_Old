@@ -56,20 +56,21 @@ test(
         a.messages.filter((m) => m.type === "room").at(-1).players.length,
         2,
       );
-      for (let i = 0; i < 15; i++)
+      for (let i = 0; i < 25; i++)
         for (const team of [0, 1])
           a.send(JSON.stringify({ type: "add_bot", team }));
       await new Promise((r) => setTimeout(r, 80));
       const full = a.messages.filter((m) => m.type === "room").at(-1);
-      assert.equal(full.players.length, 30);
+      assert.equal(full.players.length, 50);
       for (const team of [0, 1])
-        assert.equal(full.players.filter((p) => p.team === team).length, 15);
+        assert.equal(full.players.filter((p) => p.team === team).length, 25);
       c = await client();
       c.send(JSON.stringify({ type: "join", room: "test" }));
       a.send(JSON.stringify({ type: "start" }));
       await new Promise((r) => setTimeout(r, 50));
       assert.ok(c.messages.some((m) => m.type === "error"));
       assert.equal(a.states.length, 0);
+      await new Promise(r => setTimeout(r, 1000));
       for (const bot of full.players.filter((p) => p.bot))
         a.send(JSON.stringify({ type: "remove_bot", id: bot.id }));
       await new Promise((r) => setTimeout(r, 50));

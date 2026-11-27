@@ -1,3 +1,4 @@
+import { ROOM_CAPACITY } from "./room-limits.js";
 import { loadoutCost,costLabel,orderedInventory,inventoryNumber,unitData, UNIT_IDS, kitSlot, normalizeLoadout, normalizeFormation, formationLoadouts, mainSlots, normalizeInventory, inventoryUnits } from "./catalog.js";
 import { assetUrl } from "./assets.js";
 import { drawActor } from "./skeleton.js";
@@ -711,7 +712,7 @@ export class BaseUI {
       for (const text of [
         room.name,
         room.playing ? "作战中" : "等待准备",
-        `${room.players + (room.bots || 0)}/30${room.bots ? " · AI " + room.bots : ""}`,
+        `${room.players + (room.bots || 0)}/${ROOM_CAPACITY}${room.bots ? " · AI " + room.bots : ""}`,
       ]) {
         const td = document.createElement("td");
         td.textContent = text;
@@ -719,7 +720,7 @@ export class BaseUI {
       }
       const b = document.createElement("button");
       b.textContent = "加入";
-      b.disabled = room.playing || room.players + (room.bots || 0) >= 30;
+      b.disabled = room.playing || room.players + (room.bots || 0) >= ROOM_CAPACITY;
       b.onclick = () => this.actions.join(room.name);
       const action = document.createElement("td");
       action.append(b);
