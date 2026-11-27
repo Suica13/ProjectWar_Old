@@ -1,4 +1,4 @@
-import { restoreState } from "./state-stream.js";
+import { restoreState, restoreFlightState } from "./state-stream.js";
 import {drawMapMarker,mapMarkers} from "./map-markers.js";
 import { inLockView, MIN_ZOOM, boundedViewAim, drawLockFrame, drawMotionFeedback } from "./combat-view.js";
 import { SnapshotTimeline, LocalMotion } from "./network-motion.js";
@@ -6,7 +6,7 @@ import { ProjectileTrails } from "./projectile-trails.js";
 import { TouchControls } from "./touch-controls.js";
 import { drawRoleBadge } from "./unit-badge.js";
 import { Spectator } from "./spectator.js";
-import { loadBattleMap, drawBattleMap } from "./battle-map.js";
+import { loadBattleMap, drawBattleMap, scaledMap } from "./battle-map.js";
 import { settings, volume, saveSettings } from "./settings.js";
 import { unitData, mainSlots } from "./catalog.js";
 import {
@@ -31,10 +31,23 @@ let lobbyUI,
   onlinePlayers = 0,
   serverPing = null;
 let sortieUI;
+function softwareGraphics() {
+  const probe = document.createElement("canvas").getContext("webgl");
+  if (!probe) return true;
+  try {
+    const info = probe.getExtension("WEBGL_debug_renderer_info");
+    return !!info && /swiftshader|llvmpipe|softpipe|software rasterizer|basic render/i.test(probe.getParameter(info.UNMASKED_RENDERER_WEBGL));
+  } finally {
+    probe.getExtension("WEBGL_lose_context")?.loseContext();
+  }
+}
+const softwareRenderer = softwareGraphics();
 const $ = (id) => document.getElementById(id),
   canvas = $("game"),
-  ctx = canvas.getContext("2d"),
+  displayContext = canvas.getContext("2d",{alpha:false,willReadFrequently:softwareRenderer}),
   view = $("viewport");
+let ctx = displayContext, rasterCanvas, rasterTried = false, rasterBaseline = 0;
+let sampleStart = 0, sampleFrames = 0, slowFrames = 0;
 const W = 1920,
   H = 1080,
   anchor = { x: 960, y: 640 };
@@ -54,7 +67,23 @@ function resizeSurface() {
     canvas.width = width;
     canvas.height = height;
   }
+  if (ctx !== displayContext && (rasterCanvas.width !== width || rasterCanvas.height !== height)) {
+    rasterCanvas.width = width;
+    rasterCanvas.height = height;
+  }
   ctx.setTransform(width / W, 0, 0, height / H, 0, 0);
+}
+function useRasterSurface(enable) {
+  if (enable && !rasterCanvas) {
+    rasterCanvas = document.createElement("canvas");
+    rasterCanvas.className = "battle-raster";
+    rasterCanvas.setAttribute("aria-hidden","true");
+    canvas.after(rasterCanvas);
+  }
+  if (rasterCanvas) rasterCanvas.hidden = !enable;
+  canvas.style.opacity = enable ? "0" : "";
+  ctx = enable ? rasterCanvas.getContext("2d",{alpha:false,willReadFrequently:true}) : displayContext;
+  resizeSurface();
 }
 function resize() {
   const width = document.documentElement.clientWidth;
@@ -259,6 +288,8 @@ function begin() {
   $("start").hidden = true;
   audio.unlock().catch(console.error);
   playMusic();
+  useRasterSurface(false);
+  rasterTried = false; rasterBaseline = 0; sampleStart = 0;
   sortieUI.selected = base.profile.unit;
   sortieUI.close();
   sortieUI.selectedIndex = undefined;
@@ -325,7 +356,7 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
   $("menuNotice").textContent = "CONNECTING...";
   try {
     const target=new URL(endpoint);
-    target.searchParams.set("stream","1");
+    target.searchParams.set("stream","2");
     if(retry && resumeToken)target.searchParams.set("resume",resumeToken);
     ws = new WebSocket(target);
     const peer=ws;
@@ -406,7 +437,7 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
       $("connection").textContent = "ONLINE / " + room.name;
     }
     if (m.type === "state_full" || m.type === "state_patch") {
-      wireState = m.type === "state_full" ? m.state : restoreState(wireState, m.delta);
+      wireState = m.type === "state_full" ? m.state : (m.delta.flight ? restoreFlightState : restoreState)(wireState, m.delta);
       pendingFrame = { state: wireState, frame: m.frame, connection };
     }
     if (m.type === "state") acceptState(m);
@@ -432,6 +463,7 @@ function leave(close = true) {
   sortieUI?.close();
   resetInput();
   started = false;
+  useRasterSurface(false);
   localWorld = null;
   state = null;
   pendingFrame = null;
@@ -581,6 +613,7 @@ function startLocal() {
 function returnToRoom(destination = "room") {
   resetInput();
   started = false;
+  useRasterSurface(false);
   localWorld = null;
   state = null;
   pendingFrame = null;
@@ -931,7 +964,7 @@ function updateHud(me) {
   $("target").style.color = me.lock ? "#ffb277" : "#9ab5bc";
   sortieUI.update(state, me);
 }
-let radarTerrain, radarTerrainKey;
+let radarTerrain;
 function drawWorld(me, actors, time) {
   ctx.fillStyle = "#14222c";
   ctx.fillRect(0, 0, W, H);
@@ -939,11 +972,15 @@ function drawWorld(me, actors, time) {
   ctx.translate(anchor.x, anchor.y);
   ctx.scale(cameraZoom, cameraZoom);
   ctx.translate(-me.x - cameraPan.x, -me.y - cameraPan.y);
-  drawBattleMap(ctx, data.battleMap, mapCanvas, state.buildings, {
+  const bounds = {
     x: me.x + cameraPan.x - anchor.x / cameraZoom,
     y: me.y + cameraPan.y - anchor.y / cameraZoom,
     width: W / cameraZoom, height: H / cameraZoom,
-  });
+  };
+  drawBattleMap(ctx, data.battleMap, mapCanvas, state.buildings, bounds);
+  const visible = point => point.x > bounds.x - 300 && point.y > bounds.y - 300 &&
+    point.x < bounds.x + bounds.width + 300 && point.y < bounds.y + bounds.height + 300;
+  const crowded = actors.length >= 16;
   for (const p of state.points || []) {
     ctx.strokeStyle =
       p.owner == null ? "#b9bcc2" : p.owner ? "#ff707b" : "#65cfff";
@@ -981,7 +1018,7 @@ function drawWorld(me, actors, time) {
       ctx.ellipse(a.x + 6, a.y + 12, 35, 27, 0, 0, Math.PI * 2);
       ctx.fill();
     }
-    drawActor(ctx, data, images, a, a.renderTime ?? time);
+    drawActor(ctx, data, images, a, a.renderTime ?? time, TUNING.scale, crowded);
     if (a.hp > 0 && (a.spawnProtectedUntil || 0) > state.time) {
       ctx.strokeStyle = "#8beaffaa";
       ctx.lineWidth = 2;
@@ -990,15 +1027,18 @@ function drawWorld(me, actors, time) {
       ctx.stroke();
     }
   }
+  const visibleProjectiles = state.projectiles.filter(visible);
   projectileTrails.draw(
     ctx,
-    state.projectiles,
+    visibleProjectiles,
     time,
-    Math.max(0, time - state.time),
+    Math.max(0, time - state.time), crowded,
   );
-  for (const p of state.projectiles)
-    drawProjectile(ctx, data, effectImages, p, Math.max(0, time - state.time));
-  effects.draw(ctx, actors, time, me, started && !document.hidden);
+  for (const p of visibleProjectiles) {
+    if (crowded && unitData(data,p).weapons[p.slot].projectile?.trail?.kind === "tracer") continue;
+    drawProjectile(ctx, data, effectImages, p, Math.max(0, time - state.time), crowded);
+  }
+  effects.draw(ctx, actors, time, me, started && !document.hidden, visible, crowded);
   ctx.restore();
   for (const a of actors.filter((a) => a.id !== id && a.hp > 0)) {
     const p = screen(a, me);
@@ -1155,13 +1195,7 @@ function drawWorld(me, actors, time) {
   ctx.rect(radar.x + 3, radar.y + 3, radar.size - 6, radar.size - 6);
   ctx.clip();
   ctx.globalAlpha = 0.7;
-  if (!radarTerrain || radarTerrainKey !== mapCanvas.destroyedKey) {
-    radarTerrain ??= document.createElement("canvas");
-    radarTerrain.width = Math.ceil(mapCanvas.width * 120 / radar.range);
-    radarTerrain.height = Math.ceil(mapCanvas.height * 120 / radar.range);
-    radarTerrain.getContext("2d").drawImage(mapCanvas, 0, 0, radarTerrain.width, radarTerrain.height);
-    radarTerrainKey = mapCanvas.destroyedKey;
-  }
+  radarTerrain = scaledMap(mapCanvas,radarTerrain,120/radar.range);
   ctx.drawImage(
     radarTerrain,
     radar.x + 125 - (me.x / radar.range) * 120,
@@ -1239,7 +1273,25 @@ function frame(now) {
     acceptState(localWorld.snapshot());
     if (state.match.ended && state.match.returnRemaining === 0) returnToRoom();
   }
-  fps = fps * 0.95 + Math.min(240, 1 / Math.max(dt, 0.001)) * 0.05;
+  // Average frame durations before converting to FPS so long stalls count.
+  fps = 1 / (.90 / fps + .10 * Math.max(.001, Math.min(1, dt)));
+  if (started && !document.hidden && state?.match.phase === "active" && state.actors.length >= 16) {
+    if (!sampleStart) { sampleStart=now; sampleFrames=0; slowFrames=0; }
+    sampleFrames++;
+    if (dt > .08) slowFrames++;
+    if (now-sampleStart >= 2000) {
+      const rate = sampleFrames*1000/(now-sampleStart);
+      if (!softwareRenderer && !rasterTried && (rate < 32 || slowFrames >= 3)) {
+        rasterTried = true;
+        rasterBaseline = rate;
+        useRasterSurface(true);
+      } else if (rasterBaseline && rate < rasterBaseline*.8) {
+        useRasterSurface(false);
+        rasterBaseline = 0;
+      }
+      sampleStart=now; sampleFrames=0; slowFrames=0;
+    }
+  }
   if (started && state && !document.hidden && now >= qualityAt) {
     qualityAt = now + 2000;
     const next = fps < 38 ? Math.max(.55, renderQuality - .15) :

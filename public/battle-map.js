@@ -129,7 +129,7 @@ export async function loadBattleMap(map) {
   const canvas = document.createElement("canvas");
   canvas.width = map.width;
   canvas.height = map.height;
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext("2d",{willReadFrequently:true});
   ctx.imageSmoothingEnabled = false;
   ctx.fillStyle = "#36383b";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -162,7 +162,7 @@ export async function loadBattleMap(map) {
   const terrain = document.createElement("canvas");
   terrain.width = canvas.width;
   terrain.height = canvas.height;
-  terrain.getContext("2d").drawImage(canvas, 0, 0);
+  terrain.getContext("2d",{willReadFrequently:true}).drawImage(canvas, 0, 0);
   canvas.terrain = terrain;
   canvas.spriteImages = images;
   paintBuildings(ctx, map, images, []);
@@ -185,12 +185,49 @@ function paintBuildings(ctx, map, images, destroyed) {
     ctx.restore();
   }
 }
+// Refresh only changed parcels of a cached map (radar or zoomed-out terrain).
+export function scaledMap(source, cache, ratio) {
+  if (cache && cache.mapKey === source.destroyedKey) return cache;
+  const partial = cache && cache.mapKey === source.previousMapKey;
+  if (!cache) {
+    cache = document.createElement("canvas");
+    cache.width = Math.ceil(source.width * ratio);
+    cache.height = Math.ceil(source.height * ratio);
+  }
+  const paint = cache.getContext("2d",{willReadFrequently:true});
+  if (partial) {
+    const sx = cache.width/source.width, sy = cache.height/source.height;
+    for (const {x,y,w,h} of source.dirtyRegions)
+      paint.drawImage(source,x,y,w,h,x*sx,y*sy,w*sx,h*sy);
+  } else paint.drawImage(source,0,0,cache.width,cache.height);
+  cache.mapKey = source.destroyedKey;
+  return cache;
+}
 export function drawBattleMap(ctx, map, canvas, buildings = [], bounds) {
   const destroyed = buildings.filter((b) => b.hp === 0).map((b) => b.id),
     key = destroyed.join(",");
   if (canvas.terrain && canvas.destroyedKey !== key) {
     const paint = canvas.getContext("2d");
-    paint.drawImage(canvas.terrain, 0, 0);
+    const old = canvas.destroyedIds || new Set(), next = new Set(destroyed);
+    const regions = [];
+    for (const item of [...map.sprites,...map.obstacles]) {
+      const id = item.buildingId || item.id;
+      if (!id || old.has(id) === next.has(id)) continue;
+      // The radius encloses a rotated sprite around its authored pivot and its rubble.
+      const radius = Math.ceil(Math.hypot(item.width*Math.max(item.pivotX??.5,1-(item.pivotX??.5)),
+        item.height*Math.max(item.pivotY??.5,1-(item.pivotY??.5))))+32;
+      const x=Math.max(0,Math.floor(item.x-radius)), y=Math.max(0,Math.floor(item.y-radius));
+      const w=Math.min(map.width,Math.ceil(item.x+radius))-x, h=Math.min(map.height,Math.ceil(item.y+radius))-y;
+      if (w>0 && h>0) regions.push({x,y,w,h});
+    }
+    canvas.previousMapKey = canvas.destroyedKey;
+    canvas.dirtyRegions = regions;
+    canvas.destroyedIds = next;
+    paint.save();
+    paint.beginPath();
+    for (const {x,y,w,h} of regions) paint.rect(x,y,w,h);
+    paint.clip();
+    for (const {x,y,w,h} of regions) paint.drawImage(canvas.terrain,x,y,w,h,x,y,w,h);
     paintBuildings(paint, map, canvas.spriteImages, destroyed);
     canvas.destroyedKey = key;
     for (const o of map.obstacles.filter((o) => destroyed.includes(o.id))) {
@@ -209,12 +246,21 @@ export function drawBattleMap(ctx, map, canvas, buildings = [], bounds) {
         );
       paint.restore();
     }
+    paint.restore();
   }
   if (bounds) {
     const x = Math.max(0, Math.floor(bounds.x)), y = Math.max(0, Math.floor(bounds.y));
     const w = Math.min(map.width, Math.ceil(bounds.x + bounds.width)) - x;
     const h = Math.min(map.height, Math.ceil(bounds.y + bounds.height)) - y;
-    if (w > 0 && h > 0) ctx.drawImage(canvas, x, y, w, h, x, y, w, h);
+    if (w > 0 && h > 0) {
+      let source = canvas;
+      if (ctx.getTransform().a <= .55) {
+        canvas.overview = scaledMap(canvas,canvas.overview,.5);
+        source = canvas.overview;
+      }
+      const sx = source.width/map.width, sy = source.height/map.height;
+      ctx.drawImage(source,x*sx,y*sy,w*sx,h*sy,x,y,w,h);
+    }
   } else ctx.drawImage(canvas, 0, 0);
   ctx.lineWidth = 4;
   ctx.strokeStyle = "#bd585b";

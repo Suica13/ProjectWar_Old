@@ -59,6 +59,7 @@ export function drawEffect(
   age,
   angle = 0,
   scale = TUNING.scale,
+  crowded = false,
 ) {
   const effect = data.effects[id];
   if (!effect) return false;
@@ -81,7 +82,7 @@ export function drawEffect(
   ctx.rotate(angle + ((effect.rotation + 90) * Math.PI) / 180);
   ctx.scale(size, size);
   ctx.globalAlpha *= effect.alpha;
-  if (/Cqb_(Fire|Hit)|Beam_Fire|MG_Fire|BZ_Fire/.test(id)) {
+  if (!crowded && /Cqb_(Fire|Hit)|Beam_Fire|MG_Fire|BZ_Fire/.test(id)) {
     ctx.shadowColor = /Pink/.test(id) ? "#ff83cf66" : /Yellow/.test(id) ? "#ffe57966" : /Cqb_Hit/.test(id) ? "#fff1b740" : "#ffd38a66";
     ctx.shadowBlur = /Cqb_Hit/.test(id) ? 4 : 6;
     ctx.globalCompositeOperation = "source-over";
@@ -101,7 +102,7 @@ export function drawEffect(
   ctx.restore();
   return true;
 }
-export function drawProjectile(ctx, data, images, p, elapsed = 0) {
+export function drawProjectile(ctx, data, images, p, elapsed = 0, crowded = false) {
   data = unitData(data, p);
   const config = data.weapons[p.slot].projectile,
     img = images[config.texture.replace("../../", "")];
@@ -114,7 +115,7 @@ export function drawProjectile(ctx, data, images, p, elapsed = 0) {
     p.y + Math.sin(p.angle) * distance,
   );
   ctx.rotate(p.angle + Math.PI / 2 + ((config.rotation || 0) * Math.PI) / 180);
-  if (config.trail?.kind === "beam") {
+  if (!crowded && config.trail?.kind === "beam") {
     ctx.shadowColor = config.trail.color + "66";
     ctx.shadowBlur = config.trail.glow * 0.4;
     ctx.globalCompositeOperation = "source-over";
@@ -123,7 +124,7 @@ export function drawProjectile(ctx, data, images, p, elapsed = 0) {
     ctx.strokeStyle = "#ffe8aa";
     ctx.lineWidth = 4;
     ctx.shadowColor = "#ffbb55";
-    ctx.shadowBlur = 3;
+    ctx.shadowBlur = crowded ? 0 : 3;
     ctx.beginPath();
     ctx.moveTo(0, 0);
     ctx.lineTo(0, Math.min(65, p.speed * 0.035));
@@ -196,13 +197,14 @@ export class CombatEffects {
     for (const [id, e] of this.events)
       if (time - e.t > 5) this.events.delete(id);
   }
-  draw(ctx, actors, time, listener, enabled) {
-    this.smoke.update(this.data,actors,time);
+  draw(ctx, actors, time, listener, enabled, visible = () => true, crowded = false) {
+    this.smoke.update(this.data,actors.filter(visible),time);
     this.smoke.draw(ctx,time);
     this.drawn = 0;
+    const byId = new Map(actors.map(a => [a.id, a]));
     for (const e of this.events.values()) {
-      const ids = eventEffects(this.data, e),
-        delay = e.type === "destroy" && !e.immediate ? this.data.presentation.deathDelay : 0,
+      const ids = e.effectIds ??= eventEffects(this.data, e);
+      const delay = e.type === "destroy" && !e.immediate ? this.data.presentation.deathDelay : 0,
         age = time - e.t - delay;
       if (age < 0) continue;
       if (!e.soundPlayed) {
@@ -219,11 +221,16 @@ export class CombatEffects {
             );
         }
       }
+      const actor = byId.get(e.actor);
+      if (!visible(e) && !(actor && visible(actor))) continue;
+      let expired = true;
       for (const id of ids) {
         const effect = this.data.effects[id];
+        if (!effect || age >= effectDuration(effect)) continue;
+        expired = false;
         let point = e,
           angle = e.angle || 0;
-        const actor = actors.find((a) => a.id === e.actor);
+
         if (e.type === "stun" && actor) point = actor;
         if (e.type === "fire" && e.slot === 0 && actor?.hp > 0) {
           point = actor;
@@ -251,13 +258,15 @@ export class CombatEffects {
             point.x,
             point.y,
             age,
-            angle,
+            angle, TUNING.scale, crowded,
           )
         )
           this.drawn++;
       }
+      if (expired) this.events.delete(e.id);
     }
     for (const a of actors) {
+      if (!visible(a)) continue;
       const model=unitData(this.data,a),weapon=model.weapons[a.slot];
       if(a.charging&&a.hp>0&&!a.stun&&weapon.chargeEffect){
         const point=muzzlePosition(this.data,a,a.slot,a.renderTime??time);

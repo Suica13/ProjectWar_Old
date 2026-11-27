@@ -1,4 +1,4 @@
-﻿# ProjectWar 0.3.1
+﻿# ProjectWar 0.3.2
 
 JavaScript + WebSocket 俯视角对战游戏。1920×1080 基准，固定摄像机，16:9 自动缩放。当前机体：吉姆、扎古ⅡF、陆战型吉姆、大魔、试作型高达、格鲁古古、钢加农。
 
@@ -54,6 +54,12 @@ node tools/import-rgm79.mjs F:/ProjectGreed F:/unity3D/UnityProject/ProjectDuel
 
 `npm.cmd test` 覆盖战斗模拟、资源、动画、AI、部署和真实 WebSocket。浏览器专项检查：`tests/identity-spectator-browser.mjs`、`tests/results-browser.mjs`、`tests/lobby-browser.mjs`。这些脚本使用本机 Edge 和打包后的 `client.html`；截图保存至不提交的 `tmp/verification/`。尚未验证公网高延迟或满房长时间负载。
 
+## 0.3.2
+
+房间支持 15v15，玩家和 AI 合计 30 个席位。客户端与服务端可协商 WebSocket 压缩，直线弹道按生成、消失和服务端校正同步。服务端按 50 Mbps 上行设计，在所有战斗连接间分配 36 Mbps 的快照预算。客户端仍以服务端判定的命中和伤害为准。
+
+运行 `node tools/bench-room.mjs` 可测量 30 名机枪手同时开火的发送带宽和同步频率，附加 `--mixed` 可测试混合武装。压测包含 5 名延迟确认 220 ms 的客机。环境变量 `BENCH_SECONDS` 可设置 10 至 600 秒的活跃战斗采样时长。带宽按连接收到的 WebSocket 字节统计。
+
 ## 0.3.1
 
 联机部署按本局服务端确认的编组槽位和套件显示。新客户端使用增量快照，慢客户端最多积压三份未确认状态。旧客户端仍可接收完整快照。
@@ -66,4 +72,4 @@ node tools/import-rgm79.mjs F:/ProjectGreed F:/unity3D/UnityProject/ProjectDuel
 - 单位排序后重新编号，编组同步库存编号。名称同行显示最终 COST 与复活时间，例如 `375C 37.5S`。
 - 开场 10 秒选择机体后自动出击；死亡机体保留碰撞和受击直至爆炸，负耐久达 -25% 立即爆炸。
 
-运行 `npm.cmd run release` 生成 `build/v0.3.1` 的独立 HTML、Windows 服务端、版本清单与 SHA-256 校验值。
+运行 `npm.cmd run release` 生成 `build/v0.3.2` 的独立 HTML、Windows 服务端、版本清单与 SHA-256 校验值。

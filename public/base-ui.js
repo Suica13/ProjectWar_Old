@@ -711,7 +711,7 @@ export class BaseUI {
       for (const text of [
         room.name,
         room.playing ? "作战中" : "等待准备",
-        `${room.players}/8${room.bots ? " · AI " + room.bots : ""}`,
+        `${room.players + (room.bots || 0)}/30${room.bots ? " · AI " + room.bots : ""}`,
       ]) {
         const td = document.createElement("td");
         td.textContent = text;
@@ -719,7 +719,7 @@ export class BaseUI {
       }
       const b = document.createElement("button");
       b.textContent = "加入";
-      b.disabled = room.playing || room.players + (room.bots || 0) >= 8;
+      b.disabled = room.playing || room.players + (room.bots || 0) >= 30;
       b.onclick = () => this.actions.join(room.name);
       const action = document.createElement("td");
       action.append(b);

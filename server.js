@@ -1,4 +1,4 @@
-import { stateDelta } from "./public/state-stream.js";
+import { stateDelta, flightDelta } from "./public/state-stream.js";
 import { randomBytes } from "node:crypto";
 import { teamSpawn } from "./public/battle-map.js";
 import { normalizeLoadout, normalizeFormation, formationLoadouts, normalizeInventory } from "./public/catalog.js";
@@ -28,11 +28,29 @@ export const server = http.createServer((req, res) => {
     }),
   );
 });
-const wss = new WebSocketServer({ server, path: "/ws", maxPayload: 4096 });
+const wss = new WebSocketServer({
+  server, path: "/ws", maxPayload: 4096,
+  perMessageDeflate: {
+    serverNoContextTakeover: true, clientNoContextTakeover: true,
+    threshold: 1024, concurrencyLimit: 4,
+    zlibDeflateOptions: { level: 1 },
+  },
+});
 let serial = 0;
 const rooms = new Map();
 const sessions = new Map();
 const reconnectGrace = 60000;
+// Share 36 Mbit/s of snapshot traffic across all active battles on a 50 Mbit/s uplink.
+const snapshotBytesPerSecond = 36_000_000 / 8;
+function hasSnapshotBudget(ws, now, share) {
+  const budget = ws.snapshotBudget;
+  const written = budget.socket.bytesWritten;
+  budget.credit = Math.min(share * .1,
+    budget.credit + share * (now - budget.at) / 1000 - (written - budget.written));
+  budget.written = written;
+  budget.at = now;
+  return budget.credit >= 0;
+}
 const send = (ws, msg) => {
   if (ws.readyState === WebSocket.OPEN && ws.bufferedAmount < 256000)
     ws.send(JSON.stringify(msg));
@@ -105,8 +123,10 @@ wss.on("connection", (ws, req) => {
     return;
   }
   const token = new URL(req.url, "http://localhost").searchParams.get("resume");
-  ws.deltaStream = new URL(req.url, "http://localhost").searchParams.get("stream") === "1";
+  const stream = new URL(req.url, "http://localhost").searchParams.get("stream");
+  ws.deltaStream = stream === "2" ? 2 : stream === "1" ? 1 : 0;
   ws.sentFrame = ws.ackedFrame = 0;
+  ws.snapshotBudget = { socket:req.socket, written:req.socket.bytesWritten, at:performance.now(), credit:0 };
   const previous = token && sessions.get(token);
   if (token && (!previous || (previous.disconnectedAt && Date.now()-previous.disconnectedAt >= reconnectGrace))) {
     send(ws,{type:"resume_failed"});ws.close(1008,"Session expired");return;
@@ -315,8 +335,11 @@ const timer = setInterval(() => {
     accumulator -= 1 / 60;
     advanced = true;
   }
-  if (advanced)
-    for (const room of rooms.values())
+  if (!advanced) return;
+  let recipients = 0;
+  for (const ws of wss.clients) if (ws.room?.world && ws.readyState === WebSocket.OPEN) recipients++;
+  const share = snapshotBytesPerSecond / Math.max(1, recipients);
+  for (const room of rooms.values())
       if (room.world && now - (room.lastSnapshot || 0) >= 1000 / 20) {
         room.lastSnapshot = (room.lastSnapshot || now - 1000 / 20) + 1000 / 20;
         if (now - room.lastSnapshot > 1000 / 20) room.lastSnapshot = now;
@@ -325,16 +348,18 @@ const timer = setInterval(() => {
           continue;
         }
         const peers = [...room.clients].filter(ws => ws.readyState === WebSocket.OPEN &&
-          !ws.bufferedAmount && (!ws.deltaStream || ws.sentFrame - ws.ackedFrame < 3));
+          hasSnapshotBudget(ws,now,share) && !ws.bufferedAmount && (!ws.deltaStream || ws.sentFrame - ws.ackedFrame < 3));
         if (!peers.length) continue;
         const full = JSON.stringify(room.world.snapshot());
         const current = peers.some(ws => ws.deltaStream) ? JSON.parse(full) : null;
-        const patches = new Map();
+        const legacyPatches = new Map(), flightPatches = new Map();
         for (const ws of peers) {
           if (!ws.deltaStream) { ws.send(full); continue; }
           const frame = ++ws.sentFrame;
           if (ws.streamBase) {
-            if (!patches.has(ws.streamBase)) patches.set(ws.streamBase, JSON.stringify(stateDelta(ws.streamBase, current)));
+            const patches = ws.deltaStream === 2 ? flightPatches : legacyPatches;
+            const encode = ws.deltaStream === 2 ? flightDelta : stateDelta;
+            if (!patches.has(ws.streamBase)) patches.set(ws.streamBase, JSON.stringify(encode(ws.streamBase, current)));
             ws.send('{"type":"state_patch","frame":' + frame + ',"delta":' + patches.get(ws.streamBase) + '}');
           } else {
             ws.send('{"type":"state_full","frame":' + frame + ',"state":' + full + '}');

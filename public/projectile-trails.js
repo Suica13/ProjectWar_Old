@@ -54,14 +54,40 @@ export class ProjectileTrails {
       if (record.points.at(-1).t < cutoff) this.records.delete(id);
     }
   }
-  draw(ctx, projectiles, time, elapsed = 0) {
+  draw(ctx, projectiles, time, elapsed = 0, crowded = false) {
+    if (crowded) {
+      // Short tracers are straight streaks. Batch by material instead of submitting
+      // several textured quads per bullet for every frame of automatic fire.
+      const paths = new Map();
+      const curved = [];
+      for (const p of projectiles) {
+        const cfg = unitData(this.data,p).weapons[p.slot]?.projectile;
+        const trail = cfg?.trail;
+        if (trail?.kind !== "tracer") { curved.push(p); continue; }
+        let path = paths.get(trail);
+        if (!path) { path = new Path2D(); paths.set(trail,path); }
+        const dx = Math.cos(p.angle), dy = Math.sin(p.angle);
+        const offset = Math.min(elapsed,p.life)*p.speed + (cfg.forwardOffset||0)*TUNING.scale;
+        const x = p.x+dx*offset, y = p.y+dy*offset;
+        const length = Math.min(trail.lifetime, Math.max(.008,time-p.t))*p.speed;
+        path.moveTo(x-dx*length,y-dy*length); path.lineTo(x,y);
+      }
+      ctx.save();
+      for (const [trail,path] of paths) {
+        ctx.strokeStyle=trail.color; ctx.globalAlpha=trail.alpha; ctx.lineWidth=trail.width;
+        ctx.stroke(path);
+      }
+      ctx.restore();
+      projectiles=curved;
+    }
     this.update(projectiles, time, elapsed);
     for (const { trail, points } of this.records.values()) {
       const image = this.images[trail.texture];
       if (!image) continue;
-      for (let i = 1; i < points.length; i++) {
-        const a = points[i - 1],
-          b = points[i],
+      const stride = crowded ? Math.max(1, Math.ceil((points.length-1)/3)) : 1;
+      for (let i = 0; i < points.length-1; i += stride) {
+        const a = points[i],
+          b = points[Math.min(points.length-1,i+stride)],
           age = Math.max(0, time - (a.t + b.t) / 2);
         const fade = Math.max(0, 1 - age / trail.lifetime);
         if (!fade) continue;
@@ -71,7 +97,7 @@ export class ProjectileTrails {
         ctx.rotate(Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2);
         ctx.globalAlpha *= trail.alpha * fade;
         ctx.imageSmoothingEnabled = true;
-        if (trail.glow) {
+        if (trail.glow && !crowded) {
           ctx.globalCompositeOperation = "lighter";
           ctx.shadowColor = trail.color + "66";
           ctx.shadowBlur = trail.glow * 0.4;

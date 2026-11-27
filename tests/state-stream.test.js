@@ -65,3 +65,18 @@ test("2v2 slow receiver has bounded backlog and catches up with its saved slot",
     server.kill();await once(server,"exit");
   }
 });
+
+test("flight patches preserve projectile creation, correction, interception and removal across skipped ticks", async () => {
+  const { flightDelta, restoreFlightState } = await import("../public/state-stream.js");
+  const base = {id:1, x:100,y:20,angle:0,speed:200,life:2};
+  const old = {actors:[], time:1, projectiles:[base, {...base,id:2}, {...base,id:3,target:"pilot"}]};
+  const next = {actors:[], time:1.25, projectiles:[
+    {...base,x:150,life:1.75},
+    {...base,id:3,target:"pilot",angle:.4,x:143,y:24,hp:75,life:1.75},
+    {...base,id:4},
+  ]};
+  const delta = flightDelta(old,next);
+  assert.deepEqual(delta.flight.removed,[2]);
+  assert.deepEqual(delta.flight.corrected.map(p=>p.id),[3]);
+  assert.deepEqual(restoreFlightState(old,JSON.parse(JSON.stringify(delta))),next);
+});

@@ -536,7 +536,7 @@ export async function loadImages(data) {
   return { ...units[data.unit.id], units };
 }
 const sortedLayers = new WeakMap();
-export function drawActor(ctx, data, images, a, time, scale = 2.6) {
+export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = false) {
   data = unitData(data, a);
   images = images.units?.[data.unit.id] || images;
   const pose = a.staticPose ? {} : actorLocalPose(data, a, time);
@@ -554,7 +554,7 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6) {
         (data.unit.layers.find((l) => l.name === "Body")?.order ?? 5)
     ) {
       thrustDrawn = true;
-      if (a.boosting && (!a.overheated || a.attack?.skill) && a.hp > 0) drawThrusters(ctx, data, pose, a, time);
+      if (a.boosting && (!a.overheated || a.attack?.skill) && a.hp > 0) drawThrusters(ctx, data, pose, a, time, crowded);
     }
     if (!visible(layer, a, data)) continue;
     const img = images[layer.texture],
@@ -582,12 +582,12 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6) {
   ctx.restore();
 }
 
-function drawThrusters(ctx, data, pose, a, time) {
+function drawThrusters(ctx, data, pose, a, time, crowded) {
   const mount = transform(data.unit, { bone: "Body" }, a.angle, pose);
   ctx.save();
   ctx.translate(mount.x, mount.y);
   ctx.rotate(mount.rotation - Math.PI / 2);
-  ctx.globalCompositeOperation = "lighter";
+  if (!crowded) ctx.globalCompositeOperation = "lighter";
   ctx.globalAlpha *= 0.62;
   const pulse = 1 + 0.05 * Math.sin(time * 39) + 0.03 * Math.sin(time * 67);
   for (const side of [-5, 5]) {
@@ -595,6 +595,11 @@ function drawThrusters(ctx, data, pose, a, time) {
     const length = 17 * pulse * (reversing ? 0.5 : 1);
     ctx.save();
     ctx.translate(-7, side);
+    if (crowded) {
+      ctx.fillStyle = "#71caff";
+      ctx.beginPath();ctx.moveTo(0,-2);ctx.lineTo(-length,0);ctx.lineTo(0,2);ctx.fill();
+      ctx.restore();continue;
+    }
     const glow = ctx.createRadialGradient(-4, 0, 0, -4, 0, length * 0.55);
     glow.addColorStop(0, "rgba(110,220,255,.2)");
     glow.addColorStop(1, "rgba(50,120,255,0)");
