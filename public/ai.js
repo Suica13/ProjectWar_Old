@@ -108,7 +108,7 @@ function route(world, a, goal) {
 }
 export function botInput(world, a, model) {
   if (!a.aiStyle) {
-    let seed = 2166136261;
+    let seed = (2166136261 ^ (world.aiSeed||0)) >>> 0;
     for (const ch of a.id)
       seed = Math.imul(seed ^ ch.charCodeAt(0), 16777619) >>> 0;
     const random = () => {
@@ -117,9 +117,11 @@ export function botInput(world, a, model) {
     };
     a.aiStyle = {
       phase: random() * 20,
-      range: 0.72 + random() * 0.16,
-      strafe: 0.9 + random() * 1.5,
-      volley: 2.2 + random() * 1.3,
+      objectiveBias:.7+random()*.8,
+      sight:1600+random()*500,
+      range: 0.58 + random() * 0.34,
+      strafe: 0.7 + random() * 2.2,
+      volley: 1.8 + random() * 2.4,
       secondary: 7 + random() * 4,
       side: random() < 0.5 ? -1 : 1,
       personality: ["balanced", "brawler", "ranged"][Math.floor(random() * 3)],
@@ -134,24 +136,27 @@ export function botInput(world, a, model) {
   const style = a.aiStyle,
     clock = world.time + style.phase;
   const distance = (b) => Math.hypot(b.x - a.x, b.y - a.y);
+  const perceived=b=>b.hp>0&&!b.entryActive&&world.enemy(a,b)&&distance(b)<=(style.sight||1800)&&mapRayHit(world.map,a.x,a.y,b.x,b.y)===Infinity;
   let target = world.actors.get(a.aiTarget);
   if (
     !target ||
-    target.hp <= 0 ||
+    !perceived(target) ||
     !world.enemy(a, target) ||
     world.time >= (a.aiRetargetAt || 0)
   ) {
     target = [...world.actors.values()]
-      .filter((b) => b.hp > 0 && world.enemy(a, b))
+      .filter(perceived)
       .sort((b, c) => distance(b) - distance(c))[0];
     a.aiTarget = target?.id;
     a.aiRetargetAt = world.time + 1.5 + style.strafe * 0.3;
   }
-  const goal =
-    target ||
-    [...world.points]
-      .filter((p) => p.owner !== a.team)
-      .sort((b, c) => distance(b) - distance(c))[0];
+  let point=world.points.find(p=>p.id===a.aiObjective&&p.owner!==a.team);
+  if(!point||world.time>=(a.aiObjectiveAt||0)){
+    point=[...world.points].filter(p=>p.owner!==a.team).sort((b,c)=>{
+      const score=p=>distance(p)*(1+.35*Math.sin(style.phase+(p.x+p.y)*.01));return score(b)-score(c);
+    })[0];a.aiObjective=point?.id;a.aiObjectiveAt=world.time+4+style.strafe;
+  }
+  const goal = target || point || world.points[Math.floor(style.phase)%Math.max(1,world.points.length)];
   if (!goal) return { slot: a.primarySlot, aim: a.angle };
   const dist = distance(goal),
     clear = mapRayHit(world.map, a.x, a.y, goal.x, goal.y) === Infinity;
@@ -201,6 +206,8 @@ export function botInput(world, a, model) {
     x = dx * retreat - dy * side;
     y = dy * retreat + dx * side;
   }
+  // Hold the capture area instead of crossing it and abandoning progress.
+  if(!target&&goal&&dist<(goal.radius||100)*.45){x=0;y=0;}
   let dodging = false;
   a.aiDodgeDecisions ||= {};
   for (const [key, decision] of Object.entries(a.aiDodgeDecisions))

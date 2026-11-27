@@ -21,7 +21,7 @@ test("trails retain curved world-space history, survive impact briefly and expir
  const points=trails.records.get(1).points;
  assert.ok(points.length>=3);assert.notEqual(points[0].y,points.at(-1).y);
  trails.update([],.2);assert.equal(trails.records.size,1);
- trails.update([],.4);assert.equal(trails.records.size,0);
+ trails.update([],.6);assert.equal(trails.records.size,0);
  trails.update([{...p,t:1}],1.1);assert.ok(trails.records.size);
  trails.update([],0);assert.equal(trails.records.size,0);
 });

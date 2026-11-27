@@ -46,7 +46,7 @@ export class SortieUI {
       #confirmDeployment:disabled{opacity:.4;cursor:default}
       #confirmDeployment.opening:disabled{opacity:1}
       #battleFade{position:absolute;inset:0;background:#000;z-index:19;pointer-events:none}
-      #battleStartCutin{position:absolute;inset:40% 0 auto;z-index:21;text-align:center;font-size:78px;letter-spacing:16px;padding:30px;color:#e1faff;border-block:2px solid #7bddef;background:linear-gradient(90deg,transparent,#154563dd,transparent);pointer-events:none}
+      #battleStartCutin{will-change:opacity;position:absolute;inset:40% 0 auto;z-index:21;text-align:center;font-size:78px;letter-spacing:16px;padding:30px;color:#e1faff;border-block:2px solid #7bddef;background:linear-gradient(90deg,transparent,#154563dd,transparent);pointer-events:none}
       #selectionCountdown{position:absolute;top:26px;left:50%;transform:translateX(-50%);z-index:26;font-size:26px;color:#fff;pointer-events:none}
       #battleFade[hidden],#battleStartCutin[hidden],#selectionCountdown[hidden]{display:none}
       #resultCutin{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;pointer-events:none;background:#020a1255}
@@ -169,6 +169,17 @@ export class SortieUI {
     }
   }
   close() {
+    this.startAnimation?.cancel(); this.startAnimation = null;
+    this.time = 0;
+    this.spawnId = "base";
+    this.markers = [];
+    this.cutin.querySelector("strong").textContent = "";
+    delete this.cutin.dataset.result;
+    this.results.querySelector("h1").textContent = "";
+    this.results.querySelector("tbody").replaceChildren();
+    for (const id of ["resultTeams","returnCountdown","killToast","sortieCards"])
+      document.getElementById(id).replaceChildren();
+    document.getElementById("returnLobby").hidden = true;
     this.me = null;
     this.phase = null;
     this.rosterKey = null;
@@ -184,6 +195,17 @@ export class SortieUI {
     this.killSeen.clear();
     this.killToastUntil = 0;
     document.getElementById("killFeed").replaceChildren();
+  }
+  present(state,time){
+    const intro=(state.match.introElapsed||0)+Math.max(0,time-state.time);
+    const start=document.getElementById("battleStartCutin"),fade=document.getElementById("battleFade");
+    const showing = !state.match.ended && intro >= 14 && intro < 16.5;
+    start.hidden = !showing;
+    if(showing && !this.startAnimation){
+      this.startAnimation=start.animate([{opacity:0,offset:0},{opacity:1,offset:.2},{opacity:1,offset:.8},{opacity:0,offset:1}],{duration:2500,fill:"both"});
+      this.startAnimation.currentTime=(intro-14)*1000;
+    }
+    fade.style.opacity=String(state.match.ended?Math.min(1,((state.match.endElapsed||0)+Math.max(0,time-state.time))/3):intro<11?1:Math.max(0,1-(intro-11)/2));
   }
   update(state, me) {
     this.me = me;
@@ -203,7 +225,7 @@ export class SortieUI {
     if(!selection&&me.hp<=0&&me.dead<=0&&available&&this.readyDeath!==me.clipStart){this.readyDeath=me.clipStart;this.syncChoice();}
     confirm.disabled=selection||!available||me.dead>0;confirm.classList.toggle("opening",selection&&available);
     confirm.textContent=selection?`\u5f00\u59cb\u524d${Math.max(0,Math.ceil(10-intro))}\u79d2`:`\u786e\u8ba4\u51fa\u51fb${available&&me.hp<=0&&me.dead<=0?"-"+Math.ceil(me.deployRemaining??30):""}`;
-    start.hidden=this.phase!=="start";start.style.opacity=String(Math.max(0,Math.min(1,(intro-14)/.5,(16.5-intro)/.5)));
+
     const ended = state.match.ended;
     const elapsed = state.match.endElapsed || 0;
     fade.hidden=!ended&&(!preparing||intro>=13);
@@ -225,7 +247,7 @@ export class SortieUI {
           : "\u5931\u8d25";
     this.cutin.dataset.result =
       winner == null ? "draw" : winner === me.team ? "win" : "loss";
-    this.cutin.querySelector("strong").textContent = verdict;
+    this.cutin.querySelector("strong").textContent = ended ? verdict : "";
     document.getElementById("returnLobby").hidden =
       !ended || elapsed < 5 || !this.actions.isHost?.();
     if (ended) {

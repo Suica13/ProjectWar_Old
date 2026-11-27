@@ -74,3 +74,8 @@ export function orderedInventory(root,profile){
  return ids.sort((a,b)=>sort==="cost-up"?loadoutCost(root,a,kit(a))-loadoutCost(root,b,kit(b)):sort==="cost-down"?loadoutCost(root,b,kit(b))-loadoutCost(root,a,kit(a)):sort==="name"?unitData(root,a).unit.name.localeCompare(unitData(root,b).unit.name,"zh-CN"):0);
 }
 export function inventoryNumber(root,profile,id,occurrence=0){const list=orderedInventory(root,profile);return list.findIndex((unit,i)=>unit===id&&list.slice(0,i).filter(x=>x===id).length===occurrence)+1;}
+
+export function weaponEnergyBlocked(actor,weapon,slot){
+  if(weapon.energyMode==="magazine")return (actor.ammo?.[slot]??0)<=0 && !(actor.reload>0&&actor.reloadSlot===slot) && actor.en<(weapon.reloadEnergy||0);
+  return actor.en<(weapon.energyCost||0);
+}

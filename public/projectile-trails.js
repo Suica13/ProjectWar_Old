@@ -19,7 +19,7 @@ export class ProjectileTrails {
       const config = unitData(this.data, p).weapons[p.slot]?.projectile;
       if (!config?.trail) continue;
       const distance =
-        Math.min(elapsed, p.life) * p.speed +
+        Math.min(typeof p.id==="string"?0:elapsed, p.life) * p.speed +
         (config.forwardOffset || 0) * TUNING.scale;
       const point = {
         x: p.x + Math.cos(p.angle) * distance,
@@ -42,7 +42,7 @@ export class ProjectileTrails {
         this.records.set(p.id, record);
       }
       const last = record.points.at(-1);
-      if (time > last.t && Math.hypot(point.x - last.x, point.y - last.y) > 0.1)
+      if (time-last.t >= 1/60-1e-6 && Math.hypot(point.x - last.x, point.y - last.y) > 0.1)
         record.points.push(point);
       if (record.points.length > 64)
         record.points.splice(0, record.points.length - 64);
@@ -84,7 +84,7 @@ export class ProjectileTrails {
     for (const { trail, points } of this.records.values()) {
       const image = this.images[trail.texture];
       if (!image) continue;
-      const stride = crowded ? Math.max(1, Math.ceil((points.length-1)/3)) : 1;
+      const stride = Math.max(1,Math.ceil((points.length-1)/(crowded?4:8)));
       for (let i = 0; i < points.length-1; i += stride) {
         const a = points[i],
           b = points[Math.min(points.length-1,i+stride)],
@@ -95,7 +95,7 @@ export class ProjectileTrails {
         ctx.save();
         ctx.translate((a.x + b.x) / 2, (a.y + b.y) / 2);
         ctx.rotate(Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2);
-        ctx.globalAlpha *= trail.alpha * fade;
+        ctx.globalAlpha *= trail.opaque ? 1 : trail.alpha * fade;
         ctx.imageSmoothingEnabled = true;
         if (trail.glow && !crowded) {
           ctx.globalCompositeOperation = "lighter";

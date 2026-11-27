@@ -1,3 +1,4 @@
+import { ENTRY_STYLES } from "./entry-animation.js";
 import { unitData } from "./catalog.js";
 import { LOWER_BONES, locomotionKey, clipTime } from "./animation-state.js";
 import {
@@ -130,6 +131,19 @@ export function runtimePose(data, key, elapsed, loop = false) {
 }
 export function actorLocalPose(data, a, time) {
   data = unitData(data, a);
+  // Brake with the unit's native reversing thrust clip before touchdown.
+  const landingAge=a.entryLandedAt==null?Infinity:time-a.entryLandedAt;
+  if(!a.entryPoseSample && a.hp>0 && !a.stun && (a.entryActive||landingAge<.12)){
+    const start=a.entryAnimationStart??a.clipStart,age=Math.max(0,time-start);
+    const base={...a,entryPoseSample:true,clipStart:start,locomotionStart:start,attack:null,boosting:true,moving:true};
+    const brakeAt=(ENTRY_STYLES[a.entryStyle]||ENTRY_STYLES.slide).duration*.75;
+    const forward=actorLocalPose(data,{...base,moveAngle:a.angle},time);
+    const reverse=actorLocalPose(data,{...base,moveAngle:a.angle+Math.PI,clipStart:start+brakeAt,locomotionStart:start+brakeAt},time);
+    const braking=blendPose(forward,reverse,(age-brakeAt)/(.08/1.5));
+    if(a.entryActive)return braking;
+    const grounded=actorLocalPose(data,{...a,entryPoseSample:true},time);
+    return blendPose(braking,grounded,landingAge/.12);
+  }
   if (data.unit.rig?.version === 1) return originalPose(data, a, time);
   if (!data.runtimeAnimations)
     return localizePose(data.unit, actorPose(data, a, time));
@@ -493,6 +507,8 @@ export function muzzlePosition(data, a, slot, time, scale = 2.6) {
   return { x: a.x + t.x * scale, y: a.y + t.y * scale };
 }
 export function visible(layer, a, data) {
+  const onLand=!a.entryActive&&(a.elevation||0)<=8;
+  if(a.unitId==="MS_09"&&!onLand&&(layer.visibleWhen?.moving||layer.visibleWhen?.sustainedThrust))return false;
   const vars = {
     kit: a.kit || "beam_spray",
     heldWeapon:
@@ -507,8 +523,8 @@ export function visible(layer, a, data) {
     visorClosed: false,
     thrustActive: false,
     moving: !!a.moving && a.hp > 0,
-    onLand: true,
-    sustainedThrust: a.unitId === "MS_09" && a.moving && a.hp > 0,
+    onLand,
+    sustainedThrust: a.unitId === "MS_09" && onLand && a.moving && a.hp > 0,
   };
   return Object.entries(layer.visibleWhen || {}).every(([k, v]) =>
     Array.isArray(v)
@@ -541,7 +557,7 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
   images = images.units?.[data.unit.id] || images;
   const pose = a.staticPose ? {} : actorLocalPose(data, a, time);
   ctx.save();
-  ctx.translate(a.x, a.y - (a.elevation || 0));
+  ctx.translate(a.x+(a.entryOffsetX||0), a.y+(a.entryOffsetY||0) - (a.elevation || 0));
   ctx.scale(scale, scale);
   let thrustDrawn = false;
   ctx.imageSmoothingEnabled = false;

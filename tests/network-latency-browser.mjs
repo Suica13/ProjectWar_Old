@@ -22,7 +22,7 @@ try{
  });
  await page.goto('file:///F:/ProjectWar/client.html');await identify(page);
  await page.evaluate(async()=>{const {LocalMotion,SnapshotTimeline}=await import('projectwar/network-motion.js');const render=LocalMotion.prototype.render,sample=SnapshotTimeline.prototype.sample;
-  LocalMotion.prototype.render=function(...args){const a=render.apply(this,args);window.predicted={x:a.x,y:a.y};return a};
+  LocalMotion.prototype.render=function(...args){const a=render.apply(this,args);window.localPilot=this;if(args[0].entryActive&&a.elevation>1&&a.elevation<449)(window.entryHeights??=[]).push(a.elevation);window.predicted={x:a.x,y:a.y};return a};
   window.motionSamples=[];SnapshotTimeline.prototype.sample=function(now){const r=sample.call(this,now);if(r&&window.collectMotion)window.motionSamples.push({now,time:r.time,actors:r.actors.map(a=>({id:a.id,x:a.x,y:a.y}))});return r};
  });
  await page.evaluate(port=>{document.getElementById('serverAddress').value='ws://127.0.0.1:'+port+'/ws';document.getElementById('launch').click()},port);
@@ -38,10 +38,16 @@ try{
  await page.evaluate(()=>testSocket.send(JSON.stringify({type:'start'})));
  await page.waitForFunction(()=>ProjectWar.state?.actors.length===10);
  peer.send(JSON.stringify({type:'deploy',spawnId:'base',loadout:{unit:'MS_09',kit:'bazooka'}}));
- await page.click('#confirmDeployment');await page.waitForFunction(()=>ProjectWar.state.actors.find(a=>a.id===ProjectWar.playerId)?.hp>0);
+ await page.waitForFunction(()=>ProjectWar.state?.match.phase==='active'&&!ProjectWar.state.actors.find(a=>a.id===ProjectWar.playerId)?.entryActive,null,{timeout:30000});
+ assert.ok(await page.evaluate(()=>new Set(entryHeights).size>60),'entry renders more than 20 Hz snapshots');
  await page.keyboard.down('KeyW');
  await page.waitForFunction(()=>{const a=ProjectWar.state.actors.find(a=>a.id===ProjectWar.playerId);return predicted.y<a.y-1},{},{timeout:3000});
  await page.keyboard.up('KeyW');
+ await page.waitForFunction(()=>ProjectWar.state.actors.find(a=>a.id===ProjectWar.playerId)?.clientControlled);
+ await page.mouse.move(940,330);await page.mouse.down();
+ await page.waitForFunction(()=>{const a=ProjectWar.state.actors.find(a=>a.id===ProjectWar.playerId),own=localPilot.world.actors.get(a.id);return own.ammo[own.slot]<a.ammo[own.slot]},null,{timeout:3000});
+ await page.waitForFunction(()=>ProjectWar.state.projectiles.some(p=>p.owner===ProjectWar.playerId&&p.clientShotId));
+ await page.mouse.up();
  timer=setInterval(()=>peer.send(JSON.stringify({type:'input',x:0,y:-1,aim:-Math.PI/2,slot:1,boost:true})),1000/60);
  await page.waitForTimeout(400);await page.evaluate(()=>{window.collectMotion=true;window.motionSamples=[]});
  await page.waitForTimeout(1800);clearInterval(timer);timer=null;

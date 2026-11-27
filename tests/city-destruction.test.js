@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { World } from "../public/simulation.js";
 import { circleHitsMap, mapRayHit } from "../public/battle-map.js";
-import { randomBot, AI_UNITS } from "../public/ai.js";
+import { randomBot, AI_UNITS, botInput } from "../public/ai.js";
 import { serverEndpoint } from "../public/assets.js";
 const data = JSON.parse(
   fs.readFileSync(new URL("../public/assets/rgm79.json", import.meta.url)),
@@ -103,9 +103,10 @@ test("AI roster excludes Gundams and Gelgoog and live AI approaches, fires and r
     target = w.add("target", false, 2100, 1600);
   target.hp = 999999;
   w.equip(a, { unit: "MS_06F", kit: "machine_gun" });
+  w.aiSeed=0;botInput(w,a,data.roster.MS_06F);a.aiStyle.personality="ranged";
   const x = a.x;
-  step(w, 150);
-  assert.ok(Math.hypot(a.x - x, a.y - 1600) > 50);
+  let travelled=0;for(let i=0;i<150;i++){const before={x:a.x,y:a.y};step(w,1);travelled+=Math.hypot(a.x-before.x,a.y-before.y);}
+  assert.ok(travelled > 50);
   assert.ok(a.lastShot[1] > 0);
   a.ammo[1] = 0;
   step(w, 1);

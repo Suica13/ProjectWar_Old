@@ -1,4 +1,4 @@
-﻿# ProjectWar 0.3.4
+﻿# ProjectWar 0.3.6
 
 JavaScript + WebSocket 俯视角对战游戏。1920×1080 基准，固定摄像机，16:9 自动缩放。当前机体：吉姆、扎古ⅡF、陆战型吉姆、大魔、试作型高达、格鲁古古、钢加农。
 
@@ -54,6 +54,16 @@ node tools/import-rgm79.mjs F:/ProjectGreed F:/unity3D/UnityProject/ProjectDuel
 
 `npm.cmd test` 覆盖战斗模拟、资源、动画、AI、部署和真实 WebSocket。浏览器专项检查：`tests/identity-spectator-browser.mjs`、`tests/results-browser.mjs`、`tests/lobby-browser.mjs`。这些脚本使用本机 Edge 和打包后的 `client.html`；截图保存至不提交的 `tmp/verification/`。尚未验证公网高延迟或满房长时间负载。
 
+## 0.3.6
+
+- Shorter, narrower rocket and missile trails; half-length head vulcan visuals.
+- Projectile contact radius increased by 25%; Guncannon missile damage increased by 25%; missile acquisition one second faster.
+- Sliding airdrops run 50% faster with matching reverse-thrust braking; Battle Start fades on the browser compositor.
+- Clears previous-match results and canvas on entry; native Battle Operation 2 respawn protection decal.
+
+
+自机移动、推进、转向和武器动作由客户端本地计算并上传同步，不再用服务端回包回滚自机位置。服务端统一处理命中伤害和对局结算。房主可在房间踢出玩家，被踢玩家返回大厅并保持连接。客户端和服务端需同时更新。发布仅生成文件夹版，不生成 ZIP。
+
 ## 0.3.4
 
 房间支持 25v25。服务端压缩连续快照，并对传输副本中的机体位置、速度和动画时间做精度取整。
@@ -80,4 +90,4 @@ node tools/import-rgm79.mjs F:/ProjectGreed F:/unity3D/UnityProject/ProjectDuel
 - 单位排序后重新编号，编组同步库存编号。名称同行显示最终 COST 与复活时间，例如 `375C 37.5S`。
 - 开场 10 秒选择机体后自动出击；死亡机体保留碰撞和受击直至爆炸，负耐久达 -25% 立即爆炸。
 
-运行 `npm.cmd run release` 生成 `build/v0.3.4` 的独立 HTML、Windows 服务端、版本清单与 SHA-256 校验值。
+运行 `npm.cmd run release` 生成 `build/v0.3.6` 的独立 HTML、Windows 服务端、版本清单与 SHA-256 校验值。

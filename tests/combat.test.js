@@ -65,7 +65,8 @@ test("screen-axis WASD normalizes diagonals and boost builds independent heat", 
 test("lock tracks live targets and drops dead/out-of-range targets", () => {
   const w = setup(),
     a = w.add("a"),
-    b = w.add("b", true, 1900, 1700);
+    b = w.add("b", false, 1900, 1700);
+  b.team=1;w.input(b.id,{x:.2,y:0,aim:0});
   w.input(a.id, { lock: b.id });
   advance(w, 1.2);
   assert.equal(a.lock, b.id);

@@ -18,16 +18,55 @@ test('jittered 30 Hz snapshots produce monotonic continuous 120 Hz boosted motio
  assert.ok(maxStep<8,`largest 120 Hz movement: ${maxStep}`);
  const held=timeline.sample(5000);const stopped=timeline.sample(6000);assert.equal(stopped.actors[0].x,held.actors[0].x);
 });
-test('local movement responds before acknowledgement, reconciles and respects stun and teleport',()=>{
- const w=new World(data,false),a=w.add('a',false,1600,1600);a.elevation=0;
- const prediction=new LocalMotion({...data,battleMap:null});prediction.accept(w.snapshot(),'a',0);
- const seq=prediction.input('a',{x:1,y:0,aim:0,slot:1,boost:true},16);
- const shown=prediction.render(a,20);assert.ok(shown.x>a.x);assert.equal(a.x,1600);assert.equal(shown.hp,a.hp);
- w.input('a',{x:1,y:0,aim:0,slot:1,boost:true});w.step(1/60);a.inputSeq=seq;
- prediction.accept(w.snapshot(),'a',50);assert.equal(prediction.pending.length,0);
- assert.ok(Math.abs(prediction.render(a,51).x-shown.x)<10);
- a.stun='daze';a.vx=a.vy=0;prediction.accept(w.snapshot(),'a',70);assert.equal(prediction.render(a,80).x,a.x);
- a.stun=null;a.x=3000;prediction.accept(w.snapshot(),'a',90);assert.ok(Math.abs(prediction.render(a,90).x-3000)<10);
- prediction.input('a',{x:0,y:0,aim:0,slot:1},90);prediction.input('a',{x:0,y:0,aim:0,slot:1},90);
- assert.ok(Number.isFinite(prediction.render(a,90).x));
+
+test('local pilot owns motion and lock: server echoes never rewind it',()=>{
+ const w=new World(data,false),a=w.add('a',false,1600,1600),b=w.add('b',false,1600,2000);a.team=0;b.team=1;w.equip(a,{unit:'RGM_79_G',kit:'missile_launcher'});a.angle=0;
+ const local=new LocalMotion({...data,battleMap:null});local.accept(w.snapshot(),'a',0);
+ let lastX=a.x,lastAngle=0;
+ for(let frame=1;frame<=60;frame++){
+  const now=frame*1000/120;
+  if(frame%6===0)local.accept(w.snapshot(),'a',now); // Deliberately stale echoed pose.
+  local.input('a',{x:1,y:0,aim:0,slot:a.slot,boost:true,lock:'b',aimZoom:.5},now);
+  const shown=local.render(a,now);assert.ok(shown.x>lastX);assert.ok(shown.angle>=lastAngle);lastX=shown.x;lastAngle=shown.angle;
+  assert.equal(shown.lock,'b');assert.equal(shown.missileLockTarget,'b');assert.ok(shown.missileLockProgress>0);
+ }
+ assert.ok(lastX>a.x+50);assert.equal(a.angle,0);assert.equal(a.x,1600);
+ a.hp-=200;local.accept(w.snapshot(),'a',510);assert.equal(local.render(a,510).hp,a.hp);assert.equal(local.render(a,510).x,lastX);
+ a.stun='daze';a.stunUntil=2;local.accept(w.snapshot(),'a',520);assert.equal(local.render(a,520),a);
+ assert.equal(local.render(a,2000),a,'connection timeout stops local control');
+});
+
+test('local fire, reload and guard are immediate; uploaded shots and events are consumed once',async()=>{
+ const {receivePilot}=await import('../public/pilot-sync.js');
+ const w=new World(data,false),a=w.add('a',false,1600,1600);w.equip(a,{unit:'RGM_79',kit:'machine_gun'});a.elevation=0;
+ const local=new LocalMotion({...data,battleMap:null});local.accept(w.snapshot(),'a',0);const ammo=a.ammo[a.slot];
+ for(let i=1;i<=30;i++)local.input('a',{x:0,y:0,aim:0,slot:a.slot,fire:true},i*1000/120);
+ const shown=local.render(a,250);assert.ok(shown.ammo[a.slot]<ammo);assert.equal(a.ammo[a.slot],ammo);
+ const packet=local.packet('a');assert.ok(packet.shots.length);assert.ok(packet.events.some(e=>e.type==='fire'));
+ assert.ok(receivePilot(w,'a',packet));const count=w.projectiles.length;assert.equal(receivePilot(w,'a',packet),false);assert.equal(w.projectiles.length,count);
+ assert.equal(local.packet('a').shots.length,0);assert.equal(a.ammo[a.slot],shown.ammo[a.slot]);
+ const x=a.x;w.input('a',{x:1,y:0,slot:a.slot,fire:true});w.step(1/60);assert.equal(a.x,x,'server does not integrate client movement again');assert.equal(a.ammo[a.slot],shown.ammo[a.slot],'server does not fire a second copy');
+ local.input('a',{x:0,y:0,aim:0,slot:a.slot,reload:true},260);assert.ok(local.render(a,260).reload>0);
+});
+
+test('uploaded melee preserves the server hit ledger and cannot undo damage or revive a dead pilot',async()=>{
+ const {receivePilot,pilotState}=await import('../public/pilot-sync.js');
+ const w=new World(data,false),a=w.add('a',false,1600,1600);a.attack={slot:0,comboIndex:0,hitAt:0,endAt:1,hitIds:[],hitBuildings:[]};a.clipStart=.1;
+ const state=pilotState(a);state.hp=999999;
+ const packet={seq:1,time:0,state};assert.ok(receivePilot(w,'a',packet));a.attack.hitIds.push('b');a.attack.hitBuildings.push('wall');
+ assert.ok(receivePilot(w,'a',{...packet,seq:2}));assert.deepEqual(a.attack.hitIds,['b']);assert.deepEqual(a.attack.hitBuildings,['wall']);assert.notEqual(a.hp,999999);
+ a.hp=0;assert.equal(receivePilot(w,'a',{...packet,seq:3}),false);assert.equal(a.hp,0);
+});
+
+test('reconnect resumes above the last accepted pilot sequence and deployment resets position',()=>{
+ const w=new World(data,false),a=w.add('a',false,1600,1600);a.pilotSeq=50000;
+ const local=new LocalMotion({...data,battleMap:null});local.accept(w.snapshot(),'a',0);
+ local.input('a',{x:1,y:0,aim:0,slot:a.slot},16);assert.ok(local.packet('a').seq>50000);
+ a.x=2500;a.y=2400;a.deployedAt=10;local.accept(w.snapshot(),'a',30);
+ assert.equal(local.render(a,30).x,2500);assert.equal(local.render(a,30).y,2400);
+});
+
+test('local movement covers the same distance at 10 and 60 FPS',()=>{
+ function run(fps){const w=new World(data,false),a=w.add('a',false,1600,1600),local=new LocalMotion({...data,battleMap:null});local.accept(w.snapshot(),'a',0);for(let i=1;i<=fps;i++)local.input('a',{x:1,y:0,aim:0,slot:a.slot,boost:true},i*1000/fps);return local.render(a,1000).x;}
+ assert.ok(Math.abs(run(10)-run(60))<.001);
 });

@@ -173,7 +173,7 @@ export function drawProjectile(ctx, data, images, p, elapsed = 0, crowded = fals
     ctx.stroke();
     ctx.shadowBlur = 0;
   }
-  ctx.scale(TUNING.scale * config.scale, TUNING.scale * config.scale);
+  ctx.scale(TUNING.scale * config.scale, TUNING.scale * config.scale * (config.lengthScale ?? 1));
   ctx.imageSmoothingEnabled = false;
   ctx.globalAlpha *= config.alpha ?? 1;
   ctx.drawImage(img, -img.width / 2, -img.height / 2);
@@ -244,11 +244,23 @@ export class CombatEffects {
     this.smoke.draw(ctx,time);
     this.drawn = 0;
     const byId = new Map(actors.map(a => [a.id, a]));
+    const muzzles=new Map();
+    const fireMuzzle=(actor,e)=>{
+      const model=unitData(this.data,actor),mounts=model.weapons[e.slot].muzzle.mounts?.length||1;
+      const key=`${actor.id}:${e.slot}:${(e.primaryBarrel||0)%mounts}:${(e.barrel||0)%2}`;
+      if(!muzzles.has(key)){
+        const ammo=[...actor.ammo];ammo[2]=e.barrel;
+        const point=muzzlePosition(this.data,{...actor,ammo,secondaryBarrel:e.barrel,primaryBarrel:e.primaryBarrel},e.slot,actor.renderTime??time);
+        point.y-=actor.elevation||0;muzzles.set(key,point);
+      }
+      return muzzles.get(key);
+    };
     for (const e of this.events.values()) {
       const ids = e.effectIds ??= eventEffects(this.data, e);
       const delay = e.type === "destroy" && !e.immediate ? this.data.presentation.deathDelay : 0,
         age = time - e.t - delay;
       if (age < 0) continue;
+      if(!ids.some(id=>this.data.effects[id]&&age<effectDuration(this.data.effects[id]))){this.events.delete(e.id);continue;}
       if (!e.soundPlayed) {
         e.soundPlayed = true;
         if (enabled && age < 0.2) {
@@ -257,7 +269,7 @@ export class CombatEffects {
           );
           if (sounds.length)
             this.audio.play(
-              sounds[Math.abs(e.id) % sounds.length],
+              sounds[(Number.isFinite(e.id)?Math.abs(e.id):Number(String(e.id).split(":").at(-1))||0) % sounds.length],
               e,
               listener,
             );
@@ -280,15 +292,7 @@ export class CombatEffects {
         }
         if (e.type === "fire" && e.slot > 0 && actor?.hp > 0) {
           if (e.slot !== 2 && actor.slot !== e.slot) continue;
-          const ammo = [...actor.ammo];
-          ammo[2] = e.barrel;
-          point = muzzlePosition(
-            this.data,
-            { ...actor, ammo, secondaryBarrel: e.barrel, primaryBarrel:e.primaryBarrel },
-            e.slot,
-            actor.renderTime ?? time,
-          );
-          point.y -= actor.elevation || 0;
+          point = fireMuzzle(actor,e);
           angle = actor.angle;
         }
         if (
@@ -340,4 +344,14 @@ export class CombatEffects {
       }
     }
   }
+}
+
+// Battle Operation 2 Protect decal: ten frames, advanced .075 every .01 seconds.
+export function drawSpawnProtection(ctx, data, images, actor, time) {
+  if (actor.hp <= 0 || !(actor.spawnProtectedUntil > time)) return false;
+  const effect = data.effects.Protect_1;
+  if (!effect) return false;
+  const age = Math.max(0, time - (actor.deployedAt ?? 0)) % effectDuration(effect);
+  return drawEffect(ctx,data,images,"Protect_1",actor.x+(actor.entryOffsetX||0),
+    actor.y+(actor.entryOffsetY||0)-(actor.elevation||0),age);
 }

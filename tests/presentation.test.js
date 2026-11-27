@@ -84,7 +84,7 @@ test("fire event uses the animated muzzle and hit event carries the native effec
   advance(w, 0.25);
   const hit = w.events.find((e) => e.type === "hit");
   assert.equal(hit.effect, data.weapons[1].hitEffect);
-  assert.ok(Math.abs(Math.hypot(hit.x - b.x, hit.y - b.y) - 32) < 1e-6);
+  assert.ok(Math.abs(Math.hypot(hit.x - b.x, hit.y - b.y) - 40) < 1e-6);
 });
 test("death effect survives transport event expiry, waits for source delay and sounds only once", () => {
   const calls = [],

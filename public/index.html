@@ -3,12 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="application-version" content="0.3.4" />
-    <title>ProjectWar 0.3.4</title>
+    <meta name="application-version" content="0.3.6" />
+    <title>ProjectWar 0.3.6</title>
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
     <main id="viewport">
+      <span id="clientVersion" aria-label="Version"></span>
       <canvas id="game" width="1920" height="1080"></canvas>
       <header>
         <button id="menuButton">⚙ 设置</button>
@@ -28,18 +29,14 @@
               </div>
             </div>
           </div>
-          <small id="connection">OFFLINE</small>
         </div>
         <span></span>
       </header>
-      <div id="target" class="target"></div>
       <section class="telemetry">
-        <div class="eyebrow" id="unitHudName">RGM-79 / 吉姆</div>
         <div class="meter">
           <label>耐久 <b id="hpText"></b></label>
           <div><i id="hpBar"></i></div>
         </div>
-        <p id="status"></p>
         <div class="unit-energy">
           <label
             >EN <b id="energyState"></b><span id="supplyNotice"></span
@@ -99,10 +96,6 @@
           /><button>发送</button>
         </form>
       </section>
-      <footer>
-        WASD 移动　鼠标 瞄准　左键 开火　右键 锁定　1–5 切换主武器　Q
-        副武器　Shift 推进　Space 防御　E 冲撞
-      </footer>
       <div id="notice"></div>
       <div id="death" hidden></div>
       <section id="start">

@@ -1,3 +1,5 @@
+import { ENTRY_STYLES, presentEntry } from "./entry-animation.js";
+import { weaponEnergyBlocked } from "./catalog.js";
 import { ROOM_CAPACITY, TEAM_CAPACITY } from "./room-limits.js";
 import { restoreState, restoreFlightState } from "./state-stream.js";
 import {drawMapMarker,mapMarkers} from "./map-markers.js";
@@ -18,7 +20,7 @@ import {
   wrap,
 } from "./simulation.js";
 import { muzzlePosition, drawActor, loadImages } from "./skeleton.js";
-import { loadEffects, CombatEffects, drawProjectile } from "./effects.js";
+import { loadEffects, CombatEffects, drawProjectile, drawSpawnProtection } from "./effects.js";
 import { BattleAudio } from "./audio.js";
 import { assetUrl, loadUnitData, serverAddress } from "./assets.js";
 import { BaseUI, primarySlot } from "./base-ui.js";
@@ -208,6 +210,10 @@ for (const [key, label] of Object.entries({
   row.append(text, input);
   $("audioSettings").append(row);
 }
+const entryRow=document.createElement("label"),entryLabel=document.createElement("span"),entrySelect=document.createElement("select");
+entryLabel.textContent="\u5165\u573a\u6f14\u51fa";entrySelect.id="entryStyle";
+for(const [key,value] of Object.entries(ENTRY_STYLES)){const option=document.createElement("option");option.value=key;option.textContent=value.name;entrySelect.append(option);}
+entrySelect.value=settings.entryStyle;entrySelect.onchange=()=>{settings.entryStyle=entrySelect.value;saveSettings();};entryRow.append(entryLabel,entrySelect);$("audioSettings").after(entryRow);
 music.volume = volume("music");
 $("dynamicShadows").checked = settings.shadows;
 $("dynamicShadows").onchange = (e) => {
@@ -215,6 +221,7 @@ $("dynamicShadows").onchange = (e) => {
   saveSettings();
 };
 const blocked = () =>
+  state?.actors.find(a=>a.id===id)?.entryActive ||
   (state?.match.phase && state.match.phase!=="active") ||
   reconnecting ||
   !started ||
@@ -246,6 +253,8 @@ function transmit(msg) {
 }
 let lastEdge = "", lastInputAt = -Infinity;
 function send() {
+  const author=state?.actors.find(a=>a.id===id);
+  const self=author&&!localWorld?localMotion?.render(author,performance.now())||author:author;
   const active = !blocked();
   const input = {
     type: "input",
@@ -256,8 +265,8 @@ function send() {
       ? touch.y || Number(keys.has("KeyS")) - Number(keys.has("KeyW"))
       : 0,
     aim,
-    aimX: (state?.actors.find(a=>a.id===id)?.x||0)+(cursor.x-anchor.x)/cameraZoom+cameraPan.x,
-    aimY: (state?.actors.find(a=>a.id===id)?.y||0)+(cursor.y-anchor.y)/cameraZoom+cameraPan.y,
+    aimX: (self?.x||0)+(cursor.x-anchor.x)/cameraZoom+cameraPan.x,
+    aimY: (self?.y||0)+(cursor.y-anchor.y)/cameraZoom+cameraPan.y,
     aimZoom:cameraZoom,
     slot,
     fire: active && (mouseDown || touch.fire),
@@ -276,14 +285,38 @@ function send() {
     if (ws?.readyState !== WebSocket.OPEN) return;
     const now = performance.now();
     const edge = [input.x,input.y,input.slot,input.fire,input.boost,input.guard,input.reload,input.secondary,input.skill,input.lock].join("|");
+    input.seq = localMotion?.input(id, input, now);
     if (edge === lastEdge && (now - lastInputAt < 32 || ws.bufferedAmount > 4096)) return;
     lastEdge = edge;
     lastInputAt = now;
-    input.seq = localMotion?.input(id, input, performance.now());
+    input.pilot=localMotion?.packet(id);
     transmit(input);
   }
 }
-function begin() {
+function resetBattlePresentation() {
+  view.classList.remove("battle-hud-ready");
+  useRasterSurface(false);
+  for (const surface of [canvas, rasterCanvas].filter(Boolean)) {
+    const brush = surface.getContext("2d");
+    brush.save(); brush.setTransform(1,0,0,1,0,0);
+    brush.fillStyle = "#000"; brush.fillRect(0,0,surface.width,surface.height); brush.restore();
+  }
+  $("notice").textContent = "";
+  $("death").hidden = true;
+  effects?.events.clear(); effects?.smoke.clear(); effects?.seen.clear();
+  projectileTrails?.clear(); audio.silence();
+  sortieUI?.close();
+  lastHudState = lastEffectsState = undefined; hudAt = 0;
+  spectator.target = spectator.death = cameraAnchor = null;
+  cameraPan.x = cameraPan.y = 0;
+  lock = null; resetInput();
+}
+function begin(resuming = false) {
+  resetBattlePresentation();
+  if (!resuming) {
+    state = null; pendingFrame = null; timeline.reset();
+    localMotion?.reset(); visualTime = 0;
+  }
   started = true;
   document.getSelection()?.removeAllRanges();
   $("start").hidden = true;
@@ -394,11 +427,10 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
     if(m.type === "resumed"){
       reconnecting=false;reconnectPanel.hidden=true;clearTimeout(reconnectTimer);resetInput();
       if(m.playing){
-        if(!started)begin();
+        if(!started)begin(true);
         started=true;$("start").hidden=true;
         const actor=state?.actors.find(a=>a.id===id);slot=actor?.slot??1;
         sortieUI.resume(state, actor);
-        $("connection").textContent="ONLINE / "+room.name;
       }else if(started)returnToRoom("room");
       else if(room)base.go("room");
     }
@@ -429,19 +461,19 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
       updateServerMetrics();
     }
     if (m.type === "started") {
+      wireState = null; pendingFrame = null;
       slot =
         base.profile.main === 0
           ? 0
           : (state?.actors.find((a) => a.id === id)?.primarySlot ??
             primarySlot(base.profile));
       begin();
-      $("connection").textContent = "ONLINE / " + room.name;
     }
-    if (m.type === "state_full" || m.type === "state_patch") {
+    if ((started || reconnecting) && (m.type === "state_full" || m.type === "state_patch")) {
       wireState = m.type === "state_full" ? m.state : (m.delta.flight ? restoreFlightState : restoreState)(wireState, m.delta);
       pendingFrame = { state: wireState, frame: m.frame, connection };
     }
-    if (m.type === "state") acceptState(m);
+    if (m.type === "state" && (started || reconnecting)) acceptState(m);
     if (m.type === "deployment" && m.ok) {
       slot = primarySlot({
         unit: sortieUI.selected,
@@ -449,7 +481,11 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
       });
       if(state?.match.phase!=="selection")sortieUI.panel.hidden = true;
     }
-    if (m.type === "returned") returnToRoom(m.destination || "room");
+    if(m.type === "kicked"){
+      room=null;$("roomPanel").hidden=true;$("roomEmpty").hidden=false;base.go("lobby");
+      $("menuNotice").textContent="\u4f60\u5df2\u88ab\u623f\u4e3b\u79fb\u51fa\u623f\u95f4";transmit({type:"list_rooms"});
+    }
+    if (m.type === "returned") { wireState = null; returnToRoom(m.destination || "room"); }
     if (m.type === "chat") chat(m.name, m.text);
     if (m.type === "error") $("menuNotice").textContent = m.message;
   };
@@ -458,6 +494,7 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
     ($("serverStatus").textContent = "连接失败，请检查服务器地址");
 }
 function leave(close = true) {
+  resetBattlePresentation();
   clearTimeout(reconnectTimer);reconnecting=false;resumeToken=null;reconnectPanel.hidden=true;
   if(close)transmit({type:"leave"});
   lobbyUI?.disconnected();
@@ -607,11 +644,11 @@ function startLocal() {
   localWorld.muzzle = (a, s) =>
     muzzlePosition(data, a, s, localWorld.time, TUNING.scale);
   localAccumulator = 0;
-  acceptState(localWorld.snapshot());
   begin();
-  $("connection").textContent = "LOCAL / " + room.name;
+  acceptState(localWorld.snapshot());
 }
 function returnToRoom(destination = "room") {
+  resetBattlePresentation();
   resetInput();
   started = false;
   useRasterSurface(false);
@@ -819,7 +856,6 @@ function updateHud(me) {
   const shownPrimary=me.slot>0?me.slot:me.primarySlot||1;
   const keyIndex=mainSlots(model,me.kit).indexOf(shownPrimary)+1;
   document.querySelector('[data-slot="1"] kbd').textContent=String(keyIndex);
-  $("unitHudName").textContent = model.unit.id + " / " + model.unit.name;
   $("meleeWeaponName").textContent = model.weapons[0].name;
   $("secondaryWeaponName").textContent = model.weapons[2].name;
   for (const [key, max, label] of [
@@ -847,9 +883,6 @@ function updateHud(me) {
       $(`team${key}Bar`).style.width =
         `${Math.max(0, Math.min(100, match.gauge[team] / (match.maxGauge?.[team]??5000)*100))}%`;
     }
-    if (match.ended)
-      $("notice").textContent =
-        `作战结束 / ${match.gauge[0] === match.gauge[1] ? "平局" : match.gauge[0] > match.gauge[1] ? "队伍 A 获胜" : "队伍 B 获胜"}`;
   }
   $("primaryWeaponName").textContent = model.weapons[shownPrimary].name;
   const energyPercent = Math.max(
@@ -922,10 +955,10 @@ function updateHud(me) {
     const reloading = me.reload > 0 && me.reloadSlot === slotId;
     const remaining =
       slotId === 2
-        ? Math.max(0, (me.secondaryReady || 0) - state.time)
+        ? Math.max(0, (me.secondaryReady || 0) - (me.renderTime??state.time))
         : weapon.category === "machine_gun"
           ? 0
-          : Math.max(0, (me.weaponReady[slotId] || 0) - state.time);
+          : Math.max(0, (me.weaponReady[slotId] || 0) - (me.renderTime??state.time));
     const duration =
       slotId === 2
         ? weapon.burst?.cooldown || 1
@@ -933,7 +966,7 @@ function updateHud(me) {
           ? model.melee.duration
           : weapon.tuning.interval;
     const heatLocked = !!me.weaponHeatLocked?.[slotId];
-    const noEnergy = me.en <= 0 && (weapon.energyMode === "heat" || weapon.energyMode === "magazine");
+    const noEnergy = weaponEnergyBlocked(me,weapon,slotId);
     const redFill = noEnergy || heatLocked;
     const progress = redFill ? 1
       : reloading ? 1 - me.reload / weapon.tuning.reload
@@ -946,24 +979,8 @@ function updateHud(me) {
     button.classList.toggle("cooling", redFill || (!reloading && remaining > 0));
     button.dataset.actionProgress = String(Math.max(0, Math.min(1, progress)));
   }
-  $("status").textContent = me.stun
-    ? me.stun === "down"
-      ? "倒地 / 恢复中"
-      : "失衡 / 硬直"
-    : me.attack?.skill
-      ? "\u51b2\u649e / DP \u6297\u6027 +500"
-    : me.switchUntil > state.time
-      ? "切换武器"
-      : me.overheated
-        ? "推进器过热 · 恢复中"
-        : me.guarding
-          ? "盾牌防御 · 正面抵挡"
-          : me.boosting
-            ? "推进器启动"
-            : `击毁 ${me.kills} · ${Math.round(fps)} FPS`;
-  $("target").textContent = me.lock ? `LOCK ON / ${me.lock.toUpperCase()}` : "";
-  $("target").style.color = me.lock ? "#ffb277" : "#9ab5bc";
   sortieUI.update(state, me);
+  view.classList.add("battle-hud-ready");
 }
 let radarTerrain;
 function drawWorld(me, actors, time) {
@@ -1016,19 +1033,13 @@ function drawWorld(me, actors, time) {
     if (settings.shadows) {
       ctx.fillStyle = "#0005";
       ctx.beginPath();
-      ctx.ellipse(a.x + 6, a.y + 12, 35, 27, 0, 0, Math.PI * 2);
+      ctx.ellipse(a.x + (a.entryOffsetX||0) + 6, a.y + (a.entryOffsetY||0) + 12, 35, 27, 0, 0, Math.PI * 2);
       ctx.fill();
     }
     drawActor(ctx, data, images, a, a.renderTime ?? time, TUNING.scale, crowded);
-    if (a.hp > 0 && (a.spawnProtectedUntil || 0) > state.time) {
-      ctx.strokeStyle = "#8beaffaa";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(a.x, a.y, 48 + Math.sin(time * 5) * 3, 0, Math.PI * 2);
-      ctx.stroke();
-    }
+    drawSpawnProtection(ctx, data, effectImages, a, a.renderTime ?? time);
   }
-  const visibleProjectiles = state.projectiles.filter(visible);
+  const visibleProjectiles = [...state.projectiles,...(!localWorld?localMotion?.world?.projectiles||[]:[])].filter(visible);
   projectileTrails.draw(
     ctx,
     visibleProjectiles,
@@ -1037,11 +1048,11 @@ function drawWorld(me, actors, time) {
   );
   for (const p of visibleProjectiles) {
     if (crowded && unitData(data,p).weapons[p.slot].projectile?.trail?.kind === "tracer") continue;
-    drawProjectile(ctx, data, effectImages, p, Math.max(0, time - state.time), crowded);
+    drawProjectile(ctx, data, effectImages, p, typeof p.id==="string"?0:Math.max(0, time - state.time), crowded);
   }
   effects.draw(ctx, actors, time, me, started && !document.hidden, visible, crowded);
   ctx.restore();
-  for (const a of actors.filter((a) => a.id !== id && a.hp > 0)) {
+  for (const a of actors.filter((a) => a.id !== id && a.hp > 0 && !a.entryActive)) {
     const p = screen(a, me);
     if (p.x < 30 || p.x > W - 30 || p.y < 100 || p.y > H - 80) continue;
     ctx.fillStyle = "#14232bea";
@@ -1065,7 +1076,7 @@ function drawWorld(me, actors, time) {
       drawLockFrame(ctx, p, Math.hypot(a.x - me.x, a.y - me.y));
     }
   }
-  if(!state.match.phase||state.match.phase==="active"){
+  if(!me.entryActive&&(!state.match.phase||state.match.phase==="active")){
   ctx.strokeStyle = me.lock ? "#ffb77c" : "#9bd3d2";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
@@ -1123,8 +1134,8 @@ function drawWorld(me, actors, time) {
   const reloading = me.reload > 0 && me.reloadSlot === me.slot;
   const remaining = Math.max(
     0,
-    weapon.category === "machine_gun" ? 0 : (me.weaponReady?.[me.slot] || 0) - state.time,
-    (me.switchUntil || 0) - state.time,
+    weapon.category === "machine_gun" ? 0 : (me.weaponReady?.[me.slot] || 0) - (me.renderTime??state.time),
+    (me.switchUntil || 0) - (me.renderTime??state.time),
   );
   const blocked =
     me.guarding ||
@@ -1134,12 +1145,12 @@ function drawWorld(me, actors, time) {
     (tune.magazine && me.ammo[me.slot] <= 0) ||
     me.en < (weapon.energyCost || 0);
   const heatLocked = !!me.weaponHeatLocked?.[me.slot];
-  const progress = heatLocked ? (me.weaponHeat?.[me.slot] || 0) / 100 : reloading
+  const progress = heatLocked ? 1 - (me.weaponHeat?.[me.slot] || 0) / 100 : reloading
     ? 1 - me.reload / tune.reload
     : blocked
       ? 0
       : 1 - Math.min(1, remaining / Math.max(0.01, tune.interval));
-  if(!weapon.chargeSeconds){
+  if(!weapon.chargeSeconds||heatLocked){
   ctx.fillStyle = "#0a1829dd";
   ctx.fillRect(reticle.x - 45.0, reticle.y + 38.75, 90, 8.75);
   ctx.fillStyle = reloading
@@ -1264,6 +1275,7 @@ function frame(now) {
   const dt = (now - lastFrame) / 1000;
   lastFrame = now;
   if (!started) base?.frame(now / 1000);
+  if (started && !localWorld) send();
   if (localWorld) {
     localAccumulator += Math.min(0.15, dt);
     while (localAccumulator >= 1 / 60) {
@@ -1299,24 +1311,27 @@ function frame(now) {
       fps > 57 ? Math.min(1, renderQuality + .05) : renderQuality;
     if (next !== renderQuality) { renderQuality = next; resizeSurface(); }
   }
-  if (state && images) {
+  if (started && state && images) {
     const elapsed = Math.min(0.1, Math.max(0, (now - received) / 1000));
     const sampled = !localWorld ? (timeline.sample(now) || state) : null;
+    const sceneTime=localWorld?state.time+localAccumulator:timeline.presentationTime(now);
     const actors = state.match.ended ? state.actors.map(a => ({...a})) : localWorld ? state.actors.map(a => ({...a,
       x:a.x+(a.hp>0&&!a.stun?(a.vx||0)*localAccumulator:0),
       y:a.y+(a.hp>0&&!a.stun?(a.vy||0)*localAccumulator:0)
-    })) : sampled.actors.map(a => a.id===id ? localMotion.render(state.actors.find(b=>b.id===id)||a,now) : a);
+    })) : sampled.actors.map(a => a.id===id ? localMotion.render(state.actors.find(b=>b.id===id)||a,now,sceneTime) : a);
+    if(!state.match.ended)for(let i=0;i<actors.length;i++)actors[i]=presentEntry(actors[i],sceneTime);
     const me = actors.find(a => a.id === id);
     visualTime = state.match.ended ? state.time : localWorld ? state.time + localAccumulator : Math.max(visualTime, sampled.time + timeline.delay);
-    for (const a of actors) a.renderTime = state.match.ended || localWorld || a.id===id ? visualTime : sampled.time;
+    for (const a of actors) if(!a.entryActive&&(a.entryLandedAt==null||sceneTime-a.entryLandedAt>=.12)&&(a.id!==id||localWorld||!localMotion?.world)) a.renderTime = state.match.ended || localWorld || a.id===id ? visualTime : sampled.time;
     if (me) {
       if (lastEffectsState !== state) {
-        effects.ingest(state.events, visualTime, me, started && !document.hidden);
+        effects.ingest(state.events.filter(e=>!e.clientEventId||e.actor!==id), visualTime, me, started && !document.hidden);
         lastEffectsState = state;
       }
+      if(!localWorld)effects.ingest((localMotion?.drainFeedback()||[]).map(e=>({...e,t:visualTime})),visualTime,me,started&&!document.hidden);
       cameraAnchor = spectator.view(data, me, actors, visualTime);
       const opening=state.match.phase&&state.match.phase!=="active";
-      const cameraArrival=state.match.introElapsed==null?Infinity:opening?state.match.introElapsed-14:state.time-(state.match.actionStartedAt||state.time)+2.5;
+      const cameraArrival=state.match.introElapsed==null?Infinity:opening?state.match.introElapsed+(sceneTime-state.time)-14:sceneTime-(state.match.actionStartedAt||state.time)+2.5;
       if(opening||cameraArrival<=2){
         const progress=Math.max(0,Math.min(1,cameraArrival/2));
         const eased=progress*progress*(3-2*progress);
@@ -1353,7 +1368,8 @@ function frame(now) {
           !$("inspector").open &&
           performance.now() - received < 300,
       );
-      if (now >= hudAt && state !== lastHudState) { updateHud(me); lastHudState = state; hudAt = now + 50; }
+      if (now >= hudAt) { updateHud(me); lastHudState = state; hudAt = now + 50; }
+      sortieUI.present(state,sceneTime);
     }
   }
   if ($("inspector").open && images) {
@@ -1422,18 +1438,20 @@ try {
         room.players.filter(p=>!p.bot).forEach(p=>p.ready=false);renderRoom(room);
       }else transmit({type:"join_team",team});
     },
-    addBot: (team) => {
+    addBot: (team, fill = false) => {
       if (room?.local) {
         if (
-          room.players.length >= ROOM_CAPACITY ||
+          room.playing || room.host !== id || room.players.length >= ROOM_CAPACITY ||
           room.players.filter((p) => p.team === team).length >= TEAM_CAPACITY
         )
           return;
-        room.players.push(randomBot(data, ++botSerial, team));
+        const count=fill?Math.min(ROOM_CAPACITY-room.players.length,TEAM_CAPACITY-room.players.filter(p=>p.team===team).length):1;
+        for(let n=0;n<count;n++)room.players.push(randomBot(data, ++botSerial, team));
         room.players.find((p) => p.id === id).ready = false;
         renderRoom(room);
-      } else transmit({ type: "add_bot", team });
+      } else transmit({ type: fill ? "fill_bots" : "add_bot", team });
     },
+    kickPlayer: playerId => transmit({type:"kick_player",id:playerId}),
     removeBot: (botId) => {
       if (room?.local) {
         room.players = room.players.filter((p) => p.id !== botId || !p.bot);
@@ -1484,7 +1502,7 @@ try {
       },
     },
   );
-  setInterval(send, 1000 / 60);
+  // Online input prediction runs on requestAnimationFrame; sending is rate limited in send().
   const identity = $("playerIdentity");
   let savedId = "";
   try {
@@ -1558,3 +1576,5 @@ window.ProjectWar = {
       : null;
   },
 };
+
+document.getElementById("clientVersion").textContent = "v" + (globalThis.ProjectWarPack?.version || document.querySelector('meta[name="application-version"]').content);

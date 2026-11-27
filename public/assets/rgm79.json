@@ -32423,11 +32423,14 @@
           "kind": "tracer",
           "texture": "projectiles/MG_1.png",
           "color": "#ffe4a0",
-          "lifetime": 0.065,
-          "alpha": 0.5,
+          "lifetime": 0.0325,
+          "alpha": 1,
           "width": 2,
-          "glow": 4
-        }
+          "glow": 4,
+          "opaque": true
+        },
+        "alpha": 1,
+        "lengthScale": 0.5
       },
       "hitEffect": "MG_Hit_1_S",
       "sound": {
@@ -32699,10 +32702,12 @@
           "texture": "projectiles/MG_1.png",
           "color": "#ffe4a0",
           "lifetime": 0.065,
-          "alpha": 0.5,
+          "alpha": 1,
           "width": 3,
-          "glow": 4
-        }
+          "glow": 4,
+          "opaque": true
+        },
+        "alpha": 1
       },
       "damageComponents": {
         "shell": 906.25
@@ -32881,7 +32886,7 @@
       "changeHeldWeapon": true,
       "projectile": {
         "texture": "../../projectiles/Bazooka_1.png",
-        "scale": 1,
+        "scale": 1.15,
         "speed": 55,
         "forwardOffset": -5,
         "rotation": 0,
@@ -32889,9 +32894,9 @@
           "kind": "smoke",
           "texture": "effects/trails/RocketTrailLine_1.png",
           "color": "#dddddd",
-          "lifetime": 0.25,
-          "alpha": 0.3,
-          "width": 17,
+          "lifetime": 0.357,
+          "alpha": 0.45,
+          "width": 15.2,
           "glow": 0
         }
       },
@@ -33742,6 +33747,24 @@
         }
       ],
       "source": "BattleOperation2/Resource/Image/Fx/Unit/Common_Unit_1.gw"
+    },
+    "Protect_1": {
+      "texture": "textures/Protect_1.png",
+      "frames": 10,
+      "startFrame": 0,
+      "endFrame": 9,
+      "fps": 7.5,
+      "duration": 1.3333333333333333,
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "alpha": 0.75,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "rotation": -90,
+      "drift": 0,
+      "sounds": []
     }
   },
   "audio": {
@@ -44421,10 +44444,12 @@
               "texture": "projectiles/MG_1.png",
               "color": "#ffe4a0",
               "lifetime": 0.065,
-              "alpha": 0.5,
+              "alpha": 1,
               "width": 3,
-              "glow": 4
-            }
+              "glow": 4,
+              "opaque": true
+            },
+            "alpha": 1
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -44621,7 +44646,7 @@
           "changeHeldWeapon": true,
           "projectile": {
             "texture": "../../projectiles/Bazooka_1.png",
-            "scale": 1,
+            "scale": 1.15,
             "speed": 55,
             "forwardOffset": -5,
             "rotation": 0,
@@ -44629,9 +44654,9 @@
               "kind": "smoke",
               "texture": "effects/trails/RocketTrailLine_1.png",
               "color": "#dddddd",
-              "lifetime": 0.25,
-              "alpha": 0.3,
-              "width": 17,
+              "lifetime": 0.357,
+              "alpha": 0.45,
+              "width": 15.2,
               "glow": 0
             }
           },
@@ -56367,10 +56392,12 @@
               "texture": "projectiles/MG_1.png",
               "color": "#ffe4a0",
               "lifetime": 0.065,
-              "alpha": 0.5,
+              "alpha": 1,
               "width": 3,
-              "glow": 4
-            }
+              "glow": 4,
+              "opaque": true
+            },
+            "alpha": 1
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -56567,7 +56594,7 @@
           "changeHeldWeapon": true,
           "projectile": {
             "texture": "../../projectiles/Bazooka_1.png",
-            "scale": 1,
+            "scale": 1.15,
             "speed": 55,
             "forwardOffset": -5,
             "rotation": 0,
@@ -56575,9 +56602,9 @@
               "kind": "smoke",
               "texture": "effects/trails/RocketTrailLine_1.png",
               "color": "#dddddd",
-              "lifetime": 0.25,
-              "alpha": 0.3,
-              "width": 17,
+              "lifetime": 0.357,
+              "alpha": 0.45,
+              "width": 15.2,
               "glow": 0
             }
           },
@@ -56963,12 +56990,12 @@
             "tracer": true,
             "groundTarget": true,
             "trail": {
-              "kind": "tracer",
+              "kind": "shell",
               "texture": "projectiles/Cannon_1.png",
               "color": "#ffe4a0",
-              "lifetime": 0.065,
-              "alpha": 0.35,
-              "width": 3,
+              "lifetime": 0.14,
+              "alpha": 0.55,
+              "width": 5,
               "glow": 2
             },
             "alpha": 0.85
@@ -57181,9 +57208,9 @@
               "kind": "smoke",
               "texture": "effects/trails/RocketTrailLine_1.png",
               "color": "#dddddd",
-              "lifetime": 0.25,
-              "alpha": 0.3,
-              "width": 17,
+              "lifetime": 0.34,
+              "alpha": 0.35,
+              "width": 15.2,
               "glow": 0
             }
           },
@@ -57323,7 +57350,7 @@
           "energyCost": 0,
           "reloadEnergy": 135,
           "infiniteAmmo": false,
-          "lockSeconds": 2,
+          "lockSeconds": 1,
           "icon": "ui/weapon-icons/Missile_1.png"
         }
       ],
@@ -67426,7 +67453,7 @@
           "hitEffect": "Explosion_Hit_1",
           "projectile": {
             "texture": "../../projectiles/Bazooka_1.png",
-            "scale": 1,
+            "scale": 1.15,
             "speed": 55,
             "forwardOffset": -5,
             "rotation": 0,
@@ -67434,9 +67461,9 @@
               "kind": "smoke",
               "texture": "effects/trails/RocketTrailLine_1.png",
               "color": "#dddddd",
-              "lifetime": 0.25,
-              "alpha": 0.3,
-              "width": 17,
+              "lifetime": 0.357,
+              "alpha": 0.45,
+              "width": 15.2,
               "glow": 0
             }
           },
@@ -67901,10 +67928,12 @@
               "texture": "projectiles/MG_1.png",
               "color": "#ffe4a0",
               "lifetime": 0.065,
-              "alpha": 0.5,
+              "alpha": 1,
               "width": 3,
-              "glow": 4
-            }
+              "glow": 4,
+              "opaque": true
+            },
+            "alpha": 1
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -85175,10 +85204,12 @@
               "texture": "projectiles/MG_1.png",
               "color": "#ffe4a0",
               "lifetime": 0.065,
-              "alpha": 0.5,
+              "alpha": 1,
               "width": 3,
-              "glow": 4
-            }
+              "glow": 4,
+              "opaque": true
+            },
+            "alpha": 1
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -85487,11 +85518,14 @@
               "kind": "tracer",
               "texture": "projectiles/MG_1.png",
               "color": "#ffe4a0",
-              "lifetime": 0.065,
-              "alpha": 0.5,
+              "lifetime": 0.0325,
+              "alpha": 1,
               "width": 2,
-              "glow": 4
-            }
+              "glow": 4,
+              "opaque": true
+            },
+            "alpha": 1,
+            "lengthScale": 0.5
           },
           "hitEffect": "MG_Hit_1_S",
           "sound": {
@@ -85666,7 +85700,7 @@
           "changeHeldWeapon": true,
           "projectile": {
             "texture": "../../projectiles/Bazooka_1.png",
-            "scale": 1,
+            "scale": 1.15,
             "speed": 60,
             "forwardOffset": -5,
             "rotation": 0,
@@ -85674,9 +85708,9 @@
               "kind": "smoke",
               "texture": "effects/trails/RocketTrailLine_1.png",
               "color": "#dddddd",
-              "lifetime": 0.25,
-              "alpha": 0.3,
-              "width": 17,
+              "lifetime": 0.357,
+              "alpha": 0.45,
+              "width": 15.2,
               "glow": 0
             }
           },
@@ -96412,7 +96446,7 @@
           "changeHeldWeapon": true,
           "projectile": {
             "texture": "../../projectiles/Bazooka_1.png",
-            "scale": 1,
+            "scale": 1.15,
             "speed": 60,
             "forwardOffset": -5,
             "rotation": 0,
@@ -96420,9 +96454,9 @@
               "kind": "smoke",
               "texture": "effects/trails/RocketTrailLine_1.png",
               "color": "#dddddd",
-              "lifetime": 0.25,
-              "alpha": 0.3,
-              "width": 17,
+              "lifetime": 0.357,
+              "alpha": 0.45,
+              "width": 15.2,
               "glow": 0
             }
           },
@@ -96703,10 +96737,12 @@
               "texture": "projectiles/MG_1.png",
               "color": "#ffe4a0",
               "lifetime": 0.065,
-              "alpha": 0.5,
+              "alpha": 1,
               "width": 3,
-              "glow": 4
-            }
+              "glow": 4,
+              "opaque": true
+            },
+            "alpha": 1
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -108918,11 +108954,14 @@
               "kind": "tracer",
               "texture": "projectiles/MG_1.png",
               "color": "#ffe4a0",
-              "lifetime": 0.065,
-              "alpha": 0.5,
+              "lifetime": 0.0325,
+              "alpha": 1,
               "width": 2,
-              "glow": 4
-            }
+              "glow": 4,
+              "opaque": true
+            },
+            "alpha": 1,
+            "lengthScale": 0.5
           },
           "hitEffect": "MG_Hit_1_S",
           "sound": {
@@ -109095,12 +109134,12 @@
             "tracer": true,
             "groundTarget": true,
             "trail": {
-              "kind": "tracer",
+              "kind": "shell",
               "texture": "projectiles/Cannon_1.png",
               "color": "#ffe4a0",
-              "lifetime": 0.065,
-              "alpha": 0.35,
-              "width": 3,
+              "lifetime": 0.14,
+              "alpha": 0.55,
+              "width": 5,
               "glow": 2
             },
             "alpha": 0.85
@@ -109262,9 +109301,9 @@
           "hitBonus": 0,
           "slot": "primary",
           "clip": "Common_Cannon_Shoot_A",
-          "damagePerShot": 800,
+          "damagePerShot": 1000,
           "damageComponents": {
-            "shell": 800
+            "shell": 1000
           },
           "hitsPerShot": 1,
           "attack": {
@@ -109362,9 +109401,9 @@
               "kind": "smoke",
               "texture": "effects/trails/RocketTrailLine_1.png",
               "color": "#dddddd",
-              "lifetime": 0.25,
-              "alpha": 0.3,
-              "width": 17,
+              "lifetime": 0.34,
+              "alpha": 0.35,
+              "width": 15.2,
               "glow": 0
             }
           },
@@ -109509,7 +109548,7 @@
           "energyCost": 0,
           "reloadEnergy": 105,
           "infiniteAmmo": false,
-          "lockSeconds": 3,
+          "lockSeconds": 2,
           "icon": "ui/weapon-icons/Missile_1.png"
         }
       ],

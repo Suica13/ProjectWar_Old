@@ -4,7 +4,7 @@
   color: #e0edf1;
   background: #070e14;
 }
-#viewport:has(#start:not([hidden])) > :not(#start):not(dialog) {
+#viewport:has(#start:not([hidden])) > :not(#start):not(dialog):not(#clientVersion) {
   visibility: hidden;
 }
 #roster {
@@ -2352,3 +2352,8 @@ header .mission {
   pointer-events: none;
 }
 .battle-raster[hidden] { display: none; }
+
+#clientVersion {position:absolute;left:24px;top:5px;z-index:200;color:#bed5df;font:12px "Segoe UI",sans-serif;letter-spacing:.5px;pointer-events:none;user-select:none;}
+
+/* Keep default and previous-match HUD hidden until the first fresh actor is painted. */
+#viewport:not(.battle-hud-ready) > :is(header,.telemetry,.heat,.weapons,#chat,#touchControls){visibility:hidden}

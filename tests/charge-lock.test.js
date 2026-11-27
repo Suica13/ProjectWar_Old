@@ -15,8 +15,8 @@ test('full charge waits for release and spends energy exactly once',()=>{
 test('weapon switch, guard and stagger cancel charging',()=>{
  for(const action of ['switch','guard','stun']){const {w,a}=setup();w.input('a',{slot:1,fire:true});step(w,1);if(action==='stun'){a.stun='daze';a.stunUntil=w.time+1;}else w.input('a',{slot:action==='switch'?3:1,fire:action!=='release',guard:action==='guard'});step(w,.1);assert.equal(a.chargeElapsed,0,action);assert.equal(a.charging,false,action);assert.equal(a.lastShot[1],-10,action);}
 });
-test('missile acquisition requires three seconds and only completed launches guide',()=>{
- for(const seconds of [1,3.1]){const {w,a}=setup('RGM_79_G','missile_launcher');const b=w.add('b',false,1800,1000);b.team=1;w.input('a',{slot:a.primarySlot,lock:'b',aim:0});step(w,seconds);assert.equal(a.missileLockTarget,'b');assert.equal(a.missileLockProgress>=1,seconds>3);w.input('a',{slot:a.primarySlot,lock:'b',aim:0,fire:true});step(w,.4);assert.ok(w.projectiles.length);assert.ok(w.projectiles.every(p=>p.target===(seconds>3?'b':null)));}
+test('missile acquisition requires one second and only completed launches guide',()=>{
+ for(const seconds of [.4,1.1]){const {w,a}=setup('RGM_79_G','missile_launcher');const b=w.add('b',false,1800,1000);b.team=1;w.input('a',{slot:a.primarySlot,lock:'b',aim:0});step(w,seconds);assert.equal(a.missileLockTarget,'b');assert.equal(a.missileLockProgress>=1,seconds>1);w.input('a',{slot:a.primarySlot,lock:'b',aim:0,fire:true});step(w,.4);assert.ok(w.projectiles.length);assert.ok(w.projectiles.every(p=>p.target===(seconds>1?'b':null)));}
 });
 test('circle target preference, lost target, friend/dead filtering and slot validation',()=>{
  const {w,a}=setup('RX_77_2','kit_4');const b=w.add('b',false,1600,1000),c=w.add('c',false,1650,1020);b.team=c.team=1;a.slot=4;a.input.slot=4;
@@ -43,8 +43,8 @@ test('full charge uses distinct native spherical loop and ready sound',()=>{
  const weapon=unitData(data,'RX_77_2').weapons[1];assert.equal(weapon.chargeFullEffect,'Beam_Charge_4_Pink');assert.notEqual(weapon.chargeEffect,weapon.chargeFullEffect);const effect=data.effects[weapon.chargeFullEffect];assert.equal(effect.frames,12);assert.equal(effect.fps,5);assert.equal(effect.scaleFrom,.45);assert.equal(data.audio.chargeReady.file,'sounds/CriticalAttack_1.wav');assert.ok(fs.existsSync(new URL('../public/assets/effects/'+effect.texture,import.meta.url)));
 });
 
-test('Guncannon missiles have half damage, unchanged DP and 24 rounds',()=>{
- const weapon=unitData(data,'RX_77_2').weapons[4];assert.equal(weapon.tuning.magazine,24);assert.equal(weapon.damagePerShot,800);assert.equal(weapon.damageComponents.shell,800);assert.equal(weapon.nativePayload.DpDamage,75);
+test('Guncannon missiles have 25 percent increased damage, unchanged DP and 24 rounds',()=>{
+ const weapon=unitData(data,'RX_77_2').weapons[4];assert.equal(weapon.tuning.magazine,24);assert.equal(weapon.damagePerShot,1000);assert.equal(weapon.damageComponents.shell,1000);assert.equal(weapon.nativePayload.DpDamage,75);
 });
 
 test('missile full acquisition sounds once and sounds again only after reacquisition',()=>{

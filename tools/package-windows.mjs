@@ -29,7 +29,11 @@ for (const kind of ["Server"]) {
   else {
     fs.mkdirSync(path.join(dest, "public/assets"), { recursive: true });
     for (const file of [
+      "room-limits.js",
+      "state-stream.js",
+      "entry-animation.js",
       "simulation.js",
+      "pilot-sync.js",
       "combat-view.js",
       "ai.js",
       "battle-map.js",
@@ -69,7 +73,10 @@ for (const kind of ["Server"]) {
     ])
       fs.rmSync(path.join(dest, file), { force: true });
   }
-  args.push(path.join(root, "apps/windows/Launcher.cs"));
+  const version=JSON.parse(fs.readFileSync(path.join(root,"package.json"),"utf8")).version;
+  const assemblyVersion=version.split("-")[0]+".0",versionFile=path.join(out,"VersionInfo.cs");
+  fs.writeFileSync(versionFile,`[assembly: System.Reflection.AssemblyVersion("${assemblyVersion}")]\n[assembly: System.Reflection.AssemblyFileVersion("${assemblyVersion}")]\n`);
+  args.push(versionFile,path.join(root, "apps/windows/Launcher.cs"));
   execFileSync(csc, args, { stdio: "inherit" });
   console.log(dest);
 }

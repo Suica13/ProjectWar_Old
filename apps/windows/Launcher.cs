@@ -3,8 +3,6 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
-[assembly: System.Reflection.AssemblyVersion("0.3.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("0.3.0.0")]
 class Launcher : Form {
     Process child;
     readonly TextBox logs = new TextBox { Multiline=true, ReadOnly=true, Dock=DockStyle.Fill, ScrollBars=ScrollBars.Vertical };
@@ -33,11 +31,13 @@ class Launcher : Form {
             timeout.Tick += (s,e) => { timeout.Stop(); File.WriteAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"smoke-result.json"),"Timed out: "+logs.Text); Close(); };
             timeout.Start();
         }
+        var version=System.Reflection.Assembly.GetExecutingAssembly().GetName().Version.ToString(3);
         StartPosition=FormStartPosition.CenterScreen;
-        Text="ProjectWar 服务端"; ClientSize=new Size(680,420);
+        Text="ProjectWar \u670d\u52a1\u7aef v"+version; ClientSize=new Size(680,450);
         var bar=new FlowLayoutPanel { Dock=DockStyle.Top, Height=40 };
         bar.Controls.Add(new Label { Text="监听端口", Width=70 }); bar.Controls.Add(port); bar.Controls.Add(start); bar.Controls.Add(stop);
         Controls.Add(logs); Controls.Add(bar);
+        Controls.Add(new Label {Name="serverVersion",Text="ProjectWar Server  v"+version,Dock=DockStyle.Top,Height=28,Padding=new Padding(8,5,0,0)});
         start.Click += (s,e) => { int n; if(!int.TryParse(port.Text,out n)||n<1||n>65535) { MessageBox.Show("端口需为 1–65535"); return; } File.WriteAllText(cfg,"{\n  \"port\": "+n+"\n}\n"); Run("server.js",port.Text,"0.0.0.0"); };
         stop.Click += (s,e) => Stop();
         if(smoke) Shown += (s,e) => Run("server.js","0","127.0.0.1");
@@ -58,7 +58,7 @@ class Launcher : Form {
     }
     void Output(string text) {
         logs.AppendText(text+"\r\n");
-        if(smoke && text.Contains("http://")) { File.WriteAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"smoke-result.json"),text); Close(); }
+        if(smoke && text.Contains("http://")) { File.WriteAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"smoke-result.json"),Text+"\r\n"+text); Close(); }
     }
     void Stop() {
         if(child!=null) { try { if(!child.HasExited) { child.Kill(); child.WaitForExit(3000); } } catch {} child.Dispose(); child=null; }

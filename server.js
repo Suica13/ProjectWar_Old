@@ -1,3 +1,4 @@
+import { receivePilot } from "./public/pilot-sync.js";
 import { ROOM_CAPACITY, TEAM_CAPACITY } from "./public/room-limits.js";
 import { stateDelta, flightDelta } from "./public/state-stream.js";
 import { randomBytes } from "node:crypto";
@@ -30,7 +31,7 @@ export const server = http.createServer((req, res) => {
   );
 });
 const wss = new WebSocketServer({
-  server, path: "/ws", maxPayload: 4096,
+  server, path: "/ws", maxPayload: 65536,
   perMessageDeflate: {
     serverNoContextTakeover: false, clientNoContextTakeover: true,
     threshold: 1024, concurrencyLimit: 4,
@@ -203,7 +204,7 @@ wss.on("connection", (ws, req) => {
       ) {
         returnRoom(ws.room, "room");
       } else if (
-        m.type === "add_bot" &&
+        ["add_bot","fill_bots"].includes(m.type) &&
         ws.room?.host === ws.id &&
         !ws.room.world
       ) {
@@ -213,7 +214,8 @@ wss.on("connection", (ws, req) => {
           members.length < ROOM_CAPACITY &&
           members.filter((p) => p.team === team).length < TEAM_CAPACITY
         ) {
-          ws.room.bots.push(randomBot(data, ++serial, team));
+          const count=m.type==="fill_bots"?Math.min(ROOM_CAPACITY-members.length,TEAM_CAPACITY-members.filter(p=>p.team===team).length):1;
+          for(let n=0;n<count;n++)ws.room.bots.push(randomBot(data, ++serial, team));
           for (const c of ws.room.clients) c.ready = false;
           lobby(ws.room);
         }
@@ -229,6 +231,9 @@ wss.on("connection", (ws, req) => {
         if([...ws.room.clients,...ws.room.bots].filter(p=>p.team===m.team).length<TEAM_CAPACITY){
           ws.team=m.team;for(const c of ws.room.clients)c.ready=false;lobby(ws.room);
         }
+      } else if(m.type === "kick_player" && ws.room?.host===ws.id && !ws.room.world && m.id!==ws.id){
+        const target=[...ws.room.clients].find(c=>c.id===m.id);
+        if(target){const room=ws.room;send(target,{type:"kicked"});leave(target);for(const c of room.clients)c.ready=false;lobby(room);}
       } else if (m.type === "loadout" && ws.room && !ws.room.world) {
         ws.loadout = loadout(m.loadout);
         ws.ready = false;
@@ -322,7 +327,8 @@ wss.on("connection", (ws, req) => {
         const ok = ws.room.world.deploy(ws.id, m.loadout, m.spawnId);
         send(ws, { type: "deployment", ok });
       } else if (m.type === "input" && ws.room?.world) {
-        ws.room.world.input(ws.id, m);
+        if(m.pilot)receivePilot(ws.room.world,ws.id,m.pilot);
+        else ws.room.world.input(ws.id, m);
         const actor = ws.room.world.actors.get(ws.id);
         if (actor && Number.isSafeInteger(m.seq) && m.seq >= 0) actor.inputSeq = m.seq;
         ws.last = now;
@@ -356,7 +362,11 @@ const timer = setInterval(() => {
   accumulator += Math.min(0.25, (now - lastTick) / 1000);
   lastTick = now;
   for (const ws of sessions.values())
-    if (ws.readyState !== WebSocket.OPEN || Date.now() - ws.last > 500) ws.room?.world?.input(ws.id, {});
+    if (ws.readyState !== WebSocket.OPEN || Date.now() - ws.last > 500) {
+      const world=ws.room?.world,actor=world?.actors.get(ws.id);
+      world?.input(ws.id, {});
+      if(actor?.clientControlled){world.freezeMotion(actor);actor.attack=null;actor.charging=false;actor.missileLockProgress=0;}
+    }
   let advanced = false;
   while (accumulator >= 1 / 60) {
     for (const room of rooms.values()) room.world?.step(1 / 60);

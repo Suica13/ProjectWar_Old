@@ -1,4 +1,6 @@
-import { resolveMapCollision } from "./battle-map.js";
+import { presentEntry } from "./entry-animation.js";
+import { pilotState, PILOT_EVENTS } from "./pilot-sync.js";
+import { muzzlePosition } from "./skeleton.js";
 import { World, wrap } from "./simulation.js";
 
 // A monotonic render timeline: arrivals add samples, never restart interpolation.
@@ -8,7 +10,7 @@ export class SnapshotTimeline {
   lastNow = null;
   jitter = 0;
   delay = .07;
-  reset() { this.jitter = 0; this.delay = .07; this.samples = []; this.clock = this.lastNow = null; }
+  reset() { this.jitter = 0; this.delay = .07; this.samples = []; this.clock = this.lastNow = null; this.sceneEpoch=null; }
   push(state, now) {
     const last = this.samples.at(-1);
     if (last && state.time < last.state.time) this.reset();
@@ -18,8 +20,13 @@ export class SnapshotTimeline {
       this.jitter += (Math.min(.25, variation) - this.jitter) * .15;
       this.delay = Math.min(.20, .07 + 2 * this.jitter);
     }
+    this.sceneEpoch ??= {time:state.time,now};
     this.samples.push({ state, now });
     if (this.samples.length > 40) this.samples.shift();
+  }
+  presentationTime(now){
+    const last=this.samples.at(-1);
+    return last?Math.min(last.state.time+1,this.sceneEpoch.time+Math.max(0,now-this.sceneEpoch.now)/1000):0;
   }
   sample(now) {
     const latest = this.samples.at(-1);
@@ -49,71 +56,74 @@ export class SnapshotTimeline {
         return {...a,x:a.x+(a.vx||0)*age,y:a.y+(a.vy||0)*age};
       }
       return {...(fraction<1?b:a),x:b.x+(a.x-b.x)*fraction,y:b.y+(a.y-b.y)*fraction,
-        angle:b.angle+wrap(a.angle-b.angle)*fraction,elevation:(b.elevation||0)+((a.elevation||0)-(b.elevation||0))*fraction};
+        angle:b.angle+wrap(a.angle-b.angle)*fraction,
+        moveAngle:(b.moveAngle||0)+wrap((a.moveAngle||0)-(b.moveAngle||0))*fraction,
+        boostAge:b.boosting&&a.boosting?(b.boostAge||0)+((a.boostAge||0)-(b.boostAge||0))*fraction:(fraction<1?b:a).boostAge,
+        elevation:(b.elevation||0)+((a.elevation||0)-(b.elevation||0))*fraction};
     });
     return {actors,time};
   }
 }
 
-// Movement-only prediction uses the same World physics as the server. Combat,
-// damage and cooldowns shown by the HUD always come from authoritative snapshots.
+// The pilot owns movement and weapon actions. Server snapshots only refresh
+// shared outcomes; echoed movement never rewinds a live local pilot.
 export class LocalMotion {
-  constructor(data) {this.data=data;this.reset();}
-  reset() {this.world=null;this.pending=[];this.seq=0;this.lastInput=null;this.lastSend=null;this.offset={x:0,y:0};this.lastRender=null;this.author=null;}
-  motionInput(input) {return {...input,aim:input.lock ? (this.author?.angle ?? input.aim) : input.aim,fire:false,secondary:false,reload:false,skill:false};}
-  accept(state,id,now) {
-    const a=state.actors.find(a=>a.id===id);if(!a)return;
-    const old=this.world?.actors.get(id);
-    const previous=old?{x:old.x+this.offset.x,y:old.y+this.offset.y}:null;
-    if (!this.world) this.world=new World(this.data,false,this.data.battleMap);
-    const ack=a.inputSeq||0;
-    const acknowledged=this.pending.filter(p=>p.seq<=ack).at(-1);
-    if(acknowledged)this.lastInput=acknowledged.input;
-    this.pending=this.pending.filter(p=>p.seq>ack).slice(-20);
-    this.world.time=state.time;this.world.match=structuredClone(state.match);
-    this.world.projectiles=[];this.world.events=[];this.world.points=[];
-    const actor=structuredClone(a);
-    actor.input=this.motionInput(this.lastInput||{x:0,y:0,aim:a.angle,slot:a.slot});
-    this.world.actors=new Map([[id,actor]]);
-    const hp=new Map((state.buildings||[]).map(b=>[b.id,b.hp]));
-    for(const b of this.world.map?.obstacles||[])if(hp.has(b.id))b.hp=hp.get(b.id);
-    let replay=0;
-    for(const p of this.pending){if((replay+=p.dt)>.25)break;this.advance(id,p.input,p.dt);}
-    const current=this.world.actors.get(id);
-    const snap=!this.author||(this.author.attack?.skill && !a.attack?.skill)||a.hp<=0||a.stun||a.unitId!==this.author.unitId||this.author.hp<=0||Math.hypot(a.x-this.author.x,a.y-this.author.y)>300;
-    this.offset=previous&&!snap&&Math.hypot(previous.x-current.x,previous.y-current.y)<180
-      ?{x:previous.x-current.x,y:previous.y-current.y}:{x:0,y:0};
-    this.author=a;this.received=now;
+ constructor(data){this.data=data;this.reset();}
+ reset(){this.world=null;this.seq=0;this.lastSend=null;this.author=null;this.shots=[];this.events=[];this.contacts=[];this.feedback=[];this.seenShots=new Set();this.epoch=0;}
+ accept(state,id,now){
+  const a=state.actors.find(a=>a.id===id);if(!a)return;
+  this.seq=Math.max(this.seq,a.pilotSeq||0);
+  const old=this.world?.actors.get(id);
+  const reset=!old||a.deployedAt!==this.author?.deployedAt||a.unitId!==old.unitId||a.hp<=0||a.awaitingSortie||a.entryActive||state.match.ended||state.match.phase&&state.match.phase!=='active'||now-this.received>1000;
+  if(!this.world){
+   this.world=new World(this.data,false,this.data.battleMap);this.world.localPilotId=id;
+   this.world.muzzle=(actor,slot)=>muzzlePosition(this.data,actor,slot,this.world.time,2.6);
+   const emit=this.world.emit.bind(this.world);
+   this.world.emit=(...args)=>{const before=new Set(this.world.projectiles);emit(...args);for(const p of this.world.projectiles)if(!before.has(p)&&!p.clientShotId){p.clientShotId=`${id}:${this.epoch}:${++this.seq}`;p.id=`local:${p.clientShotId}`;this.shots.push(structuredClone(p));}};
+   const event=this.world.event.bind(this.world);
+   this.world.event=(type,extra)=>{event(type,extra);if(PILOT_EVENTS.has(type)){const e={...this.world.events.at(-1),clientEventId:`${id}:${this.epoch}:${++this.seq}`};this.events.push(e);this.feedback.push({...e,id:e.clientEventId});}};
+   this.world.damageBuilding=()=>{};
+   this.world.damage=(target,owner,weapon,angle)=>{if(owner.attack?.skill)this.contacts.push({id:target.id,angle});};
   }
-  advance(id,input,dt) {
-    this.world.input(id,this.motionInput(input));
-    while (dt > 0.000001) {
-      const step = Math.min(1/60, dt);
-      this.world.step(step);
-      dt -= step;
-    }
-    this.world.projectiles=[];this.world.events=[];
+  if(reset){
+   this.epoch++;this.world.time=state.time;this.world.actors=new Map([[id,structuredClone(a)]]);
+   this.world.actors.get(id).input={x:0,y:0,aim:a.angle,slot:a.slot};
+   this.world.projectiles=[];this.shots=[];this.events=[];this.feedback=[];this.contacts=[];this.seenShots.clear();this.lastSend=now;
+  }else{
+   const own=pilotState(old),input=old.input;
+   // Preserve local action edge state along with pilot-owned fields.
+   for(const k of ['reloadPending','secondaryHeld','secondaryPending','skillPending','meleeBuffered','chargeReleasePending'])own[k]=old[k];
+   const protection=old.spawnProtectedUntil===0?0:a.spawnProtectedUntil;
+   Object.assign(old,structuredClone(a),own,{input,spawnProtectedUntil:protection});
+   if(a.stun){old.stunUntil=a.stunUntil+this.world.time-state.time;old.attack=null;old.charging=false;old.missileLockProgress=0;this.world.freezeMotion(old);this.shots=[];this.events=[];this.contacts=[];}
   }
-  input(id,input,now) {
-    const dt=this.lastSend==null?1/60:Math.max(0,Math.min(.05,(now-this.lastSend)/1000));
-    this.lastSend=now;
-    const seq=++this.seq;
-    if(this.world&&now-this.received<300){
-      this.pending.push({seq,input:{...input},dt});if(this.pending.length>120)this.pending.shift();
-      this.advance(id,input,dt);
-    }
-    return seq;
-  }
-  render(author,now) {
-    const a=this.world?.actors.get(author.id);
-    if(!a||author.hp<=0||author.stun||author.awaitingSortie||now-this.received>300)return author;
-    const dt=this.lastRender==null?0:Math.max(0,(now-this.lastRender)/1000);this.lastRender=now;
-    const blend=Math.exp(-dt/.08);this.offset.x*=blend;this.offset.y*=blend;
-    const ahead=Math.min(1/60,Math.max(0,(now-this.lastSend)/1000));
-    const result = {...author,x:a.x+this.offset.x+(a.vx||0)*ahead,y:a.y+this.offset.y+(a.vy||0)*ahead,
-      angle:author.lock?author.angle:a.angle,moving:a.moving,boosting:a.boosting,boostAge:a.boostAge,
-      moveAngle:a.moveAngle,walkStart:a.walkStart,walkSpeed:a.walkSpeed};
-    resolveMapCollision(this.world.map, result);
-    return result;
-  }
+  this.world.match=structuredClone(state.match);this.world.points=[];
+  this.world.predictionTargets=new Map(state.actors.filter(b=>b.id!==id).map(b=>[b.id,b]));
+  const hp=new Map((state.buildings||[]).map(b=>[b.id,b.hp]));for(const b of this.world.map?.obstacles||[])if(hp.has(b.id))b.hp=hp.get(b.id);
+  for(const p of state.projectiles||[])if(p.clientShotId)this.seenShots.add(p.clientShotId);
+  if(this.seenShots.size>512)this.seenShots=new Set([...this.seenShots].slice(-256));
+  this.world.projectiles=this.world.projectiles.filter(p=>!this.seenShots.has(p.clientShotId));
+  this.author=a;this.received=now;
+ }
+ input(id,input,now){
+  const dt=this.lastSend==null?0:Math.max(0,Math.min(.15,(now-this.lastSend)/1000));this.lastSend=now;
+  if(!this.world||now-this.received>1000||this.author.hp<=0||this.author.awaitingSortie||this.author.entryActive||this.world.match.ended||this.world.match.phase&&this.world.match.phase!=="active")return ++this.seq;
+  this.world.input(id,input);
+  let left=dt;while(left>1e-6){const step=Math.min(1/60,left);this.world.step(step);left-=step;}
+  this.world.events=[];
+  this.world.projectiles=this.world.projectiles.filter(p=>this.world.time-p.t<.4&&!this.seenShots.has(p.clientShotId));
+  return ++this.seq;
+ }
+ packet(id){
+  const a=this.world?.actors.get(id);if(!a||a.hp<=0||a.entryActive||a.stun||a.awaitingSortie)return undefined;
+  const result={seq:++this.seq,time:this.world.time,deployedAt:a.deployedAt,state:pilotState(a),shots:this.shots,events:this.events,contacts:this.contacts};
+  this.shots=[];this.events=[];this.contacts=[];return result;
+ }
+ drainFeedback(){const events=this.feedback;this.feedback=[];return events;}
+ render(author,now,presentationTime){
+  if(author.entryActive)return presentEntry(author,presentationTime??this.world.time+Math.max(0,now-this.received)/1000);
+  const a=this.world?.actors.get(author.id);
+  if(!a||author.hp<=0||author.stun||author.awaitingSortie||author.entryActive||now-this.received>1000)return author;
+  return {...author,...pilotState(a),spawnProtectedUntil:a.spawnProtectedUntil,renderTime:this.world.time};
+ }
 }

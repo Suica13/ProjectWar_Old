@@ -156,7 +156,7 @@ export class BattleAudio {
         const cycle =
             clip?.duration ||
             unitData(this.data, a).animations.OnMovingWalk.duration,
-          elapsed = Math.max(0, time - a.walkStart);
+          elapsed = Math.max(0, (a.renderTime ?? time) - a.walkStart);
         const contacts = clip?.events?.length
           ? clip.events
               .filter((e) => e.name === "PlayFootstep")

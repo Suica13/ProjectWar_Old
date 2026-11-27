@@ -34,6 +34,7 @@ export class LobbyUI {
     $("serverConnect").addEventListener("close", () => this.stopProbes());
     $("refreshServerStatus").onclick = () => this.checkStatuses();
     $("disconnectLobby").onclick = () => actions.disconnect();
+    this.fillAIButtons=[0,1].map(team=>{const b=document.createElement("button");b.id=team?"fillEnemyAI":"fillAllyAI";b.textContent="\u8865\u6ee1 AI";b.onclick=()=>actions.addBot(team,true);return b;});
     this.aiButtons=[$("addAllyAI"),$("addEnemyAI")];
     $("addEnemyAI").onclick = () => actions.addBot(1);
     $("addAllyAI").onclick = () => actions.addBot(0);
@@ -155,7 +156,7 @@ export class LobbyUI {
       join.disabled=room.playing || room.players.find(p=>p.id===id)?.team===team || room.players.filter(p=>p.team===team).length>=TEAM_CAPACITY;
       join.onclick=()=>this.actions.joinTeam(team);
       const add=this.aiButtons[team];add.textContent="\u6dfb\u52a0 AI";
-      header.append(h,join,add);group.append(header);
+      header.append(h,join,add,this.fillAIButtons[team]);group.append(header);
       const list=document.createElement("div");list.className="team-members";group.append(list);
       for (const player of room.players.filter((p) => p.team === team)) {
         const row = document.createElement("div");
@@ -179,6 +180,10 @@ export class LobbyUI {
           remove.onclick = () => this.actions.removeBot(player.id);
           row.append(remove);
         }
+        if(!player.bot && player.id!==room.host && room.host===id && !room.playing){
+          const kick=document.createElement("button");kick.textContent="\u8e22\u51fa";kick.dataset.kickPlayer=player.id;
+          kick.onclick=()=>this.actions.kickPlayer(player.id);row.append(kick);
+        }
         list.append(row);
       }
       if (!room.players.some((p) => p.team === team)) {
@@ -191,6 +196,8 @@ export class LobbyUI {
     for (const [team, button] of [
       [0, "addAllyAI"],
       [1, "addEnemyAI"],
+      [0, "fillAllyAI"],
+      [1, "fillEnemyAI"],
     ])
       $(button).disabled =
         room.host !== id ||

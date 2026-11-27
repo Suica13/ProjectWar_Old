@@ -3907,6 +3907,12 @@
       "source": "Resource/Image/Fx/Weapon/Beam/Common/Image/Beam_TrailLine_1_S_Yellow.png",
       "file": "effects/trails/Beam_TrailLine_1_S_Yellow.png",
       "sha256": "3158d7626422dfbe901655ae6c897633e8c7ae45b01bbb0711cab23526e65177"
+    },
+    {
+      "sourceProject": "BattleOperation2",
+      "source": "Resource/Image/Fx/Unit/Image/Protect_1.png",
+      "file": "effects/textures/Protect_1.png",
+      "sha256": "479c151761453abc0f6a0cef9569607ac55b94e2ae6f89491e768dabb7a43ccf"
     }
   ]
 }

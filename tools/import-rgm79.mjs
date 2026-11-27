@@ -542,13 +542,13 @@ for (const model of [output, ...Object.values(output.roster)]) {
     }
     if (weapon.category === "missile") {
       weapon.tuning.speed = 720;
-      weapon.lockSeconds = weapon.id === "EF_RX_77_2_MS" ? 3 : 2;
+      weapon.lockSeconds = weapon.id === "EF_RX_77_2_MS" ? 2 : 1;
       weapon.projectile.homingTurnRate = 2.8;
     }
     if(weapon.id === "EF_RX_77_2_MS") {
       weapon.tuning.magazine=24;weapon.volley={count:12,interval:.1};
-      weapon.damagePerShot *= .5;
-      weapon.damageComponents=Object.fromEntries(Object.entries(weapon.damageComponents).map(([kind,value])=>[kind,value*.5]));
+      weapon.damagePerShot *= .625;
+      weapon.damageComponents=Object.fromEntries(Object.entries(weapon.damageComponents).map(([kind,value])=>[kind,value*.625]));
     }
     if (weapon.category === "machine_gun") weapon.tuning.interval = 0.13;
     if (weapon.id === "EF_RX_77_2_BR") {
@@ -588,6 +588,8 @@ const battleMod =
   process.env.BATTLE_OPERATION_MOD ||
   "E:/RustedWarfare_Reunion/mods/GundamWars_BattleOperation2_V5";
 
+copy(path.join(battleMod,"Resource/Image/Fx/Unit/Image/Protect_1.png"),"effects/textures/Protect_1.png","BattleOperation2",battleMod);
+output.effects.Protect_1={"texture": "textures/Protect_1.png", "frames": 10, "startFrame": 0, "endFrame": 9, "fps": 7.5, "duration": 1.3333333333333333, "scaleFrom": 1, "scaleTo": 1, "alpha": 0.75, "offset": {"x": 0, "y": 0}, "rotation": -90, "drift": 0, "sounds": []};
 copy(path.join(battleMod,"Resource/Image/Fx/Weapon/Beam/Charge/Image/Beam_Charge_1_Pink.png"),"effects/textures/Beam_Charge_1_Pink.png","BattleOperation2",battleMod);
 copy(path.join(battleMod,"Resource/Sound/SE/Weapon/Fire/BeamCharge_1.ogg"),"sounds/BeamCharge_1.ogg","BattleOperation2",battleMod);
 output.effects.Beam_Charge_1_Pink={texture:"textures/Beam_Charge_1_Pink.png",frames:12,startFrame:0,endFrame:11,fps:4,duration:3,scaleFrom:.5,scaleTo:.5,alpha:.65,offset:{x:0,y:0},rotation:0,drift:0,sounds:[]};
@@ -684,6 +686,11 @@ for (const model of [output, ...Object.values(output.roster)])
       glow: beam ? 16 : smoke ? 0 : 4,
     };
     if(["EF_180mmCannon","Common_DoubleCannon"].includes(weapon.id)){weapon.projectile.alpha=.85;weapon.projectile.trail.alpha=.35;weapon.projectile.trail.glow=2;}
+    if(weapon.category==="cannon")Object.assign(weapon.projectile.trail,{kind:"shell",lifetime:.14,alpha:.55,width:5});
+    if(smoke)Object.assign(weapon.projectile.trail,{lifetime:weapon.category==="bazooka"?.357:.34,alpha:weapon.category==="bazooka"?.45:.35,width:15.2});
+    if(/Vulcan/.test(weapon.id)){weapon.projectile.lengthScale=.5;weapon.projectile.trail.lifetime*=.5;}
+    if(weapon.category==="bazooka")weapon.projectile.scale*=1.15;
+    if(weapon.category==="machine_gun"){weapon.projectile.alpha=1;Object.assign(weapon.projectile.trail,{color:"#ffe4a0",alpha:1,glow:4,opaque:true});}
   }
 output.battleMap = JSON.parse(
   fs.readFileSync(path.join(root, "public/assets/maps/PVP_HK_01/map.json")),

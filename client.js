@@ -1,6 +1,7 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+const version=JSON.parse(fs.readFileSync(new URL("./package.json",import.meta.url),"utf8")).version;
 const root = path.join(import.meta.dirname, "public");
 const types = {
   ".html": "text/html; charset=utf-8",
@@ -48,6 +49,7 @@ export const server = http.createServer((req, res) => {
       "Cache-Control": "no-cache",
       "X-Content-Type-Options": "nosniff",
     });
+    if(path.extname(file)===".html")bytes=bytes.toString("utf8").replace(/(<meta name="application-version" content=")[^"]*/,`$1${version}`).replace(/<title>.*?<\/title>/,`<title>ProjectWar ${version}</title>`);
     res.end(bytes);
   });
 });

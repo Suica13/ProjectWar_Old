@@ -49,6 +49,7 @@ const pack = {
   assets,
 };
 let html = fs.readFileSync(path.join(publicDir, "index.html"), "utf8");
+html=html.replace(/(<meta name="application-version" content=")[^"]*/,`$1${pack.version}`);
 html=html.replace(/<title>.*?<\/title>/,`<title>ProjectWar ${pack.version}</title>`);
 html = html.replace(
   /<link rel="stylesheet" href="\/style.css"\s*\/>/,

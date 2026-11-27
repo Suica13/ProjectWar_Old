@@ -1,3 +1,4 @@
+import { entryPose, ENTRY_STYLES } from "./entry-animation.js";
 import { inLockView, lockViewPan } from "./combat-view.js";
 import {
   teamSpawn,
@@ -13,6 +14,7 @@ import { botInput } from "./ai.js";
 export const TUNING = Object.freeze({
   world: 3200,
   radius: 32,
+  projectileHitRadius: 32 * 1.25,
   scale: 2.6,
   speedScale: 240,
   boostDrain: 190,
@@ -139,6 +141,7 @@ export class World {
     this.height = map?.height || TUNING.world;
     this.data = data;
     this.time = 0;
+    this.aiSeed=Math.floor(Math.random()*4294967296);
     this.match = { remaining: 600, gauge: [5000, 5000], ended: false };
     this.actors = new Map();
     this.projectiles = [];
@@ -309,6 +312,7 @@ export class World {
       spawnProtectedUntil: this.time + 3,
       deployedAt:this.time,deployRemaining:null,deploymentChoice:null,
     });
+    if(this.match.phase==="active"){a.entryStartedAt=this.time;a.entryAnimationStart=this.time;a.entryLandedAt=null;Object.assign(a,entryPose(a,0));a.spawnProtectedUntil=this.time+5;}
     return true;
   }
   equip(a, value) {
@@ -333,7 +337,7 @@ export class World {
   }
   input(id, value) {
     const a = this.actors.get(id);
-    if (a && a.hp > 0 && !a.stun) {
+    if (a && a.hp > 0 && !a.stun && !a.entryActive) {
       const data = unitData(this.data, a);
       const next = cleanInput(value);
       if (!mainSlots(data,a.kit).includes(next.slot)) next.slot = a.primarySlot || 1;
@@ -557,7 +561,7 @@ export class World {
     }
     if(target.deathPending && target.hp<=-data.unit.stats.hp*.25)this.explode(target);
   }
-  hittable(a){return a.hp>0 || (a.deathPending&&!a.exploded);}
+  hittable(a){return !a.entryActive&&(a.hp>0 || (a.deathPending&&!a.exploded));}
   explode(a){
     if(a.exploded)return;
     a.exploded=true;a.explosionAt=this.time;
@@ -590,11 +594,11 @@ export class World {
   }
   updateMissileLock(a,weapon,input,dt){
     if(!weapon.lockSeconds||a.guarding||a.reload||a.switchUntil||a.hp<=0||a.stun){a.missileLockTarget=null;a.missileLockProgress=0;return;}
-    const locked=this.actors.get(a.lock);
+    const locked=this.actors.get(a.lock)||this.predictionTargets?.get(a.lock);
     const point=locked||{x:input.aimX??a.x+Math.cos(input.aim)*700,y:input.aimY??a.y+Math.sin(input.aim)*700};
     const radius=110/(input.aimZoom||.5);
-    const valid=b=>this.enemy(a,b)&&b.hp>0&&distance(a,b)<=weapon.tuning.range&&distance(point,b)<=radius&&(a.bot||inLockView(a,b,{x:input.viewX,y:input.viewY}))&&mapRayHit(this.map,a.x,a.y,b.x,b.y)===Infinity;
-    const target=locked&&valid(locked)?locked:[...this.actors.values()].filter(valid).sort((b,c)=>distance(point,b)-distance(point,c))[0];
+    const valid=b=>this.enemy(a,b)&&b.hp>0&&(a.bot?distance(a,b)<=weapon.tuning.range:true)&&distance(point,b)<=radius&&(a.bot||inLockView(a,b,{x:input.viewX,y:input.viewY}))&&mapRayHit(this.map,a.x,a.y,b.x,b.y)===Infinity;
+    const target=locked&&valid(locked)?locked:[...this.actors.values(),...(this.predictionTargets?.values()||[])].filter(valid).sort((b,c)=>distance(point,b)-distance(point,c))[0];
     if(!target){a.missileLockTarget=null;a.missileLockProgress=0;return;}
     if(a.missileLockTarget!==target.id)a.missileLockProgress=0;
     a.missileLockTarget=target.id;
@@ -695,7 +699,7 @@ export class World {
         hp: w.category === "missile" ? 100 : undefined,
         groundTarget,
         flightRemaining:flightTime,
-        life: (t.lifetime ?? t.range / t.speed)*(w.id==="ZN_MS_09_ChestBeam"?1:1.25),
+        life: (t.lifetime ?? t.range / t.speed)*(w.id==="ZN_MS_09_ChestBeam"?1:1.25)*(w.category==="cannon"?1.25:1),
         t: this.time,
         speed: t.speed*(w.chargeSeconds&&a.attack?.chargeMultiplier>1?1.25:1),
       });
@@ -762,13 +766,14 @@ export class World {
     if(previous<10&&t>=10){
       for(const a of [...this.actors.values()])if(a.hp<=0)this.deploy(a.id,a.deploymentRoster?.[0]||{unit:a.unitId,kit:a.kit});
     }
-    this.match.phase=t<10?"selection":t<11?"blackout":t<13?"drop":t<14?"landing":t<16.5?"start":"active";
+    this.match.phase=t<10?"selection":t<11?"blackout":t<11+ENTRY_STYLES.slide.duration?"drop":t<14?"landing":t<16.5?"start":"active";
     if(t>=16.5)this.match.actionStartedAt=this.time;
     this.events=this.events.filter(e=>this.time-e.t<.6);
     for(const a of this.actors.values()){
       this.freezeMotion(a);a.attack=null;a.charging=false;a.chargeElapsed=0;
-      a.elevation=t<11?600:t<13?600*Math.pow(1-(t-11)/2,2):0;
-      if(previous<13&&t>=13&&a.hp>0)this.event("landing",{actor:a.id,unitId:a.unitId,x:a.x,y:a.y});
+      a.entryAnimationStart=this.time-(t-11);
+      Object.assign(a,entryPose(a,t-11));
+      if(previous<11+ENTRY_STYLES.slide.duration&&t>=11+ENTRY_STYLES.slide.duration&&a.hp>0){a.entryLandedAt=this.time;this.event("landing",{actor:a.id,unitId:a.unitId,x:a.x,y:a.y});}
       if(t>=16.5){a.spawnProtectedUntil=this.time+3;a.input=cleanInput({slot:a.slot});}
     }
   }
@@ -790,7 +795,7 @@ export class World {
     for (const p of this.points) {
       const teams = new Set(
         [...this.actors.values()]
-          .filter((a) => a.hp > 0 && distance(a, p) < p.radius)
+          .filter((a) => a.hp > 0 && !a.entryActive && distance(a, p) < p.radius)
           .map((a) => a.team),
       );
       if (teams.size === 0) {
@@ -882,6 +887,12 @@ export class World {
         }
         continue;
       }
+      if(a.entryStartedAt!=null){
+        this.freezeMotion(a);a.input=cleanInput({slot:a.slot});a.attack=null;
+        Object.assign(a,entryPose(a,this.time-a.entryStartedAt));
+        if(!a.entryActive){a.entryLandedAt=this.time;a.entryStartedAt=null;a.spawnProtectedUntil=this.time+3;this.event("landing",{actor:a.id,unitId:a.unitId,x:a.x,y:a.y});}
+        continue;
+      }
       const previousElevation = a.elevation || 0;
       const desiredElevation = a.boosting && !a.stun ? 8 : 0;
       a.elevation =
@@ -921,6 +932,7 @@ export class World {
           a.dp - (data.unit.duel?.dpRecoverySpeed ?? 500) * dt,
         );
       a.disabledMotion = null;
+      if(a.clientControlled && !this.localPilotId) continue;
       if (a.bot) {
         this.input(a.id, botInput(this, a, data));
       }
@@ -973,7 +985,7 @@ export class World {
         a.reloadPending = false;
         a.meleeBuffered = false;
       }
-      let target = this.actors.get(i.lock);
+      let target = this.actors.get(i.lock) || this.predictionTargets?.get(i.lock);
       if (
         !target ||
         target.hp <= 0 ||
@@ -1201,7 +1213,7 @@ export class World {
         // Sweep the actual circular body, not the melee cone. Select the first contact.
         const dx=a.x-oldX, dy=a.y-oldY, length2=dx*dx+dy*dy;
         let first=null, fraction=Infinity;
-        for (const b of this.actors.values()) {
+        for (const b of [...this.actors.values(),...(this.predictionTargets?.values()||[])]) {
           if (b.id===a.id || !this.hittable(b)) continue;
           const ox=oldX-b.x, oy=oldY-b.y;
           const c=ox*ox+oy*oy-(TUNING.radius*2)**2;
@@ -1414,6 +1426,14 @@ export class World {
                 : "Common_Idle",
         );
     }
+    if(this.localPilotId){
+      const a=this.actors.get(this.localPilotId);
+      if(a&&this.hittable(a))for(const b of this.predictionTargets?.values()||[]){
+        if(!this.hittable(b))continue;
+        const dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy),push=TUNING.radius*2-d;
+        if(push>0){a.x+=(d?dx/d:1)*push;a.y+=(d?dy/d:0)*push;}
+      }
+    }
     const live = [...this.actors.values()].filter((a) => this.hittable(a));
     for (let pass = 0; pass < 4; pass++)
       for (let i = 0; i < live.length; i++)
@@ -1528,9 +1548,9 @@ export class World {
         const blocked=[...this.actors.values()].some(a=>{
           if(!this.hittable(a) || !this.enemy(shooter,a))return false;
           const k=clamp(((a.x-bullet.x)*bx+(a.y-bullet.y)*by)/(bx*bx+by*by||1),0,t);
-          return Math.hypot(a.x-bullet.x-bx*k,a.y-bullet.y-by*k)<TUNING.radius;
+          return Math.hypot(a.x-bullet.x-bx*k,a.y-bullet.y-by*k)<TUNING.projectileHitRadius;
         });
-        if(!blocked && Math.hypot(x+dx*t,y+dy*t)<24 && t<nearestT &&
+        if(!blocked && Math.hypot(x+dx*t,y+dy*t)<24*1.25 && t<nearestT &&
           mapRayHit(this.map,bullet.x,bullet.y,bullet.x+Math.cos(bullet.angle)*bullet.speed*dt*t,bullet.y+Math.sin(bullet.angle)*bullet.speed*dt*t)===Infinity){nearest=missile;nearestT=t;}
       }
       if(nearest){
@@ -1543,7 +1563,7 @@ export class World {
       const data = unitData(this.data, p);
       const x = p.x,
         y = p.y;
-      const target = this.actors.get(p.target);
+      const target = this.actors.get(p.target) || this.predictionTargets?.get(p.target);
       const turnRate = data.weapons[p.slot].projectile?.homingTurnRate || 0;
       if (target?.hp > 0 && turnRate) {
         const delta = wrap(
@@ -1579,7 +1599,7 @@ export class World {
               1,
             );
           if (
-            Math.hypot(b.x - x - k * dx, b.y - y - k * dy) < TUNING.radius &&
+            Math.hypot(b.x - x - k * dx, b.y - y - k * dy) < TUNING.projectileHitRadius &&
             k < nearest
           ) {
             hit = b;
@@ -1597,7 +1617,7 @@ export class World {
         );
         const along = clamp(
           projection -
-            Math.sqrt(Math.max(0, TUNING.radius ** 2 - perpendicular2)),
+            Math.sqrt(Math.max(0, TUNING.projectileHitRadius ** 2 - perpendicular2)),
           0,
           length,
         );
