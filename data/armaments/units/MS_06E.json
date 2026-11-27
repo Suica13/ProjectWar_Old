@@ -1,0 +1,96 @@
+{
+  "unit": "MS_06E",
+  "allowedWeapons": [
+    "ZN_HeatHawk_A@MS_06E",
+    "ZN_105mmMG@MS_06E"
+  ],
+  "handheldSlots": {
+    "0": "ZN_HeatHawk_A@MS_06E",
+    "1": "ZN_105mmMG@MS_06E"
+  },
+  "fixedSlots": {
+    "2": "none@MS_06E"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "main_0",
+      "name": "标准套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "main_0": 1
+  },
+  "kitMainSlots": {
+    "main_0": [
+      0,
+      1
+    ]
+  },
+  "actions": [
+    "Common_Push_A@MS_06E"
+  ],
+  "attributes": {
+    "name": "扎古强行侦查型",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 5,
+      "melee": 5,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 5,
+        "flat": 50
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 5,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

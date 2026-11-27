@@ -1,0 +1,942 @@
+{
+  "unit": {
+    "schemaVersion": 2,
+    "id": "MS_06V",
+    "code": "MS-06V",
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06V/MS_06V.ini",
+    "materials": {
+      "textures": {
+        "Mtank_Body_1.png": "textures/Mtank_Body_1.png",
+        "MS_06V_Body_1.png": "textures/MS_06V_Body_1.png",
+        "MS_06V_ArmL_1.png": "textures/MS_06V_ArmL_1.png",
+        "MS_06V_ArmR_1.png": "textures/MS_06V_ArmR_1.png",
+        "MS_06V_ShoulderL_1.png": "textures/MS_06V_ShoulderL_1.png",
+        "MS_06V_ShoulderR_1.png": "textures/MS_06V_ShoulderR_1.png",
+        "MS_06V_Head_1.png": "textures/MS_06V_Head_1.png",
+        "MS_06V_Eye_1.png": "textures/MS_06V_Eye_1.png",
+        "ZN_105mmMG.png": "textures/ZN_105mmMG.png",
+        "MS_06V.png": "textures/MS_06V.png",
+        "Boost_1.png": "textures/Boost_1.png",
+        "BoostReversing_1.png": "textures/BoostReversing_1.png",
+        "MS_06V_Cannon_1.png": "textures/MS_06V_Cannon_1.png"
+      },
+      "icon": "MS_06V.png"
+    },
+    "skeleton": {
+      "Pelvis": {
+        "x": 0,
+        "y": 0
+      },
+      "Body": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftArm": {
+        "x": -9,
+        "y": 0
+      },
+      "RightArm": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftShoulder": {
+        "x": -9,
+        "y": 0
+      },
+      "RightShoulder": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "RightWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment12": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment13": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment15": {
+        "x": 0,
+        "y": 0
+      },
+      "Head": {
+        "x": 0,
+        "y": 0
+      },
+      "Eye": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftFoot": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "LeftLeg": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "RightFoot": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      },
+      "RightLeg": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      },
+      "Turret_ZN_MS_06V_Cannon_Fake": {
+        "x": 0,
+        "y": 0,
+        "endDirOffset": 0
+      }
+    },
+    "layers": [
+      {
+        "name": "Crotch",
+        "texture": "Mtank_Body_1.png",
+        "bone": "Pelvis",
+        "order": 4,
+        "scale": 0.6,
+        "offset": {
+          "x": 0,
+          "y": 3
+        },
+        "visibleWhen": {}
+      },
+      {
+        "name": "ArmL",
+        "bone": "Turret_ZN_MS_06V_Cannon_Fake",
+        "texture": "MS_06V_ArmL_1.png",
+        "order": 4,
+        "scale": 1,
+        "offset": {
+          "x": -8,
+          "y": -2
+        },
+        "rotation": 0,
+        "visibleWhen": {}
+      },
+      {
+        "name": "ArmR",
+        "bone": "Turret_ZN_MS_06V_Cannon_Fake",
+        "texture": "MS_06V_ArmR_1.png",
+        "order": 4,
+        "scale": 1,
+        "offset": {
+          "x": 8,
+          "y": -2
+        },
+        "rotation": 0,
+        "visibleWhen": {}
+      },
+      {
+        "name": "BoostReversing",
+        "texture": "BoostReversing_1.png",
+        "bone": "Body",
+        "order": 4,
+        "scale": 2,
+        "scaleX": 1,
+        "scaleY": 1.5,
+        "rotation": 0,
+        "alpha": 0.75,
+        "offset": {
+          "x": -2.5,
+          "y": -12
+        },
+        "frames": 3,
+        "frame": 0,
+        "frameFps": 12,
+        "visibleWhen": {
+          "sustainedThrust": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "Body",
+        "bone": "Turret_ZN_MS_06V_Cannon_Fake",
+        "texture": "MS_06V_Body_1.png",
+        "order": 5,
+        "scale": 1,
+        "offset": {
+          "x": 0,
+          "y": -2
+        },
+        "rotation": 0,
+        "visibleWhen": {}
+      },
+      {
+        "name": "ZN_MS_06V_MG",
+        "bone": "Turret_ZN_MS_06V_Cannon_Fake",
+        "texture": "ZN_105mmMG.png",
+        "order": 5.5,
+        "scale": 1,
+        "offset": {
+          "x": 9,
+          "y": 15
+        },
+        "rotation": 0,
+        "visibleWhen": {}
+      },
+      {
+        "name": "ShoulderL",
+        "bone": "Turret_ZN_MS_06V_Cannon_Fake",
+        "texture": "MS_06V_ShoulderL_1.png",
+        "order": 6,
+        "scale": 1,
+        "offset": {
+          "x": -8,
+          "y": -2
+        },
+        "rotation": 0,
+        "visibleWhen": {}
+      },
+      {
+        "name": "ShoulderR",
+        "bone": "Turret_ZN_MS_06V_Cannon_Fake",
+        "texture": "MS_06V_ShoulderR_1.png",
+        "order": 6,
+        "scale": 1,
+        "offset": {
+          "x": 8,
+          "y": -2
+        },
+        "rotation": 0,
+        "visibleWhen": {}
+      },
+      {
+        "name": "Head",
+        "bone": "Turret_ZN_MS_06V_Cannon_Fake",
+        "texture": "MS_06V_Head_1.png",
+        "order": 7,
+        "scale": 1,
+        "offset": {
+          "x": 0,
+          "y": -2
+        },
+        "rotation": 0,
+        "visibleWhen": {}
+      },
+      {
+        "name": "Head_Close",
+        "bone": "Turret_ZN_MS_06V_Cannon_Fake",
+        "texture": "MS_06V_Head_1.png",
+        "order": 7,
+        "scale": 1,
+        "offset": {
+          "x": 0,
+          "y": -2
+        },
+        "rotation": 0,
+        "visibleWhen": {}
+      },
+      {
+        "name": "MS_06V_Cannon",
+        "bone": "Turret_ZN_MS_06V_Cannon_Fake",
+        "texture": "MS_06V_Cannon_1.png",
+        "order": 7,
+        "scale": 1,
+        "offset": {
+          "x": 7.5,
+          "y": -2
+        },
+        "rotation": 0,
+        "visibleWhen": {}
+      },
+      {
+        "name": "Eye",
+        "bone": "Turret_ZN_MS_06V_Cannon_Fake",
+        "texture": "MS_06V_Eye_1.png",
+        "order": 7.5,
+        "scale": 1.5,
+        "offset": {
+          "x": 0,
+          "y": 0.5
+        },
+        "rotation": 0,
+        "visibleWhen": {}
+      }
+    ],
+    "animations": {
+      "OnMoving": "../../animations/OnMoving.json",
+      "OnMovingReversing": "../../animations/OnMovingReversing.json",
+      "Common_Dead": "../../animations/Common_Dead__AMX_002.json",
+      "Common_Stun": "../../animations/Common_Stun__AMX_002.json",
+      "Common_Idle": "../../animations/Common_Idle__AntiZakuTank.json",
+      "ImportedIdle": "../../animations/ImportedIdle.json",
+      "Common_Push_A": "../../animations/Common_Push_A.json"
+    },
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "move": 5,
+      "mobility": 50,
+      "cost": 250,
+      "counterLimit": 1,
+      "accuracy": 100,
+      "partStructuralStrength": 115,
+      "partsBreakable": true,
+      "movementType": "ground",
+      "adaptability": {
+        "ground": 100,
+        "space": 50,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0,
+        "mountain": 100,
+        "forest": 75,
+        "snow": 75,
+        "desert": 75,
+        "rubble": 75
+      },
+      "ship": false,
+      "visualTurrets": [
+        {
+          "id": "ZN_MS_06V_Cannon_Fake",
+          "bone": "Turret_ZN_MS_06V_Cannon_Fake",
+          "idleDir": 0,
+          "arc": 180
+        }
+      ],
+      "actionPoints": 10,
+      "sensors": {
+        "sight": 7,
+        "radar": 9,
+        "antiDetection": 0,
+        "revealOnDetection": false,
+        "antiDetect": false,
+        "stealth": false,
+        "stealthAqua": false,
+        "antiDetectAqua": false
+      },
+      "deployed": false,
+      "speed": 45
+    },
+    "attackBonuses": {
+      "melee": 0,
+      "shooting": 10,
+      "beam": 0,
+      "shell": 0
+    },
+    "defenses": {
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 10,
+        "flat": 25
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 5,
+        "flat": 0
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "blockChance": 0,
+      "coverage": 0,
+      "defenses": {
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      },
+      "requiredParts": []
+    },
+    "sourceStats": {
+      "enBeforeReduction": 650,
+      "enCapacityMultiplier": 1,
+      "hp": 8500,
+      "walkSpeed": 0.45,
+      "boostSpeed": 0.65,
+      "turnSpeed": 0.65,
+      "reaction": 50,
+      "shooting": 110,
+      "melee": 100,
+      "nativeTags": [
+        "MS_06V",
+        "Unit",
+        "MS",
+        "ZEON",
+        "0079",
+        "UC"
+      ],
+      "nativeSkills": [
+        "Deploy"
+      ],
+      "accuracy": 100,
+      "partStructuralStrength": 115,
+      "balanceStatus": "native-level",
+      "unitLevel": 600,
+      "tacticalMoveBeforeBonus": 3,
+      "adaptability": {
+        "ground": 100,
+        "space": 10,
+        "water": 50,
+        "air": 10,
+        "mountain": 100,
+        "atmosphere": 0
+      },
+      "sensors": {
+        "sight": 18,
+        "radar": 324,
+        "antiDetection": 0
+      },
+      "v17BaseHp": 8500,
+      "technologyEra": "0079T1",
+      "actionTurnSpeed": 0.65,
+      "mobilityMoveTarget": 4
+    },
+    "presentation": {
+      "shield": false,
+      "mapScale": 1,
+      "battleScale": 1,
+      "idle": "Common_Idle",
+      "move": "ImportedIdle",
+      "stagger": "ImportedIdle",
+      "dodge": "ImportedIdle",
+      "deathEffect": "Explosion_Ground_1",
+      "walk": "ImportedIdle",
+      "movement": "walk",
+      "moveSoundKey": null
+    },
+    "name": "扎古坦克",
+    "faction": "ZEON",
+    "tags": [
+      "ZEON",
+      "0079T1"
+    ],
+    "localization": {
+      "zh": {
+        "name": "扎古坦克",
+        "description": "将扎古与马哲兰坦克结合而成的战时改装单位"
+      },
+      "en": {
+        "name": "Zaku Tank",
+        "description": "A wartime modified unit combining the Zaku and Magella tank"
+      },
+      "ja": {}
+    },
+    "weapons": {
+      "ZN_MS_06V_Cannon": {
+        "ref": "ZN_MS_06V_Cannon__lv1",
+        "overrides": {
+          "requiredParts": [
+            "rightArm"
+          ],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Shell/ZN_MS_06V_Cannon.gw",
+            "barrels": [
+              {
+                "id": "ZN_MS_06V_Cannon",
+                "x": 8,
+                "y": 12
+              },
+              {
+                "id": "ZN_MS_06V_Cannon_Fake",
+                "x": 8,
+                "y": 12
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Body",
+                "offset": {
+                  "x": 8,
+                  "y": 12
+                }
+              },
+              {
+                "bone": "Turret_ZN_MS_06V_Cannon_Fake",
+                "offset": {
+                  "x": 8,
+                  "y": 12
+                }
+              }
+            ]
+          }
+        }
+      },
+      "ZN_MS_06V_Cannon_Fake": {
+        "ref": "ZN_MS_06V_Cannon_Fake__lv1",
+        "overrides": {
+          "requiredParts": [
+            "rightArm"
+          ],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Shell/ZN_MS_06V_Cannon.gw",
+            "barrels": [
+              {
+                "id": "ZN_MS_06V_Cannon",
+                "x": 8,
+                "y": 12
+              },
+              {
+                "id": "ZN_MS_06V_Cannon_Fake",
+                "x": 8,
+                "y": 12
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Body",
+                "offset": {
+                  "x": 8,
+                  "y": 12
+                }
+              },
+              {
+                "bone": "Turret_ZN_MS_06V_Cannon_Fake",
+                "offset": {
+                  "x": 8,
+                  "y": 12
+                }
+              }
+            ]
+          }
+        }
+      },
+      "Common_DoubleVulcan_MTank": {
+        "ref": "Common_DoubleVulcan_MTank__lv1",
+        "overrides": {
+          "requiredParts": [
+            "rightArm"
+          ],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MTank.gw",
+            "barrels": [
+              {
+                "id": "Common_DoubleVulcan_MTank",
+                "x": 0,
+                "y": 15
+              }
+            ],
+            "muzzleNote": "Native weapon has no standalone muzzle flash"
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Body",
+                "offset": {
+                  "x": 0,
+                  "y": 15
+                }
+              }
+            ]
+          }
+        }
+      },
+      "ZN_MS_06V_MG": {
+        "ref": "ZN_MS_06V_MG__lv1",
+        "overrides": {
+          "requiredParts": [
+            "rightArm"
+          ],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Shell/ZN_MS_06V_MG.gw",
+            "barrels": [
+              {
+                "id": "ZN_MS_06V_MG",
+                "x": 10,
+                "y": 30
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Body",
+                "offset": {
+                  "x": 10,
+                  "y": 30
+                }
+              }
+            ]
+          }
+        }
+      },
+      "Common_Push_A": {
+        "ref": "Common_Push_A__lv1",
+        "overrides": {
+          "attack": {
+            "steps": [
+              {
+                "animation": "Common_Push_A",
+                "delay": 0
+              },
+              {
+                "shots": 1,
+                "muzzleIndex": 0,
+                "partBreakModifier": 0.75,
+                "requiredParts": [],
+                "swingEffects": [
+                  "Cqb_Fire_2_Kick_White_R"
+                ],
+                "delay": 0.45
+              },
+              {
+                "delay": 1
+              }
+            ],
+            "startAnimation": "Common_Push_A"
+          },
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Cqb/Common_Push_A.gw",
+            "barrelX": 0,
+            "barrelY": 0,
+            "cooldownSeconds": 3,
+            "barrels": [
+              {
+                "id": "Common_Push_A",
+                "x": 0,
+                "y": 0
+              }
+            ]
+          },
+          "muzzle": {
+            "bone": "Body",
+            "offset": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        },
+        "remove": [
+          "swingEffects"
+        ]
+      }
+    },
+    "mechanics": [
+      {
+        "id": "movement",
+        "name": "地面移动",
+        "status": "implemented"
+      },
+      {
+        "id": "Deploy",
+        "source": "Template/Unit/Skill/Deploy.gw",
+        "status": "adapted",
+        "name": "部署：切换原生形态，部署期间禁止移动"
+      }
+    ],
+    "weaponKits": [
+      {
+        "id": "standard",
+        "name": "标准套件",
+        "cost": 0,
+        "weapons": [
+          "ZN_MS_06V_Cannon",
+          "ZN_MS_06V_Cannon_Fake",
+          "Common_DoubleVulcan_MTank",
+          "ZN_MS_06V_MG",
+          "Common_Push_A"
+        ]
+      }
+    ],
+    "description": "将扎古与马哲兰坦克结合而成的战时改装单位",
+    "kitAliases": {
+      "kit_0": "standard",
+      "kit_1": "standard",
+      "kit_2": "standard"
+    },
+    "costBalance": {
+      "nativeLevel": 600,
+      "levelMultiplier": 0.25,
+      "published": 150
+    },
+    "nativeLayoutRevision": 1,
+    "deferredWeapons": [],
+    "skills": [
+      {
+        "id": "EnterDeployMode",
+        "type": "transform",
+        "deploymentMode": true,
+        "name": "部署",
+        "range": 0,
+        "maxUses": 99,
+        "consumeAction": true,
+        "source": {
+          "mode": "transform",
+          "unitId": "MS_06V_DeployState",
+          "kitId": "standard",
+          "kitMap": {
+            "standard": "standard"
+          },
+          "inheritResources": true,
+          "hpRecoveryPercent": 0,
+          "enRecoveryPercent": 0,
+          "shieldRecoveryPercent": 0,
+          "repairAllParts": false
+        },
+        "effect": "Light_75_NotAttached",
+        "sound": {
+          "file": "../../sounds/Transform_4.ogg",
+          "volume": 0.6
+        },
+        "nativeAction": "action_EnterDeployMode",
+        "localization": {
+          "zh": {
+            "name": "部署"
+          },
+          "en": {
+            "name": "Deploy"
+          },
+          "ja": {
+            "name": "展開"
+          }
+        }
+      }
+    ],
+    "nativeCombatRevision": 1,
+    "unitTags": [
+      "MS"
+    ],
+    "transport": {
+      "slotCost": 1,
+      "loadTags": [
+        "CanLoadInto",
+        "CanUseSFS"
+      ]
+    },
+    "hangars": [],
+    "refits": [],
+    "pilotForms": [],
+    "production": {
+      "enabled": true,
+      "refitFrom": [
+        "MTank_Chassis"
+      ]
+    },
+    "boostCapacity": 115,
+    "mobility": {
+      "moveSpeed": 7.5,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 0.9,
+      "moveBackSpeedModifier": 0.8,
+      "moveRotateSpeed": 110,
+      "boostSpeed": 15,
+      "boostRotateSpeed": 80,
+      "boostStartForceSpeed": 20,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 0.85,
+      "boostBackSpeedModifier": 0.7,
+      "worldScale": 26,
+      "shield": {},
+      "source": "Assets/Features/Battle/Prefabs/BattleObject/Unit/Mech/RGM_79/Unit_RGM_79.prefab"
+    },
+    "duel": {
+      "isSky": 0,
+      "groundHeight": 1,
+      "skyHeight": 10,
+      "altitudeAscendSpeed": 10,
+      "altitudeDescendSpeed": 10,
+      "unitSize": 0.25,
+      "visionRange": 75,
+      "lockRange": 75,
+      "radarRange": 100,
+      "maxHealth": 4500,
+      "structuralStrength": 100,
+      "headBreakable": 1,
+      "backpackBreakable": 1,
+      "armLBreakable": 1,
+      "armRBreakable": 1,
+      "legLBreakable": 1,
+      "legRBreakable": 1,
+      "showHeadSpriteAfterBroken": 0,
+      "showBackpackSpriteAfterBroken": 0,
+      "showArmLSpriteAfterBroken": 0,
+      "showArmRSpriteAfterBroken": 0,
+      "showLegLSpriteAfterBroken": 0,
+      "showLegRSpriteAfterBroken": 0,
+      "moveSpeed": 7.5,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 0.9,
+      "moveBackSpeedModifier": 0.8,
+      "moveRotateSpeed": 110,
+      "brakeSpeed": 4,
+      "boostSpeed": 15,
+      "boostRotateSpeed": 80,
+      "boostStartForceSpeed": 20,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 0.85,
+      "boostBackSpeedModifier": 0.7,
+      "boostUseCD": 1,
+      "boostFuelMax": 100,
+      "boostFuelStartUse": 20,
+      "boostFuelUsePerSecond": 10,
+      "boostRecoverSpeed": 20,
+      "boostOverHeatRecoverSpeed": 30,
+      "boostBlocked": 0,
+      "beamAtkPower": 105,
+      "shellAtkPower": 105,
+      "shootAtkPower": 105,
+      "cqbAtkPower": 105,
+      "beamDefPower": 10,
+      "beamDefPowerFixed": 60,
+      "shellDefPower": 10,
+      "shellDefPowerFixed": 60,
+      "cqbDefPowerFixed": 60,
+      "shootDefPower": 10,
+      "cqbDefPower": 10,
+      "defenseBlocked": 0,
+      "defenseModeShootFinalDefPower": 25,
+      "defenseModeCqbFinalDefPower": 25,
+      "defenseModeDpFinalDefPower": 25,
+      "dpDefPower": 10,
+      "dpDefPowerFixed": 10,
+      "dpMax": 1000,
+      "dazeThresholdRate": 0.75,
+      "staggerThresholdRate": 1,
+      "dpRecoverySpeed": 500,
+      "dpRecoveryDelay": 3,
+      "staggerRecoveryProtectionDuration": 3,
+      "dazeDuration": 1,
+      "staggerDuration": 2,
+      "worldScale": 26,
+      "source": "Assets/Features/Battle/Prefabs/BattleObject/Unit/Mech/RGM_79/Unit_RGM_79.prefab",
+      "shield": {
+        "m_ObjectHideFlags": 0,
+        "serializedVersion": 2,
+        "m_Layer": 6,
+        "m_NavMeshLayer": 0,
+        "m_StaticEditorFlags": 0,
+        "m_IsActive": 1,
+        "m_ConstrainProportionsScale": 0,
+        "m_Enabled": 1,
+        "m_EditorHideFlags": 0,
+        "shieldHealth": 1000,
+        "currentHealth": 0,
+        "shieldCoverage": 75,
+        "shieldBeamDefPower": 10,
+        "shieldBeamDefPowerFixed": 25,
+        "shieldShellDefPower": 25,
+        "shieldShellDefPowerFixed": 50,
+        "shieldCQBDefPowerFixed": 25,
+        "shieldShootDefPower": 10,
+        "shieldCQBDefPower": 10,
+        "shieldDpDefPower": 50,
+        "shieldDpDefPowerFixed": 50,
+        "shieldMoveSpeedPerBuff": 1,
+        "shieldMoveSpeedFixedBuff": -0.1,
+        "shieldBoostSpeedPerBuff": 1,
+        "shieldBoostSpeedFixedBuff": -0.2,
+        "shieldMoveRotatePerBuff": 1,
+        "shieldMoveRotateFixedBuff": -0.1,
+        "shieldBoostRotatePerBuff": 1,
+        "shieldBoostRotateFixedBuff": -0.2,
+        "shieldMoveBrakeSpeed": 1,
+        "shieldMoveBrakeFixedBuff": -0.5,
+        "shieldBoostBrakeSpeed": 1,
+        "shieldBoostBrakeFixedBuff": -1,
+        "m_CastShadows": 0,
+        "m_ReceiveShadows": 0,
+        "m_DynamicOccludee": 1,
+        "m_StaticShadowCaster": 0,
+        "m_MotionVectors": 1,
+        "m_LightProbeUsage": 1,
+        "m_ReflectionProbeUsage": 1,
+        "m_RayTracingMode": 0,
+        "m_RayTraceProcedural": 0,
+        "m_RayTracingAccelStructBuildFlagsOverride": 0,
+        "m_RayTracingAccelStructBuildFlags": 1,
+        "m_SmallMeshCulling": 1,
+        "m_ForceMeshLod": -1,
+        "m_MeshLodSelectionBias": 0,
+        "m_RenderingLayerMask": 1,
+        "m_RendererPriority": 0,
+        "m_ScaleInLightmap": 1,
+        "m_ReceiveGI": 1,
+        "m_PreserveUVs": 0,
+        "m_IgnoreNormalsForChartDetection": 0,
+        "m_ImportantGI": 0,
+        "m_StitchLightmapSeams": 1,
+        "m_SelectedEditorRenderState": 0,
+        "m_MinimumChartSize": 4,
+        "m_AutoUVMaxDistance": 0.5,
+        "m_AutoUVMaxAngle": 89,
+        "m_GlobalIlluminationMeshLod": 0,
+        "m_SortingLayerID": -743835169,
+        "m_SortingLayer": 5,
+        "m_SortingOrder": 65,
+        "m_MaskInteraction": 0,
+        "m_FlipX": 0,
+        "m_FlipY": 0,
+        "m_DrawMode": 0,
+        "m_AdaptiveModeThreshold": 0.5,
+        "m_SpriteTileMode": 0,
+        "m_WasSpriteAssigned": 1,
+        "m_SpriteSortPoint": 0
+      }
+    },
+    "combatRole": "general",
+    "balanceSource": "ProjectGreed",
+    "balanceStatus": "placeholder",
+    "rig": {
+      "version": 1,
+      "space": "legacy-model",
+      "animationSpace": "legacy-model"
+    }
+  },
+  "animations": {},
+  "weapons": [],
+  "skills": [],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      0,
+      1,
+      3,
+      4,
+      5
+    ]
+  },
+  "kitMelee": {}
+}

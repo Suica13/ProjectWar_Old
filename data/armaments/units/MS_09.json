@@ -1,0 +1,121 @@
+{
+  "unit": "MS_09",
+  "allowedWeapons": [
+    "ZN_HeatSaber_A",
+    "ZN_380mmBazooka",
+    "ZN_120mmMG@MS_09"
+  ],
+  "handheldSlots": {
+    "0": "ZN_HeatSaber_A",
+    "1": "ZN_380mmBazooka",
+    "3": "ZN_120mmMG@MS_09"
+  },
+  "fixedSlots": {
+    "2": "ZN_MS_09_ChestBeam"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "bazooka",
+      "name": "380mm火箭筒套件",
+      "cost": 50,
+      "localization": {
+        "zh": {
+          "name": "380mm火箭筒套件"
+        },
+        "en": {
+          "name": "380mm Bazooka Kit"
+        },
+        "ja": {
+          "name": "380mmバズーカ装備"
+        }
+      }
+    },
+    {
+      "id": "machine_gun",
+      "name": "120mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "120mm机枪套件"
+        },
+        "en": {
+          "name": "120mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "120mmマシンガン装備"
+        }
+      }
+    }
+  ],
+  "kitSlots": {
+    "bazooka": 1,
+    "machine_gun": 3
+  },
+  "kitMainSlots": {},
+  "actions": [
+    "Common_Push_A"
+  ],
+  "attributes": {
+    "name": "大魔",
+    "stats": {
+      "hp": 31500,
+      "en": 750,
+      "cost": 325,
+      "adaptability": {
+        "ground": 100,
+        "space": 50,
+        "water": 25,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 25,
+      "melee": 5,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 15,
+        "flat": 125
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 10,
+        "flat": 50
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 0,
+      "defenses": {
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 150,
+    "combatRole": "support"
+  }
+}

@@ -251,67 +251,9 @@ footer kbd {
   padding: 30px;
   pointer-events: none;
 }
-#start {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(ellipse at center, #07111b44, #07111bef);
-  backdrop-filter: blur(3px);
-}
-#start[hidden] {
-  display: none;
-}
-.start-card {
-  padding: 50px 60px;
-  width: 620px;
-  background: #0b1b28ed;
-  border: 1px solid #365361;
-  border-top: 3px solid #7de6dc;
-  box-shadow: 0 40px 100px #0006;
-}
+#start[hidden] { display:none; }
 h2 {
   font-weight: 500;
-}
-.start-card h2 {
-  font-size: 50px;
-  letter-spacing: 5px;
-  margin: 25px 0;
-}
-.start-card p {
-  font-size: 18px;
-  line-height: 1.9;
-  color: #b2c8d0;
-}
-.brief {
-  font-size: 15px;
-  line-height: 2.8;
-  margin: 24px 0;
-  color: #a5bdc6;
-}
-.brief span {
-  color: #7de6dc;
-  margin-right: 12px;
-}
-.start-card button {
-  display: block;
-  width: 100%;
-  font-size: 20px;
-  background: #72d8cd;
-  color: #09212b;
-  font-weight: 600;
-  padding: 17px;
-  border: 0;
-}
-.start-card button:disabled {
-  opacity: 0.5;
-}
-.start-card > small {
-  display: block;
-  text-align: center;
-  font-size: 13px;
-  color: #829da9;
-  margin-top: 20px;
 }
 dialog {
   width: 720px;
@@ -421,56 +363,30 @@ input {
 #chatForm button {
   padding: 8px;
 }
-#start {
-  background: linear-gradient(110deg, #091927fa, #102e46f5);
-  backdrop-filter: none;
-}
-.menu-brand {
-  position: absolute;
-  top: 100px;
-  left: 130px;
-  border-left: 3px solid #50ccff;
-  padding-left: 28px;
-  font-size: 64px;
-  letter-spacing: 8px;
-  font-weight: 800;
-  font-style: italic;
-  color: #b2e6ff;
-}
-.menu-brand span {
-  color: #50ccff;
-}
-.menu-brand small {
-  display: block;
-  font-size: 15px;
-  letter-spacing: 5px;
-  margin-top: 16px;
-  color: #7ea5c0;
-}
-.start-card {
-  width: 650px;
-  margin-left: 820px;
-  background: linear-gradient(110deg, #091927f5, #102e46f5);
-  border: 1px solid #3b96be;
-  border-top: 3px solid #50ccff;
-  padding: 36px 42px;
-}
-.start-card h2 {
+
+
+
+
+
+.lobby-page h2 {
   font-size: 36px;
   margin: 12px 0;
 }
-.start-card p {
+.lobby-page p {
   font-size: 16px;
   line-height: 1.7;
 }
-.start-card label {
+.lobby-page label {
   display: grid;
   grid-template-columns: 90px 1fr;
   align-items: center;
   margin: 14px 0;
   color: #a7c4d8;
 }
-.start-card button {
+.lobby-page button {
+  display:block;
+  width:100%;
+  font-weight:600;
   background: linear-gradient(#14618d, #123249);
   border: 1px solid #59d5ff;
   color: #dbf5ff;
@@ -478,13 +394,7 @@ input {
   font-size: 18px;
   margin-top: 18px;
 }
-.menu-caption {
-  position: absolute;
-  bottom: 72px;
-  left: 130px;
-  color: #6996b5;
-  letter-spacing: 3px;
-}
+
 #menuNotice {
   color: #ffc58c;
   font-size: 15px;
@@ -578,7 +488,7 @@ input {
 .base-heading span {
   color: #81b9b4;
 }
-#start .start-card,
+#start .lobby-page,
 .base-panel {
   position: absolute;
   left: 310px;
@@ -592,15 +502,15 @@ input {
   background: #0b1b29d9;
   border: 1px solid #385b70;
 }
-#start .start-card label {
+#start .lobby-page label {
   display: inline-grid;
   width: 45%;
   margin-right: 3%;
 }
-#start .start-card h2 {
+#start .lobby-page h2 {
   font-size: 25px;
 }
-#start .start-card > button {
+#start .lobby-page > button {
   display: inline-block;
   width: auto;
   margin-right: 14px;
@@ -612,11 +522,7 @@ input {
   bottom: 90px;
   max-width: 1050px;
 }
-#start .menu-caption {
-  left: 45px;
-  bottom: 30px;
-  font-size: 13px;
-}
+
 .room-row {
   display: flex;
   justify-content: space-between;
@@ -1091,6 +997,8 @@ input {
   box-shadow: 0 5px 24px #0007;
 }
 #start .menu-brand {
+  position:absolute;
+  font-weight:800;
   top: 25px;
   left: 24px;
   border-left: 3px solid #50ccff;
@@ -1101,6 +1009,7 @@ input {
   color: #b2e6ff;
 }
 #start .menu-brand small {
+  display:block;
   font-size: 9px;
   letter-spacing: 3px;
   color: #7997ad;
@@ -1185,7 +1094,7 @@ input {
   color: #81dcae;
   font-size: 12px;
 }
-#start .start-card,
+#start .lobby-page,
 .base-panel {
   left: 204px;
   right: 24px;
@@ -1197,22 +1106,22 @@ input {
   background: #0c2031ed;
   box-shadow: none;
 }
-#start .start-card h2 {
+#start .lobby-page h2 {
   font-size: 22px;
   letter-spacing: 0;
   margin: 16px 0;
 }
-#start .start-card label {
+#start .lobby-page label {
   width: 30%;
   margin-right: 2%;
   font-size: 14px;
 }
-#start .start-card input {
+#start .lobby-page input {
   background: #0b1e2e;
   border: 1px solid #33566c;
   border-radius: 3px;
 }
-#start .start-card > button {
+#start .lobby-page > button {
   font-size: 14px;
   min-width: 130px;
   padding: 10px 15px;
@@ -2357,3 +2266,6 @@ header .mission {
 
 /* Keep default and previous-match HUD hidden until the first fresh actor is painted. */
 #viewport:not(.battle-hud-ready) > :is(header,.telemetry,.heat,.weapons,#chat,#touchControls){visibility:hidden}
+
+.death-transition{position:absolute;inset:0;width:1920px;height:1080px;z-index:100;pointer-events:none}
+.death-transition[hidden]{display:none}

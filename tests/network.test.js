@@ -59,7 +59,7 @@ test(
       for (let i = 0; i < 25; i++)
         for (const team of [0, 1])
           a.send(JSON.stringify({ type: "add_bot", team }));
-      await new Promise((r) => setTimeout(r, 80));
+      for(let attempt=0;attempt<100&&a.messages.filter(m=>m.type==="room").at(-1)?.players.length!==50;attempt++)await new Promise(r=>setTimeout(r,20));
       const full = a.messages.filter((m) => m.type === "room").at(-1);
       assert.equal(full.players.length, 50);
       for (const team of [0, 1])

@@ -1,3 +1,4 @@
+import {projectWarAttributes} from "../tools/build-armaments.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -19,6 +20,7 @@ test("live base attributes equal Greed source, including defenses and attack bon
       ),
     ),
   );
+  Object.assign(source,projectWarAttributes(source));
   for (const key of [
     "stats",
     "shield",

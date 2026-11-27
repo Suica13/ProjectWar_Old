@@ -1,6 +1,6 @@
 {
   "name": "projectwar",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "private": true,
   "type": "module",
   "description": "ProjectWar RGM-79 real-time top-down combat prototype",
@@ -16,7 +16,11 @@
     "import:rgm79": "node tools/import-rgm79.mjs",
     "test": "node --test tests/*.test.js",
     "test:browser": "node tests/browser.mjs",
-    "release": "node tools/release.mjs"
+    "release": "node tools/release.mjs",
+    "build:armaments": "node tools/build-armaments.mjs",
+    "pretest": "node tools/build-armaments.mjs",
+    "package:editor": "node tools/package-balance-editor.mjs",
+    "import:balance": "node tools/import-balance.mjs"
   },
   "dependencies": {
     "ws": "8.22.0"

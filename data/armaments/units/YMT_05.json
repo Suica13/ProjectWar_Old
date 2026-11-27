@@ -1,0 +1,99 @@
+{
+  "unit": "YMT_05",
+  "allowedWeapons": [
+    "ZN_105mmMG_L"
+  ],
+  "handheldSlots": {
+    "4": "ZN_105mmMG_L"
+  },
+  "fixedSlots": {
+    "0": "Common_Cqb_A@YMT_05",
+    "1": "ZN_YMT_05_MainCannon_AP",
+    "2": "none@YMT_05",
+    "3": "ZN_YMT_05_MainCannon_HE"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_3",
+      "name": "标准套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "kit_3": 1
+  },
+  "kitMainSlots": {
+    "kit_3": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "actions": [
+    "Common_Mortar_Bombing_Shell_Napalm"
+  ],
+  "attributes": {
+    "name": "斗狼",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 50,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 25,
+      "melee": 25,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 15,
+        "flat": 250
+      },
+      "beam": {
+        "percent": 10,
+        "flat": 100
+      },
+      "melee": {
+        "percent": 15,
+        "flat": 350
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 20
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

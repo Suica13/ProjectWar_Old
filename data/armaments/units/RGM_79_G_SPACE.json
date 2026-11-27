@@ -1,0 +1,166 @@
+{
+  "unit": "RGM_79_G_SPACE",
+  "allowedWeapons": [
+    "EF_BeamSaber_A@RGM_79_G_SPACE",
+    "EF_GroundTypeBazooka@RGM_79_G_SPACE",
+    "EF_100mmMG@RGM_79_G_SPACE",
+    "EF_GroundTypeBeamRifle@RGM_79_G_SPACE",
+    "EF_180mmCannon@RGM_79_G_SPACE",
+    "EF_GroundTypeMissileLauncher@RGM_79_G_SPACE"
+  ],
+  "handheldSlots": {
+    "0": "EF_BeamSaber_A@RGM_79_G_SPACE",
+    "1": "EF_GroundTypeBazooka@RGM_79_G_SPACE",
+    "3": "EF_100mmMG@RGM_79_G_SPACE",
+    "4": "EF_GroundTypeBeamRifle@RGM_79_G_SPACE",
+    "5": "EF_180mmCannon@RGM_79_G_SPACE",
+    "6": "EF_GroundTypeMissileLauncher@RGM_79_G_SPACE"
+  },
+  "fixedSlots": {
+    "2": "none@RGM_79_G_SPACE"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_1",
+      "name": "100mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "100mm机枪套件"
+        },
+        "en": {
+          "name": "100mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "100mmマシンガン装備"
+        }
+      }
+    },
+    {
+      "id": "kit_0",
+      "name": "陆战型火箭筒套件",
+      "cost": 0
+    },
+    {
+      "id": "kit_2",
+      "name": "光束步枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "光束步枪套件"
+        },
+        "en": {
+          "name": "Beam Rifle Kit"
+        },
+        "ja": {
+          "name": "ビーム・ライフル装備"
+        }
+      }
+    },
+    {
+      "id": "kit_3",
+      "name": "180mm加农炮套件",
+      "cost": 0
+    },
+    {
+      "id": "kit_4",
+      "name": "陆战型导弹发射器套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "kit_1": 3,
+    "kit_0": 1,
+    "kit_2": 4,
+    "kit_3": 5,
+    "kit_4": 6
+  },
+  "kitMainSlots": {
+    "kit_1": [
+      0,
+      3
+    ],
+    "kit_0": [
+      0,
+      1
+    ],
+    "kit_2": [
+      0,
+      4
+    ],
+    "kit_3": [
+      0,
+      5
+    ],
+    "kit_4": [
+      0,
+      6
+    ]
+  },
+  "actions": [
+    "Common_Push_A@RGM_79_G_SPACE"
+  ],
+  "attributes": {
+    "name": "先行量产型吉姆(宇宙式样)",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 75,
+        "space": 90,
+        "water": 25,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 15,
+      "melee": 15,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 15,
+        "flat": 125
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 10,
+        "flat": 125
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 15
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 10,
+          "flat": 25
+        },
+        "beam": {
+          "percent": 0,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 5,
+          "flat": 150
+        },
+        "dp": {
+          "percent": 10,
+          "flat": 25
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

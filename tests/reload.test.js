@@ -42,6 +42,7 @@ test("reload emits one start/end event and animates upper body without replacing
     const kit = Object.keys(model.kitSlots).find(
       (k) => model.weapons[model.kitSlots[k]].energyMode === "magazine",
     );
+    if(!kit)continue;
     w.equip(a, { unit: id, kit });
     const slot=id === "RX_77_2" ? 3 : a.primarySlot;
     a.slot=slot;a.input.slot=slot;a.ammo[slot]--;

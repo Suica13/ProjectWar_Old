@@ -1,0 +1,99 @@
+{
+  "unit": "MS_07H8",
+  "allowedWeapons": [
+    "ZN_HeatSword_MS_07H8_A",
+    "ZN_MS_07B3_HandMG@MS_07H8",
+    "ZN_MS_07B3_Minigun@MS_07H8"
+  ],
+  "handheldSlots": {
+    "0": "ZN_HeatSword_MS_07H8_A",
+    "1": "ZN_MS_07B3_HandMG@MS_07H8",
+    "3": "ZN_MS_07B3_Minigun@MS_07H8"
+  },
+  "fixedSlots": {
+    "2": "none@MS_07H8"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_0",
+      "name": "标准套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "kit_0": 1
+  },
+  "kitMainSlots": {
+    "kit_0": [
+      0,
+      1,
+      3
+    ]
+  },
+  "actions": [
+    "Common_Push_A@MS_07H8"
+  ],
+  "attributes": {
+    "name": "老虎飞行型",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 50,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 20,
+      "melee": 20,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 10,
+        "flat": 50
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 10,
+        "flat": 100
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 15
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 10,
+          "flat": 25
+        },
+        "beam": {
+          "percent": 0,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 5,
+          "flat": 150
+        },
+        "dp": {
+          "percent": 10,
+          "flat": 25
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

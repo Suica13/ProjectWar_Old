@@ -1,3 +1,5 @@
+import {GroundParticles} from "./ground-particles.js";
+import {settings} from "./settings.js";
 import { unitData } from "./catalog.js";
 import { muzzlePosition, OverheatSmoke } from "./skeleton.js";
 import { TUNING } from "./simulation.js";
@@ -31,6 +33,7 @@ export async function loadEffects(data) {
   const files = new Set(
     Object.values(data.effects).map((e) => "effects/" + e.texture),
   );
+  if(data.presentation?.deathTransition){files.add(data.presentation.deathTransition.texture);for(const texture of data.presentation.deathTransition.crackTextures||[])files.add(texture);}
   for (const w of [data, ...Object.values(data.roster || {})].flatMap(
     (d) => d.weapons,
   ))
@@ -97,8 +100,9 @@ export function drawEffect(
   if (!effect) return false;
   const frame = effectFrame(effect, age);
   if (frame === null) return false;
-  const image = images["effects/" + effect.texture],
-    width = image.width / effect.frames,
+  const image = images["effects/" + effect.texture];
+  if(!image)return false;
+  const width = image.width / effect.frames,
     height = image.height;
   const size =
     scale *
@@ -188,6 +192,7 @@ export class CombatEffects {
     this.seen = new Map();
     this.drawn = 0;
     this.smoke = new OverheatSmoke();
+    this.particles = new GroundParticles();
   }
   ingest(events, time, listener, enabled) {
     for (const e of events)
@@ -238,6 +243,11 @@ export class CombatEffects {
     for (const [id, t] of this.seen) if (time - t > 8) this.seen.delete(id);
     for (const [id, e] of this.events)
       if (time - e.t > 5) this.events.delete(id);
+  }
+  clearMotion(){this.particles.clear();}
+  updateMotion(actors,time,visible=()=>true){this.particles.update(actors,time,settings.particles,visible);}
+  drawGround(ctx,actors,time,visible=()=>true){
+    this.updateMotion(actors,time,visible);this.particles.draw(ctx,time);
   }
   draw(ctx, actors, time, listener, enabled, visible = () => true, crowded = false) {
     this.smoke.update(this.data,actors.filter(visible),time);

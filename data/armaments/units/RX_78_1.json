@@ -1,0 +1,145 @@
+{
+  "unit": "RX_78_1",
+  "allowedWeapons": [
+    "EF_BeamJavelin_BF_B",
+    "EF_100mmMG@RX_78_1",
+    "EF_HypeBazooka@RX_78_1",
+    "EF_RX_78_1_BR",
+    "EF_BeamSaber_Double_AALDF"
+  ],
+  "handheldSlots": {
+    "0": "EF_BeamJavelin_BF_B",
+    "1": "EF_100mmMG@RX_78_1",
+    "3": "EF_HypeBazooka@RX_78_1",
+    "4": "EF_RX_78_1_BR"
+  },
+  "fixedSlots": {
+    "2": "Common_DoubleVulcan_MS@RX_78_1"
+  },
+  "kitMelee": {
+    "machine_gun": "EF_BeamJavelin_BF_B",
+    "bazooka": "EF_BeamJavelin_BF_B",
+    "beam_rifle": "EF_BeamSaber_Double_AALDF"
+  },
+  "kits": [
+    {
+      "id": "machine_gun",
+      "name": "100mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "100mm机枪套件"
+        },
+        "en": {
+          "name": "100mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "100mmマシンガン装備"
+        }
+      }
+    },
+    {
+      "id": "bazooka",
+      "name": "超级火箭筒套件",
+      "cost": 50,
+      "localization": {
+        "zh": {
+          "name": "超级火箭筒套件"
+        },
+        "en": {
+          "name": "Hyper Bazooka Kit"
+        },
+        "ja": {
+          "name": "ハイパー・バズーカ装備"
+        }
+      }
+    },
+    {
+      "id": "beam_rifle",
+      "name": "试作型光束步枪套件",
+      "cost": 75,
+      "localization": {
+        "zh": {
+          "name": "试作型光束步枪套件"
+        },
+        "en": {
+          "name": "Prototype Beam Rifle Kit"
+        },
+        "ja": {
+          "name": "試作型ビーム・ライフル装備"
+        }
+      }
+    }
+  ],
+  "kitSlots": {
+    "machine_gun": 1,
+    "bazooka": 3,
+    "beam_rifle": 4
+  },
+  "kitMainSlots": {},
+  "actions": [
+    "Common_Push_A@RX_78_1"
+  ],
+  "attributes": {
+    "name": "试作型高达",
+    "stats": {
+      "hp": 50000,
+      "en": 900,
+      "cost": 600,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 75,
+        "air": 50,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 34,
+      "melee": 24,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 20,
+        "flat": 300
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 100
+      },
+      "melee": {
+        "percent": 15,
+        "flat": 350
+      },
+      "dp": {
+        "percent": 15,
+        "flat": 25
+      }
+    },
+    "shield": {
+      "hp": 12000,
+      "defenses": {
+        "shell": {
+          "percent": 10,
+          "flat": 25
+        },
+        "beam": {
+          "percent": 5,
+          "flat": 25
+        },
+        "melee": {
+          "percent": 5,
+          "flat": 150
+        },
+        "dp": {
+          "percent": 10,
+          "flat": 25
+        }
+      }
+    },
+    "boostCapacity": 145,
+    "combatRole": "raid"
+  }
+}

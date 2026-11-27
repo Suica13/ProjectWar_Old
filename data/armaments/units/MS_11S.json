@@ -1,0 +1,119 @@
+{
+  "unit": "MS_11S",
+  "allowedWeapons": [
+    "EF_BeamSaber_F_Yellow",
+    "ZN_ACT_Zaku_MG@MS_11S",
+    "ZN_ACT_Zaku_BR@MS_11S"
+  ],
+  "handheldSlots": {
+    "0": "EF_BeamSaber_F_Yellow",
+    "1": "ZN_ACT_Zaku_MG@MS_11S",
+    "3": "ZN_ACT_Zaku_BR@MS_11S"
+  },
+  "fixedSlots": {
+    "2": "none@MS_11S"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_0",
+      "name": "机枪套件",
+      "cost": 0
+    },
+    {
+      "id": "kit_1",
+      "name": "光束步枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "光束步枪套件"
+        },
+        "en": {
+          "name": "Beam Rifle Kit"
+        },
+        "ja": {
+          "name": "ビーム・ライフル装備"
+        }
+      }
+    }
+  ],
+  "kitSlots": {
+    "kit_0": 1,
+    "kit_1": 3
+  },
+  "kitMainSlots": {
+    "kit_0": [
+      0,
+      1
+    ],
+    "kit_1": [
+      0,
+      3
+    ]
+  },
+  "actions": [
+    "Common_Push_A@MS_11S"
+  ],
+  "attributes": {
+    "name": "机动扎古[指挥官式样]",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 35,
+      "melee": 35,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 10,
+        "flat": 125
+      },
+      "beam": {
+        "percent": 10,
+        "flat": 75
+      },
+      "melee": {
+        "percent": 10,
+        "flat": 125
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 20
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

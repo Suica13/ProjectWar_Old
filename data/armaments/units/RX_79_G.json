@@ -1,0 +1,199 @@
+{
+  "unit": "RX_79_G",
+  "allowedWeapons": [
+    "EF_BeamSaber_A@RX_79_G",
+    "EF_GroundTypeBazooka@RX_79_G",
+    "EF_100mmMG@RX_79_G",
+    "EF_GroundTypeBeamRifle@RX_79_G",
+    "EF_180mmCannon@RX_79_G",
+    "EF_GroundTypeMissileLauncher@RX_79_G"
+  ],
+  "handheldSlots": {
+    "0": "EF_BeamSaber_A@RX_79_G",
+    "1": "EF_GroundTypeBazooka@RX_79_G",
+    "3": "EF_100mmMG@RX_79_G",
+    "4": "EF_GroundTypeBeamRifle@RX_79_G",
+    "5": "EF_180mmCannon@RX_79_G",
+    "6": "EF_GroundTypeMissileLauncher@RX_79_G"
+  },
+  "fixedSlots": {
+    "2": "Common_SingleVulcan_RX_79_G"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "machine_gun",
+      "name": "100mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "100mm机枪套件"
+        },
+        "en": {
+          "name": "100mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "100mmマシンガン装備"
+        }
+      }
+    },
+    {
+      "id": "bazooka",
+      "name": "陆战型火箭筒套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "陆战型火箭筒套件"
+        },
+        "en": {
+          "name": "Ground Type Bazooka Kit"
+        },
+        "ja": {
+          "name": "陸戦型バズーカ装備"
+        }
+      }
+    },
+    {
+      "id": "beam_rifle",
+      "name": "陆战型光束步枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "陆战型光束步枪套件"
+        },
+        "en": {
+          "name": "Ground Type Beam Rifle Kit"
+        },
+        "ja": {
+          "name": "陸戦型ビーム・ライフル装備"
+        }
+      }
+    },
+    {
+      "id": "cannon",
+      "name": "180mm加农炮套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "180mm加农炮套件"
+        },
+        "en": {
+          "name": "180mm Cannon Kit"
+        },
+        "ja": {
+          "name": "180mmキャノン装備"
+        }
+      }
+    },
+    {
+      "id": "missile_launcher",
+      "name": "陆战型导弹发射器套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "陆战型导弹发射器套件"
+        },
+        "en": {
+          "name": "Ground Type Missile Launcher Kit"
+        },
+        "ja": {
+          "name": "陸戦型ミサイル・ランチャー装備"
+        }
+      }
+    }
+  ],
+  "kitSlots": {
+    "machine_gun": 3,
+    "bazooka": 1,
+    "beam_rifle": 4,
+    "cannon": 5,
+    "missile_launcher": 6
+  },
+  "kitMainSlots": {
+    "machine_gun": [
+      0,
+      3
+    ],
+    "bazooka": [
+      0,
+      1
+    ],
+    "beam_rifle": [
+      0,
+      4
+    ],
+    "cannon": [
+      0,
+      5
+    ],
+    "missile_launcher": [
+      0,
+      6
+    ]
+  },
+  "actions": [
+    "Common_Push_A@RX_79_G"
+  ],
+  "attributes": {
+    "name": "陆战型高达",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 50,
+        "water": 50,
+        "air": 50,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 30,
+      "melee": 15,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 15,
+        "flat": 250
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 10,
+        "flat": 150
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 20
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 10,
+          "flat": 25
+        },
+        "beam": {
+          "percent": 0,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 5,
+          "flat": 150
+        },
+        "dp": {
+          "percent": 10,
+          "flat": 25
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

@@ -10,7 +10,7 @@ test("all ranged weapons have native-colored trails, missiles and rockets use wh
   if(!w.projectile)continue;
   const t=w.projectile.trail;assert.ok(t);
   assert.ok(fs.existsSync(new URL("../public/assets/"+t.texture,import.meta.url)));
-  if(["bazooka","missile"].includes(w.category)){assert.equal(t.kind,"smoke");assert.equal(t.color,"#dddddd");}
+  if(["bazooka","missile"].includes(w.category)&&w.type!=="beam"){assert.equal(t.kind,"smoke");assert.equal(t.color,"#dddddd");}
   if(w.type==="beam"){assert.equal(t.kind,"beam");assert.equal(t.color,w.projectile.texture.includes("Yellow")?"#ffe16b":"#ff78c7");assert.ok(t.glow>0);}
  }
 });

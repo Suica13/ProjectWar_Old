@@ -1,0 +1,96 @@
+{
+  "unit": "MS_06C",
+  "allowedWeapons": [
+    "ZN_HeatHawk_A@MS_06C",
+    "ZN_MS_06C_Bombing_Nuke"
+  ],
+  "handheldSlots": {
+    "0": "ZN_HeatHawk_A@MS_06C",
+    "1": "ZN_MS_06C_Bombing_Nuke"
+  },
+  "fixedSlots": {
+    "2": "none@MS_06C"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "standard",
+      "name": "标准套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      0,
+      1
+    ]
+  },
+  "actions": [
+    "Common_Push_A@MS_06C"
+  ],
+  "attributes": {
+    "name": "扎古II C型",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 10,
+      "melee": 0,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 10,
+        "flat": 35
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 5,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

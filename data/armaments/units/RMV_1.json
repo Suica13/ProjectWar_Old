@@ -1,0 +1,94 @@
+{
+  "unit": "RMV_1",
+  "allowedWeapons": [],
+  "handheldSlots": {},
+  "fixedSlots": {
+    "0": "Common_Cqb_BF_B@RMV_1",
+    "1": "EF_RMV_1_Cannon",
+    "2": "none@RMV_1",
+    "3": "EF_RMV_1_DoubleMS"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "standard",
+      "name": "标准套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      0,
+      1,
+      3
+    ]
+  },
+  "actions": [
+    "Common_MortarDouble"
+  ],
+  "attributes": {
+    "name": "钢坦克II",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 50,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 30,
+      "melee": 0,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 10,
+        "flat": 50
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 5,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

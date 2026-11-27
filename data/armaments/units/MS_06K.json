@@ -1,0 +1,129 @@
+{
+  "unit": "MS_06K",
+  "allowedWeapons": [
+    "ZN_120mmMG@MS_06K",
+    "ZN_MS_06K_BigGun"
+  ],
+  "handheldSlots": {
+    "1": "ZN_120mmMG@MS_06K",
+    "3": "ZN_MS_06K_BigGun"
+  },
+  "fixedSlots": {
+    "0": "Common_Cqb_A@MS_06K",
+    "2": "Common_Cannon_AntiAir"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "machine_gun",
+      "name": "120mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "120mm机枪套件"
+        },
+        "en": {
+          "name": "120mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "120mmマシンガン装備"
+        }
+      }
+    },
+    {
+      "id": "big_gun",
+      "name": "双联装大枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "双联装大枪套件"
+        },
+        "en": {
+          "name": "Twin Big Guns Kit"
+        },
+        "ja": {
+          "name": "ビッグ・ガン装備"
+        }
+      }
+    }
+  ],
+  "kitSlots": {
+    "machine_gun": 1,
+    "big_gun": 3
+  },
+  "kitMainSlots": {
+    "machine_gun": [
+      0,
+      1
+    ],
+    "big_gun": [
+      0,
+      3
+    ]
+  },
+  "actions": [
+    "Common_Push_A@MS_06K"
+  ],
+  "attributes": {
+    "name": "扎古加农",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 10,
+      "melee": -25,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 5,
+        "flat": 35
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 5,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

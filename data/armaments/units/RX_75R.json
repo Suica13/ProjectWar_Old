@@ -1,0 +1,95 @@
+{
+  "unit": "RX_75R",
+  "allowedWeapons": [],
+  "handheldSlots": {},
+  "fixedSlots": {
+    "0": "Common_Cqb_BF_B@RX_75R",
+    "1": "EF_RX_75R_Cannon",
+    "2": "none@RX_75R",
+    "3": "EF_RX_75R_Cannon_Fake",
+    "4": "EF_RX_75R_DoubleMG"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "standard",
+      "name": "标准套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      0,
+      1,
+      4
+    ]
+  },
+  "actions": [
+    "Common_Push_A@RX_75R"
+  ],
+  "attributes": {
+    "name": "量产型钢坦克",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 50,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 30,
+      "melee": 0,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 10,
+        "flat": 50
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 5,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

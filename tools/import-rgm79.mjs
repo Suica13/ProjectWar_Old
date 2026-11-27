@@ -710,3 +710,7 @@ fs.writeFileSync(
 console.log(
   `Imported ${files.length} files, ${Object.keys(animations).length} animations, ${weapons.length} weapons.`,
 );
+
+// Managed armaments remain authoritative across re-imports.
+const { buildArmaments } = await import("./build-armaments.mjs");
+buildArmaments();

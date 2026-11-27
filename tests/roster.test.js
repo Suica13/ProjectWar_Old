@@ -1,4 +1,5 @@
 import test from "node:test";
+import {projectWarAttributes} from "../tools/build-armaments.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { World } from "../public/simulation.js";
@@ -26,6 +27,7 @@ test("all four owned models retain source skeleton, textures and base attributes
           ),
         ),
       );
+    Object.assign(source,projectWarAttributes(source));
     for (const field of [
       "skeleton",
       "layers",
@@ -33,12 +35,12 @@ test("all four owned models retain source skeleton, textures and base attributes
       "shield",
       "defenses",
       "sourceStats",
-    ])
+    ].filter(f=>model.unit.balanceStatus!=="placeholder"||["skeleton","layers"].includes(f)))
       assert.deepEqual(field === "layers" ? model.unit.layers.filter(l => l.name !== "ZN_HeatHawk_AF_F") : model.unit[field], field === "stats" ? {...source.stats,...(id==="RX_78_1"?{hp:50000,cost:600}:{})} : field === "shield" && source.shield ? {...source.shield, hp: source.shield.hp * 2} : source[field]);
     for (const file of Object.values(model.unit.materials.textures))
       assert.ok(
         fs.existsSync(
-          new URL(`../public/assets/units/${id}/${file}`, import.meta.url),
+          new URL(`../public/assets/${file.startsWith("@/")?file.slice(2):`units/${id}/${file}`}`, import.meta.url),
         ),
       );
   }

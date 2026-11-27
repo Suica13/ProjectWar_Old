@@ -1,0 +1,124 @@
+{
+  "unit": "RGM_79_E",
+  "allowedWeapons": [
+    "EF_BeamSaber_A@RGM_79_E",
+    "EF_90mmMG@RGM_79_E",
+    "EF_HypeBazooka@RGM_79_E"
+  ],
+  "handheldSlots": {
+    "0": "EF_BeamSaber_A@RGM_79_E",
+    "1": "EF_90mmMG@RGM_79_E",
+    "3": "EF_HypeBazooka@RGM_79_E"
+  },
+  "fixedSlots": {
+    "2": "none@RGM_79_E",
+    "4": "Common_DoubleVulcan_MS@RGM_79_E"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_0",
+      "name": "90mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "90mm机枪套件"
+        },
+        "en": {
+          "name": "90mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "90mmマシンガン装備"
+        }
+      },
+      "conversionBaseCost": 0
+    },
+    {
+      "id": "kit_1",
+      "name": "火箭筒套件",
+      "cost": 0,
+      "conversionBaseCost": 50
+    }
+  ],
+  "kitSlots": {
+    "kit_0": 1,
+    "kit_1": 3
+  },
+  "kitMainSlots": {
+    "kit_0": [
+      0,
+      1,
+      4
+    ],
+    "kit_1": [
+      0,
+      3,
+      4
+    ]
+  },
+  "actions": [
+    "Common_Push_A@RGM_79_E"
+  ],
+  "attributes": {
+    "name": "吉姆初期型",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 10,
+      "melee": 5,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 5,
+        "flat": 35
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 5,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 10,
+          "flat": 25
+        },
+        "beam": {
+          "percent": 0,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 5,
+          "flat": 150
+        },
+        "dp": {
+          "percent": 10,
+          "flat": 25
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

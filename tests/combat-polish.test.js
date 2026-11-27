@@ -110,8 +110,8 @@ test("lock warning uses Duel audio without playing every frame", () => {
   assert.equal(played.length, 2);
 });
 test("expanded music playlists include packaged source files", () => {
-  assert.equal(data.menuMusic.length, 3);
-  assert.equal(data.music.length, 4);
+  assert.equal(data.menuMusic.length, 6);
+  assert.equal(data.music.length, 11);
   for (const track of [...data.menuMusic, ...data.music])
     assert.ok(
       fs.existsSync(new URL("../public/assets/" + track, import.meta.url)),

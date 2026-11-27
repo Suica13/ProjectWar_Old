@@ -1,0 +1,135 @@
+{
+  "unit": "MS_08TX",
+  "allowedWeapons": [
+    "ZN_HeatSword_AF_A",
+    "ZN_Shotgun",
+    "ZN_MMP80MG@MS_08TX",
+    "ZN_360mmBazooka@MS_08TX"
+  ],
+  "handheldSlots": {
+    "0": "ZN_HeatSword_AF_A",
+    "1": "ZN_Shotgun",
+    "3": "ZN_MMP80MG@MS_08TX",
+    "4": "ZN_360mmBazooka@MS_08TX"
+  },
+  "fixedSlots": {
+    "2": "none@MS_08TX",
+    "5": "Common_DoubleVulcan_MS@MS_08TX"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_0",
+      "name": "实弹霰弹枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "实弹霰弹枪套件"
+        },
+        "en": {
+          "name": "Ballistic Shotgun Kit"
+        },
+        "ja": {
+          "name": "実弾ショットガン装備"
+        }
+      }
+    },
+    {
+      "id": "kit_1",
+      "name": "MMP-80机枪套件",
+      "cost": 0
+    },
+    {
+      "id": "kit_2",
+      "name": "360mm火箭筒套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "kit_0": 1,
+    "kit_1": 3,
+    "kit_2": 4
+  },
+  "kitMainSlots": {
+    "kit_0": [
+      0,
+      1,
+      5
+    ],
+    "kit_1": [
+      0,
+      3,
+      5
+    ],
+    "kit_2": [
+      0,
+      4,
+      5
+    ]
+  },
+  "actions": [
+    "Common_Push_A@MS_08TX"
+  ],
+  "attributes": {
+    "name": "伊芙利特",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 50,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 20,
+      "melee": 35,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 15,
+        "flat": 125
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 15,
+        "flat": 350
+      },
+      "dp": {
+        "percent": 15,
+        "flat": 20
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

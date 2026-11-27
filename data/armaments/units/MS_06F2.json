@@ -1,0 +1,153 @@
+{
+  "unit": "MS_06F2",
+  "allowedWeapons": [
+    "ZN_HeatHawk_A@MS_06F2",
+    "ZN_120mmMG@MS_06F2",
+    "ZN_Panzerfaust",
+    "ZN_360mmBazooka@MS_06F2",
+    "ZN_120mmMG_AntiAir@MS_06F2"
+  ],
+  "handheldSlots": {
+    "0": "ZN_HeatHawk_A@MS_06F2",
+    "1": "ZN_120mmMG@MS_06F2",
+    "2": "ZN_Panzerfaust",
+    "3": "ZN_360mmBazooka@MS_06F2",
+    "4": "ZN_120mmMG_AntiAir@MS_06F2"
+  },
+  "fixedSlots": {},
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "machine_gun",
+      "name": "120mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "120mm机枪套件"
+        },
+        "en": {
+          "name": "120mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "120mmマシンガン装備"
+        }
+      }
+    },
+    {
+      "id": "bazooka",
+      "name": "380mm火箭筒套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "380mm火箭筒套件"
+        },
+        "en": {
+          "name": "380mm Bazooka Kit"
+        },
+        "ja": {
+          "name": "380mmバズーカ装備"
+        }
+      }
+    },
+    {
+      "id": "anti_air",
+      "name": "120mm对空机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "120mm对空机枪套件"
+        },
+        "en": {
+          "name": "120mm Anti-Air Machine Gun Kit"
+        },
+        "ja": {
+          "name": "120mm対空マシンガン装備"
+        }
+      }
+    }
+  ],
+  "kitSlots": {
+    "machine_gun": 1,
+    "bazooka": 3,
+    "anti_air": 4
+  },
+  "kitMainSlots": {
+    "machine_gun": [
+      0,
+      1
+    ],
+    "bazooka": [
+      0,
+      3
+    ],
+    "anti_air": [
+      0,
+      4
+    ]
+  },
+  "actions": [
+    "Common_Push_A@MS_06F2"
+  ],
+  "attributes": {
+    "name": "扎古II F2后期型",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 20,
+      "melee": 15,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 10,
+        "flat": 100
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 10,
+        "flat": 50
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 15
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

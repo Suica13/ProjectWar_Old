@@ -13,7 +13,7 @@ const data = JSON.parse(
 );
 
 test("all models use full source HP and double source shields; beam interval and DP changes", () => {
-  for (const model of [data, ...Object.values(data.roster)]) {
+  for (const model of [data, ...Object.values(data.roster)].filter(m=>m.unit.balanceStatus!=="placeholder")) {
     const source = JSON.parse(
       fs.readFileSync(
         new URL(
@@ -178,13 +178,14 @@ test("AI personalities vary; depleted EN pursues melee, dodge is probabilistic a
   assert.ok(dodges >= 5 && dodges <= 40, `dodges=${dodges}`);
 });
 
-test("spectator holds through explosion plus one second, cycles live allies, resets on revival", () => {
+test("spectator holds through static and black hold, cycles live allies, resets on revival", () => {
   const w = new World(data, false),
     a = w.add("self"),
     b = w.add("ally1"),
     c = w.add("ally2");
   a.hp = 0;
   a.clipStart = 10;
+  a.exploded = true;
   b.x = 2000;
   c.x = 2500;
   const s = new Spectator(),
@@ -192,8 +193,8 @@ test("spectator holds through explosion plus one second, cycles live allies, res
   const end =
     10 +
     data.presentation.deathDelay +
-    effectDuration(data.effects[data.unit.presentation.deathEffect]) +
-    1;
+    data.presentation.deathTransition.duration +
+    data.presentation.deathTransition.hold;
   assert.equal(s.view(data, a, actors, end - 0.01, true).x, a.x);
   assert.equal(s.view(data, a, actors, end + 0.01).x, b.x);
   assert.equal(s.view(data, a, actors, end + 0.02, true).x, c.x);

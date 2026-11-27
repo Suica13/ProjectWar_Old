@@ -888,10 +888,10 @@ export class World {
         continue;
       }
       if(a.entryStartedAt!=null){
-        this.freezeMotion(a);a.input=cleanInput({slot:a.slot});a.attack=null;
         Object.assign(a,entryPose(a,this.time-a.entryStartedAt));
-        if(!a.entryActive){a.entryLandedAt=this.time;a.entryStartedAt=null;a.spawnProtectedUntil=this.time+3;this.event("landing",{actor:a.id,unitId:a.unitId,x:a.x,y:a.y});}
-        continue;
+        if(a.entryActive){this.freezeMotion(a);a.input=cleanInput({slot:a.slot});a.attack=null;continue;}
+        a.entryLandedAt=this.time;a.entryStartedAt=null;a.spawnProtectedUntil=this.time+3;
+        this.event("landing",{actor:a.id,unitId:a.unitId,x:a.x,y:a.y});
       }
       const previousElevation = a.elevation || 0;
       const desiredElevation = a.boosting && !a.stun ? 8 : 0;
@@ -970,7 +970,7 @@ export class World {
       if (!a.attack && !a.switchUntil && a.slot !== i.slot) {
         a.lastShot[a.slot] = -10;
         a.switchStart = this.time;
-        this.event(i.slot === 0 ? "switchMelee" : "switchRanged", {
+        if(data.weapons[i.slot].switchAnimation!==false)this.event(i.slot === 0 ? "switchMelee" : "switchRanged", {
           actor: a.id,
           x: a.x,
           y: a.y,

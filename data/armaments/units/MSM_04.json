@@ -1,0 +1,100 @@
+{
+  "unit": "MSM_04",
+  "allowedWeapons": [
+    "ZN_MSM_04_BG",
+    "ZN_MSM_04_MS"
+  ],
+  "handheldSlots": {
+    "3": "ZN_MSM_04_BG",
+    "4": "ZN_MSM_04_MS"
+  },
+  "fixedSlots": {
+    "0": "Common_Cqb_B",
+    "1": "Common_DoubleVulcan_MS@MSM_04",
+    "2": "none@MSM_04"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "standard",
+      "name": "标准套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "actions": [
+    "Common_Push_A@MSM_04"
+  ],
+  "attributes": {
+    "name": "亚凯",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 50,
+        "water": 110,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 10,
+      "melee": 0,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 10,
+        "flat": 75
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 100
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 5
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

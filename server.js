@@ -71,8 +71,20 @@ function hasSnapshotBudget(ws, now, share) {
   return budget.credit >= 0;
 }
 const send = (ws, msg) => {
-  if (ws.readyState === WebSocket.OPEN && ws.bufferedAmount < 256000)
-    ws.send(JSON.stringify(msg));
+  if (ws.readyState !== WebSocket.OPEN) return;
+  // Room state must eventually reach peers even when a batch of roster changes fills the socket.
+  if(msg.type === "room"){
+    ws.pendingRoom = msg;
+    if(ws.roomSendTimer)return;
+    const flush=()=>{
+      ws.roomSendTimer=null;
+      if(ws.readyState!==WebSocket.OPEN){ws.pendingRoom=null;return;}
+      if(ws.bufferedAmount>=256000){ws.roomSendTimer=setTimeout(flush,20);ws.roomSendTimer.unref?.();return;}
+      const next=ws.pendingRoom;ws.pendingRoom=null;if(next)ws.send(JSON.stringify(next));
+    };
+    flush();return;
+  }
+  if (ws.bufferedAmount < 256000) ws.send(JSON.stringify(msg));
 };
 function lobby(room) {
   const message = {

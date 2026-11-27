@@ -1,3 +1,4 @@
+import {deathTransitionState} from "./death-transition.js";
 import { unitData } from "./catalog.js";
 import { effectDuration } from "./effects.js";
 export class Spectator {
@@ -13,6 +14,7 @@ export class Spectator {
       this.target = null;
       this.death = me.clipStart;
     }
+    if(data.presentation?.deathTransition)return !!deathTransitionState(data,me,time)?.canSpectate;
     const effect =
       data.effects[unitData(data, me).unit.presentation.deathEffect];
     return (

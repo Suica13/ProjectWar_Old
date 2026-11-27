@@ -1,0 +1,32 @@
+{
+  "id": "none@MS_08TX_Kai",
+  "name": "无固定副武器",
+  "sourceUnit": "MS_08TX_Kai",
+  "mountType": "empty",
+  "compatibleUnits": [
+    "MS_08TX_Kai"
+  ],
+  "weapon": {
+    "id": "none",
+    "name": "无固定副武器",
+    "disabled": true,
+    "en": 0,
+    "type": "shell",
+    "damageComponents": {
+      "shell": 0
+    },
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "interval": 1,
+      "windup": 0,
+      "speed": 1,
+      "range": 1
+    }
+  },
+  "presentation": {
+    "layers": [],
+    "animations": {},
+    "textures": {}
+  }
+}

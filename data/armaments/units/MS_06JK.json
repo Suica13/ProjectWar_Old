@@ -1,0 +1,124 @@
+{
+  "unit": "MS_06JK",
+  "allowedWeapons": [
+    "ZN_HeatHawk_A@MS_06JK",
+    "ZN_120mmMG_AntiAir@MS_06JK",
+    "ZN_MS_06K_BigGun@MS_06JK",
+    "ZN_MS_06K_BigGun_L@MS_06JK"
+  ],
+  "handheldSlots": {
+    "0": "ZN_HeatHawk_A@MS_06JK",
+    "1": "ZN_120mmMG_AntiAir@MS_06JK",
+    "3": "ZN_MS_06K_BigGun@MS_06JK",
+    "4": "ZN_MS_06K_BigGun_L@MS_06JK"
+  },
+  "fixedSlots": {
+    "2": "none@MS_06JK",
+    "5": "ZN_MS_06JK_Gatling"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_0",
+      "name": "120mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "120mm机枪套件"
+        },
+        "en": {
+          "name": "120mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "120mmマシンガン装備"
+        }
+      }
+    },
+    {
+      "id": "kit_1",
+      "name": "双联装大枪套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "kit_0": 1,
+    "kit_1": 3
+  },
+  "kitMainSlots": {
+    "kit_0": [
+      0,
+      1,
+      5
+    ],
+    "kit_1": [
+      0,
+      3,
+      5
+    ]
+  },
+  "actions": [
+    "Common_Push_A@MS_06JK"
+  ],
+  "attributes": {
+    "name": "扎古半加农",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 50,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 30,
+      "melee": 5,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 10,
+        "flat": 100
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 10,
+        "flat": 50
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 15
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

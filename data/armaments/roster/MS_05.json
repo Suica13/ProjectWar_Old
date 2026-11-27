@@ -1,0 +1,1084 @@
+{
+  "unit": {
+    "schemaVersion": 2,
+    "id": "MS_05",
+    "code": "MS-05",
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_05/MS_05.ini",
+    "materials": {
+      "textures": {
+        "MS_05_Crotch_1.png": "textures/MS_05_Crotch_1.png",
+        "MS_05_Body_1.png": "textures/MS_05_Body_1.png",
+        "MS_05_ArmL_1.png": "textures/MS_05_ArmL_1.png",
+        "MS_05_ArmR_1.png": "textures/MS_05_ArmR_1.png",
+        "MS_05_ShoulderL_1.png": "textures/MS_05_ShoulderL_1.png",
+        "MS_05_ShoulderR_1.png": "textures/MS_05_ShoulderR_1.png",
+        "MS_05_Head_1.png": "textures/MS_05_Head_1.png",
+        "MS_05_Eye_1.png": "textures/MS_05_Eye_1.png",
+        "MS_05_FootL_1.png": "textures/MS_05_FootL_1.png",
+        "MS_05_LegL_1.png": "textures/MS_05_LegL_1.png",
+        "MS_05_FootR_1.png": "textures/MS_05_FootR_1.png",
+        "MS_05_LegR_1.png": "textures/MS_05_LegR_1.png",
+        "ZN_105mmMG.png": "textures/ZN_105mmMG.png",
+        "ZN_270mmBazookaEarly.png": "textures/ZN_270mmBazookaEarly.png",
+        "ZN_HeatHawk.png": "textures/ZN_HeatHawk.png",
+        "MS_05.png": "textures/MS_05.png",
+        "Boost_1.png": "textures/Boost_1.png",
+        "BoostReversing_1.png": "textures/BoostReversing_1.png"
+      },
+      "icon": "MS_05.png"
+    },
+    "skeleton": {
+      "Pelvis": {
+        "x": 0,
+        "y": 0
+      },
+      "Body": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftArm": {
+        "x": -9,
+        "y": 0
+      },
+      "RightArm": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftShoulder": {
+        "x": -9,
+        "y": 0
+      },
+      "RightShoulder": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "RightWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment12": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment13": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment15": {
+        "x": 0,
+        "y": 0
+      },
+      "Head": {
+        "x": 0,
+        "y": 0
+      },
+      "Eye": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftFoot": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "LeftLeg": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "RightFoot": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      },
+      "RightLeg": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      }
+    },
+    "layers": [
+      {
+        "name": "ZN_270mmBazookaEarly_NotUsing",
+        "texture": "ZN_270mmBazookaEarly.png",
+        "bone": "Pelvis",
+        "order": 0,
+        "scale": 0.85,
+        "scaleY": -1,
+        "rotation": 90,
+        "offset": {
+          "x": -0.5,
+          "y": -7.5
+        },
+        "visibleWhen": {
+          "kit": [
+            "kit_1"
+          ],
+          "weaponDisplayIndex": {
+            "not": 0
+          }
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      },
+      {
+        "name": "LeftFoot",
+        "texture": "MS_05_FootL_1.png",
+        "bone": "LeftFoot",
+        "order": 1,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "requiredParts": [
+          "leftLeg"
+        ],
+        "visibleWhen": {}
+      },
+      {
+        "name": "RightFoot",
+        "texture": "MS_05_FootR_1.png",
+        "bone": "RightFoot",
+        "order": 1,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "requiredParts": [
+          "rightLeg"
+        ],
+        "visibleWhen": {}
+      },
+      {
+        "name": "LeftLeg",
+        "texture": "MS_05_LegL_1.png",
+        "bone": "LeftLeg",
+        "order": 2,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "requiredParts": [
+          "leftLeg"
+        ],
+        "visibleWhen": {}
+      },
+      {
+        "name": "RightLeg",
+        "texture": "MS_05_LegR_1.png",
+        "bone": "RightLeg",
+        "order": 2,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "requiredParts": [
+          "rightLeg"
+        ],
+        "visibleWhen": {}
+      },
+      {
+        "name": "ZN_105mmMG_NotUsing",
+        "texture": "ZN_105mmMG.png",
+        "bone": "Pelvis",
+        "order": 3,
+        "scale": 0.9,
+        "rotation": -90,
+        "offset": {
+          "x": 1,
+          "y": -8.5
+        },
+        "visibleWhen": {
+          "kit": [
+            "kit_0"
+          ],
+          "weaponDisplayIndex": {
+            "not": 0
+          }
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      },
+      {
+        "name": "Crotch",
+        "texture": "MS_05_Crotch_1.png",
+        "bone": "Pelvis",
+        "order": 4,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {}
+      },
+      {
+        "name": "ArmL",
+        "texture": "MS_05_ArmL_1.png",
+        "bone": "LeftArm",
+        "order": 4,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "requiredParts": [
+          "leftArm"
+        ],
+        "visibleWhen": {}
+      },
+      {
+        "name": "ArmR",
+        "texture": "MS_05_ArmR_1.png",
+        "bone": "RightArm",
+        "order": 4,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "visibleWhen": {}
+      },
+      {
+        "name": "BoostReversing",
+        "texture": "BoostReversing_1.png",
+        "bone": "Body",
+        "order": 4,
+        "scale": 2,
+        "offset": {
+          "x": -2.5,
+          "y": -12
+        },
+        "scaleY": 1.5,
+        "rotation": 0,
+        "alpha": 0.75,
+        "frames": 3,
+        "frameFps": 12,
+        "frame": 0,
+        "visibleWhen": {
+          "sustainedThrust": true
+        },
+        "scaleX": 1,
+        "independentClock": true
+      },
+      {
+        "name": "Boost",
+        "texture": "Boost_1.png",
+        "bone": "Body",
+        "order": 4.1,
+        "scale": 2,
+        "offset": {
+          "x": -2.5,
+          "y": -7
+        },
+        "scaleY": 1.5,
+        "rotation": 0,
+        "alpha": 0.75,
+        "frames": 3,
+        "frameFps": 12,
+        "frame": 0,
+        "visibleWhen": {
+          "thrustActive": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "ZN_270mmBazookaEarly",
+        "texture": "ZN_270mmBazookaEarly.png",
+        "bone": "RightArm",
+        "order": 4.5,
+        "scale": 0.9,
+        "rotation": 0,
+        "offset": {
+          "x": 2,
+          "y": 12
+        },
+        "visibleWhen": {
+          "kit": [
+            "kit_1"
+          ],
+          "weaponDisplayIndex": 0
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      },
+      {
+        "name": "Body",
+        "texture": "MS_05_Body_1.png",
+        "bone": "Body",
+        "order": 5,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {}
+      },
+      {
+        "name": "ZN_105mmMG",
+        "texture": "ZN_105mmMG.png",
+        "bone": "RightArm",
+        "order": 5.5,
+        "scale": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 2,
+          "y": 15
+        },
+        "visibleWhen": {
+          "kit": [
+            "kit_0"
+          ],
+          "weaponDisplayIndex": 0
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      },
+      {
+        "name": "ZN_HeatHawk_A",
+        "texture": "ZN_HeatHawk.png",
+        "bone": "RightArm",
+        "order": 5.5,
+        "scale": 0.85,
+        "scaleX": -1,
+        "rotation": 0,
+        "offset": {
+          "x": 3,
+          "y": 19
+        },
+        "visibleWhen": {
+          "kit": [
+            "kit_0",
+            "kit_1"
+          ],
+          "weaponDisplayIndex": 1
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      },
+      {
+        "name": "ZN_HeatHawk_A_Step2",
+        "texture": "ZN_HeatHawk.png",
+        "bone": "RightArm",
+        "order": 5.5,
+        "scale": 0.85,
+        "scaleX": 1,
+        "rotation": 25,
+        "offset": {
+          "x": 12,
+          "y": 18
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "visibleWhen": {
+          "kit": [
+            "kit_0",
+            "kit_1"
+          ],
+          "weaponDisplayIndex": 11
+        }
+      },
+      {
+        "name": "ShoulderL",
+        "texture": "MS_05_ShoulderL_1.png",
+        "bone": "LeftShoulder",
+        "order": 6,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "requiredParts": [
+          "leftArm"
+        ],
+        "visibleWhen": {}
+      },
+      {
+        "name": "ShoulderR",
+        "texture": "MS_05_ShoulderR_1.png",
+        "bone": "RightShoulder",
+        "order": 6,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "visibleWhen": {}
+      },
+      {
+        "name": "Head",
+        "texture": "MS_05_Head_1.png",
+        "bone": "Head",
+        "order": 7,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {
+          "visorClosed": false
+        },
+        "requiredParts": [
+          "head"
+        ]
+      },
+      {
+        "name": "Head_Close",
+        "texture": "MS_05_Head_1.png",
+        "bone": "Head",
+        "order": 7,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {
+          "visorClosed": true
+        },
+        "requiredParts": [
+          "head"
+        ]
+      },
+      {
+        "name": "Eye",
+        "texture": "MS_05_Eye_1.png",
+        "bone": "Eye",
+        "order": 7.5,
+        "scale": 1.5,
+        "offset": {
+          "x": 0,
+          "y": 2.5
+        },
+        "visibleWhen": {
+          "visorClosed": false
+        },
+        "requiredParts": [
+          "head"
+        ]
+      }
+    ],
+    "animations": {
+      "EnterPilot": "../../animations/EnterPilot__AMX_002.json",
+      "QuitPilot": "../../animations/QuitPilot.json",
+      "NoPilotIdle": "../../animations/NoPilotIdle.json",
+      "Common_Idle": "../../animations/Common_Idle__EMS_10.json",
+      "Common_Dodge_L": "../../animations/Common_Dodge_L.json",
+      "Common_Dodge_R": "../../animations/Common_Dodge_R.json",
+      "OnMoving": "../../animations/OnMoving.json",
+      "OnMovingReversing": "../../animations/OnMovingReversing.json",
+      "OnMovingWalk": "../../animations/OnMovingWalk.json",
+      "Guard": "../../animations/Guard__AMX_002.json",
+      "Common_Dead": "../../animations/Common_Dead__AMX_002.json",
+      "Common_Stun": "../../animations/Common_Stun__AMX_002.json",
+      "Common_Daze": "../../animations/Common_Daze__AMX_002.json",
+      "Common_Stagger": "../../animations/Common_Stagger__AMX_002.json",
+      "Common_Push_A": "../../animations/Common_Push_A__ApsarasII.json",
+      "Common_Shoot_A": "../../animations/Common_Shoot_A__AMX_002.json",
+      "Common_Shoot_A_FA": "../../animations/Common_Shoot_A_FA__AMX_002.json",
+      "Common_Melee_A": "../../animations/Common_Melee_A__FA_78_1.json",
+      "ImportedIdle": "../../animations/ImportedIdle.json"
+    },
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "move": 5,
+      "mobility": 100,
+      "cost": 250,
+      "counterLimit": 1,
+      "accuracy": 100,
+      "partStructuralStrength": 100,
+      "partsBreakable": true,
+      "movementType": "ground",
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0,
+        "mountain": 100,
+        "forest": 75,
+        "snow": 75,
+        "desert": 75,
+        "rubble": 75
+      },
+      "ship": false,
+      "actionPoints": 10,
+      "sensors": {
+        "sight": 7,
+        "radar": 9,
+        "antiDetection": 0,
+        "revealOnDetection": false,
+        "antiDetect": false,
+        "stealth": false,
+        "stealthAqua": false,
+        "antiDetectAqua": false
+      },
+      "speed": 70
+    },
+    "attackBonuses": {
+      "melee": 0,
+      "shooting": 5,
+      "beam": 0,
+      "shell": 0
+    },
+    "defenses": {
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 5,
+        "flat": 25
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 5,
+        "flat": 0
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "blockChance": 0,
+      "coverage": 0,
+      "defenses": {
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      },
+      "requiredParts": []
+    },
+    "sourceStats": {
+      "enBeforeReduction": 450,
+      "enCapacityMultiplier": 1,
+      "hp": 10000,
+      "walkSpeed": 0.55,
+      "boostSpeed": 1,
+      "turnSpeed": 1.35,
+      "reaction": 100,
+      "shooting": 105,
+      "melee": 100,
+      "nativeTags": [
+        "MS_05",
+        "Unit",
+        "MS",
+        "ZEON",
+        "0079",
+        "UC"
+      ],
+      "nativeSkills": [],
+      "accuracy": 100,
+      "partStructuralStrength": 100,
+      "balanceStatus": "native-level",
+      "unitLevel": 300,
+      "tacticalMoveBeforeBonus": 4,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 50,
+        "air": 10,
+        "mountain": 100,
+        "atmosphere": 0
+      },
+      "sensors": {
+        "sight": 18,
+        "radar": 324,
+        "antiDetection": 0
+      },
+      "v17BaseHp": 10000,
+      "technologyEra": "0079T1",
+      "actionTurnSpeed": 1.35,
+      "mobilityMoveTarget": 5
+    },
+    "presentation": {
+      "shield": false,
+      "mapScale": 1,
+      "battleScale": 1,
+      "idle": "Common_Idle",
+      "move": "OnMoving",
+      "stagger": "Common_Stagger",
+      "dodge": "Common_Dodge_L",
+      "deathEffect": "Explosion_Ground_1",
+      "walk": "OnMovingWalk",
+      "movement": "boost",
+      "moveSoundKey": "moveSound"
+    },
+    "name": "旧扎古",
+    "faction": "ZEON",
+    "tags": [
+      "ZEON",
+      "0079T1"
+    ],
+    "localization": {
+      "zh": {
+        "name": "旧扎古",
+        "description": "旧式的扎古,仍然具有一定战斗力"
+      },
+      "en": {
+        "name": "Old Zaku",
+        "description": "Old model Zaku, still possesses some combat capability"
+      },
+      "ja": {}
+    },
+    "weapons": {
+      "Common_Push_A": {
+        "ref": "Common_Push_A__lv1",
+        "overrides": {
+          "attack": {
+            "steps": [
+              {
+                "animation": "Common_Push_A",
+                "delay": 0
+              },
+              {
+                "shots": 1,
+                "muzzleIndex": 0,
+                "partBreakModifier": 0.75,
+                "requiredParts": [],
+                "swingEffects": [
+                  "Cqb_Fire_2_Kick_White_R"
+                ],
+                "delay": 0.45
+              },
+              {
+                "delay": 1
+              }
+            ],
+            "startAnimation": "Common_Push_A"
+          },
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Cqb/Common_Push_A.gw",
+            "barrelX": 0,
+            "barrelY": 0,
+            "cooldownSeconds": 3,
+            "barrels": [
+              {
+                "id": "Common_Push_A",
+                "x": 0,
+                "y": 0
+              }
+            ]
+          },
+          "muzzle": {
+            "bone": "Body",
+            "offset": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        },
+        "remove": [
+          "swingEffects"
+        ]
+      },
+      "ZN_105mmMG": {
+        "ref": "ZN_105mmMG__lv1",
+        "overrides": {
+          "requiredParts": [
+            "rightArm"
+          ],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Shell/ZN_105mmMG.gw",
+            "barrels": [
+              {
+                "id": "ZN_105mmMG",
+                "x": 11,
+                "y": 30
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "layer": "ZN_105mmMG",
+                "point": {
+                  "x": 9.18485099360515e-16,
+                  "y": -15
+                }
+              }
+            ]
+          }
+        }
+      },
+      "ZN_270mmBazookaEarly": {
+        "ref": "ZN_270mmBazookaEarly__lv1",
+        "overrides": {
+          "requiredParts": [
+            "rightArm"
+          ],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Shell/ZN_270mmBazookaEarly.gw",
+            "barrels": [
+              {
+                "id": "ZN_270mmBazookaEarly",
+                "x": 11,
+                "y": 27
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "layer": "ZN_270mmBazookaEarly",
+                "point": {
+                  "x": 1.0205389992894611e-15,
+                  "y": -16.666666666666668
+                }
+              }
+            ]
+          }
+        }
+      },
+      "ZN_HeatHawk_A": {
+        "ref": "ZN_HeatHawk_A__lv1",
+        "overrides": {
+          "attack": {
+            "steps": [
+              {
+                "animation": "Common_Melee_A",
+                "delay": 0
+              },
+              {
+                "weaponDisplayIndex": 1,
+                "delay": 0
+              },
+              {
+                "weaponDisplayIndex": 11,
+                "delay": 0
+              },
+              {
+                "shots": 1,
+                "muzzleIndex": 0,
+                "partBreakModifier": 1.25,
+                "requiredParts": [],
+                "swingEffects": [
+                  "Cqb_Fire_1_Yellow_R"
+                ],
+                "delay": 0.6
+              },
+              {
+                "weaponDisplayIndex": 1,
+                "delay": 1.4
+              }
+            ],
+            "startAnimation": "Common_Melee_A"
+          },
+          "requiredParts": [
+            "rightArm"
+          ],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Cqb/ZN_HeatHawk_A.gw",
+            "barrels": [
+              {
+                "id": "ZN_HeatHawk_A",
+                "x": 0,
+                "y": 0
+              }
+            ]
+          },
+          "muzzle": {
+            "bone": "Body",
+            "offset": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        },
+        "remove": [
+          "swingEffects"
+        ]
+      }
+    },
+    "mechanics": [
+      {
+        "id": "movement",
+        "name": "地面移动",
+        "status": "implemented"
+      }
+    ],
+    "weaponKits": [
+      {
+        "id": "kit_0",
+        "name": "105mm机枪套件",
+        "cost": 0,
+        "weapons": [
+          "ZN_105mmMG",
+          "ZN_HeatHawk_A",
+          "Common_Push_A"
+        ],
+        "localization": {
+          "zh": {
+            "name": "105mm机枪套件"
+          },
+          "en": {
+            "name": "105mm Machine Gun Kit"
+          },
+          "ja": {
+            "name": "105mmマシンガン装備"
+          }
+        }
+      },
+      {
+        "id": "kit_1",
+        "name": "270mm火箭筒套件",
+        "cost": 0,
+        "weapons": [
+          "ZN_270mmBazookaEarly",
+          "ZN_HeatHawk_A",
+          "Common_Push_A"
+        ]
+      }
+    ],
+    "description": "旧式的扎古,仍然具有一定战斗力",
+    "costBalance": {
+      "nativeLevel": 300,
+      "levelMultiplier": 0.25,
+      "published": 75
+    },
+    "nativeLayoutRevision": 1,
+    "deferredWeapons": [],
+    "skills": [],
+    "nativeCombatRevision": 1,
+    "unitTags": [
+      "MS"
+    ],
+    "transport": {
+      "slotCost": 2,
+      "loadTags": [
+        "CanLoadInto",
+        "CanUseSFS"
+      ]
+    },
+    "hangars": [],
+    "refits": [],
+    "pilotForms": [],
+    "production": {
+      "enabled": true,
+      "refitFrom": []
+    },
+    "boostCapacity": 115,
+    "mobility": {
+      "moveSpeed": 7.5,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 0.9,
+      "moveBackSpeedModifier": 0.8,
+      "moveRotateSpeed": 110,
+      "boostSpeed": 15,
+      "boostRotateSpeed": 80,
+      "boostStartForceSpeed": 20,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 0.85,
+      "boostBackSpeedModifier": 0.7,
+      "worldScale": 26,
+      "shield": {},
+      "source": "Assets/Features/Battle/Prefabs/BattleObject/Unit/Mech/RGM_79/Unit_RGM_79.prefab"
+    },
+    "duel": {
+      "isSky": 0,
+      "groundHeight": 1,
+      "skyHeight": 10,
+      "altitudeAscendSpeed": 10,
+      "altitudeDescendSpeed": 10,
+      "unitSize": 0.25,
+      "visionRange": 75,
+      "lockRange": 75,
+      "radarRange": 100,
+      "maxHealth": 4500,
+      "structuralStrength": 100,
+      "headBreakable": 1,
+      "backpackBreakable": 1,
+      "armLBreakable": 1,
+      "armRBreakable": 1,
+      "legLBreakable": 1,
+      "legRBreakable": 1,
+      "showHeadSpriteAfterBroken": 0,
+      "showBackpackSpriteAfterBroken": 0,
+      "showArmLSpriteAfterBroken": 0,
+      "showArmRSpriteAfterBroken": 0,
+      "showLegLSpriteAfterBroken": 0,
+      "showLegRSpriteAfterBroken": 0,
+      "moveSpeed": 7.5,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 0.9,
+      "moveBackSpeedModifier": 0.8,
+      "moveRotateSpeed": 110,
+      "brakeSpeed": 4,
+      "boostSpeed": 15,
+      "boostRotateSpeed": 80,
+      "boostStartForceSpeed": 20,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 0.85,
+      "boostBackSpeedModifier": 0.7,
+      "boostUseCD": 1,
+      "boostFuelMax": 100,
+      "boostFuelStartUse": 20,
+      "boostFuelUsePerSecond": 10,
+      "boostRecoverSpeed": 20,
+      "boostOverHeatRecoverSpeed": 30,
+      "boostBlocked": 0,
+      "beamAtkPower": 105,
+      "shellAtkPower": 105,
+      "shootAtkPower": 105,
+      "cqbAtkPower": 105,
+      "beamDefPower": 10,
+      "beamDefPowerFixed": 60,
+      "shellDefPower": 10,
+      "shellDefPowerFixed": 60,
+      "cqbDefPowerFixed": 60,
+      "shootDefPower": 10,
+      "cqbDefPower": 10,
+      "defenseBlocked": 0,
+      "defenseModeShootFinalDefPower": 25,
+      "defenseModeCqbFinalDefPower": 25,
+      "defenseModeDpFinalDefPower": 25,
+      "dpDefPower": 10,
+      "dpDefPowerFixed": 10,
+      "dpMax": 1000,
+      "dazeThresholdRate": 0.75,
+      "staggerThresholdRate": 1,
+      "dpRecoverySpeed": 500,
+      "dpRecoveryDelay": 3,
+      "staggerRecoveryProtectionDuration": 3,
+      "dazeDuration": 1,
+      "staggerDuration": 2,
+      "worldScale": 26,
+      "source": "Assets/Features/Battle/Prefabs/BattleObject/Unit/Mech/RGM_79/Unit_RGM_79.prefab",
+      "shield": {
+        "m_ObjectHideFlags": 0,
+        "serializedVersion": 2,
+        "m_Layer": 6,
+        "m_NavMeshLayer": 0,
+        "m_StaticEditorFlags": 0,
+        "m_IsActive": 1,
+        "m_ConstrainProportionsScale": 0,
+        "m_Enabled": 1,
+        "m_EditorHideFlags": 0,
+        "shieldHealth": 1000,
+        "currentHealth": 0,
+        "shieldCoverage": 75,
+        "shieldBeamDefPower": 10,
+        "shieldBeamDefPowerFixed": 25,
+        "shieldShellDefPower": 25,
+        "shieldShellDefPowerFixed": 50,
+        "shieldCQBDefPowerFixed": 25,
+        "shieldShootDefPower": 10,
+        "shieldCQBDefPower": 10,
+        "shieldDpDefPower": 50,
+        "shieldDpDefPowerFixed": 50,
+        "shieldMoveSpeedPerBuff": 1,
+        "shieldMoveSpeedFixedBuff": -0.1,
+        "shieldBoostSpeedPerBuff": 1,
+        "shieldBoostSpeedFixedBuff": -0.2,
+        "shieldMoveRotatePerBuff": 1,
+        "shieldMoveRotateFixedBuff": -0.1,
+        "shieldBoostRotatePerBuff": 1,
+        "shieldBoostRotateFixedBuff": -0.2,
+        "shieldMoveBrakeSpeed": 1,
+        "shieldMoveBrakeFixedBuff": -0.5,
+        "shieldBoostBrakeSpeed": 1,
+        "shieldBoostBrakeFixedBuff": -1,
+        "m_CastShadows": 0,
+        "m_ReceiveShadows": 0,
+        "m_DynamicOccludee": 1,
+        "m_StaticShadowCaster": 0,
+        "m_MotionVectors": 1,
+        "m_LightProbeUsage": 1,
+        "m_ReflectionProbeUsage": 1,
+        "m_RayTracingMode": 0,
+        "m_RayTraceProcedural": 0,
+        "m_RayTracingAccelStructBuildFlagsOverride": 0,
+        "m_RayTracingAccelStructBuildFlags": 1,
+        "m_SmallMeshCulling": 1,
+        "m_ForceMeshLod": -1,
+        "m_MeshLodSelectionBias": 0,
+        "m_RenderingLayerMask": 1,
+        "m_RendererPriority": 0,
+        "m_ScaleInLightmap": 1,
+        "m_ReceiveGI": 1,
+        "m_PreserveUVs": 0,
+        "m_IgnoreNormalsForChartDetection": 0,
+        "m_ImportantGI": 0,
+        "m_StitchLightmapSeams": 1,
+        "m_SelectedEditorRenderState": 0,
+        "m_MinimumChartSize": 4,
+        "m_AutoUVMaxDistance": 0.5,
+        "m_AutoUVMaxAngle": 89,
+        "m_GlobalIlluminationMeshLod": 0,
+        "m_SortingLayerID": -743835169,
+        "m_SortingLayer": 5,
+        "m_SortingOrder": 65,
+        "m_MaskInteraction": 0,
+        "m_FlipX": 0,
+        "m_FlipY": 0,
+        "m_DrawMode": 0,
+        "m_AdaptiveModeThreshold": 0.5,
+        "m_SpriteTileMode": 0,
+        "m_WasSpriteAssigned": 1,
+        "m_SpriteSortPoint": 0
+      }
+    },
+    "combatRole": "general",
+    "balanceSource": "ProjectGreed",
+    "balanceStatus": "placeholder",
+    "rig": {
+      "version": 1,
+      "space": "legacy-model",
+      "animationSpace": "legacy-model"
+    }
+  },
+  "animations": {},
+  "weapons": [],
+  "skills": [],
+  "kitSlots": {
+    "kit_0": 1,
+    "kit_1": 3
+  },
+  "kitMainSlots": {
+    "kit_0": [
+      0,
+      1
+    ],
+    "kit_1": [
+      0,
+      3
+    ]
+  },
+  "kitMelee": {}
+}

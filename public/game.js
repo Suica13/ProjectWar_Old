@@ -1,4 +1,5 @@
-import { ENTRY_STYLES, presentEntry } from "./entry-animation.js";
+import {drawDeathTransition} from "./death-transition.js";
+import { ENTRY_STYLES, LANDING_SETTLE, presentEntry } from "./entry-animation.js";
 import { weaponEnergyBlocked } from "./catalog.js";
 import { ROOM_CAPACITY, TEAM_CAPACITY } from "./room-limits.js";
 import { restoreState, restoreFlightState } from "./state-stream.js";
@@ -49,6 +50,7 @@ const $ = (id) => document.getElementById(id),
   canvas = $("game"),
   displayContext = canvas.getContext("2d",{alpha:false,willReadFrequently:softwareRenderer}),
   view = $("viewport");
+const deathCanvas=document.createElement('canvas');deathCanvas.width=1920;deathCanvas.height=1080;deathCanvas.className='death-transition';deathCanvas.hidden=true;view.append(deathCanvas);const deathContext=deathCanvas.getContext('2d');
 let ctx = displayContext, rasterCanvas, rasterTried = false, rasterBaseline = 0;
 let sampleStart = 0, sampleFrames = 0, slowFrames = 0;
 const W = 1920,
@@ -59,6 +61,13 @@ let mapCanvas;
 let cameraZoom = 0.5;
 const cameraPan = { x: 0, y: 0 };
 const pointerAim = { x: 960, y: 380 };
+let mousePointer=null;
+function syncMousePointer(){
+  if(!mousePointer)return;
+  const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;
+  pointerAim.x=Math.max(0,Math.min(W,(mousePointer.x-rect.left)*W/rect.width));
+  pointerAim.y=Math.max(0,Math.min(H,(mousePointer.y-rect.top)*H/rect.height));
+}
 const spectator = new Spectator();
 let cameraAnchor = null;
 const cursor = { x: 960, y: 380 };
@@ -215,13 +224,17 @@ entryLabel.textContent="\u5165\u573a\u6f14\u51fa";entrySelect.id="entryStyle";
 for(const [key,value] of Object.entries(ENTRY_STYLES)){const option=document.createElement("option");option.value=key;option.textContent=value.name;entrySelect.append(option);}
 entrySelect.value=settings.entryStyle;entrySelect.onchange=()=>{settings.entryStyle=entrySelect.value;saveSettings();};entryRow.append(entryLabel,entrySelect);$("audioSettings").after(entryRow);
 music.volume = volume("music");
+const particleRow=document.createElement('label'),particleLabel=document.createElement('span'),particleSwitch=document.createElement('input');
+particleLabel.textContent='\u7c92\u5b50\u7279\u6548';particleSwitch.type='checkbox';particleSwitch.id='particleEffects';particleSwitch.checked=settings.particles;
+particleSwitch.onchange=()=>{settings.particles=particleSwitch.checked;saveSettings();if(!settings.particles)effects?.particles.clear();};
+particleRow.append(particleLabel,particleSwitch);$('dynamicShadows').closest('label').after(particleRow);
 $("dynamicShadows").checked = settings.shadows;
 $("dynamicShadows").onchange = (e) => {
   settings.shadows = e.target.checked;
   saveSettings();
 };
 const blocked = () =>
-  state?.actors.find(a=>a.id===id)?.entryActive ||
+  (localWorld ? state?.actors.find(a=>a.id===id)?.entryActive : localMotion?.settleEntry(id,performance.now(),timeline.presentationTime(performance.now()))?.entryActive) ||
   (state?.match.phase && state.match.phase!=="active") ||
   reconnecting ||
   !started ||
@@ -238,6 +251,7 @@ const touchControls = new TouchControls({
   blocked,
   onChange: () => send(),
   onAim: (angle) => {
+    mousePointer=null;
     aim = angle;
     pointerAim.x = anchor.x + 300 * Math.cos(aim);
     pointerAim.y = anchor.y + 300 * Math.sin(aim);
@@ -303,6 +317,7 @@ function resetBattlePresentation() {
   }
   $("notice").textContent = "";
   $("death").hidden = true;
+  deathCanvas.hidden=true;deathContext.clearRect(0,0,1920,1080);effects?.clearMotion();
   effects?.events.clear(); effects?.smoke.clear(); effects?.seen.clear();
   projectileTrails?.clear(); audio.silence();
   sortieUI?.close();
@@ -734,19 +749,11 @@ canvas.addEventListener("contextmenu", (e) => e.preventDefault());
 addEventListener(
   "pointermove",
   (e) => {
-    if (e.pointerType !== "mouse" || blocked()) return;
-    const rect = canvas.getBoundingClientRect();
-    if (
-      e.clientX < rect.left ||
-      e.clientX > rect.right ||
-      e.clientY < rect.top ||
-      e.clientY > rect.bottom
-    )
-      return;
-    pointerAim.x = (e.clientX - rect.left) / scale;
-    pointerAim.y = (e.clientY - rect.top) / scale;
-    if (Math.hypot(cursor.x - anchor.x, cursor.y - anchor.y) > 5)
-      aim = Math.atan2(cursor.y - anchor.y + cameraPan.y * cameraZoom, cursor.x - anchor.x + cameraPan.x * cameraZoom);
+    if(e.pointerType!=='mouse')return;
+    mousePointer={x:e.clientX,y:e.clientY};syncMousePointer();
+    if(blocked())return;
+    if(Math.hypot(pointerAim.x-anchor.x,pointerAim.y-anchor.y)>5)
+      aim=Math.atan2(pointerAim.y-anchor.y+cameraPan.y*cameraZoom,pointerAim.x-anchor.x+cameraPan.x*cameraZoom);
   },
   { capture: true },
 );
@@ -1025,6 +1032,7 @@ function drawWorld(me, actors, time) {
 
   }
   for(const p of mapMarkers(data.battleMap,state.points))drawMapMarker(ctx,p.x,p.y,30,p.base,p.number,p.owner==null?"#bbb":p.owner===me.team?"#65cfff":"#ff707b");
+  effects.drawGround(ctx,actors,time,visible);
   for (const a of actors) {
     const viewportPoint = screen(a, me);
     if (viewportPoint.x < -220 || viewportPoint.x > W + 220 || viewportPoint.y < -220 || viewportPoint.y > H + 220) continue;
@@ -1322,8 +1330,9 @@ function frame(now) {
     if(!state.match.ended)for(let i=0;i<actors.length;i++)actors[i]=presentEntry(actors[i],sceneTime);
     const me = actors.find(a => a.id === id);
     visualTime = state.match.ended ? state.time : localWorld ? state.time + localAccumulator : Math.max(visualTime, sampled.time + timeline.delay);
-    for (const a of actors) if(!a.entryActive&&(a.entryLandedAt==null||sceneTime-a.entryLandedAt>=.12)&&(a.id!==id||localWorld||!localMotion?.world)) a.renderTime = state.match.ended || localWorld || a.id===id ? visualTime : sampled.time;
+    for (const a of actors) if(!a.entryActive&&(a.entryLandedAt==null||sceneTime-a.entryLandedAt>=LANDING_SETTLE)&&(a.id!==id||localWorld||!localMotion?.world)) a.renderTime = state.match.ended || localWorld || a.id===id ? visualTime : sampled.time;
     if (me) {
+      syncMousePointer();
       if (lastEffectsState !== state) {
         effects.ingest(state.events.filter(e=>!e.clientEventId||e.actor!==id), visualTime, me, started && !document.hidden);
         lastEffectsState = state;
@@ -1370,6 +1379,8 @@ function frame(now) {
       );
       if (now >= hudAt) { updateHud(me); lastHudState = state; hudAt = now + 50; }
       sortieUI.present(state,sceneTime);
+      const deathFrame=!state.match.ended?drawDeathTransition(deathContext,data,effectImages,me,visualTime,W,H):null;
+      deathCanvas.hidden=!deathFrame||deathFrame.finished;
     }
   }
   if ($("inspector").open && images) {
@@ -1532,7 +1543,9 @@ try {
   $("launch").disabled = false;
   $("launch").textContent = "连接服务器";
   requestAnimationFrame(frame);
+  requestAnimationFrame(() => document.documentElement.removeAttribute("data-boot"));
 } catch (e) {
+  window.reportBootFailure?.(e.message);
   $("launch").textContent = "加载失败，请刷新";
   $("notice").textContent = e.message;
   console.error(e);

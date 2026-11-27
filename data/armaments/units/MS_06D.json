@@ -1,0 +1,127 @@
+{
+  "unit": "MS_06D",
+  "allowedWeapons": [
+    "ZN_HeatHawk_A@MS_06D",
+    "ZN_120mmMGShortVer",
+    "ZN_MS_06K_BigGun@MS_06D",
+    "ZN_MS_06K_BigGun_L"
+  ],
+  "handheldSlots": {
+    "0": "ZN_HeatHawk_A@MS_06D",
+    "1": "ZN_120mmMGShortVer",
+    "3": "ZN_MS_06K_BigGun@MS_06D",
+    "4": "ZN_MS_06K_BigGun_L"
+  },
+  "fixedSlots": {
+    "2": "none@MS_06D",
+    "5": "ZN_MS_06D_HandMS",
+    "6": "Common_DoubleVulcan_MS@MS_06D"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_0",
+      "name": "120mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "120mm机枪套件"
+        },
+        "en": {
+          "name": "120mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "120mmマシンガン装備"
+        }
+      }
+    },
+    {
+      "id": "kit_1",
+      "name": "双联装大枪套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "kit_0": 1,
+    "kit_1": 3
+  },
+  "kitMainSlots": {
+    "kit_0": [
+      0,
+      1,
+      5,
+      6
+    ],
+    "kit_1": [
+      0,
+      3,
+      5,
+      6
+    ]
+  },
+  "actions": [
+    "Common_Push_A@MS_06D"
+  ],
+  "attributes": {
+    "name": "扎古沙漠型",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 50,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 25,
+      "melee": 5,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 10,
+        "flat": 50
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 5
+      },
+      "dp": {
+        "percent": 5,
+        "flat": 10
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

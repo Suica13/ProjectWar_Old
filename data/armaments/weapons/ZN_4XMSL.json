@@ -1,0 +1,699 @@
+{
+  "id": "ZN_4XMSL",
+  "name": "4X导弹货柜",
+  "sourceUnit": "MS_06G",
+  "mountType": "handheld",
+  "weapon": {
+    "id": "ZN_4XMSL",
+    "name": "4X导弹货柜",
+    "type": "shell",
+    "min": 3,
+    "max": 4,
+    "en": 10,
+    "sourceName": "ZN_4XMSL",
+    "slot": "primary",
+    "clip": "Common_Shoot_A",
+    "damagePerShot": 1500,
+    "damageComponents": {
+      "shell": 1500
+    },
+    "hitsPerShot": 1,
+    "attack": {
+      "steps": [
+        {
+          "weaponDisplayIndex": 0,
+          "delay": 0
+        },
+        {
+          "animation": "Common_Shoot_A",
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.35
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.5
+        },
+        {
+          "delay": 0.3
+        }
+      ],
+      "startAnimation": null
+    },
+    "partBreakModifier": 1,
+    "changeHeldWeapon": true,
+    "projectile": {
+      "texture": "../../projectiles/Missile_4.png",
+      "scale": 0.5,
+      "speed": 30,
+      "forwardOffset": -5,
+      "rotation": 0,
+      "trail": {
+        "kind": "smoke",
+        "texture": "effects/trails/RocketTrailLine_1.png",
+        "color": "#dddddd",
+        "lifetime": 0.34,
+        "alpha": 0.35,
+        "width": 15.2,
+        "glow": 0
+      },
+      "homingTurnRate": 2.8
+    },
+    "hitEffect": "Explosion_Hit_1",
+    "sound": {
+      "file": "../../sounds/Missile_1.ogg",
+      "volume": 0.4
+    },
+    "targetModifiers": {
+      "air": 0.75,
+      "water": 0.75,
+      "ground": 1,
+      "space": 1
+    },
+    "muzzleEffects": [
+      "BZ_Fire_1"
+    ],
+    "category": "missile",
+    "nativePayload": {
+      "ShellDamage": 5500,
+      "DpDamage": 300,
+      "PartBreakModifier": 1,
+      "CockpitBreakModifier": 1,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiAqua": 0.75,
+      "AntiAir": 0.75,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "AntiSizeLargeDamage": 1.5,
+      "AntiSizeSmallDamage": 0.75,
+      "AntiBuilding": 1,
+      "HeightChangeSpeed": 2,
+      "HeightHitRange": 20,
+      "ProjectileSpeed": 30,
+      "ProjectileSpread": 0,
+      "ProjectileExplosionRange": 30,
+      "ProjectileLife": 50,
+      "ProjectileBlastRange": 60,
+      "ProjectileBlastDamageModifier": 0.2,
+      "ProjectileBlastDpModifier": 1
+    },
+    "antiSize": {
+      "small": {
+        "damage": 0.75
+      },
+      "large": {
+        "damage": 1.5
+      }
+    },
+    "nativeTiming": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_4XMSL.gw",
+      "barrel": "ZN_4XMSL",
+      "entry": "hiddenAction_ZN_4XMSL_Fire",
+      "cooldown": 12,
+      "duration": 1.15,
+      "firstShot": 0.35,
+      "lastShot": 0.85,
+      "firingEvents": 2,
+      "projectiles": 2,
+      "declaredEnergy": 120,
+      "energyMode": "perVolley",
+      "energyPerEmission": 0,
+      "energy": 120,
+      "actions": [
+        "hiddenAction_ZN_4XMSL_Fire",
+        "hiddenAction_SetAttackingOn",
+        "hiddenAction_SendEnemyTryAttack_Shoot",
+        "hiddenAction_ZN_4XMSL_SetWeaponIndex",
+        "hiddenAction_ZN_4XMSL_B2_Step_1",
+        "hiddenAction_ZN_4XMSL_Fire_Step_1",
+        "hiddenAction_ZN_4XMSL_Fire_Step_2",
+        "hiddenAction_ZN_4XMSL_Fire_Step_3",
+        "hiddenAction_ZN_4XMSL_Fire_Step_Final",
+        "hiddenAction_SetAttackingOff"
+      ]
+    },
+    "displayIndex": 0,
+    "level": 1,
+    "levelSource": "Units/BattleUnits/Weapon/Shell/ZN_4XMSL.gw",
+    "localization": {
+      "zh": {
+        "name": "4X导弹货柜"
+      },
+      "en": {
+        "name": "4X Missile Container"
+      },
+      "ja": {
+        "name": "4連装ミサイルコンテナ"
+      }
+    },
+    "source": {
+      "file": "Units/BattleUnits/Weapon/Shell/ZN_4XMSL.gw",
+      "barrels": [
+        {
+          "id": "ZN_4XMSL",
+          "x": 11,
+          "y": 22
+        }
+      ]
+    },
+    "muzzle": {
+      "mounts": [
+        {
+          "layer": "ZN_4XMSL",
+          "point": {
+            "x": 1.0885749325754251e-15,
+            "y": -17.77777777777778
+          }
+        }
+      ]
+    },
+    "role": "guided_missile",
+    "requiredParts": [
+      "rightArm"
+    ],
+    "tuning": {
+      "magazine": 3,
+      "reload": 2,
+      "interval": 1,
+      "windup": 0,
+      "speed": 1200,
+      "range": 1500,
+      "switchTime": 0.5
+    },
+    "volley": {
+      "count": 3,
+      "interval": 0.12
+    },
+    "energyMode": "magazine",
+    "energyCost": 0,
+    "reloadEnergy": 30,
+    "infiniteAmmo": false,
+    "lockSeconds": 2,
+    "icon": "ui/weapon-icons/Missile_1.png",
+    "balanceStatus": "placeholder"
+  },
+  "presentation": {
+    "layers": [
+      {
+        "name": "ZN_4XMSL",
+        "texture": "ZN_4XMSL.png",
+        "bone": "RightArm",
+        "order": 6.5,
+        "scale": 0.9,
+        "rotation": 0,
+        "offset": {
+          "x": 2,
+          "y": 6
+        },
+        "visibleWhen": {
+          "kit": [
+            "kit_2"
+          ],
+          "weaponDisplayIndex": 0
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      }
+    ],
+    "animations": {
+      "Common_Shoot_A": {
+        "duration": 2,
+        "curves": {
+          "Head": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Eye": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Pelvis": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Body": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -30
+              ],
+              [
+                2,
+                -30
+              ]
+            ]
+          },
+          "LeftArm": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -4.5
+              ],
+              [
+                2,
+                -4.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -30
+              ],
+              [
+                2,
+                -30
+              ]
+            ]
+          },
+          "RightArm": {
+            "x": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                0.2,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "y": [
+              [
+                0,
+                2
+              ],
+              [
+                0.2,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                0.2,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "LeftShoulder": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -4.5
+              ],
+              [
+                2,
+                -4.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -30
+              ],
+              [
+                2,
+                -30
+              ]
+            ]
+          },
+          "RightShoulder": {
+            "x": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "y": [
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -5
+              ],
+              [
+                2,
+                -5
+              ]
+            ]
+          },
+          "LeftWeapon": {
+            "x": [
+              [
+                0,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -1.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -30
+              ]
+            ]
+          },
+          "RightWeapon": {
+            "x": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                0.2,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "y": [
+              [
+                0,
+                2
+              ],
+              [
+                0.2,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                0.2,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Attachment12": {
+            "x": [
+              [
+                0,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -1.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -30
+              ]
+            ]
+          },
+          "LeftFoot": {
+            "x": [
+              [
+                0,
+                -1
+              ],
+              [
+                2,
+                -1
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -3
+              ],
+              [
+                2,
+                -3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -12
+              ],
+              [
+                2,
+                -12
+              ]
+            ]
+          },
+          "LeftLeg": {
+            "x": [
+              [
+                0,
+                -1
+              ],
+              [
+                2,
+                -1
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -3
+              ],
+              [
+                2,
+                -3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -12
+              ],
+              [
+                2,
+                -12
+              ]
+            ]
+          },
+          "RightFoot": {
+            "y": [
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                4
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          },
+          "RightLeg": {
+            "y": [
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                4
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "textures": {
+      "ZN_4XMSL.png": "weapons/ZN_4XMSL/ZN_4XMSL.png"
+    }
+  }
+}

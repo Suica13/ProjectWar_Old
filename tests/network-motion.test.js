@@ -70,3 +70,29 @@ test('local movement covers the same distance at 10 and 60 FPS',()=>{
  function run(fps){const w=new World(data,false),a=w.add('a',false,1600,1600),local=new LocalMotion({...data,battleMap:null});local.accept(w.snapshot(),'a',0);for(let i=1;i<=fps;i++)local.input('a',{x:1,y:0,aim:0,slot:a.slot,boost:true},i*1000/fps);return local.render(a,1000).x;}
  assert.ok(Math.abs(run(10)-run(60))<.001);
 });
+
+test('redeployment unlocks locally at touchdown and delayed airborne echoes cannot freeze movement again',async()=>{
+ const {entryPose,ENTRY_STYLES}=await import('../public/entry-animation.js');
+ const w=new World(data,false),a=w.add('pilot',false,1000,1000);w.match.phase='active';
+ a.entryAnimationStart=10;a.entryStartedAt=10;a.deployedAt=10;Object.assign(a,entryPose(a,1.2));w.time=11.2;
+ const predictor=new LocalMotion(data),snap=w.snapshot();predictor.accept(snap,a.id,1000);
+ assert.equal(predictor.render(snap.actors[0],1050).entryActive,true);
+ const landed=predictor.settleEntry(a.id,1140,10+ENTRY_STYLES.slide.duration+.01);assert.equal(landed.entryActive,false);
+ predictor.input(a.id,{x:1,y:0,slot:a.slot,aim:0,fire:true},1160);
+ const moved=predictor.world.actors.get(a.id);assert.ok(moved.x>1000);const x=moved.x;
+ predictor.accept({...snap,time:11.25},a.id,1165);
+ assert.equal(predictor.world.actors.get(a.id).entryActive,false);
+ predictor.input(a.id,{x:1,y:0,slot:a.slot,aim:0,fire:true},1180);
+ assert.ok(predictor.world.actors.get(a.id).x>x);
+ assert.ok(predictor.packet(a.id));
+ const shown=predictor.render(snap.actors[0],1180);assert.equal(shown.entryActive,false);assert.ok(shown.moving);
+});
+
+test('authoritative touchdown before next render clears airborne elevation without delaying control',async()=>{
+ const {entryPose}=await import('../public/entry-animation.js');
+ const w=new World(data,false),a=w.add('pilot',false,1000,1000);w.match.phase='active';a.entryAnimationStart=10;a.entryStartedAt=10;a.deployedAt=10;Object.assign(a,entryPose(a,1.2));w.time=11.2;
+ const predictor=new LocalMotion(data);predictor.accept(w.snapshot(),a.id,1000);
+ Object.assign(a,entryPose(a,1.4),{entryStartedAt:null,entryLandedAt:11.34});w.time=11.4;predictor.accept(w.snapshot(),a.id,1200);
+ const shown=predictor.render(w.snapshot().actors[0],1200);assert.equal(shown.elevation,0);assert.equal(shown.entryActive,false);
+ predictor.input(a.id,{x:1,y:0,slot:a.slot,aim:0},1220);assert.ok(predictor.world.actors.get(a.id).x>1000);
+});

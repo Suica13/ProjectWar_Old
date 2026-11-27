@@ -1,0 +1,125 @@
+{
+  "unit": "RGM_79DO",
+  "allowedWeapons": [
+    "EF_BeamSaber_AF_A@RGM_79DO",
+    "EF_RGM_79DO_BR",
+    "EF_RGM_79DO_BR_R",
+    "EF_HypeBazooka@RGM_79DO",
+    "EF_90mmMG@RGM_79DO"
+  ],
+  "handheldSlots": {
+    "0": "EF_BeamSaber_AF_A@RGM_79DO",
+    "1": "EF_RGM_79DO_BR",
+    "3": "EF_RGM_79DO_BR_R",
+    "4": "EF_HypeBazooka@RGM_79DO",
+    "5": "EF_90mmMG@RGM_79DO"
+  },
+  "fixedSlots": {
+    "2": "none@RGM_79DO"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_0",
+      "name": "光束步枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "光束步枪套件"
+        },
+        "en": {
+          "name": "Beam Rifle Kit"
+        },
+        "ja": {
+          "name": "ビーム・ライフル装備"
+        }
+      }
+    },
+    {
+      "id": "kit_2",
+      "name": "火箭筒套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "kit_0": 1,
+    "kit_2": 4
+  },
+  "kitMainSlots": {
+    "kit_0": [
+      0,
+      1,
+      5
+    ],
+    "kit_2": [
+      0,
+      4,
+      5
+    ]
+  },
+  "actions": [
+    "Common_Push_A@RGM_79DO"
+  ],
+  "attributes": {
+    "name": "吉姆优越型",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 35,
+      "melee": 35,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 10,
+        "flat": 100
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 50
+      },
+      "melee": {
+        "percent": 10,
+        "flat": 250
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 15
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 10,
+          "flat": 25
+        },
+        "beam": {
+          "percent": 0,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 5,
+          "flat": 150
+        },
+        "dp": {
+          "percent": 10,
+          "flat": 25
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

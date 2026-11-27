@@ -1,0 +1,158 @@
+{
+  "unit": "RX_80PR_GroundType",
+  "allowedWeapons": [
+    "EF_BeamSaber_AF_Fast_A@RX_80PR_GroundType",
+    "EF_90mmMG@RX_80PR_GroundType",
+    "EF_GroundTypeBeamRifle@RX_80PR_GroundType",
+    "EF_GroundTypeBazooka@RX_80PR_GroundType",
+    "EF_180mmCannon_PR"
+  ],
+  "handheldSlots": {
+    "0": "EF_BeamSaber_AF_Fast_A@RX_80PR_GroundType",
+    "1": "EF_90mmMG@RX_80PR_GroundType",
+    "3": "EF_GroundTypeBeamRifle@RX_80PR_GroundType",
+    "4": "EF_GroundTypeBazooka@RX_80PR_GroundType",
+    "7": "EF_180mmCannon_PR"
+  },
+  "fixedSlots": {
+    "2": "none@RX_80PR_GroundType",
+    "5": "Common_ArmBR_Pink@RX_80PR_GroundType",
+    "6": "Common_ArmBR_Pink_L@RX_80PR_GroundType",
+    "8": "EF_RX_80PR_LegMS@RX_80PR_GroundType",
+    "9": "EF_RX_80PR_LegMS_L@RX_80PR_GroundType",
+    "10": "Common_DoubleVulcan_MS@RX_80PR_GroundType"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_0",
+      "name": "90mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "90mm机枪套件"
+        },
+        "en": {
+          "name": "90mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "90mmマシンガン装備"
+        }
+      }
+    },
+    {
+      "id": "kit_2",
+      "name": "陆战型火箭筒套件",
+      "cost": 0
+    },
+    {
+      "id": "kit_1",
+      "name": "光束步枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "光束步枪套件"
+        },
+        "en": {
+          "name": "Beam Rifle Kit"
+        },
+        "ja": {
+          "name": "ビーム・ライフル装備"
+        }
+      }
+    }
+  ],
+  "kitSlots": {
+    "kit_0": 1,
+    "kit_2": 4,
+    "kit_1": 3
+  },
+  "kitMainSlots": {
+    "kit_0": [
+      0,
+      1,
+      5,
+      7,
+      8
+    ],
+    "kit_2": [
+      0,
+      4,
+      5,
+      7,
+      8
+    ],
+    "kit_1": [
+      0,
+      3,
+      5,
+      7,
+      8
+    ]
+  },
+  "actions": [
+    "Common_Push_A@RX_80PR_GroundType"
+  ],
+  "attributes": {
+    "name": "苍白骑士[陆战重装备规格]",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 50,
+        "water": 50,
+        "air": 50,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 25,
+      "melee": 25,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 15,
+        "flat": 200
+      },
+      "beam": {
+        "percent": 10,
+        "flat": 100
+      },
+      "melee": {
+        "percent": 10,
+        "flat": 250
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 15
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 10,
+          "flat": 25
+        },
+        "beam": {
+          "percent": 0,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 5,
+          "flat": 150
+        },
+        "dp": {
+          "percent": 10,
+          "flat": 25
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

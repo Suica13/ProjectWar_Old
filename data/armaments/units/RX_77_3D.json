@@ -1,0 +1,155 @@
+{
+  "unit": "RX_77_3D",
+  "allowedWeapons": [
+    "EF_RX_77_2_BR@RX_77_3D",
+    "EF_BalzacBazooka",
+    "EF_90mmMG@RX_77_3D",
+    "Common_Grenade_B@RX_77_3D"
+  ],
+  "handheldSlots": {
+    "4": "EF_RX_77_2_BR@RX_77_3D",
+    "5": "EF_BalzacBazooka",
+    "6": "EF_90mmMG@RX_77_3D",
+    "7": "Common_Grenade_B@RX_77_3D"
+  },
+  "fixedSlots": {
+    "0": "Common_Cqb_BF_B@RX_77_3D",
+    "1": "Common_DoubleCannon@RX_77_3D",
+    "2": "none@RX_77_3D",
+    "3": "Common_DoubleCannon_L",
+    "8": "Common_DoubleVulcan_MS@RX_77_3D"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_4",
+      "name": "光束步枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "光束步枪套件"
+        },
+        "en": {
+          "name": "Beam Rifle Kit"
+        },
+        "ja": {
+          "name": "ビーム・ライフル装備"
+        }
+      }
+    },
+    {
+      "id": "kit_6",
+      "name": "90mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "90mm机枪套件"
+        },
+        "en": {
+          "name": "90mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "90mmマシンガン装備"
+        }
+      }
+    },
+    {
+      "id": "kit_5",
+      "name": "火箭筒套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "kit_4": 1,
+    "kit_6": 1,
+    "kit_5": 1
+  },
+  "kitMainSlots": {
+    "kit_4": [
+      0,
+      1,
+      4,
+      7,
+      8
+    ],
+    "kit_6": [
+      0,
+      1,
+      6,
+      7,
+      8
+    ],
+    "kit_5": [
+      0,
+      1,
+      5,
+      7,
+      8
+    ]
+  },
+  "actions": [
+    "Common_Push_A@RX_77_3D"
+  ],
+  "attributes": {
+    "name": "钢加农重装型D",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 50,
+        "water": 50,
+        "air": 50,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 40,
+      "melee": 20,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 20,
+        "flat": 350
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 15,
+        "flat": 150
+      },
+      "dp": {
+        "percent": 15,
+        "flat": 25
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 10,
+          "flat": 25
+        },
+        "beam": {
+          "percent": 0,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 5,
+          "flat": 150
+        },
+        "dp": {
+          "percent": 10,
+          "flat": 25
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

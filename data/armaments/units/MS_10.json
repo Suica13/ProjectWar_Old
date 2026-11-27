@@ -1,0 +1,131 @@
+{
+  "unit": "MS_10",
+  "allowedWeapons": [
+    "ZN_HeatSaber_F",
+    "ZN_360mmBazooka@MS_10",
+    "ZN_BeamBazooka",
+    "ZN_MS_10_MS_AMS",
+    "ZN_MS_10_MS_AMS_R",
+    "ZN_MS_10_MS_MS",
+    "ZN_MS_10_MS_MS_R"
+  ],
+  "handheldSlots": {
+    "0": "ZN_HeatSaber_F",
+    "1": "ZN_360mmBazooka@MS_10",
+    "3": "ZN_BeamBazooka",
+    "4": "ZN_MS_10_MS_AMS",
+    "5": "ZN_MS_10_MS_AMS_R",
+    "6": "ZN_MS_10_MS_MS",
+    "7": "ZN_MS_10_MS_MS_R"
+  },
+  "fixedSlots": {
+    "2": "none@MS_10",
+    "8": "ZN_MS_09_ChestBeam@MS_10"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_0",
+      "name": "360mm火箭筒套件",
+      "cost": 0
+    },
+    {
+      "id": "kit_1",
+      "name": "火箭筒套件",
+      "cost": 0
+    },
+    {
+      "id": "kit_2",
+      "name": "导弹发射器套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "kit_0": 1,
+    "kit_1": 3,
+    "kit_2": 4
+  },
+  "kitMainSlots": {
+    "kit_0": [
+      0,
+      1,
+      8
+    ],
+    "kit_1": [
+      0,
+      3,
+      8
+    ],
+    "kit_2": [
+      0,
+      4,
+      6,
+      8
+    ]
+  },
+  "actions": [
+    "Common_Push_A@MS_10"
+  ],
+  "attributes": {
+    "name": "培曾·多瓦吉",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 25,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 30,
+      "melee": 25,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 15,
+        "flat": 125
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 15,
+        "flat": 250
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 10
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

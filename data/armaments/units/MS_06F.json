@@ -1,0 +1,121 @@
+{
+  "unit": "MS_06F",
+  "allowedWeapons": [
+    "ZN_HeatHawk_A",
+    "ZN_120mmMG",
+    "ZN_270mmBazooka"
+  ],
+  "handheldSlots": {
+    "0": "ZN_HeatHawk_A",
+    "1": "ZN_120mmMG",
+    "3": "ZN_270mmBazooka"
+  },
+  "fixedSlots": {
+    "2": "Empty"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "machine_gun",
+      "name": "120mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "120mm机枪套件"
+        },
+        "en": {
+          "name": "120mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "120mmマシンガン装備"
+        }
+      }
+    },
+    {
+      "id": "bazooka",
+      "name": "270mm火箭筒套件",
+      "cost": 50,
+      "localization": {
+        "zh": {
+          "name": "270mm火箭筒套件"
+        },
+        "en": {
+          "name": "270mm Bazooka Kit"
+        },
+        "ja": {
+          "name": "270mmバズーカ装備"
+        }
+      }
+    }
+  ],
+  "kitSlots": {
+    "machine_gun": 1,
+    "bazooka": 3
+  },
+  "kitMainSlots": {},
+  "actions": [
+    "Common_Push_A"
+  ],
+  "attributes": {
+    "name": "扎古II F型",
+    "stats": {
+      "hp": 19000,
+      "en": 450,
+      "cost": 100,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 10,
+      "melee": 0,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 10,
+        "flat": 35
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 5,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 0,
+      "defenses": {
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 100,
+    "combatRole": "general"
+  }
+}

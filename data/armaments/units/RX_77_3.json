@@ -1,0 +1,139 @@
+{
+  "unit": "RX_77_3",
+  "allowedWeapons": [
+    "EF_RX_77_2_BR@RX_77_3",
+    "Common_Grenade_B"
+  ],
+  "handheldSlots": {
+    "5": "EF_RX_77_2_BR@RX_77_3",
+    "6": "Common_Grenade_B"
+  },
+  "fixedSlots": {
+    "0": "Common_Cqb_A@RX_77_3",
+    "1": "Common_DoubleCannon_B2",
+    "2": "none@RX_77_3",
+    "3": "Common_DoubleCannon_B2_L",
+    "4": "EF_RX_77_4_BeamCannon",
+    "7": "Common_DoubleVulcan_MS@RX_77_3"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_2",
+      "name": "光束步枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "光束步枪套件"
+        },
+        "en": {
+          "name": "Beam Rifle Kit"
+        },
+        "ja": {
+          "name": "ビーム・ライフル装備"
+        }
+      }
+    },
+    {
+      "id": "kit_4",
+      "name": "光束加农套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "光束加农套件"
+        },
+        "en": {
+          "name": "Beam Cannon Kit"
+        },
+        "ja": {
+          "name": "ビーム・キャノン装備"
+        }
+      }
+    }
+  ],
+  "kitSlots": {
+    "kit_2": 1,
+    "kit_4": 4
+  },
+  "kitMainSlots": {
+    "kit_2": [
+      0,
+      1,
+      5,
+      6,
+      7
+    ],
+    "kit_4": [
+      0,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "actions": [
+    "Common_Push_A@RX_77_3"
+  ],
+  "attributes": {
+    "name": "钢加农重装型",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 50,
+        "air": 50,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 40,
+      "melee": 20,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 20,
+        "flat": 350
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 15,
+        "flat": 150
+      },
+      "dp": {
+        "percent": 15,
+        "flat": 25
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

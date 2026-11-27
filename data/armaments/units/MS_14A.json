@@ -1,0 +1,140 @@
+{
+  "unit": "MS_14A",
+  "allowedWeapons": [
+    "ZN_TwinBeamSword_A",
+    "ZN_MS_14_BR",
+    "ZN_360mmBazooka",
+    "ZN_MMP80MG"
+  ],
+  "handheldSlots": {
+    "0": "ZN_TwinBeamSword_A",
+    "1": "ZN_MS_14_BR",
+    "3": "ZN_360mmBazooka",
+    "4": "ZN_MMP80MG"
+  },
+  "fixedSlots": {
+    "2": "Empty"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "beam_rifle",
+      "name": "格鲁古古光束步枪套件",
+      "cost": 75,
+      "localization": {
+        "zh": {
+          "name": "格鲁古古光束步枪套件"
+        },
+        "en": {
+          "name": "Gelgoog Beam Rifle Kit"
+        },
+        "ja": {
+          "name": "ゲルググ用ビーム・ライフル装備"
+        }
+      }
+    },
+    {
+      "id": "bazooka",
+      "name": "360mm火箭筒套件",
+      "cost": 50,
+      "localization": {
+        "zh": {
+          "name": "360mm火箭筒套件"
+        },
+        "en": {
+          "name": "360mm Bazooka Kit"
+        },
+        "ja": {
+          "name": "360mmバズーカ装備"
+        }
+      }
+    },
+    {
+      "id": "machine_gun",
+      "name": "MMP-80机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "MMP-80机枪套件"
+        },
+        "en": {
+          "name": "MMP-80 Machine Gun Kit"
+        },
+        "ja": {
+          "name": "MMP-80マシンガン装備"
+        }
+      }
+    }
+  ],
+  "kitSlots": {
+    "beam_rifle": 1,
+    "bazooka": 3,
+    "machine_gun": 4
+  },
+  "kitMainSlots": {},
+  "actions": [
+    "Common_Push_A@MS_14A"
+  ],
+  "attributes": {
+    "name": "格鲁古古",
+    "stats": {
+      "hp": 35500,
+      "en": 750,
+      "cost": 375,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 35,
+      "melee": 25,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 10,
+        "flat": 100
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 50
+      },
+      "melee": {
+        "percent": 10,
+        "flat": 150
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 15
+      }
+    },
+    "shield": {
+      "hp": 9000,
+      "defenses": {
+        "shell": {
+          "percent": 10,
+          "flat": 35
+        },
+        "beam": {
+          "percent": 5,
+          "flat": 35
+        },
+        "melee": {
+          "percent": 5,
+          "flat": 175
+        },
+        "dp": {
+          "percent": 10,
+          "flat": 25
+        }
+      }
+    },
+    "boostCapacity": 135,
+    "combatRole": "general"
+  }
+}

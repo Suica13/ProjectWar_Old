@@ -1,0 +1,2 @@
+﻿import fs from 'node:fs';import {balanceBundle} from './import-balance.mjs';
+const html=fs.readFileSync(new URL('./balance-editor.template.html',import.meta.url),'utf8').replace('__DATA__',JSON.stringify(balanceBundle()).replaceAll('<','\\u003c'));fs.mkdirSync(new URL('../admin/',import.meta.url),{recursive:true});fs.writeFileSync(new URL('../admin/balance-editor.html',import.meta.url),html);console.log('admin/balance-editor.html generated');

@@ -1,4 +1,4 @@
-﻿# ProjectWar 0.3.6
+﻿# ProjectWar 0.3.7
 
 JavaScript + WebSocket 俯视角对战游戏。1920×1080 基准，固定摄像机，16:9 自动缩放。当前机体：吉姆、扎古ⅡF、陆战型吉姆、大魔、试作型高达、格鲁古古、钢加农。
 
@@ -54,6 +54,12 @@ node tools/import-rgm79.mjs F:/ProjectGreed F:/unity3D/UnityProject/ProjectDuel
 
 `npm.cmd test` 覆盖战斗模拟、资源、动画、AI、部署和真实 WebSocket。浏览器专项检查：`tests/identity-spectator-browser.mjs`、`tests/results-browser.mjs`、`tests/lobby-browser.mjs`。这些脚本使用本机 Edge 和打包后的 `client.html`；截图保存至不提交的 `tmp/verification/`。尚未验证公网高延迟或满房长时间负载。
 
+## 0.3.7
+
+- Shared armament library, 0079 T1 roster imports and standalone balance editor.
+- Updated music, startup/deployment presentation and cursor synchronization.
+- Death static and cracked-screen transitions; configurable ground sparks and lightweight continuous boost dust.
+
 ## 0.3.6
 
 - Shorter, narrower rocket and missile trails; half-length head vulcan visuals.
@@ -90,4 +96,8 @@ node tools/import-rgm79.mjs F:/ProjectGreed F:/unity3D/UnityProject/ProjectDuel
 - 单位排序后重新编号，编组同步库存编号。名称同行显示最终 COST 与复活时间，例如 `375C 37.5S`。
 - 开场 10 秒选择机体后自动出击；死亡机体保留碰撞和受击直至爆炸，负耐久达 -25% 立即爆炸。
 
-运行 `npm.cmd run release` 生成 `build/v0.3.6` 的独立 HTML、Windows 服务端、版本清单与 SHA-256 校验值。
+运行 `npm.cmd run release` 生成 `build/v0.3.7` 的独立 HTML、Windows 服务端、版本清单与 SHA-256 校验值。
+
+## ?????????
+
+???? [balance-editor.html](admin/balance-editor.html)???????????????????????????? COST?????? `npm.cmd run package:client` ??????????????? [????](data/armaments/README.md)?

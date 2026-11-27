@@ -1,0 +1,142 @@
+{
+  "unit": "MS_07A",
+  "allowedWeapons": [
+    "ZN_HeatHawk_A@MS_07A",
+    "ZN_120mmMG@MS_07A",
+    "ZN_270mmBazooka@MS_07A",
+    "ZN_120mmMG_AntiAir"
+  ],
+  "handheldSlots": {
+    "0": "ZN_HeatHawk_A@MS_07A",
+    "1": "ZN_120mmMG@MS_07A",
+    "3": "ZN_270mmBazooka@MS_07A",
+    "4": "ZN_120mmMG_AntiAir"
+  },
+  "fixedSlots": {
+    "2": "none@MS_07A"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_0",
+      "name": "120mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "120mm机枪套件"
+        },
+        "en": {
+          "name": "120mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "120mmマシンガン装備"
+        }
+      }
+    },
+    {
+      "id": "kit_1",
+      "name": "270mm火箭筒套件",
+      "cost": 0
+    },
+    {
+      "id": "kit_2",
+      "name": "120mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "120mm机枪套件"
+        },
+        "en": {
+          "name": "120mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "120mmマシンガン装備"
+        }
+      }
+    }
+  ],
+  "kitSlots": {
+    "kit_0": 1,
+    "kit_1": 3,
+    "kit_2": 4
+  },
+  "kitMainSlots": {
+    "kit_0": [
+      0,
+      1
+    ],
+    "kit_1": [
+      0,
+      3
+    ],
+    "kit_2": [
+      0,
+      4
+    ]
+  },
+  "actions": [
+    "Common_Push_A@MS_07A"
+  ],
+  "attributes": {
+    "name": "老虎 A型",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 50,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 20,
+      "melee": 10,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 10,
+        "flat": 50
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 10,
+        "flat": 100
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 15
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

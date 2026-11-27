@@ -1,0 +1,178 @@
+{
+  "unit": "RGM_79_G",
+  "allowedWeapons": [
+    "EF_BeamSaber_A@RGM_79_G",
+    "EF_100mmMG",
+    "EF_GroundTypeBazooka",
+    "EF_GroundTypeBeamRifle",
+    "EF_180mmCannon",
+    "EF_GroundTypeMissileLauncher"
+  ],
+  "handheldSlots": {
+    "0": "EF_BeamSaber_A@RGM_79_G",
+    "1": "EF_100mmMG",
+    "3": "EF_GroundTypeBazooka",
+    "4": "EF_GroundTypeBeamRifle",
+    "5": "EF_180mmCannon",
+    "6": "EF_GroundTypeMissileLauncher"
+  },
+  "fixedSlots": {
+    "2": "Empty"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "machine_gun",
+      "name": "100mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "100mm机枪套件"
+        },
+        "en": {
+          "name": "100mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "100mmマシンガン装備"
+        }
+      }
+    },
+    {
+      "id": "bazooka",
+      "name": "陆战型火箭筒套件",
+      "cost": 50,
+      "localization": {
+        "zh": {
+          "name": "陆战型火箭筒套件"
+        },
+        "en": {
+          "name": "Ground Type Bazooka Kit"
+        },
+        "ja": {
+          "name": "陸戦型バズーカ装備"
+        }
+      }
+    },
+    {
+      "id": "beam_rifle",
+      "name": "陆战型光束步枪套件",
+      "cost": 75,
+      "localization": {
+        "zh": {
+          "name": "陆战型光束步枪套件"
+        },
+        "en": {
+          "name": "Ground Type Beam Rifle Kit"
+        },
+        "ja": {
+          "name": "陸戦型ビーム・ライフル装備"
+        }
+      }
+    },
+    {
+      "id": "cannon",
+      "name": "180mm加农炮套件",
+      "cost": 75,
+      "localization": {
+        "zh": {
+          "name": "180mm加农炮套件"
+        },
+        "en": {
+          "name": "180mm Cannon Kit"
+        },
+        "ja": {
+          "name": "180mmキャノン装備"
+        }
+      }
+    },
+    {
+      "id": "missile_launcher",
+      "name": "陆战型导弹发射器套件",
+      "cost": 50,
+      "localization": {
+        "zh": {
+          "name": "陆战型导弹发射器套件"
+        },
+        "en": {
+          "name": "Ground Type Missile Launcher Kit"
+        },
+        "ja": {
+          "name": "陸戦型ミサイル・ランチャー装備"
+        }
+      }
+    }
+  ],
+  "kitSlots": {
+    "machine_gun": 1,
+    "bazooka": 3,
+    "beam_rifle": 4,
+    "cannon": 5,
+    "missile_launcher": 6
+  },
+  "kitMainSlots": {},
+  "actions": [
+    "Common_Push_A"
+  ],
+  "attributes": {
+    "name": "陆战型吉姆",
+    "stats": {
+      "hp": 31500,
+      "en": 750,
+      "cost": 325,
+      "adaptability": {
+        "ground": 100,
+        "space": 50,
+        "water": 50,
+        "air": 50,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 20,
+      "melee": 15,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 15,
+        "flat": 150
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 10,
+        "flat": 125
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 15
+      }
+    },
+    "shield": {
+      "hp": 5000,
+      "defenses": {
+        "shell": {
+          "percent": 10,
+          "flat": 25
+        },
+        "beam": {
+          "percent": 0,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 5,
+          "flat": 150
+        },
+        "dp": {
+          "percent": 10,
+          "flat": 25
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

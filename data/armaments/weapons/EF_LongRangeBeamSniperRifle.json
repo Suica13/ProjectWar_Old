@@ -1,0 +1,598 @@
+{
+  "id": "EF_LongRangeBeamSniperRifle",
+  "name": "光束狙击枪",
+  "sourceUnit": "RGM_79_G_SP",
+  "mountType": "handheld",
+  "weapon": {
+    "id": "EF_LongRangeBeamSniperRifle",
+    "name": "光束狙击枪",
+    "type": "beam",
+    "min": 3,
+    "max": 8,
+    "en": 10,
+    "clip": "Common_Shoot_Two_Handed_A",
+    "slot": "primary",
+    "sourceName": "EF_LongRangeBeamSniperRifle",
+    "hitEffect": "Beam_Hit_2_Pink",
+    "sound": {
+      "file": "../../sounds/BeamCannon_1.ogg",
+      "volume": 0.6
+    },
+    "damagePerShot": 1500,
+    "hitsPerShot": 1,
+    "attack": {
+      "steps": [
+        {
+          "weaponDisplayIndex": 0,
+          "delay": 0
+        },
+        {
+          "animation": "Common_Shoot_Two_Handed_A",
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.35
+        },
+        {
+          "delay": 1
+        }
+      ],
+      "startAnimation": null
+    },
+    "projectile": {
+      "texture": "../../projectiles/Beam_2.png",
+      "scale": 1,
+      "speed": 125,
+      "forwardOffset": -7.5,
+      "rotation": 0,
+      "trail": {
+        "kind": "beam",
+        "texture": "effects/trails/Beam_TrailLine_1_S_Pink.png",
+        "color": "#ff78c7",
+        "lifetime": 0.08333333333333333,
+        "alpha": 0.35,
+        "width": 7,
+        "glow": 16
+      }
+    },
+    "damageComponents": {
+      "beam": 1500
+    },
+    "partBreakModifier": 1,
+    "muzzleEffects": [
+      "Beam_Fire_1_Pink"
+    ],
+    "category": "sniper",
+    "nativePayload": {
+      "BeamDamage": 6000,
+      "BeamAPDamage": 4000,
+      "DpDamage": 300,
+      "PartBreakModifier": 1,
+      "CockpitBreakModifier": 1,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiSizeLargeDamage": 1,
+      "AntiSizeSmallDamage": 0.75,
+      "AntiBuilding": 0.75,
+      "AntiAqua": 0.5,
+      "AntiAir": 0.75,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "HeightChangeSpeed": 2,
+      "HeightHitRange": 25,
+      "ProjectileSpeed": 125,
+      "ProjectileSpread": 1,
+      "ProjectileLife": 30
+    },
+    "antiSize": {
+      "small": {
+        "damage": 0.75
+      },
+      "large": {
+        "damage": 1
+      }
+    },
+    "targetModifiers": {
+      "air": 0.75,
+      "water": 0.5,
+      "ground": 1,
+      "space": 1
+    },
+    "nativeTiming": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_LongRangeBeamSniperRifle.gw",
+      "barrel": "EF_LongRangeBeamSniperRifle",
+      "entry": "hiddenAction_EF_LongRangeBeamSniperRifle_Fire",
+      "cooldown": 7.5,
+      "duration": 1.35,
+      "firstShot": 0.35,
+      "lastShot": 0.35,
+      "firingEvents": 1,
+      "projectiles": 1,
+      "declaredEnergy": 45,
+      "energyMode": "perVolley",
+      "energyPerEmission": 0,
+      "energy": 45,
+      "actions": [
+        "hiddenAction_EF_LongRangeBeamSniperRifle_Fire",
+        "hiddenAction_SetAttackingOn",
+        "hiddenAction_SendEnemyTryAttack_Shoot",
+        "hiddenAction_EF_LongRangeBeamSniperRifle_SetWeaponIndex",
+        "hiddenAction_EF_LongRangeBeamSniperRifle_B1_Step_1",
+        "hiddenAction_EF_LongRangeBeamSniperRifle_Fire_Step_1",
+        "hiddenAction_EF_LongRangeBeamSniperRifle_Fire_Step_2",
+        "hiddenAction_EF_LongRangeBeamSniperRifle_Fire_Step_Final",
+        "hiddenAction_SetAttackingOff"
+      ]
+    },
+    "changeHeldWeapon": true,
+    "displayIndex": 0,
+    "level": 1,
+    "levelSource": "Units/BattleUnits/Weapon/Beam/EF_LongRangeBeamSniperRifle.gw",
+    "localization": {
+      "zh": {
+        "name": "光束喷枪"
+      },
+      "ja": {
+        "name": "ビーム・スプレーガン"
+      },
+      "en": {
+        "name": "Beam Spray Gun"
+      }
+    },
+    "source": {
+      "file": "Units/BattleUnits/Weapon/Beam/EF_LongRangeBeamSniperRifle.gw",
+      "barrels": [
+        {
+          "id": "EF_LongRangeBeamSniperRifle",
+          "x": 11,
+          "y": 35
+        }
+      ]
+    },
+    "muzzle": {
+      "mounts": [
+        {
+          "layer": "EF_LongRangeBeamSniperRifle_Attack",
+          "point": {
+            "x": 2.500000000000001,
+            "y": -18.75
+          }
+        }
+      ]
+    },
+    "requiredParts": [
+      "rightArm"
+    ],
+    "legacyBalance": {
+      "damageComponents": {
+        "beam": 5000
+      },
+      "damagePerShot": 5000,
+      "en": 25
+    },
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "interval": 1,
+      "windup": 0,
+      "speed": 1200,
+      "range": 1500,
+      "switchTime": 0.5,
+      "projectileSpeedMultiplier": 8
+    },
+    "energyMode": "heat",
+    "energyCost": 10,
+    "reloadEnergy": 0,
+    "infiniteAmmo": true,
+    "heat": {
+      "perShot": 30,
+      "recovery": 7.5,
+      "overheatRecovery": 10
+    },
+    "icon": "ui/weapon-icons/BeamRifle_1.png",
+    "balanceStatus": "placeholder"
+  },
+  "presentation": {
+    "layers": [
+      {
+        "name": "EF_LongRangeBeamSniperRifle_NotUsing",
+        "texture": "EF_LongRangeBeamSniperRifle.png",
+        "bone": "Pelvis",
+        "order": 1,
+        "scale": 0.65,
+        "rotation": -90,
+        "offset": {
+          "x": 0,
+          "y": -7
+        },
+        "visibleWhen": {
+          "kit": [
+            "kit_2"
+          ],
+          "weaponDisplayIndex": {
+            "not": 0
+          }
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      },
+      {
+        "name": "EF_LongRangeBeamSniperRifle_Attack",
+        "texture": "EF_LongRangeBeamSniperRifle.png",
+        "bone": "RightArm",
+        "order": 5.5,
+        "scale": 0.8,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 20
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "visibleWhen": {
+          "kit": [
+            "kit_2"
+          ],
+          "heldAttacking": true,
+          "weaponDisplayIndex": 0
+        }
+      }
+    ],
+    "animations": {
+      "Common_Shoot_Two_Handed_A": {
+        "duration": 4,
+        "curves": {
+          "Head": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                4,
+                -0.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ]
+          },
+          "Eye": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                4,
+                -0.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ]
+          },
+          "Pelvis": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ]
+          },
+          "Body": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                4,
+                -0.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                30
+              ],
+              [
+                4,
+                30
+              ]
+            ]
+          },
+          "LeftArm": {
+            "x": [
+              [
+                0,
+                3
+              ],
+              [
+                0.4,
+                3
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            "y": [
+              [
+                0,
+                6
+              ],
+              [
+                0.4,
+                7
+              ],
+              [
+                4,
+                6
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                75
+              ],
+              [
+                0.4,
+                75
+              ],
+              [
+                4,
+                75
+              ]
+            ]
+          },
+          "RightArm": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                0.4,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -3.5
+              ],
+              [
+                0.4,
+                -2.5
+              ],
+              [
+                4,
+                -3.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                0.4,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ]
+          },
+          "LeftShoulder": {
+            "x": [
+              [
+                0,
+                2
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "y": [
+              [
+                0,
+                5
+              ],
+              [
+                4,
+                5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                35
+              ],
+              [
+                4,
+                35
+              ]
+            ]
+          },
+          "RightShoulder": {
+            "x": [
+              [
+                0,
+                -1
+              ],
+              [
+                4,
+                -1
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -4.5
+              ],
+              [
+                4,
+                -4.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ]
+          },
+          "LeftWeapon": {
+            "x": [
+              [
+                0,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -1.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -30
+              ]
+            ]
+          },
+          "RightWeapon": {
+            "x": [
+              [
+                0,
+                -1
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -4.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "Attachment12": {
+            "x": [
+              [
+                0,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -2
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                55
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "textures": {
+      "EF_LongRangeBeamSniperRifle.png": "weapons/EF_LongRangeBeamSniperRifle/EF_LongRangeBeamSniperRifle.png"
+    }
+  }
+}

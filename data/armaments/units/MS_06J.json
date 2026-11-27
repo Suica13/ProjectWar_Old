@@ -1,0 +1,153 @@
+{
+  "unit": "MS_06J",
+  "allowedWeapons": [
+    "ZN_HeatHawk_A@MS_06J",
+    "ZN_120mmMG@MS_06J",
+    "ZN_270mmBazooka@MS_06J",
+    "ZN_MagellaCannon"
+  ],
+  "handheldSlots": {
+    "0": "ZN_HeatHawk_A@MS_06J",
+    "1": "ZN_120mmMG@MS_06J",
+    "3": "ZN_270mmBazooka@MS_06J",
+    "4": "ZN_MagellaCannon"
+  },
+  "fixedSlots": {
+    "2": "ZN_MS_06J_LegMS"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "machine_gun",
+      "name": "120mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "120mm机枪套件"
+        },
+        "en": {
+          "name": "120mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "120mmマシンガン装備"
+        }
+      }
+    },
+    {
+      "id": "bazooka",
+      "name": "270mm火箭筒套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "270mm火箭筒套件"
+        },
+        "en": {
+          "name": "270mm Bazooka Kit"
+        },
+        "ja": {
+          "name": "270mmバズーカ装備"
+        }
+      }
+    },
+    {
+      "id": "magella_cannon",
+      "name": "马哲拉顶炮套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "马哲拉顶炮套件"
+        },
+        "en": {
+          "name": "Magella Top Cannon Kit"
+        },
+        "ja": {
+          "name": "マゼラ・トップ砲装備"
+        }
+      }
+    }
+  ],
+  "kitSlots": {
+    "machine_gun": 1,
+    "bazooka": 3,
+    "magella_cannon": 4
+  },
+  "kitMainSlots": {
+    "machine_gun": [
+      0,
+      1
+    ],
+    "bazooka": [
+      0,
+      3
+    ],
+    "magella_cannon": [
+      0,
+      4
+    ]
+  },
+  "actions": [
+    "Common_Push_A@MS_06J"
+  ],
+  "attributes": {
+    "name": "扎古II J型",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 50,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 15,
+      "melee": 0,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 10,
+        "flat": 50
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 7.5,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

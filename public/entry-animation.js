@@ -1,3 +1,4 @@
+export const LANDING_SETTLE = .4;
 export const ENTRY_STYLES = {slide:{name:"\u6ed1\u884c\u7a7a\u964d",duration:2/1.5,height:450,distance:240}};
 export function entryPose(actor,elapsed,style="slide"){
  const config=ENTRY_STYLES[style]||ENTRY_STYLES.slide,t=elapsed>=config.duration-1e-9?1:Math.max(0,elapsed/config.duration),remaining=(1-t)**2;
@@ -9,7 +10,7 @@ export function presentEntry(actor,time){
  const start=actor.entryAnimationStart;
  if(actor.hp<=0||actor.stun||!Number.isFinite(start))return actor;
  const duration=(ENTRY_STYLES[actor.entryStyle]||ENTRY_STYLES.slide).duration;
- if(!actor.entryActive&&time>=start+duration+.12)return actor;
+ if(!actor.entryActive)return actor;
  const pose=entryPose(actor,time-start,actor.entryStyle);
  return {...actor,...pose,entryLandedAt:time>=start+duration?start+duration:actor.entryLandedAt,renderTime:time};
 }

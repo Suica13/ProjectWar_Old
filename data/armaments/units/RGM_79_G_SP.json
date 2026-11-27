@@ -1,0 +1,99 @@
+{
+  "unit": "RGM_79_G_SP",
+  "allowedWeapons": [
+    "EF_BeamSaber_A@RGM_79_G_SP",
+    "EF_LongRangeBeamSniperRifle",
+    "EF_100mmMG@RGM_79_G_SP"
+  ],
+  "handheldSlots": {
+    "0": "EF_BeamSaber_A@RGM_79_G_SP",
+    "1": "EF_LongRangeBeamSniperRifle",
+    "3": "EF_100mmMG@RGM_79_G_SP"
+  },
+  "fixedSlots": {
+    "2": "none@RGM_79_G_SP"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_2",
+      "name": "标准套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "kit_2": 1
+  },
+  "kitMainSlots": {
+    "kit_2": [
+      0,
+      1,
+      3
+    ]
+  },
+  "actions": [
+    "Common_Push_A@RGM_79_G_SP"
+  ],
+  "attributes": {
+    "name": "吉姆狙击型",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 50,
+        "water": 50,
+        "air": 50,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 35,
+      "melee": 5,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 20,
+        "flat": 155
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 10,
+        "flat": 125
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 15
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 10,
+          "flat": 25
+        },
+        "beam": {
+          "percent": 0,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 5,
+          "flat": 150
+        },
+        "dp": {
+          "percent": 10,
+          "flat": 25
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

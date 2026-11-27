@@ -1,0 +1,24 @@
+{
+  "source": "ProjectGreed",
+  "menu": [
+    "music/Menu_01.mp3",
+    "music/Menu_02.mp3",
+    "music/Menu_03.mp3",
+    "music/Menu_04.mp3",
+    "music/Menu_05.mp3",
+    "music/Menu_06.mp3"
+  ],
+  "battle": [
+    "music/Battle_01.mp3",
+    "music/Battle_02.mp3",
+    "music/Battle_03.mp3",
+    "music/Battle_04.mp3",
+    "music/Battle_05.mp3",
+    "music/Battle_07.mp3",
+    "music/Battle_08.mp3",
+    "music/Battle_09.mp3",
+    "music/Battle_10.mp3",
+    "music/Battle_11.mp3",
+    "music/Battle_12.mp3"
+  ]
+}

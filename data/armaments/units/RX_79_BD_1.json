@@ -1,0 +1,141 @@
+{
+  "unit": "RX_79_BD_1",
+  "allowedWeapons": [
+    "EF_BeamSaber_AF_A",
+    "EF_100mmMG_Blue",
+    "EF_GroundTypeBeamRifle_Blue"
+  ],
+  "handheldSlots": {
+    "0": "EF_BeamSaber_AF_A",
+    "1": "EF_100mmMG_Blue",
+    "3": "EF_GroundTypeBeamRifle_Blue"
+  },
+  "fixedSlots": {
+    "2": "none@RX_79_BD_1",
+    "4": "EF_RX_79_BD_ChestMS_Line",
+    "5": "EF_RX_79_BD_ChestMS_Line_R",
+    "6": "EF_RX_79_BD_ChestMG",
+    "7": "EF_RX_79_BD_ChestMG_L",
+    "8": "Common_DoubleVulcan_MS@RX_79_BD_1"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_0",
+      "name": "100mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "100mm机枪套件"
+        },
+        "en": {
+          "name": "100mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "100mmマシンガン装備"
+        }
+      }
+    },
+    {
+      "id": "kit_1",
+      "name": "光束步枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "光束步枪套件"
+        },
+        "en": {
+          "name": "Beam Rifle Kit"
+        },
+        "ja": {
+          "name": "ビーム・ライフル装備"
+        }
+      }
+    }
+  ],
+  "kitSlots": {
+    "kit_0": 1,
+    "kit_1": 3
+  },
+  "kitMainSlots": {
+    "kit_0": [
+      0,
+      1,
+      4,
+      6,
+      8
+    ],
+    "kit_1": [
+      0,
+      3,
+      4,
+      6,
+      8
+    ]
+  },
+  "actions": [
+    "Common_Push_A@RX_79_BD_1"
+  ],
+  "attributes": {
+    "name": "苍蓝宿命一号机",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 50,
+        "water": 50,
+        "air": 50,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 15,
+      "melee": 15,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 15,
+        "flat": 250
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 10,
+        "flat": 150
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 20
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 10,
+          "flat": 25
+        },
+        "beam": {
+          "percent": 0,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 5,
+          "flat": 150
+        },
+        "dp": {
+          "percent": 10,
+          "flat": 25
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

@@ -20,7 +20,7 @@ test("six units and doubled native melee damage retain unchanged skill damage", 
   const defs = JSON.parse(
     fs.readFileSync(new URL("./fixtures/greed-weapons.json", import.meta.url)),
   );
-  for (const id of UNIT_IDS) {
+  for (const id of UNIT_IDS.filter(id=>unitData(data,id).unit.balanceStatus!=="placeholder")) {
     const model = unitData(data, id),
       weapon = model.weapons[0],
       ref = model.unit.weapons[weapon.id],

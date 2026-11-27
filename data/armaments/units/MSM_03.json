@@ -1,0 +1,102 @@
+{
+  "unit": "MSM_03",
+  "allowedWeapons": [
+    "ZN_MSM_03_ChestBeam",
+    "ZN_MSM_03_ChestBeam_L",
+    "ZN_MSM_03_SMS",
+    "ZN_MSM_03_SMS_L"
+  ],
+  "handheldSlots": {
+    "1": "ZN_MSM_03_ChestBeam",
+    "3": "ZN_MSM_03_ChestBeam_L",
+    "4": "ZN_MSM_03_SMS",
+    "5": "ZN_MSM_03_SMS_L"
+  },
+  "fixedSlots": {
+    "0": "Common_Cqb_Double_A",
+    "2": "none@MSM_03"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "standard",
+      "name": "标准套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      0,
+      1,
+      4
+    ]
+  },
+  "actions": [
+    "Common_Push_A@MSM_03"
+  ],
+  "attributes": {
+    "name": "战蟹",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 90,
+        "space": 50,
+        "water": 100,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 10,
+      "melee": 15,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 20,
+        "flat": 250
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 20,
+        "flat": 350
+      },
+      "dp": {
+        "percent": 20,
+        "flat": 25
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

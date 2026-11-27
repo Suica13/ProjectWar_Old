@@ -1,0 +1,32 @@
+{
+  "id": "none@MSM_04",
+  "name": "无固定副武器",
+  "sourceUnit": "MSM_04",
+  "mountType": "empty",
+  "compatibleUnits": [
+    "MSM_04"
+  ],
+  "weapon": {
+    "id": "none",
+    "name": "无固定副武器",
+    "disabled": true,
+    "en": 0,
+    "type": "shell",
+    "damageComponents": {
+      "shell": 0
+    },
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "interval": 1,
+      "windup": 0,
+      "speed": 1,
+      "range": 1
+    }
+  },
+  "presentation": {
+    "layers": [],
+    "animations": {},
+    "textures": {}
+  }
+}

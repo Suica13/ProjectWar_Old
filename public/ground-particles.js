@@ -1,0 +1,91 @@
+﻿// Two staggered front/rear fans, sampled analytically in world space.
+export function particlePoint(p,t){const drag=(1-Math.exp(-2.6*t))/2.6,wave=Math.sin(t*14)*9*Math.exp(-t*3);return{x:p.x+p.vx*drag+Math.cos(p.direction)*wave,y:p.y+p.vy*drag+Math.sin(p.direction)*wave-Math.max(0,p.vz*t-180*t*t)};}
+export class GroundParticles {
+  constructor(){this.clear();}
+  clear(){this.motion=new Map();this.particles=[];this.dust=[];this.serial=0;}
+  emit(actor,time,landing){
+    let seed=++this.serial;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+    const angle=actor.angle||0,count=landing?48:36;
+    for(let i=0;i<count;i++){
+      const rear=i%2===1,index=Math.floor(i/2),waveIndex=index%2,arcIndex=Math.floor(index/2),arcCount=count/4;
+      const spread=(arcIndex/(arcCount-1)-.5)*Math.PI*.92+(random()-.5)*.08;
+      const side=spread<0?-1:1,lateral=side*13,forward=rear?-8:8;
+      const direction=angle+(rear?Math.PI:0)+spread,speed=(landing?210:rear?240:155)+random()*45;
+      this.particles.push({x:actor.x+(actor.entryOffsetX||0)+Math.cos(angle)*forward-Math.sin(angle)*lateral,y:actor.y+(actor.entryOffsetY||0)+Math.sin(angle)*forward+Math.cos(angle)*lateral,vx:Math.cos(direction)*speed,vy:Math.sin(direction)*speed,direction,rear,wave:waveIndex,vz:25+random()*45,t:time+waveIndex*.055,life:.38+random()*.22,width:(.7+random()*.9)*1.2});
+    }
+    if(this.particles.length>640)this.particles.splice(0,this.particles.length-640);
+  }
+  emitDust(actor,time){
+    let seed=++this.serial;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+    const moving=Math.hypot(actor.vx||0,actor.vy||0)>1;
+    const angle=moving?Math.atan2(actor.vy,actor.vx):(actor.angle||0);
+    for(const side of [-1,1]){
+      const lateral=side*(10+random()*8),back=12+random()*10;
+      this.dust.push({x:actor.x-Math.cos(angle)*back-Math.sin(angle)*lateral,y:actor.y-Math.sin(angle)*back+Math.cos(angle)*lateral,
+        vx:-Math.cos(angle)*(12+random()*12)-Math.sin(angle)*side*24,vy:-Math.sin(angle)*(12+random()*12)+Math.cos(angle)*side*24,
+        t:time,angle,life:.55+random()*.2,size:17+random()*8});
+    }
+    if(this.dust.length>1000)this.dust.splice(0,this.dust.length-1000);
+  }
+  update(actors,time,enabled=true,visible=()=>true){
+    this.dust=enabled?this.dust.filter(p=>time-p.t<p.life):[];
+    this.particles=enabled?this.particles.filter(p=>time-p.t<p.life):[];
+    const ids=new Set();
+    for(const a of actors){ids.add(a.id);const old=this.motion.get(a.id),airborne=!!a.entryActive||(a.elevation||0)>.01;
+      if(enabled&&old&&a.hp>0&&old.alive&&visible(a)){
+        if(!old.airborne&&airborne&&(a.elevation||0)<32)this.emit(a,time,false);
+        if(old.airborne&&!airborne)this.emit(a,time,true);
+      }
+      let dustAt=old?.dustAt??-Infinity;
+      const dusty=enabled&&a.hp>0&&a.boosting&&!a.entryActive&&(a.elevation||0)<=8.01&&visible(a);
+      let dustX=old?.dustX??a.x,dustY=old?.dustY??a.y;
+      if(dusty){
+        const distance=Math.hypot(a.x-dustX,a.y-dustY),elapsed=time-dustAt;
+        if(!Number.isFinite(dustAt)||distance>250||elapsed>.2){
+          this.emitDust(a,time);dustAt=time;dustX=a.x;dustY=a.y;
+        }else if(distance>=20||elapsed>=.08){
+          // Fill the travelled segment, rather than stamping isolated clouds per frame.
+          const count=Math.min(12,Math.ceil(Math.max(distance/20,elapsed/.08)));
+          const vx=distance>1?a.x-dustX:a.vx,vy=distance>1?a.y-dustY:a.vy;
+          for(let i=1;i<=count;i++){
+            const t=i/count;
+            this.emitDust({...a,x:dustX+(a.x-dustX)*t,y:dustY+(a.y-dustY)*t,vx,vy},dustAt+elapsed*t);
+          }
+          dustAt=time;dustX=a.x;dustY=a.y;
+        }
+      }
+      if(!dusty)dustAt=-Infinity;
+      this.motion.set(a.id,{airborne,alive:a.hp>0,dustAt,dustX,dustY});
+    }
+    for(const id of this.motion.keys())if(!ids.has(id))this.motion.delete(id);
+  }
+  draw(ctx,time){
+    if(this.dust.length){
+      if(!this.dustSprite){
+        const sprite=document.createElement('canvas');sprite.width=sprite.height=64;
+        const c=sprite.getContext('2d'),g=c.createRadialGradient(32,32,0,32,32,32);
+        g.addColorStop(0,'rgba(190,177,153,.85)');g.addColorStop(.4,'rgba(173,159,136,.6)');g.addColorStop(1,'rgba(150,140,124,0)');
+        c.fillStyle=g;c.fillRect(0,0,64,64);this.dustSprite=sprite;
+      }
+      ctx.save();
+      for(const p of this.dust){
+        const age=time-p.t;if(age<0||age>=p.life)continue;
+        const t=age/p.life,size=p.size*(1+t*1.8),drift=(1-Math.exp(-age*2))/2;
+        ctx.globalAlpha=Math.min(1,age/.04)*Math.pow(1-t,1.25)*.4;
+        ctx.save();ctx.translate(p.x+p.vx*drift,p.y+p.vy*drift);ctx.rotate(p.angle);
+        ctx.drawImage(this.dustSprite,-size*1.4,-size*.8,size*2.8,size*1.6);ctx.restore();
+      }
+      ctx.restore();
+    }
+    if(!this.particles.length)return;
+    ctx.save();ctx.lineCap='round';
+    for(const p of this.particles){
+      const age=time-p.t;if(age<0||age>=p.life)continue;
+      const head=particlePoint(p,age),tail=particlePoint(p,Math.max(0,age-.03));
+      ctx.globalAlpha=Math.pow(1-age/p.life,1.3);ctx.strokeStyle=age<p.life*.3?'#fff1ba':'#edaa49';ctx.lineWidth=p.width;
+      ctx.beginPath();ctx.moveTo(tail.x,tail.y);ctx.lineTo(head.x,head.y);ctx.stroke();
+      ctx.fillStyle='#fff5cc';ctx.fillRect(head.x-p.width*.5,head.y-p.width*.5,p.width,p.width);
+    }
+    ctx.restore();
+  }
+}

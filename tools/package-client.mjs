@@ -1,3 +1,6 @@
+import { buildArmaments } from "./build-armaments.mjs";
+buildArmaments();
+await import("./package-balance-editor.mjs");
 import fs from "node:fs";
 import path from "node:path";
 const root = path.resolve(import.meta.dirname, "..");

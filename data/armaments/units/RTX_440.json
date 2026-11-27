@@ -1,0 +1,100 @@
+{
+  "unit": "RTX_440",
+  "allowedWeapons": [],
+  "handheldSlots": {},
+  "fixedSlots": {
+    "0": "Common_Cqb_BF_B@RTX_440",
+    "1": "EF_RTX_440_Rocket",
+    "2": "none@RTX_440",
+    "3": "EF_RTX_440_Rocket_L",
+    "4": "Common_Cannon_NoStop",
+    "5": "EF_RTX_440_HandGun",
+    "6": "EF_RTX_440_HandGun_L",
+    "7": "EF_RTX_440_Flamethrower"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "standard",
+      "name": "标准套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ]
+  },
+  "actions": [
+    "Common_Push_A@RTX_440"
+  ],
+  "attributes": {
+    "name": "强袭型钢坦克",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 50,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 25,
+      "melee": 5,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 10,
+        "flat": 150
+      },
+      "beam": {
+        "percent": 10,
+        "flat": 50
+      },
+      "melee": {
+        "percent": 10,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

@@ -1,13 +1,31 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-boot="loading">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="application-version" content="0.3.6" />
-    <title>ProjectWar 0.3.6</title>
+    <meta name="application-version" content="0.3.7" />
+    <title>ProjectWar 0.3.7</title>
+    <style id="boot-style">
+      html[data-boot] { background:#080f17; }
+      html[data-boot] #viewport { visibility:hidden!important; pointer-events:none!important; }
+      #bootScreen { position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;gap:16px;background:#080f17;color:#d7e5ef;text-align:center;font:16px system-ui; }
+      #bootScreen strong { font-size:28px;letter-spacing:4px; }
+      html:not([data-boot]) #bootScreen { display:none; }
+    </style>
+    <script>
+      function reportBootFailure(message) {
+        if (!document.documentElement.hasAttribute('data-boot')) return;
+        document.documentElement.dataset.boot='error';
+        const show=()=>{const label=document.getElementById('bootStatus');if(label)label.textContent='\u52a0\u8f7d\u5931\u8d25\uff0c\u8bf7\u91cd\u65b0\u6253\u5f00\u5ba2\u6237\u7aef'+(message?'\uff1a'+message:'');};
+        if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});else show();
+      }
+      window.addEventListener('error',event=>{if(event.message)reportBootFailure(event.message);});
+      window.addEventListener('unhandledrejection',event=>reportBootFailure(event.reason?.message||String(event.reason)));
+    </script>
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
+    <div id="bootScreen" role="status" aria-live="polite"><strong>PROJECT WAR</strong><span id="bootStatus">&#27491;&#22312;&#21152;&#36733;...</span></div>
     <main id="viewport">
       <span id="clientVersion" aria-label="Version"></span>
       <canvas id="game" width="1920" height="1080"></canvas>
@@ -103,15 +121,15 @@
           PROJECT WAR<small>ONLINE MOBILE SUIT COMBAT</small>
         </div>
         <div class="shell-primary">
-          <button data-section="lobby">大厅<small>LOBBY</small></button
-          ><button data-section="base">基地<small>BASE</small></button>
+          <button data-section="lobby" aria-pressed="true">大厅<small>LOBBY</small></button
+          ><button data-section="base" aria-pressed="false">基地<small>BASE</small></button>
         </div>
         <nav id="baseNav">
-          <button data-page="lobby">大厅 <small>LOBBY</small></button>
-          <button data-page="room">房间 <small>ROOM</small></button>
-          <button data-page="facilities">设施 <small>FACILITIES</small></button>
-          <button data-page="customize">单位 <small>UNITS</small></button>
-          <button data-page="formation">编组 <small>FORMATION</small></button>
+          <button data-page="lobby" aria-pressed="true">大厅 <small>LOBBY</small></button>
+          <button data-page="room" aria-pressed="false">房间 <small>ROOM</small></button>
+          <button data-page="facilities" hidden aria-pressed="false">设施 <small>FACILITIES</small></button>
+          <button data-page="customize" hidden aria-pressed="false">单位 <small>UNITS</small></button>
+          <button data-page="formation" hidden aria-pressed="false">编组 <small>FORMATION</small></button>
         </nav>
         <div id="shellProfile">
           <div id="playerCurrency" aria-label="玩家货币">
@@ -127,7 +145,7 @@
           <h2 id="baseTitle">作战大厅</h2>
           <span id="baseStatus">离线 · 待命</span>
         </div>
-        <div class="start-card" id="lobbyView" data-base-page="lobby">
+        <div class="lobby-page" id="lobbyView" data-base-page="lobby">
           <div id="battleEntry">
             <div class="eyebrow">PROJECT WAR / OPERATIONS</div>
             <h2>作战大厅</h2>

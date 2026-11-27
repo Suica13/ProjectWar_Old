@@ -1,0 +1,130 @@
+{
+  "unit": "MS_09R",
+  "allowedWeapons": [
+    "ZN_HeatSaber_A@MS_09R",
+    "ZN_120mmMG@MS_09R",
+    "ZN_380mmBazooka@MS_09R"
+  ],
+  "handheldSlots": {
+    "0": "ZN_HeatSaber_A@MS_09R",
+    "1": "ZN_120mmMG@MS_09R",
+    "3": "ZN_380mmBazooka@MS_09R"
+  },
+  "fixedSlots": {
+    "2": "ZN_MS_09_ChestBeam@MS_09R"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "bazooka",
+      "name": "380mm火箭筒套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "380mm火箭筒套件"
+        },
+        "en": {
+          "name": "380mm Bazooka Kit"
+        },
+        "ja": {
+          "name": "380mmバズーカ装備"
+        }
+      }
+    },
+    {
+      "id": "machine_gun",
+      "name": "120mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "120mm机枪套件"
+        },
+        "en": {
+          "name": "120mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "120mmマシンガン装備"
+        }
+      }
+    }
+  ],
+  "kitSlots": {
+    "bazooka": 3,
+    "machine_gun": 1
+  },
+  "kitMainSlots": {
+    "bazooka": [
+      0,
+      3
+    ],
+    "machine_gun": [
+      0,
+      1
+    ]
+  },
+  "actions": [
+    "Common_Push_A@MS_09R"
+  ],
+  "attributes": {
+    "name": "力克大魔",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 50,
+        "space": 100,
+        "water": 25,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 25,
+      "melee": 5,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 15,
+        "flat": 125
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 10,
+        "flat": 50
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

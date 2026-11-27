@@ -1,0 +1,132 @@
+{
+  "unit": "RX_78_2",
+  "allowedWeapons": [
+    "EF_SHM",
+    "EF_HypeBazooka@RX_78_2",
+    "EF_RX_78_2_BR"
+  ],
+  "handheldSlots": {
+    "0": "EF_SHM",
+    "1": "EF_HypeBazooka@RX_78_2",
+    "3": "EF_RX_78_2_BR"
+  },
+  "fixedSlots": {
+    "2": "none@RX_78_2",
+    "4": "Common_DoubleVulcan_MS@RX_78_2"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_1",
+      "name": "光束步枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "光束步枪套件"
+        },
+        "en": {
+          "name": "Beam Rifle Kit"
+        },
+        "ja": {
+          "name": "ビーム・ライフル装備"
+        }
+      }
+    },
+    {
+      "id": "kit_0",
+      "name": "火箭筒套件",
+      "cost": 0
+    },
+    {
+      "id": "main_2",
+      "name": "近身格斗套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "kit_1": 3,
+    "kit_0": 1,
+    "main_2": 4
+  },
+  "kitMainSlots": {
+    "kit_1": [
+      0,
+      3,
+      4
+    ],
+    "kit_0": [
+      0,
+      1,
+      4
+    ],
+    "main_2": [
+      0,
+      4
+    ]
+  },
+  "actions": [
+    "Common_Push_A@RX_78_2"
+  ],
+  "attributes": {
+    "name": "高达",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 75,
+        "air": 50,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 35,
+      "melee": 25,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 20,
+        "flat": 300
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 100
+      },
+      "melee": {
+        "percent": 15,
+        "flat": 350
+      },
+      "dp": {
+        "percent": 15,
+        "flat": 25
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 10,
+          "flat": 25
+        },
+        "beam": {
+          "percent": 5,
+          "flat": 25
+        },
+        "melee": {
+          "percent": 5,
+          "flat": 150
+        },
+        "dp": {
+          "percent": 10,
+          "flat": 25
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "unit": "MS_09D",
+  "allowedWeapons": [
+    "ZN_HeatSaber_AF_A",
+    "ZN_MMP80MG@MS_09D",
+    "ZN_360mmBazooka@MS_09D"
+  ],
+  "handheldSlots": {
+    "0": "ZN_HeatSaber_AF_A",
+    "1": "ZN_MMP80MG@MS_09D",
+    "3": "ZN_360mmBazooka@MS_09D"
+  },
+  "fixedSlots": {
+    "2": "none@MS_09D",
+    "4": "ZN_MS_09_ChestBeam@MS_09D",
+    "5": "ZN_Panzerfaust@MS_09D"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_1",
+      "name": "360mm火箭筒套件",
+      "cost": 0
+    },
+    {
+      "id": "kit_0",
+      "name": "MMP-80机枪套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "kit_1": 3,
+    "kit_0": 1
+  },
+  "kitMainSlots": {
+    "kit_1": [
+      0,
+      3,
+      4
+    ],
+    "kit_0": [
+      0,
+      1,
+      4,
+      5
+    ]
+  },
+  "actions": [
+    "Common_Push_A@MS_09D"
+  ],
+  "attributes": {
+    "name": "大魔热带式样",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 50,
+        "water": 25,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 30,
+      "melee": 5,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 15,
+        "flat": 150
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 10,
+        "flat": 50
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 10
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

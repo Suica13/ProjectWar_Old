@@ -1,0 +1,606 @@
+{
+  "id": "EF_RX_75_MS_L",
+  "name": "导弹发射器",
+  "sourceUnit": "RX_75",
+  "mountType": "fixed",
+  "compatibleUnits": [
+    "RX_75"
+  ],
+  "weapon": {
+    "id": "EF_RX_75_MS_L",
+    "name": "导弹发射器",
+    "type": "shell",
+    "min": 3,
+    "max": 4,
+    "en": 10,
+    "sourceName": "EF_RX_75_MS_L",
+    "slot": "primary",
+    "clip": "Common_StandShoot_A",
+    "damagePerShot": 1500,
+    "damageComponents": {
+      "shell": 1500
+    },
+    "hitsPerShot": 1,
+    "attack": {
+      "steps": [
+        {
+          "animation": "Common_StandShoot_A",
+          "delay": 0.3
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.15
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.15
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.15
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.15
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0
+        },
+        {
+          "delay": 0.3
+        }
+      ],
+      "startAnimation": null
+    },
+    "partBreakModifier": 1,
+    "changeHeldWeapon": false,
+    "projectile": {
+      "texture": "../../projectiles/Missile_3.png",
+      "scale": 0.35,
+      "speed": 35,
+      "forwardOffset": -5,
+      "rotation": 0,
+      "trail": {
+        "kind": "smoke",
+        "texture": "effects/trails/RocketTrailLine_1.png",
+        "color": "#dddddd",
+        "lifetime": 0.34,
+        "alpha": 0.35,
+        "width": 15.2,
+        "glow": 0
+      },
+      "homingTurnRate": 2.8
+    },
+    "hitEffect": "Explosion_Hit_1_XS",
+    "sound": {
+      "file": "../../sounds/Missile_1.ogg",
+      "volume": 0.25
+    },
+    "targetModifiers": {
+      "air": 1.25,
+      "water": 0.75,
+      "ground": 1,
+      "space": 1
+    },
+    "muzzleEffects": [
+      "BZ_Fire_1_S",
+      "BZ_Fire_1_S"
+    ],
+    "category": "missile",
+    "nativePayload": {
+      "ShellDamage": 600,
+      "DpDamage": 300,
+      "PartBreakModifier": 1,
+      "CockpitBreakModifier": 1,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiSizeLargeDamage": 1,
+      "AntiSizeSmallDamage": 0.75,
+      "AntiBuilding": 1,
+      "AntiAqua": 0.75,
+      "AntiAir": 1.25,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "HeightHitRange": 20,
+      "HeightChangeSpeed": 2,
+      "ProjectileSpeed": 35,
+      "ProjectileTurnspeed": 1.5,
+      "ProjectileSpread": 0,
+      "ProjectileExplosionRange": 35,
+      "ProjectileLife": 45
+    },
+    "antiSize": {
+      "small": {
+        "damage": 0.75
+      },
+      "large": {
+        "damage": 1
+      }
+    },
+    "nativeTiming": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RX_75_MS.gw",
+      "barrel": "EF_RX_75_MS",
+      "entry": "hiddenAction_EF_RX_75_MS_Fire",
+      "cooldown": 7,
+      "duration": 1.2,
+      "firstShot": 0.3,
+      "lastShot": 0.9,
+      "firingEvents": 10,
+      "projectiles": 10,
+      "declaredEnergy": 35,
+      "energyMode": "perVolley",
+      "energyPerEmission": 0,
+      "energy": 35,
+      "actions": [
+        "hiddenAction_EF_RX_75_MS_Fire",
+        "hiddenAction_SetAttackingOn",
+        "hiddenAction_SendEnemyTryAttack_Shoot",
+        "hiddenAction_EF_RX_75_MS_SetWeaponIndex",
+        "hiddenAction_EF_RX_75_MS_B10_Step_1",
+        "hiddenAction_EF_RX_75_MS_Fire_Step_1",
+        "hiddenAction_EF_RX_75_MS_Fire_Step_2",
+        "hiddenAction_EF_RX_75_MS_Fire_Step_Sub",
+        "hiddenAction_EF_RX_75_MS_Fire_Step_3",
+        "hiddenAction_EF_RX_75_MS_Fire_Step_Final",
+        "hiddenAction_SetAttackingOff"
+      ]
+    },
+    "displayIndex": 0,
+    "level": 1,
+    "levelSource": "Units/BattleUnits/Weapon/Shell/EF_RX_75_MS.gw",
+    "localization": {
+      "zh": {
+        "name": "陆战型导弹发射器"
+      },
+      "en": {
+        "name": "Ground Type Missile Launcher"
+      },
+      "ja": {
+        "name": "陸戦型ミサイル・ランチャー"
+      }
+    },
+    "source": {
+      "file": "Units/BattleUnits/Weapon/Shell/EF_RX_75_MS.gw",
+      "barrels": [
+        {
+          "id": "EF_RX_75_MS",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "id": "EF_RX_75_MS_L",
+          "x": -10,
+          "y": 10
+        }
+      ]
+    },
+    "muzzle": {
+      "mounts": [
+        {
+          "bone": "Body",
+          "offset": {
+            "x": 10,
+            "y": 10
+          }
+        },
+        {
+          "bone": "Body",
+          "offset": {
+            "x": -10,
+            "y": 10
+          }
+        }
+      ]
+    },
+    "role": "guided_missile",
+    "requiredParts": [
+      "rightArm"
+    ],
+    "tuning": {
+      "magazine": 3,
+      "reload": 2,
+      "interval": 1,
+      "windup": 0,
+      "speed": 1200,
+      "range": 1500,
+      "switchTime": 0.1
+    },
+    "volley": {
+      "count": 3,
+      "interval": 0.12
+    },
+    "energyMode": "magazine",
+    "energyCost": 0,
+    "reloadEnergy": 30,
+    "infiniteAmmo": false,
+    "lockSeconds": 2,
+    "icon": "ui/weapon-icons/Missile_1.png",
+    "availability": {
+      "hidden": true,
+      "reasons": [
+        "paired_weapon"
+      ],
+      "mergedInto": "EF_RX_75_MS"
+    },
+    "balanceStatus": "placeholder",
+    "switchAnimation": false
+  },
+  "presentation": {
+    "layers": [],
+    "animations": {
+      "Common_StandShoot_A": {
+        "duration": 2,
+        "curves": {
+          "Head": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Eye": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Pelvis": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Body": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "LeftArm": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "RightArm": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "LeftShoulder": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "RightShoulder": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "LeftWeapon": {
+            "x": [
+              [
+                0,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "RightWeapon": {
+            "x": [
+              [
+                0,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "Attachment12": {
+            "x": [
+              [
+                0,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "textures": {}
+  }
+}

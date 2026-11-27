@@ -1,4 +1,4 @@
-import { ENTRY_STYLES } from "./entry-animation.js";
+import { ENTRY_STYLES, LANDING_SETTLE } from "./entry-animation.js";
 import { unitData } from "./catalog.js";
 import { LOWER_BONES, locomotionKey, clipTime } from "./animation-state.js";
 import {
@@ -133,7 +133,7 @@ export function actorLocalPose(data, a, time) {
   data = unitData(data, a);
   // Brake with the unit's native reversing thrust clip before touchdown.
   const landingAge=a.entryLandedAt==null?Infinity:time-a.entryLandedAt;
-  if(!a.entryPoseSample && a.hp>0 && !a.stun && (a.entryActive||landingAge<.12)){
+  if(!a.entryPoseSample && a.hp>0 && !a.stun && (a.entryActive||landingAge<LANDING_SETTLE)){
     const start=a.entryAnimationStart??a.clipStart,age=Math.max(0,time-start);
     const base={...a,entryPoseSample:true,clipStart:start,locomotionStart:start,attack:null,boosting:true,moving:true};
     const brakeAt=(ENTRY_STYLES[a.entryStyle]||ENTRY_STYLES.slide).duration*.75;
@@ -142,7 +142,10 @@ export function actorLocalPose(data, a, time) {
     const braking=blendPose(forward,reverse,(age-brakeAt)/(.08/1.5));
     if(a.entryActive)return braking;
     const grounded=actorLocalPose(data,{...a,entryPoseSample:true},time);
-    return blendPose(braking,grounded,landingAge/.12);
+    // Keep braking through touchdown. New player actions can interrupt immediately.
+    const acting=a.moving||a.attack||a.guarding||a.charging||a.reload>0||a.switchUntil>time;
+    const progress=acting?landingAge/.08:Math.max(0,(landingAge-.18)/(LANDING_SETTLE-.18));
+    return blendPose(braking,grounded,progress);
   }
   if (data.unit.rig?.version === 1) return originalPose(data, a, time);
   if (!data.runtimeAnimations)
@@ -182,7 +185,7 @@ export function actorLocalPose(data, a, time) {
   }
   let action = null,
     actionElapsed = elapsed;
-  if (a.switchUntil > time) {
+  if (a.switchUntil > time && data.weapons[a.slot]?.switchAnimation !== false) {
     action = "Switch";
     actionElapsed =
       ((time - a.switchStart) * data.runtimeAnimations.Switch.duration) /
@@ -379,7 +382,7 @@ export function originalPose(data, a, time) {
     !a.stun &&
     !a.attack &&
     time > a.switchStart &&
-    time < a.switchUntil
+    time < a.switchUntil && data.weapons[a.slot]?.switchAnimation !== false
   ) {
     // Add a smooth draw/ready gesture without restarting locomotion. Rotate
     // both legacy model-space tracks around the same shoulder so the sword
@@ -515,7 +518,7 @@ export function visible(layer, a, data) {
       data?.weapons[a.slot ?? data.kitSlots?.[a.kit] ?? 1]?.id,
     weaponDisplayIndex:
       a.slot === 0
-        ? a.unitId === "MS_06F" && a.attack?.slot === 0 && !a.attack.skill
+        ? data?.weapons[0]?.id === "ZN_HeatHawk_A" && a.attack?.slot === 0 && !a.attack.skill
           ? 11
           : (data?.weapons[0]?.displayIndex ?? 1)
         : 0,
@@ -542,7 +545,7 @@ export async function loadImages(data) {
       Object.entries(model.unit.materials.textures).map(
         async ([name, file]) => {
           const image = new Image();
-          image.src = assetUrl(`units/${model.unit.id}/${file}`);
+          image.src = assetUrl(file.startsWith("@/") ? file.slice(2) : `units/${model.unit.id}/${file}`);
           await image.decode();
           images[name] = image;
         },

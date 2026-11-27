@@ -1,0 +1,281 @@
+{
+  "id": "Common_SingleVulcan_RX_79_G",
+  "name": "胸部火神炮",
+  "sourceUnit": "RX_79_G",
+  "mountType": "fixed",
+  "compatibleUnits": [
+    "RX_79_G"
+  ],
+  "weapon": {
+    "id": "Common_SingleVulcan_RX_79_G",
+    "name": "胸部火神炮",
+    "type": "shell",
+    "min": 2,
+    "max": 3,
+    "en": 10,
+    "sourceName": "Common_SingleVulcan_RX_79_G",
+    "slot": "fixed",
+    "clip": null,
+    "damagePerShot": 1500,
+    "damageComponents": {
+      "shell": 1500
+    },
+    "hitsPerShot": 1,
+    "attack": {
+      "steps": [
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        }
+      ],
+      "startAnimation": null
+    },
+    "partBreakModifier": 1,
+    "changeHeldWeapon": false,
+    "projectile": {
+      "texture": "../../projectiles/MG_1.png",
+      "scale": 0.25,
+      "speed": 90,
+      "forwardOffset": -10,
+      "rotation": 0,
+      "trail": {
+        "kind": "tracer",
+        "texture": "projectiles/MG_1.png",
+        "color": "#ffe4a0",
+        "lifetime": 0.0325,
+        "alpha": 1,
+        "width": 2,
+        "glow": 4,
+        "opaque": true
+      },
+      "alpha": 1,
+      "lengthScale": 0.5
+    },
+    "hitEffect": "MG_Hit_1_S",
+    "sound": {
+      "file": "../../sounds/Vulcan_1.ogg",
+      "volume": 0.2
+    },
+    "targetModifiers": {
+      "air": 2,
+      "water": 0.75,
+      "ground": 1,
+      "space": 1
+    },
+    "muzzleEffects": [
+      "MG_Fire_1_S"
+    ],
+    "nativePayload": {
+      "ShellDamage": 300,
+      "DpDamage": 300,
+      "PartBreakModifier": 1,
+      "CockpitBreakModifier": 0.5,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiSizeLargeDamage": 1,
+      "AntiSizeSmallDamage": 1,
+      "AntiBuilding": 1,
+      "AntiAqua": 0.75,
+      "AntiAir": 2,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "HeightChangeSpeed": 2,
+      "HeightHitRange": 25,
+      "ProjectileSpeed": 90,
+      "ProjectileSpread": 8,
+      "ProjectileLife": 20
+    },
+    "antiSize": {
+      "small": {
+        "damage": 1
+      },
+      "large": {
+        "damage": 1
+      }
+    },
+    "nativeTiming": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_SingleVulcan_RX_79_G.gw",
+      "barrel": "Common_SingleVulcan_RX_79_G",
+      "entry": "automatic_turret",
+      "cooldown": 3,
+      "duration": 1.3,
+      "firstShot": 0,
+      "lastShot": 1.3,
+      "firingEvents": 14,
+      "projectiles": 14,
+      "declaredEnergy": 0,
+      "energyMode": "perShot",
+      "energyPerEmission": 0,
+      "energy": 0,
+      "actions": []
+    },
+    "category": "machine_gun",
+    "rangeRole": "short_secondary",
+    "level": 1,
+    "levelSource": "Units/BattleUnits/Weapon/Shell/Common_SingleVulcan_RX_79_G.gw",
+    "source": {
+      "file": "Units/BattleUnits/Weapon/Shell/Common_SingleVulcan_RX_79_G.gw",
+      "barrelX": -5,
+      "barrelY": 6,
+      "damageComponents": {
+        "shell": 300
+      },
+      "projectileCount": 1,
+      "barrels": [
+        {
+          "id": "Common_SingleVulcan_RX_79_G",
+          "x": -5,
+          "y": 6
+        }
+      ]
+    },
+    "muzzle": {
+      "bone": "Body",
+      "offset": {
+        "x": -5,
+        "y": 6
+      }
+    },
+    "localization": {
+      "zh": {
+        "name": "胸部火神炮"
+      },
+      "en": {
+        "name": "Chest Vulcan"
+      },
+      "ja": {
+        "name": "胸部バルカン砲"
+      }
+    },
+    "requiredParts": [],
+    "legacyBalance": {
+      "damageComponents": {
+        "shell": 150
+      },
+      "damagePerShot": 150,
+      "en": 0
+    },
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "interval": 0.13,
+      "windup": 0,
+      "speed": 1200,
+      "range": 1500,
+      "switchTime": 0.1,
+      "projectileSpeedMultiplier": 8
+    },
+    "burst": {
+      "count": 16,
+      "interval": 0.1,
+      "cooldown": 4
+    },
+    "energyMode": "free",
+    "pellets": 1,
+    "energyCost": 0,
+    "reloadEnergy": 0,
+    "infiniteAmmo": true,
+    "icon": "ui/weapon-icons/Ciws_1.png",
+    "switchAnimation": false,
+    "balanceStatus": "placeholder"
+  },
+  "presentation": {
+    "layers": [],
+    "animations": {},
+    "textures": {}
+  }
+}

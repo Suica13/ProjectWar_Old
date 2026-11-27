@@ -1,0 +1,135 @@
+{
+  "unit": "EMS_10_1",
+  "allowedWeapons": [
+    "ZN_HeatHawk_F@EMS_10_1",
+    "ZN_120mmMG@EMS_10_1",
+    "ZN_270mmBazooka@EMS_10_1",
+    "ZN_135mmAntiShipSniper"
+  ],
+  "handheldSlots": {
+    "0": "ZN_HeatHawk_F@EMS_10_1",
+    "1": "ZN_120mmMG@EMS_10_1",
+    "3": "ZN_270mmBazooka@EMS_10_1",
+    "4": "ZN_135mmAntiShipSniper"
+  },
+  "fixedSlots": {
+    "2": "none@EMS_10_1",
+    "5": "ZN_Panzerfaust_Orange@EMS_10_1"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_0",
+      "name": "120mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "120mm机枪套件"
+        },
+        "en": {
+          "name": "120mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "120mmマシンガン装備"
+        }
+      }
+    },
+    {
+      "id": "kit_1",
+      "name": "270mm火箭筒套件",
+      "cost": 0
+    },
+    {
+      "id": "kit_2",
+      "name": "狙击步枪套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "kit_0": 1,
+    "kit_1": 3,
+    "kit_2": 4
+  },
+  "kitMainSlots": {
+    "kit_0": [
+      0,
+      1,
+      5
+    ],
+    "kit_1": [
+      0,
+      3,
+      5
+    ],
+    "kit_2": [
+      0,
+      4,
+      5
+    ]
+  },
+  "actions": [
+    "Common_Push_A@EMS_10_1"
+  ],
+  "attributes": {
+    "name": "兹达[指挥官机]",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 25,
+      "melee": 25,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 10,
+        "flat": 50
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 5,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 10,
+          "flat": 25
+        },
+        "beam": {
+          "percent": 0,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 5,
+          "flat": 150
+        },
+        "dp": {
+          "percent": 10,
+          "flat": 25
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}

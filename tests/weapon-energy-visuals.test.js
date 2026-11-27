@@ -10,7 +10,7 @@ test('heavy projectiles retain original sprites and distinct trails in crowded b
  for(const model of [data,...Object.values(data.roster)])for(const [slot,w] of model.weapons.entries()){
   if(!['cannon','bazooka','missile'].includes(w.category))continue;
   const cfg=w.projectile;assert.ok(fs.existsSync(new URL('../public/assets/'+cfg.texture.replace('../../',''),import.meta.url)));assert.notEqual(cfg.trail.kind,'tracer');
-  if(w.category==='bazooka'){assert.equal(cfg.scale,1.15);assert.equal(cfg.trail.lifetime,.357);assert.equal(cfg.trail.alpha,.45);}
+  if(w.category==='bazooka'&&w.type!=='beam'){assert.equal(cfg.scale,1.15);assert.equal(cfg.trail.lifetime,.357);assert.equal(cfg.trail.alpha,.45);}
   const image={width:12,height:24},drawn=[];const ctx=new Proxy({globalAlpha:1,drawImage:(...v)=>drawn.push(v)},{get:(o,k)=>k in o?o[k]:()=>{}});
   drawProjectile(ctx,data,{[cfg.texture.replace('../../','')]:image},{unitId:model.unit.id,slot,x:0,y:0,angle:0,life:1,speed:100},0,true);assert.equal(drawn[0][0],image);
  }

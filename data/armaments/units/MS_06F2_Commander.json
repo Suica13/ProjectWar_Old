@@ -1,0 +1,139 @@
+{
+  "unit": "MS_06F2_Commander",
+  "allowedWeapons": [
+    "ZN_HeatHawk_F",
+    "Common_Grenade_A@MS_06F2_Commander",
+    "ZN_Panzerfaust@MS_06F2_Commander",
+    "ZN_MMP80MG_Kai",
+    "ZN_360mmBazooka@MS_06F2_Commander",
+    "ZN_120mmMG_AntiAir@MS_06F2_Commander"
+  ],
+  "handheldSlots": {
+    "0": "ZN_HeatHawk_F",
+    "1": "Common_Grenade_A@MS_06F2_Commander",
+    "3": "ZN_Panzerfaust@MS_06F2_Commander",
+    "4": "ZN_MMP80MG_Kai",
+    "5": "ZN_360mmBazooka@MS_06F2_Commander",
+    "6": "ZN_120mmMG_AntiAir@MS_06F2_Commander"
+  },
+  "fixedSlots": {
+    "2": "none@MS_06F2_Commander"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_2",
+      "name": "机枪套件",
+      "cost": 0
+    },
+    {
+      "id": "kit_3",
+      "name": "360mm火箭筒套件",
+      "cost": 0
+    },
+    {
+      "id": "kit_4",
+      "name": "120mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "120mm机枪套件"
+        },
+        "en": {
+          "name": "120mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "120mmマシンガン装備"
+        }
+      }
+    }
+  ],
+  "kitSlots": {
+    "kit_2": 1,
+    "kit_3": 1,
+    "kit_4": 1
+  },
+  "kitMainSlots": {
+    "kit_2": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "kit_3": [
+      0,
+      1,
+      5
+    ],
+    "kit_4": [
+      0,
+      1,
+      6
+    ]
+  },
+  "actions": [
+    "Common_Push_A@MS_06F2_Commander"
+  ],
+  "attributes": {
+    "name": "扎古II后期型[指挥官机]",
+    "stats": {
+      "hp": 20000,
+      "en": 500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 25,
+      "melee": 20,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 10,
+        "flat": 100
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 10,
+        "flat": 50
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 15
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 1,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 1,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 1,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 1,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general"
+  }
+}
