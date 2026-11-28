@@ -138,5 +138,36 @@
     "machine_gun": [
       2
     ]
+  },
+  "mobility": {
+    "moveSpeed": 0.75,
+    "boostSpeed": 1.65,
+    "moveRotateSpeed": 143.2394487827058,
+    "boostRotateSpeed": 143.2394487827058,
+    "moveAccelerationTime": 0.1,
+    "moveFrontSpeedModifier": 1,
+    "moveSideSpeedModifier": 0.9,
+    "moveBackSpeedModifier": 0.8,
+    "boostFrontSpeedModifier": 1,
+    "boostSideSpeedModifier": 0.85,
+    "boostBackSpeedModifier": 0.7,
+    "boostStartForceSpeed": 2.1999999999999997,
+    "boostStartForceFromRest": 0,
+    "boostStartForceAccelerationTime": 0.1,
+    "boostStartForceHoldTime": 0.25,
+    "boostStartForceDecelerationTime": 0.1,
+    "worldScale": 240,
+    "shield": {
+      "shieldMoveSpeedPerBuff": 0.98,
+      "shieldBoostSpeedPerBuff": 0.98
+    },
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79L/RGM_79L.ini"
+  },
+  "nativeMobilitySource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79L/RGM_79L.ini",
+    "baseMoveSpeed": 0.75,
+    "boostMoveSpeed": 1.65,
+    "baseTurnSpeed": 2.5,
+    "shieldSpeed": 0.98
   }
 }

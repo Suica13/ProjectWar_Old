@@ -2,6 +2,7 @@
 const source='F:/ProjectGreed',target='public/assets',read=p=>JSON.parse(fs.readFileSync(p)),data=read(target+'/rgm79.json'),definitions=read(source+'/assets/weapons.json').definitions,effects=read(source+'/assets/effects/effects.json'),tree=read(source+'/shared/development-tree.json');
 const merge=(a,b)=>{const out=structuredClone(a||{});for(const [k,v] of Object.entries(b||{}))out[k]=v&&typeof v==='object'&&!Array.isArray(v)?merge(out[k],v):v;return out;};
 const copy=(src,dest)=>{fs.mkdirSync(path.dirname(target+'/'+dest),{recursive:true});fs.copyFileSync(src,target+'/'+dest);};
+for(const file of ['Grenade_2.png','Mortar_1.png'])copy(source+'/assets/ui/weapon-icons/'+file,'ui/weapon-icons/'+file);
 const candidates=[...new Set(['EFSF','ZEON'].flatMap(f=>tree[f].filter(n=>n.era==='UC_0079_T1').flatMap(n=>n.unlocks)))],manifest={era:'UC_0079_T1',source:'ProjectGreed',selection:'EFSF and ZEON technology nodes; unitTags includes MS',units:[],added:[]};
 const known=new Set(['RGM_79','MS_06F','RGM_79_G','MS_09','RX_78_1','MS_14A','RX_77_2']),templates=[data,...Object.values(data.roster)].flatMap(m=>m.weapons).filter(w=>!w.disabled);
 for(const id of candidates){
@@ -10,7 +11,7 @@ for(const id of candidates){
  for(const file of Object.values(unit.materials.textures))copy(path.resolve(dir,file),`units/${id}/${file}`);
  const weapon=(id)=>{const ref=unit.weapons[id],native=merge(definitions[ref.ref],ref.overrides);for(const key of ref.remove||[])delete native[key];
   const template=templates.find(w=>w.category===native.category&&w.type===native.type)||templates.find(w=>w.type===native.type)||data.weapons[1];
-  const w={...structuredClone(template),...native,id,tuning:{...template.tuning},icon:template.icon,balanceStatus:'placeholder'};
+  const w={...structuredClone(template),...native,id,tuning:{...template.tuning},icon:native.category==='mortar'?'ui/weapon-icons/Mortar_1.png':/^Common_Grenade_/.test(id)?'ui/weapon-icons/Grenade_2.png':template.icon,balanceStatus:'placeholder'};
   if(w.clip&&!animations[w.clip])w.clip='Common_Idle';
   w.damagePerShot=w.type==='melee'?5000:1500;w.damageComponents={[w.type==='melee'?'melee':w.type==='beam'?'beam':'shell']:w.damagePerShot};w.nativePayload={...w.nativePayload,DpDamage:300};
   w.en=10;w.energyMode=w.type==='melee'?'none':w.type==='beam'?'heat':/Vulcan/.test(id)?'free':'magazine';w.energyCost=w.energyMode==='heat'?10:0;w.reloadEnergy=w.energyMode==='magazine'?30:0;w.infiniteAmmo=w.energyMode!=='magazine';

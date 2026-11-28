@@ -175,5 +175,36 @@
       8,
       10
     ]
+  },
+  "mobility": {
+    "moveSpeed": 0.65,
+    "boostSpeed": 1.5,
+    "moveRotateSpeed": 114.59155902616465,
+    "boostRotateSpeed": 114.59155902616465,
+    "moveAccelerationTime": 0.1,
+    "moveFrontSpeedModifier": 1,
+    "moveSideSpeedModifier": 0.9,
+    "moveBackSpeedModifier": 0.8,
+    "boostFrontSpeedModifier": 1,
+    "boostSideSpeedModifier": 0.85,
+    "boostBackSpeedModifier": 0.7,
+    "boostStartForceSpeed": 2,
+    "boostStartForceFromRest": 0,
+    "boostStartForceAccelerationTime": 0.1,
+    "boostStartForceHoldTime": 0.25,
+    "boostStartForceDecelerationTime": 0.1,
+    "worldScale": 240,
+    "shield": {
+      "shieldMoveSpeedPerBuff": 0.98,
+      "shieldBoostSpeedPerBuff": 0.98
+    },
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_80PR/RX_80PR_GroundType.ini"
+  },
+  "nativeMobilitySource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_80PR/RX_80PR_GroundType.ini",
+    "baseMoveSpeed": 0.65,
+    "boostMoveSpeed": 1.5,
+    "baseTurnSpeed": 2,
+    "shieldSpeed": 0.98
   }
 }

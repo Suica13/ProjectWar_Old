@@ -3,6 +3,7 @@ const read=p=>JSON.parse(fs.readFileSync(p,'utf8').replace(/^\uFEFF/,'')),save=(
 const merge=(a,b)=>{const o=structuredClone(a||{});for(const[k,v]of Object.entries(b||{}))o[k]=v&&typeof v==='object'&&!Array.isArray(v)?merge(o[k],v):v;return o;};
 const resolve=(u,id)=>{const r=u.weapons[id],w=merge(defs[r.ref],r.overrides);for(const k of r.remove||[])delete w[k];return {...w,id};};
 const copy=(src,dst)=>{fs.mkdirSync(path.dirname('public/assets/'+dst),{recursive:true});fs.copyFileSync(src,'public/assets/'+dst);};
+for(const file of ['Grenade_2.png','Mortar_1.png'])copy(root+'/ui/weapon-icons/'+file,'ui/weapon-icons/'+file);
 const entries=Object.fromEntries(fs.readdirSync('data/armaments/weapons').map(f=>[f.slice(0,-5),read('data/armaments/weapons/'+f)]));
 for(const file of fs.readdirSync('data/armaments/units')){
  const id=file.slice(0,-5),c=read('data/armaments/units/'+file),p=read('data/armaments/profiles/'+file),u=read(root+'/units/'+id+'/unit.json');c.kitSecondarySlots??={};
@@ -32,7 +33,9 @@ for(const file of fs.readdirSync('data/armaments/units')){
   }
   const entry=entries[c.fixedSlots[slot]||c.handheldSlots[slot]],gun=entry.weapon;
   if(entry.mountType==='fixed'&&source===u)for(const kit of c.kits){if(!source.weaponKits.find(k=>k.id===kit.id)?.weapons.includes(wid))continue;const arr=c.kitSecondarySlots[kit.id]??=[];if(!arr.includes(+slot))arr.push(+slot);}
+  if(/^Common_Grenade_/.test(wid))gun.icon='ui/weapon-icons/Grenade_2.png';
   if(w.category==='mortar'){
+   gun.icon='ui/weapon-icons/Mortar_1.png';
    gun.mortar={range:3200,radius:150,delay:3,channel:3,count:Math.max(3,(w.attack?.steps||[]).reduce((n,s)=>n+(s.shots||0),0)),interval:.3};
    gun.energyMode='magazine';gun.infiniteAmmo=false;gun.tuning.magazine=gun.mortar.count*3;gun.tuning.reload=3;gun.tuning.interval=8;gun.reloadEnergy=(w.en||10)*3;gun.energyCost=0;delete gun.heat;delete gun.volley;delete gun.burst;
    gun.projectile.groundTarget=true;gun.tuning.range=3200;gun.tuning.speed=1000;gun.nativePayload={...gun.nativePayload,ProjectileExplosionRange:35,ProjectileBlastRange:60};

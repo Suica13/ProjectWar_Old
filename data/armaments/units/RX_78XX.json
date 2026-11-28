@@ -146,5 +146,36 @@
     "kit_1": [
       6
     ]
+  },
+  "mobility": {
+    "moveSpeed": 0.7,
+    "boostSpeed": 2.2,
+    "moveRotateSpeed": 157.5633936609764,
+    "boostRotateSpeed": 157.5633936609764,
+    "moveAccelerationTime": 0.1,
+    "moveFrontSpeedModifier": 1,
+    "moveSideSpeedModifier": 0.9,
+    "moveBackSpeedModifier": 0.8,
+    "boostFrontSpeedModifier": 1,
+    "boostSideSpeedModifier": 0.85,
+    "boostBackSpeedModifier": 0.7,
+    "boostStartForceSpeed": 2.9333333333333336,
+    "boostStartForceFromRest": 0,
+    "boostStartForceAccelerationTime": 0.1,
+    "boostStartForceHoldTime": 0.25,
+    "boostStartForceDecelerationTime": 0.1,
+    "worldScale": 240,
+    "shield": {
+      "shieldMoveSpeedPerBuff": 1,
+      "shieldBoostSpeedPerBuff": 1
+    },
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_78XX/RX_78XX.ini"
+  },
+  "nativeMobilitySource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_78XX/RX_78XX.ini",
+    "baseMoveSpeed": 0.7,
+    "boostMoveSpeed": 2.2,
+    "baseTurnSpeed": 2.75,
+    "shieldSpeed": 1
   }
 }

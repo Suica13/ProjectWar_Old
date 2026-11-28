@@ -2287,6 +2287,592 @@ header .mission {
 .editor-fields label{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,1.4fr)}.editor-fields input{width:100%}.editor-fields input[type=checkbox]{justify-self:end;width:22px}
 
 #tacticalMap .tactical-layers{position:relative;width:1200px;height:760px;margin:auto}#tacticalMap canvas.tactical-cursor{position:absolute;inset:0;pointer-events:none}
+.warehouse-formation-unit {width:155px;height:92px;display:flex;flex-direction:column;align-items:center;padding:0;background:#203747;border:1px solid #658193;}
+.warehouse-formation-unit canvas {height:62px;width:110px;}.warehouse-formation-unit span{font-size:16px;}
+.warehouse-card {min-width:0;min-height:0;display:flex;flex-direction:column;gap:5px;padding:9px;background:#142a39;border:1px solid #526e7e;border-radius:6px;touch-action:none;overflow:hidden;}
+.warehouse-card.in-formation{border:2px solid #58ceab;}.warehouse-card.drop-target{outline:3px solid #8ce9f1;background:#2b5060;}.warehouse-card.dragging{opacity:.65;}
+.warehouse-preview{position:relative;flex:1;min-height:65px;background-size:cover;background-position:center;}.warehouse-preview canvas{width:100%;height:100%;object-fit:contain;pointer-events:none;}
+.warehouse-name{display:flex;align-items:center;gap:5px;}.warehouse-name strong{font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;}.warehouse-name b{font-size:15px;color:#b2dcec;white-space:nowrap;}.warehouse-name canvas{flex:none;}
+.warehouse-card small{font-size:14px;color:#a8c2d1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.warehouse-card.empty{border-style:dashed;align-items:center;justify-content:center;color:#607e90;background:#102432;}.warehouse-card.empty span{font-size:44px;}
+#customizePanel #closeCustomize{position:static;padding:4px 12px;margin-right:10px;font-size:16px;flex:none;}
+#customizePanel:has(#closeCustomize:not([hidden])) .custom-banner strong{margin-left:0;}
+.custom-unit-list-panel .custom-panel-title{display:flex;align-items:center;}.custom-unit-list-panel .custom-panel-title span{margin-left:auto;}
 
-/* Paginated hangar */
-#hangarPanel:not([hidden]){display:block;overflow:auto;padding:16px 22px}#hangarPanel h2{font-size:20px;margin:0 0 8px}#hangarPanel #formationCards{gap:10px;padding:0 0 16px}#hangarPanel .formation-card{gap:6px;padding:8px;min-height:0}#hangarPanel .formation-card .storage-preview{height:88px}#hangarPanel .formation-card strong{font-size:15px}#hangarPanel .formation-pilot{display:none}#hangarPanel .formation-kit{max-width:100%;min-width:0}#start #hangarPanel .formation-actions button{font-size:14px;padding:5px}.hangar-header{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #416778;padding-top:10px}#hangarSlots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.hangar-slot{display:flex;position:relative;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:145px;padding:8px;background:#122d3b;border:1px solid #456574}.hangar-slot.in-formation{border:2px solid #83d49a;box-shadow:inset 0 0 8px #83d49a44}.hangar-slot.moving{outline:2px solid #f2cb65}.hangar-slot img{height:65px;max-width:100%;object-fit:contain;image-rendering:pixelated}.hangar-slot strong{font-size:15px;text-align:center;overflow-wrap:anywhere}.hangar-slot span{font-size:12px;color:#b7cbd7;text-align:center}.hangar-serial{position:absolute;top:4px;left:5px;color:#94b7ca}.hangar-slot-actions{display:flex;gap:5px;width:100%}#start .hangar-slot-actions button{flex:1;min-width:0;padding:4px;font-size:13px}#start .hangar-empty{width:100%;min-height:105px;background:transparent;border:1px dashed #456574;color:#94b7ca;font-size:14px}#hangarPages{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:12px 0 0}#start #hangarPages button{min-width:34px;padding:6px 10px;font-size:14px}#start #hangarPages button[aria-pressed=true]{border-color:#71d9ee;background:#194657}#customizePanel #closeCustomize{position:static;padding:3px 8px;font-size:14px}#customizePanel:has(#closeCustomize:not([hidden])) .custom-banner strong{margin-left:0}
+.warehouse-formation-unit img{height:62px;width:74px;object-fit:contain;}
+
+#menuNotice{display:none!important;}
+#start .base-panel{bottom:24px;}
+.formation-layout{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:22px;min-height:0;}
+#formationCards{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:16px;padding:0;min-height:0;}
+#formationCards .formation-card{min-height:0;padding:14px;gap:8px;overflow:hidden;}
+#formationCards .storage-preview{height:auto;min-height:75px;flex:1;}
+#formationCards .formation-pilot{height:48px;flex:none;}
+#formationCards .formation-pilot i{font-size:28px;}
+#formationCards .formation-card.selected{border-color:#75daee;box-shadow:inset 0 0 0 2px #75daee;}
+#formationInventory{min-height:0;display:flex;}
+#formationInventory>.custom-unit-list-panel{width:100%;}
+.hangar-layout.customize-workspace{grid-template-columns:440px 420px minmax(0,1fr) minmax(0,1fr);}
+.customize-workspace>.custom-right-column{grid-column:1;}
+.customize-workspace>.custom-armaments{grid-column:2;}
+.customize-workspace>.custom-weapon-details{grid-column:3;grid-row:1;min-width:0;min-height:0;border:1px solid #4e818f80;background:#091c28b5;display:flex;flex-direction:column;}
+#weaponDetailsBody{padding:18px;overflow:auto;min-height:0;color:#c9e5ef;font-size:17px;line-height:1.7;}
+#weaponDetailsBody>img{width:100%;height:120px;object-fit:contain;}
+#weaponDetailsBody h3{font-size:24px;color:#fff;}
+#weaponDetailsBody .armament-detail{display:block;margin:16px 0;}
+#armamentList .armament-card[role=button]{cursor:pointer;}
+#armamentList .armament-card.selected{border-color:#83ddf5;background:#183e50;}
+#customizePanel .custom-banner{display:flex;align-items:center;gap:10px;}
+
+#weaponDetailsBody>.armament-icon{position:static;display:block;transform:none;margin:0;max-width:100%;}
+
+/* Formation previews share the customization camera and canvas proportions. */
+#formationCards .formation-card{display:grid;grid-template-columns:minmax(0,1fr) 90px;grid-template-rows:minmax(0,1fr) auto auto;column-gap:14px;row-gap:8px;}
+#formationCards .storage-preview{grid-column:1;grid-row:1;width:100%;height:100%;min-height:0;max-height:280px;align-self:center;}
+#formationCards .formation-heading{grid-column:1;grid-row:2;min-width:0;}
+#formationCards .formation-kit{grid-column:1;grid-row:3;width:100%;min-width:0;}
+#formationCards .formation-actions{grid-column:2;grid-row:1 / 4;display:flex;flex-direction:column;justify-content:center;gap:16px;}
+#formationCards .formation-actions button{width:100%;min-width:0;height:48px;padding:8px;}
+#formationCards .formation-card.drop-target{border-color:#b2fff1;box-shadow:inset 0 0 0 3px #68dbb8;}
+.formation-drag-source{cursor:grab;touch-action:none;}
+.formation-drag-source.dragging{opacity:.45;cursor:grabbing;}
+.formation-drag-source{-webkit-user-drag:element;}.warehouse-tools input,.warehouse-tools select{height:42px;padding:8px 12px;background:#0b1c28;color:#d9edf7;border:1px solid #557b90;font-size:17px;}
+.warehouse-card{padding:0;gap:0;background:#0d2230;}.warehouse-name{height:48px;flex:none;padding:6px 10px;background:linear-gradient(90deg,#30596d,#193340);border-bottom:1px solid #526e7e;}.warehouse-name strong{font-size:18px;}.warehouse-name b{border:1px solid #bda25b;color:#ffe2a0;padding:3px 7px;border-radius:3px;font-size:17px;}.warehouse-name canvas{width:28px;height:28px;}
+.warehouse-preview{margin:10px 10px 0;border:1px solid #5a7786;min-height:70px;}.warehouse-tags{position:absolute;left:6px;top:6px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;pointer-events:none;}.warehouse-tags span{background:#101a2cdd;border:1px solid #9397bf;color:#d0d1ff;padding:2px 6px;font-size:14px;}.warehouse-tags [data-tag="EFSF"]{border-color:#63badc;color:#b9eeff;}.warehouse-tags [data-tag="ZEON"]{border-color:#cc646c;color:#ffbec3;}.warehouse-terrains{position:absolute;right:6px;bottom:6px;display:flex;gap:5px;}.warehouse-terrains span{padding:3px 7px;border:1px solid #c6a576;background:#8e581b;color:#fff;font-size:15px;}.warehouse-terrains .space{background:#633973;border-color:#b993cc;}.warehouse-terrains .inactive{opacity:.3;}.warehouse-bar,.warehouse-status{height:23px;line-height:21px;text-align:center;font-size:14px;color:#fff;border:1px solid #579390;background:#197966;}.warehouse-pilot img,.warehouse-pilot i{width:48px;height:48px;object-fit:cover;border:1px solid #638797;background:#173645;}
+
+/* Navigation already identifies the active page. */
+#start .base-heading{display:none;}
+#start .lobby-page,#start .base-panel{top:118px;bottom:24px;}
+
+.unit-drag-preview{position:fixed;width:72px;height:72px;object-fit:contain;transform:translate(-50%,-50%);pointer-events:none!important;z-index:99999;filter:drop-shadow(0 3px 5px #000a);image-rendering:pixelated;}
+/* Match the Greed shell proportions within the 1920 x 1080 stage. */
+#start{background:#0e1720;}
+#start::before{height:134px;background:#0e1720;border-bottom:1px solid #536a7b;box-shadow:none;}
+#start .menu-brand{top:12px;left:36px;font-size:30px;line-height:1.4;font-style:normal;width:240px;}
+#start .menu-brand small{font-size:10px;letter-spacing:3px;line-height:1.5;}
+#start .shell-primary{left:325px;top:29px;gap:8px;}
+#start .shell-primary button{width:260px;min-width:0;height:76px;background:#2d3e50;font-size:20px;border-color:#536a7b;}
+#start .shell-primary small{font-size:11px;}
+#start .shell-primary button[aria-pressed="true"]{background:#105574;border-color:#61c9ef;box-shadow:inset 0 -2px #61c9ef;}
+#baseNav{top:135px;width:268px;padding:24px 18px;background:#0e1720;border-color:#536a7b;gap:12px;}
+#baseNav button{min-height:58px;padding:14px 18px;font-size:18px;background:#202d3b;border-color:#536a7b;}
+#baseNav small{display:none;}
+#start .lobby-page,#start .base-panel{left:286px;right:18px;top:150px;bottom:14px;padding:16px;background:#0b1e28;border-color:#3c6173;}
+#shellProfile{top:40px;right:120px;gap:24px;align-items:center;font-size:16px;}
+#playerCurrency{display:flex;flex-direction:column;align-items:flex-start;gap:8px;}
+#playerCurrency span{display:flex;gap:7px;align-items:center;}
+#playerCurrency em{font-style:normal;}
+#shellProfile label{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:13px;}
+#shellProfile input{width:224px;height:34px;font-size:16px;border:1px solid #6a8496;border-radius:3px;}
+#shellSettings{top:43px;right:24px;height:47px;padding:9px 16px;font-size:16px;background:#2d3e50;border:1px solid #536a7b;border-radius:3px;}
+#clientVersion{left:42px;top:116px;font-size:10px;}
+
+#start .menu-brand small{font-size:8px;letter-spacing:2px;white-space:nowrap;}
+
+/* Greed typography and flat slate menu palette. */
+#start{font-family:Arial,"Microsoft YaHei",sans-serif;color:#e6f2fa;font-size:16px;}
+#start button,#start input,#start select{font-family:inherit;letter-spacing:0;text-shadow:none;}
+#start .menu-brand{top:32px;font-size:25px;font-weight:700;letter-spacing:1.5px;line-height:1.4;padding:0 0 0 16px;width:265px;color:#b5eaff;}
+#start .menu-brand small{font-size:11px;letter-spacing:1px;margin-top:8px;font-weight:400;}
+#clientVersion{top:106px;left:54px;color:#bddfee;}
+#start .shell-primary button{font-size:20px;font-weight:600;background:#2e3e50;box-shadow:none;}
+#start .shell-primary small{font-size:11px;letter-spacing:1.5px;color:#e2eef7;font-weight:400;}
+#baseNav button{font-size:17px;font-weight:400;background:#19242f;color:#dce9f3;border-color:#3b4f60;box-shadow:none;}
+#baseNav button[aria-pressed="true"]{background:#104e68;border-color:#66c8e9;box-shadow:inset 3px 0 #66c8e9;}
+#start .lobby-page,#start .base-panel{background:#1b242e;border-color:#5b7184;border-radius:3px;}
+#start :is(.warehouse-card,.formation-card,.custom-unit-card,.custom-armaments,.custom-weapon-details,.custom-parts,.unit-config){background:#16232e;border-color:#516d7e;}
+#start :is(.warehouse-name,.custom-panel-title,.custom-banner){background:#29495b;color:#e2f0fa;box-shadow:none;text-shadow:none;}
+#start .warehouse-name strong{font-size:17px;font-weight:600;}
+#start :is(.warehouse-title span,.custom-panel-title){font-size:17px;font-weight:600;}
+#start :is(.warehouse-tools,.warehouse-tabs button,.warehouse-pages button){font-size:16px;}
+#start :is(.warehouse-tabs button,.warehouse-pages button,.warehouse-prepare,.formation-actions button,.unit-info-tabs button,.armament-tabs button){background:#243a48;border:1px solid #496778;color:#e4f1fa;border-radius:3px;box-shadow:none;}
+#start :is(.warehouse-tabs button,.warehouse-pages button,.unit-info-tabs button,.armament-tabs button)[aria-pressed="true"]{background:#10516b;border-color:#64c9e9;}
+#start input,#start select{background:#0f1923;color:#e4f2ff;border-color:#5c778a;border-radius:3px;font-weight:400;}
+#start .custom-unit-card[aria-pressed="true"]{background:#204557;border-color:#67c5df;box-shadow:inset 3px 0 #67c5df;}
+#shellProfile{color:#88c2df;font-size:14px;}
+#playerCurrency b{font-weight:400;}#playerCurrency .resource-money{color:#ffc952;}#playerCurrency .resource-supplies{color:#75e4ac;}
+#shellProfile label{font-size:13px;}#shellProfile input{font-size:16px;}
+#shellSettings{font-size:16px;color:#e6f2fa;background:#2e3e50;}
+#battleEntry{min-height:0;margin:250px 12px 0;padding:28px;border:1px solid #5b7184;border-radius:3px;gap:0;}
+#battleEntry>.eyebrow,#battleEntry>h2{display:none;}
+#start #openBattle{width:440px;min-height:80px;background:#0784a8;border:1px solid #39b1d2;border-radius:3px;color:#fff;font-size:28px;font-weight:700;box-shadow:none;}
+#start button:hover:not(:disabled){filter:brightness(1.12);}
+
+/* Formation controls share the name row; no reserved side column. */
+#formationCards .formation-card{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;}
+#formationCards .storage-preview{grid-column:1;width:100%;max-height:none;position:relative;}
+#formationCards .formation-heading{display:flex;align-items:center;gap:8px;grid-column:1;min-width:0;}
+#formationCards .formation-heading strong{font-size:20px;min-width:0;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+#formationCards .formation-heading .card-cost{font-size:14px;flex:none;}
+#formationCards .formation-actions{display:flex;flex-direction:row;gap:7px;flex:none;}
+#formationCards .formation-actions button{width:64px;height:36px;font-size:16px;padding:5px;}
+#formationCards canvas.formation-role{width:28px;height:28px;flex:none;}
+#formationCards .formation-kit{grid-column:1;}
+.customize-workspace .unit-stage>.warehouse-tags{top:48px;z-index:2;}
+.customize-workspace .unit-stage>.warehouse-terrains{z-index:2;}
+#start .unit-stage .warehouse-tags span,#start .unit-stage .warehouse-terrains span{position:static;width:auto;height:auto;}
+#formationCards .formation-heading .formation-actions{width:auto;min-width:0;flex:0 0 auto;} #formationCards .formation-heading .formation-actions button{flex:0 0 64px;min-width:64px;max-width:64px;} #start .unit-stage .warehouse-tags span,#start .unit-stage .warehouse-terrains span{letter-spacing:0;font-weight:400;font-size:14px;text-shadow:none;}
+
+/* Formation uses inventory-sized cards, with only assignment controls below. */
+#start{--inventory-card-width:305.2px;--inventory-card-height:341px;}
+#formationCards{grid-template-columns:repeat(2,var(--inventory-card-width));grid-template-rows:repeat(2,var(--inventory-card-height));align-content:start;justify-content:start;gap:14px;}
+#formationCards .formation-card{display:flex;flex-direction:column;width:var(--inventory-card-width);height:var(--inventory-card-height);padding:0;gap:0;border-width:1px;}
+#formationCards .formation-card.selected{border-width:2px;box-shadow:none;border-color:#58ceab;}
+#formationCards .warehouse-name strong{font-size:17px;font-weight:600;padding:0;}
+#formationCards .warehouse-name canvas{width:28px;height:28px;flex:none;}
+#formationCards .warehouse-preview{flex:none;height:151px;min-height:0;}
+#formationCards .selected .warehouse-preview{height:149px;}
+#formationCards .formation-actions{display:flex;flex-direction:row;gap:8px;justify-content:stretch;width:auto;margin: auto 12px 8px;flex:none;}
+#formationCards .formation-actions button{flex:1;min-width:0;width:auto;height:32px;font-size:15px;padding:4px;}
+
+#formationCards .formation-slot-icon{display:grid;place-items:center;flex:none;width:25px;height:25px;color:#d9f5ff;background:#164c64;border:1px solid #69bfd9;border-radius:3px;font-size:16px;font-weight:700;}
+#formationCards .warehouse-name canvas{margin-left:auto;}
+#formationCards .formation-loadout-summary{margin:auto 12px 10px;min-width:0;}
+#formationCards .formation-kit-name{font-size:16px;color:#e2eef8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:24px;}
+#formationCards .formation-loadout-metrics{display:flex;gap:18px;margin-top:6px;font-size:14px;}
+#formationCards .formation-loadout-metrics>span{display:flex;align-items:center;gap:5px;white-space:nowrap;}
+#formationCards .formation-loadout-metrics svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+#formationCards .formation-cost{color:#f2d385;}#formationCards .formation-cd{color:#a7d5e9;}
+#formationCards .formation-actions{margin-top:0;}
+
+/* Four formation cards fill the available height; inventory takes the remainder. */
+.formation-layout{container-type:size;grid-template-columns:auto minmax(0,1fr);gap:22px;}
+#formationCards{width:calc((100cqh - 14px)*.895 + 14px);height:100%;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));align-content:stretch;}
+#formationCards .formation-card{width:100%;height:100%;border:1px solid #516d7e;box-shadow:none;}
+#formationCards .warehouse-preview{height:44.3%;}
+#formationCards .formation-card.selected{border:1px solid #516d7e;box-shadow:none;}
+#formationInventory .custom-unit-card[aria-pressed="true"]{background:#16232e;border-color:#516d7e;box-shadow:none;}
+
+/* Compact three-row formation footer: loadout, pilot, actions. */
+#formationCards .warehouse-preview{flex:1;min-height:140px;height:auto;}
+#formationCards .formation-card-footer{flex:none;margin:10px 10px 8px;padding:9px 0 0;border-top:1px solid #3d5d70;}
+#formationCards .formation-loadout-summary{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px;margin:0;}
+#formationCards .formation-loadout-metrics{grid-column:1;grid-row:1;gap:10px;margin:0;font-size:14px;}
+#formationCards .formation-kit-name{grid-column:2;grid-row:1;font-size:15px;text-align:center;}
+#formationCards .formation-pilot-row{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px;margin:10px 0;min-height:50px;}
+#formationCards .formation-pilot-portrait{display:grid;place-items:center;width:50px;height:50px;object-fit:cover;justify-self:center;color:#87b4c9;background:#203b4b;border:1px solid #5c7c90;font-size:28px;}
+#formationCards .formation-pilot-name{text-align:center;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#formationCards .formation-actions{margin:0;gap:10px;}
+
+#formationCards .formation-pilot-row{grid-template-columns:minmax(0,1fr) auto;gap:8px;}
+#formationCards .formation-pilot-identity{display:flex;align-items:center;gap:7px;min-width:0;}
+#formationCards .formation-pilot-portrait{flex:none;justify-self:start;}
+#formationCards .formation-pilot-name{text-align:left;font-size:14px;min-width:0;}
+#formationCards .formation-part-slots{display:flex;gap:5px;align-items:center;}
+#formationCards .formation-part-slot{display:block;width:31px;height:31px;border:1px solid #526d7f;border-radius:2px;background:#102330;}
+
+#formationCards .warehouse-name canvas{margin-left:0;}
+#formationCards .formation-remove{margin-left:auto;flex:none;width:28px;height:28px;padding:0;border:1px solid #ba5660;border-radius:3px;background:#4a242d;color:#ff7a82;font-size:25px;line-height:24px;}
+#formationCards .formation-empty-preview{display:grid;place-items:center;color:#7299ad;font-size:72px;background:#12232f;border:1px dashed #4f7083;}
+#formationCards .formation-empty-message{display:grid;place-items:center;min-height:145px;color:#a7c6d7;font-size:20px;}
+
+/* Stronger metrics and aligned two-column footer. */
+#formationCards .formation-card-footer{padding-top:12px;margin-top:10px;}
+#formationCards .formation-loadout-metrics{gap:6px;font-size:17px;font-weight:600;}
+#formationCards .formation-loadout-metrics>span{padding:5px 6px;gap:4px;border:1px solid currentColor;border-radius:3px;background:#10232f;line-height:22px;}
+#formationCards .formation-loadout-metrics svg{width:19px;height:19px;flex:none;}
+#formationCards .formation-pilot-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:15px 0;min-height:58px;}
+#formationCards .formation-part-slots{justify-content:center;gap:5px;}
+#formationCards .formation-actions button{height:36px;font-size:16px;}
+
+/* Consistent framed fields across the formation card footer. */
+#formationCards .formation-loadout-metrics{gap:6px;}
+#formationCards .formation-loadout-metrics>span{padding:5px 9px;justify-content:center;}
+#formationCards .formation-kit-name{border:1px solid #526d7f;border-radius:3px;background:#10232f;padding:5px 6px;line-height:22px;min-width:0;font-size:14px;}
+#formationCards .formation-part-slots{justify-self:center;border:1px solid #526d7f;border-radius:3px;background:#10232f;padding:5px;gap:5px;}
+#formationCards .formation-pilot-name{border:1px solid #526d7f;border-radius:3px;background:#10232f;padding:7px 6px;line-height:20px;}
+
+.formation-kit-picker{width:430px;max-width:90vw;max-height:80vh;overflow:auto;padding:18px;background:#1b2935;color:#e1f1fa;border:1px solid #638ca3;border-radius:5px;}
+.formation-kit-picker::backdrop{background:#0008;}.kit-picker-option{display:block;width:100%;padding:12px;margin-top:10px;text-align:left;background:#243e50;border:1px solid #52788d;color:#e1f1fa;}.kit-picker-option[aria-pressed="true"]{border-color:#6ed8f1;background:#145570;}
+.rotation-lock-status{display:block;color:#d7bd88;font-size:13px;}
+.death-transition,.system-overlay{width:100%;height:100%;}
+#formationCards{width:min(calc((100cqh - 14px)*.895 + 14px),52cqw);}
+
+#start .custom-card-prepare{flex:none;align-self:stretch;width:56px;padding:6px;border:1px solid #6a4a50;background:#352a32;color:#ff8585;border-radius:3px;font-size:17px;}
+@media (hover:hover) and (pointer:fine){
+ #formationInventory #customUnitList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:min-content;align-content:start;gap:10px;}
+ #formationInventory .custom-unit-card{min-height:122px;gap:7px;padding:8px;}
+ #formationInventory .custom-card-portrait{flex:0 0 56px;width:56px;height:64px;}
+ #formationInventory .custom-card-pilot{width:25px;height:25px;}
+ #formationInventory .custom-card-body{gap:4px;}
+ #formationInventory .custom-card-heading{flex-wrap:wrap;gap:4px;}
+ #formationInventory .custom-card-heading .custom-card-id{font-size:15px;line-height:18px;}
+ #formationInventory .custom-card-heading .custom-card-cost{margin-left:0;font-size:12px;}
+ #formationInventory .custom-card-role{width:22px;height:22px;}
+ #formationInventory .custom-card-identity{display:flex;flex-wrap:wrap;gap:3px;font-size:11px;}
+ #formationInventory .custom-card-tags{flex-wrap:wrap;gap:3px;font-size:11px;}
+ #formationInventory .custom-card-tags>span{padding:1px 3px;}
+ #formationInventory .custom-card-kit{font-size:12px;}
+ #formationInventory .custom-card-prepare{width:46px;font-size:16px;padding:4px;}
+ #formationInventory .inventory-serial{font-size:11px;padding:0 3px;top:3px;left:3px;}
+}
+
+#start .custom-card-actions{display:flex;flex-direction:column;align-self:stretch;gap:6px;flex:0 0 46px;}
+#start .custom-card-actions button{width:100%;flex:1;min-height:32px;margin:0;padding:4px;background:#174761;border:1px solid #5384a0;color:#d5f0ff;font-size:16px;border-radius:3px;}
+#start .custom-card-actions button:disabled{color:#a2c2d3;opacity:.75;cursor:default;}
+.custom-card-metrics{display:flex;gap:6px;}
+.custom-card-metrics>span{display:flex;align-items:center;gap:4px;padding:2px 6px;border:1px solid currentColor;border-radius:3px;background:#10232f;font-size:13px;white-space:nowrap;}
+.custom-card-metrics .formation-cost{color:#f2d385;}.custom-card-metrics .formation-cd{color:#a7d5e9;}
+.custom-card-metrics svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.custom-card-terrain{display:flex;gap:4px;font-size:11px;}.custom-card-terrain>span{padding:1px 5px;border:1px solid #c6a576;background:#8e581b;color:#fff;}.custom-card-terrain .space{background:#633973;border-color:#b993cc;}.custom-card-terrain .inactive{opacity:.3;}
+.custom-card-equipment{display:flex;align-items:center;gap:6px;min-width:0;}.custom-card-pilot-name{font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.custom-card-parts{display:flex;gap:3px;margin-left:auto;}.custom-card-parts i{display:block;width:18px;height:18px;border:1px solid #526d7f;background:#102330;border-radius:2px;}
+@media (hover:hover) and (pointer:fine){#formationInventory .custom-unit-card{min-height:184px;}.custom-card-body{min-width:0;}}
+
+/* Compact inventory cards: portrait and data occupy the same top-aligned rows. */
+@media (hover:hover) and (pointer:fine){
+ #formationInventory .custom-unit-card{display:grid;grid-template-columns:58px minmax(0,1fr) 44px;align-items:start;column-gap:7px;min-height:0;padding:8px;}
+ #formationInventory .custom-card-portrait{width:58px;height:64px;margin-top:2px;grid-column:1;grid-row:1;}
+ #formationInventory .custom-card-body{grid-column:2;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 5px;align-items:center;}
+ #formationInventory .custom-card-heading{grid-column:1 / -1;flex-wrap:nowrap;}
+ #formationInventory .custom-card-metrics{grid-column:1 / -1;gap:5px;}
+ #formationInventory .custom-card-identity{grid-column:1 / -1;flex-wrap:nowrap;font-size:10px;white-space:nowrap;overflow:hidden;}
+ #formationInventory .custom-card-terrain{grid-column:1;gap:3px;}
+ #formationInventory .custom-card-tags{grid-column:2;justify-content:flex-end;flex-wrap:nowrap;overflow:hidden;max-width:90px;}
+ #formationInventory .custom-card-kit{grid-column:1 / -1;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+ #formationInventory .custom-card-equipment{grid-column:1 / -1;min-height:18px;}
+ #formationInventory .custom-card-actions{grid-column:3;grid-row:1;align-self:stretch;min-width:0;width:44px;gap:6px;}
+ #formationInventory .custom-card-actions button{min-height:0;padding:4px 2px;line-height:18px;font-size:14px;}
+ #formationInventory .custom-card-metrics>span{font-size:12px;padding:1px 5px;}
+ #formationInventory .custom-card-metrics svg{width:14px;height:14px;}
+ #formationInventory .custom-card-parts{gap:3px;}#formationInventory .custom-card-parts i{width:16px;height:16px;}
+}
+
+@media (hover:hover) and (pointer:fine){
+ #formationInventory .custom-unit-card{grid-template-rows:22px 20px 16px 20px 17px 20px;row-gap:2px;padding:7px;}
+ #formationInventory .custom-card-body{display:contents;}
+ #formationInventory .custom-card-portrait{grid-column:1;grid-row:1 / 4;margin:0;height:62px;}
+ #formationInventory .custom-card-heading{grid-column:2;grid-row:1;}
+ #formationInventory .custom-card-metrics{grid-column:2;grid-row:2;}
+ #formationInventory .custom-card-identity{grid-column:2;grid-row:3;}
+ #formationInventory .custom-card-terrain{grid-column:1 / 3;grid-row:4;justify-self:start;}
+ #formationInventory .custom-card-tags{grid-column:2;grid-row:4;justify-self:end;max-width:155px;white-space:nowrap;overflow-x:auto;scrollbar-width:none;}
+ #formationInventory .custom-card-tags>span{flex:none;white-space:nowrap;}
+ #formationInventory .custom-card-kit{grid-column:1 / 3;grid-row:5;}
+ #formationInventory .custom-card-equipment{grid-column:1 / 3;grid-row:6;}
+ #formationInventory .custom-card-actions{grid-column:3;grid-row:1 / 7;}
+}
+
+/* Eight visible inventory slots without changing the enclosing page. */
+@media (hover:hover) and (pointer:fine){
+ #formationInventory #customUnitList{flex:1;grid-auto-rows:calc((100% - 30px)/4);align-content:start;}
+ #formationInventory .custom-unit-card{grid-template-columns:58px minmax(0,1fr) 44px;grid-template-rows:24px 22px 22px minmax(20px,1fr);row-gap:4px;padding:7px;min-height:0;overflow:hidden;}
+ #formationInventory .custom-card-portrait{grid-column:1;grid-row:1 / 3;width:58px;height:50px;}
+ #formationInventory .custom-card-heading{grid-column:2;grid-row:1;padding-right:126px;min-width:0;gap:4px;}
+ #formationInventory .custom-card-role{width:18px;height:18px;flex:none;}
+ #formationInventory .custom-card-metrics{grid-column:2;grid-row:1;justify-self:end;gap:3px;}
+ #formationInventory .custom-card-metrics>span{padding:1px 3px;font-size:11px;gap:2px;}
+ #formationInventory .custom-card-metrics svg{width:12px;height:12px;}
+ #formationInventory .custom-card-id{overflow:hidden;white-space:nowrap;display:block;}
+ #formationInventory .custom-card-name-text{display:inline-block;white-space:nowrap;}
+ #formationInventory .scrolling-name .custom-card-name-text{animation:inventory-name-scroll 7s ease-in-out infinite alternate;}
+ #formationInventory .custom-card-tag-line{grid-column:2;grid-row:2;display:flex;align-items:center;gap:3px;min-width:0;overflow:hidden;position:relative;}
+ #formationInventory .custom-card-identity,#formationInventory .custom-card-tags{display:flex;flex:none;max-width:none;gap:3px;overflow:visible;white-space:nowrap;font-size:10px;}
+ #formationInventory .custom-card-identity>span{border:1px solid #527a92;background:#132b3c;padding:1px 3px;white-space:nowrap;}
+ #formationInventory .custom-card-tags>span{font-size:10px;padding:1px 3px;}
+ #formationInventory .custom-card-more-tags{display:none;}
+ #formationInventory .tags-overflow{padding-right:24px;}
+ #formationInventory .tags-overflow .custom-card-more-tags{display:block;position:absolute;right:0;top:0;bottom:0;width:24px;padding:0;background:#24475b;border:1px solid #62899d;color:#e2f4ff;z-index:1;}
+ #formationInventory .custom-card-terrain{grid-column:1;grid-row:3;width:58px;display:flex;gap:2px;}
+ #formationInventory .custom-card-terrain>span{flex:1;min-width:0;padding:1px 0;text-align:center;font-size:10px;}
+ #formationInventory .custom-card-kit{grid-column:2;grid-row:3;font-size:12px;}
+ #formationInventory .custom-card-equipment{grid-column:1 / 3;grid-row:4;align-self:center;}
+ #formationInventory .custom-card-actions{grid-column:3;grid-row:1 / 5;}
+}
+@keyframes inventory-name-scroll{0%,25%{transform:translateX(0);}75%,100%{transform:translateX(var(--name-scroll));}}
+.custom-card-more-tags{display:none;}.unit-tags-dialog{max-width:550px;padding:20px;background:#192b38;color:#e2f1fa;border:1px solid #62899d;}.unit-tags-dialog::backdrop{background:#0008;}.unit-tags-content{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;}.unit-tags-content .custom-card-identity,.unit-tags-content .custom-card-tags{display:flex;flex-wrap:wrap;gap:5px;}.unit-tags-content .custom-card-identity>span{border:1px solid #527a92;padding:2px 5px;}
+
+@media (hover:hover) and (pointer:fine){
+ #formationInventory #customUnitList{contain:size;}
+ #formationInventory .custom-unit-card{height:100%;max-height:100%;min-height:0;grid-template-rows:24px 22px 22px minmax(0,1fr);}
+ #formationInventory .custom-card-actions{position:absolute;right:7px;top:7px;bottom:7px;display:grid;grid-template-rows:repeat(2,minmax(0,1fr));min-height:0;height:auto;width:44px;}
+ #formationInventory .custom-card-actions button{min-height:0;max-height:100%;height:100%;min-width:0;white-space:nowrap;overflow:hidden;line-height:18px;}
+}
+
+/* Desktop menus reflow at native CSS pixel size, independently of combat scaling. */
+@media (hover:hover) and (pointer:fine) and (max-width:1700px){
+ #start::before{height:90px;}
+ #start .menu-brand{left:18px;top:16px;width:190px;font-size:20px;padding-left:10px;}
+ #start .menu-brand small{font-size:9px;margin-top:4px;}
+ #clientVersion{top:70px;left:30px;}
+ #start .shell-primary{left:220px;right:440px;top:14px;gap:6px;}
+ #start .shell-primary button{width:auto;flex:1;height:62px;}
+ #shellProfile{top:22px;right:85px;gap:12px;font-size:12px;}
+ #shellProfile input{width:155px;height:30px;font-size:14px;}
+ #shellSettings{right:12px;top:25px;height:38px;padding:6px 10px;font-size:14px;}
+ #baseNav{top:91px;width:160px;padding:14px 10px;gap:10px;}
+ #baseNav button{min-height:46px;padding:10px;font-size:15px;}
+ #start .lobby-page,#start .base-panel{left:172px;right:12px;top:102px;bottom:12px;padding:10px;}
+ .formation-layout{gap:12px;}
+ #formationCards{width:min(calc((100cqh - 14px)*.895 + 14px),44cqw);}
+ #formationCards .formation-loadout-summary,#formationCards .formation-pilot-row{gap:5px;}
+ #formationCards .formation-loadout-metrics{gap:3px;font-size:14px;}
+ #formationCards .formation-loadout-metrics>span{padding:4px 3px;gap:2px;}
+ #formationCards .formation-part-slots{gap:3px;padding:3px;}
+ #formationCards .formation-part-slot{width:20px;height:20px;}
+ #formationCards .formation-pilot-portrait{width:36px;height:36px;}
+ #formationInventory .custom-unit-card{grid-template-columns:48px minmax(0,1fr) 36px;column-gap:5px;}
+ #formationInventory .custom-card-portrait,#formationInventory .custom-card-terrain{width:48px;}
+ #formationInventory .custom-card-actions{width:36px;}
+ #formationInventory .custom-card-heading{padding-right:103px;}
+ #formationInventory .custom-card-metrics>span{gap:1px;padding:1px 2px;}
+}
+@media (hover:hover) and (pointer:fine) and (max-width:1250px){
+ #formationInventory #customUnitList{grid-template-columns:minmax(0,1fr);grid-auto-rows:calc((100% - 30px)/4);}
+ #formationCards{width:52cqw;}
+ #start .shell-primary{left:205px;right:405px;}
+ #shellProfile{gap:7px;}#shellProfile input{width:130px;}
+}
+
+/* Keep every menu page reachable when the desktop window is narrow or short. */
+@media (hover:hover) and (pointer:fine){
+ #start .lobby-page,#start .base-panel{min-width:0;min-height:0;overflow:auto;}
+ #baseNav{overflow-y:auto;}
+ #start .base-grid{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));}
+ #start .facility-card{min-width:0;overflow-wrap:anywhere;}
+ #start #openBattle{max-width:100%;}
+ #battleEntry{margin-top:clamp(24px,20vh,250px);max-width:100%;}
+ #networkLobby{height:100%;min-height:0;display:flex;flex-direction:column;}
+ #networkLobby[hidden]{display:none;}
+ .lobby-heading,.lobby-actions,.net-buttons{flex-wrap:wrap;gap:10px;flex-shrink:0;}
+ .room-list-scroll{min-height:100px;flex:1;max-height:none;}
+ #roomPanel{min-height:0;grid-template-columns:minmax(0,1fr) minmax(190px,26%);gap:12px;}
+ #roomPanel .roomActions{flex-wrap:wrap;gap:8px;}
+ #roomPanel .roomActions button{min-width:0;}
+ #roomMapPreview{max-width:100%;height:auto;}
+ #roster{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .team-header{flex-wrap:wrap;}
+ #roster .team-slot{min-width:0;}
+ .room-player>div{min-width:0;overflow-wrap:anywhere;}
+ #viewport dialog{max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow:auto;}
+ .dialog-title{flex-wrap:wrap;gap:8px;}
+ .facility-dialog-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+ #facilityArt{max-width:100%;height:auto;}
+ .custom-banner{gap:8px;flex-wrap:wrap;min-height:48px;height:auto!important;}
+ .custom-banner>*{min-width:0;}
+ .custom-panel-title{flex-wrap:wrap;gap:4px;}
+ #customizePanel .hangar-layout{grid-template-columns:minmax(260px,1.2fr) minmax(250px,1.1fr) minmax(220px,1fr) minmax(160px,.7fr);}
+ #formationCards{overflow-y:auto;grid-template-rows:repeat(2,minmax(330px,1fr));}
+ #formationInventory{min-width:0;min-height:0;}
+ #formationInventory .unit-list-tools{grid-template-columns:repeat(2,minmax(0,1fr));}
+ #formationInventory .unit-list-tools>*{min-width:0;max-width:100%;}
+}
+@media (hover:hover) and (pointer:fine) and (max-width:1500px){
+ #customizePanel #hangarContent{height:auto;min-height:100%;}
+ #customizePanel .hangar-layout{flex:none;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:620px 420px;height:auto;}
+ #customizePanel .custom-right-column{grid-column:1;grid-row:1;grid-template-rows:240px minmax(0,1fr);}
+ #customizePanel .custom-armaments{grid-column:2;grid-row:1;}
+ #customizePanel .custom-weapon-details{grid-column:1;grid-row:2;}
+ #customizePanel .custom-parts{grid-column:2;grid-row:2;}
+ #roomPanel{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(280px,1fr) 180px auto;height:auto;min-height:100%;}
+ #roomPanel .room-chat{grid-column:1;grid-row:3;}
+ #roomPanel .roomActions{grid-row:4;}
+}
+@media (hover:hover) and (pointer:fine) and (max-width:1000px){
+ #start::before{height:132px;}
+ #start .menu-brand{top:12px;}
+ #start .shell-primary{left:18px;right:18px;top:78px;}
+ #start .shell-primary button{height:44px;font-size:16px;}
+ #start .shell-primary small{display:none;}
+ #baseNav{top:133px;width:125px;padding:10px 6px;}
+ #start .lobby-page,#start .base-panel{top:144px;left:135px;right:8px;}
+ #clientVersion{top:59px;}
+ .formation-layout{display:flex;flex-direction:column;container-type:normal;height:auto;min-height:100%;}
+ #formationCards{width:100%;height:740px;flex:none;grid-template-rows:repeat(2,minmax(0,1fr));}
+ #formationInventory{height:720px;flex:none;}
+ #formationInventory #customUnitList{grid-template-columns:repeat(2,minmax(0,1fr));}
+ #roster{grid-template-columns:minmax(0,1fr);max-height:none;}
+}
+@media (hover:hover) and (pointer:fine) and (max-width:750px){
+ #shellProfile{right:75px;}
+ #start::before{height:166px;}
+ #shellProfile{top:65px;left:18px;right:85px;display:flex;justify-content:space-between;}
+ #playerCurrency{flex-direction:row;flex-wrap:wrap;gap:8px;}
+ #start .shell-primary{top:116px;}
+ #baseNav{top:167px;}
+ #start .lobby-page,#start .base-panel{top:178px;}
+ #customizePanel .hangar-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:620px 500px 400px 200px;}
+ #customizePanel .custom-right-column{grid-column:1;grid-row:1;}
+ #customizePanel .custom-armaments{grid-column:1;grid-row:2;}
+ #customizePanel .custom-weapon-details{grid-column:1;grid-row:3;}
+ #customizePanel .custom-parts{grid-column:1;grid-row:4;}
+ #formationInventory #customUnitList{grid-template-columns:minmax(0,1fr);}
+ .facility-dialog-body{grid-template-columns:minmax(0,1fr);}
+}
+
+@media (hover:hover) and (pointer:fine){#roomMapPreview{width:min(560px,100%);max-height:50vh;object-fit:contain;}}
+
+/* 1920x1080 reference layout; smaller windows reflow the same components. */
+#formationCards .formation-card{display:flex;flex-direction:column;overflow:hidden;}
+#formationCards .warehouse-name{flex:0 0 42px;height:42px;}
+#formationCards .warehouse-preview{flex:1 1 0;min-height:65px;height:auto;position:relative;}
+#formationCards .formation-card-footer{flex:0 0 auto;margin:8px 10px;padding:6px 0 0;}
+#formationCards .formation-loadout-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:0 0 8px;}
+#formationCards .formation-loadout-metrics{grid-column:1 / -1;grid-row:1;}
+#formationCards .formation-kit-name{grid-column:1;grid-row:2;}
+#formationCards .formation-part-slots{grid-column:2;grid-row:2;padding:3px;gap:3px;}
+#formationCards .formation-part-slot{width:20px;height:20px;}
+#formationCards .formation-actions{flex:none;margin:0;height:36px;}
+#formationCards .formation-actions button{height:36px;}
+.formation-pilot-overlay{position:absolute;right:6px;bottom:6px;width:40px;height:40px;object-fit:cover;border:1px solid #84b8d0;}
+#formationInventory .custom-card-pilot{right:0;bottom:0;width:24px;height:24px;}
+#formationInventory .custom-card-kit{overflow:hidden;white-space:nowrap;padding-right:0;}
+#formationInventory .custom-card-kit>span{display:inline-block;white-space:nowrap;}
+#formationInventory .custom-unit-card:not(.inventory-visible) .scrolling-name>*{animation-play-state:paused;}
+#formationInventory .custom-card-kit.scrolling-name>span{animation:inventory-name-scroll 7s ease-in-out infinite alternate;}
+#formationInventory .custom-card-actions{align-content:start;}
+@media (hover:hover) and (pointer:fine){
+ #formationInventory .custom-unit-card{grid-template-rows:24px 22px 22px minmax(0,1fr);align-items:start;}
+ #formationInventory .custom-card-kit{grid-column:2;grid-row:3;margin-right:78px;min-width:0;}
+ #formationInventory .custom-card-equipment{grid-column:2;grid-row:3;justify-self:end;align-self:center;width:74px;}
+ #formationInventory .custom-card-parts{gap:2px;}
+ #formationInventory .custom-card-parts i{width:16px;height:16px;}
+ #formationInventory .custom-card-actions{top:7px;bottom:auto;height:76px;grid-template-rows:repeat(2,minmax(0,1fr));}
+ #formationCards{grid-template-rows:repeat(2,minmax(260px,1fr));}
+ #customizePanel .hangar-layout{grid-template-columns:repeat(4,minmax(0,1fr));}
+}
+@media (hover:hover) and (pointer:fine) and (max-width:1500px){
+ #customizePanel .hangar-layout{grid-template-columns:repeat(2,minmax(0,1fr));}
+ #customizePanel .custom-right-column{grid-column:1;grid-row:1;}
+ #customizePanel .custom-armaments{grid-column:2;grid-row:1;}
+ #customizePanel .custom-parts{grid-column:1;grid-row:2;}
+ #customizePanel .custom-weapon-details{grid-column:2;grid-row:2;}
+}
+@media (hover:hover) and (pointer:fine) and (max-width:750px){
+ #customizePanel .hangar-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:620px 500px 400px 200px;}
+ #customizePanel .custom-right-column{grid-column:1;grid-row:1;}
+ #customizePanel .custom-armaments{grid-column:1;grid-row:2;}
+ #customizePanel .custom-weapon-details{grid-column:1;grid-row:3;}
+ #customizePanel .custom-parts{grid-column:1;grid-row:4;}
+}
+
+#formationCards .formation-kit-name{overflow:hidden;text-align:left;white-space:nowrap;}
+#formationCards .formation-kit-name>span{display:inline-block;white-space:nowrap;}
+#formationCards .formation-kit-name.scrolling-name>span{animation:inventory-name-scroll 7s ease-in-out infinite alternate;}
+#formationInventory .custom-unit-card{contain:layout paint;}
+@media (prefers-reduced-motion:reduce){#formationCards .formation-kit-name>span,#formationInventory .scrolling-name>*{animation:none!important;}}
+
+@media (hover:hover) and (pointer:fine){#formationInventory .custom-card-metrics{align-self:start;margin:0;}#formationInventory .custom-card-actions{top:8px;}}
+
+@media (hover:hover) and (pointer:fine){#formationInventory .custom-card-actions{grid-column:auto;grid-row:auto;top:7px;}}
+
+/* Driver details belong to assigned formation slots, not inventory cards. */
+#formationCards .formation-loadout-summary{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+#formationCards .formation-loadout-metrics{grid-column:1;grid-row:1;}
+#formationCards .formation-kit-name{grid-column:2;grid-row:1;}
+#formationCards .formation-pilot-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;min-height:38px;margin:6px 0 8px;}
+#formationCards .formation-pilot-portrait{width:36px;height:36px;}
+#formationCards .formation-pilot-name{padding:4px;font-size:13px;}
+#formationCards .formation-part-slots{grid-column:2;grid-row:1;}
+@media (hover:hover) and (pointer:fine){
+ #formationInventory #customUnitList{grid-auto-rows:92px;max-height:418px;align-content:start;}
+ #formationInventory .custom-unit-card{height:92px;grid-template-rows:24px 22px 22px;}
+}
+
+/* Single-column inventory fills only its allocated scrolling region. */
+#formationInventory #customUnitList{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:92px;max-height:none;min-height:0;flex:1 1 0;overflow:auto;align-content:start;contain:size;}
+#formationInventory .custom-unit-list-panel{height:100%;min-width:0;min-height:0;overflow:hidden;}
+#formationCards .formation-card{container-type:inline-size;}
+#formationCards .formation-card-footer{min-width:0;max-width:calc(100% - 20px);}
+#formationCards .formation-loadout-summary{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-width:0;}
+#formationCards .formation-loadout-metrics{min-width:0;flex-wrap:wrap;}
+#formationCards .formation-kit-name{width:100%;min-width:0;max-width:100%;align-self:center;}
+#formationCards .formation-pilot-identity,#formationCards .formation-pilot-name{min-width:0;}
+#formationCards .formation-pilot-name{flex:1;}
+#formationCards .formation-part-slots{min-width:0;max-width:100%;flex-wrap:wrap;}
+@container (max-width:340px){
+ #formationCards .formation-loadout-summary{grid-template-columns:minmax(0,1fr);}
+ #formationCards .formation-loadout-metrics{grid-column:1;grid-row:1;}
+ #formationCards .formation-kit-name{grid-column:1;grid-row:2;}
+ #formationCards .formation-pilot-row{grid-template-columns:minmax(0,1fr) auto;}
+ #formationCards .formation-pilot-identity{gap:4px;}
+ #formationCards .formation-pilot-portrait{width:28px;height:28px;}
+ #formationCards .formation-part-slot{width:16px;height:16px;}
+}
+
+#formationCards .warehouse-preview{min-height:0;}
+
+/* Wider inventory actions, with a matching reserved column. */
+#formationInventory .custom-card-actions{width:72px;flex-basis:72px;}
+@media (hover:hover) and (pointer:fine){
+ #formationInventory .custom-unit-card{grid-template-columns:58px minmax(0,1fr) 72px;}
+}
+@media (hover:hover) and (pointer:fine) and (max-width:1700px){
+ #formationInventory .custom-unit-card{grid-template-columns:48px minmax(0,1fr) 72px;}
+}
+
+/* Formation cost summary and a compact, single-line loadout row. */
+#start [data-base-page="formation"]:not([hidden]){display:flex;flex-direction:column;gap:12px;}
+.formation-header{display:flex;align-items:center;gap:14px;flex:0 0 40px;padding:6px 12px;border:1px solid #516d7e;background:#29495b;color:#e2f0fa;font-size:17px;}
+#formationTotalCost{color:#f2d385;font-size:20px;}
+#start [data-base-page="formation"]>.formation-layout{flex:1;min-height:0;height:auto;}
+#formationCards .formation-loadout-summary{grid-template-columns:max-content minmax(0,1fr);gap:6px;align-items:center;}
+#formationCards .formation-loadout-metrics{grid-column:1;grid-row:1;font-size:12px;gap:3px;flex-wrap:nowrap;}
+#formationCards .formation-loadout-metrics>span{padding:3px 4px;gap:3px;line-height:20px;}
+#formationCards .formation-loadout-metrics svg{width:14px;height:14px;}
+#formationCards .formation-kit-name{grid-column:2;grid-row:1;font-size:13px;padding:3px 5px;line-height:20px;}
+@media (hover:hover) and (pointer:fine) and (max-width:1000px){
+ #start [data-base-page="formation"]>.formation-layout{flex:none;}
+}
+
+.formation-header{position:static;inset:auto;justify-content:flex-start;pointer-events:auto;}
+
+/* Isolate scrolling from the menu and avoid animating offscreen card layers. */
+#formationInventory #customUnitList{contain:strict;will-change:scroll-position;overscroll-behavior:contain;transform:translateZ(0);}
+#formationInventory .custom-unit-card{content-visibility:auto;contain-intrinsic-size:auto 92px;}
+#formationInventory .custom-unit-card:not(.inventory-visible) .scrolling-name>span,
+#formationInventory #customUnitList.inventory-scrolling .scrolling-name>span{animation:none!important;transform:none!important;}
+
+.formation-preset-controls{margin-left:auto;display:flex;align-items:center;gap:12px;min-width:0;}
+.formation-preset-controls label{display:flex;align-items:center;gap:8px;min-width:0;}
+#start .formation-preset-controls button,#start .formation-preset-controls select{padding:4px 10px;font-size:14px;height:30px;}
+#formationPreset{width:180px;max-width:100%;min-width:0;}
+.formation-header{flex-wrap:wrap;flex-basis:auto;min-height:44px;}
+.formation-new-dialog form{display:flex;flex-wrap:wrap;gap:12px;max-width:420px;}
+.formation-new-dialog h2,.formation-new-dialog input{width:100%;}
+.formation-swap-source{cursor:grab;user-select:none;}
+.formation-swap-source:active{cursor:grabbing;}
+@media (hover:hover) and (pointer:fine) and (min-width:1700px){
+ #formationInventory #customUnitList{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+
+.formation-manager{width:640px;padding:20px;background:#152633;color:#e2f0fa;border:1px solid #62899d;}
+.formation-manager::backdrop{background:#0009;}
+.formation-preset-list{display:grid;gap:10px;max-height:55vh;overflow:auto;margin:16px 0;}
+.formation-preset-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:12px;border:1px solid #516d7e;background:#192e3c;}
+.formation-preset-row.current{border-color:#68bbd8;}
+.formation-preset-row strong,.formation-preset-row small{display:block;overflow-wrap:anywhere;}
+.formation-preset-row small{margin-top:6px;color:#e9cd8d;}
+.formation-preset-row button{padding:8px 12px;font-size:14px;}
+.formation-preset-delete{color:#ffb0b0;border-color:#925660;}
+.formation-manager>button{width:100%;}
+/* Dormitory and owned inventory */
+[data-base-page="dorm"],[data-base-page="warehouse"]{overflow:hidden!important;min-height:0;}
+.inventory-page{height:100%;min-height:0;display:flex;flex-direction:column;gap:14px;color:#dbeaf2;}
+.inventory-page-tabs,.inventory-page-tools,.inventory-page-footer{display:flex;align-items:center;gap:10px;flex-shrink:0;flex-wrap:wrap;}
+.inventory-page-tabs{padding-bottom:12px;border-bottom:1px solid #425d6c;}
+.inventory-page button,.base-inventory-dialog button{background:#203945;border:1px solid #526d7c;color:#e6f4fa;padding:10px 16px;border-radius:3px;cursor:pointer;}
+.inventory-page button[aria-pressed="true"]{background:#10516d;border-color:#5cc4e9;}
+.inventory-page button:disabled,.base-inventory-dialog button:disabled{opacity:.4;cursor:default;}
+.inventory-summary{margin-left:auto;font-size:15px;}
+.inventory-page-tools input{flex:1;min-width:120px;}
+.inventory-page input,.inventory-page select,.base-inventory-dialog input,.base-inventory-dialog select{background:#101c26;border:1px solid #587384;color:#e4f0f7;padding:10px;min-width:0;}
+.dorm-roster{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(200px,1fr);gap:14px;overflow:auto;min-height:0;flex:1;}
+.dorm-roster .dorm-pilot-card{padding:0;min-width:0;display:flex;flex-direction:column;overflow:hidden;text-align:left;background:#132b39;}
+.dorm-pilot-card>strong{padding:9px 12px;background:#294a5b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dorm-portrait{position:relative;min-height:90px;flex:1;background:linear-gradient(135deg,#11202a,#304958);display:flex;justify-content:center;}
+.dorm-portrait img{width:100%;height:100%;position:absolute;object-fit:contain;image-rendering:auto;}
+.dorm-pilot-tags{position:absolute;top:8px;left:8px;display:grid;gap:4px;}
+.dorm-pilot-tags span{border:1px solid #7cabbc;background:#102738d9;padding:2px 5px;font-size:12px;}
+.dorm-pilot-state,.dorm-pilot-progress{margin:5px 8px;padding:4px 6px;font-size:13px;background:#196153;}
+.dorm-pilot-progress{background:#364f65;margin-top:0;}
+.dorm-pilot-card.empty{align-items:center;justify-content:center;border:1px dashed #425d6c;color:#56717e;}
+.inventory-page-footer{justify-content:flex-end;}.inventory-pagination{display:flex;align-items:center;gap:12px;margin-right:auto;}
+.base-inventory-dialog{width:min(800px,calc(100vw - 32px));max-height:calc(100vh - 32px);box-sizing:border-box;overflow:auto;background:#172631;border:1px solid #7297aa;color:#e0eef5;padding:20px;}
+.base-inventory-dialog::backdrop{background:#000a;}.base-inventory-dialog .dialog-title{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;}.dialog-title h2{font-size:22px;margin:0;}
+.pilot-editor-identity{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;}.pilot-detail-portrait{width:120px;height:140px;object-fit:contain;grid-row:span 3;background:#10202b;border:1px solid #527181;}
+.pilot-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}.pilot-stat-row{display:grid;grid-template-columns:1fr 42px auto auto;align-items:center;gap:8px;padding:8px;background:#233e4d;}.pilot-stat-row button{padding:6px 8px;}.pilot-points{color:#f1d27a;}.pilot-editor-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;}
+.pilot-choice-list{max-height:55vh;overflow:auto;display:grid;gap:10px;margin-top:14px;}.pilot-choice-row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px;background:#233d4b;border:1px solid #436171;}.pilot-choice-row img{width:64px;height:70px;object-fit:contain;}.inventory-empty{color:#94aab8;}
+.item-storage-body{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:16px;min-height:0;flex:1;}.item-storage-list{overflow:auto;min-height:0;}.item-storage-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;}.item-storage-slot{min-height:110px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden;}.item-storage-slot.empty{border:1px solid #304b5b;background:#10232f;}.item-storage-slot img{width:48px;height:48px;object-fit:contain;}.item-storage-slot strong{font-size:13px;}.item-count{align-self:flex-end;color:#f0d186;}.item-symbol{font-size:32px;}.item-storage-detail{padding:18px;border:1px solid #547080;background:#132430;overflow:auto;}.item-storage-detail p{white-space:pre-wrap;overflow-wrap:anywhere;}
+.shell-primary button:disabled{opacity:.45;cursor:not-allowed;}
+@media(max-width:1400px){.dorm-roster{gap:10px;grid-auto-rows:minmax(180px,1fr);}.inventory-page{gap:10px;}.inventory-page button{padding:8px 10px;}.item-storage-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+@media(max-width:950px){.dorm-roster{grid-template-columns:repeat(3,minmax(0,1fr));}.item-storage-body{grid-template-columns:minmax(0,1fr) minmax(150px,.7fr);}.item-storage-grid{grid-template-columns:repeat(3,minmax(0,1fr));}.inventory-summary{font-size:12px;}.inventory-page-tabs{gap:6px;}.pilot-stat-grid{grid-template-columns:1fr;}}
+@media(max-width:600px){.dorm-roster{grid-template-columns:repeat(2,minmax(0,1fr));}.item-storage-body{grid-template-columns:1fr;overflow:auto;}.item-storage-list{overflow:visible;}.item-storage-detail{min-height:120px;}.inventory-page-tools select{max-width:130px;}}

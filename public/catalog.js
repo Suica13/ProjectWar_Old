@@ -105,6 +105,10 @@ export function inventoryUnits(profile) {
   return UNIT_IDS.flatMap(id=>Array.from({length:inventory[id]},()=>id));
 }
 export function normalizeFormation(value, selected = "RGM_79", inventory = null) {
+  if(Array.isArray(value)&&value.some(id=>id===null)){
+    const stock=normalizeInventory(inventory),used={};
+    return Array.from({length:4},(_,i)=>{const id=value[i];if(!UNIT_IDS.includes(id)||(used[id]||0)>=stock[id])return null;used[id]=(used[id]||0)+1;return id;});
+  }
   const ids = Array.isArray(value) ? value : [selected, ...UNIT_IDS];
   if(inventory){
     const stock=normalizeInventory(inventory),result=[];
@@ -119,7 +123,7 @@ export function normalizeFormation(value, selected = "RGM_79", inventory = null)
   return result;
 }
 export function formationLoadouts(root, profile) {
-  return normalizeFormation(profile.formation, profile.unit, normalizeInventory(profile.inventory)).map((unit,index) => normalizeLoadout(root, {
+  return normalizeFormation(profile.formation, profile.unit, normalizeInventory(profile.inventory)).map((unit,index) => unit===null ? {unit:null,kit:null} : normalizeLoadout(root, {
     unit, kit: profile.formationKits?.[index] || (unit === profile.unit ? profile.kit : profile.loadouts?.[unit]),
   }));
 }

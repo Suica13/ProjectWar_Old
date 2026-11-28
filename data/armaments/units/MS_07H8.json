@@ -103,5 +103,36 @@
     "kit_0": [
       1
     ]
+  },
+  "mobility": {
+    "moveSpeed": 0.65,
+    "boostSpeed": 1.25,
+    "moveRotateSpeed": 91.67324722093171,
+    "boostRotateSpeed": 91.67324722093171,
+    "moveAccelerationTime": 0.1,
+    "moveFrontSpeedModifier": 1,
+    "moveSideSpeedModifier": 0.9,
+    "moveBackSpeedModifier": 0.8,
+    "boostFrontSpeedModifier": 1,
+    "boostSideSpeedModifier": 0.85,
+    "boostBackSpeedModifier": 0.7,
+    "boostStartForceSpeed": 1.6666666666666667,
+    "boostStartForceFromRest": 0,
+    "boostStartForceAccelerationTime": 0.1,
+    "boostStartForceHoldTime": 0.25,
+    "boostStartForceDecelerationTime": 0.1,
+    "worldScale": 240,
+    "shield": {
+      "shieldMoveSpeedPerBuff": 0.95,
+      "shieldBoostSpeedPerBuff": 0.95
+    },
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_07H8/MS_07H8.ini"
+  },
+  "nativeMobilitySource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_07H8/MS_07H8.ini",
+    "baseMoveSpeed": 0.65,
+    "boostMoveSpeed": 1.25,
+    "baseTurnSpeed": 1.6,
+    "shieldSpeed": 0.95
   }
 }

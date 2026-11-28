@@ -167,5 +167,36 @@
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79_G_SPACE/RGM_79_G_SPACE.ini",
     "hp": 24000
   },
-  "kitSecondarySlots": {}
+  "kitSecondarySlots": {},
+  "mobility": {
+    "moveSpeed": 0.65,
+    "boostSpeed": 1.25,
+    "moveRotateSpeed": 88.8084582452776,
+    "boostRotateSpeed": 88.8084582452776,
+    "moveAccelerationTime": 0.1,
+    "moveFrontSpeedModifier": 1,
+    "moveSideSpeedModifier": 0.9,
+    "moveBackSpeedModifier": 0.8,
+    "boostFrontSpeedModifier": 1,
+    "boostSideSpeedModifier": 0.85,
+    "boostBackSpeedModifier": 0.7,
+    "boostStartForceSpeed": 1.6666666666666667,
+    "boostStartForceFromRest": 0,
+    "boostStartForceAccelerationTime": 0.1,
+    "boostStartForceHoldTime": 0.25,
+    "boostStartForceDecelerationTime": 0.1,
+    "worldScale": 240,
+    "shield": {
+      "shieldMoveSpeedPerBuff": 0.98,
+      "shieldBoostSpeedPerBuff": 0.98
+    },
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79_G_SPACE/RGM_79_G_SPACE.ini"
+  },
+  "nativeMobilitySource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79_G_SPACE/RGM_79_G_SPACE.ini",
+    "baseMoveSpeed": 0.65,
+    "boostMoveSpeed": 1.25,
+    "baseTurnSpeed": 1.55,
+    "shieldSpeed": 0.98
+  }
 }

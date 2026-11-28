@@ -157,5 +157,36 @@
     "kit_1": [
       5
     ]
+  },
+  "mobility": {
+    "moveSpeed": 0.7,
+    "boostSpeed": 1.45,
+    "moveRotateSpeed": 105.9971920992023,
+    "boostRotateSpeed": 105.9971920992023,
+    "moveAccelerationTime": 0.1,
+    "moveFrontSpeedModifier": 1,
+    "moveSideSpeedModifier": 0.9,
+    "moveBackSpeedModifier": 0.8,
+    "boostFrontSpeedModifier": 1,
+    "boostSideSpeedModifier": 0.85,
+    "boostBackSpeedModifier": 0.7,
+    "boostStartForceSpeed": 1.9333333333333333,
+    "boostStartForceFromRest": 0,
+    "boostStartForceAccelerationTime": 0.1,
+    "boostStartForceHoldTime": 0.25,
+    "boostStartForceDecelerationTime": 0.1,
+    "worldScale": 240,
+    "shield": {
+      "shieldMoveSpeedPerBuff": 0.95,
+      "shieldBoostSpeedPerBuff": 0.95
+    },
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79_Commander.ini"
+  },
+  "nativeMobilitySource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79_Commander.ini",
+    "baseMoveSpeed": 0.7,
+    "boostMoveSpeed": 1.45,
+    "baseTurnSpeed": 1.85,
+    "shieldSpeed": 0.95
   }
 }

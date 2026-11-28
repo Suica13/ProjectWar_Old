@@ -124,5 +124,36 @@
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06F/MS_06S.ini",
     "hp": 17500
   },
-  "kitSecondarySlots": {}
+  "kitSecondarySlots": {},
+  "mobility": {
+    "moveSpeed": 0.6,
+    "boostSpeed": 1.2,
+    "moveRotateSpeed": 94.53803619658584,
+    "boostRotateSpeed": 94.53803619658584,
+    "moveAccelerationTime": 0.1,
+    "moveFrontSpeedModifier": 1,
+    "moveSideSpeedModifier": 0.9,
+    "moveBackSpeedModifier": 0.8,
+    "boostFrontSpeedModifier": 1,
+    "boostSideSpeedModifier": 0.85,
+    "boostBackSpeedModifier": 0.7,
+    "boostStartForceSpeed": 1.5999999999999999,
+    "boostStartForceFromRest": 0,
+    "boostStartForceAccelerationTime": 0.1,
+    "boostStartForceHoldTime": 0.25,
+    "boostStartForceDecelerationTime": 0.1,
+    "worldScale": 240,
+    "shield": {
+      "shieldMoveSpeedPerBuff": 1,
+      "shieldBoostSpeedPerBuff": 1
+    },
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06F/MS_06S.ini"
+  },
+  "nativeMobilitySource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06F/MS_06S.ini",
+    "baseMoveSpeed": 0.6,
+    "boostMoveSpeed": 1.2,
+    "baseTurnSpeed": 1.65,
+    "shieldSpeed": 1
+  }
 }

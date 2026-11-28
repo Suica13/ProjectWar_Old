@@ -120,5 +120,36 @@
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_11S/MS_11S.ini",
     "hp": 26500
   },
-  "kitSecondarySlots": {}
+  "kitSecondarySlots": {},
+  "mobility": {
+    "moveSpeed": 0.7,
+    "boostSpeed": 1.55,
+    "moveRotateSpeed": 120.32113697747288,
+    "boostRotateSpeed": 120.32113697747288,
+    "moveAccelerationTime": 0.1,
+    "moveFrontSpeedModifier": 1,
+    "moveSideSpeedModifier": 0.9,
+    "moveBackSpeedModifier": 0.8,
+    "boostFrontSpeedModifier": 1,
+    "boostSideSpeedModifier": 0.85,
+    "boostBackSpeedModifier": 0.7,
+    "boostStartForceSpeed": 2.066666666666667,
+    "boostStartForceFromRest": 0,
+    "boostStartForceAccelerationTime": 0.1,
+    "boostStartForceHoldTime": 0.25,
+    "boostStartForceDecelerationTime": 0.1,
+    "worldScale": 240,
+    "shield": {
+      "shieldMoveSpeedPerBuff": 1,
+      "shieldBoostSpeedPerBuff": 1
+    },
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_11S/MS_11S.ini"
+  },
+  "nativeMobilitySource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_11S/MS_11S.ini",
+    "baseMoveSpeed": 0.7,
+    "boostMoveSpeed": 1.55,
+    "baseTurnSpeed": 2.1,
+    "shieldSpeed": 1
+  }
 }

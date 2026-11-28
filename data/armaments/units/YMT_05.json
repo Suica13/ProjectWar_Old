@@ -105,5 +105,36 @@
       3,
       4
     ]
+  },
+  "mobility": {
+    "moveSpeed": 0.75,
+    "boostSpeed": 1.25,
+    "moveRotateSpeed": 57.29577951308232,
+    "boostRotateSpeed": 57.29577951308232,
+    "moveAccelerationTime": 0.1,
+    "moveFrontSpeedModifier": 1,
+    "moveSideSpeedModifier": 0.9,
+    "moveBackSpeedModifier": 0.8,
+    "boostFrontSpeedModifier": 1,
+    "boostSideSpeedModifier": 0.85,
+    "boostBackSpeedModifier": 0.7,
+    "boostStartForceSpeed": 1.6666666666666667,
+    "boostStartForceFromRest": 0,
+    "boostStartForceAccelerationTime": 0.1,
+    "boostStartForceHoldTime": 0.25,
+    "boostStartForceDecelerationTime": 0.1,
+    "worldScale": 240,
+    "shield": {
+      "shieldMoveSpeedPerBuff": 1,
+      "shieldBoostSpeedPerBuff": 1
+    },
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/YMT_05/YMT_05.ini"
+  },
+  "nativeMobilitySource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/YMT_05/YMT_05.ini",
+    "baseMoveSpeed": 0.75,
+    "boostMoveSpeed": 1.25,
+    "baseTurnSpeed": 1,
+    "shieldSpeed": 1
   }
 }

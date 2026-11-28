@@ -120,5 +120,36 @@
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06F/MS_06F_MineLayer.ini",
     "hp": 15000
   },
-  "kitSecondarySlots": {}
+  "kitSecondarySlots": {},
+  "mobility": {
+    "moveSpeed": 0.55,
+    "boostSpeed": 1.15,
+    "moveRotateSpeed": 85.94366926962348,
+    "boostRotateSpeed": 85.94366926962348,
+    "moveAccelerationTime": 0.1,
+    "moveFrontSpeedModifier": 1,
+    "moveSideSpeedModifier": 0.9,
+    "moveBackSpeedModifier": 0.8,
+    "boostFrontSpeedModifier": 1,
+    "boostSideSpeedModifier": 0.85,
+    "boostBackSpeedModifier": 0.7,
+    "boostStartForceSpeed": 1.5333333333333332,
+    "boostStartForceFromRest": 0,
+    "boostStartForceAccelerationTime": 0.1,
+    "boostStartForceHoldTime": 0.25,
+    "boostStartForceDecelerationTime": 0.1,
+    "worldScale": 240,
+    "shield": {
+      "shieldMoveSpeedPerBuff": 1,
+      "shieldBoostSpeedPerBuff": 1
+    },
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06F/MS_06F_MineLayer.ini"
+  },
+  "nativeMobilitySource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06F/MS_06F_MineLayer.ini",
+    "baseMoveSpeed": 0.55,
+    "boostMoveSpeed": 1.15,
+    "baseTurnSpeed": 1.5,
+    "shieldSpeed": 1
+  }
 }

@@ -237,7 +237,7 @@
     "energyCost": 0,
     "reloadEnergy": 450,
     "infiniteAmmo": false,
-    "icon": "ui/weapon-icons/Ciws_1.png",
+    "icon": "ui/weapon-icons/Mortar_1.png",
     "switchAnimation": false,
     "noCounter": true,
     "special": {

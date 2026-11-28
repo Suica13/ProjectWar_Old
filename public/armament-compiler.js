@@ -27,6 +27,7 @@ export function compileArmaments(source,armory){
   if(!c||!profile)throw Error(`Missing unit armament configuration: ${id}`);
   model.unit.layers=clone(profile.layers);model.unit.materials.textures=clone(profile.materials);model.animations=clone(profile.animations);
   if(c.attributes)Object.assign(model.unit,projectWarAttributes(c.attributes),{id});
+  if(c.mobility)model.unit.mobility=clone(c.mobility);
   model.unit.wip=!!c.wip;
   stripTurnBasedStats(model.unit.stats);
   const fixedWeapon=key=>{

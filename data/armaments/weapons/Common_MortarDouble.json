@@ -255,7 +255,7 @@
     "energyCost": 0,
     "reloadEnergy": 30,
     "infiniteAmmo": false,
-    "icon": "ui/weapon-icons/Ciws_1.png",
+    "icon": "ui/weapon-icons/Mortar_1.png",
     "switchAnimation": false,
     "mergedPositions": [
       "Common_MortarDouble",

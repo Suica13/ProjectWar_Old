@@ -6,6 +6,7 @@ const defaults = {
   propulsion: 1,
   shadows: true,
   particles: true,
+  rotationLock: false,
   entryStyle:"slide",
 };
 export const settings = { ...defaults };
@@ -13,7 +14,7 @@ try {
   const saved = JSON.parse(localStorage.getItem("projectwar.settings"));
   for (const key of Object.keys(defaults)) {
     if(key==="entryStyle")settings[key]="slide";
-    else if (key === "shadows" || key === "particles") settings[key] = typeof saved?.[key] === "boolean" ? saved[key] : defaults[key];
+    else if (key === "shadows" || key === "particles" || key === "rotationLock") settings[key] = typeof saved?.[key] === "boolean" ? saved[key] : defaults[key];
     else if (Number.isFinite(saved?.[key]))
       settings[key] = Math.max(0, Math.min(1, saved[key]));
   }

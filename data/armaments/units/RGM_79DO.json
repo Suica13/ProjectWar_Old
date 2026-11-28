@@ -126,5 +126,36 @@
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79DO/RGM_79DO.ini",
     "hp": 28500
   },
-  "kitSecondarySlots": {}
+  "kitSecondarySlots": {},
+  "mobility": {
+    "moveSpeed": 0.65,
+    "boostSpeed": 1.75,
+    "moveRotateSpeed": 143.2394487827058,
+    "boostRotateSpeed": 143.2394487827058,
+    "moveAccelerationTime": 0.1,
+    "moveFrontSpeedModifier": 1,
+    "moveSideSpeedModifier": 0.9,
+    "moveBackSpeedModifier": 0.8,
+    "boostFrontSpeedModifier": 1,
+    "boostSideSpeedModifier": 0.85,
+    "boostBackSpeedModifier": 0.7,
+    "boostStartForceSpeed": 2.3333333333333335,
+    "boostStartForceFromRest": 0,
+    "boostStartForceAccelerationTime": 0.1,
+    "boostStartForceHoldTime": 0.25,
+    "boostStartForceDecelerationTime": 0.1,
+    "worldScale": 240,
+    "shield": {
+      "shieldMoveSpeedPerBuff": 0.95,
+      "shieldBoostSpeedPerBuff": 0.95
+    },
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79DO/RGM_79DO.ini"
+  },
+  "nativeMobilitySource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79DO/RGM_79DO.ini",
+    "baseMoveSpeed": 0.65,
+    "boostMoveSpeed": 1.75,
+    "baseTurnSpeed": 2.5,
+    "shieldSpeed": 0.95
+  }
 }

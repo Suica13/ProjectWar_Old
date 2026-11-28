@@ -196,7 +196,7 @@
     "energyCost": 0,
     "reloadEnergy": 30,
     "infiniteAmmo": false,
-    "icon": "ui/weapon-icons/Ciws_1.png",
+    "icon": "ui/weapon-icons/Grenade_2.png",
     "switchAnimation": false,
     "burn": {
       "durationTurns": 3,

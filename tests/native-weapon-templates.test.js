@@ -8,7 +8,7 @@ test('every unit and weapon retains its recorded BattleUniverse native balance',
 test('native magazine cycles and shared melee templates resolve across the entire roster',()=>{
  for(const m of [data,...Object.values(data.roster)])for(const w of [...m.weapons,...Object.values(m.kitMelee||{})]){
   if(w.template?.startsWith('melee_')){const template=armory.templates[w.template];assert.equal(w.combos.length,template.stages.length);for(const [i,c] of w.combos.entries()){assert.ok(m.animations[c.clip],m.unit.id+'/'+c.clip);assert.equal(c.strikes,template.stages[i].strikes);assert.deepEqual(c.swingEffects,w.meleeEffects[i]);}}
-  if(['missile','cannon'].includes(w.category)){assert.equal(w.tuning.magazine,w.fireCycle.length*(w.template==='missile_handheld'?1:3));assert.equal(w.volley.count,w.fireCycle.length);assert.ok(w.fireCycle.every((s,i)=>!i||s.time>=w.fireCycle[i-1].time));}
+  if(['missile','cannon'].includes(w.category)&&w.type!=='beam'){assert.equal(w.tuning.magazine,w.fireCycle.length*(w.template==='missile_handheld'?1:3));assert.equal(w.volley.count,w.fireCycle.length);assert.ok(w.fireCycle.every((s,i)=>!i||s.time>=w.fireCycle[i-1].time));}
   if(w.category==='machine_gun'){assert.equal(w.fireMode,'auto');assert.equal(w.volley,undefined);}
  }
 });

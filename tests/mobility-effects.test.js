@@ -9,22 +9,22 @@ import { BattleAudio } from "../public/audio.js";
 const data = JSON.parse(
   fs.readFileSync(new URL("../public/assets/rgm79.json", import.meta.url)),
 );
-test("Duel movement differentiates models and handles zero-duration Dom boost decay", () => {
+test("BattleUniverse movement differentiates models and keeps finite boost acceleration", () => {
   for (const [id, walk, boost, turn] of [
-    ["RGM_79", 7.5, 15, 110],
-    ["MS_06F", 6.75, 14, 95],
-    ["MS_09", 6.75, 20, 80],
-    ["RGM_79_G", 7.5, 16.5, 110],
-    ["RX_78_1", 8.5, 18.5, 130],
+    ["RGM_79", .65, 1.4, 1.75],
+    ["MS_06F", .55, 1.1, 1.5],
+    ["MS_09", .65, 1.8, 1.75],
+    ["RGM_79_G", .65, 1.25, 1.55],
+    ["RX_78_1", .65, 1.55, 2],
   ]) {
     const u = unitData(data, id).unit,
       a = { angle: 0, boosting: false };
-    assert.equal(u.mobility.moveRotateSpeed, turn);
-    assert.equal(movementVelocity(u, a, { x: 1, y: 0 }).x, walk * 26);
+    assert.equal(u.mobility.moveRotateSpeed, turn * 180 / Math.PI);
+    assert.equal(movementVelocity(u, a, { x: 1, y: 0 }).x, walk * 240);
     assert.equal(
       movementVelocity(u, { ...a, boosting: true, boostAge: 2 }, { x: 1, y: 0 })
         .x,
-      boost * 26,
+      boost * 240,
     );
     const d = u.mobility;
     assert.ok(

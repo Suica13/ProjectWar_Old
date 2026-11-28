@@ -1,8 +1,12 @@
+import {BaseInventoryPages} from './base-inventory-pages.js';
+import {normalizeBaseInventory,syncPilotAssignments} from './pilot-roster.js';
+import {addPreviewLabels} from './preview-labels.js';
+import {bindDragPreview} from './drag-preview.js';
 import {profileFiles} from './profile-files.js';
 import {previewActor} from './unit-preview.js';
 import {mountUnitEditor} from './unit-editor.js';
 import { ROOM_CAPACITY } from "./room-limits.js";
-import { loadoutCost,costLabel,orderedInventory,inventoryNumber,unitData, UNIT_IDS, kitSlot, normalizeLoadout, normalizeFormation, formationLoadouts, mainSlots, secondarySlots, normalizeInventory, inventoryUnits } from "./catalog.js";
+import { respawnSeconds,loadoutCost,costLabel,orderedInventory,inventoryNumber,unitData, UNIT_IDS, kitSlot, normalizeLoadout, normalizeFormation, formationLoadouts, mainSlots, secondarySlots, normalizeInventory, inventoryUnits } from "./catalog.js";
 import { assetUrl } from "./assets.js";
 import { drawActor } from "./skeleton.js";
 import { drawRoleBadge } from "./unit-badge.js";
@@ -34,14 +38,6 @@ const fresh = () => ({
   secondary: true,
   facilities: { hq: 1, factory: 1, giantFactory: 1, beacon: 1, academy: 1 },
 });
-export function normalizeHangarSlots(inventory,saved){
- const counts=new Map(),keys=inventoryUnits({inventory}).map(id=>{const n=counts.get(id)||0;counts.set(id,n+1);return id+"#"+n;});
- const remaining=new Set(keys),length=Math.max(60,Math.ceil(keys.length/10)*10,Math.ceil((Array.isArray(saved)?Math.min(saved.length,1280):0)/10)*10);
- const slots=Array.from({length},(_,i)=>remaining.delete(saved?.[i])?saved[i]:null);
- for(const key of remaining)slots[slots.indexOf(null)]=key;
- return slots;
-}
-const roleName=role=>({raid:"突击",general:"泛用",support:"支援",normal:"一般"}[role]||"—");
 let profileCatalog;
 export function validateProfile(value, catalog=profileCatalog) {
   const knownKit=(unit,kit)=>typeof kit==='string' && (catalog ? unitData(catalog,unit).unit.weaponKits.some(k=>k.id===kit) : /^(?:beam_spray|machine_gun|bazooka|beam_rifle|cannon|missile_launcher|kit_\d+|special_[\w]+)$/.test(kit));
@@ -59,16 +55,18 @@ export function validateProfile(value, catalog=profileCatalog) {
   // Imported profiles can only select owned models and level-one facilities.
   return {
     ...fresh(),
+    ...normalizeBaseInventory(value),
     name: value.name.trim(),
     inventory: normalizeInventory(value.inventory),
-    hangarSlots: normalizeHangarSlots(normalizeInventory(value.inventory),value.hangarSlots),
     unitSort:["stock","cost-up","cost-down","name"].includes(value.unitSort)?value.unitSort:"stock",
+    activeFormation: typeof value.activeFormation==='string'?value.activeFormation:null,
+    formations: Array.isArray(value.formations)?value.formations.filter(f=>f&&typeof f.id==='string'&&Array.isArray(f.formation)).map(f=>({id:f.id,name:String(f.name||'Formation').slice(0,24),formation:normalizeFormation(f.formation,value.unit,normalizeInventory(value.inventory)),formationKits:Array.isArray(f.formationKits)?f.formationKits.slice(0,4).map(k=>typeof k==='string'?k:null):[]})):[],
     formation: normalizeFormation(value.formation, value.unit, normalizeInventory(value.inventory)),
     formationKits: Array.isArray(value.formationKits) ? value.formationKits.slice(0,4).map(k => typeof k === "string" ? k : null) : [],
     unitPilots: Object.fromEntries(UNIT_IDS.filter(id=>{
       const p=value.unitPilots?.[id];
       return p && typeof p.portrait==="string" && /^(?:data:image\/(?:png|jpeg|webp);base64,|pilots\/)/.test(p.portrait);
-    }).map(id=>[id,{name:String(value.unitPilots[id].name||""),portrait:value.unitPilots[id].portrait}])),
+    }).map(id=>[id,{pilotId:typeof value.unitPilots[id].pilotId==="string"?value.unitPilots[id].pilotId:undefined,name:String(value.unitPilots[id].name||""),portrait:value.unitPilots[id].portrait}])),
     unit: value.unit,
     loadouts: Object.fromEntries(
       UNIT_IDS.filter((id) => knownKit(id,value.loadouts?.[id])
@@ -86,7 +84,6 @@ export class BaseUI {
     this.images = images;
     this.actions = actions;
     this.page = "lobby";
-    this.storagePage = 0;
     document.querySelectorAll("[data-section]").forEach((b) => {
       b.onclick = () =>
         this.go(b.dataset.section === "lobby" ? (this.actions.inRoom?.()?"room":"lobby") : "facilities");
@@ -99,9 +96,9 @@ export class BaseUI {
     document
       .querySelectorAll("[data-page]")
       .forEach((b) => (b.onclick = () => this.go(b.dataset.page)));
-    $("roomHangar").onclick = () => this.go("hangar");
+    $("roomFormation").onclick = () => this.go("formation");
     $("closeFormationPicker").onclick = () => this.closeFormationPicker();
-
+    $("closeCustomize").onclick = () => this.closeCustomize();
     document.addEventListener("keydown", e => {
       if(e.code === "Escape" && !$("formationPicker").hidden) { e.preventDefault(); this.closeFormationPicker(); return; }
       if(e.code === "Escape" && !$("customizePanel").hidden) { e.preventDefault(); this.closeCustomize(); }
@@ -110,14 +107,19 @@ export class BaseUI {
       ...this.profile,
       ...normalizeLoadout(this.data, this.profile),
     };
+    this.inventoryPages=new BaseInventoryPages(this);this.inventoryPages.initialize();
     profileFiles.mount(this, validateProfile);
+    $("manageFormations").onclick=()=>this.manageFormations();
     this.render();
     this.go("lobby");
   }
   save() {
-    this.profile.hangarSlots=normalizeHangarSlots(this.profile.inventory,this.profile.hangarSlots);
+    syncPilotAssignments(this.profile);
     this.profile.formation = normalizeFormation(this.profile.formation, this.profile.unit, this.profile.inventory);
     this.profile.formationKits = formationLoadouts(this.data,this.profile).map(c=>c.kit);
+    const total=this.profile.formation.reduce((sum,id,index)=>sum+(id?loadoutCost(this.data,id,this.profile.formationKits[index]):0),0);
+    $('formationTotalCost').textContent=`${total}C`;
+    this.rememberFormation();
     // Inspecting one formation copy must preserve the model-wide kit preference.
     this.profile.loadouts = { [this.profile.unit]: this.profile.kit, ...this.profile.loadouts };
     try {
@@ -130,38 +132,36 @@ export class BaseUI {
     this.actions.loadout(this.profile);
   }
   openCustomize(unit, slot = null) {
-    if(this.page!=="customize"){
-      const slots=normalizeHangarSlots(this.profile.inventory,this.profile.hangarSlots);
-      const occurrence=slot==null?0:this.profile.formation.slice(0,slot).filter(x=>x===unit).length;
-      const target=slots.indexOf(unit+"#"+occurrence);
-      if(target>=0&&!slots.slice(this.storagePage*10,this.storagePage*10+10).some(k=>k?.split("#")[0]===unit))this.storagePage=Math.floor(target/10);
-      this.go("customize");
-    }
-    this.customizeReturnPage="hangar";
+    const returnPage="formation";
+    if(this.page !== "customize")this.go("customize");
+    this.customizeReturnPage=returnPage;
     this.profile.formationKits = formationLoadouts(this.data,this.profile).map(c=>c.kit);
+    const total=this.profile.formation.reduce((sum,id,index)=>sum+(id?loadoutCost(this.data,id,this.profile.formationKits[index]):0),0);
+    $('formationTotalCost').textContent=`${total}C`;
     this.customizeSlot = slot;
     this.profile = {...this.profile, ...normalizeLoadout(this.data, {
       unit, kit: slot == null ? this.profile.loadouts?.[unit] || (unit === this.profile.unit ? this.profile.kit : undefined) : this.profile.formationKits[slot],
     })};
-    this.save(); this.hangar(); this.storage();
+    this.save(); this.customize(); this.storage();
     $("customizePanel").hidden = false;
-    $("closeCustomize").hidden = false;
+    $("closeCustomize").hidden = !this.customizeReturnPage;
     if(this.customizeReturnPage)$("closeCustomize").focus();
   }
   closeCustomize() {
-    this.go("hangar");
+    this.go("formation");
   }
   go(page) {
-    if(page === "formation" || page === "storage")page="hangar";
+    if(page === "storage" || page === "hangar")page="formation";
     this.customizeReturnPage=null;
     this.customizeSlot=null;
-    if($("closeCustomize"))$("closeCustomize").hidden=true;
+    $("closeCustomize").hidden=true;
     $("formationPicker").hidden=true;
     this.page = page;
-    if (page === "hangar") this.formation();
+    if(page === "dorm" || page === "warehouse")this.inventoryPages.open(page);
+    if (page === "formation") {this.formation();this.storage();}
     if (page === "customize") {
       this.profile.kit = this.profile.loadouts?.[this.profile.unit] || this.profile.kit;
-      this.hangar();
+      this.customize();
     }
     const section = ["lobby", "room"].includes(page) ? "lobby" : "base";
     document.querySelectorAll("#baseNav [data-page]").forEach((b) => {
@@ -186,43 +186,45 @@ export class BaseUI {
     document
       .querySelectorAll("[data-page]")
       .forEach((b) =>
-        b.setAttribute("aria-pressed", String(b.dataset.page === (page==="customize"?"hangar":page))),
+        b.setAttribute("aria-pressed", String(b.dataset.page === (page === "customize" ? "formation" : page))),
       );
     $("baseTitle").textContent = {
       lobby: "作战大厅",
       room: "当前房间",
-      hangar: "格纳库",
       facilities: "基地设施",
       customize: "客制化",
       formation: "编组",
     }[page];
   }
   render() {
-    this.hangar();
+    this.customize();
     this.storage();
     this.formation();
     this.facilities();
   }
-  hangar() {
+  customize() {
     const listScroll=$("customUnitList")?.scrollTop || 0;
+    const back=$("closeCustomize");if(back)$("customizePanel").prepend(back);
+    document.querySelector(".custom-unit-list-panel")?.remove();
     const data = unitData(this.data, {unitId:this.profile.unit,kit:this.profile.kit}),
       u = data.unit;
     $("hangarContent").innerHTML = `
-      <div class="custom-banner"><strong>客制化 · CUSTOMIZE</strong><span id="customTarget"></span></div>
+      <div class="custom-banner"><strong>Customize</strong><span id="customTarget"></span></div>
       <div class="hangar-layout customize-workspace">
-        <div class="custom-unit-list-panel"><div class="custom-panel-title"><button id="closeCustomize" type="button">← 返回</button> \u5355\u4f4d\u5217\u8868 <span id="customUnitCapacity">${inventoryUnits(this.profile).length}/${normalizeHangarSlots(this.profile.inventory,this.profile.hangarSlots).length}</span></div><div id="customUnitList"></div></div>
+        <div class="custom-unit-list-panel"><div class="custom-panel-title">\u5355\u4f4d\u5217\u8868 <span id="customUnitCapacity">${inventoryUnits(this.profile).length}/${Math.max(20,inventoryUnits(this.profile).length)}</span></div><div id="customUnitList"></div></div>
         <div class="custom-armaments"><div class="custom-panel-title">\u6b66\u88c5\u4e0e\u6280\u80fd <span>ARMAMENTS</span></div><label class="custom-kit">\u6b66\u5668\u5957\u4ef6<select id="weaponKit"></select></label><div class="armament-tabs"><button data-armament="weapons">\u6b66\u5668</button><button data-armament="skills">\u6280\u80fd</button></div><div id="armamentList"></div></div>
+        <div class="custom-weapon-details"><div class="custom-panel-title">\u6b66\u5668\u8be6\u60c5 <span>WEAPON DETAILS</span></div><div id="weaponDetailsBody"></div></div>
         <div class="custom-parts"><div class="custom-panel-title">\u96f6\u4ef6 <span>PARTS</span></div></div>
         <div class="custom-right-column">
-          <div class="unit-stage"><div class="custom-panel-title">MS PREVIEW <span id="previewModel"></span></div><canvas id="hangarPreview" width="640" height="300"></canvas><span id="previewFaction"></span><span id="previewEra"></span><canvas id="previewRole" width="36" height="36"></canvas><div class="preview-equipment"><span id="previewShield"></span><span id="previewType"></span></div></div>
+          <div class="unit-stage"><div class="custom-panel-title">MS PREVIEW <span id="previewModel"></span></div><canvas id="hangarPreview" width="640" height="300"></canvas></div>
           <div class="unit-config"><div class="custom-panel-title">\u5355\u4f4d\u4fe1\u606f <span>UNIT INFO</span></div><dl class="unit-stats"></dl><div class="custom-performance"></div></div>
         </div>
       </div>`;
     const filters=this.unitFilters||={query:"",role:"",faction:"",era:"",sort:this.profile.unitSort||"stock"};
     const tools=document.createElement("div");tools.className="unit-list-tools";
     tools.innerHTML='<input id="unitSearch" type="search" placeholder="\u641c\u7d22\u5355\u4f4d\u540d\u79f0 / ID"><select id="unitFaction" aria-label="Faction"></select><select id="unitEra" aria-label="Era"></select><select id="unitRole" aria-label="Role"></select><select id="unitSort" aria-label="Sort"></select>';
-    $("closeCustomize").onclick=()=>this.closeCustomize();
     $("customUnitList").before(tools);
+    const listTitle=document.querySelector(".custom-banner");if(back){listTitle.prepend(back);back.hidden=false;back.onclick=()=>this.closeCustomize();}
     const options=(id,values,value)=>{for(const [key,label] of values)$(id).add(new Option(label,key));$(id).value=value;};
     const tags=inventoryUnits(this.profile).flatMap(id=>unitData(this.data,id).unit.tags||[]);
     options("unitFaction",[["","\u5168\u90e8\u9635\u8425"],...[...new Set(tags.filter(t=>['EFSF','ZEON','PMC'].includes(t)))].map(t=>[t,{EFSF:'\u5730\u7403\u8054\u90a6',ZEON:'\u5409\u7fc1',PMC:'PMC'}[t]])],filters.faction);
@@ -233,17 +235,7 @@ export class BaseUI {
     for(const [id,key] of [["unitSearch","query"],["unitFaction","faction"],["unitEra","era"],["unitRole","role"],["unitSort","sort"]])$(id).addEventListener(id==="unitSearch"?"input":"change",()=>{filters[key]=$(id).value;if(key==="sort"){this.profile.unitSort=filters.sort;this.save();this.formation();}this.storage();});
     $("customTarget").textContent = (this.customizeSlot == null ? "" : `MS ${String(this.customizeSlot+1).padStart(2,"0")} / `) + u.name;
     $("previewModel").textContent = u.name;
-    const faction=(u.tags||[]).find(t=>['EFSF','ZEON','PMC'].includes(t))||"";
-    $("previewFaction").textContent={EFSF:'\u5730\u7403\u8054\u90a6\u519b',ZEON:'\u5409\u7fc1\u516c\u56fd\u519b',PMC:'PMC'}[faction]||faction;
-    const era=(u.tags||[]).find(t=>/^\d{4}T\d+$/.test(t));
-    $("previewEra").textContent=era?`U.C. ${era.slice(0,4)} / ${era.slice(4)}`:"";
-    const role=$("previewRole");role.title={raid:'\u7a81\u51fb',general:'\u6cdb\u7528',support:'\u652f\u63f4',normal:'\u4e00\u822c'}[u.combatRole]||'';
-    role.setAttribute('aria-label',role.title);drawRoleBadge(role.getContext('2d'),u.combatRole,3,3,30);
-    const shield=$("previewShield");shield.title=`\u76fe\u724c ${u.shield.hp}`;shield.classList.toggle('unavailable',!u.shield.hp);
-    shield.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 7v10c0 6-11 12-11 12S5 23 5 17V7Z"/><path d="M16 7v17M9 10h14"/></svg>';
-    const type=$("previewType");type.title=(u.unitTags||['MS']).join(' / ');
-    type.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 10 6 4l10 5L26 4l-3 6 3 5v12H6V15Z"/><path d="M10 15h12v5H10ZM13 24h6"/></svg>';
-    shield.setAttribute('aria-label',shield.title);type.setAttribute('aria-label',type.title);
+    addPreviewLabels(document.querySelector('.unit-stage'),u);
     document.querySelector(".unit-stage").style.backgroundImage =
       `linear-gradient(#07131b1a,#07131b33),url("${assetUrl("ui/warehouse-unit-topdown.webp")}")`;
     const stats = document.querySelector(".unit-stats");
@@ -378,7 +370,7 @@ export class BaseUI {
         }),
       };
       this.setUnitKit(this.profile.unit,this.profile.kit,this.customizeSlot);
-      this.hangar();
+      this.customize();
       this.storage();
     };
     const chosen = [
@@ -452,7 +444,9 @@ export class BaseUI {
       if(w.chargeSeconds)parameters.textContent+=` / Charge ${w.chargeSeconds}s`;
       if(w.lockSeconds)parameters.textContent+=` / Lock ${w.lockSeconds}s`;
       more.append(parameters);
-      card.append(more);
+      const showDetails=()=>{const host=$("weaponDetailsBody");host.replaceChildren();const icon=card.querySelector('img');if(icon)host.append(icon.cloneNode(true));host.append(title.cloneNode(true),desc.cloneNode(true),tag.cloneNode(true),detail.cloneNode(true),resources.cloneNode(true),damage.cloneNode(true),parameters.cloneNode(true));document.querySelectorAll('#armamentList .armament-card').forEach(c=>c.classList.toggle('selected',c===card));};
+      card.tabIndex=0;card.setAttribute('role','button');card.onclick=showDetails;card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showDetails();}};
+      if(!$("weaponDetailsBody").children.length)showDetails();
       $("armamentList").append(card);
     }
     for(const ability of u.abilities||[]){
@@ -480,11 +474,21 @@ export class BaseUI {
     this.storage();
     $("customUnitList").scrollTop=listScroll;
     this.draw($("hangarPreview"), 0, 1.5, this.profile.unit);
+    $("formationInventory").append(document.querySelector(".custom-unit-list-panel"));
     mountUnitEditor(this);
   }
   storage(host=$("customUnitList"),pick=null) {
     if(!host)return;
     const scroll=host.scrollTop;host.replaceChildren();
+    this.inventoryLayoutObserver?.disconnect();this.inventoryVisibilityObserver?.disconnect();this.inventoryScrollCleanup?.();
+    const pending=new Set(),visibleCards=new Set();let measureFrame=0,scrollTimer=0,scrolling=false;
+    const queue=card=>{pending.add(card);if(scrolling||measureFrame)return;measureFrame=requestAnimationFrame(()=>{measureFrame=0;if(scrolling)return;const changes=[...pending].filter(c=>c.isConnected&&visibleCards.has(c)).map(c=>c.measureCard?.());pending.clear();for(const apply of changes)apply?.();});};
+    const settle=()=>{if(!host.isConnected)return;scrolling=false;host.classList.remove('inventory-scrolling');for(const card of host.children){const visible=visibleCards.has(card);card.classList.toggle('inventory-visible',visible);if(visible)queue(card);}};
+    const onScroll=()=>{if(!scrolling){scrolling=true;host.classList.add('inventory-scrolling');}clearTimeout(scrollTimer);scrollTimer=setTimeout(settle,140);};
+    host.addEventListener('scroll',onScroll,{passive:true});
+    this.inventoryScrollCleanup=()=>{clearTimeout(scrollTimer);cancelAnimationFrame(measureFrame);host.removeEventListener('scroll',onScroll);host.classList.remove('inventory-scrolling');};
+    this.inventoryLayoutObserver=new ResizeObserver(entries=>{for(const entry of entries)queue(entry.target);});
+    this.inventoryVisibilityObserver=new IntersectionObserver(entries=>{for(const entry of entries){const visible=entry.isIntersecting&&entry.intersectionRatio>0;if(visible)visibleCards.add(entry.target);else visibleCards.delete(entry.target);if(!scrolling){entry.target.classList.toggle('inventory-visible',visible);if(visible)queue(entry.target);}}},{root:null});
     let entries=[...orderedInventory(this.data,this.profile).entries()];
     {
       const own=this.unitFilters||{};
@@ -495,9 +499,8 @@ export class BaseUI {
     for(const [serial,id] of entries){
       const u=unitData(this.data,id).unit,selected=id===this.profile.unit;
       const kit=selected?this.profile.kit:this.profile.loadouts?.[id]||u.weaponKits[0].id;
-      const card=document.createElement("button");card.type="button";card.className="custom-unit-card";card.dataset.unit=id;
+      const card=document.createElement(pick===null?"article":"button");if(pick!==null)card.type="button";card.className="custom-unit-card";card.dataset.unit=id;
       card.setAttribute("aria-pressed",String(selected));
-      const number=document.createElement("b");number.className="inventory-serial";number.textContent=String(serial+1);card.append(number);
       const frame=document.createElement("span");frame.className="custom-card-portrait";
       const icon=document.createElement("img");icon.src=assetUrl(`units/${id}/${u.materials.textures[u.materials.icon]}`);icon.alt=u.name;frame.append(icon);
       const pilot=this.profile.unitPilots?.[id];
@@ -517,10 +520,35 @@ export class BaseUI {
       const eraTag=document.createElement("span");eraTag.textContent=era?`U.C. ${era.slice(0,4)} / ${era.slice(4)}`:"\u2014";identity.append(factionTag,eraTag);
       const tags=document.createElement("span");tags.className="custom-card-tags";
       for(const label of [...(u.unitTags||[]),{raid:'\u7a81\u51fb',general:'\u6cdb\u7528',support:'\u652f\u63f4',normal:'\u4e00\u822c'}[u.combatRole]]){if(!label)continue;const tag=document.createElement("span");tag.textContent=label;tags.append(tag);}
-      const cost=document.createElement("b");cost.className="custom-card-cost";cost.textContent=costLabel(this.data,id,kit);heading.append(cost);
-      const loadout=document.createElement("span");loadout.className="custom-card-kit";loadout.textContent=u.weaponKits.find(k=>k.id===kit)?.name||kit;
-      body.append(heading,identity,tags,loadout);card.append(frame,body);
-      if(pick===null)card.onclick=()=>this.openCustomize(id,selected?this.customizeSlot:null);
+      const metrics=document.createElement('span');metrics.className='custom-card-metrics';metrics.innerHTML='<span class="formation-cost" title="COST"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg><b></b></span><span class="formation-cd" title="CD"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 5V2m0 6v5l3 2"/></svg><b></b></span>';
+      metrics.querySelector('.formation-cost b').textContent=`${loadoutCost(this.data,id,kit)}C`;metrics.querySelector('.formation-cd b').textContent=`${respawnSeconds(this.data,id,kit)}S`;
+      const terrain=document.createElement('span');terrain.className='custom-card-terrain';
+      for(const [key,label] of [['ground','\u5730\u9762'],['space','\u5b87\u5b99']]){const tag=document.createElement('span');tag.className=key;tag.textContent=label;tag.classList.toggle('inactive',!(u.stats.adaptability?.[key]>0));terrain.append(tag);}
+      const equipment=document.createElement('span');equipment.className='custom-card-equipment';
+      const parts=document.createElement('span');parts.className='custom-card-parts';parts.setAttribute('aria-label','\u96f6\u4ef6');for(let i=0;i<4;i++){const slot=document.createElement('i');slot.title=`\u96f6\u4ef6 ${i+1} / \u672a\u88c5\u5907`;parts.append(slot);}equipment.append(parts);
+      const loadout=document.createElement("span");loadout.className="custom-card-kit";loadout.title=u.weaponKits.find(k=>k.id===kit)?.name||kit;const kitText=document.createElement("span");kitText.textContent=loadout.title;loadout.append(kitText);
+      const nameText=document.createElement('span');nameText.className='custom-card-name-text';nameText.textContent=code.textContent;code.replaceChildren(nameText);
+      const details=document.createElement('span');details.className='custom-card-tag-line';details.append(identity,tags);
+      const more=document.createElement('button');more.type='button';more.className='custom-card-more-tags';more.textContent='…';more.setAttribute('aria-label','\u67e5\u770b\u5168\u90e8\u6807\u7b7e');more.onclick=e=>{e.stopPropagation();const panel=document.createElement('dialog');panel.className='unit-tags-dialog';const content=document.createElement('div');content.className='unit-tags-content';content.append(identity.cloneNode(true),terrain.cloneNode(true),tags.cloneNode(true));const close=document.createElement('button');close.textContent='\u5173\u95ed';close.onclick=()=>panel.close();panel.append(content,close);panel.addEventListener('close',()=>panel.remove());document.getElementById('viewport').append(panel);panel.showModal();};details.append(more);
+      body.append(heading,metrics,details,terrain,loadout,equipment);card.append(frame,body);
+      const measure=()=>{const overflow=nameText.scrollWidth-code.clientWidth,kitOverflow=kitText.scrollWidth-loadout.clientWidth,tagsOverflow=identity.scrollWidth+tags.scrollWidth+6>details.clientWidth;return ()=>{code.classList.toggle('scrolling-name',overflow>1);code.style.setProperty('--name-scroll',`${-Math.max(0,overflow)}px`);loadout.classList.toggle('scrolling-name',kitOverflow>1);loadout.style.setProperty('--name-scroll',`${-Math.max(0,kitOverflow)}px`);details.classList.toggle('tags-overflow',tagsOverflow);};};
+      card.measureCard=measure;this.inventoryLayoutObserver.observe(card);this.inventoryVisibilityObserver.observe(card);
+
+      if(pick===null){
+        const prepare=document.createElement('button');prepare.type='button';prepare.className='custom-card-prepare';prepare.textContent='\u6574\u5907';prepare.onclick=e=>{e.stopPropagation();this.openCustomize(id);};const controls=document.createElement('div');controls.className='custom-card-actions';const assign=document.createElement('button');assign.type='button';assign.className='custom-card-assign';assign.textContent='\u914d\u5c5e';assign.onclick=e=>{e.stopPropagation();this.inventoryPages.assign(id);};controls.append(assign,prepare);card.append(controls);
+        card.removeAttribute('aria-pressed');
+        card.onclick=()=>{if(this.page!=='formation')this.openCustomize(id,selected?this.customizeSlot:null);};
+        if(this.page==='formation'){
+          icon.draggable=false;icon.classList.add('formation-drag-source');bindDragPreview(icon,icon.src);
+          icon.ondragstart=e=>{e.dataTransfer.setData('application/projectwar-unit',id);e.dataTransfer.effectAllowed='copy';};
+          icon.ondragend=()=>document.querySelectorAll('.formation-card.drop-target').forEach(c=>c.classList.remove('drop-target'));
+          let touch;
+          icon.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();icon.setPointerCapture(e.pointerId);touch={x:e.clientX,y:e.clientY};};
+          icon.onpointermove=e=>{if(touch&&Math.hypot(e.clientX-touch.x,e.clientY-touch.y)>8){icon.setPointerCapture(e.pointerId);icon.classList.add('dragging');}};
+          icon.onpointerup=e=>{if(touch&&icon.classList.contains('dragging')){const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-formation-slot]');if(target)this.assignFormationUnit(Number(target.dataset.formationSlot),id);}touch=null;icon.classList.remove('dragging');};
+          icon.onpointercancel=()=>{touch=null;icon.classList.remove('dragging');};
+        }
+      }
       else {
         card.setAttribute("aria-pressed",String(this.profile.formation[pick]===id));
         card.disabled=this.profile.formation.filter((unit,slot)=>slot!==pick&&unit===id).length>=this.profile.inventory[id];
@@ -532,7 +560,7 @@ export class BaseUI {
   }
   closeFormationPicker() {
     $("formationPicker").hidden = true;
-    $("formationCards").querySelectorAll(".formation-switch")[this.formationPickerSlot]?.focus();
+    $("formationCards").querySelectorAll(".formation-customize")[this.formationPickerSlot]?.focus();
   }
   openFormationPicker(index) {
     this.formationPickerSlot = index;
@@ -550,69 +578,141 @@ export class BaseUI {
     if(this.profile.unit===id)this.profile.kit=kit;
     this.save();
   }
-  renderHangarSlots(){
-    const host=$("hangarSlots"),pages=$("hangarPages");if(!host||!pages)return;
-    const slots=this.profile.hangarSlots=normalizeHangarSlots(this.profile.inventory,this.profile.hangarSlots),total=slots.length/10;
-    this.storagePage=Math.max(0,Math.min(total-1,this.storagePage||0));
-    const formed=new Map(this.profile.formation.map((id,i)=>[id+"#"+this.profile.formation.slice(0,i).filter(x=>x===id).length,i]));
-    $("hangarCount").textContent=slots.filter(Boolean).length+" / "+slots.length;
-    host.replaceChildren();pages.replaceChildren();
-    const move=(from,to)=>{if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to<0||from>=slots.length||to>=slots.length||!slots[from]||from===to)return;[slots[from],slots[to]]=[slots[to],slots[from]];this.hangarMoveFrom=null;this.save();this.renderHangarSlots();};
-    for(let i=this.storagePage*10;i<this.storagePage*10+10;i++){
-      const key=slots[i],card=document.createElement("article");card.className="hangar-slot"+(formed.has(key)?" in-formation":"")+(this.hangarMoveFrom===i?" moving":"");
-      const serial=document.createElement("small");serial.className="hangar-serial";serial.textContent=String(i+1).padStart(2,"0");card.append(serial);
-      card.ondragover=e=>{e.preventDefault();e.dataTransfer.dropEffect="move";};
-      card.ondrop=e=>{e.preventDefault();const raw=e.dataTransfer.getData("application/x-projectwar-hangar");if(raw!=="")move(Number(raw),i);};
-      const button=(label,fn)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;return b;};
-      if(key){
-        const id=key.split("#")[0],u=unitData(this.data,id).unit,slot=formed.get(key),kit=slot==null?normalizeLoadout(this.data,{unit:id,kit:this.profile.loadouts?.[id]}).kit:this.profile.formationKits[slot];
-        card.draggable=true;card.ondragstart=e=>{e.dataTransfer.setData("application/x-projectwar-hangar",String(i));e.dataTransfer.effectAllowed="move";};
-        const img=document.createElement("img");img.src=assetUrl("units/"+id+"/"+u.materials.textures[u.materials.icon]);img.alt=u.name;img.draggable=false;
-        const name=document.createElement("strong");name.textContent=u.name;
-        const stats=document.createElement("span");stats.textContent=costLabel(this.data,id,kit)+" · "+roleName(u.combatRole);
-        const actions=document.createElement("div");actions.className="hangar-slot-actions";
-        actions.append(button("整备",()=>{this.hangarMoveFrom=null;this.openCustomize(id,slot??null);}),button(this.hangarMoveFrom===i?"取消":"移动",()=>{if(this.hangarMoveFrom!=null&&this.hangarMoveFrom!==i)move(this.hangarMoveFrom,i);else{this.hangarMoveFrom=this.hangarMoveFrom===i?null:i;this.renderHangarSlots();}}));
-        card.append(img,name,stats,actions);
-      }else{const b=button(this.hangarMoveFrom!=null?"移动至此":"空槽位",()=>move(this.hangarMoveFrom,i));b.className="hangar-empty";b.disabled=this.hangarMoveFrom==null;card.append(b);}
-      host.append(card);
+  assignFormationUnit(index,id){
+    if(!Number.isInteger(index)||index<0||index>=this.profile.formation.length||!this.profile.inventory[id])return false;
+    if(this.profile.formation.filter((v,i)=>i!==index&&v===id).length>=this.profile.inventory[id])return false;
+    if(this.profile.formation[index]!==id){
+      this.profile.formation[index]=id;
+      this.profile.formationKits[index]=normalizeLoadout(this.data,{unit:id,kit:id===this.profile.unit?this.profile.kit:this.profile.loadouts?.[id]}).kit;
     }
-    const page=(label,index,disabled=false)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.disabled=disabled;b.setAttribute("aria-pressed",String(index===this.storagePage));b.onclick=()=>{this.storagePage=index;this.renderHangarSlots();};pages.append(b);};
-    page("‹",this.storagePage-1,this.storagePage===0);for(let p=0;p<total;p++)page(String(p+1),p);page("›",this.storagePage+1,this.storagePage===total-1);
+    this.save();this.formation();this.storage();return true;
+  }
+  rememberFormation(){
+    const p=this.profile;p.formations??=[];
+    let current=p.formations.find(f=>f.id===p.activeFormation);
+    if(!current){current={id:crypto.randomUUID(),name:'\u7f16\u7ec4 1'};p.formations.push(current);p.activeFormation=current.id;}
+    current.formation=[...p.formation];current.formationKits=[...(p.formationKits||[])];
+  }
+  switchFormation(id){
+    if(id===this.profile.activeFormation)return;
+    this.rememberFormation();const target=this.profile.formations.find(f=>f.id===id);if(!target)return;
+    this.profile.activeFormation=id;this.profile.formation=[...target.formation];this.profile.formationKits=[...target.formationKits];
+    this.save();this.formation();this.storage();
+  }
+  manageFormations(){
+    this.rememberFormation();document.querySelector('.formation-manager')?.remove();
+    const dialog=document.createElement('dialog');dialog.className='formation-manager';
+    const header=document.createElement('div');header.className='dialog-title';const title=document.createElement('h2');title.textContent='\u5207\u6362\u7f16\u7ec4';const close=document.createElement('button');close.textContent='\u5173\u95ed';close.onclick=()=>dialog.close();header.append(title,close);
+    const list=document.createElement('div');list.className='formation-preset-list';
+    const render=()=>{list.replaceChildren();for(const f of this.profile.formations){
+      const row=document.createElement('div');row.className='formation-preset-row';row.dataset.formationId=f.id;
+      const info=document.createElement('div'),name=document.createElement('strong'),details=document.createElement('small');name.textContent=f.name;
+      const current=f.id===this.profile.activeFormation;row.classList.toggle('current',current);
+      const total=f.formation.reduce((sum,id,i)=>sum+(id?loadoutCost(this.data,id,f.formationKits[i]):0),0);
+      details.textContent=`${f.formation.filter(Boolean).length}/4 MS ? ${total}C`;info.append(name,details);
+      const select=document.createElement('button');select.className='formation-preset-select';select.textContent=current?'\u5f53\u524d\u7f16\u7ec4':'\u5207\u6362';select.disabled=current;select.onclick=()=>{this.switchFormation(f.id);dialog.close();};
+      const remove=document.createElement('button');remove.className='formation-preset-delete';remove.textContent='\u5220\u9664';remove.disabled=this.profile.formations.length<=1;
+      remove.onclick=()=>{this.rememberFormation();this.profile.formations=this.profile.formations.filter(p=>p.id!==f.id);if(current){const next=this.profile.formations[0];this.profile.activeFormation=next.id;this.profile.formation=[...next.formation];this.profile.formationKits=[...next.formationKits];}this.save();this.formation();this.storage();render();};
+      row.append(info,select,remove);list.append(row);
+    }};
+    const create=document.createElement('button');create.id='newFormation';create.textContent='\u65b0\u5efa\u7f16\u7ec4';create.onclick=()=>this.newFormation(render);
+    dialog.append(header,list,create);dialog.addEventListener('close',()=>dialog.remove());document.getElementById('viewport').append(dialog);render();dialog.showModal();
+  }
+  newFormation(onClose){
+    this.rememberFormation();const dialog=document.createElement('dialog');dialog.className='formation-new-dialog';
+    const form=document.createElement('form'),title=document.createElement('h2'),name=document.createElement('input'),create=document.createElement('button'),cancel=document.createElement('button');
+    title.textContent='\u65b0\u5efa\u7f16\u7ec4';name.id='newFormationName';name.maxLength=24;name.required=true;name.value=`\u7f16\u7ec4 ${this.profile.formations.length+1}`;
+    create.type='submit';create.textContent='\u521b\u5efa';cancel.type='button';cancel.textContent='\u53d6\u6d88';cancel.onclick=()=>dialog.close();
+    form.append(title,name,create,cancel);dialog.append(form);document.getElementById('viewport').append(dialog);dialog.addEventListener('close',()=>{dialog.remove();onClose?.();});
+    form.onsubmit=e=>{e.preventDefault();if(!name.value.trim())return;this.rememberFormation();const entry={id:crypto.randomUUID(),name:name.value.trim(),formation:[null,null,null,null],formationKits:[null,null,null,null]};this.profile.formations.push(entry);this.switchFormation(entry.id);dialog.close();};
+    dialog.showModal();name.focus();name.select();
+  }
+  swapFormationSlots(a,b){
+    if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<0||a>3||b>3||a===b)return;
+    for(const key of ['formation','formationKits'])[this.profile[key][a],this.profile[key][b]]=[this.profile[key][b],this.profile[key][a]];
+    this.save();this.formation();
+  }
+  bindFormationSwap(preview,index,icon){
+    preview.style.touchAction='none';preview.classList.add('formation-swap-source');bindDragPreview(preview,icon);let start=null,moved=false;
+    preview.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();start={x:e.clientX,y:e.clientY};moved=false;preview.setPointerCapture(e.pointerId);};
+    preview.onpointermove=e=>{if(start&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>8)moved=true;};
+    preview.onpointerup=e=>{const target=moved&&document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-formation-slot]');start=null;moved=false;if(target)this.swapFormationSlots(index,Number(target.dataset.formationSlot));};
+    preview.onpointercancel=()=>{start=null;moved=false;};
   }
   formation() {
     const host = $("formationCards");
     if (!host) return;
     this.profile.formation = normalizeFormation(this.profile.formation, this.profile.unit, this.profile.inventory);
     this.profile.formationKits = formationLoadouts(this.data,this.profile).map(c=>c.kit);
+    const total=this.profile.formation.reduce((sum,id,index)=>sum+(id?loadoutCost(this.data,id,this.profile.formationKits[index]):0),0);
+    $('formationTotalCost').textContent=`${total}C`;
+    this.rememberFormation();
+    $('manageFormations').title=this.profile.formations.find(f=>f.id===this.profile.activeFormation)?.name||'';
     host.replaceChildren();
+    this.formationKitObserver?.disconnect();
+    this.formationKitObserver=new ResizeObserver(entries=>{const changes=entries.map(({target})=>({target,overflow:target.firstElementChild.scrollWidth-target.clientWidth+12}));for(const {target,overflow} of changes){target.classList.toggle('scrolling-name',overflow>12);target.style.setProperty('--name-scroll',`${-Math.max(0,overflow)}px`);}});
     this.profile.formation.forEach((id, index) => {
+      if(!id){
+        const empty=document.createElement('article');empty.className='warehouse-card formation-card empty-formation';empty.dataset.formationSlot=String(index);empty.dataset.unit='';
+        empty.innerHTML='<div class="warehouse-name"></div><div class="warehouse-preview formation-empty-preview">+</div><div class="formation-empty-message">\u8bf7\u62d6\u62fd\u6dfb\u52a0\u5355\u4f4d</div>';
+        empty.ondragover=e=>{if(e.dataTransfer.types.includes('application/projectwar-unit')){e.preventDefault();e.dataTransfer.dropEffect='copy';empty.classList.add('drop-target');}};
+        empty.ondragleave=()=>empty.classList.remove('drop-target');empty.ondrop=e=>{e.preventDefault();empty.classList.remove('drop-target');this.assignFormationUnit(index,e.dataTransfer.getData('application/projectwar-unit'));};host.append(empty);return;
+      }
+
       const model = unitData(this.data, id), u = model.unit;
       const card = document.createElement("article");
-      card.className = "storage-card formation-card";card.dataset.unit=id;
-      card.innerHTML = '<span class="formation-number"></span><div class="storage-preview"><canvas width="320" height="250"></canvas><b class="card-cost"></b><b class="card-role"></b></div><strong></strong><small></small><div class="formation-actions"><button class="formation-switch" type="button">切换</button></div><div class="formation-pilot"><i>+</i><span>\u9a7e\u9a76\u5458</span></div>';
-      card.querySelector('.formation-number').textContent = String(inventoryNumber(this.data,this.profile,id,this.profile.formation.slice(0,index).filter(x=>x===id).length));
-      card.querySelector('.storage-preview').style.backgroundImage = `url("${assetUrl('ui/warehouse-unit-topdown.webp')}")`;
-      card.querySelector('.card-cost').textContent = costLabel(this.data,id,this.profile.formationKits[index]);
-      const role = card.querySelector('.card-role');
-      role.dataset.role = u.combatRole;
-      role.textContent = {raid:'\u7a81\u51fb',general:'\u6cdb\u7528',support:'\u652f\u63f4',normal:'\u4e00\u822c'}[u.combatRole];
-      const heading=document.createElement('div');heading.className='formation-heading';const name=card.querySelector('strong');name.textContent=u.name;name.before(heading);heading.append(name,card.querySelector('.card-cost'));
-      const kit = this.profile.formationKits[index];
-      card.querySelector('small').textContent = u.weaponKits.find(k => k.id === kit)?.name || kit;
-      const select=document.createElement("select");select.className="formation-kit";select.setAttribute("aria-label","Weapon kit");
-      for(const k of u.weaponKits){const option=document.createElement("option");option.value=k.id;option.textContent=k.name;select.append(option);}select.value=kit;
-      select.onchange=()=>{this.setUnitKit(id,select.value,index);this.formation();};card.querySelector("small").replaceWith(select);
-      card.querySelector(".formation-switch").onclick = () => this.openFormationPicker(index);
+      card.className = "warehouse-card formation-card";card.dataset.unit=id;
+      card.dataset.formationSlot=String(index);
+      card.innerHTML = '<div class="warehouse-name"><canvas width="28" height="28"></canvas><strong></strong><button type="button" class="formation-remove" aria-label="\u79fb\u9664\u7f16\u7ec4\u5355\u4f4d">&#215;</button></div><div class="warehouse-preview"><canvas width="320" height="200"></canvas></div><div class="formation-loadout-summary"><button type="button" class="formation-kit-name" aria-haspopup="dialog"></button><div class="formation-loadout-metrics"><span class="formation-cost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg><span></span></span><span class="formation-cd"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 5V2m0 6v5l3 2"/></svg><span></span></span></div></div><div class="formation-actions"><button class="formation-customize" type="button">\u6574\u5907</button><button class="formation-assign" type="button">\u914d\u5c5e</button></div>';
+      card.ondragover=e=>{if(e.dataTransfer.types.includes('application/projectwar-unit')){e.preventDefault();e.dataTransfer.dropEffect='copy';card.classList.add('drop-target');}};
+      card.ondragleave=()=>card.classList.remove('drop-target');
+      card.ondrop=e=>{e.preventDefault();card.classList.remove('drop-target');this.assignFormationUnit(index,e.dataTransfer.getData('application/projectwar-unit'));};
+      const kit=this.profile.formationKits[index],preview=card.querySelector('.warehouse-preview');
+      preview.style.backgroundImage=`url("${assetUrl('ui/warehouse-unit-topdown.webp')}")`;
+      addPreviewLabels(preview,u);
+      this.bindFormationSwap(preview,index,assetUrl(`units/${id}/${u.materials.textures[u.materials.icon]}`));
+      const name=card.querySelector('.warehouse-name strong');name.textContent=u.name;name.title=u.name;
+      card.querySelector('.formation-remove').onclick=()=>{this.profile.formation[index]=null;this.profile.formationKits[index]=null;this.save();this.formation();this.storage();};
+      card.querySelector('.formation-kit-name').textContent=u.weaponKits.find(k=>k.id===kit)?.name||kit;
+      const kitButton=card.querySelector('.formation-kit-name');kitButton.title=kitButton.textContent;
+      const kitLabel=document.createElement('span');kitLabel.textContent=kitButton.textContent;kitButton.replaceChildren(kitLabel);this.formationKitObserver.observe(kitButton);
+      card.querySelector('.formation-kit-name').onclick=()=>{
+        document.querySelector('.formation-kit-picker')?.remove();
+        const panel=document.createElement('dialog');panel.className='formation-kit-picker';
+        const header=document.createElement('div');header.className='dialog-title';const title=document.createElement('strong');title.textContent=u.name;const close=document.createElement('button');close.textContent='\u5173\u95ed';close.onclick=()=>panel.close();header.append(title,close);panel.append(header);
+        for(const option of u.weaponKits){const button=document.createElement('button');button.className='kit-picker-option';button.textContent=option.name;button.setAttribute('aria-pressed',String(option.id===kit));button.onclick=()=>{this.setUnitKit(id,option.id,index);panel.close();this.formation();this.storage();};panel.append(button);}
+        panel.addEventListener('close',()=>panel.remove());document.getElementById('viewport').append(panel);panel.showModal();
+      };
 
+      card.querySelector('.formation-cost span').textContent=`${loadoutCost(this.data,id,kit)}C`;
+      card.querySelector('.formation-cd span').textContent=`${respawnSeconds(this.data,id,kit)}S`;
+      card.querySelector('.formation-cost').title='COST';card.querySelector('.formation-cd').title='CD';
+      const summary=card.querySelector('.formation-loadout-summary');
+      const pilot=this.profile.unitPilots?.[id];
+      const pilotRow=document.createElement('div');pilotRow.className='formation-pilot-row';
+      const identity=document.createElement('div');identity.className='formation-pilot-identity';
+      const portrait=document.createElement(pilot?.portrait?'img':'span');portrait.className='formation-pilot-portrait';
+      if(pilot?.portrait){portrait.src=pilot.portrait.startsWith('data:')?pilot.portrait:assetUrl(pilot.portrait);portrait.alt=pilot.name||'Pilot';}else portrait.textContent='+';
+      const pilotName=document.createElement('span');pilotName.className='formation-pilot-name';pilotName.textContent=pilot?.name||'\u672a\u914d\u5c5e';identity.append(portrait,pilotName);pilotRow.append(identity);
+      const parts=document.createElement('div');parts.className='formation-part-slots';parts.setAttribute('aria-label','\u96f6\u4ef6\u69fd\u4f4d');
+      for(let part=0;part<4;part++){const slot=document.createElement('span');slot.className='formation-part-slot';slot.setAttribute('aria-label',`\u96f6\u4ef6\u69fd ${part+1}`);parts.append(slot);}
+      pilotRow.append(parts);
+      const footer=document.createElement('div');footer.className='formation-card-footer';summary.before(footer);footer.append(summary,pilotRow,card.querySelector('.formation-actions'));
+      card.querySelector('.formation-actions').prepend(card.querySelector('.formation-assign'));
+
+
+      drawRoleBadge(card.querySelector('.warehouse-name canvas').getContext('2d'),u.combatRole,0,0,28);
+      card.querySelector(".formation-assign").onclick = () => this.inventoryPages.assign(id);
+      card.querySelector(".formation-customize").onclick = () => this.openCustomize(id,index);
       host.append(card);
-      this.draw(card.querySelector('canvas'), 0, 4, id, kit);
+      card.querySelector('.warehouse-preview canvas').dataset.hangarPreview='true';
+      this.draw(card.querySelector('.warehouse-preview canvas'), 0, 1, id, kit);
     });
-    this.renderHangarSlots();
   }
   facilities() {
     const descriptions = {
       hq: ["HQ", "其他设施等级上限 1"],
-      factory: ["工厂", "单位格纳库 "+normalizeHangarSlots(this.profile.inventory,this.profile.hangarSlots).length+" 格"],
+      factory: ["工厂", "单位格纳库 60 格"],
       giantFactory: ["巨型工厂", "舰船格纳库 6 格 · 当前无舰船"],
       beacon: ["信标", "驾驶员招募未开放"],
       academy: ["士官学院", "驾驶员培养未开放"],
@@ -718,7 +818,7 @@ export class BaseUI {
       ((Math.min(canvas.width, canvas.height) - 48) / 160) *
       1.5 *
       (data.unit.presentation?.mapScale ?? 1) *
-      (canvas.id === "hangarPreview" ? 1.3 : 0.9);
+      (canvas.id === "hangarPreview" ? 1.3 : canvas.dataset.hangarPreview ? 1.5 : canvas.dataset.formationPreview ? 1.3 : 0.9);
     a.x = canvas.width / 2;
     a.y = canvas.height / 2;
     canvas.dataset.previewScale = String(scale);

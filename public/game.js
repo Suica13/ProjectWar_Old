@@ -1,3 +1,4 @@
+import {installRotationLock} from './rotation-lock.js';
 import {isSniper,drawSniperScope,SCOPE_FOLLOW} from './sniper-scope.js';
 let scopeSlot=null;
 import {drawArtilleryWarnings} from './artillery.js';
@@ -61,9 +62,8 @@ const deathCanvas=document.createElement('canvas');deathCanvas.width=1920;deathC
 const abilityPresentation=new AbilityPresentation(view);
 let ctx = displayContext, rasterCanvas, rasterTried = false, rasterBaseline = 0;
 let sampleStart = 0, sampleFrames = 0, slowFrames = 0;
-const W = 1920,
-  H = 1080,
-  anchor = { x: 960, y: 640 };
+let W = 1920, H = 1080;
+const anchor = { x: 960, y: 640 };
 let scale = 1;
 let mapCanvas;
 let cameraZoom = 0.5;
@@ -108,7 +108,12 @@ function useRasterSurface(enable) {
 function resize() {
   const width = document.documentElement.clientWidth;
   const height = document.documentElement.clientHeight;
-  scale = Math.min(width / W, height / H);
+  const desktopMenu = matchMedia("(hover:hover) and (pointer:fine)").matches && !document.getElementById("start").hidden;
+  scale = desktopMenu ? 1 : Math.min(width / 1920, height / 1080);
+  W=width/scale;H=height/scale;
+  view.style.width=`${W}px`;view.style.height=`${H}px`;
+  canvas.dataset.logicalWidth=String(W);canvas.dataset.logicalHeight=String(H);
+  anchor.x=W/2;anchor.y=H*(640/1080);
   resizeSurface();
   view.style.transform = `scale(${scale})`;
   view.style.position = "fixed";
@@ -117,6 +122,7 @@ function resize() {
   view.style.left = `${(width - W * scale) / 2}px`;
   view.style.top = `${(height - H * scale) / 2}px`;
 }
+new MutationObserver(resize).observe(document.getElementById("start"), {attributes:true,attributeFilter:["hidden"]});
 addEventListener("resize", resize);
 resize();
 let data,
@@ -237,6 +243,7 @@ const particleRow=document.createElement('label'),particleLabel=document.createE
 particleLabel.textContent='\u7c92\u5b50\u7279\u6548';particleSwitch.type='checkbox';particleSwitch.id='particleEffects';particleSwitch.checked=settings.particles;
 particleSwitch.onchange=()=>{settings.particles=particleSwitch.checked;saveSettings();if(!settings.particles)effects?.particles.clear();};
 particleRow.append(particleLabel,particleSwitch);$('dynamicShadows').closest('label').after(particleRow);
+installRotationLock($("battleMenu"));
 $("dynamicShadows").checked = settings.shadows;
 $("dynamicShadows").onchange = (e) => {
   settings.shadows = e.target.checked;

@@ -55,8 +55,8 @@ export class TouchControls {
   point(e) {
     const rect = this.canvas.getBoundingClientRect();
     return {
-      x: ((e.clientX - rect.left) * 1920) / rect.width,
-      y: ((e.clientY - rect.top) * 1080) / rect.height,
+      x: ((e.clientX - rect.left) * (Number(this.canvas.dataset.logicalWidth)||1920)) / rect.width,
+      y: ((e.clientY - rect.top) * (Number(this.canvas.dataset.logicalHeight)||1080)) / rect.height,
     };
   }
   overUI(e) {
@@ -85,7 +85,7 @@ export class TouchControls {
     e.preventDefault();
     if (this.overUI(e)) return;
     const origin = this.point(e),
-      side = origin.x < 960 ? "move" : "aim";
+      side = origin.x < (Number(this.canvas.dataset.logicalWidth)||1920)/2 ? "move" : "aim";
     if ([...this.sticks.values()].some((stick) => stick.side === side)) return;
     const pad = this.layer.querySelector(
       side === "move" ? "#movePad" : "#aimPad",
@@ -107,7 +107,7 @@ export class TouchControls {
       dx = p.x - stick.origin.x,
       dy = p.y - stick.origin.y;
     const distance = Math.hypot(dx, dy),
-      scale = this.canvas.getBoundingClientRect().width / 1920;
+      scale = this.canvas.getBoundingClientRect().width / (Number(this.canvas.dataset.logicalWidth)||1920);
     const deadzone = Math.max(8, 4 / scale),
       radius = 100;
     if (distance > deadzone) stick.active = true;

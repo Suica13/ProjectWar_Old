@@ -101,7 +101,7 @@ export class SortieUI {
       }
     };
   }
-  available(){return (this.me?.deploymentRoster??formationLoadouts(this.data,this.base.profile)).map((c,formationSlot)=>({...c,formationSlot})).filter(c=>(this.me?.unitReadyAt?.[c.formationSlot]||0)<=(this.time||0));}
+  available(){return (this.me?.deploymentRoster??formationLoadouts(this.data,this.base.profile)).map((c,formationSlot)=>({...c,formationSlot})).filter(c=>c.unit&&(this.me?.unitReadyAt?.[c.formationSlot]||0)<=(this.time||0));}
   syncChoice(){if(this.phase!=="selection")this.actions.selectDeployment?.({unit:this.selected,kit:this.kit(this.selected),formationSlot:this.selectedIndex},this.spawnId);}
   kit(id, index = this.selectedIndex) {
     const roster = this.me?.deploymentRoster || formationLoadouts(this.data,this.base.profile);
@@ -136,11 +136,12 @@ export class SortieUI {
     if(!ready.some(c=>c.formationSlot===this.selectedIndex)&&ready.length){this.selectedIndex=ready[0].formationSlot;this.selected=ready[0].unit;}
     if (!units.includes(this.selected)) this.selected = units[0];
     if (units[this.selectedIndex] !== this.selected) this.selectedIndex = units.indexOf(this.selected);
-    if (!restoring) {
+    if (!restoring && ready.length) {
       if(this.phase==="selection")this.deploy({unit:this.selected,kit:this.kit(this.selected),formationSlot:this.selectedIndex},this.spawnId);
       this.syncChoice();
     }
     for (const [index,id] of units.entries()) {
+      if(!id)continue;
       const model = unitData(this.data, id),
         u = model.unit,
         card = document.createElement("button");

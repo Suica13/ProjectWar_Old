@@ -1,3 +1,4 @@
+import {applyWeaponFamilyDefaults} from './weapon-family-defaults.js';
 import {weaponTemplateName} from './weapon-template-catalog.js';
 // Preserve native weapon display switches per damaging animation stage.
 export function meleeDisplayIndices(w){
@@ -68,6 +69,7 @@ export function resolveWeaponTemplates(armory){
    w.burst={...w.burst,count,interval:count>1?Math.max(.01,w.fireCycle.at(-1).time/(count-1)):.1,cooldown:w.tuning.interval};
   }
  }
+ applyWeaponFamilyDefaults(armory);
  for(const entry of Object.values(armory.weapons))entry.weapon.template=weaponTemplateName(entry);
  for(const entry of Object.values(armory.weapons))for(const[path,value]of Object.entries(entry.weapon.editorOverrides||{})){const keys=path.split('.');if(keys.some(k=>['__proto__','prototype','constructor'].includes(k)))throw Error('Invalid override');let obj=entry.weapon;for(const k of keys.slice(0,-1))obj=obj[k]??={};obj[keys.at(-1)]=structuredClone(value);}
  return armory;

@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="application-version" content="0.3.7" />
-    <title>ProjectWar 0.3.7</title>
+    <meta name="application-version" content="0.3.10" />
+    <title>ProjectWar 0.3.10</title>
     <style id="boot-style">
       html[data-boot] { background:#080f17; }
       html[data-boot] #viewport { visibility:hidden!important; pointer-events:none!important; }
@@ -30,7 +30,7 @@
       <span id="clientVersion" aria-label="Version"></span>
       <canvas id="game" width="1920" height="1080"></canvas>
       <header>
-        <button id="menuButton">⚙ 设置</button>
+        <button id="menuButton">设置</button>
         <div class="mission">
           <div id="battleScore">
             <div class="score-clock">
@@ -120,29 +120,31 @@
       <div id="death" hidden></div>
       <section id="start">
         <div class="menu-brand">
-          PROJECT WAR<small>ONLINE MOBILE SUIT COMBAT</small>
+          PROJECT WAR<small>TACTICAL OPERATIONS</small>
         </div>
         <div class="shell-primary">
           <button data-section="lobby" aria-pressed="true">大厅<small>LOBBY</small></button
           ><button data-section="base" aria-pressed="false">基地<small>BASE</small></button>
+        <button data-section="contact" disabled aria-pressed="false" title="&#26242;&#26410;&#24320;&#25918;">&#32852;&#32476;<small>CONTACT</small></button><button data-section="catalog" disabled aria-pressed="false" title="&#26242;&#26410;&#24320;&#25918;">&#22270;&#37492;<small>CATALOG</small></button>
         </div>
         <nav id="baseNav">
-          <button data-page="lobby" aria-pressed="true">大厅 <small>LOBBY</small></button>
-          <button data-page="room" aria-pressed="false">房间 <small>ROOM</small></button>
+          <button data-page="lobby" aria-pressed="true">作战大厅 <small>LOBBY</small></button>
+          <button data-page="room" aria-pressed="false">当前房间 <small>ROOM</small></button>
           <button data-page="facilities" hidden aria-pressed="false">设施 <small>FACILITIES</small></button>
-          <button data-page="hangar" hidden aria-pressed="false">格纳库 <small>HANGAR</small></button>
+          <button data-page="formation" hidden aria-pressed="false">编组 <small>FORMATION</small></button>
+        <button data-page="dorm" hidden aria-pressed="false">&#23487;&#33293;</button><button data-page="warehouse" hidden aria-pressed="false">&#20179;&#24211;</button>
         </nav>
         <div id="shellProfile">
           <div id="playerCurrency" aria-label="玩家货币">
-            <span class="resource-money" title="资金"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 4v1h3v2h-6v2h4a3 3 0 0 1 0 6h-1v1h-2v-1H8v-2h6v-2h-4a3 3 0 0 1 0-6h1V6Z"/></svg><b>0</b></span><span class="resource-supplies" title="物资"><svg viewBox="0 0 24 24"><path d="M3 7 12 2l9 5v11l-9 5-9-5Zm2 1v9l6 3v-9Zm8 3v9l6-3V8ZM7 7l5 3 5-3-5-3Z"/></svg><b>0</b></span>
+            <span class="resource-money" title="资金"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 4v1h3v2h-6v2h4a3 3 0 0 1 0 6h-1v1h-2v-1H8v-2h6v-2h-4a3 3 0 0 1 0-6h1V6Z"/></svg><em>资金</em><b>0</b></span><span class="resource-supplies" title="物资"><svg viewBox="0 0 24 24"><path d="M3 7 12 2l9 5v11l-9 5-9-5Zm2 1v9l6 3v-9Zm8 3v9l6-3V8ZM7 7l5 3 5-3-5-3Z"/></svg><em>物资</em><b>0</b></span>
           </div>
           <label
             >玩家名称
             <input id="pilotName" placeholder="玩家 ID" maxlength="24"
           /></label>
         </div>
-        <button id="shellSettings" aria-label="设置">⚙ 设置</button>
-        <div class="base-heading">
+        <button id="shellSettings" aria-label="设置">设置</button>
+        <div class="base-heading" hidden>
           <h2 id="baseTitle">作战大厅</h2>
           <span id="baseStatus">离线 · 待命</span>
         </div>
@@ -150,7 +152,7 @@
           <div id="battleEntry">
             <div class="eyebrow">PROJECT WAR / OPERATIONS</div>
             <h2>作战大厅</h2>
-            <button id="openBattle" class="primary">开始游戏</button>
+            <button id="openBattle" class="primary">开始战斗</button>
           </div>
           <section id="networkLobby" hidden>
             <div class="lobby-heading">
@@ -210,7 +212,7 @@
             <div class="roomActions">
               <button id="ready">准备</button
               ><button id="sortie">开始作战</button
-              ><button id="roomHangar">格纳库</button
+              ><button id="roomFormation">编组</button
               ><button id="leaveRoom">离开房间</button>
             </div>
           </div>
@@ -250,14 +252,16 @@
             ><button data-close="roomCreate">取消</button>
           </div>
         </dialog>
-        <section data-base-page="hangar" hidden class="base-panel" id="hangarPanel"><h2>当前编组</h2><div id="formationCards"></div><div class="hangar-header"><h2>格纳库</h2><span id="hangarCount"></span></div><div id="hangarSlots"></div><nav id="hangarPages" aria-label="格纳库分页"></nav></section>
+        <section data-base-page="formation" hidden class="base-panel"><header class="formation-header"><span>&#32534;&#32452;&#24635; COST</span><strong id="formationTotalCost">0C</strong><div class="formation-preset-controls"><button id="manageFormations" type="button">&#20999;&#25442;&#32534;&#32452;</button></div></header><div class="formation-layout"><div id="formationCards"></div><div id="formationInventory"></div></div></section>
         <section id="formationPicker" hidden class="base-panel" role="dialog" aria-label="切换单位"><div class="formation-picker-header"><h2>格纳库</h2><button id="closeFormationPicker" type="button">返回</button></div><div class="formation-picker-tools"><input id="formationSearch" type="search" placeholder="搜索单位名称 / ID" aria-label="搜索单位"><select id="formationFilter" aria-label="属性筛选"><option value="">全部属性</option><option value="raid">突击</option><option value="general">泛用</option><option value="support">支援</option><option value="normal">一般</option></select><select id="formationSort" aria-label="排序"><option value="stock">库存顺序</option><option value="cost-up">COST 低到高</option><option value="cost-down">COST 高到低</option><option value="name">名称排序</option></select></div><div id="formationPickerCards"></div></section>
         <section id="customizePanel" data-base-page="customize" hidden class="base-panel" aria-label="客制化">
+          <button id="closeCustomize" type="button">← 返回</button>
           <div id="hangarContent"></div>
         </section>
         <section data-base-page="facilities" hidden class="base-panel">
           <div id="facilityCards" class="base-grid"></div>
         </section>
+<section data-base-page="dorm" hidden class="base-panel"><div id="dormContent" class="inventory-page"></div></section><section data-base-page="warehouse" hidden class="base-panel"><div id="itemStorageContent" class="inventory-page"></div></section>
         <p id="menuNotice"></p>
       </section>
       <dialog id="playerIdentity">
