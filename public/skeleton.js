@@ -533,7 +533,7 @@ export function weaponDisplayIndex(a,data,time){
  return w?.readyDisplayIndex??w?.displayIndex??(slot===0?1:0);
 }
 export function visible(layer, a, data, time) {
-  if(layer.tetherWeapon){
+  if(layer.tetherWeapon&&data){
     const slot=data.weapons.findIndex(w=>w.id===layer.tetherWeapon),w=data.weapons[slot],tether=w?.projectile?.tether;
     const shot=a.lastShot?.[slot],age=time-shot;
     if(tether&&shot!=null&&age>=0&&age<w.tuning.range/w.tuning.speed+tether.hold+tether.retract)return false;

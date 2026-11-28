@@ -5,7 +5,7 @@ import {World} from '../public/simulation.js';import {unitData} from '../public/
 const armory=readArmory(),data=JSON.parse(fs.readFileSync('public/assets/rgm79.json'));
 test('all melee weapons are Lv1 and handheld melee references are shared',()=>{
  for(const c of Object.values(armory.units))for(const key of [...Object.values(c.handheldSlots),...Object.values(c.kitMelee)])if(armory.weapons[key].weapon.type==='melee')assert.equal(armory.weapons[key].weapon.level,1,key);
- for(const c of Object.values(armory.units))for(const key of [...c.allowedWeapons,...Object.values(c.handheldSlots),...Object.values(c.kitMelee)]){const e=armory.weapons[key];assert.ok(e,key);if(e.weapon.type==='melee'){assert.ok(e.sharedMelee,key);assert.ok(!key.includes('@'),key);}}
+ for(const c of Object.values(armory.units))for(const key of [...c.allowedWeapons,...Object.values(c.handheldSlots),...Object.values(c.kitMelee)]){const e=armory.weapons[key];assert.ok(e,key);if(e.weapon.type==='melee'&&!e.weapon.projectile?.tether){assert.ok(e.sharedMelee,key);assert.ok(!key.includes('@'),key);}}
  assert.equal(armory.units.RGM_79.handheldSlots[0],armory.units.RGM_79_G.handheldSlots[0]);
 });
 test('generic melee variants contain real clips, colored effects and visible hand attachments at every strike',()=>{

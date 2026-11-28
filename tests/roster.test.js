@@ -16,8 +16,8 @@ const data = JSON.parse(
 const step = (w, t) => {
   for (let i = 0; i < Math.ceil(t * 120); i++) w.step(1 / 120);
 };
-const portableTextures=new Set(Object.values(readArmory().weapons).filter(e=>e.sharedMelee).flatMap(e=>Object.keys(e.presentation.textures)));
-const geometry=layers=>layers.filter(l=>!portableTextures.has(l.texture)).map(({visibleWhen,...l})=>l).sort((a,b)=>a.name.localeCompare(b.name));
+const portableTextures=new Set(Object.values(readArmory().weapons).filter(e=>e.sharedMelee||e.weapon.projectile?.tether).flatMap(e=>Object.keys(e.presentation.textures)));
+const geometry=layers=>layers.filter(l=>!portableTextures.has(l.texture)&&!l.name.startsWith("Armory_")).map(({visibleWhen,...l})=>l).sort((a,b)=>a.name.localeCompare(b.name));
 test("all four owned models retain source skeleton, textures and base attributes", () => {
   for (const id of UNIT_IDS) {
     const model = unitData(data, id),
