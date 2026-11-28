@@ -34,6 +34,14 @@ const fresh = () => ({
   secondary: true,
   facilities: { hq: 1, factory: 1, giantFactory: 1, beacon: 1, academy: 1 },
 });
+export function normalizeHangarSlots(inventory,saved){
+ const counts=new Map(),keys=inventoryUnits({inventory}).map(id=>{const n=counts.get(id)||0;counts.set(id,n+1);return id+"#"+n;});
+ const remaining=new Set(keys),length=Math.max(60,Math.ceil(keys.length/10)*10,Math.ceil((Array.isArray(saved)?Math.min(saved.length,1280):0)/10)*10);
+ const slots=Array.from({length},(_,i)=>remaining.delete(saved?.[i])?saved[i]:null);
+ for(const key of remaining)slots[slots.indexOf(null)]=key;
+ return slots;
+}
+const roleName=role=>({raid:"突击",general:"泛用",support:"支援",normal:"一般"}[role]||"—");
 let profileCatalog;
 export function validateProfile(value, catalog=profileCatalog) {
   const knownKit=(unit,kit)=>typeof kit==='string' && (catalog ? unitData(catalog,unit).unit.weaponKits.some(k=>k.id===kit) : /^(?:beam_spray|machine_gun|bazooka|beam_rifle|cannon|missile_launcher|kit_\d+|special_[\w]+)$/.test(kit));
@@ -53,6 +61,7 @@ export function validateProfile(value, catalog=profileCatalog) {
     ...fresh(),
     name: value.name.trim(),
     inventory: normalizeInventory(value.inventory),
+    hangarSlots: normalizeHangarSlots(normalizeInventory(value.inventory),value.hangarSlots),
     unitSort:["stock","cost-up","cost-down","name"].includes(value.unitSort)?value.unitSort:"stock",
     formation: normalizeFormation(value.formation, value.unit, normalizeInventory(value.inventory)),
     formationKits: Array.isArray(value.formationKits) ? value.formationKits.slice(0,4).map(k => typeof k === "string" ? k : null) : [],
@@ -90,9 +99,9 @@ export class BaseUI {
     document
       .querySelectorAll("[data-page]")
       .forEach((b) => (b.onclick = () => this.go(b.dataset.page)));
-    $("roomHangar").onclick = () => this.go("customize");
+    $("roomHangar").onclick = () => this.go("hangar");
     $("closeFormationPicker").onclick = () => this.closeFormationPicker();
-    $("closeCustomize").onclick = () => this.closeCustomize();
+
     document.addEventListener("keydown", e => {
       if(e.code === "Escape" && !$("formationPicker").hidden) { e.preventDefault(); this.closeFormationPicker(); return; }
       if(e.code === "Escape" && !$("customizePanel").hidden) { e.preventDefault(); this.closeCustomize(); }
@@ -106,6 +115,7 @@ export class BaseUI {
     this.go("lobby");
   }
   save() {
+    this.profile.hangarSlots=normalizeHangarSlots(this.profile.inventory,this.profile.hangarSlots);
     this.profile.formation = normalizeFormation(this.profile.formation, this.profile.unit, this.profile.inventory);
     this.profile.formationKits = formationLoadouts(this.data,this.profile).map(c=>c.kit);
     // Inspecting one formation copy must preserve the model-wide kit preference.
@@ -120,9 +130,14 @@ export class BaseUI {
     this.actions.loadout(this.profile);
   }
   openCustomize(unit, slot = null) {
-    const returnPage=this.page === "customize" ? this.customizeReturnPage : this.page;
-    if(this.page !== "customize")this.go("customize");
-    this.customizeReturnPage=returnPage;
+    if(this.page!=="customize"){
+      const slots=normalizeHangarSlots(this.profile.inventory,this.profile.hangarSlots);
+      const occurrence=slot==null?0:this.profile.formation.slice(0,slot).filter(x=>x===unit).length;
+      const target=slots.indexOf(unit+"#"+occurrence);
+      if(target>=0&&!slots.slice(this.storagePage*10,this.storagePage*10+10).some(k=>k?.split("#")[0]===unit))this.storagePage=Math.floor(target/10);
+      this.go("customize");
+    }
+    this.customizeReturnPage="hangar";
     this.profile.formationKits = formationLoadouts(this.data,this.profile).map(c=>c.kit);
     this.customizeSlot = slot;
     this.profile = {...this.profile, ...normalizeLoadout(this.data, {
@@ -130,20 +145,20 @@ export class BaseUI {
     })};
     this.save(); this.hangar(); this.storage();
     $("customizePanel").hidden = false;
-    $("closeCustomize").hidden = !this.customizeReturnPage;
+    $("closeCustomize").hidden = false;
     if(this.customizeReturnPage)$("closeCustomize").focus();
   }
   closeCustomize() {
-    this.go(this.customizeReturnPage || "facilities");
+    this.go("hangar");
   }
   go(page) {
-    if(page === "hangar" || page === "storage")page="customize";
+    if(page === "formation" || page === "storage")page="hangar";
     this.customizeReturnPage=null;
     this.customizeSlot=null;
-    $("closeCustomize").hidden=true;
+    if($("closeCustomize"))$("closeCustomize").hidden=true;
     $("formationPicker").hidden=true;
     this.page = page;
-    if (page === "formation") this.formation();
+    if (page === "hangar") this.formation();
     if (page === "customize") {
       this.profile.kit = this.profile.loadouts?.[this.profile.unit] || this.profile.kit;
       this.hangar();
@@ -171,14 +186,14 @@ export class BaseUI {
     document
       .querySelectorAll("[data-page]")
       .forEach((b) =>
-        b.setAttribute("aria-pressed", String(b.dataset.page === page)),
+        b.setAttribute("aria-pressed", String(b.dataset.page === (page==="customize"?"hangar":page))),
       );
     $("baseTitle").textContent = {
       lobby: "作战大厅",
       room: "当前房间",
-      hangar: "单位 · UNITS",
+      hangar: "格纳库",
       facilities: "基地设施",
-      customize: "单位",
+      customize: "客制化",
       formation: "编组",
     }[page];
   }
@@ -193,9 +208,9 @@ export class BaseUI {
     const data = unitData(this.data, {unitId:this.profile.unit,kit:this.profile.kit}),
       u = data.unit;
     $("hangarContent").innerHTML = `
-      <div class="custom-banner"><strong>Customize</strong><span id="customTarget"></span></div>
+      <div class="custom-banner"><strong>客制化 · CUSTOMIZE</strong><span id="customTarget"></span></div>
       <div class="hangar-layout customize-workspace">
-        <div class="custom-unit-list-panel"><div class="custom-panel-title">\u5355\u4f4d\u5217\u8868 <span id="customUnitCapacity">${inventoryUnits(this.profile).length}/20</span></div><div id="customUnitList"></div></div>
+        <div class="custom-unit-list-panel"><div class="custom-panel-title"><button id="closeCustomize" type="button">← 返回</button> \u5355\u4f4d\u5217\u8868 <span id="customUnitCapacity">${inventoryUnits(this.profile).length}/${normalizeHangarSlots(this.profile.inventory,this.profile.hangarSlots).length}</span></div><div id="customUnitList"></div></div>
         <div class="custom-armaments"><div class="custom-panel-title">\u6b66\u88c5\u4e0e\u6280\u80fd <span>ARMAMENTS</span></div><label class="custom-kit">\u6b66\u5668\u5957\u4ef6<select id="weaponKit"></select></label><div class="armament-tabs"><button data-armament="weapons">\u6b66\u5668</button><button data-armament="skills">\u6280\u80fd</button></div><div id="armamentList"></div></div>
         <div class="custom-parts"><div class="custom-panel-title">\u96f6\u4ef6 <span>PARTS</span></div></div>
         <div class="custom-right-column">
@@ -206,6 +221,7 @@ export class BaseUI {
     const filters=this.unitFilters||={query:"",role:"",faction:"",era:"",sort:this.profile.unitSort||"stock"};
     const tools=document.createElement("div");tools.className="unit-list-tools";
     tools.innerHTML='<input id="unitSearch" type="search" placeholder="\u641c\u7d22\u5355\u4f4d\u540d\u79f0 / ID"><select id="unitFaction" aria-label="Faction"></select><select id="unitEra" aria-label="Era"></select><select id="unitRole" aria-label="Role"></select><select id="unitSort" aria-label="Sort"></select>';
+    $("closeCustomize").onclick=()=>this.closeCustomize();
     $("customUnitList").before(tools);
     const options=(id,values,value)=>{for(const [key,label] of values)$(id).add(new Option(label,key));$(id).value=value;};
     const tags=inventoryUnits(this.profile).flatMap(id=>unitData(this.data,id).unit.tags||[]);
@@ -534,6 +550,35 @@ export class BaseUI {
     if(this.profile.unit===id)this.profile.kit=kit;
     this.save();
   }
+  renderHangarSlots(){
+    const host=$("hangarSlots"),pages=$("hangarPages");if(!host||!pages)return;
+    const slots=this.profile.hangarSlots=normalizeHangarSlots(this.profile.inventory,this.profile.hangarSlots),total=slots.length/10;
+    this.storagePage=Math.max(0,Math.min(total-1,this.storagePage||0));
+    const formed=new Map(this.profile.formation.map((id,i)=>[id+"#"+this.profile.formation.slice(0,i).filter(x=>x===id).length,i]));
+    $("hangarCount").textContent=slots.filter(Boolean).length+" / "+slots.length;
+    host.replaceChildren();pages.replaceChildren();
+    const move=(from,to)=>{if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to<0||from>=slots.length||to>=slots.length||!slots[from]||from===to)return;[slots[from],slots[to]]=[slots[to],slots[from]];this.hangarMoveFrom=null;this.save();this.renderHangarSlots();};
+    for(let i=this.storagePage*10;i<this.storagePage*10+10;i++){
+      const key=slots[i],card=document.createElement("article");card.className="hangar-slot"+(formed.has(key)?" in-formation":"")+(this.hangarMoveFrom===i?" moving":"");
+      const serial=document.createElement("small");serial.className="hangar-serial";serial.textContent=String(i+1).padStart(2,"0");card.append(serial);
+      card.ondragover=e=>{e.preventDefault();e.dataTransfer.dropEffect="move";};
+      card.ondrop=e=>{e.preventDefault();const raw=e.dataTransfer.getData("application/x-projectwar-hangar");if(raw!=="")move(Number(raw),i);};
+      const button=(label,fn)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;return b;};
+      if(key){
+        const id=key.split("#")[0],u=unitData(this.data,id).unit,slot=formed.get(key),kit=slot==null?normalizeLoadout(this.data,{unit:id,kit:this.profile.loadouts?.[id]}).kit:this.profile.formationKits[slot];
+        card.draggable=true;card.ondragstart=e=>{e.dataTransfer.setData("application/x-projectwar-hangar",String(i));e.dataTransfer.effectAllowed="move";};
+        const img=document.createElement("img");img.src=assetUrl("units/"+id+"/"+u.materials.textures[u.materials.icon]);img.alt=u.name;img.draggable=false;
+        const name=document.createElement("strong");name.textContent=u.name;
+        const stats=document.createElement("span");stats.textContent=costLabel(this.data,id,kit)+" · "+roleName(u.combatRole);
+        const actions=document.createElement("div");actions.className="hangar-slot-actions";
+        actions.append(button("整备",()=>{this.hangarMoveFrom=null;this.openCustomize(id,slot??null);}),button(this.hangarMoveFrom===i?"取消":"移动",()=>{if(this.hangarMoveFrom!=null&&this.hangarMoveFrom!==i)move(this.hangarMoveFrom,i);else{this.hangarMoveFrom=this.hangarMoveFrom===i?null:i;this.renderHangarSlots();}}));
+        card.append(img,name,stats,actions);
+      }else{const b=button(this.hangarMoveFrom!=null?"移动至此":"空槽位",()=>move(this.hangarMoveFrom,i));b.className="hangar-empty";b.disabled=this.hangarMoveFrom==null;card.append(b);}
+      host.append(card);
+    }
+    const page=(label,index,disabled=false)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.disabled=disabled;b.setAttribute("aria-pressed",String(index===this.storagePage));b.onclick=()=>{this.storagePage=index;this.renderHangarSlots();};pages.append(b);};
+    page("‹",this.storagePage-1,this.storagePage===0);for(let p=0;p<total;p++)page(String(p+1),p);page("›",this.storagePage+1,this.storagePage===total-1);
+  }
   formation() {
     const host = $("formationCards");
     if (!host) return;
@@ -544,7 +589,7 @@ export class BaseUI {
       const model = unitData(this.data, id), u = model.unit;
       const card = document.createElement("article");
       card.className = "storage-card formation-card";card.dataset.unit=id;
-      card.innerHTML = '<span class="formation-number"></span><div class="storage-preview"><canvas width="320" height="250"></canvas><b class="card-cost"></b><b class="card-role"></b></div><strong></strong><small></small><div class="formation-actions"><button class="formation-customize" type="button">整备</button><button class="formation-switch" type="button">切换</button></div><div class="formation-pilot"><i>+</i><span>\u9a7e\u9a76\u5458</span></div>';
+      card.innerHTML = '<span class="formation-number"></span><div class="storage-preview"><canvas width="320" height="250"></canvas><b class="card-cost"></b><b class="card-role"></b></div><strong></strong><small></small><div class="formation-actions"><button class="formation-switch" type="button">切换</button></div><div class="formation-pilot"><i>+</i><span>\u9a7e\u9a76\u5458</span></div>';
       card.querySelector('.formation-number').textContent = String(inventoryNumber(this.data,this.profile,id,this.profile.formation.slice(0,index).filter(x=>x===id).length));
       card.querySelector('.storage-preview').style.backgroundImage = `url("${assetUrl('ui/warehouse-unit-topdown.webp')}")`;
       card.querySelector('.card-cost').textContent = costLabel(this.data,id,this.profile.formationKits[index]);
@@ -558,15 +603,16 @@ export class BaseUI {
       for(const k of u.weaponKits){const option=document.createElement("option");option.value=k.id;option.textContent=k.name;select.append(option);}select.value=kit;
       select.onchange=()=>{this.setUnitKit(id,select.value,index);this.formation();};card.querySelector("small").replaceWith(select);
       card.querySelector(".formation-switch").onclick = () => this.openFormationPicker(index);
-      card.querySelector(".formation-customize").onclick = () => this.openCustomize(id,index);
+
       host.append(card);
       this.draw(card.querySelector('canvas'), 0, 4, id, kit);
     });
+    this.renderHangarSlots();
   }
   facilities() {
     const descriptions = {
       hq: ["HQ", "其他设施等级上限 1"],
-      factory: ["工厂", "单位格纳库 20 格"],
+      factory: ["工厂", "单位格纳库 "+normalizeHangarSlots(this.profile.inventory,this.profile.hangarSlots).length+" 格"],
       giantFactory: ["巨型工厂", "舰船格纳库 6 格 · 当前无舰船"],
       beacon: ["信标", "驾驶员招募未开放"],
       academy: ["士官学院", "驾驶员培养未开放"],

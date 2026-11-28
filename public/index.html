@@ -130,8 +130,7 @@
           <button data-page="lobby" aria-pressed="true">大厅 <small>LOBBY</small></button>
           <button data-page="room" aria-pressed="false">房间 <small>ROOM</small></button>
           <button data-page="facilities" hidden aria-pressed="false">设施 <small>FACILITIES</small></button>
-          <button data-page="customize" hidden aria-pressed="false">单位 <small>UNITS</small></button>
-          <button data-page="formation" hidden aria-pressed="false">编组 <small>FORMATION</small></button>
+          <button data-page="hangar" hidden aria-pressed="false">格纳库 <small>HANGAR</small></button>
         </nav>
         <div id="shellProfile">
           <div id="playerCurrency" aria-label="玩家货币">
@@ -211,7 +210,7 @@
             <div class="roomActions">
               <button id="ready">准备</button
               ><button id="sortie">开始作战</button
-              ><button id="roomHangar">单位</button
+              ><button id="roomHangar">格纳库</button
               ><button id="leaveRoom">离开房间</button>
             </div>
           </div>
@@ -251,10 +250,9 @@
             ><button data-close="roomCreate">取消</button>
           </div>
         </dialog>
-        <section data-base-page="formation" hidden class="base-panel"><div id="formationCards"></div></section>
+        <section data-base-page="hangar" hidden class="base-panel" id="hangarPanel"><h2>当前编组</h2><div id="formationCards"></div><div class="hangar-header"><h2>格纳库</h2><span id="hangarCount"></span></div><div id="hangarSlots"></div><nav id="hangarPages" aria-label="格纳库分页"></nav></section>
         <section id="formationPicker" hidden class="base-panel" role="dialog" aria-label="切换单位"><div class="formation-picker-header"><h2>格纳库</h2><button id="closeFormationPicker" type="button">返回</button></div><div class="formation-picker-tools"><input id="formationSearch" type="search" placeholder="搜索单位名称 / ID" aria-label="搜索单位"><select id="formationFilter" aria-label="属性筛选"><option value="">全部属性</option><option value="raid">突击</option><option value="general">泛用</option><option value="support">支援</option><option value="normal">一般</option></select><select id="formationSort" aria-label="排序"><option value="stock">库存顺序</option><option value="cost-up">COST 低到高</option><option value="cost-down">COST 高到低</option><option value="name">名称排序</option></select></div><div id="formationPickerCards"></div></section>
-        <section id="customizePanel" data-base-page="customize" hidden class="base-panel" aria-label="单位">
-          <button id="closeCustomize" type="button">← 返回</button>
+        <section id="customizePanel" data-base-page="customize" hidden class="base-panel" aria-label="客制化">
           <div id="hangarContent"></div>
         </section>
         <section data-base-page="facilities" hidden class="base-panel">
