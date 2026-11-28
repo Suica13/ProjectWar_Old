@@ -6,18 +6,9 @@
   "weapon": {
     "id": "ZN_MS_06M_MSL",
     "name": "导弹发射器",
-    "type": "shell",
-    "min": 3,
-    "max": 4,
-    "en": 10,
     "sourceName": "ZN_MS_06M_MSL",
     "slot": "primary",
     "clip": "Common_Shoot_A",
-    "damagePerShot": 1750,
-    "damageComponents": {
-      "shell": 1750
-    },
-    "hitsPerShot": 1,
     "attack": {
       "steps": [
         {
@@ -74,70 +65,8 @@
       ],
       "startAnimation": null
     },
-    "partBreakModifier": 1,
     "changeHeldWeapon": true,
-    "projectile": {
-      "texture": "../../projectiles/Missile_3.png",
-      "scale": 0.35,
-      "speed": 40,
-      "forwardOffset": -5,
-      "rotation": 0,
-      "trail": {
-        "kind": "smoke",
-        "texture": "effects/trails/RocketTrailLine_1.png",
-        "color": "#dddddd",
-        "lifetime": 0.34,
-        "alpha": 0.35,
-        "width": 15.2,
-        "glow": 0
-      },
-      "homingTurnRate": 2.8
-    },
-    "hitEffect": "Explosion_Hit_1_XS",
-    "sound": {
-      "file": "../../sounds/Missile_1.ogg",
-      "volume": 0.4
-    },
-    "targetModifiers": {
-      "air": 0.5,
-      "water": 3,
-      "ground": 1,
-      "space": 1
-    },
-    "muzzleEffects": [
-      "BZ_Fire_1"
-    ],
     "category": "missile",
-    "nativePayload": {
-      "ShellDamage": 1750,
-      "DpDamage": 300,
-      "PartBreakModifier": 1,
-      "CockpitBreakModifier": 1,
-      "PilotDamageModifier": 1,
-      "PilotTrueDamage": 0,
-      "AntiSizeLargeDamage": 1.25,
-      "AntiSizeSmallDamage": 0.75,
-      "AntiBuilding": 1,
-      "AntiAqua": 3,
-      "AntiAir": 0.5,
-      "AntiLand": 1,
-      "AntiSpace": 1,
-      "HeightChangeSpeed": 2,
-      "HeightHitRange": 10,
-      "ProjectileSpeed": 40,
-      "ProjectileTurnspeed": 1.25,
-      "ProjectileSpread": 0,
-      "ProjectileExplosionRange": 35,
-      "ProjectileLife": 40
-    },
-    "antiSize": {
-      "small": {
-        "damage": 0.75
-      },
-      "large": {
-        "damage": 1.25
-      }
-    },
     "nativeTiming": {
       "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_06M_MSL.gw",
       "barrel": "ZN_MS_06M_MSL",
@@ -200,21 +129,98 @@
         }
       ]
     },
-    "role": "guided_missile",
     "requiredParts": [
       "rightArm"
     ],
+    "icon": "ui/weapon-icons/Missile_1.png",
+    "balanceStatus": "template",
+    "template": "missile_handheld",
+    "type": "shell",
+    "min": 3,
+    "max": 4,
+    "en": 45,
+    "damagePerShot": 3500,
+    "damageComponents": {
+      "shell": 3500
+    },
+    "hitsPerShot": 1,
+    "partBreakModifier": 1,
+    "projectile": {
+      "texture": "../../projectiles/Missile_3.png",
+      "scale": 0.65,
+      "speed": 50,
+      "forwardOffset": -5,
+      "rotation": 0,
+      "homingTurnRate": 2.8,
+      "trail": {
+        "kind": "smoke",
+        "texture": "effects/trails/RocketTrailLine_1.png",
+        "color": "#dddddd",
+        "lifetime": 0.34,
+        "alpha": 0.35,
+        "width": 15.2,
+        "glow": 0
+      }
+    },
+    "hitEffect": "Explosion_Hit_1_S",
+    "sound": {
+      "file": "../../sounds/Missile_1.ogg",
+      "volume": 0.4
+    },
+    "targetModifiers": {
+      "air": 1.5,
+      "water": 0.75,
+      "ground": 1,
+      "space": 1
+    },
+    "muzzleEffects": [
+      "BZ_Fire_1"
+    ],
+    "nativePayload": {
+      "ShellDamage": 3500,
+      "DpDamage": 187.5,
+      "PartBreakModifier": 1,
+      "CockpitBreakModifier": 1,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiBuilding": 1.5,
+      "AntiAqua": 0.75,
+      "AntiAir": 1.5,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "AntiSizeLargeDamage": 1.25,
+      "AntiSizeSmallDamage": 0.75,
+      "HeightChangeSpeed": 2,
+      "HeightHitRange": 20,
+      "ProjectileSpeed": 50,
+      "ProjectileTurnspeed": 1.5,
+      "ProjectileSpread": 0,
+      "ProjectileExplosionRange": 40,
+      "ProjectileLife": 30
+    },
+    "antiSize": {
+      "small": {
+        "damage": 0.75
+      },
+      "large": {
+        "damage": 1.25
+      }
+    },
     "tuning": {
-      "magazine": 4,
-      "reload": 2,
-      "interval": 1,
-      "windup": 0,
-      "speed": 1200,
+      "magazine": 3,
+      "reload": 3.5,
+      "interval": 5,
+      "windup": 0.3,
+      "speed": 720,
       "range": 1500,
       "switchTime": 0.5
     },
+    "energyMode": "magazine",
+    "energyCost": 0,
+    "reloadEnergy": 135,
+    "infiniteAmmo": false,
     "volley": {
-      "count": 4,
+      "count": 3,
       "interval": 0.3,
       "schedule": [
         {
@@ -228,21 +234,14 @@
         {
           "time": 0.5999999999999999,
           "barrel": 0
-        },
-        {
-          "time": 0.8999999999999999,
-          "barrel": 0
         }
       ]
     },
-    "energyMode": "magazine",
-    "energyCost": 0,
-    "reloadEnergy": 30,
-    "infiniteAmmo": false,
-    "lockSeconds": 2,
-    "icon": "ui/weapon-icons/Missile_1.png",
-    "balanceStatus": "placeholder",
-    "template": "missile_handheld",
+    "burst": {
+      "count": 3,
+      "interval": 0.29999999999999993,
+      "cooldown": 5
+    },
     "fireCycle": [
       {
         "time": 0,
@@ -255,17 +254,12 @@
       {
         "time": 0.5999999999999999,
         "barrel": 0
-      },
-      {
-        "time": 0.8999999999999999,
-        "barrel": 0
       }
     ],
-    "burst": {
-      "count": 4,
-      "interval": 0.3,
-      "cooldown": 1
-    }
+    "lockSeconds": 1,
+    "role": "guided_missile",
+    "presentationFamily": "missile",
+    "balanceTemplate": "EF_GroundTypeMissileLauncher"
   },
   "presentation": {
     "layers": [

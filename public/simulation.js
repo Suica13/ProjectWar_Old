@@ -1,3 +1,5 @@
+import {canIntercept} from './weapon-parameters.js';
+import {splashRadii} from './splash.js';
 import {applyWeaponStatus,updateBurn} from './status-effects.js';
 import {updateFlame} from './flamethrower.js';
 import {updateArtillery} from "./artillery.js";
@@ -637,7 +639,7 @@ export class World {
       if(!w.infiniteAmmo&&a.ammo[slot]<=0)return;
       const cycleIndex=secondary?(w.burst?.count||1)-a.secondaryRemaining:followup?(w.volley?.count||1)-a.primaryRemaining:0;
       a.primaryBarrel=w.mortar?.schedule?.[a.artillery?.index]?.barrel??w.fireCycle?.[cycleIndex]?.barrel??((a.primaryBarrel||0)+1);
-      if (w.energyMode === "heat") {
+      if (w.energyMode === "heat" || w.energyCost>0) {
         if (a.weaponHeatLocked[slot] || a.en < w.energyCost) return;
         a.en -= w.energyCost;
         a.lastEnergyUse = this.time;
@@ -649,7 +651,7 @@ export class World {
         a.weaponHeatLocked[slot] = a.weaponHeat[slot] >= 100;
       }
       a.firePoseStart??=[];
-      if(!w.continuousFirePose||this.time-(a.lastShot[slot]??-Infinity)>2||a.firePoseStart[slot]==null)a.firePoseStart[slot]=this.time;
+      if(!w.continuousFirePose||this.time-(a.lastShot[slot]??-Infinity)>(w.shotHold??2)||a.firePoseStart[slot]==null)a.firePoseStart[slot]=this.time;
       a.lastShot[slot] = this.time;
       if (!secondary && !followup) {
         a.cooldown = Math.max(
@@ -669,7 +671,7 @@ export class World {
       }
     }
     if(secondary&&w.type!=="melee"&&!w.projectile?.tether&&!w.mortar&&w.clip&&data.animations[w.clip]){
-      a.secondaryClip=(w.continuousFirePose?w.clip:w.shotClips?.[a.primaryBarrel])||w.clip;a.secondaryClipStart=(w.continuousFirePose?a.firePoseStart[slot]:this.time)-(w.throwRelease||0);a.secondaryClipUntil=this.time+2.12;
+      a.secondaryClip=(w.continuousFirePose?w.clip:w.shotClips?.[a.primaryBarrel])||w.clip;a.secondaryClipStart=(w.continuousFirePose?a.firePoseStart[slot]:this.time)-(w.throwRelease||0);a.secondaryClipUntil=this.time+(w.shotHold??2)+.12;
     }
     const muzzle = this.muzzle?.(a, slot) || {
       x: a.x + Math.cos(a.angle) * 38,
@@ -691,7 +693,9 @@ export class World {
     });
     if (slot === 0) return;
     if(w.flame){this.projectiles.push({id:++this.serial,owner:a.id,unitId:a.unitId,kit:a.kit,slot,team:a.team,x:muzzle.x,y:muzzle.y,angle:a.angle,speed:0,life:w.flame.duration,t:this.time,flame:true,pulses:0,hits:{}});return;}
-    const spread = ((w.duel?.spreadAngle || 0) * Math.PI) / 180;
+    const full=!secondary&&a.attack?.chargeMultiplier>1;
+    const shotSpeed=full?(w.fullCharge?.speed??t.speed*(w.chargeSeconds?1.25:1)):t.speed;
+    const spread = ((full?w.fullCharge?.spread??w.projectile?.spreadAngle??w.duel?.spreadAngle:w.projectile?.spreadAngle??w.duel?.spreadAngle)||0)*Math.PI/180;
     let shotAngle =
       a.angle +
       ((Math.sin((this.serial + 1) * 127.1) * 43758.5453) % 1) * spread;
@@ -702,9 +706,10 @@ export class World {
       const aimY=Number.isFinite(input.aimY)?input.aimY:target?.y??(muzzle.y+Math.sin(a.angle)*t.range);
       let dx=aimX-muzzle.x,dy=aimY-muzzle.y;
       const length=Math.hypot(dx,dy),limit=Math.min(1,t.range/Math.max(1,length));
-      groundTarget={x:muzzle.x+dx*limit,y:muzzle.y+dy*limit};
+      const offset=shotAngle-a.angle,c=Math.cos(offset),s=Math.sin(offset);
+      groundTarget={x:muzzle.x+(dx*c-dy*s)*limit,y:muzzle.y+(dx*s+dy*c)*limit};
       shotAngle=Math.atan2(groundTarget.y-muzzle.y,groundTarget.x-muzzle.x);
-      flightTime=Math.max(.001,Math.hypot(groundTarget.x-muzzle.x,groundTarget.y-muzzle.y)/t.speed);
+      flightTime=Math.max(.001,Math.hypot(groundTarget.x-muzzle.x,groundTarget.y-muzzle.y)/shotSpeed);
     }
     // Use the same animated attachment transform as the renderer for emission.
     for (let pellet = 0; pellet < (w.pellets || 1); pellet++)
@@ -729,10 +734,11 @@ export class World {
         hp: w.category === "missile" ? 100 : undefined,
         groundTarget,
         flightRemaining:flightTime,
-        life: (t.lifetime ?? t.range / t.speed)*(w.projectile?.tether?1:w.id==="ZN_MS_09_ChestBeam"?1:1.25)*(w.category==="cannon"?1.25:1),
+        life: full&&w.fullCharge?w.fullCharge.lifetime:w.explicitLifetime?t.lifetime:(t.lifetime ?? t.range / t.speed)*(w.projectile?.tether?1:w.id==="ZN_MS_09_ChestBeam"?1:1.25)*(w.category==="cannon"?1.25:1),
         t: this.time,
-        speed: t.speed*(w.chargeSeconds&&a.attack?.chargeMultiplier>1?1.25:1),
+        speed: shotSpeed,
       });
+    if(w.mine)for(const p of this.projectiles.filter(p=>p.owner===a.id&&p.t===this.time&&p.slot===slot))Object.assign(p,{mine:true,x:a.x,y:a.y,speed:0,elevation:0,initialElevation:0,groundTarget:null});
     if(w.mortar&&a.artillery){const job=a.artillery,spec=w.mortar;
       for(const p of this.projectiles.filter(p=>p.owner===a.id&&p.t===this.time&&p.slot===slot&&!p.artillery)){
        const angle=job.index*2.399963+this.serial*.17,radius=spec.radius*Math.sqrt((job.index+.5)/spec.count);
@@ -1244,7 +1250,8 @@ export class World {
       if (!driving && Math.hypot(a.moveVX, a.moveVY) < 0.5)
         a.moveVX = a.moveVY = 0;
 
-      const velocity = { x: a.moveVX, y: a.moveVY };
+      const movementFactor=data.weapons.reduce((factor,w,slot)=>w.firingMoveMultiplier!=null&&((slot===a.slot&&(i.fire||a.attack?.slot===slot||a.primaryRemaining))||(slot===a.secondarySlot&&a.secondaryRemaining)||this.time-(a.lastShot[slot]??-Infinity)<w.tuning.interval)?Math.min(factor,w.firingMoveMultiplier):factor,1);
+      const velocity = { x: a.moveVX*movementFactor, y: a.moveVY*movementFactor };
       if (a.attack?.slot === 0 && !a.attack.skill) {
         const elapsed = this.time - a.clipStart,
           m = {
@@ -1530,8 +1537,8 @@ export class World {
       for(const p of this.projectiles) {
         const owner=this.actors.get(p.owner);
         if(p.hp>0 && p.life>0 && owner && this.enemy(a,owner) &&
-          distance(a,p)<(weaponTuning(data,0).range*1.35+TUNING.radius)*0.9 &&
-          (distance(a,p)<(TUNING.radius*2+30)*0.9 || Math.abs(wrap(Math.atan2(p.y-a.y,p.x-a.x)-a.angle))<1.7) &&
+          canIntercept(unitData(this.data,p).weapons[p.slot],data.weapons[0]) && distance(a,p)<(weaponTuning(data,0).range*1.35+TUNING.radius)*0.9 &&
+          (distance(a,p)<(TUNING.radius*2+30)*0.9 || Math.abs(wrap(Math.atan2(p.y-a.y,p.x-a.x)-a.angle))<1.2) &&
           mapRayHit(this.map,a.x,a.y,p.x,p.y)===Infinity) this.interceptProjectile(p,100);
       }
       for (const b of live) {
@@ -1548,7 +1555,7 @@ export class World {
         if (
           (a.attack.skill || distance(a, b) > (TUNING.radius * 2 + 30) * 0.9) &&
           Math.abs(wrap(Math.atan2(b.y - a.y, b.x - a.x) - a.angle)) >=
-            (a.attack.skill ? 1.3 : 1.7)
+            (a.attack.skill ? 1.3 : 1.2)
         )
           continue;
         a.attack.hitIds.push(b.id);
@@ -1575,7 +1582,7 @@ export class World {
         if (
           distance(a, point) >= (weaponTuning(data, 0).range * 1.35 + TUNING.radius) * 0.9 ||
           (distance(a, point) > (TUNING.radius * 2 + 30) * 0.9 && Math.abs(wrap(Math.atan2(point.y - a.y, point.x - a.x) - a.angle)) >=
-            1.7)
+            1.2)
         )
           continue;
         const obstruction = mapRayContact(
@@ -1596,13 +1603,14 @@ export class World {
       }
     }
     // Relative swept segments catch fast vulcan rounds crossing a moving missile.
-    for(const bullet of this.projectiles) {
-      if(bullet.life<=0 || !/Vulcan/.test(unitData(this.data,bullet).weapons[bullet.slot].id))continue;
+    const interceptableMissiles=this.projectiles.filter(p=>p.hp>0&&p.life>0);
+    for(const bullet of interceptableMissiles.length?this.projectiles:[]) {
+      if(bullet.life<=0||bullet.mine||bullet.flame)continue;
       const shooter=this.actors.get(bullet.owner);
       let nearest=null,nearestT=Infinity;
-      for(const missile of this.projectiles) {
+      for(const missile of interceptableMissiles) {
         const owner=this.actors.get(missile.owner);
-        if(!(missile.hp>0) || missile.life<=0 || !shooter || !owner || !this.enemy(shooter,owner))continue;
+        if(!canIntercept(unitData(this.data,missile).weapons[missile.slot],unitData(this.data,bullet).weapons[bullet.slot]) || !(missile.hp>0) || missile.life<=0 || !shooter || !owner || !this.enemy(shooter,owner))continue;
         const dx=(Math.cos(bullet.angle)*bullet.speed-Math.cos(missile.angle)*missile.speed)*dt;
         const dy=(Math.sin(bullet.angle)*bullet.speed-Math.sin(missile.angle)*missile.speed)*dt;
         const x=bullet.x-missile.x,y=bullet.y-missile.y;
@@ -1629,15 +1637,20 @@ export class World {
         y = p.y;
       const target = this.actors.get(p.target) || this.predictionTargets?.get(p.target);
       const hitRadius=TUNING.projectileHitRadius*(data.weapons[p.slot].projectile?.hitRadiusMultiplier||1);
-      const wire=data.weapons[p.slot].projectile?.wireSeconds;
-      if(wire&&this.time-p.t>=wire)p.target=null;
-      const turnRate = (!wire||this.time-p.t<wire)?data.weapons[p.slot].projectile?.homingTurnRate||0:0;
+      const wire=data.weapons[p.slot].projectile?.trackingSeconds??data.weapons[p.slot].projectile?.wireSeconds;
+      if(wire!=null&&this.time-p.t>=wire)p.target=null;
+      const turnRate = (wire==null||this.time-p.t<wire)?data.weapons[p.slot].projectile?.homingTurnRate||0:0;
       if(p.initialElevation)p.elevation=Math.max(0,p.initialElevation*(1-(this.time-p.t)/Math.max(.2,Math.min(1,data.weapons[p.slot].tuning.range/p.speed))));
       if (target?.hp > 0 && turnRate) {
         const delta = wrap(
           Math.atan2(target.y - p.y, target.x - p.x) - p.angle,
         );
         p.angle = wrap(p.angle + clamp(delta, -turnRate * dt, turnRate * dt));
+      }
+      if(p.mine){
+        const source=this.actors.get(p.owner),radius=data.weapons[p.slot].mine.fuseRadius;
+        const triggered=[...this.actors.values()].some(a=>this.hittable(a)&&this.enemy(source,a)&&!a.boosting&&!a.flying&&(a.elevation||0)<=1&&Math.hypot(a.x-p.x,a.y-p.y)<=radius);
+        if(!triggered&&p.life>dt){p.life-=dt;continue;}p.life=0;
       }
       const travel=p.groundTarget?Math.min(dt,p.flightRemaining??p.life):dt;
       p.x += Math.cos(p.angle) * p.speed * travel;
@@ -1653,12 +1666,12 @@ export class World {
         p.life = 0;
         continue;
       }
-      const contact = p.groundTarget?{t:Infinity}:mapRayContact(this.map, x, y, p.x, p.y),
+      const contact = (p.groundTarget||p.mine)?{t:Infinity}:mapRayContact(this.map, x, y, p.x, p.y),
         wall = contact.t;
       let hit = null,
         nearest = wall;
       for (const b of this.actors.values())
-        if (!p.groundTarget && this.hittable(b) && this.enemy(owner, b)) {
+        if (!p.groundTarget && !p.mine && this.hittable(b) && this.enemy(owner, b)) {
           const dx = p.x - x,
             dy = p.y - y,
             k = clamp(
@@ -1724,13 +1737,11 @@ export class World {
           owner: owner?.id,
           damage: 0,
         });
+        const splashWeapon=weapon.explosionDamage==null?weapon:{...weapon,damageComponents:{[weapon.type==='beam'?'beam':'shell']:weapon.explosionDamage}};
         const payload = weapon.nativePayload;
-        const inner = payload.ProjectileExplosionRange * TUNING.scale;
-        const outer =
-          (payload.ProjectileBlastRange || payload.ProjectileExplosionRange) *
-          TUNING.scale;
+        const {inner,outer}=splashRadii(weapon,TUNING.scale);
         for (const building of this.map?.obstacles || []) {
-          if (!building.id || building.id === p.directBuilding || !building.hp)
+          if (!building.id || (building.id === p.directBuilding && weapon.explosionDamage==null) || !building.hp)
             continue;
           const point = nearestBuildingPoint(building, p.x, p.y),
             dist = distance(point, p);
@@ -1738,7 +1749,7 @@ export class World {
             this.damageBuilding(
               building,
               owner,
-              weapon,
+              splashWeapon,
               dist <= inner
                 ? 1
                 : (payload.ProjectileBlastDamageModifier ?? 0.2),
@@ -1747,7 +1758,7 @@ export class World {
         for (const victim of this.actors.values()) {
           if (
             !this.hittable(victim) ||
-            victim.id === p.directHit ||
+            (victim.id === p.directHit && weapon.explosionDamage==null) ||
             !owner ||
             !this.enemy(owner, victim)
           )
@@ -1760,9 +1771,9 @@ export class World {
             victim,
             owner,
             {
-              ...weapon,
+              ...splashWeapon,
               damageComponents: Object.fromEntries(
-                Object.entries(weapon.damageComponents).map(([k, v]) => [
+                Object.entries(splashWeapon.damageComponents).map(([k, v]) => [
                   k,
                   v * factor,
                 ]),
@@ -1836,5 +1847,6 @@ export function lockAimPoint(data, actor, target, origin = actor) {
 
 function projectileWeapon(weapon,p){
  const factor=p.chargeMultiplier||1;
+ if(factor>1&&weapon.fullCharge)return {...weapon,damagePerShot:weapon.fullCharge.damage,damageComponents:{beam:weapon.fullCharge.damage},nativePayload:{...weapon.nativePayload,DpDamage:(weapon.nativePayload?.DpDamage||0)*factor}};
  return factor===1?weapon:{...weapon,damageComponents:Object.fromEntries(Object.entries(weapon.damageComponents).map(([k,v])=>[k,v*factor])),nativePayload:{...weapon.nativePayload,DpDamage:(weapon.nativePayload?.DpDamage||0)*factor}};
 }

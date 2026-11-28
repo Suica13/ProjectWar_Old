@@ -12,7 +12,7 @@ test('equipment editor adds foreign handheld weapon with presentation and honors
  rows.push({key,role:'primary',order:3});c.kitEquipment={[kit]:rows};copy.weapons[key].weapon.editorOverrides={'tuning.magazine':77};const built=compileArmaments(source,copy),slot=built.kitMainSlots[kit][2];assert.equal(built.weapons[slot].id,copy.weapons[key].weapon.id);assert.equal(built.weapons[slot].tuning.magazine,77);assert.ok(built.unit.layers.some(l=>l.name.startsWith('Armory_')));
 });
 test('WIP removes units from publication including default unit and AI selection',()=>{
- const copy=structuredClone(source);copy.unit.wip=true;for(const id of ['MS_06F','RGM_79_G','MS_09'])copy.roster[id].unit.wip=true;const released=releaseCatalog(copy);assert.notEqual(released.unit.id,'RGM_79');assert.ok(!released.roster.RGM_79);assert.ok(!released.roster.MS_09);assert.equal(randomBot(released,1).loadout.unit,released.unit.id);assert.equal(copy.unit.wip,true);
+ const copy=structuredClone(source);copy.roster.RX_77_2.unit.wip=false;copy.unit.wip=true;for(const id of ['MS_06F','RGM_79_G','MS_09'])copy.roster[id].unit.wip=true;const released=releaseCatalog(copy);assert.notEqual(released.unit.id,'RGM_79');assert.ok(!released.roster.RGM_79);assert.ok(!released.roster.MS_09);assert.equal(randomBot(released,1).loadout.unit,released.unit.id);assert.equal(copy.unit.wip,true);
  for(const m of [copy,...Object.values(copy.roster)])m.unit.wip=true;assert.throws(()=>releaseCatalog(copy),/all units are WIP/);
 });
 test('invalid equipment ordering and foreign fixed weapons cannot be saved',()=>{

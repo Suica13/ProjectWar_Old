@@ -133,7 +133,7 @@ export function mainSlots(data,kit){return data.kitMainSlots?.[kit] || [0,kitSlo
 export function orderedInventory(root,profile){
  const ids=inventoryUnits(profile),sort=profile.unitSort||"stock";
  const kit=id=>id===profile.unit?profile.kit:profile.loadouts?.[id];
- return ids.sort((a,b)=>sort==="cost-up"?loadoutCost(root,a,kit(a))-loadoutCost(root,b,kit(b)):sort==="cost-down"?loadoutCost(root,b,kit(b))-loadoutCost(root,a,kit(a)):sort==="name"?unitData(root,a).unit.name.localeCompare(unitData(root,b).unit.name,"zh-CN"):0);
+ return ids.sort((a,b)=>Number(!!unitData(root,a).unit.wip)-Number(!!unitData(root,b).unit.wip)||(sort==="cost-up"?loadoutCost(root,a,kit(a))-loadoutCost(root,b,kit(b)):sort==="cost-down"?loadoutCost(root,b,kit(b))-loadoutCost(root,a,kit(a)):sort==="name"?unitData(root,a).unit.name.localeCompare(unitData(root,b).unit.name,"zh-CN"):0));
 }
 export function inventoryNumber(root,profile,id,occurrence=0){const list=orderedInventory(root,profile);return list.findIndex((unit,i)=>unit===id&&list.slice(0,i).filter(x=>x===id).length===occurrence)+1;}
 

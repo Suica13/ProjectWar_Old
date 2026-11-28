@@ -6,18 +6,9 @@
   "weapon": {
     "id": "ZN_120mmMG",
     "name": "120mm机枪",
-    "type": "shell",
-    "min": 2,
-    "max": 3,
-    "en": 10,
     "sourceName": "ZN_120mmMG",
     "slot": "primary",
     "clip": "Common_Shoot_A",
-    "damagePerShot": 725,
-    "damageComponents": {
-      "shell": 725
-    },
-    "hitsPerShot": 1,
     "attack": {
       "steps": [
         {
@@ -118,68 +109,7 @@
       ],
       "startAnimation": null
     },
-    "partBreakModifier": 1,
     "changeHeldWeapon": true,
-    "projectile": {
-      "texture": "../../projectiles/MG_1.png",
-      "scale": 0.5,
-      "speed": 75,
-      "forwardOffset": -10,
-      "rotation": 0,
-      "trail": {
-        "kind": "tracer",
-        "texture": "projectiles/MG_1.png",
-        "color": "#ffe4a0",
-        "lifetime": 0.0325,
-        "alpha": 1,
-        "width": 2,
-        "glow": 4,
-        "opaque": true
-      },
-      "alpha": 1
-    },
-    "hitEffect": "MG_Hit_1",
-    "sound": {
-      "file": "../../sounds/MachineGun_2.ogg",
-      "volume": 0.3
-    },
-    "targetModifiers": {
-      "air": 1,
-      "water": 0.75,
-      "ground": 1,
-      "space": 1
-    },
-    "muzzleEffects": [
-      "MG_Fire_1"
-    ],
-    "nativePayload": {
-      "ShellDamage": 725,
-      "DpDamage": 300,
-      "PartBreakModifier": 1,
-      "CockpitBreakModifier": 1,
-      "PilotDamageModifier": 1,
-      "PilotTrueDamage": 0,
-      "AntiSizeLargeDamage": 1,
-      "AntiSizeSmallDamage": 0.75,
-      "AntiBuilding": 1,
-      "AntiAqua": 0.75,
-      "AntiAir": 1,
-      "AntiLand": 1,
-      "AntiSpace": 1,
-      "HeightChangeSpeed": 2,
-      "HeightHitRange": 20,
-      "ProjectileSpeed": 75,
-      "ProjectileSpread": 5,
-      "ProjectileLife": 25
-    },
-    "antiSize": {
-      "small": {
-        "damage": 0.75
-      },
-      "large": {
-        "damage": 1
-      }
-    },
     "nativeTiming": {
       "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG.gw",
       "barrel": "ZN_120mmMG",
@@ -253,32 +183,97 @@
       "damagePerShot": 150,
       "en": 0
     },
-    "tuning": {
-      "magazine": 25,
-      "reload": 2,
-      "interval": 0.13,
-      "windup": 0,
-      "speed": 1200,
-      "range": 1500,
-      "switchTime": 0.1,
-      "projectileSpeedMultiplier": 8
-    },
-    "burst": {
-      "count": 16,
-      "interval": 0.1,
-      "cooldown": 4
-    },
-    "energyMode": "magazine",
-    "pellets": 1,
-    "energyCost": 0,
-    "reloadEnergy": 30,
-    "infiniteAmmo": false,
     "icon": "ui/weapon-icons/Ciws_1.png",
     "switchAnimation": false,
     "displayIndex": 0,
-    "balanceStatus": "placeholder",
+    "balanceStatus": "template",
     "template": "machine_gun_auto",
-    "fireMode": "auto"
+    "type": "shell",
+    "min": 2,
+    "max": 3,
+    "en": 20,
+    "damagePerShot": 900,
+    "damageComponents": {
+      "shell": 900
+    },
+    "hitsPerShot": 1,
+    "partBreakModifier": 1,
+    "projectile": {
+      "texture": "../../projectiles/MG_1.png",
+      "scale": 0.5,
+      "speed": 75,
+      "forwardOffset": -10,
+      "rotation": 0,
+      "trail": {
+        "kind": "tracer",
+        "texture": "projectiles/MG_1.png",
+        "color": "#ffe4a0",
+        "lifetime": 0.065,
+        "alpha": 1,
+        "width": 3,
+        "glow": 4,
+        "opaque": true
+      },
+      "alpha": 1
+    },
+    "hitEffect": "MG_Hit_1",
+    "sound": {
+      "file": "../../sounds/MachineGun_2.ogg",
+      "volume": 0.3
+    },
+    "targetModifiers": {
+      "air": 1,
+      "water": 0.75,
+      "ground": 1,
+      "space": 1
+    },
+    "muzzleEffects": [
+      "MG_Fire_1"
+    ],
+    "nativePayload": {
+      "ShellDamage": 900,
+      "DpDamage": 52.5,
+      "PartBreakModifier": 1,
+      "CockpitBreakModifier": 1,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiSizeLargeDamage": 1,
+      "AntiSizeSmallDamage": 0.75,
+      "AntiBuilding": 1,
+      "AntiAqua": 0.75,
+      "AntiAir": 1,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "HeightChangeSpeed": 2,
+      "HeightHitRange": 20,
+      "ProjectileSpeed": 75,
+      "ProjectileSpread": 5,
+      "ProjectileLife": 25
+    },
+    "antiSize": {
+      "small": {
+        "damage": 0.75
+      },
+      "large": {
+        "damage": 1
+      }
+    },
+    "tuning": {
+      "magazine": 25,
+      "reload": 2.5,
+      "interval": 0.13,
+      "windup": 0,
+      "speed": 1800,
+      "range": 1500,
+      "switchTime": 0.5
+    },
+    "energyMode": "magazine",
+    "energyCost": 0,
+    "reloadEnergy": 60,
+    "infiniteAmmo": false,
+    "fireMode": "auto",
+    "presentationFamily": "machine_gun",
+    "balanceTemplate": "EF_100mmMG"
   },
   "presentation": {
     "layers": [

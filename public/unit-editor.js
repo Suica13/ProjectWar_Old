@@ -1,3 +1,4 @@
+import {renderWeaponParameters} from './weapon-parameters.js';
 
 import {compileArmaments} from './armament-compiler.js';
 import {equipmentFor,weaponUsers} from './editor-model.js';
@@ -43,12 +44,12 @@ function addWeapon(base,rows){
  const d=el('dialog',null,'editor-dialog'),search=el('input'),list=el('div',null,'editor-library');search.placeholder='\u641c\u7d22\u6b66\u5668\u540d\u79f0 / ID';d.append(search,list);
  const render=()=>{list.replaceChildren();for(const[key,e]of Object.entries(draft.weapons)){
  if(e.mountType==='empty'||e.weapon.disabled||e.weapon.availability?.mergedInto||/_Fake$/.test(e.weapon.id)||e.mountType==='fixed'&&!e.compatibleUnits?.includes(base.profile.unit)||rows.some(r=>r.key===key)||!(e.name+' '+key).toLowerCase().includes(search.value.toLowerCase()))continue;
- const b=el('button',e.name+' / '+key);b.onclick=()=>{const role=e.mountType==='action'?'action':e.mountType==='fixed'?'secondary':'primary';rows.push({key,role,order:Math.max(0,...rows.filter(r=>r.role===role).map(r=>r.order))+1});d.close();base.hangar();};list.append(b);
+ const b=el('button',e.name+' / '+key);b.onclick=()=>{const role=e.mountType==='action'?'action':e.mountType==='fixed'?'secondary':'primary';rows.push({key,role,order:Math.max(0,...rows.filter(r=>r.role===role).map(r=>r.order))+1});d.close();base.customize();};list.append(b);
  }};search.oninput=render;render();const close=el('button','\u53d6\u6d88');close.onclick=()=>d.close();d.append(close);d.onclose=()=>d.remove();document.body.append(d);d.showModal();
 }
 export function mountUnitEditor(base){
  if(!config)return;
- const banner=document.querySelector('.custom-banner'),button=el('button',editing?'\u4fdd\u5b58':'\u7f16\u8f91');button.id='unitEditorToggle';button.type='button';banner.append(button);button.onclick=()=>{if(editing)save(base,button);else{draft=structuredClone(saved);editing=true;base.hangar();}};
+ const banner=document.querySelector('.custom-banner'),button=el('button',editing?'\u4fdd\u5b58':'\u7f16\u8f91');button.id='unitEditorToggle';button.type='button';banner.append(button);button.onclick=()=>{if(editing)save(base,button);else{draft=structuredClone(saved);editing=true;base.customize();}};
  const message=el('span',null,'unit-editor-status');message.id='unitEditorStatus';banner.append(message);
  const native=el('button','\u539f MOD \u6b66\u5668\u914d\u7f6e');native.id='nativeWeaponConfigurations';native.onclick=()=>{
   const d=el('dialog',null,'editor-dialog'),search=el('input'),list=el('div');search.placeholder='\u641c\u7d22\u6b66\u5668 / \u89e3\u9501\u6761\u4ef6';
@@ -56,7 +57,7 @@ export function mountUnitEditor(base){
   search.oninput=render;render();const close=el('button','\u5173\u95ed');close.onclick=()=>d.close();d.append(search,list,close);d.onclose=()=>d.remove();document.body.append(d);d.showModal();
  };banner.append(native);
  if(!editing)return;
- const cancel=el('button','\u53d6\u6d88');cancel.id='unitEditorCancel';cancel.onclick=()=>{editing=false;draft=null;base.hangar();};banner.append(cancel);
+ const cancel=el('button','\u53d6\u6d88');cancel.id='unitEditorCancel';cancel.onclick=()=>{editing=false;draft=null;base.customize();};banner.append(cancel);
  const c=draft.units[base.profile.unit],kit=base.profile.kit;c.kitEquipment??={};c.kitEquipment[kit]??=equipmentFor(draft,base.profile.unit,kit);const rows=c.kitEquipment[kit];
  const info=document.querySelector('.unit-info-body');info.replaceChildren();info.classList.add('editor-fields');document.querySelector('.unit-info-tabs').hidden=true;
  const flag=el('label','WIP'),check=el('input');check.id='unitWip';check.type='checkbox';check.checked=!!c.wip;check.onchange=()=>c.wip=check.checked;flag.append(check);info.append(flag);
@@ -71,11 +72,11 @@ export function mountUnitEditor(base){
  for(const row of rows){const entry=draft.weapons[row.key],card=el('article',null,'editor-weapon-card');card.dataset.weaponKey=row.key;
  const title=el('div',null,'editor-weapon-title');if(entry.weapon.icon){const img=el('img');img.src=assetUrl(entry.weapon.icon);title.append(img);}title.append(el('strong',entry.name));card.append(title);
  const controls=el('div',null,'editor-equipment-controls');const order=el('input');order.type='number';order.min=1;order.max=99;order.value=row.order;order.dataset.field='order';order.oninput=()=>row.order=order.valueAsNumber;const label=el('label','\u88c5\u5907\u5e8f\u53f7');label.append(order);
- const role=el('select');role.dataset.field='role';for(const[k,n]of [['primary','\u4e3b\u6b66\u5668'],['secondary','\u526f\u6b66\u5668'],['action','\u884c\u52a8']])role.add(new Option(n,k));role.value=row.role;role.onchange=()=>{row.role=role.value;row.order=Math.max(0,...rows.filter(r=>r!==row&&r.role===row.role).map(r=>r.order))+1;base.hangar();};
- const users=el('button','\u4f7f\u7528\u5355\u4f4d');users.onclick=()=>showUsers(row.key);const remove=el('button','\u79fb\u9664');remove.onclick=()=>{rows.splice(rows.indexOf(row),1);base.hangar();};controls.append(label,role,users,remove);card.append(controls);
+ const role=el('select');role.dataset.field='role';for(const[k,n]of [['primary','\u4e3b\u6b66\u5668'],['secondary','\u526f\u6b66\u5668'],['action','\u884c\u52a8']])role.add(new Option(n,k));role.value=row.role;role.onchange=()=>{row.role=role.value;row.order=Math.max(0,...rows.filter(r=>r!==row&&r.role===row.role).map(r=>r.order))+1;base.customize();};
+ const users=el('button','\u4f7f\u7528\u5355\u4f4d');users.onclick=()=>showUsers(row.key);const remove=el('button','\u79fb\u9664');remove.onclick=()=>{rows.splice(rows.indexOf(row),1);base.customize();};controls.append(label,role,users,remove);card.append(controls);
  const detail=el('details'),summary=el('summary','\u6b66\u5668\u5c5e\u6027');detail.append(summary);detail.className='editor-fields';entry.libraryNumber??=Object.keys(draft.weapons).indexOf(row.key)+1;
  editFields({get libraryNumber(){return entry.libraryNumber;},set libraryNumber(v){entry.libraryNumber=v;}},detail,'');
- editFields(entry.weapon,detail,'weapon.',(path,value)=>{
+ if(!renderWeaponParameters(entry,detail))editFields(entry.weapon,detail,'weapon.',(path,value)=>{
  const w=entry.weapon,key=path.slice(7);if(key==='damagePerShot'){const total=Object.values(w.damageComponents||{}).reduce((s,v)=>s+v,0);for(const k of Object.keys(w.damageComponents||{}))w.damageComponents[k]=total?w.damageComponents[k]/total*value:0;}
  if(key.startsWith('damageComponents.'))w.damagePerShot=Object.values(w.damageComponents).reduce((s,v)=>s+v,0);
  if(key.startsWith('tuning.')||key.startsWith('heat.')||key.startsWith('projectile.')){w.editorOverrides??={};w.editorOverrides[key]=structuredClone(value);}
@@ -84,3 +85,5 @@ export function mountUnitEditor(base){
  }
  const add=el('button','+');add.id='addEditorWeapon';add.title='\u6dfb\u52a0\u6b66\u5668';add.onclick=()=>addWeapon(base,rows);list.append(add);
 }
+
+export const isDeveloperBuild=()=>!!config;

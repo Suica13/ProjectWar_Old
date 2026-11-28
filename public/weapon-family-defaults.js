@@ -8,7 +8,7 @@ export function applyWeaponFamilyDefaults(armory){
  const canonical=new Map(Object.entries(armory.weapons).filter(([key])=>!key.includes('@')).map(([,e])=>[e.weapon.id,copy(e.weapon)]));
  for(const entry of Object.values(armory.weapons)){
   const w=entry.weapon,p=w.projectile;
-  if(w.disabled||!p||w.type==='melee'||p.tether||w.flame||/Flamethrower/.test(w.id))continue;
+  if(w.balanceTemplate||w.disabled||!p||w.type==='melee'||p.tether||w.flame||/Flamethrower/.test(w.id))continue;
   // Same weapon on another model uses the established tuning, never its old
   // placeholder tuning. Keep its attachment, animation, payload and native cycle.
   const base=canonical.get(w.id);

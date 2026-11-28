@@ -6,18 +6,9 @@
   "weapon": {
     "id": "EF_180mmCannon",
     "name": "180mm加农炮",
-    "type": "shell",
-    "min": 3,
-    "max": 5,
-    "en": 10,
     "sourceName": "EF_180mmCannon",
     "slot": "primary",
     "clip": "Common_Shoot_Two_Handed_A",
-    "damagePerShot": 10000,
-    "damageComponents": {
-      "shell": 10000
-    },
-    "hitsPerShot": 1,
     "attack": {
       "steps": [
         {
@@ -41,70 +32,8 @@
       ],
       "startAnimation": null
     },
-    "partBreakModifier": 1,
     "changeHeldWeapon": true,
-    "projectile": {
-      "texture": "../../projectiles/Bazooka_1.png",
-      "scale": 0.75,
-      "speed": 70,
-      "forwardOffset": -5,
-      "rotation": 0,
-      "trail": {
-        "kind": "shell",
-        "texture": "projectiles/Cannon_1.png",
-        "color": "#ffe4a0",
-        "lifetime": 0.14,
-        "alpha": 0.55,
-        "width": 5,
-        "glow": 2
-      },
-      "alpha": 0.85,
-      "groundTarget": true
-    },
-    "hitEffect": "Explosion_Hit_1_S",
-    "sound": {
-      "file": "../../sounds/Bazooka_1.ogg",
-      "volume": 0.4
-    },
-    "targetModifiers": {
-      "air": 1,
-      "water": 0.75,
-      "ground": 1,
-      "space": 1
-    },
-    "muzzleEffects": [
-      "BZ_Fire_1"
-    ],
     "category": "cannon",
-    "nativePayload": {
-      "ShellDamage": 10000,
-      "DpDamage": 300,
-      "PartBreakModifier": 1,
-      "CockpitBreakModifier": 1,
-      "PilotDamageModifier": 1,
-      "PilotTrueDamage": 0,
-      "AntiSizeLargeDamage": 1.25,
-      "AntiSizeSmallDamage": 0.75,
-      "AntiBuilding": 1,
-      "AntiAqua": 0.75,
-      "AntiAir": 1,
-      "AntiLand": 1,
-      "AntiSpace": 1,
-      "HeightChangeSpeed": 2,
-      "HeightHitRange": 25,
-      "ProjectileSpeed": 70,
-      "ProjectileSpread": 0,
-      "ProjectileExplosionRange": 35,
-      "ProjectileLife": 30
-    },
-    "antiSize": {
-      "small": {
-        "damage": 0.75
-      },
-      "large": {
-        "damage": 1.25
-      }
-    },
     "nativeTiming": {
       "source": "Units/BattleUnits/Weapon/Shell/EF_180mmCannon_Lv2.gw",
       "barrel": "EF_180mmCannon",
@@ -171,28 +100,94 @@
     "requiredParts": [
       "rightArm"
     ],
+    "icon": "ui/weapon-icons/ShellCannon_1.png",
+    "balanceStatus": "template",
+    "template": "cannon_handheld",
+    "type": "shell",
+    "min": 3,
+    "max": 5,
+    "en": 35,
+    "damagePerShot": 8000,
+    "damageComponents": {
+      "shell": 8000
+    },
+    "hitsPerShot": 1,
+    "partBreakModifier": 1,
+    "projectile": {
+      "texture": "../../projectiles/Cannon_1.png",
+      "scale": 0.9,
+      "speed": 70,
+      "forwardOffset": -5,
+      "rotation": 0,
+      "tracer": true,
+      "groundTarget": false,
+      "trail": {
+        "kind": "shell",
+        "texture": "projectiles/Cannon_1.png",
+        "color": "#ffe4a0",
+        "lifetime": 0.14,
+        "alpha": 0.55,
+        "width": 5,
+        "glow": 2
+      },
+      "alpha": 0.85
+    },
+    "hitEffect": "Explosion_Hit_1_S",
+    "sound": {
+      "file": "../../sounds/Bazooka_1.ogg",
+      "volume": 0.4
+    },
+    "targetModifiers": {
+      "air": 1,
+      "water": 0.75,
+      "ground": 1,
+      "space": 1
+    },
+    "muzzleEffects": [
+      "BZ_Fire_1"
+    ],
+    "nativePayload": {
+      "ShellDamage": 8000,
+      "DpDamage": 625,
+      "PartBreakModifier": 1,
+      "CockpitBreakModifier": 1,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiSizeLargeDamage": 1.25,
+      "AntiSizeSmallDamage": 0.75,
+      "AntiBuilding": 1,
+      "AntiAqua": 0.75,
+      "AntiAir": 1,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "HeightChangeSpeed": 2,
+      "HeightHitRange": 25,
+      "ProjectileSpeed": 70,
+      "ProjectileSpread": 0,
+      "ProjectileExplosionRange": 35,
+      "ProjectileLife": 30
+    },
+    "antiSize": {
+      "small": {
+        "damage": 0.75
+      },
+      "large": {
+        "damage": 1.25
+      }
+    },
     "tuning": {
       "magazine": 3,
-      "reload": 2,
+      "reload": 3.5,
       "interval": 1,
       "windup": 0.35,
-      "speed": 1200,
+      "speed": 1680,
       "range": 1500,
       "switchTime": 0.5
     },
     "energyMode": "magazine",
     "energyCost": 0,
-    "reloadEnergy": 30,
+    "reloadEnergy": 105,
     "infiniteAmmo": false,
-    "icon": "ui/weapon-icons/ShellCannon_1.png",
-    "balanceStatus": "placeholder",
-    "template": "cannon_handheld",
-    "fireCycle": [
-      {
-        "time": 0,
-        "barrel": 0
-      }
-    ],
     "volley": {
       "count": 1,
       "interval": 0,
@@ -207,7 +202,15 @@
       "count": 1,
       "interval": 0.1,
       "cooldown": 1
-    }
+    },
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      }
+    ],
+    "presentationFamily": "cannon",
+    "balanceTemplate": "EF_180mmCannon"
   },
   "presentation": {
     "layers": [

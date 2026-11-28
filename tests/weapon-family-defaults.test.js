@@ -15,7 +15,7 @@ test('old and imported weapons share tuned family visuals without losing native 
  let checked=0;
  for(const m of [built,...Object.values(built.roster)])for(const w of m.weapons){
  if(w.disabled||!w.projectile||w.type==='melee'||w.projectile.tether)continue;
- if(w.category==='machine_gun'){assert.equal(w.projectile.alpha,1);assert.equal(w.projectile.trail.opaque,true);assert.equal(w.projectile.trail.kind,mg.projectile.trail.kind);assert.equal(w.fireMode,'auto');}
+ if(w.category==='machine_gun'){assert.equal(w.projectile.alpha,1);assert.equal(w.projectile.trail.opaque,true);assert.equal(w.projectile.trail.kind,mg.projectile.trail.kind);assert.equal(w.fireMode,/ArmGL/.test(w.id)?'burst':/ChestMG/.test(w.id)?'semi':'auto');}
  if(w.category==='bazooka'&&w.type!=='beam'){assert.deepEqual(w.projectile.trail,rocket.projectile.trail);assert.equal(w.tuning.interval,1);}
  if(w.category==='missile'){assert.equal(w.projectile.trail.kind,'smoke');assert.ok(w.projectile.homingTurnRate>0);assert.ok(w.lockSeconds>0);}
  if(w.category==='cannon'&&w.type!=='beam'){assert.match(w.projectile.texture,/Cannon_1.png$/);assert.equal(w.projectile.trail.kind,'shell');}

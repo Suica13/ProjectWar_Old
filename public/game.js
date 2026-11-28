@@ -1,3 +1,6 @@
+import {TrainingWorld,TrainingPanel} from './training.js';
+import {isDeveloperBuild} from './unit-editor.js';
+let trainingPanel;
 import {installRotationLock} from './rotation-lock.js';
 import {isSniper,drawSniperScope,SCOPE_FOLLOW} from './sniper-scope.js';
 let scopeSlot=null;
@@ -252,6 +255,7 @@ $("dynamicShadows").onchange = (e) => {
 const blocked = () =>
   (localWorld ? state?.actors.find(a=>a.id===id)?.entryActive : localMotion?.settleEntry(id,performance.now(),timeline.presentationTime(performance.now()))?.entryActive) ||
   (state?.match.phase && state.match.phase!=="active") ||
+  trainingPanel?.dialog.open ||
   reconnecting ||
   !started ||
   !sortieUI?.panel.hidden ||
@@ -533,6 +537,7 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
     ($("serverStatus").textContent = "连接失败，请检查服务器地址");
 }
 function leave(close = true) {
+  trainingPanel?.close();
   resetBattlePresentation();
   clearTimeout(reconnectTimer);reconnecting=false;resumeToken=null;reconnectPanel.hidden=true;
   if(close)transmit({type:"leave"});
@@ -686,6 +691,14 @@ function startLocal() {
   begin();
   acceptState(localWorld.snapshot());
 }
+function startTraining(){
+ if(!isDeveloperBuild())return;
+ leave();id='training-pilot';
+ localWorld=new TrainingWorld(data,id,{unit:base.profile.unit,kit:base.profile.kit},$('pilotName').value||'Pilot');
+ localWorld.muzzle=(a,s)=>muzzlePosition(data,a,s,localWorld.time,TUNING.scale);
+ localAccumulator=0;slot=localWorld.actors.get(id).slot;cameraZoom=.5;
+ begin();acceptState(localWorld.snapshot());
+}
 function returnToRoom(destination = "room") {
   resetBattlePresentation();
   resetInput();
@@ -782,6 +795,10 @@ addEventListener(
   { capture: true },
 );
 addEventListener("keydown", (e) => {
+  if(started&&localWorld?.training&&e.code==='KeyO'&&!e.repeat&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){
+   e.preventDefault();resetInput();trainingPanel.toggle();send();return;
+  }
+
   if(started&&document.activeElement?.tagName!=='INPUT'&&['KeyM','Escape'].includes(e.code)&&tacticalMap?.open){e.preventDefault();tacticalMap.close();resetInput();send();return;}
   if(!blocked()&&!e.repeat&&['KeyM','KeyB','KeyQ'].includes(e.code)){
    const me=state.actors.find(a=>a.id===id),model=unitData(data,me),s=e.code==='KeyQ'?me.secondarySlot:secondarySlots(model,me.kit).find(s=>model.weapons[s].mortar),w=model.weapons[s];
@@ -1399,7 +1416,7 @@ function frame(now) {
         let offset = boundedViewAim(
           lead ? lead.x-me.x : (pointerAim.x-anchor.x)/cameraZoom+cameraPan.x,
           lead ? lead.y-me.y : (pointerAim.y-anchor.y)/cameraZoom+cameraPan.y, cameraPan);
-        const follow = me.hp > 0 && sortieUI?.panel.hidden ? (scopeSlot!==null?SCOPE_FOLLOW:.32) : 0;
+        const follow = me.hp > 0 && sortieUI?.panel.hidden ? (scopeSlot!==null?1-(1-.32)/(1+(unitData(data,me).weapons[me.slot].scopeExtraPercent??45.7142857143)/100):.32) : 0;
         const blend = 1-Math.exp(-Math.min(dt,.1)/.14);
         cameraPan.x += (offset.x*follow-cameraPan.x)*blend;
         cameraPan.y += (offset.y*follow-cameraPan.y)*blend;
@@ -1562,6 +1579,10 @@ try {
       },
     },
   );
+  if(isDeveloperBuild()){
+   const button=document.createElement('button');button.id='openTraining';button.className='primary';button.textContent='训练场';button.onclick=startTraining;$('openBattle').after(button);
+   trainingPanel=new TrainingPanel(view,()=>localWorld?.training?localWorld:null,()=>{resetInput();lock=null;slot=localWorld.actors.get(id).slot;resetBattlePresentation();acceptState(localWorld.snapshot());},()=>{resetInput();send();});
+  }
   // Online input prediction runs on requestAnimationFrame; sending is rate limited in send().
   const identity = $("playerIdentity");
   let savedId = "";

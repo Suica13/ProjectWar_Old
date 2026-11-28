@@ -118,7 +118,8 @@
       "ProjectileSpread": 25,
       "ProjectileExplosionRange": 35,
       "ProjectileLife": 200,
-      "ProjectileBlastRange": 60
+      "ProjectileBlastRange": 60,
+      "ProjectileBlastDamageModifier": 0.65
     },
     "antiSize": {
       "small": {

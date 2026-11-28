@@ -1,0 +1,66 @@
+import {World,cleanInput} from './simulation.js';
+import {unitData,UNIT_IDS} from './catalog.js';
+import {circleHitsMap} from './battle-map.js';
+export class TrainingWorld extends World{
+ constructor(data,playerId,loadout,name){
+  super(data,false,data.battleMap);this.training=true;this.serial=0;this.playerId=playerId;
+  this.match.phase='active';this.match.training=true;this.points=[];
+  const a=this.add(playerId,false,null,null,loadout.unit);this.equip(a,loadout);a.name=name;a.team=0;a.elevation=0;
+  a.angle=0;this.home={x:a.x,y:a.y};
+  for(let n=0;n<3;n++)this.spawnEnemy('RGM_79',false);
+ }
+ finishMatch(){} // Training has no countdown, victory, deployment or result sequence.
+ position(){
+  const a=this.actors.get(this.playerId)||this.home;
+  for(let n=0;n<240;n++){const angle=(n%24)*Math.PI/12,dist=280+Math.floor(n/24)*90,x=a.x+Math.cos(angle)*dist,y=a.y+Math.sin(angle)*dist;
+   if(x>50&&y>50&&x<this.width-50&&y<this.height-50&&!circleHitsMap(this.map,x,y,42)&&[...this.actors.values()].every(b=>Math.hypot(b.x-x,b.y-y)>100))return{x,y};}
+  return{x:this.home.x,y:this.home.y+160};
+ }
+ replace(id,loadout){
+  const old=this.actors.get(id);if(!old)return;
+  const {x,y,angle,team,name}=old,active=!!old.trainingActive;
+  this.projectiles=this.projectiles.filter(p=>p.owner!==id);
+  this.equip(old,loadout);Object.assign(old,{x,y,spawnX:x,spawnY:y,angle,team,name,elevation:0,entryActive:false,entryStartedAt:null,entryLandedAt:null,trainingActive:active,bot:id!==this.playerId&&active});
+  return old;
+ }
+ switchPlayer(unit,kit){return this.replace(this.playerId,{unit,kit});}
+ spawnEnemy(unit,active=false){
+  if(!UNIT_IDS.includes(unit))throw Error('Unknown training unit');
+  if(this.actors.size>=31)return null;
+  const p=this.position(),id='training-enemy-'+(++this.serial),a=this.add(id,active,p.x,p.y,unit);
+  this.equip(a,{unit});Object.assign(a,{team:1,name:unitData(this.data,unit).unit.name+' '+this.serial,trainingActive:active,bot:active,elevation:0,angle:Math.PI});
+  a.input=cleanInput({slot:a.slot,aim:a.angle});
+  return a;
+ }
+ setActive(id,active){const a=this.actors.get(id);if(!a||id===this.playerId)return;a.trainingActive=!!active;a.bot=!!active;a.input=cleanInput({slot:a.slot,aim:a.angle});a.lock=null;a.vx=a.vy=a.moveVX=a.moveVY=0;a.attack=null;a.secondaryRemaining=0;a.primaryRemaining=0;a.firePressPending=false;}
+ step(dt){
+  this.match.remaining=600;super.step(dt);
+  for(const a of [...this.actors.values()])if(a.hp<=0&&a.exploded&&this.time>=(a.explosionAt??this.time)+1)this.replace(a.id,{unit:a.unitId,kit:a.kit});
+ }
+}
+const el=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
+export class TrainingPanel{
+ constructor(host,getWorld,onSwitch,onClose){
+  this.world=getWorld;this.onSwitch=onSwitch;
+  this.dialog=el('dialog');this.dialog.id='trainingPanel';this.dialog.className='training-panel';host.append(this.dialog);
+  this.dialog.addEventListener('close',onClose);
+ }
+ close(){if(this.dialog.open)this.dialog.close();}
+ toggle(){if(this.dialog.open){this.close();return;}this.render();this.dialog.showModal();}
+ render(){
+  const world=this.world();if(!world)return;const d=this.dialog;d.replaceChildren();
+  const title=el('div'),close=el('button','关闭 · O');title.className='training-title';title.append(el('h2','训练场'),close);close.onclick=()=>this.close();d.append(title);
+  const models=UNIT_IDS.map(id=>unitData(world.data,id).unit).sort((a,b)=>Number(!!a.wip)-Number(!!b.wip)||a.name.localeCompare(b.name,'zh-CN'));
+  const selector=(id)=>{const select=el('select');select.id=id;for(const u of models)select.add(new Option(u.name+' · '+u.id+(u.wip?' [WIP]':''),u.id));return select;};
+  const player=el('section'),unit=selector('trainingPlayerUnit'),kit=el('select'),apply=el('button','切换自机 / 补满状态');kit.id='trainingPlayerKit';
+  const me=world.actors.get(world.playerId);unit.value=me.unitId;
+  const kits=()=>{kit.replaceChildren();for(const k of unitData(world.data,unit.value).unit.weaponKits)kit.add(new Option(k.name,k.id));};unit.onchange=kits;kits();kit.value=me.kit;
+  apply.id='trainingSwitch';apply.onclick=()=>{world.switchPlayer(unit.value,kit.value);this.onSwitch();this.close();};player.append(el('h3','自机'),unit,kit,apply);d.append(player);
+  const enemies=el('section'),enemy=selector('trainingEnemyUnit'),active=el('input'),label=el('label'),spawn=el('button','生成敌方 AI');active.type='checkbox';active.id='trainingSpawnActive';label.append(active,document.createTextNode('生成后活动'));enemy.value='RGM_79';spawn.id='trainingSpawn';
+  spawn.onclick=()=>{world.spawnEnemy(enemy.value,active.checked);renderRows();};enemies.append(el('h3','敌方单位'),enemy,label,spawn);
+  const all=el('button','全部活动'),stop=el('button','全部停止');all.id='trainingActivateAll';stop.id='trainingStopAll';
+  const toggleAll=value=>{for(const a of world.actors.values())world.setActive(a.id,value);renderRows();};all.onclick=()=>toggleAll(true);stop.onclick=()=>toggleAll(false);enemies.append(all,stop);d.append(enemies);
+  const rows=el('div');rows.className='training-enemies';d.append(rows);
+  const renderRows=()=>{rows.replaceChildren();for(const a of world.actors.values())if(a.id!==world.playerId){const row=el('div'),check=el('input'),label=el('label'),remove=el('button','移除');row.dataset.actor=a.id;check.type='checkbox';check.checked=a.trainingActive;label.append(check,document.createTextNode('活动'));check.onchange=()=>world.setActive(a.id,check.checked);remove.onclick=()=>{world.actors.delete(a.id);world.projectiles=world.projectiles.filter(p=>p.owner!==a.id);renderRows();};row.append(el('span',a.name),label,remove);rows.append(row);}};renderRows();
+ }
+}

@@ -1,5 +1,6 @@
+import {splashRadii} from './splash.js';
 // Artillery projectiles use ground coordinates for collision and a separate falling visual.
-import {secondarySlots} from './catalog.js';
+import {secondarySlots,unitData} from './catalog.js';
 export function updateArtillery(world,a,data,dt){
  const request=a.input.artillery;
  if(request&&request.nonce!==a.artilleryNonce){
@@ -20,7 +21,7 @@ export function updateArtillery(world,a,data,dt){
  a.angle=Math.atan2(job.y-a.y,job.x-a.x);
  const clip=spec.animations?.[0]?.clip||w.clip;
  if(a.secondaryClip!==clip||a.secondaryClipStart<job.startedAt){a.secondaryClip=clip;a.secondaryClipStart=job.startedAt;}
- a.secondaryClipUntil=Math.max(job.until,(a.lastShot[job.slot]??-Infinity)+2.12);
+ a.secondaryClipUntil=Math.max(job.until,(a.lastShot[job.slot]??-Infinity)+(w.shotHold??2)+.12);
  while(job.remaining>0&&world.time+1e-8>=job.next){
   a.secondaryClip=clip;a.secondaryClipStart=world.time;
   world.emit(a,job.slot,true);
@@ -35,8 +36,8 @@ export function drawArtilleryWarnings(ctx,projectiles,data,team,time,scale=2.6){
  const seen=new Set();
  for(const p of projectiles){
   if(!p.artillery||!p.groundTarget||p.flightRemaining<=0||seen.has(p.id))continue;seen.add(p.id);
-  const model=data.roster?.[p.unitId]||data,w=model.weapons[p.slot],payload=w.nativePayload;
-  const radius=(payload.ProjectileBlastRange||payload.ProjectileExplosionRange||35)*scale;
+  const model=unitData(data,p),w=model.weapons[p.slot];
+  const radius=splashRadii(w,scale).outer;
   const progress=Math.max(0,Math.min(1,1-p.flightRemaining/(w.mortar.delay||3)));
   ctx.save();ctx.translate(p.groundTarget.x,p.groundTarget.y);ctx.strokeStyle=p.team===team?'#ffce65':'#ff4a52';ctx.fillStyle=ctx.strokeStyle;
   ctx.globalAlpha=.08+.05*Math.sin(time*9)**2;ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);ctx.fill();

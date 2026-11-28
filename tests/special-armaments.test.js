@@ -34,5 +34,5 @@ test('Gouf first finger shot follows the animated left arm and heat rod uses its
 });
 test('wire missile lock fills over time before guidance becomes available',()=>{
  const{w,a}=setup('RX_79_BD_1'),m=unitData(data,a),gun=m.weapons.find(w=>w.projectile?.wireSeconds),b=w.add('b',false,1250,1000,'RGM_79');b.team=1;a.lock=b.id;
- const input={aim:0,aimX:b.x,aimY:b.y,viewX:a.x,viewY:a.y};for(let i=0;i<60;i++)w.updateMissileLock(a,gun,input,1/60);assert.ok(a.missileLockProgress>0&&a.missileLockProgress<1);for(let i=0;i<61;i++)w.updateMissileLock(a,gun,input,1/60);assert.equal(a.missileLockProgress,1);
+ const input={aim:0,aimX:b.x,aimY:b.y,viewX:a.x,viewY:a.y};for(let i=0;i<Math.floor(gun.lockSeconds*30);i++)w.updateMissileLock(a,gun,input,1/60);assert.ok(a.missileLockProgress>0&&a.missileLockProgress<1);for(let i=0;i<Math.ceil(gun.lockSeconds*30)+1;i++)w.updateMissileLock(a,gun,input,1/60);assert.equal(a.missileLockProgress,1);
 });

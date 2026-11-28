@@ -51,11 +51,11 @@
       "rotation": 0,
       "trail": {
         "kind": "beam",
-        "texture": "effects/trails/Beam_TrailLine_1_S_Pink.png",
+        "texture": "effects/trails/Beam_TrailLine_1_Pink.png",
         "color": "#ff78c7",
-        "lifetime": 0.08333333333333333,
+        "lifetime": 0.16666666666666666,
         "alpha": 0.35,
-        "width": 7,
+        "width": 11,
         "glow": 16
       }
     },
@@ -171,7 +171,7 @@
     "tuning": {
       "magazine": 0,
       "reload": 0,
-      "interval": 1,
+      "interval": 1.25,
       "windup": 0,
       "speed": 1200,
       "range": 1500,
@@ -182,15 +182,23 @@
     "reloadEnergy": 0,
     "infiniteAmmo": true,
     "heat": {
-      "perShot": 30,
+      "perShot": 50,
       "recovery": 7.5,
-      "overheatRecovery": 10
+      "overheatRecovery": 10,
+      "fullCharge": 90
     },
     "icon": "ui/weapon-icons/BeamRifle_1.png",
     "balanceStatus": "placeholder",
     "template": "beam_rifle_single",
-    "fireMode": "semi",
-    "pellets": 1
+    "fireMode": "charge",
+    "pellets": 1,
+    "continuousFirePose": false,
+    "readyDisplayIndex": 0,
+    "chargeSeconds": 2,
+    "chargeEffect": "Beam_Charge_1_Pink",
+    "chargeFullEffect": "Beam_Charge_4_Pink",
+    "presentationFamily": "beam",
+    "balanceTemplate": "charge-preserved"
   },
   "presentation": {
     "layers": [

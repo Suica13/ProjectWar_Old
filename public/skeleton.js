@@ -222,10 +222,10 @@ export function actorLocalPose(data, a, time) {
     a.slot === 1 &&
     !a.guarding &&
     a.lastShot &&
-    time - a.lastShot[1] >= 0 && time - a.lastShot[1] < 2.15
+    time - a.lastShot[1] >= 0 && time - a.lastShot[1] < (data.weapons[1]?.shotHold??2)+.15
   ) {
     const since = time - a.lastShot[1];
-    if (since < 2) {
+    if (since < (data.weapons[1]?.shotHold??2)) {
       action = "Common_Shoot_A2";
       actionElapsed =
         Math.min(1, since / 0.15) *
@@ -233,7 +233,7 @@ export function actorLocalPose(data, a, time) {
     } else {
       action = "ShootEnd";
       actionElapsed =
-        ((since - 2) / 0.15) * data.runtimeAnimations.ShootEnd.duration;
+        ((since - (data.weapons[1]?.shotHold??2)) / 0.15) * data.runtimeAnimations.ShootEnd.duration;
     }
   }
 
@@ -296,7 +296,7 @@ export function originalPose(data, a, time) {
   const restingPose = sample(locomotion, elapsed % locomotion.duration);
   let shotAge = null;
 
-  const shotHold = 2;
+  const shotHold = data.weapons[a.slot]?.shotHold??2;
   if (!a.preview && a.attack?.slot === 0) {
     const combo = data.weapons[0].combos[a.attack.comboIndex || 0];
     key = a.attack.skill ? data.skills[0].clip : combo.clip;
@@ -411,33 +411,21 @@ export function originalPose(data, a, time) {
       Math.max(0, (u - 0.22) / 0.78) * data.switchAnimation.duration,
     );
     const degrees =
-      (draw.RightArm?.dir || 0) * reach * reach * (3 - 2 * reach) * 0.7;
+      (draw.RightArm?.dir || 0) * reach * reach * (3 - 2 * reach) * 0.35;
     const weight = Math.sin(Math.PI * u) ** 2;
-    const radians = (degrees * Math.PI) / 180;
-    const arm = data.unit.skeleton.RightArm;
-    const px = arm.x + (pose.RightArm?.x || 0);
-    const py = arm.y + (pose.RightArm?.y || 0);
-    for (const name of ["RightArm", "RightWeapon", "RightShoulder"]) {
-      const base = data.unit.skeleton[name],
-        p = pose[name] || {};
-      const x = base.x + (p.x || 0) - px;
-      const y = base.y + (p.y || 0) - py;
-      pose[name] = {
-        ...p,
-        x:
-          px +
-          Math.cos(radians) * x +
-          Math.sin(radians) * y -
-          base.x -
-          2 * weight,
-        y:
-          py -
-          Math.sin(radians) * x +
-          Math.cos(radians) * y -
-          base.y -
-          3 * weight,
-        dir: (p.dir || 0) + degrees,
-      };
+    const weapon=data.weapons[a.slot];
+    const dual=(weapon.attack?.steps||[]).some(s=>s.requiredParts?.includes('leftArm')) || /Double/.test(weapon.id);
+    for(const side of dual?['Right','Left']:['Right']){
+      const sign=side==='Right'?1:-1,turn=degrees*sign;
+      const radians=turn*Math.PI/180,arm=data.unit.skeleton[side+'Arm'];
+      if(!arm)continue;
+      const px=arm.x+(pose[side+'Arm']?.x||0),py=arm.y+(pose[side+'Arm']?.y||0);
+      for(const name of [side+'Arm',side+'Weapon',side+'Shoulder']){
+        const base=data.unit.skeleton[name];if(!base)continue;
+        const p=pose[name]||{},x=base.x+(p.x||0)-px,y=base.y+(p.y||0)-py;
+        pose[name]={...p,x:px+Math.cos(radians)*x+Math.sin(radians)*y-base.x-sign*weight,
+          y:py-Math.sin(radians)*x+Math.cos(radians)*y-base.y-1.5*weight,dir:(p.dir||0)+turn};
+      }
     }
   }
   if (
@@ -543,7 +531,7 @@ export function visible(layer, a, data, time) {
   if(a.unitId==="MS_09"&&!onLand&&(layer.visibleWhen?.moving||layer.visibleWhen?.sustainedThrust))return false;
   const vars = {
     kit: a.transformed ? (data.unit.abilities?.find(s=>s.type==='transform')?.form.kitMap?.[a.kit]||data.unit.abilities?.find(s=>s.type==='transform')?.form.defaultKit||a.kit) : a.kit || "beam_spray",
-    heldAttacking:!!a.attack||!!a.charging||timeSinceShot(a,time)<2||displayedWeaponSlot(a,data,time)===a.secondarySlot&&time<(a.secondaryClipUntil||0),
+    heldAttacking:!!a.attack||!!a.charging||timeSinceShot(a,time)<(data.weapons[a.slot]?.shotHold??2)||displayedWeaponSlot(a,data,time)===a.secondarySlot&&time<(a.secondaryClipUntil||0),
     heldWeapon:
       data?.weapons[displayedWeaponSlot(a,data,time)]?.id,
     weaponDisplayIndex:weaponDisplayIndex(a,data,time),

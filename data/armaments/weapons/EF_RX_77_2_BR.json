@@ -192,7 +192,11 @@
     "icon": "ui/weapon-icons/BeamRifle_1.png",
     "template": "beam_rifle_charge",
     "fireMode": "charge",
-    "pellets": 1
+    "pellets": 1,
+    "continuousFirePose": false,
+    "readyDisplayIndex": 0,
+    "presentationFamily": "beam",
+    "balanceTemplate": "charge-preserved"
   },
   "presentation": {
     "layers": [

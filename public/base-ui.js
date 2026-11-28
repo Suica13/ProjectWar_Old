@@ -494,7 +494,7 @@ export class BaseUI {
       const own=this.unitFilters||{};
       const role=pick!==null?$("formationFilter").value:own.role,query=(pick!==null?$("formationSearch").value:own.query||"").trim().toLocaleLowerCase(),sort=pick!==null?$("formationSort").value:own.sort;
       entries=entries.filter(([serial,id])=>{const u=unitData(this.data,id).unit;return (pick!==null||((!own.faction||(u.tags||[]).includes(own.faction))&&(!own.era||(u.tags||[]).includes(own.era))))&&(!role||u.combatRole===role)&&(!query||`${u.name} ${id}`.toLocaleLowerCase().includes(query));});
-      entries.sort((a,b)=>{const x=unitData(this.data,a[1]).unit,y=unitData(this.data,b[1]).unit;return sort==="cost-up"?loadoutCost(this.data,a[1],a[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[a[1]])-loadoutCost(this.data,b[1],b[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[b[1]]):sort==="cost-down"?loadoutCost(this.data,b[1],b[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[b[1]])-loadoutCost(this.data,a[1],a[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[a[1]]):sort==="name"?x.name.localeCompare(y.name,"zh-CN"):a[0]-b[0];});
+      entries.sort((a,b)=>{const x=unitData(this.data,a[1]).unit,y=unitData(this.data,b[1]).unit;return Number(!!x.wip)-Number(!!y.wip)||(sort==="cost-up"?loadoutCost(this.data,a[1],a[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[a[1]])-loadoutCost(this.data,b[1],b[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[b[1]]):sort==="cost-down"?loadoutCost(this.data,b[1],b[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[b[1]])-loadoutCost(this.data,a[1],a[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[a[1]]):sort==="name"?x.name.localeCompare(y.name,"zh-CN"):a[0]-b[0]);});
     }
     for(const [serial,id] of entries){
       const u=unitData(this.data,id).unit,selected=id===this.profile.unit;
@@ -506,7 +506,7 @@ export class BaseUI {
       const pilot=this.profile.unitPilots?.[id];
       if(pilot?.portrait){const portrait=document.createElement("img");portrait.className="custom-card-pilot";portrait.alt=pilot.name||"Pilot";portrait.src=pilot.portrait.startsWith("data:")?pilot.portrait:assetUrl(pilot.portrait);frame.append(portrait);}
       const body=document.createElement("span");body.className="custom-card-body";
-      const code=document.createElement("small");code.className="custom-card-id";code.textContent=u.name;
+      const code=document.createElement("small");code.className="custom-card-id";code.textContent=u.name+(u.wip?" [WIP]":"");
       const heading=document.createElement("span");heading.className="custom-card-heading";
       const badge=document.createElement("canvas");badge.className="custom-card-role";badge.width=48;badge.height=48;
       badge.title={raid:'\u7a81\u51fb',general:'\u6cdb\u7528',support:'\u652f\u63f4',normal:'\u4e00\u822c'}[u.combatRole]||'';

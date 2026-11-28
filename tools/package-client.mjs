@@ -74,7 +74,7 @@ const productionImports={...imports};
 const ids=[releaseData.unit.id,...Object.keys(releaseData.roster)];
 const catalog=fs.readFileSync(path.join(publicDir,'catalog.js'),'utf8').replace(/export const UNIT_IDS = \[[\s\S]*?\];/,'export const UNIT_IDS = '+JSON.stringify(ids)+';');
 productionImports['projectwar/catalog.js']='data:text/javascript;base64,'+Buffer.from(catalog).toString('base64');
-productionImports['projectwar/unit-editor.js']='data:text/javascript;base64,'+Buffer.from('export function mountUnitEditor(){}').toString('base64');
+productionImports['projectwar/unit-editor.js']='data:text/javascript;base64,'+Buffer.from('export function mountUnitEditor(){};export const isDeveloperBuild=()=>false;').toString('base64');
 const production=html.replace(safeJson(pack),safeJson({...pack,data:releaseData})).replace(safeJson({imports}),safeJson({imports:productionImports}));
 fs.writeFileSync(path.join(dest, "client.html"), production);
 const editor={armory:readArmory(),nativeConfigurations:JSON.parse(fs.readFileSync(path.join(root,'data/armaments/native-configurations.json'),'utf8'))};editor.revision=createHash('sha256').update(JSON.stringify(editor.armory)).digest('hex');

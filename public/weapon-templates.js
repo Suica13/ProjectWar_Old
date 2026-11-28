@@ -1,3 +1,6 @@
+import {applyWeaponParameters} from './weapon-parameters.js';
+import {splashRadii} from './splash.js';
+import {initializeWeaponDefaults} from './weapon-import-defaults.js';
 import {applyWeaponFamilyDefaults} from './weapon-family-defaults.js';
 import {weaponTemplateName} from './weapon-template-catalog.js';
 // Preserve native weapon display switches per damaging animation stage.
@@ -13,6 +16,7 @@ export function meleeDisplayIndices(w){
 ﻿// Compile reusable behavior while keeping each weapon's art and balance editable.
 export function resolveWeaponTemplates(armory){
  for(const entry of Object.values(armory.weapons)){
+  initializeWeaponDefaults(entry,armory.templates?.importDefaults);
   const w=entry.weapon,template=armory.templates?.[w.template];
   w.continuousFirePose=!w.mortar&&(w.category==='missile'||entry.mountType==='fixed'&&w.category==='machine_gun');
   if(template?.type==='melee'){
@@ -23,16 +27,18 @@ export function resolveWeaponTemplates(armory){
   }
   if(w.type!=='melee'){let index=w.displayIndex??0;for(const step of w.attack?.steps||[]){if(step.weaponDisplayIndex!=null)index=step.weaponDisplayIndex;if(step.shots)break;}w.readyDisplayIndex=index;}
   if(w.type==='melee'&&w.combos){const indices=meleeDisplayIndices(w);for(const [i,c]of w.combos.entries())c.displayIndex=indices[i]??w.displayIndex??1;}
+  if(w.balanceTemplate)continue;
   if(w.projectile?.tether&&/HeatRod/.test(w.id))w.statusStun=2;
   if(/Flamethrower/.test(w.id)){w.statusBurn=w.nativePayload?.BurnedDamage||3;w.flame={duration:w.nativePayload?.ProjectileLife||4.5,pulses:w.nativePayload?.ProjectileAttackTimes||12,range:300,halfAngle:.32,effect:'Flamethrower_Fire_1'};w.fireMode='semi';w.icon='ui/weapon-icons/FlameThrower_1.png';w.tuning.interval=w.nativeTiming?.cooldown||9;w.burst={count:1,interval:.1,cooldown:w.tuning.interval};delete w.volley;w.muzzleEffects=[];delete w.projectile.trail;w.hitEffect='Burned_1';}
   if(w.mortar){
-   w.mortar.blastRadius=(w.nativePayload?.ProjectileBlastRange||w.nativePayload?.ProjectileExplosionRange||35)*2.6;
+   w.mortar.blastRadius=splashRadii(w).outer;
    let time=0;const schedule=[],animations=[];
    for(const step of w.attack?.steps||[]){time+=step.delay||0;if(step.animation)animations.push({time,clip:step.animation});for(let i=0;i<(step.shots||0);i++)schedule.push({time,barrel:step.muzzleIndex||0});}
    if(schedule.length)Object.assign(w.mortar,{schedule,animations,count:schedule.length,channel:Math.max(time,w.nativeTiming?.duration||0)});
   }
   if(w.category==='beam_gun'&&!/^EF_(BeamSprayGun|BeamGun)(?:_Lv\d+)?$/.test(w.id))w.category='beam_rifle';
   if(/^Common_Grenade_/.test(w.id)){
+   w.projectile.groundTarget=true;delete w.projectile.trail;delete w.volley;w.burst={count:1,interval:0,cooldown:w.tuning.interval};
    let release=0;for(const step of w.attack?.steps||[]){release+=step.delay||0;if(step.shots)break;}
    w.tuning.windup=release;w.secondaryWindup=release;w.throwRelease=release;
   }
@@ -72,5 +78,6 @@ export function resolveWeaponTemplates(armory){
  applyWeaponFamilyDefaults(armory);
  for(const entry of Object.values(armory.weapons))entry.weapon.template=weaponTemplateName(entry);
  for(const entry of Object.values(armory.weapons))for(const[path,value]of Object.entries(entry.weapon.editorOverrides||{})){const keys=path.split('.');if(keys.some(k=>['__proto__','prototype','constructor'].includes(k)))throw Error('Invalid override');let obj=entry.weapon;for(const k of keys.slice(0,-1))obj=obj[k]??={};obj[keys.at(-1)]=structuredClone(value);}
+ for(const entry of Object.values(armory.weapons))applyWeaponParameters(entry);
  return armory;
 }

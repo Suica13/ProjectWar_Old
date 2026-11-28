@@ -153,5 +153,6 @@
     "boostMoveSpeed": 1.85,
     "baseTurnSpeed": 1.75,
     "shieldSpeed": 1
-  }
+  },
+  "wip": true
 }
