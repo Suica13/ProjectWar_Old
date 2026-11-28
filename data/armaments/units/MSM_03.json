@@ -1,20 +1,14 @@
 {
   "unit": "MSM_03",
-  "allowedWeapons": [
-    "ZN_MSM_03_ChestBeam",
-    "ZN_MSM_03_ChestBeam_L",
-    "ZN_MSM_03_SMS",
-    "ZN_MSM_03_SMS_L"
-  ],
-  "handheldSlots": {
+  "allowedWeapons": [],
+  "handheldSlots": {},
+  "fixedSlots": {
+    "0": "Common_Cqb_Double_A",
     "1": "ZN_MSM_03_ChestBeam",
+    "2": "none@MSM_03",
     "3": "ZN_MSM_03_ChestBeam_L",
     "4": "ZN_MSM_03_SMS",
     "5": "ZN_MSM_03_SMS_L"
-  },
-  "fixedSlots": {
-    "0": "Common_Cqb_Double_A",
-    "2": "none@MSM_03"
   },
   "kitMelee": {},
   "kits": [
@@ -40,7 +34,7 @@
   "attributes": {
     "name": "战蟹",
     "stats": {
-      "hp": 20000,
+      "hp": 24000,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -98,5 +92,15 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MSM_03/MSM_03.ini",
+    "hp": 24000
+  },
+  "kitSecondarySlots": {
+    "standard": [
+      1,
+      4
+    ]
   }
 }

@@ -1,13 +1,13 @@
 {
   "unit": "MS_06J",
   "allowedWeapons": [
-    "ZN_HeatHawk_A@MS_06J",
+    "ZN_HeatHawk_A",
     "ZN_120mmMG@MS_06J",
     "ZN_270mmBazooka@MS_06J",
     "ZN_MagellaCannon"
   ],
   "handheldSlots": {
-    "0": "ZN_HeatHawk_A@MS_06J",
+    "0": "ZN_HeatHawk_A",
     "1": "ZN_120mmMG@MS_06J",
     "3": "ZN_270mmBazooka@MS_06J",
     "4": "ZN_MagellaCannon"
@@ -91,7 +91,7 @@
   "attributes": {
     "name": "扎古II J型",
     "stats": {
-      "hp": 20000,
+      "hp": 14500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -149,5 +149,20 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06J/MS_06J.ini",
+    "hp": 14500
+  },
+  "kitSecondarySlots": {
+    "machine_gun": [
+      2
+    ],
+    "bazooka": [
+      2
+    ],
+    "magella_cannon": [
+      2
+    ]
   }
 }

@@ -1,3 +1,4 @@
+import {BoostTrails} from './boost-trails.js';
 import {GroundParticles} from "./ground-particles.js";
 import {settings} from "./settings.js";
 import { unitData } from "./catalog.js";
@@ -14,6 +15,9 @@ export function effectFrame(e, age) {
 }
 export function eventEffects(data, event) {
   data = unitData(data, event);
+  if(event.type==='systemStart'){const spec=data.unit.abilities?.find(a=>a.id===event.ability);return spec&&spec.type!=='overdrive'?[spec.effect]:[];}
+  if(event.type==='transformToggle')return data.unit.abilities?.filter(a=>a.type==='transform').map(a=>a.effect)||[];
+  if(event.type==='flightToggle')return data.unit.abilities?.filter(a=>a.type==='flight').map(a=>a.effect)||[];
   if (event.type === "boostStart") return ["Boost_Start"];
   if (event.type === "fire") {
     const w = event.skill ? data.skills[0] : data.weapons[event.slot];
@@ -116,9 +120,10 @@ export function drawEffect(
     y + (Math.sin(angle) * forward + Math.cos(angle) * lateral) * scale,
   );
   ctx.rotate(angle + ((effect.rotation + 90) * Math.PI) / 180);
-  ctx.scale(size, size);
+  ctx.scale(effect.mirrorX ? -size : size, size);
   ctx.globalAlpha *= effect.alpha;
-  if (!crowded && /Cqb_(Fire|Hit)|Beam_Fire|MG_Fire|BZ_Fire/.test(id)) {
+  if(effect.hueRotate)ctx.filter = `hue-rotate(${effect.hueRotate}deg)`;
+  if (/Cqb_(Fire|Hit)|Beam_Fire|MG_Fire|BZ_Fire/.test(id)) {
     ctx.shadowColor = /Pink/.test(id) ? "#ff83cf66" : /Yellow/.test(id) ? "#ffe57966" : /Cqb_Hit/.test(id) ? "#fff1b740" : "#ffd38a66";
     const blur = /Cqb_Hit/.test(id) ? 4 : 6;
     if (typeof document !== "undefined" && ctx.getTransform) {
@@ -132,6 +137,11 @@ export function drawEffect(
     }
     ctx.shadowBlur = blur;
     ctx.globalCompositeOperation = "source-over";
+  }
+  if(effect.crossFade){
+    const next=frame>=effect.endFrame?effect.startFrame:frame+1,t=(age*effect.fps)%1,alpha=ctx.globalAlpha;
+    ctx.imageSmoothingEnabled=true;ctx.globalAlpha=alpha*(1-t);ctx.drawImage(image,frame*width,0,width,height,-width/2,-height/2,width,height);
+    ctx.globalAlpha=alpha*t;ctx.drawImage(image,next*width,0,width,height,-width/2,-height/2,width,height);ctx.restore();return true;
   }
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(
@@ -149,7 +159,10 @@ export function drawEffect(
   return true;
 }
 export function drawProjectile(ctx, data, images, p, elapsed = 0, crowded = false) {
+  if(p.artillery&&(p.flightRemaining||0)>.75)return;
   data = unitData(data, p);
+  if(data.weapons[p.slot].projectile?.tether)return; // Attached tip is rendered with its extending/retracting cable.
+  if(p.flame){const spec=data.weapons[p.slot].flame,e=data.effects[spec.effect];drawEffect(ctx,data,images,spec.effect,p.x,p.y-(p.elevation||0),Math.max(0,spec.duration-p.life+elapsed)%effectDuration(e),p.angle);return;}
   const config = data.weapons[p.slot].projectile,
     img = images[config.texture.replace("../../", "")];
   const distance =
@@ -158,10 +171,10 @@ export function drawProjectile(ctx, data, images, p, elapsed = 0, crowded = fals
   ctx.save();
   ctx.translate(
     p.x + Math.cos(p.angle) * distance,
-    p.y + Math.sin(p.angle) * distance,
+    p.y + Math.sin(p.angle) * distance-(p.artillery?Math.max(0,p.flightRemaining||0)*700:p.elevation||0),
   );
   ctx.rotate(p.angle + Math.PI / 2 + ((config.rotation || 0) * Math.PI) / 180);
-  if (!crowded && config.trail?.kind === "beam") {
+  if (config.trail?.kind === "beam") {
     ctx.shadowColor = config.trail.color + "66";
     ctx.shadowBlur = config.trail.glow * 0.4;
     ctx.globalCompositeOperation = "source-over";
@@ -170,7 +183,7 @@ export function drawProjectile(ctx, data, images, p, elapsed = 0, crowded = fals
     ctx.strokeStyle = "#ffe8aa";
     ctx.lineWidth = 4;
     ctx.shadowColor = "#ffbb55";
-    ctx.shadowBlur = crowded ? 0 : 3;
+    ctx.shadowBlur = 3;
     ctx.beginPath();
     ctx.moveTo(0, 0);
     ctx.lineTo(0, Math.min(65, p.speed * 0.035));
@@ -192,7 +205,7 @@ export class CombatEffects {
     this.seen = new Map();
     this.drawn = 0;
     this.smoke = new OverheatSmoke();
-    this.particles = new GroundParticles();
+    this.particles = new GroundParticles();this.boostTrails=new BoostTrails();
   }
   ingest(events, time, listener, enabled) {
     for (const e of events)
@@ -233,6 +246,10 @@ export class CombatEffects {
           this.audio.play(this.data.audio[e.type], e, listener);
         if (enabled && time - e.t < 0.2 && ["chargeStart","chargeReady","missileLockReady"].includes(e.type) && (e.type!=="missileLockReady"||e.actor===listener?.id))
           this.audio.play(this.data.audio[e.type],e,listener);
+        if(enabled&&time-e.t<.5&&['systemStart','flightToggle','transformToggle'].includes(e.type)){
+          const spec=unitData(this.data,e).unit.abilities?.find(a=>e.type==='systemStart'?a.id===e.ability:a.type===(e.type==='transformToggle'?'transform':'flight'));
+          this.audio.play(spec?.sound,e,listener);
+        }
         if (enabled && time - e.t < 0.2 && e.type === "landing")
           this.audio.play(this.data.audio.landing, e, listener);
         if (enabled && time - e.t < 0.2 && e.type === "boostStart")
@@ -244,12 +261,21 @@ export class CombatEffects {
     for (const [id, e] of this.events)
       if (time - e.t > 5) this.events.delete(id);
   }
-  clearMotion(){this.particles.clear();}
+  clearMotion(){this.particles.clear();this.boostTrails.clear();}
   updateMotion(actors,time,visible=()=>true){this.particles.update(actors,time,settings.particles,visible);}
   drawGround(ctx,actors,time,visible=()=>true){
-    this.updateMotion(actors,time,visible);this.particles.draw(ctx,time);
+    this.updateMotion(actors,time,visible);this.particles.draw(ctx,time);this.boostTrails.update(this.data,actors,time,settings.particles,visible);this.boostTrails.draw(ctx,time);
+    for(const a of actors)if(a.hp>0&&visible(a)){
+      if(a.systemId&&unitData(this.data,a).unit.abilities?.find(s=>s.id===a.systemId)?.type==='overdrive'){
+        const e=this.data.effects.System_Red_Bot;drawEffect(ctx,this.data,this.images,'System_Red_Bot',a.x,a.y-(a.elevation||0),(time-a.systemStartedAt)%e.duration,a.angle);
+      }
+      if(a.flying){const e=this.data.effects.Flight_Hover;drawEffect(ctx,this.data,this.images,'Flight_Hover',a.x,a.y,time%e.duration,a.angle);}
+    }
   }
   draw(ctx, actors, time, listener, enabled, visible = () => true, crowded = false) {
+    for(const a of actors)if(a.hp>0&&a.systemId&&visible(a)&&unitData(this.data,a).unit.abilities?.find(s=>s.id===a.systemId)?.type==='overdrive'){
+      const e=this.data.effects.System_Red_Top;drawEffect(ctx,this.data,this.images,'System_Red_Top',a.x,a.y-(a.elevation||0),(time-a.systemStartedAt)%e.duration,a.angle);
+    }
     this.smoke.update(this.data,actors.filter(visible),time);
     this.smoke.draw(ctx,time);
     this.drawn = 0;
@@ -270,7 +296,18 @@ export class CombatEffects {
       const delay = e.type === "destroy" && !e.immediate ? this.data.presentation.deathDelay : 0,
         age = time - e.t - delay;
       if (age < 0) continue;
-      if(!ids.some(id=>this.data.effects[id]&&age<effectDuration(this.data.effects[id]))){this.events.delete(e.id);continue;}
+      const tetherWeapon=e.type==='fire'?unitData(this.data,e).weapons[e.slot]:null;
+      const tether=tetherWeapon?.projectile?.tether,owner=byId.get(e.actor);
+      const extension=tether?tetherWeapon.tuning.range/tetherWeapon.tuning.speed:0;
+      const tetherActive=tether&&owner?.hp>0&&age<extension+tether.hold+tether.retract;
+      if(tetherActive&&visible(owner)){
+        const start=muzzlePosition(this.data,owner,e.slot,owner.renderTime??time);start.y-=owner.elevation||0;
+        const reach=tetherWeapon.tuning.range*Math.min(1,age/extension)*Math.min(1,(extension+tether.hold+tether.retract-age)/tether.retract);
+        const x=e.x+Math.cos(e.angle)*reach,y=e.y-(e.elevation||0)+Math.sin(e.angle)*reach;
+        ctx.save();ctx.strokeStyle=tether.color;ctx.lineWidth=tether.width*TUNING.scale;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(start.x,start.y);ctx.lineTo(x,y);ctx.stroke();
+        const tip=this.images[tetherWeapon.projectile.texture.replace('../../','')];if(tip){ctx.translate(x,y);ctx.rotate(e.angle+Math.PI/2);ctx.scale(TUNING.scale*(tetherWeapon.projectile.scale||1),TUNING.scale*(tetherWeapon.projectile.scale||1));ctx.drawImage(tip,-tip.width/2,-tip.height/2);}ctx.restore();
+      }
+      if(!tetherActive&&!ids.some(id=>this.data.effects[id]&&age<effectDuration(this.data.effects[id]))){this.events.delete(e.id);continue;}
       if (!e.soundPlayed) {
         e.soundPlayed = true;
         if (enabled && age < 0.2) {
@@ -287,7 +324,7 @@ export class CombatEffects {
       }
       const actor = byId.get(e.actor);
       if (!visible(e) && !(actor && visible(actor))) continue;
-      let expired = true;
+      let expired = !tetherActive;
       for (const id of ids) {
         const effect = this.data.effects[id];
         if (!effect || age >= effectDuration(effect)) continue;
@@ -301,7 +338,7 @@ export class CombatEffects {
           angle = actor.angle;
         }
         if (e.type === "fire" && e.slot > 0 && actor?.hp > 0) {
-          if (e.slot !== 2 && actor.slot !== e.slot) continue;
+          if (!e.secondary && e.slot !== 2 && actor.slot !== e.slot) continue;
           point = fireMuzzle(actor,e);
           angle = actor.angle;
         }
@@ -331,6 +368,9 @@ export class CombatEffects {
         const age=full?Math.max(0,time-(a.chargeFullAt??time))%effectDuration(this.data.effects[effect]):Math.min(2.999,(a.chargeElapsed||0)/weapon.chargeSeconds*3);
         drawEffect(ctx,this.data,this.images,effect,point.x,point.y-(a.elevation||0),age,a.angle);
       }
+      const overboost=a.systemId&&model.unit.abilities?.find(s=>s.id===a.systemId)?.type==='overboost';
+      if(a.hp>0&&(a.burnUntil>time||overboost))drawEffect(ctx,this.data,this.images,'Burned_1',a.x,a.y-(a.elevation||0),time%effectDuration(this.data.effects.Burned_1));
+      if(a.hp>0&&a.stun==='stun')drawEffect(ctx,this.data,this.images,'Stun_1',a.x,a.y-(a.elevation||0),time%effectDuration(this.data.effects.Stun_1));
       const low = this.data.presentation.lowHp;
       const deadAge = time - a.clipStart;
       const effect =

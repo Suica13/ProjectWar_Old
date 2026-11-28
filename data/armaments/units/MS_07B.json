@@ -1,15 +1,15 @@
 {
   "unit": "MS_07B",
   "allowedWeapons": [
-    "ZN_MS_07B_HeatRod",
-    "ZN_MS_07B_HandMG"
+    "ZN_HeatSword_A"
   ],
   "handheldSlots": {
-    "0": "ZN_MS_07B_HeatRod",
-    "1": "ZN_MS_07B_HandMG"
+    "0": "ZN_HeatSword_A"
   },
   "fixedSlots": {
-    "2": "none@MS_07B"
+    "1": "ZN_MS_07B_HandMG",
+    "2": "none@MS_07B",
+    "3": "ZN_MS_07B_HeatRod"
   },
   "kitMelee": {},
   "kits": [
@@ -25,7 +25,8 @@
   "kitMainSlots": {
     "standard": [
       0,
-      1
+      1,
+      3
     ]
   },
   "actions": [
@@ -34,7 +35,7 @@
   "attributes": {
     "name": "老虎 B型",
     "stats": {
-      "hp": 20000,
+      "hp": 16500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -92,5 +93,14 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_07B/MS_07B.ini",
+    "hp": 16500
+  },
+  "kitSecondarySlots": {
+    "standard": [
+      1
+    ]
   }
 }

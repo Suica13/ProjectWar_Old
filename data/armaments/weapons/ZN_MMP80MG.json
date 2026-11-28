@@ -1,6 +1,6 @@
 {
   "id": "ZN_MMP80MG",
-  "name": "MMP-80机枪",
+  "name": "MMP-80机枪_[A动画] Lv2",
   "sourceUnit": "MS_14A",
   "weapon": {
     "id": "ZN_MMP80MG",
@@ -12,9 +12,9 @@
     "sourceName": "ZN_MMP80MG",
     "slot": "primary",
     "clip": "Common_Shoot_A",
-    "damagePerShot": 937.5,
+    "damagePerShot": 750,
     "damageComponents": {
-      "shell": 937.5
+      "shell": 750
     },
     "hitsPerShot": 1,
     "attack": {
@@ -271,7 +271,9 @@
     "energyCost": 0,
     "reloadEnergy": 60,
     "infiniteAmmo": false,
-    "icon": "ui/weapon-icons/MachineGun_1.png"
+    "icon": "ui/weapon-icons/MachineGun_1.png",
+    "template": "machine_gun_auto",
+    "fireMode": "auto"
   },
   "presentation": {
     "layers": [
@@ -309,7 +311,8 @@
         },
         "visibleWhen": {
           "kit": "machine_gun",
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "ZN_MMP80MG"
         },
         "requiredParts": [
           "rightArm"
@@ -767,5 +770,11 @@
       "ZN_MMP80MG.png": "weapons/ZN_MMP80MG/ZN_MMP80MG.png"
     }
   },
-  "mountType": "handheld"
+  "mountType": "handheld",
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_MMP80MG_Lv2.gw",
+    "damageComponents": {
+      "shell": 750
+    }
+  }
 }

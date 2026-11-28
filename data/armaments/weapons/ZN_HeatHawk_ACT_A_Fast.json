@@ -1,11 +1,11 @@
 {
   "id": "ZN_HeatHawk_ACT_A_Fast",
-  "name": "热能斧",
+  "name": "热能斧_ACT_AFast Lv1",
   "sourceUnit": "MS_11",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_HeatHawk_ACT_A_Fast",
-    "name": "热能斧",
+    "name": "热能斧_ACT_AFast Lv1",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -13,9 +13,10 @@
     "sourceName": "ZN_HeatHawk_ACT_A_Fast",
     "slot": "secondary",
     "clip": "Common_Melee_A_Fast",
-    "damagePerShot": 5000,
+    "damagePerShot": 4500,
     "damageComponents": {
-      "melee": 5000
+      "melee": 2250,
+      "meleeShell": 2250
     },
     "hitsPerShot": 1,
     "attack": {
@@ -66,7 +67,7 @@
     "nativePayload": {
       "CqbDamage": 2250,
       "CqbShellDamage": 2250,
-      "DpDamage": 300,
+      "DpDamage": 750,
       "PartBreakModifier": 1.25,
       "CockpitBreakModifier": 0.75,
       "PilotDamageModifier": 1,
@@ -134,13 +135,7 @@
     },
     "localization": {
       "zh": {
-        "name": "光束军刀"
-      },
-      "ja": {
-        "name": "ビーム・サーベル"
-      },
-      "en": {
-        "name": "Beam Saber"
+        "name": "热能斧_ACT_AFast Lv1"
       }
     },
     "requiredParts": [
@@ -161,41 +156,6 @@
       "damagePerShot": 5000,
       "en": 0
     },
-    "combos": [
-      {
-        "playOnFullBodyLayer": 0,
-        "animationDuration": 1.36,
-        "attackSoundVolume": 0.15,
-        "effectStart": 0,
-        "effectPlaybackSpeed": 1,
-        "effectSkipSound": 0,
-        "hitEffectSkipSound": 0,
-        "hitFeedbackStrength": 1,
-        "hitboxStartFrame": 7,
-        "hitboxEndFrame": 23,
-        "comboAcceptStart": 0.5,
-        "comboHoldTime": 0.5,
-        "beamDamage": 0,
-        "shellDamage": 0,
-        "cqbDamage": 5000,
-        "dpDamage": 300,
-        "partBreakMultiplierPercent": 100,
-        "maxTargets": 2,
-        "damageFalloffRate": 1,
-        "additionalMovementStart": 0,
-        "additionalMovementEnd": 0.25,
-        "additionalMovementDirection": 0,
-        "additionalMovementBaseDistance": 2,
-        "additionalMovementMaxDistance": 4,
-        "additionalMovementSpeedFactor": 0.15,
-        "playBoostStartEffect": 0,
-        "hitStart": 0.24,
-        "hitEnd": 0.43999999999999995,
-        "clip": "Common_Melee_A_Fast",
-        "playbackRate": 1.25,
-        "sourceWindup": 0.6
-      }
-    ],
     "tuning": {
       "magazine": 0,
       "reload": 0,
@@ -210,7 +170,13 @@
     "reloadEnergy": 0,
     "infiniteAmmo": true,
     "icon": "ui/weapon-icons/Cqb_1.png",
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "melee_A_Fast",
+    "meleeEffects": [
+      [
+        "Cqb_Fire_1_Yellow_R"
+      ]
+    ]
   },
   "presentation": {
     "layers": [
@@ -227,15 +193,32 @@
           "y": 19
         },
         "visibleWhen": {
-          "kit": [
-            "kit_0",
-            "kit_1"
-          ],
-          "weaponDisplayIndex": 1
+          "weaponDisplayIndex": 1,
+          "heldWeapon": "ZN_HeatHawk_ACT_A_Fast"
         },
         "requiredParts": [
           "rightArm"
         ]
+      },
+      {
+        "name": "ZN_HeatHawk_ACT_A_Fast_Step2",
+        "texture": "ZN_HeatHawk_ACT.png",
+        "bone": "RightArm",
+        "order": 5.5,
+        "scale": 0.85,
+        "scaleX": 1,
+        "rotation": 25,
+        "offset": {
+          "x": 11,
+          "y": 18
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "visibleWhen": {
+          "weaponDisplayIndex": 11,
+          "heldWeapon": "ZN_HeatHawk_ACT_A_Fast"
+        }
       }
     ],
     "animations": {
@@ -1208,5 +1191,18 @@
     "textures": {
       "ZN_HeatHawk_ACT.png": "weapons/ZN_HeatHawk_ACT_A_Fast/ZN_HeatHawk_ACT.png"
     }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Cqb/ZN_HeatHawk_ACT_A_Fast.gw",
+    "damageComponents": {
+      "melee": 2250,
+      "meleeShell": 2250
+    }
+  },
+  "sharedMelee": true,
+  "meleeVariant": {
+    "combo": "AFast",
+    "level": 1,
+    "color": null
   }
 }

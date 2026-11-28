@@ -18,6 +18,7 @@ test("beam rifle actual shot spacing is 0.75 seconds and beam cooling is halved"
   w.input(a.id, { slot: 1, fire: true });
   const shots = [];
   for (let i = 0; i < 160; i++) {
+    w.input(a.id,{slot:1,fire:i%46===0});
     w.step(1 / 60);
     if (
       a.lastShot[a.primarySlot] > 0 &&

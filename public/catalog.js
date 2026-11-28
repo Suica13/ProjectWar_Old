@@ -65,6 +65,7 @@ export const UNIT_IDS = [
   "MS_14A",
   "RX_77_2"
 ];
+export function clearUnitCache(root){cache.delete(root);}
 export function unitData(root, actor) {
   const id=typeof actor==="string"?actor:actor?.unitId;
   let base=root;
@@ -73,10 +74,10 @@ export function unitData(root, actor) {
     if(!map.has(id))map.set(id,{...root,...root.roster[id]});base=map.get(id);
   }
   const kit=typeof actor==="object"?actor?.kit:null;
-  if(!kit||!base.kitMelee?.[kit])return base;
+  if(!kit||!base.kitMelee?.[kit]&&!base.kitActions?.[kit])return transformedData(base,actor);
   if(!cache.has(base))cache.set(base,new Map());const map=cache.get(base),key=`kit:${kit}`;
-  if(!map.has(key))map.set(key,{...base,weapons:[base.kitMelee[kit],...base.weapons.slice(1)]});
-  return map.get(key);
+  if(!map.has(key))map.set(key,{...base,weapons:[base.kitMelee?.[kit]||base.weapons[0],...base.weapons.slice(1)],skills:base.kitActions?.[kit]??base.skills});
+  return transformedData(map.get(key),actor);
 }
 export function loadoutCost(root,actor,kit){
   const model=unitData(root,actor),chosen=kit??actor?.kit??model.unit.weaponKits[0]?.id;
@@ -88,12 +89,12 @@ export function kitSlot(data, kit) {
   return data.kitSlots?.[kit] ?? 1;
 }
 export function normalizeLoadout(root, value = {}) {
-  const id = UNIT_IDS.includes(value.unit) ? value.unit : "RGM_79";
+  const id = UNIT_IDS.includes(value.unit) ? value.unit : UNIT_IDS[0];
   const data = unitData(root, id);
   const kit = Object.hasOwn(data.kitSlots, value.kit)
     ? value.kit
     : data.unit.weaponKits[0].id;
-  return { unit: id, kit, main: 1, secondary: !data.weapons[2].disabled };
+  return { unit: id, kit, main: 1, secondary: secondarySlots(data,kit).length>0 };
 }
 
 export function normalizeInventory(value) {
@@ -135,4 +136,25 @@ export function inventoryNumber(root,profile,id,occurrence=0){const list=ordered
 export function weaponEnergyBlocked(actor,weapon,slot){
   if(weapon.energyMode==="magazine")return (actor.ammo?.[slot]??0)<=0 && !(actor.reload>0&&actor.reloadSlot===slot) && actor.en<(weapon.reloadEnergy||0);
   return actor.en<(weapon.energyCost||0);
+}
+
+export function secondarySlots(data,kit){return data.kitSecondarySlots?.[kit]??(data.weapons[2]?.disabled?[]:[2]);}
+
+function transformedData(base,actor){
+ if(!actor?.transformed)return base;
+ const ability=base.unit.abilities?.find(s=>s.type==='transform');if(!ability?.form)return base;
+ if(!cache.has(base))cache.set(base,new Map());const map=cache.get(base);const cacheKey='transformed:'+actor.kit;if(map.has(cacheKey))return map.get(cacheKey);
+ const form=ability.form,mobility={...base.unit.mobility};
+ for(const key of ['moveSpeed','walkSpeed'])if(mobility[key]!=null)mobility[key]*=form.speedMultiplier;
+ for(const key of ['boostSpeed','boostStartForceSpeed'])if(mobility[key]!=null)mobility[key]*=form.boostMultiplier;
+ for(const key of ['moveRotateSpeed','boostRotateSpeed'])if(mobility[key]!=null)mobility[key]*=form.turnMultiplier;
+ const formKit=form.kitMap?.[actor.kit]||form.defaultKit;
+ const allowed=form.kitWeapons?.[formKit]||form.weaponIds;
+ const weapons=base.weapons.map(w=>allowed.includes(w.id)&&(!form.weaponOverrides||form.weaponOverrides[w.id])?{...w,...form.weaponOverrides?.[w.id],disabled:false}:{...w,disabled:true});
+ const primary=Object.fromEntries(Object.entries(base.kitMainSlots||{}).map(([kit,slots])=>[kit,slots.filter(s=>!weapons[s].disabled)]));
+ for(const kit of Object.keys(primary))if(!primary[kit].length)primary[kit]=[0];
+ const secondary=Object.fromEntries(Object.keys(base.kitSlots).map(kit=>[kit,weapons.flatMap((w,s)=>s>0&&!w.disabled&&!primary[kit].includes(s)?[s]:[])]));
+ const result={...base,unit:{...base.unit,mobility,skeleton:form.skeleton,layers:form.layers,materials:{...base.unit.materials,textures:{...base.unit.materials.textures,...form.textures}}},animations:{...base.animations,...form.animations},weapons,
+ kitMainSlots:primary,kitSecondarySlots:secondary,kitSlots:Object.fromEntries(Object.keys(primary).map(kit=>[kit,primary[kit].find(s=>s>0)??0]))};
+ map.set(cacheKey,result);return result;
 }

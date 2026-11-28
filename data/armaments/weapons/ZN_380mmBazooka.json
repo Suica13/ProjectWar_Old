@@ -1,6 +1,6 @@
 {
   "id": "ZN_380mmBazooka",
-  "name": "380mm火箭筒",
+  "name": "380mm火箭筒_[A动画] Lv1",
   "sourceUnit": "MS_09",
   "weapon": {
     "id": "ZN_380mmBazooka",
@@ -184,7 +184,8 @@
     "energyCost": 0,
     "reloadEnergy": 165,
     "infiniteAmmo": false,
-    "icon": "ui/weapon-icons/Bazooka_1.png"
+    "icon": "ui/weapon-icons/Bazooka_1.png",
+    "template": "bazooka_single"
   },
   "presentation": {
     "layers": [
@@ -659,5 +660,11 @@
       "ZN_380mmBazooka.png": "weapons/ZN_380mmBazooka/ZN_380mmBazooka.png"
     }
   },
-  "mountType": "handheld"
+  "mountType": "handheld",
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_360mmBazooka.gw",
+    "damageComponents": {
+      "shell": 9000
+    }
+  }
 }

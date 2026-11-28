@@ -9120,12 +9120,7 @@
       "curves": {}
     }
   },
-  "originalSlots": {
-    "1": "ZN_MSM_03_ChestBeam",
-    "3": "ZN_MSM_03_ChestBeam_L",
-    "4": "ZN_MSM_03_SMS",
-    "5": "ZN_MSM_03_SMS_L"
-  },
+  "originalSlots": {},
   "originalKitMelee": {},
   "originalKitSlots": {
     "standard": 1

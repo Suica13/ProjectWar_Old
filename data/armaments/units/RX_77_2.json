@@ -10,7 +10,8 @@
     "0": "Common_Cqb_BF_B",
     "2": "Common_DoubleVulcan_MS@RX_77_2",
     "3": "Common_DoubleCannon",
-    "4": "EF_RX_77_2_MS"
+    "4": "EF_RX_77_2_MS",
+    "5": "Common_MortarDouble@RX_77_2__native"
   },
   "kitMelee": {},
   "kits": [
@@ -69,7 +70,7 @@
   "attributes": {
     "name": "钢加农",
     "stats": {
-      "hp": 44000,
+      "hp": 35000,
       "en": 750,
       "cost": 500,
       "adaptability": {
@@ -127,5 +128,20 @@
     },
     "boostCapacity": 115,
     "combatRole": "support"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_77_2/RX_77_2.ini",
+    "hp": 35000
+  },
+  "kitSecondarySlots": {
+    "kit_2": [
+      5,
+      3,
+      2
+    ],
+    "kit_4": [
+      4,
+      2
+    ]
   }
 }

@@ -2,7 +2,7 @@
   "id": "ZN_MSM_04_MS",
   "name": "导弹发射器",
   "sourceUnit": "MSM_04",
-  "mountType": "handheld",
+  "mountType": "fixed",
   "weapon": {
     "id": "ZN_MSM_04_MS",
     "name": "导弹发射器",
@@ -13,9 +13,9 @@
     "sourceName": "ZN_MSM_04_MS",
     "slot": "primary",
     "clip": "Common_StandShoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 1250,
     "damageComponents": {
-      "shell": 1500
+      "shell": 1250
     },
     "hitsPerShot": 1,
     "attack": {
@@ -194,17 +194,31 @@
       "leftArm"
     ],
     "tuning": {
-      "magazine": 3,
+      "magazine": 9,
       "reload": 2,
       "interval": 1,
       "windup": 0,
       "speed": 1200,
       "range": 1500,
-      "switchTime": 0.5
+      "switchTime": 0.1
     },
     "volley": {
       "count": 3,
-      "interval": 0.12
+      "interval": 0.14999999999999997,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        },
+        {
+          "time": 0.14999999999999997,
+          "barrel": 0
+        },
+        {
+          "time": 0.3,
+          "barrel": 0
+        }
+      ]
     },
     "energyMode": "magazine",
     "energyCost": 0,
@@ -212,7 +226,28 @@
     "infiniteAmmo": false,
     "lockSeconds": 2,
     "icon": "ui/weapon-icons/Missile_1.png",
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "missile_mounted",
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0.14999999999999997,
+        "barrel": 0
+      },
+      {
+        "time": 0.3,
+        "barrel": 0
+      }
+    ],
+    "burst": {
+      "count": 3,
+      "interval": 0.15,
+      "cooldown": 1
+    },
+    "switchAnimation": false
   },
   "presentation": {
     "layers": [],
@@ -540,5 +575,14 @@
       }
     },
     "textures": {}
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_MSM_04_MS.gw",
+    "damageComponents": {
+      "shell": 1250
+    }
+  },
+  "compatibleUnits": [
+    "MSM_04"
+  ]
 }

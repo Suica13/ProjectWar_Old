@@ -263,54 +263,6 @@
       ]
     },
     {
-      "name": "ZN_HeatSword_AF",
-      "texture": "ZN_HeatSword.png",
-      "bone": "RightArm",
-      "order": 5.5,
-      "scale": 1,
-      "scaleX": -1,
-      "rotation": -25,
-      "offset": {
-        "x": 1,
-        "y": 24.5
-      },
-      "requiredParts": [
-        "rightArm"
-      ],
-      "visibleWhen": {
-        "kit": [
-          "kit_0",
-          "kit_1",
-          "kit_2"
-        ],
-        "weaponDisplayIndex": 1
-      }
-    },
-    {
-      "name": "ZN_HeatSword_AF_Step2",
-      "texture": "ZN_HeatSword.png",
-      "bone": "RightArm",
-      "order": 5.5,
-      "scale": 1,
-      "scaleX": 1,
-      "rotation": 15,
-      "offset": {
-        "x": 4,
-        "y": 24.5
-      },
-      "requiredParts": [
-        "rightArm"
-      ],
-      "visibleWhen": {
-        "kit": [
-          "kit_0",
-          "kit_1",
-          "kit_2"
-        ],
-        "weaponDisplayIndex": 11
-      }
-    },
-    {
       "name": "ZN_HeatSword_BF",
       "texture": "ZN_HeatSword.png",
       "bone": "RightArm",
@@ -12111,7 +12063,7 @@
     }
   },
   "originalSlots": {
-    "0": "ZN_HeatSword_AF_A",
+    "0": "ZN_HeatSword_AF",
     "1": "ZN_Shotgun",
     "3": "ZN_MMP80MG@MS_08TX",
     "4": "ZN_360mmBazooka@MS_08TX"

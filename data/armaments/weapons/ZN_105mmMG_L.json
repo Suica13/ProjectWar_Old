@@ -2,7 +2,7 @@
   "id": "ZN_105mmMG_L",
   "name": "105mm机枪",
   "sourceUnit": "YMT_05",
-  "mountType": "handheld",
+  "mountType": "fixed",
   "weapon": {
     "id": "ZN_105mmMG_L",
     "name": "105mm机枪",
@@ -13,9 +13,9 @@
     "sourceName": "ZN_105mmMG_L",
     "slot": "primary",
     "clip": "Common_StandShoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 425,
     "damageComponents": {
-      "shell": 1500
+      "shell": 425
     },
     "hitsPerShot": 1,
     "attack": {
@@ -276,7 +276,9 @@
     "icon": "ui/weapon-icons/Ciws_1.png",
     "switchAnimation": false,
     "displayIndex": 0,
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "machine_gun_auto",
+    "fireMode": "auto"
   },
   "presentation": {
     "layers": [
@@ -628,5 +630,14 @@
     "textures": {
       "ZN_105mmMG.png": "weapons/ZN_105mmMG_L/ZN_105mmMG.png"
     }
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_105mmMG_L.gw",
+    "damageComponents": {
+      "shell": 425
+    }
+  },
+  "compatibleUnits": [
+    "YMT_05"
+  ]
 }

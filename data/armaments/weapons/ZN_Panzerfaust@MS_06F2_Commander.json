@@ -1,6 +1,6 @@
 {
   "id": "ZN_Panzerfaust@MS_06F2_Commander",
-  "name": "铁拳火箭弹",
+  "name": "铁拳火箭弹_[A动画] Lv1",
   "sourceUnit": "MS_06F2_Commander",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,10 @@
     "sourceName": "ZN_Panzerfaust",
     "slot": "primary",
     "clip": "Common_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 6500,
     "damageComponents": {
-      "shell": 1500
+      "shell": 4500,
+      "shellAP": 2000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -187,7 +188,8 @@
     "reloadEnergy": 30,
     "infiniteAmmo": false,
     "icon": "ui/weapon-icons/Bazooka_1.png",
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "bazooka_single"
   },
   "presentation": {
     "layers": [
@@ -226,7 +228,8 @@
           "kit": [
             "kit_2"
           ],
-          "weaponDisplayIndex": 3
+          "weaponDisplayIndex": 3,
+          "heldWeapon": "ZN_Panzerfaust"
         },
         "requiredParts": [
           "rightArm"
@@ -702,6 +705,13 @@
     },
     "textures": {
       "ZN_Panzerfaust.png": "weapons/ZN_Panzerfaust@MS_06F2_Commander/ZN_Panzerfaust.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_Panzerfaust.gw",
+    "damageComponents": {
+      "shell": 4500,
+      "shellAP": 2000
     }
   }
 }

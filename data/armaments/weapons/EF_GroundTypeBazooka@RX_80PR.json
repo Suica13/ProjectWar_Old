@@ -1,6 +1,6 @@
 {
   "id": "EF_GroundTypeBazooka@RX_80PR",
-  "name": "陆战型火箭筒",
+  "name": "陆战型火箭筒_[A动画] Lv2",
   "sourceUnit": "RX_80PR",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,9 @@
     "sourceName": "EF_GroundTypeBazooka",
     "slot": "primary",
     "clip": "Common_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 9000,
     "damageComponents": {
-      "shell": 1500
+      "shell": 9000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -184,7 +184,8 @@
     "reloadEnergy": 30,
     "infiniteAmmo": false,
     "icon": "ui/weapon-icons/Bazooka_1.png",
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "bazooka_single"
   },
   "presentation": {
     "layers": [
@@ -227,7 +228,8 @@
           "kit": [
             "kit_2"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "EF_GroundTypeBazooka"
         },
         "requiredParts": [
           "rightArm"
@@ -703,6 +705,12 @@
     },
     "textures": {
       "EF_GroundTypeBazooka.png": "weapons/EF_GroundTypeBazooka@RX_80PR/EF_GroundTypeBazooka.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeBazooka.gw",
+    "damageComponents": {
+      "shell": 9000
     }
   }
 }

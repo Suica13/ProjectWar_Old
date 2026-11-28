@@ -67,7 +67,7 @@
   "attributes": {
     "name": "扎古加农",
     "stats": {
-      "hp": 20000,
+      "hp": 14500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -125,5 +125,17 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06K/MS_06K.ini",
+    "hp": 14500
+  },
+  "kitSecondarySlots": {
+    "machine_gun": [
+      2
+    ],
+    "big_gun": [
+      2
+    ]
   }
 }

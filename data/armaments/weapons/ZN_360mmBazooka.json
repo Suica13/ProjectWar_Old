@@ -1,6 +1,6 @@
 {
   "id": "ZN_360mmBazooka",
-  "name": "360mm火箭筒",
+  "name": "360mm火箭筒_[A动画] Lv2",
   "sourceUnit": "MS_14A",
   "weapon": {
     "id": "ZN_360mmBazooka",
@@ -184,7 +184,8 @@
     "energyCost": 0,
     "reloadEnergy": 165,
     "infiniteAmmo": false,
-    "icon": "ui/weapon-icons/Bazooka_1.png"
+    "icon": "ui/weapon-icons/Bazooka_1.png",
+    "template": "bazooka_single"
   },
   "presentation": {
     "layers": [
@@ -223,7 +224,8 @@
         },
         "visibleWhen": {
           "kit": "bazooka",
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "ZN_360mmBazooka"
         },
         "requiredParts": [
           "rightArm"
@@ -681,5 +683,11 @@
       "ZN_360mmBazooka.png": "weapons/ZN_360mmBazooka/ZN_360mmBazooka.png"
     }
   },
-  "mountType": "handheld"
+  "mountType": "handheld",
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_360mmBazooka_Lv2.gw",
+    "damageComponents": {
+      "shell": 12500
+    }
+  }
 }

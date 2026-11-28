@@ -1,11 +1,11 @@
 {
   "id": "EF_BeamSaber_F_Yellow",
-  "name": "光束军刀",
+  "name": "光束军刀_F_Yellow Lv1",
   "sourceUnit": "MS_11S",
   "mountType": "handheld",
   "weapon": {
     "id": "EF_BeamSaber_F_Yellow",
-    "name": "光束军刀",
+    "name": "光束军刀_F_Yellow Lv1",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -15,7 +15,8 @@
     "clip": "Common_Melee_F",
     "damagePerShot": 5000,
     "damageComponents": {
-      "melee": 5000
+      "melee": 2500,
+      "meleeBeam": 2500
     },
     "hitsPerShot": 1,
     "attack": {
@@ -34,7 +35,7 @@
           "partBreakModifier": 1.25,
           "requiredParts": [],
           "swingEffects": [
-            "Cqb_Fire_1_Pink_L"
+            "Cqb_Fire_1_Yellow_L"
           ],
           "delay": 0.3
         },
@@ -61,7 +62,7 @@
     "nativePayload": {
       "CqbDamage": 2500,
       "CqbBeamDamage": 2500,
-      "DpDamage": 300,
+      "DpDamage": 750,
       "PartBreakModifier": 1.25,
       "CockpitBreakModifier": 0.75,
       "PilotDamageModifier": 1,
@@ -128,13 +129,7 @@
     },
     "localization": {
       "zh": {
-        "name": "光束军刀"
-      },
-      "ja": {
-        "name": "ビーム・サーベル"
-      },
-      "en": {
-        "name": "Beam Saber"
+        "name": "光束军刀_F_Yellow Lv1"
       }
     },
     "requiredParts": [
@@ -155,41 +150,6 @@
       "damagePerShot": 5000,
       "en": 0
     },
-    "combos": [
-      {
-        "playOnFullBodyLayer": 0,
-        "animationDuration": 1.36,
-        "attackSoundVolume": 0.15,
-        "effectStart": 0,
-        "effectPlaybackSpeed": 1,
-        "effectSkipSound": 0,
-        "hitEffectSkipSound": 0,
-        "hitFeedbackStrength": 1,
-        "hitboxStartFrame": 7,
-        "hitboxEndFrame": 23,
-        "comboAcceptStart": 0.5,
-        "comboHoldTime": 0.5,
-        "beamDamage": 0,
-        "shellDamage": 0,
-        "cqbDamage": 5000,
-        "dpDamage": 300,
-        "partBreakMultiplierPercent": 100,
-        "maxTargets": 2,
-        "damageFalloffRate": 1,
-        "additionalMovementStart": 0,
-        "additionalMovementEnd": 0.25,
-        "additionalMovementDirection": 0,
-        "additionalMovementBaseDistance": 2,
-        "additionalMovementMaxDistance": 4,
-        "additionalMovementSpeedFactor": 0.15,
-        "playBoostStartEffect": 0,
-        "hitStart": 0.24,
-        "hitEnd": 0.43999999999999995,
-        "clip": "Common_Melee_F",
-        "playbackRate": 1.25,
-        "sourceWindup": 0.6
-      }
-    ],
     "tuning": {
       "magazine": 0,
       "reload": 0,
@@ -228,7 +188,13 @@
       ],
       "secondarySlots": []
     },
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "melee_F",
+    "meleeEffects": [
+      [
+        "Cqb_Fire_1_Yellow_L"
+      ]
+    ]
   },
   "presentation": {
     "layers": [
@@ -246,7 +212,8 @@
           "y": 23
         },
         "visibleWhen": {
-          "weaponDisplayIndex": 2
+          "weaponDisplayIndex": 2,
+          "heldWeapon": "EF_BeamSaber_F_Yellow"
         },
         "requiredParts": [
           "rightArm"
@@ -1221,7 +1188,20 @@
       }
     },
     "textures": {
-      "EF_BeamSaber_Yellow.png": "weapons/EF_BeamSaber_F_Yellow/EF_BeamSaber_Yellow.png"
+      "EF_BeamSaber_Yellow.png": "weapons/shared-melee/EF_BeamSaber_Yellow.png"
     }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_F_Yellow.gw",
+    "damageComponents": {
+      "melee": 2500,
+      "meleeBeam": 2500
+    }
+  },
+  "sharedMelee": true,
+  "meleeVariant": {
+    "combo": "F",
+    "level": 1,
+    "color": "Yellow"
   }
 }

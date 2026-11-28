@@ -2,7 +2,7 @@
   "id": "ZN_MSM_03_SMS_L",
   "name": "导弹发射器",
   "sourceUnit": "MSM_03",
-  "mountType": "handheld",
+  "mountType": "fixed",
   "weapon": {
     "id": "ZN_MSM_03_SMS_L",
     "name": "导弹发射器",
@@ -13,9 +13,9 @@
     "sourceName": "ZN_MSM_03_SMS_L",
     "slot": "primary",
     "clip": "Common_Cannon_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 750,
     "damageComponents": {
-      "shell": 1500
+      "shell": 750
     },
     "hitsPerShot": 1,
     "attack": {
@@ -220,17 +220,43 @@
       "rightArm"
     ],
     "tuning": {
-      "magazine": 3,
+      "magazine": 18,
       "reload": 2,
       "interval": 1,
       "windup": 0,
       "speed": 1200,
       "range": 1500,
-      "switchTime": 0.5
+      "switchTime": 0.1
     },
     "volley": {
-      "count": 3,
-      "interval": 0.12
+      "count": 6,
+      "interval": 0.09999999999999998,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        },
+        {
+          "time": 0.09999999999999998,
+          "barrel": 1
+        },
+        {
+          "time": 0.19999999999999996,
+          "barrel": 0
+        },
+        {
+          "time": 0.29999999999999993,
+          "barrel": 1
+        },
+        {
+          "time": 0.3999999999999999,
+          "barrel": 0
+        },
+        {
+          "time": 0.4999999999999999,
+          "barrel": 1
+        }
+      ]
     },
     "energyMode": "magazine",
     "energyCost": 0,
@@ -245,7 +271,40 @@
         "paired_weapon"
       ],
       "mergedInto": "ZN_MSM_03_SMS"
-    }
+    },
+    "template": "missile_mounted",
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0.09999999999999998,
+        "barrel": 1
+      },
+      {
+        "time": 0.19999999999999996,
+        "barrel": 0
+      },
+      {
+        "time": 0.29999999999999993,
+        "barrel": 1
+      },
+      {
+        "time": 0.3999999999999999,
+        "barrel": 0
+      },
+      {
+        "time": 0.4999999999999999,
+        "barrel": 1
+      }
+    ],
+    "burst": {
+      "count": 6,
+      "interval": 0.09999999999999998,
+      "cooldown": 1
+    },
+    "switchAnimation": false
   },
   "presentation": {
     "layers": [],
@@ -917,5 +976,14 @@
       }
     },
     "textures": {}
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_MSM_03_SMS.gw",
+    "damageComponents": {
+      "shell": 750
+    }
+  },
+  "compatibleUnits": [
+    "MSM_03"
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "id": "EF_GroundTypeBeamRifle@RX_79_G",
-  "name": "光束步枪",
+  "name": "光束步枪_[A动画] Lv1",
   "sourceUnit": "RX_79_G",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,9 @@
     "sourceName": "EF_GroundTypeBeamRifle",
     "slot": "primary",
     "clip": "Common_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 7000,
     "damageComponents": {
-      "beam": 1500
+      "beam": 7000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -187,7 +187,10 @@
       "overheatRecovery": 10
     },
     "icon": "ui/weapon-icons/BeamRifle_1.png",
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "beam_rifle_single",
+    "fireMode": "semi",
+    "pellets": 1
   },
   "presentation": {
     "layers": [
@@ -229,7 +232,8 @@
           "kit": [
             "beam_rifle"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "EF_GroundTypeBeamRifle"
         },
         "requiredParts": [
           "rightArm"
@@ -685,6 +689,12 @@
     },
     "textures": {
       "EF_GroundTypeBeamRifle.png": "weapons/EF_GroundTypeBeamRifle@RX_79_G/EF_GroundTypeBeamRifle.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Beam/EF_GroundTypeBeamRifle.gw",
+    "damageComponents": {
+      "beam": 7000
     }
   }
 }

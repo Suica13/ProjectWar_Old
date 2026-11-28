@@ -1,0 +1,731 @@
+{
+  "families": {
+    "beam_rifle_single": {
+      "description": "Single-shot beam rifle",
+      "count": 25,
+      "examples": [
+        "Common_ArmBR_Pink",
+        "Common_ArmBR_Pink@RX_80PR_GroundType",
+        "Common_ArmBR_Pink_L"
+      ]
+    },
+    "machine_gun_auto": {
+      "description": "Automatic machine gun",
+      "count": 103,
+      "examples": [
+        "Common_ArmGL",
+        "Common_DoubleVulcan_MS",
+        "Common_DoubleVulcan_MS@MSM_04"
+      ]
+    },
+    "cannon_mounted": {
+      "description": "Mounted ground-target cannon",
+      "count": 18,
+      "examples": [
+        "Common_Cannon_AntiAir",
+        "Common_Cannon_NoStop",
+        "Common_DoubleCannon"
+      ]
+    },
+    "intrinsic_melee": {
+      "description": "Intrinsic melee",
+      "count": 16,
+      "examples": [
+        "Common_Cqb_A",
+        "Common_Cqb_A@MS_06K",
+        "Common_Cqb_A@MS_06M"
+      ]
+    },
+    "grenade": {
+      "description": "Grenade",
+      "count": 5,
+      "examples": [
+        "Common_Grenade_A",
+        "Common_Grenade_A@MS_06F2_Commander",
+        "Common_Grenade_B"
+      ]
+    },
+    "mortar_barrage": {
+      "description": "Tactical-map artillery barrage",
+      "count": 13,
+      "examples": [
+        "Common_Mortar",
+        "Common_Mortar@MS_06V__native",
+        "Common_Mortar@MS_12__native"
+      ]
+    },
+    "action_tackle": {
+      "description": "Boost tackle",
+      "count": 61,
+      "examples": [
+        "Common_Push_A",
+        "Common_Push_A@EMS_10",
+        "Common_Push_A@EMS_10_1"
+      ]
+    },
+    "cannon_handheld": {
+      "description": "Handheld ground-target cannon",
+      "count": 9,
+      "examples": [
+        "EF_180mmCannon",
+        "EF_180mmCannon@RGM_79_G_SPACE",
+        "EF_180mmCannon@RGM_79_G_WithBackpack"
+      ]
+    },
+    "bazooka_single": {
+      "description": "Single-shot bazooka",
+      "count": 46,
+      "examples": [
+        "EF_BalzacBazooka",
+        "EF_GroundTypeBazooka",
+        "EF_GroundTypeBazooka@RGM_79_G_SPACE"
+      ]
+    },
+    "melee_B_F": {
+      "description": "Native melee stage sequence",
+      "count": 38,
+      "examples": [
+        "EF_BeamDagger_BF_B",
+        "EF_BeamJavelin_BF",
+        "EF_BeamJavelin_BF_Blue"
+      ]
+    },
+    "melee_A_A_L_Double_G_Common_Pose_A": {
+      "description": "Native melee stage sequence",
+      "count": 1,
+      "examples": [
+        "EF_BeamDagger_Double_AALDE"
+      ]
+    },
+    "melee_A_A_L_Double_F": {
+      "description": "Native melee stage sequence",
+      "count": 12,
+      "examples": [
+        "EF_BeamDagger_Double_AALDF",
+        "EF_BeamDagger_Double_AALDF_Blue",
+        "EF_BeamDagger_Double_AALDF_Green"
+      ]
+    },
+    "beam_gun_single": {
+      "description": "Beam gun / spray gun",
+      "count": 6,
+      "examples": [
+        "EF_BeamGun",
+        "EF_BeamGun_Lv2",
+        "EF_BeamSprayGun"
+      ]
+    },
+    "melee_A_F": {
+      "description": "Native melee stage sequence",
+      "count": 38,
+      "examples": [
+        "EF_BeamJavelin_AF",
+        "EF_BeamJavelin_AF_Blue",
+        "EF_BeamJavelin_AF_Blue_Lv2"
+      ]
+    },
+    "melee_A_F_B": {
+      "description": "Native melee stage sequence",
+      "count": 28,
+      "examples": [
+        "EF_BeamJavelin_AFB",
+        "EF_BeamJavelin_AFB_Blue",
+        "EF_BeamJavelin_AFB_Blue_Lv2"
+      ]
+    },
+    "melee_A": {
+      "description": "Native melee stage sequence",
+      "count": 21,
+      "examples": [
+        "EF_BeamSaber_A",
+        "EF_BeamSaber_A_Blue",
+        "EF_BeamSaber_A_Blue_Lv2"
+      ]
+    },
+    "melee_A_Fast_F_Fast": {
+      "description": "Native melee stage sequence",
+      "count": 8,
+      "examples": [
+        "EF_BeamSaber_AF_Fast_A",
+        "EF_BeamSaber_AF_Fast_A_Blue",
+        "EF_BeamSaber_AF_Fast_A_Blue_Lv2"
+      ]
+    },
+    "melee_A_L": {
+      "description": "Native melee stage sequence",
+      "count": 2,
+      "examples": [
+        "EF_BeamSaber_AL",
+        "EF_BeamSaber_AL_Lv2"
+      ]
+    },
+    "melee_B_B_L_Double_F": {
+      "description": "Native melee stage sequence",
+      "count": 4,
+      "examples": [
+        "EF_BeamSaber_Double_BBLDF",
+        "EF_BeamSaber_Double_BBLDF_Lv2",
+        "EF_BeamSaber_Large_Double_BBLDF_Yellow"
+      ]
+    },
+    "melee_Double_B_Double_F": {
+      "description": "Native melee stage sequence",
+      "count": 11,
+      "examples": [
+        "EF_BeamSaber_Double_DBDF",
+        "EF_BeamSaber_Double_DBDF_Blue",
+        "EF_BeamSaber_Double_DBDF_Blue_Lv2"
+      ]
+    },
+    "melee_Double_G_Common_Pose_A": {
+      "description": "Native melee stage sequence",
+      "count": 2,
+      "examples": [
+        "EF_BeamSaber_Double_DE",
+        "ZN_HeatSword_Double_DE"
+      ]
+    },
+    "melee_F": {
+      "description": "Native melee stage sequence",
+      "count": 21,
+      "examples": [
+        "EF_BeamSaber_F",
+        "EF_BeamSaber_F_Blue",
+        "EF_BeamSaber_F_Blue_Lv2"
+      ]
+    },
+    "melee_F_L": {
+      "description": "Native melee stage sequence",
+      "count": 1,
+      "examples": [
+        "EF_BeamSaber_FL_Yellow"
+      ]
+    },
+    "melee_B_L_F_L": {
+      "description": "Native melee stage sequence",
+      "count": 2,
+      "examples": [
+        "EF_BeamSaber_Large_BLFL_Yellow_B",
+        "EF_BeamSaber_Large_BLFL_Yellow_B_Lv2"
+      ]
+    },
+    "missile_handheld": {
+      "description": "Handheld missile cycle",
+      "count": 12,
+      "examples": [
+        "EF_GroundTypeMissileLauncher",
+        "EF_GroundTypeMissileLauncher@RGM_79_G_SPACE",
+        "EF_GroundTypeMissileLauncher@RGM_79_G_WithBackpack"
+      ]
+    },
+    "bazooka_volley": {
+      "description": "Paired / volley bazooka",
+      "count": 4,
+      "examples": [
+        "EF_HypeBazooka_Double",
+        "EF_HypeBazooka_Double_Lv2",
+        "ZN_Panzerfaust_Double"
+      ]
+    },
+    "sniper_single": {
+      "description": "Single-shot sniper",
+      "count": 5,
+      "examples": [
+        "EF_LongRangeBeamSniperRifle",
+        "ZN_135mmAntiShipSniper",
+        "ZN_135mmAntiShipSniper_Lv2"
+      ]
+    },
+    "sniper_charge": {
+      "description": "Charged sniper",
+      "count": 2,
+      "examples": [
+        "EF_LongRangeBeamSniperRifle_Sniper_Aim@RGM_79_G_SP__native",
+        "ZN_LongRangeBeamSniperRifle_Sniper_Aim@MS_05SP__native"
+      ]
+    },
+    "missile_mounted": {
+      "description": "Mounted missile cycles (including wire-guided)",
+      "count": 23,
+      "examples": [
+        "EF_RMV_1_DoubleMS",
+        "EF_RTX_440_Rocket",
+        "EF_RTX_440_Rocket_L"
+      ]
+    },
+    "flamethrower": {
+      "description": "Flamethrower",
+      "count": 1,
+      "examples": [
+        "EF_RTX_440_Flamethrower"
+      ]
+    },
+    "beam_rifle_charge": {
+      "description": "Charged beam rifle",
+      "count": 1,
+      "examples": [
+        "EF_RX_77_2_BR"
+      ]
+    },
+    "melee_B": {
+      "description": "Native melee stage sequence",
+      "count": 2,
+      "examples": [
+        "EF_SHM",
+        "EF_SHM_ACE"
+      ]
+    },
+    "disabled": {
+      "description": "Empty slot",
+      "count": 52,
+      "examples": [
+        "Empty",
+        "none",
+        "none@EMS_10"
+      ]
+    },
+    "beam_bazooka": {
+      "description": "Beam bazooka",
+      "count": 2,
+      "examples": [
+        "ZN_BeamBazooka",
+        "ZN_BeamBazooka_Lv2"
+      ]
+    },
+    "melee_A_Fast": {
+      "description": "Native melee stage sequence",
+      "count": 1,
+      "examples": [
+        "ZN_HeatHawk_ACT_A_Fast"
+      ]
+    },
+    "beam_shotgun": {
+      "description": "Beam spread weapon",
+      "count": 6,
+      "examples": [
+        "ZN_MSM_03_ChestBeam",
+        "ZN_MSM_03_ChestBeam_L",
+        "ZN_MS_09_ChestBeam"
+      ]
+    },
+    "nuke": {
+      "description": "Nuclear projectile",
+      "count": 1,
+      "examples": [
+        "ZN_MS_06C_Bombing_Nuke"
+      ]
+    },
+    "tether_melee": {
+      "description": "Heat rod / tether",
+      "count": 2,
+      "examples": [
+        "ZN_MS_07B_HeatRod",
+        "ZN_MS_07B_HeatRod@MS_07B3"
+      ]
+    },
+    "shell_shotgun": {
+      "description": "Shell shotgun",
+      "count": 2,
+      "examples": [
+        "ZN_Shotgun",
+        "ZN_Shotgun@MS_08TX_Kai"
+      ]
+    }
+  },
+  "sharedParameters": [
+    "weapon.tuning",
+    "weapon.damageComponents",
+    "weapon.nativePayload",
+    "weapon.energyMode",
+    "weapon.heat",
+    "weapon.projectile",
+    "weapon.muzzle",
+    "presentation.layers",
+    "presentation.textures",
+    "presentation.animations"
+  ],
+  "meleeStages": {
+    "meleeDefaults": {
+      "playOnFullBodyLayer": 0,
+      "attackSoundVolume": 0.15,
+      "effectStart": 0,
+      "effectPlaybackSpeed": 1,
+      "effectSkipSound": 0,
+      "hitEffectSkipSound": 0,
+      "hitFeedbackStrength": 1,
+      "hitboxStartFrame": 7,
+      "hitboxEndFrame": 23,
+      "comboAcceptStart": 0.5,
+      "comboHoldTime": 0.5,
+      "partBreakMultiplierPercent": 100,
+      "maxTargets": 2,
+      "damageFalloffRate": 1,
+      "additionalMovementStart": 0,
+      "additionalMovementEnd": 0.25,
+      "additionalMovementDirection": 0,
+      "additionalMovementBaseDistance": 2,
+      "additionalMovementMaxDistance": 4,
+      "additionalMovementSpeedFactor": 0.15,
+      "playBoostStartEffect": 0
+    },
+    "melee_A_A_L_Double_F": {
+      "type": "melee",
+      "stages": [
+        {
+          "clip": "Common_Melee_A",
+          "sourceWindup": 0.6,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1.3199999999999998,
+          "strikes": 1
+        },
+        {
+          "clip": "Common_Melee_A_L",
+          "sourceWindup": 0.30000000000000004,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1.5599999999999998,
+          "strikes": 1
+        },
+        {
+          "clip": "Common_Melee_Double_F",
+          "sourceWindup": 0.2999999999999998,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1.56,
+          "strikes": 2
+        }
+      ]
+    },
+    "melee_B_F": {
+      "type": "melee",
+      "stages": [
+        {
+          "clip": "Common_Melee_B",
+          "sourceWindup": 0.4,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1,
+          "strikes": 1
+        },
+        {
+          "clip": "Common_Melee_F",
+          "sourceWindup": 0.30000000000000004,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1.5599999999999998,
+          "strikes": 1
+        }
+      ]
+    },
+    "melee_A": {
+      "type": "melee",
+      "stages": [
+        {
+          "clip": "Common_Melee_A",
+          "sourceWindup": 0.6,
+          "hitStart": 0.24,
+          "hitEnd": 0.44,
+          "playbackRate": 1.25,
+          "animationDuration": 1.3599999999999999,
+          "strikes": 1
+        }
+      ]
+    },
+    "melee_A_F": {
+      "type": "melee",
+      "stages": [
+        {
+          "clip": "Common_Melee_A",
+          "sourceWindup": 0.6,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1.3199999999999998,
+          "strikes": 1
+        },
+        {
+          "clip": "Common_Melee_F",
+          "sourceWindup": 0.30000000000000004,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1.5599999999999998,
+          "strikes": 1
+        }
+      ]
+    },
+    "melee_A_Fast_F_Fast": {
+      "type": "melee",
+      "stages": [
+        {
+          "clip": "Common_Melee_A_Fast",
+          "sourceWindup": 0.51,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1.152,
+          "strikes": 1
+        },
+        {
+          "clip": "Common_Melee_F_Fast",
+          "sourceWindup": 0.25,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1.28,
+          "strikes": 1
+        }
+      ]
+    },
+    "melee_F": {
+      "type": "melee",
+      "stages": [
+        {
+          "clip": "Common_Melee_F",
+          "sourceWindup": 0.3,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1.5599999999999998,
+          "strikes": 1
+        }
+      ]
+    },
+    "melee_B": {
+      "type": "melee",
+      "stages": [
+        {
+          "clip": "Common_Melee_B",
+          "sourceWindup": 0.5,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 0.9199999999999999,
+          "strikes": 1
+        }
+      ]
+    },
+    "melee_A_Fast": {
+      "type": "melee",
+      "stages": [
+        {
+          "clip": "Common_Melee_A_Fast",
+          "sourceWindup": 0.51,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1.152,
+          "strikes": 1
+        }
+      ]
+    },
+    "melee_Double_B_Double_F": {
+      "type": "melee",
+      "stages": [
+        {
+          "clip": "Common_Melee_Double_B",
+          "sourceWindup": 0.6,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1.3199999999999998,
+          "strikes": 2
+        },
+        {
+          "clip": "Common_Melee_Double_F",
+          "sourceWindup": 0.30000000000000004,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1.5599999999999998,
+          "strikes": 2
+        }
+      ]
+    },
+    "melee_A_F_B": {
+      "type": "melee",
+      "stages": [
+        {
+          "clip": "Common_Melee_A",
+          "sourceWindup": 0.6,
+          "hitStart": 0.24,
+          "hitEnd": 0.44,
+          "playbackRate": 1.25,
+          "animationDuration": 1.3599999999999999,
+          "strikes": 1
+        },
+        {
+          "clip": "Common_Melee_F",
+          "sourceWindup": 0.3,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1.5599999999999998,
+          "strikes": 1
+        },
+        {
+          "clip": "Common_Melee_B",
+          "sourceWindup": 0.5,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 0.9199999999999999,
+          "strikes": 1
+        }
+      ]
+    },
+    "melee_A_A_L_Double_G_Common_Pose_A": {
+      "type": "melee",
+      "stages": [
+        {
+          "clip": "Common_Melee_A",
+          "sourceWindup": 0.2,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 0.6800000000000002,
+          "strikes": 1
+        },
+        {
+          "clip": "Common_Melee_A_L",
+          "sourceWindup": 0.20000000000000007,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 0.6799999999999999,
+          "strikes": 2
+        },
+        {
+          "clip": "Common_Melee_Double_G",
+          "sourceWindup": 0.12,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1.704,
+          "strikes": 2
+        },
+        {
+          "clip": "Common_Pose_A",
+          "sourceWindup": 0,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1.8,
+          "strikes": 4
+        }
+      ]
+    },
+    "melee_B_B_L_Double_F": {
+      "type": "melee",
+      "stages": [
+        {
+          "clip": "Common_Melee_B",
+          "sourceWindup": 0.4,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1,
+          "strikes": 1
+        },
+        {
+          "clip": "Common_Melee_B_L",
+          "sourceWindup": 0.4,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1,
+          "strikes": 1
+        },
+        {
+          "clip": "Common_Melee_Double_F",
+          "sourceWindup": 0.2999999999999998,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1.56,
+          "strikes": 2
+        }
+      ]
+    },
+    "melee_Double_G_Common_Pose_A": {
+      "type": "melee",
+      "stages": [
+        {
+          "clip": "Common_Melee_Double_G",
+          "sourceWindup": 0.32,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1.5439999999999998,
+          "strikes": 2
+        },
+        {
+          "clip": "Common_Pose_A",
+          "sourceWindup": 0,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1.8,
+          "strikes": 4
+        }
+      ]
+    },
+    "melee_F_L": {
+      "type": "melee",
+      "stages": [
+        {
+          "clip": "Common_Melee_F_L",
+          "sourceWindup": 0.3,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1.5599999999999998,
+          "strikes": 1
+        }
+      ]
+    },
+    "melee_B_L_F_L": {
+      "type": "melee",
+      "stages": [
+        {
+          "clip": "Common_Melee_B_L",
+          "sourceWindup": 0.4,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1,
+          "strikes": 1
+        },
+        {
+          "clip": "Common_Melee_F_L",
+          "sourceWindup": 0.30000000000000004,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1.5599999999999998,
+          "strikes": 1
+        }
+      ]
+    },
+    "melee_A_L": {
+      "type": "melee",
+      "stages": [
+        {
+          "clip": "Common_Melee_A_L",
+          "sourceWindup": 0.6,
+          "hitStart": 0.2,
+          "hitEnd": 0.4,
+          "playbackRate": 1.25,
+          "animationDuration": 1.3199999999999998,
+          "strikes": 1
+        }
+      ]
+    }
+  }
+}

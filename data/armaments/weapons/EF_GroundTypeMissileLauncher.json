@@ -1,6 +1,6 @@
 {
   "id": "EF_GroundTypeMissileLauncher",
-  "name": "陆战型导弹发射器",
+  "name": "陆战型导弹发射器_[A动画] Lv1",
   "sourceUnit": "RGM_79_G",
   "weapon": {
     "id": "EF_GroundTypeMissileLauncher",
@@ -205,14 +205,48 @@
     },
     "volley": {
       "count": 3,
-      "interval": 0.12
+      "interval": 0.3,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        },
+        {
+          "time": 0.3,
+          "barrel": 0
+        },
+        {
+          "time": 0.5999999999999999,
+          "barrel": 0
+        }
+      ]
     },
     "energyMode": "magazine",
     "energyCost": 0,
     "reloadEnergy": 135,
     "infiniteAmmo": false,
     "lockSeconds": 1,
-    "icon": "ui/weapon-icons/Missile_1.png"
+    "icon": "ui/weapon-icons/Missile_1.png",
+    "template": "missile_handheld",
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0.3,
+        "barrel": 0
+      },
+      {
+        "time": 0.5999999999999999,
+        "barrel": 0
+      }
+    ],
+    "burst": {
+      "count": 3,
+      "interval": 0.29999999999999993,
+      "cooldown": 5
+    }
   },
   "presentation": {
     "layers": [
@@ -231,7 +265,8 @@
           "kit": [
             "missile_launcher"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "EF_GroundTypeMissileLauncher"
         },
         "requiredParts": [
           "rightArm"
@@ -689,5 +724,11 @@
       "EF_GroundTypeMissileLauncher.png": "weapons/EF_GroundTypeMissileLauncher/EF_GroundTypeMissileLauncher.png"
     }
   },
-  "mountType": "handheld"
+  "mountType": "handheld",
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeMissileLauncher.gw",
+    "damageComponents": {
+      "shell": 3500
+    }
+  }
 }

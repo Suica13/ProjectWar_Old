@@ -1,6 +1,6 @@
 {
   "id": "ZN_120mmMG_AntiAir@MS_06F2",
-  "name": "120mm机枪",
+  "name": "120mm机枪_[A动画] Lv1",
   "sourceUnit": "MS_06F2",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,9 @@
     "sourceName": "ZN_120mmMG_AntiAir",
     "slot": "primary",
     "clip": "Common_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 850,
     "damageComponents": {
-      "shell": 1500
+      "shell": 850
     },
     "hitsPerShot": 1,
     "attack": {
@@ -257,7 +257,9 @@
     "icon": "ui/weapon-icons/Ciws_1.png",
     "switchAnimation": false,
     "displayIndex": 0,
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "machine_gun_auto",
+    "fireMode": "auto"
   },
   "presentation": {
     "layers": [
@@ -299,7 +301,8 @@
           "kit": [
             "anti_air"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "ZN_120mmMG_AntiAir"
         },
         "requiredParts": [
           "rightArm"
@@ -755,6 +758,12 @@
     },
     "textures": {
       "ZN_120mmMG_AntiAir.png": "weapons/ZN_120mmMG_AntiAir@MS_06F2/ZN_120mmMG_AntiAir.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_AntiAir.gw",
+    "damageComponents": {
+      "shell": 850
     }
   }
 }

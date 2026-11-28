@@ -1,6 +1,6 @@
 {
   "id": "ZN_120mmMG",
-  "name": "120mm机枪",
+  "name": "120mm机枪_[Two_Handed_A动画] Lv1",
   "sourceUnit": "MS_06F",
   "weapon": {
     "id": "ZN_120mmMG",
@@ -12,9 +12,9 @@
     "sourceName": "ZN_120mmMG",
     "slot": "primary",
     "clip": "Common_Shoot_Two_Handed_A",
-    "damagePerShot": 718.75,
+    "damagePerShot": 575,
     "damageComponents": {
-      "shell": 718.75
+      "shell": 575
     },
     "hitsPerShot": 1,
     "attack": {
@@ -260,7 +260,9 @@
     "energyCost": 0,
     "reloadEnergy": 60,
     "infiniteAmmo": false,
-    "icon": "ui/weapon-icons/MachineGun_1.png"
+    "icon": "ui/weapon-icons/MachineGun_1.png",
+    "template": "machine_gun_auto",
+    "fireMode": "auto"
   },
   "presentation": {
     "layers": [
@@ -300,7 +302,8 @@
           "kit": [
             "machine_gun"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "ZN_120mmMG"
         },
         "requiredParts": [
           "rightArm"
@@ -638,5 +641,11 @@
       "ZN_120mmMG.png": "weapons/ZN_120mmMG/ZN_120mmMG.png"
     }
   },
-  "mountType": "handheld"
+  "mountType": "handheld",
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_TwoHand.gw",
+    "damageComponents": {
+      "shell": 575
+    }
+  }
 }

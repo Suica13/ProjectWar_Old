@@ -16,9 +16,9 @@
     "sourceName": "EF_RX_80PR_LegMS",
     "slot": "primary",
     "clip": "Common_Cannon_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 1750,
     "damageComponents": {
-      "shell": 1500
+      "shell": 1750
     },
     "hitsPerShot": 1,
     "attack": {
@@ -231,7 +231,7 @@
       "rightArm"
     ],
     "tuning": {
-      "magazine": 3,
+      "magazine": 18,
       "reload": 2,
       "interval": 1,
       "windup": 0,
@@ -240,8 +240,34 @@
       "switchTime": 0.1
     },
     "volley": {
-      "count": 3,
-      "interval": 0.12
+      "count": 6,
+      "interval": 0,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        },
+        {
+          "time": 0,
+          "barrel": 1
+        },
+        {
+          "time": 0.10000000000000003,
+          "barrel": 0
+        },
+        {
+          "time": 0.10000000000000003,
+          "barrel": 1
+        },
+        {
+          "time": 0.2,
+          "barrel": 0
+        },
+        {
+          "time": 0.2,
+          "barrel": 1
+        }
+      ]
     },
     "energyMode": "magazine",
     "energyCost": 0,
@@ -254,7 +280,39 @@
       "EF_RX_80PR_LegMS_L"
     ],
     "balanceStatus": "placeholder",
-    "switchAnimation": false
+    "switchAnimation": false,
+    "template": "missile_mounted",
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0,
+        "barrel": 1
+      },
+      {
+        "time": 0.10000000000000003,
+        "barrel": 0
+      },
+      {
+        "time": 0.10000000000000003,
+        "barrel": 1
+      },
+      {
+        "time": 0.2,
+        "barrel": 0
+      },
+      {
+        "time": 0.2,
+        "barrel": 1
+      }
+    ],
+    "burst": {
+      "count": 6,
+      "interval": 0.04,
+      "cooldown": 1
+    }
   },
   "presentation": {
     "layers": [],
@@ -926,5 +984,11 @@
       }
     },
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/EF_RX_80PR_LegMS.gw",
+    "damageComponents": {
+      "shell": 1750
+    }
   }
 }

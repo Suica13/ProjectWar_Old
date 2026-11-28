@@ -1,6 +1,6 @@
 {
   "id": "EF_BalzacBazooka",
-  "name": "火箭筒",
+  "name": "火箭筒_[A动画] Lv1",
   "sourceUnit": "RX_77_3D",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,9 @@
     "sourceName": "EF_BalzacBazooka",
     "slot": "primary",
     "clip": "Common_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 8500,
     "damageComponents": {
-      "shell": 1500
+      "shell": 8500
     },
     "hitsPerShot": 1,
     "attack": {
@@ -184,7 +184,8 @@
     "reloadEnergy": 30,
     "infiniteAmmo": false,
     "icon": "ui/weapon-icons/Bazooka_1.png",
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "bazooka_single"
   },
   "presentation": {
     "layers": [
@@ -227,7 +228,8 @@
           "kit": [
             "kit_5"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "EF_BalzacBazooka"
         },
         "requiredParts": [
           "rightArm"
@@ -703,6 +705,12 @@
     },
     "textures": {
       "EF_BalzacBazooka.png": "weapons/EF_BalzacBazooka/EF_BalzacBazooka.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/EF_BalzacBazooka.gw",
+    "damageComponents": {
+      "shell": 8500
     }
   }
 }

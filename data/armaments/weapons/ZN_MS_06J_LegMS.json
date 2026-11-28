@@ -16,9 +16,9 @@
     "sourceName": "ZN_MS_06J_LegMS",
     "slot": "fixed",
     "clip": "Common_Cannon_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 950,
     "damageComponents": {
-      "shell": 1500
+      "shell": 950
     },
     "hitsPerShot": 1,
     "attack": {
@@ -199,7 +199,7 @@
     "role": "guided_missile",
     "requiredParts": [],
     "tuning": {
-      "magazine": 3,
+      "magazine": 6,
       "reload": 2,
       "interval": 1,
       "windup": 0,
@@ -208,8 +208,18 @@
       "switchTime": 0.1
     },
     "volley": {
-      "count": 3,
-      "interval": 0.12
+      "count": 2,
+      "interval": 0,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        },
+        {
+          "time": 0,
+          "barrel": 1
+        }
+      ]
     },
     "energyMode": "magazine",
     "energyCost": 0,
@@ -222,7 +232,23 @@
       "leftLeg",
       "rightLeg"
     ],
-    "switchAnimation": false
+    "switchAnimation": false,
+    "template": "missile_mounted",
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0,
+        "barrel": 1
+      }
+    ],
+    "burst": {
+      "count": 2,
+      "interval": 0.01,
+      "cooldown": 1
+    }
   },
   "presentation": {
     "layers": [],
@@ -850,5 +876,11 @@
       }
     },
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_MS_06J_LegMS.gw",
+    "damageComponents": {
+      "shell": 950
+    }
   }
 }

@@ -7,7 +7,11 @@ export class TouchControls {
     guard: false,
     reload: false,
     secondary: false,
+    cycleSecondary:false,
+    transform:false,
     skill: false,
+    system: false,
+    flight: false,
   };
   sticks = new Map();
   buttons = new Map();

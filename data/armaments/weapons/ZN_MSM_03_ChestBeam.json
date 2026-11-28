@@ -2,7 +2,7 @@
   "id": "ZN_MSM_03_ChestBeam",
   "name": "胸部光束扩散炮",
   "sourceUnit": "MSM_03",
-  "mountType": "handheld",
+  "mountType": "fixed",
   "weapon": {
     "id": "ZN_MSM_03_ChestBeam",
     "name": "胸部光束扩散炮",
@@ -13,9 +13,9 @@
     "clip": "Common_Cannon_Shoot_A",
     "slot": "primary",
     "sourceName": "ZN_MSM_03_ChestBeam",
-    "damagePerShot": 1500,
+    "damagePerShot": 1000,
     "damageComponents": {
-      "beam": 1500
+      "beam": 1000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -222,7 +222,8 @@
       "ZN_MSM_03_ChestBeam_L"
     ],
     "displayIndex": 0,
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "beam_shotgun"
   },
   "presentation": {
     "layers": [],
@@ -894,5 +895,14 @@
       }
     },
     "textures": {}
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Beam/ZN_MSM_03_ChestBeam.gw",
+    "damageComponents": {
+      "beam": 1000
+    }
+  },
+  "compatibleUnits": [
+    "MSM_03"
+  ]
 }

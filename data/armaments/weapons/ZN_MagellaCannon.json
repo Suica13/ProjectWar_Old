@@ -1,6 +1,6 @@
 {
   "id": "ZN_MagellaCannon",
-  "name": "马哲拉顶炮",
+  "name": "马哲拉顶炮_[Two_Handed_A动画] Lv1",
   "sourceUnit": "MS_06J",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,9 @@
     "sourceName": "ZN_MagellaCannon",
     "slot": "primary",
     "clip": "Common_Shoot_Two_Handed_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 6000,
     "damageComponents": {
-      "shell": 1500
+      "shell": 6000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -58,7 +58,8 @@
         "width": 5,
         "glow": 2
       },
-      "alpha": 0.85
+      "alpha": 0.85,
+      "groundTarget": true
     },
     "hitEffect": "Explosion_Hit_1_S",
     "sound": {
@@ -170,10 +171,10 @@
       "rightArm"
     ],
     "tuning": {
-      "magazine": 5,
+      "magazine": 3,
       "reload": 2,
       "interval": 1,
-      "windup": 0,
+      "windup": 0.35,
       "speed": 1200,
       "range": 1500,
       "switchTime": 0.5
@@ -183,7 +184,29 @@
     "reloadEnergy": 30,
     "infiniteAmmo": false,
     "icon": "ui/weapon-icons/ShellCannon_1.png",
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "cannon_handheld",
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      }
+    ],
+    "volley": {
+      "count": 1,
+      "interval": 0,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        }
+      ]
+    },
+    "burst": {
+      "count": 1,
+      "interval": 0.1,
+      "cooldown": 1
+    }
   },
   "presentation": {
     "layers": [
@@ -202,7 +225,8 @@
           "kit": [
             "magella_cannon"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "ZN_MagellaCannon"
         },
         "requiredParts": [
           "rightArm"
@@ -538,6 +562,12 @@
     },
     "textures": {
       "ZN_MagellaCannon.png": "weapons/ZN_MagellaCannon/ZN_MagellaCannon.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_MagellaCannon.gw",
+    "damageComponents": {
+      "shell": 6000
     }
   }
 }

@@ -136,28 +136,6 @@
       "visibleWhen": {}
     },
     {
-      "name": "Body_HeatSaber",
-      "texture": "ZN_HeatSaber.png",
-      "bone": "Body",
-      "order": 4,
-      "scaleX": -1,
-      "rotation": -55,
-      "frames": 2,
-      "frame": 0,
-      "offset": {
-        "x": -8,
-        "y": -6
-      },
-      "visibleWhen": {
-        "weaponDisplayIndex": {
-          "not": 1
-        }
-      },
-      "requiredParts": [
-        "rightArm"
-      ]
-    },
-    {
       "name": "ArmL_1",
       "texture": "MS_09_ArmL_2.png",
       "bone": "LeftArm",
@@ -242,30 +220,6 @@
           "machine_gun"
         ],
         "weaponDisplayIndex": 0
-      },
-      "requiredParts": [
-        "rightArm"
-      ]
-    },
-    {
-      "name": "ZN_HeatSaber_A",
-      "texture": "ZN_HeatSaber.png",
-      "bone": "RightArm",
-      "order": 5.5,
-      "scale": 1,
-      "rotation": -15,
-      "frames": 2,
-      "frame": 1,
-      "offset": {
-        "x": 3,
-        "y": 30
-      },
-      "visibleWhen": {
-        "kit": [
-          "bazooka",
-          "machine_gun"
-        ],
-        "weaponDisplayIndex": 1
       },
       "requiredParts": [
         "rightArm"
@@ -9068,7 +9022,7 @@
     }
   },
   "originalSlots": {
-    "0": "ZN_HeatSaber_A@MS_09R",
+    "0": "ZN_HeatSaber_A",
     "1": "ZN_120mmMG@MS_09R",
     "3": "ZN_380mmBazooka@MS_09R"
   },

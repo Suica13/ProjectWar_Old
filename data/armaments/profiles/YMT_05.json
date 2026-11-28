@@ -10826,9 +10826,7 @@
       "curves": {}
     }
   },
-  "originalSlots": {
-    "4": "ZN_105mmMG_L"
-  },
+  "originalSlots": {},
   "originalKitMelee": {},
   "originalKitSlots": {
     "kit_3": 1

@@ -22,7 +22,7 @@ test("all models use full source HP and double source shields; beam interval and
         ),
       ),
     );
-    assert.equal(model.unit.stats.hp, model.unit.id==="RX_78_1"?50000:source.stats.hp);
+    assert.equal(model.unit.stats.hp, source.sourceStats.hp);
     if (source.shield) assert.equal(model.unit.shield.hp, source.shield.hp * 2);
     for (const weapon of model.weapons) {
       if (/BeamSpray|BeamRifle|_BR$/i.test(weapon.id))
@@ -32,7 +32,7 @@ test("all models use full source HP and double source shields; beam interval and
     }
   }
   assert.equal(data.weapons[1].nativePayload.DpDamage, 250 * 1.25);
-  assert.equal(data.weapons[3].damagePerShot, 725 * 1.25);
+  assert.equal(data.weapons[3].damagePerShot, 725);
   assert.equal(data.weapons[3].nativePayload.DpDamage, 30 * 1.5);
 });
 

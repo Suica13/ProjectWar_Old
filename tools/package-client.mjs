@@ -1,3 +1,6 @@
+import {createHash} from 'node:crypto';
+import {readArmory} from './build-armaments.mjs';
+import {releaseCatalog} from '../public/editor-model.js';
 import { buildArmaments } from "./build-armaments.mjs";
 buildArmaments();
 await import("./package-balance-editor.mjs");
@@ -51,6 +54,7 @@ const pack = {
   ),
   assets,
 };
+const releaseData=releaseCatalog(pack.data);
 let html = fs.readFileSync(path.join(publicDir, "index.html"), "utf8");
 html=html.replace(/(<meta name="application-version" content=")[^"]*/,`$1${pack.version}`);
 html=html.replace(/<title>.*?<\/title>/,`<title>ProjectWar ${pack.version}</title>`);
@@ -66,7 +70,15 @@ html = html.replace(
 );
 const dest = path.join(root, "build/ProjectWar-Client");
 fs.mkdirSync(dest, { recursive: true });
-fs.writeFileSync(path.join(dest, "client.html"), html);
+const productionImports={...imports};
+const ids=[releaseData.unit.id,...Object.keys(releaseData.roster)];
+const catalog=fs.readFileSync(path.join(publicDir,'catalog.js'),'utf8').replace(/export const UNIT_IDS = \[[\s\S]*?\];/,'export const UNIT_IDS = '+JSON.stringify(ids)+';');
+productionImports['projectwar/catalog.js']='data:text/javascript;base64,'+Buffer.from(catalog).toString('base64');
+productionImports['projectwar/unit-editor.js']='data:text/javascript;base64,'+Buffer.from('export function mountUnitEditor(){}').toString('base64');
+const production=html.replace(safeJson(pack),safeJson({...pack,data:releaseData})).replace(safeJson({imports}),safeJson({imports:productionImports}));
+fs.writeFileSync(path.join(dest, "client.html"), production);
+const editor={armory:readArmory(),nativeConfigurations:JSON.parse(fs.readFileSync(path.join(root,'data/armaments/native-configurations.json'),'utf8'))};editor.revision=createHash('sha256').update(JSON.stringify(editor.armory)).digest('hex');
+html=html.replace(safeJson(pack),safeJson({...pack,editor}));
 fs.copyFileSync(path.join(root, "README.md"), path.join(dest, "README.md"));
 fs.writeFileSync(path.join(root, "client.html"), html);
 console.log(

@@ -1,0 +1,736 @@
+{
+  "id": "ZN_BeamBazooka_Lv2",
+  "name": "火箭筒_[A动画] Lv2",
+  "sourceUnit": "MS_10",
+  "mountType": "handheld",
+  "weapon": {
+    "id": "ZN_BeamBazooka_Lv2",
+    "name": "火箭筒 Lv2",
+    "type": "beam",
+    "min": 2,
+    "max": 4,
+    "en": 120,
+    "clip": "Common_Shoot_A",
+    "slot": "primary",
+    "sourceName": "ZN_BeamBazooka",
+    "hitEffect": "Beam_Exp_1_Yellow",
+    "sound": {
+      "file": "../../sounds/BeamCannon_2.ogg",
+      "volume": 0.5
+    },
+    "damagePerShot": 10000,
+    "hitsPerShot": 1,
+    "attack": {
+      "steps": [
+        {
+          "weaponDisplayIndex": 0,
+          "delay": 0
+        },
+        {
+          "animation": "Common_Shoot_A",
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1.25,
+          "requiredParts": [],
+          "delay": 0.45
+        },
+        {
+          "delay": 0.45
+        }
+      ],
+      "startAnimation": null
+    },
+    "projectile": {
+      "texture": "../../projectiles/Beam_3_Yellow.png",
+      "scale": 1.15,
+      "speed": 55,
+      "forwardOffset": -15,
+      "rotation": 0,
+      "trail": {
+        "kind": "beam",
+        "texture": "effects/trails/Beam_TrailLine_1_S_Pink.png",
+        "color": "#ffe16b",
+        "lifetime": 0.08333333333333333,
+        "alpha": 0.35,
+        "width": 7,
+        "glow": 16
+      }
+    },
+    "damageComponents": {
+      "beam": 10000
+    },
+    "partBreakModifier": 1.25,
+    "muzzleEffects": [
+      "Beam_Fire_1_Yellow"
+    ],
+    "category": "bazooka",
+    "nativePayload": {
+      "BeamDamage": 10000,
+      "BeamAPDamage": 5000,
+      "DpDamage": 600,
+      "PartBreakModifier": 1.25,
+      "CockpitBreakModifier": 0.75,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiAqua": 0.75,
+      "AntiAir": 0.75,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "AntiSizeLargeDamage": 1.25,
+      "AntiSizeSmallDamage": 0.75,
+      "AntiBuilding": 1.5,
+      "HeightChangeSpeed": 2,
+      "HeightHitRange": 20,
+      "ProjectileSpeed": 55,
+      "ProjectileSpread": 1,
+      "ProjectileExplosionRange": 40,
+      "ProjectileLife": 35,
+      "ProjectileBlastRange": 60,
+      "ProjectileBlastDamageModifier": 0.2,
+      "ProjectileBlastDpModifier": 1,
+      "WeaponAccuracy": 75,
+      "AntiSizeLargeAccuracy": 1.25,
+      "AntiSizeSmallAccuracy": 0.75
+    },
+    "antiSize": {
+      "small": {
+        "damage": 0.75
+      },
+      "large": {
+        "damage": 1.25
+      }
+    },
+    "targetModifiers": {
+      "air": 0.75,
+      "water": 0.75,
+      "ground": 1,
+      "space": 1
+    },
+    "nativeTiming": {
+      "source": "Units/BattleUnits/Weapon/Beam/ZN_BeamBazooka.gw",
+      "barrel": "ZN_BeamBazooka",
+      "entry": "hiddenAction_ZN_BeamBazooka_Fire",
+      "cooldown": 10,
+      "duration": 0.9,
+      "firstShot": 0.45,
+      "lastShot": 0.45,
+      "firingEvents": 1,
+      "projectiles": 1,
+      "declaredEnergy": 120,
+      "energyMode": "perVolley",
+      "energyPerEmission": 0,
+      "energy": 120,
+      "actions": [
+        "hiddenAction_ZN_BeamBazooka_Fire",
+        "hiddenAction_SetAttackingOn",
+        "hiddenAction_SendEnemyTryAttack_Shoot",
+        "hiddenAction_ZN_BeamBazooka_SetWeaponIndex",
+        "hiddenAction_ZN_BeamBazooka_B1_Step_1",
+        "hiddenAction_ZN_BeamBazooka_Fire_Step_1",
+        "hiddenAction_ZN_BeamBazooka_Fire_Step_2",
+        "hiddenAction_ZN_BeamBazooka_Fire_Step_Final",
+        "hiddenAction_SetAttackingOff"
+      ]
+    },
+    "changeHeldWeapon": true,
+    "displayIndex": 0,
+    "level": 2,
+    "levelSource": "Units/BattleUnits/Weapon/Beam/ZN_BeamBazooka_Lv2.gw",
+    "localization": {
+      "zh": {
+        "name": "火箭筒 Lv2"
+      }
+    },
+    "source": {
+      "file": "Units/BattleUnits/Weapon/Beam/ZN_BeamBazooka.gw",
+      "barrels": [
+        {
+          "id": "ZN_BeamBazooka",
+          "x": 12,
+          "y": 22
+        }
+      ]
+    },
+    "muzzle": {
+      "mounts": [
+        {
+          "layer": "ZN_BeamBazooka",
+          "point": {
+            "x": -0.9999999999999996,
+            "y": -8
+          }
+        }
+      ]
+    },
+    "requiredParts": [
+      "rightArm"
+    ],
+    "legacyBalance": {
+      "damageComponents": {
+        "beam": 5000
+      },
+      "damagePerShot": 5000,
+      "en": 25
+    },
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "interval": 1,
+      "windup": 0,
+      "speed": 1200,
+      "range": 1500,
+      "switchTime": 0.5,
+      "projectileSpeedMultiplier": 8
+    },
+    "energyMode": "heat",
+    "energyCost": 10,
+    "reloadEnergy": 0,
+    "infiniteAmmo": true,
+    "heat": {
+      "perShot": 30,
+      "recovery": 7.5,
+      "overheatRecovery": 10
+    },
+    "icon": "ui/weapon-icons/BeamRifle_1.png",
+    "hitEffects": [
+      "Beam_Exp_1_Yellow",
+      "Beam_Hit_2_Yellow"
+    ],
+    "balanceStatus": "placeholder",
+    "template": "beam_bazooka"
+  },
+  "presentation": {
+    "layers": [
+      {
+        "name": "ZN_BeamBazooka_NotUsing",
+        "texture": "ZN_BeamBazooka.png",
+        "bone": "Pelvis",
+        "order": 0,
+        "scale": 0.85,
+        "scaleY": -1,
+        "rotation": 90,
+        "offset": {
+          "x": -1,
+          "y": -9
+        },
+        "visibleWhen": {
+          "kit": [
+            "kit_1"
+          ],
+          "weaponDisplayIndex": {
+            "not": 0
+          }
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      },
+      {
+        "name": "ZN_BeamBazooka",
+        "texture": "ZN_BeamBazooka.png",
+        "bone": "RightArm",
+        "order": 6.5,
+        "scale": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 4,
+          "y": 14
+        },
+        "visibleWhen": {
+          "kit": [
+            "kit_1"
+          ],
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "ZN_BeamBazooka_Lv2"
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      }
+    ],
+    "animations": {
+      "Common_Shoot_A": {
+        "duration": 2,
+        "curves": {
+          "Head": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Eye": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Pelvis": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Body": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -30
+              ],
+              [
+                2,
+                -30
+              ]
+            ]
+          },
+          "LeftArm": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -4.5
+              ],
+              [
+                2,
+                -4.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -30
+              ],
+              [
+                2,
+                -30
+              ]
+            ]
+          },
+          "RightArm": {
+            "x": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                0.2,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "y": [
+              [
+                0,
+                2
+              ],
+              [
+                0.2,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                0.2,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "LeftShoulder": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -4.5
+              ],
+              [
+                2,
+                -4.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -30
+              ],
+              [
+                2,
+                -30
+              ]
+            ]
+          },
+          "RightShoulder": {
+            "x": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "y": [
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -5
+              ],
+              [
+                2,
+                -5
+              ]
+            ]
+          },
+          "LeftWeapon": {
+            "x": [
+              [
+                0,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -1.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -30
+              ]
+            ]
+          },
+          "RightWeapon": {
+            "x": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                0.2,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "y": [
+              [
+                0,
+                2
+              ],
+              [
+                0.2,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                0.2,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Attachment12": {
+            "x": [
+              [
+                0,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -1.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -30
+              ]
+            ]
+          },
+          "LeftFoot": {
+            "x": [
+              [
+                0,
+                -1
+              ],
+              [
+                2,
+                -1
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -3
+              ],
+              [
+                2,
+                -3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -12
+              ],
+              [
+                2,
+                -12
+              ]
+            ]
+          },
+          "LeftLeg": {
+            "x": [
+              [
+                0,
+                -1
+              ],
+              [
+                2,
+                -1
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -3
+              ],
+              [
+                2,
+                -3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -12
+              ],
+              [
+                2,
+                -12
+              ]
+            ]
+          },
+          "RightFoot": {
+            "y": [
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                4
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          },
+          "RightLeg": {
+            "y": [
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                4
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "textures": {
+      "ZN_BeamBazooka.png": "weapons/ZN_BeamBazooka/ZN_BeamBazooka.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Beam/ZN_BeamBazooka_Lv2.gw",
+    "damageComponents": {
+      "beam": 10000
+    }
+  },
+  "libraryVariant": {
+    "upgradeOf": "ZN_BeamBazooka",
+    "animation": "A动画",
+    "nativeLevelOne": "ZN_BeamBazooka__lv1"
+  }
+}

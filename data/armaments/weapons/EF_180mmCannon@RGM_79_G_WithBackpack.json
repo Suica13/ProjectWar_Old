@@ -1,6 +1,6 @@
 {
   "id": "EF_180mmCannon@RGM_79_G_WithBackpack",
-  "name": "180mm加农炮",
+  "name": "180mm加农炮_[Two_Handed_A动画] Lv1",
   "sourceUnit": "RGM_79_G_WithBackpack",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,9 @@
     "sourceName": "EF_180mmCannon",
     "slot": "primary",
     "clip": "Common_Shoot_Two_Handed_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 8000,
     "damageComponents": {
-      "shell": 1500
+      "shell": 8000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -58,7 +58,8 @@
         "width": 5,
         "glow": 2
       },
-      "alpha": 0.85
+      "alpha": 0.85,
+      "groundTarget": true
     },
     "hitEffect": "Explosion_Hit_1_S",
     "sound": {
@@ -169,10 +170,10 @@
       "rightArm"
     ],
     "tuning": {
-      "magazine": 5,
+      "magazine": 3,
       "reload": 2,
       "interval": 1,
-      "windup": 0,
+      "windup": 0.35,
       "speed": 1200,
       "range": 1500,
       "switchTime": 0.5
@@ -182,7 +183,29 @@
     "reloadEnergy": 30,
     "infiniteAmmo": false,
     "icon": "ui/weapon-icons/ShellCannon_1.png",
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "cannon_handheld",
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      }
+    ],
+    "volley": {
+      "count": 1,
+      "interval": 0,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        }
+      ]
+    },
+    "burst": {
+      "count": 1,
+      "interval": 0.1,
+      "cooldown": 1
+    }
   },
   "presentation": {
     "layers": [
@@ -225,7 +248,8 @@
           "kit": [
             "kit_3"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "EF_180mmCannon"
         },
         "requiredParts": [
           "rightArm"
@@ -581,6 +605,12 @@
     },
     "textures": {
       "EF_180mmCannon.png": "weapons/EF_180mmCannon@RGM_79_G_WithBackpack/EF_180mmCannon.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/EF_180mmCannon.gw",
+    "damageComponents": {
+      "shell": 8000
     }
   }
 }

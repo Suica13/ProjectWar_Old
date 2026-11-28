@@ -93,10 +93,12 @@ export class LocalMotion {
    if(old.entryActive&&!a.entryActive)this.settleEntry(id,now,state.time);
    const own=pilotState(old),input=old.input;
    // Preserve local action edge state along with pilot-owned fields.
-   for(const k of ['reloadPending','secondaryHeld','secondaryPending','skillPending','meleeBuffered','chargeReleasePending'])own[k]=old[k];
+   for(const k of ['secondarySwitchPending','transformPending','firePressPending','flightPending','reloadPending','secondaryHeld','secondaryPending','skillPending','meleeBuffered','chargeReleasePending'])own[k]=old[k];
    if(a.entryActive){for(const k of ['entryActive','entryStartedAt','entryLandedAt','entryOffsetX','entryOffsetY'])own[k]=old[k];}
    const protection=old.spawnProtectedUntil===0?0:a.spawnProtectedUntil;
    Object.assign(old,structuredClone(a),own,{input,spawnProtectedUntil:protection});
+   if(a.systemForcedEndAt!=null&&a.systemForcedEndAt+this.world.time-state.time>=(own.systemStartedAt||0)){old.systemId=null;old.systemCharge=0;}
+   if(a.burnUntil)old.burnUntil=a.burnUntil+this.world.time-state.time;
    if(a.stun){old.stunUntil=a.stunUntil+this.world.time-state.time;old.attack=null;old.charging=false;old.missileLockProgress=0;this.world.freezeMotion(old);this.shots=[];this.events=[];this.contacts=[];}
   }
   this.world.match=structuredClone(state.match);this.world.points=[];

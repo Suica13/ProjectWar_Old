@@ -1,10 +1,8 @@
 import { circleHitsMap, mapRayHit } from "./battle-map.js";
 export const AI_UNITS = ["RGM_79", "MS_06F", "RGM_79_G", "MS_09"];
 export function randomBot(data, serial, team = 1, random = Math.random) {
-  const unit =
-    AI_UNITS[
-      Math.min(AI_UNITS.length - 1, Math.floor(random() * AI_UNITS.length))
-    ];
+  const candidates=AI_UNITS.filter(id=>id===data.unit.id||data.roster?.[id]);if(!candidates.length)candidates.push(data.unit.id);
+  const unit=candidates[Math.min(candidates.length-1,Math.floor(random()*candidates.length))];
   const model = unit === data.unit.id ? data : data.roster[unit];
   const kits = model.unit.weaponKits,
     kit =
@@ -160,7 +158,7 @@ export function botInput(world, a, model) {
   if (!goal) return { slot: a.primarySlot, aim: a.angle };
   const dist = distance(goal),
     clear = mapRayHit(world.map, a.x, a.y, goal.x, goal.y) === Infinity;
-  const gun = model.weapons[a.primarySlot],
+  const gun = model.weapons[a.primarySlot>0?a.primarySlot:a.secondarySlot??2],
     range = gun.tuning.range;
   const meleeRange = model.weapons[0].tuning.range * 1.35;
   const pursuingMelee =
@@ -319,7 +317,8 @@ export function botInput(world, a, model) {
     fire:
       !!target &&
       clear &&
-      dist < (melee ? meleeRange + 25 : range * 0.95) &&
+      dist < (melee || slot===0 ? meleeRange + 25 : range * 0.95) &&
+      (gun.fireMode!=="semi" || (!a.input.fire && a.cooldown<=0 && !a.switchUntil && !a.reload && !a.weaponHeatLocked[a.slot])) &&
       (melee || (gun.chargeSeconds ? (a.chargeElapsed||0)<gun.chargeSeconds : (!gun.lockSeconds || a.missileLockProgress>=1) && clock % style.volley < style.volley * 0.35)),
     reload: !gun.infiniteAmmo && a.ammo[a.primarySlot] === 0,
     boost:
@@ -328,7 +327,9 @@ export function botInput(world, a, model) {
         dist > range * 0.95) &&
       a.heat < (model.unit.boostCapacity ?? 100) * .75 &&
       !a.overheated,
+    system: !!target && !a.systemId && a.hp>model.unit.stats.hp*.3 && world.time>(a.systemReady||0)+((a.id.length*7)%5),
+    flight: !!target && !a.flying && !a.overheated && a.heat<model.unit.boostCapacity*.35 && world.time>(a.flightReady||0)+1,
     secondary:
-      !!target && clear && dist < 720 && clock % style.secondary < 0.15,
+      !!target && clear && dist < (model.weapons[a.secondarySlot??2]?.tuning.range||720) && clock % style.secondary < 0.15,
   };
 }

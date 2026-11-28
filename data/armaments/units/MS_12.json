@@ -6,7 +6,8 @@
     "0": "Common_Cqb_BF_B@MS_12",
     "1": "ZN_MS_12_Cannon",
     "2": "none@MS_12",
-    "3": "ZN_MS_12_MG"
+    "3": "ZN_MS_12_MG",
+    "4": "Common_Mortar@MS_12__native"
   },
   "kitMelee": {},
   "kits": [
@@ -27,12 +28,12 @@
     ]
   },
   "actions": [
-    "Common_Mortar"
+    "Common_Push_A@MS_12__native"
   ],
   "attributes": {
     "name": "吉刚",
     "stats": {
-      "hp": 20000,
+      "hp": 16500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -90,5 +91,16 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_12/MS_12.ini",
+    "hp": 16500
+  },
+  "kitSecondarySlots": {
+    "standard": [
+      4,
+      1,
+      3
+    ]
   }
 }

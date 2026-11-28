@@ -1,6 +1,6 @@
 {
   "id": "EF_75mmMG_Double_L",
-  "name": "75mm机枪",
+  "name": "75mm机枪_[双持动画] Lv2",
   "sourceUnit": "RX_78XX",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,9 @@
     "sourceName": "EF_75mmMG_Double_L",
     "slot": "primary",
     "clip": "Common_StandShoot_A_Double",
-    "damagePerShot": 1500,
+    "damagePerShot": 750,
     "damageComponents": {
-      "shell": 1500
+      "shell": 750
     },
     "hitsPerShot": 1,
     "attack": {
@@ -363,7 +363,9 @@
       ],
       "mergedInto": "EF_75mmMG_Double"
     },
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "machine_gun_auto",
+    "fireMode": "auto"
   },
   "presentation": {
     "layers": [
@@ -428,7 +430,8 @@
           "kit": [
             "kit_1"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "EF_75mmMG_Double_L"
         },
         "requiredParts": [
           "rightArm"
@@ -449,7 +452,8 @@
           "kit": [
             "kit_1"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "EF_75mmMG_Double_L"
         },
         "requiredParts": [
           "leftArm"
@@ -781,6 +785,12 @@
     },
     "textures": {
       "EF_75mmMG.png": "weapons/EF_75mmMG_Double_L/EF_75mmMG.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/EF_75mmMG_Double.gw",
+    "damageComponents": {
+      "shell": 750
     }
   }
 }

@@ -244,26 +244,6 @@
       ]
     },
     {
-      "name": "EF_BeamSaber_BF",
-      "texture": "EF_BeamSaber.png",
-      "bone": "RightWeapon",
-      "order": 5.5,
-      "offset": {
-        "x": 6,
-        "y": 22
-      },
-      "scale": 0.85,
-      "rotation": -16,
-      "frames": 5,
-      "frame": 1,
-      "visibleWhen": {
-        "weaponDisplayIndex": 1
-      },
-      "requiredParts": [
-        "rightArm"
-      ]
-    },
-    {
       "name": "ShoulderL",
       "texture": "RGM_79L_ShoulderL_1.png",
       "bone": "LeftShoulder",

@@ -285,29 +285,6 @@
       ]
     },
     {
-      "name": "ZN_HeatHawk_F",
-      "texture": "ZN_HeatHawk.png",
-      "bone": "RightArm",
-      "order": 5.5,
-      "scale": 0.85,
-      "scaleX": -1,
-      "rotation": 0,
-      "offset": {
-        "x": 3,
-        "y": 19
-      },
-      "visibleWhen": {
-        "kit": [
-          "kit_0",
-          "kit_1"
-        ],
-        "weaponDisplayIndex": 1
-      },
-      "requiredParts": [
-        "rightArm"
-      ]
-    },
-    {
       "name": "ShoulderL",
       "texture": "EMS_10_ShoulderL_1.png",
       "bone": "LeftShoulder",
@@ -9900,7 +9877,7 @@
     }
   },
   "originalSlots": {
-    "0": "ZN_HeatHawk_F@EMS_10",
+    "0": "ZN_HeatHawk_F",
     "1": "ZN_120mmMG@EMS_10",
     "3": "ZN_270mmBazooka@EMS_10"
   },

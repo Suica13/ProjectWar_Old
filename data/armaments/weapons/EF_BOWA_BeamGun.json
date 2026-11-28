@@ -1,6 +1,6 @@
 {
   "id": "EF_BOWA_BeamGun",
-  "name": "BOWA光束枪",
+  "name": "BOWA光束枪_[A动画] Lv1",
   "sourceUnit": "RGM_79L",
   "mountType": "handheld",
   "weapon": {
@@ -18,7 +18,7 @@
       "file": "../../sounds/BeamSprayGun_1.ogg",
       "volume": 0.6
     },
-    "damagePerShot": 1500,
+    "damagePerShot": 4250,
     "hitsPerShot": 1,
     "attack": {
       "steps": [
@@ -60,7 +60,7 @@
       }
     },
     "damageComponents": {
-      "beam": 1500
+      "beam": 4250
     },
     "partBreakModifier": 1,
     "muzzleEffects": [
@@ -191,7 +191,8 @@
       "overheatRecovery": 10
     },
     "icon": "ui/weapon-icons/BeamRifle_1.png",
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "beam_gun_single"
   },
   "presentation": {
     "layers": [
@@ -229,7 +230,8 @@
         "rotation": 0,
         "visibleWhen": {
           "kit": "beam_gun",
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "EF_BOWA_BeamGun"
         },
         "requiredParts": [
           "rightArm"
@@ -685,6 +687,12 @@
     },
     "textures": {
       "EF_BOWA_BeamGun.png": "weapons/EF_BOWA_BeamGun/EF_BOWA_BeamGun.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Beam/EF_BOWA_BeamGun.gw",
+    "damageComponents": {
+      "beam": 4250
     }
   }
 }

@@ -16,9 +16,10 @@
     "sourceName": "Common_Cqb_Double_A",
     "slot": "secondary",
     "clip": "Common_Melee_Double_A",
-    "damagePerShot": 5000,
+    "damagePerShot": 4000,
     "damageComponents": {
-      "melee": 5000
+      "melee": 2000,
+      "meleeShell": 2000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -78,7 +79,7 @@
     "nativePayload": {
       "CqbDamage": 2000,
       "CqbShellDamage": 2000,
-      "DpDamage": 300,
+      "DpDamage": 500,
       "PartBreakModifier": 1,
       "CockpitBreakModifier": 0.5,
       "PilotDamageModifier": 1,
@@ -187,8 +188,8 @@
         "comboHoldTime": 0.5,
         "beamDamage": 0,
         "shellDamage": 0,
-        "cqbDamage": 5000,
-        "dpDamage": 300,
+        "cqbDamage": 2000,
+        "dpDamage": 500,
         "partBreakMultiplierPercent": 100,
         "maxTargets": 2,
         "damageFalloffRate": 1,
@@ -224,7 +225,8 @@
       "leftArm",
       "rightArm"
     ],
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "intrinsic_melee"
   },
   "presentation": {
     "layers": [],
@@ -1220,5 +1222,12 @@
       }
     },
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Cqb/Common_Cqb_Double_A.gw",
+    "damageComponents": {
+      "melee": 2000,
+      "meleeShell": 2000
+    }
   }
 }

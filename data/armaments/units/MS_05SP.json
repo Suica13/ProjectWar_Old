@@ -1,14 +1,16 @@
 {
   "unit": "MS_05SP",
   "allowedWeapons": [
-    "ZN_HeatHawk_A@MS_05SP",
+    "ZN_HeatHawk_A",
     "ZN_LongRangeBeamSniperRifle",
-    "ZN_105mmMG@MS_05SP"
+    "ZN_105mmMG@MS_05SP",
+    "ZN_LongRangeBeamSniperRifle_Sniper_Aim@MS_05SP__native"
   ],
   "handheldSlots": {
-    "0": "ZN_HeatHawk_A@MS_05SP",
+    "0": "ZN_HeatHawk_A",
     "1": "ZN_LongRangeBeamSniperRifle",
-    "3": "ZN_105mmMG@MS_05SP"
+    "3": "ZN_105mmMG@MS_05SP",
+    "4": "ZN_LongRangeBeamSniperRifle_Sniper_Aim@MS_05SP__native"
   },
   "fixedSlots": {
     "2": "none@MS_05SP"
@@ -19,16 +21,26 @@
       "id": "kit_2",
       "name": "标准套件",
       "cost": 0
+    },
+    {
+      "id": "special_ZN_LongRangeBeamSniperRifle_Sniper_Aim",
+      "name": "狙击蓄力",
+      "cost": 0
     }
   ],
   "kitSlots": {
-    "kit_2": 1
+    "kit_2": 1,
+    "special_ZN_LongRangeBeamSniperRifle_Sniper_Aim": 4
   },
   "kitMainSlots": {
     "kit_2": [
       0,
       1,
       3
+    ],
+    "special_ZN_LongRangeBeamSniperRifle_Sniper_Aim": [
+      0,
+      4
     ]
   },
   "actions": [
@@ -37,7 +49,7 @@
   "attributes": {
     "name": "扎古狙击型",
     "stats": {
-      "hp": 20000,
+      "hp": 16500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -95,5 +107,12 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_05SP/MS_05SP.ini",
+    "hp": 16500
+  },
+  "kitSecondarySlots": {
+    "kit_2": []
   }
 }

@@ -68,7 +68,7 @@
   "attributes": {
     "name": "轻装吉姆",
     "stats": {
-      "hp": 20000,
+      "hp": 17000,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -126,5 +126,17 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79L/RGM_79L.ini",
+    "hp": 17000
+  },
+  "kitSecondarySlots": {
+    "beam_gun": [
+      2
+    ],
+    "machine_gun": [
+      2
+    ]
   }
 }

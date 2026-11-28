@@ -1,6 +1,6 @@
 {
   "id": "EF_90mmMG@RGM_79DO",
-  "name": "90mm机枪",
+  "name": "90mm机枪_[A/A_FA动画] Lv2",
   "sourceUnit": "RGM_79DO",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,9 @@
     "sourceName": "EF_90mmMG",
     "slot": "primary",
     "clip": "Common_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 900,
     "damageComponents": {
-      "shell": 1500
+      "shell": 900
     },
     "hitsPerShot": 1,
     "attack": {
@@ -287,7 +287,9 @@
     "icon": "ui/weapon-icons/Ciws_1.png",
     "switchAnimation": false,
     "displayIndex": 2,
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "machine_gun_auto",
+    "fireMode": "auto"
   },
   "presentation": {
     "layers": [
@@ -331,7 +333,8 @@
             "kit_0",
             "kit_2"
           ],
-          "weaponDisplayIndex": 2
+          "weaponDisplayIndex": 2,
+          "heldWeapon": "EF_90mmMG"
         },
         "requiredParts": [
           "rightArm"
@@ -1164,6 +1167,12 @@
     },
     "textures": {
       "EF_90mmMG.png": "weapons/EF_90mmMG@RGM_79DO/EF_90mmMG.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/EF_90mmMG.gw",
+    "damageComponents": {
+      "shell": 900
     }
   }
 }

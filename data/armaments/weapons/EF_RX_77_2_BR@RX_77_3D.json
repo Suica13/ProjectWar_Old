@@ -1,6 +1,6 @@
 {
   "id": "EF_RX_77_2_BR@RX_77_3D",
-  "name": "光束步枪",
+  "name": "光束步枪_[Two_Handed_A动画] Lv1",
   "sourceUnit": "RX_77_3D",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,9 @@
     "sourceName": "EF_RX_77_2_BR",
     "slot": "primary",
     "clip": "Common_Shoot_Two_Handed_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 8000,
     "damageComponents": {
-      "beam": 1500
+      "beam": 8000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -187,7 +187,10 @@
       "overheatRecovery": 10
     },
     "icon": "ui/weapon-icons/BeamRifle_1.png",
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "beam_rifle_single",
+    "fireMode": "semi",
+    "pellets": 1
   },
   "presentation": {
     "layers": [
@@ -206,7 +209,8 @@
           "kit": [
             "kit_4"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "EF_RX_77_2_BR"
         },
         "requiredParts": [
           "rightArm"
@@ -562,6 +566,12 @@
     },
     "textures": {
       "EF_RX_77_2_BR.png": "weapons/EF_RX_77_2_BR@RX_77_3D/EF_RX_77_2_BR.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Beam/EF_RX_77_2_BR.gw",
+    "damageComponents": {
+      "beam": 8000
     }
   }
 }

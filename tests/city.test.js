@@ -1,4 +1,5 @@
-﻿import test from "node:test";
+import {readArmory} from '../tools/build-armaments.mjs';
+import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { World } from "../public/simulation.js";
@@ -15,7 +16,7 @@ const data = JSON.parse(
 const step = (w, n) => {
   for (let i = 0; i < n; i++) w.step(1 / 60);
 };
-test("six units and doubled native melee damage retain unchanged skill damage", () => {
+test("six units and native melee and skill damage", () => {
   assert.ok(UNIT_IDS.includes("RX_78_1") && UNIT_IDS.includes("MS_14A"));
   const defs = JSON.parse(
     fs.readFileSync(new URL("./fixtures/greed-weapons.json", import.meta.url)),
@@ -24,14 +25,14 @@ test("six units and doubled native melee damage retain unchanged skill damage", 
     const model = unitData(data, id),
       weapon = model.weapons[0],
       ref = model.unit.weapons[weapon.id],
-      native = { ...defs[ref.ref], ...ref.overrides };
-    assert.equal(weapon.damagePerShot, native.damagePerShot * 2, id);
-    for (const [type, damage] of Object.entries(native.damageComponents))
-      assert.equal(weapon.damageComponents[type], damage * 2, id + type);
+      native = { nativePayload: Object.values(readArmory().weapons).find(e=>e.weapon.id===weapon.id&&e.weapon.type==='melee').weapon.nativePayload };
+    assert.equal(weapon.damagePerShot, Object.values(native.nativePayload).length && ['BeamDamage','ShellDamage','CqbDamage','CqbBeamDamage','CqbShellDamage','BeamAPDamage','ShellAPDamage','CqbAPDamage'].reduce((n,k)=>n+(native.nativePayload[k]||0),0), id);
+    for (const [type, damage] of Object.entries(weapon.damageComponents))
+      assert.equal(weapon.damageComponents[type], native.nativePayload[{beam:"BeamDamage",shell:"ShellDamage",melee:"CqbDamage",meleeBeam:"CqbBeamDamage",meleeShell:"CqbShellDamage",beamAP:"BeamAPDamage",shellAP:"ShellAPDamage",meleeAP:"CqbAPDamage"}[type]], id + type);
     for (const skill of model.skills) {
       const ref = model.unit.weapons[skill.id],
-        native = { ...defs[ref.ref], ...ref.overrides };
-      assert.equal(skill.damagePerShot, native.damagePerShot);
+        native = {nativePayload:Object.values(readArmory().weapons).find(e=>e.weapon.id===skill.id).weapon.nativePayload};
+      assert.equal(skill.damagePerShot, ['BeamDamage','ShellDamage','CqbDamage','CqbBeamDamage','CqbShellDamage','BeamAPDamage','ShellAPDamage','CqbAPDamage'].reduce((n,k)=>n+(native.nativePayload[k]||0),0));
     }
   }
 });

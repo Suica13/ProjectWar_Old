@@ -1,12 +1,12 @@
 {
   "unit": "RX_79_BD_1",
   "allowedWeapons": [
-    "EF_BeamSaber_AF_A",
+    "EF_BeamSaber_AF",
     "EF_100mmMG_Blue",
     "EF_GroundTypeBeamRifle_Blue"
   ],
   "handheldSlots": {
-    "0": "EF_BeamSaber_AF_A",
+    "0": "EF_BeamSaber_AF",
     "1": "EF_100mmMG_Blue",
     "3": "EF_GroundTypeBeamRifle_Blue"
   },
@@ -79,7 +79,7 @@
   "attributes": {
     "name": "苍蓝宿命一号机",
     "stats": {
-      "hp": 20000,
+      "hp": 35000,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -137,5 +137,21 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_79_BD_1/RX_79_BD_1.ini",
+    "hp": 35000
+  },
+  "kitSecondarySlots": {
+    "kit_0": [
+      4,
+      6,
+      8
+    ],
+    "kit_1": [
+      4,
+      6,
+      8
+    ]
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "EF_RX_77_2_BR",
-  "name": "蓄力光束步枪",
+  "name": "蓄力光束步枪_[Two_Handed_A动画] Lv1",
   "sourceUnit": "RX_77_2",
   "weapon": {
     "id": "EF_RX_77_2_BR",
@@ -189,7 +189,10 @@
     "chargeSeconds": 2,
     "chargeEffect": "Beam_Charge_1_Pink",
     "chargeFullEffect": "Beam_Charge_4_Pink",
-    "icon": "ui/weapon-icons/BeamRifle_1.png"
+    "icon": "ui/weapon-icons/BeamRifle_1.png",
+    "template": "beam_rifle_charge",
+    "fireMode": "charge",
+    "pellets": 1
   },
   "presentation": {
     "layers": [
@@ -209,7 +212,8 @@
             "kit_2",
             "kit_4"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "EF_RX_77_2_BR"
         },
         "requiredParts": [
           "rightArm"
@@ -567,5 +571,11 @@
       "EF_RX_77_2_BR.png": "weapons/EF_RX_77_2_BR/EF_RX_77_2_BR.png"
     }
   },
-  "mountType": "handheld"
+  "mountType": "handheld",
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Beam/EF_RX_77_2_BR.gw",
+    "damageComponents": {
+      "beam": 8000
+    }
+  }
 }

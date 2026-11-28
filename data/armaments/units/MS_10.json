@@ -69,7 +69,7 @@
   "attributes": {
     "name": "培曾·多瓦吉",
     "stats": {
-      "hp": 20000,
+      "hp": 28500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -127,5 +127,20 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_10/MS_10.ini",
+    "hp": 28500
+  },
+  "kitSecondarySlots": {
+    "kit_0": [
+      8
+    ],
+    "kit_1": [
+      8
+    ],
+    "kit_2": [
+      8
+    ]
   }
 }

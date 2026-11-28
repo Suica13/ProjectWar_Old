@@ -1,12 +1,12 @@
 {
   "unit": "MS_09D",
   "allowedWeapons": [
-    "ZN_HeatSaber_AF_A",
+    "ZN_HeatSaber_AF",
     "ZN_MMP80MG@MS_09D",
     "ZN_360mmBazooka@MS_09D"
   ],
   "handheldSlots": {
-    "0": "ZN_HeatSaber_AF_A",
+    "0": "ZN_HeatSaber_AF",
     "1": "ZN_MMP80MG@MS_09D",
     "3": "ZN_360mmBazooka@MS_09D"
   },
@@ -51,7 +51,7 @@
   "attributes": {
     "name": "大魔热带式样",
     "stats": {
-      "hp": 20000,
+      "hp": 26500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -109,5 +109,18 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_09D/MS_09D.ini",
+    "hp": 26500
+  },
+  "kitSecondarySlots": {
+    "kit_1": [
+      4
+    ],
+    "kit_0": [
+      4,
+      5
+    ]
   }
 }

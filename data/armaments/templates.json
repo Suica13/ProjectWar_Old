@@ -1,0 +1,384 @@
+{
+  "meleeDefaults": {
+    "playOnFullBodyLayer": 0,
+    "attackSoundVolume": 0.15,
+    "effectStart": 0,
+    "effectPlaybackSpeed": 1,
+    "effectSkipSound": 0,
+    "hitEffectSkipSound": 0,
+    "hitFeedbackStrength": 1,
+    "hitboxStartFrame": 7,
+    "hitboxEndFrame": 23,
+    "comboAcceptStart": 0.5,
+    "comboHoldTime": 0.5,
+    "partBreakMultiplierPercent": 100,
+    "maxTargets": 2,
+    "damageFalloffRate": 1,
+    "additionalMovementStart": 0,
+    "additionalMovementEnd": 0.25,
+    "additionalMovementDirection": 0,
+    "additionalMovementBaseDistance": 2,
+    "additionalMovementMaxDistance": 4,
+    "additionalMovementSpeedFactor": 0.15,
+    "playBoostStartEffect": 0
+  },
+  "melee_A_A_L_Double_F": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3199999999999998,
+        "strikes": 1
+      },
+      {
+        "clip": "Common_Melee_A_L",
+        "sourceWindup": 0.30000000000000004,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1.5599999999999998,
+        "strikes": 1
+      },
+      {
+        "clip": "Common_Melee_Double_F",
+        "sourceWindup": 0.2999999999999998,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1.56,
+        "strikes": 2
+      }
+    ]
+  },
+  "melee_B_F": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_B",
+        "sourceWindup": 0.4,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1,
+        "strikes": 1
+      },
+      {
+        "clip": "Common_Melee_F",
+        "sourceWindup": 0.30000000000000004,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1.5599999999999998,
+        "strikes": 1
+      }
+    ]
+  },
+  "melee_A": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1
+      }
+    ]
+  },
+  "melee_A_F": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3199999999999998,
+        "strikes": 1
+      },
+      {
+        "clip": "Common_Melee_F",
+        "sourceWindup": 0.30000000000000004,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1.5599999999999998,
+        "strikes": 1
+      }
+    ]
+  },
+  "melee_A_Fast_F_Fast": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_A_Fast",
+        "sourceWindup": 0.51,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1.152,
+        "strikes": 1
+      },
+      {
+        "clip": "Common_Melee_F_Fast",
+        "sourceWindup": 0.25,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1.28,
+        "strikes": 1
+      }
+    ]
+  },
+  "melee_F": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_F",
+        "sourceWindup": 0.3,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1.5599999999999998,
+        "strikes": 1
+      }
+    ]
+  },
+  "melee_B": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_B",
+        "sourceWindup": 0.5,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 0.9199999999999999,
+        "strikes": 1
+      }
+    ]
+  },
+  "melee_A_Fast": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_A_Fast",
+        "sourceWindup": 0.51,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1.152,
+        "strikes": 1
+      }
+    ]
+  },
+  "melee_Double_B_Double_F": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_Double_B",
+        "sourceWindup": 0.6,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3199999999999998,
+        "strikes": 2
+      },
+      {
+        "clip": "Common_Melee_Double_F",
+        "sourceWindup": 0.30000000000000004,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1.5599999999999998,
+        "strikes": 2
+      }
+    ]
+  },
+  "melee_A_F_B": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1
+      },
+      {
+        "clip": "Common_Melee_F",
+        "sourceWindup": 0.3,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1.5599999999999998,
+        "strikes": 1
+      },
+      {
+        "clip": "Common_Melee_B",
+        "sourceWindup": 0.5,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 0.9199999999999999,
+        "strikes": 1
+      }
+    ]
+  },
+  "melee_A_A_L_Double_G_Common_Pose_A": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_A",
+        "sourceWindup": 0.2,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 0.6800000000000002,
+        "strikes": 1
+      },
+      {
+        "clip": "Common_Melee_A_L",
+        "sourceWindup": 0.20000000000000007,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 0.6799999999999999,
+        "strikes": 2
+      },
+      {
+        "clip": "Common_Melee_Double_G",
+        "sourceWindup": 0.12,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1.704,
+        "strikes": 2
+      },
+      {
+        "clip": "Common_Pose_A",
+        "sourceWindup": 0,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1.8,
+        "strikes": 4
+      }
+    ]
+  },
+  "melee_B_B_L_Double_F": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_B",
+        "sourceWindup": 0.4,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1,
+        "strikes": 1
+      },
+      {
+        "clip": "Common_Melee_B_L",
+        "sourceWindup": 0.4,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1,
+        "strikes": 1
+      },
+      {
+        "clip": "Common_Melee_Double_F",
+        "sourceWindup": 0.2999999999999998,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1.56,
+        "strikes": 2
+      }
+    ]
+  },
+  "melee_Double_G_Common_Pose_A": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_Double_G",
+        "sourceWindup": 0.32,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1.5439999999999998,
+        "strikes": 2
+      },
+      {
+        "clip": "Common_Pose_A",
+        "sourceWindup": 0,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1.8,
+        "strikes": 4
+      }
+    ]
+  },
+  "melee_F_L": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_F_L",
+        "sourceWindup": 0.3,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1.5599999999999998,
+        "strikes": 1
+      }
+    ]
+  },
+  "melee_B_L_F_L": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_B_L",
+        "sourceWindup": 0.4,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1,
+        "strikes": 1
+      },
+      {
+        "clip": "Common_Melee_F_L",
+        "sourceWindup": 0.30000000000000004,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1.5599999999999998,
+        "strikes": 1
+      }
+    ]
+  },
+  "melee_A_L": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_A_L",
+        "sourceWindup": 0.6,
+        "hitStart": 0.2,
+        "hitEnd": 0.4,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3199999999999998,
+        "strikes": 1
+      }
+    ]
+  }
+}

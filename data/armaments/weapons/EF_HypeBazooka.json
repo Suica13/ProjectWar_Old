@@ -1,6 +1,6 @@
 {
   "id": "EF_HypeBazooka",
-  "name": "火箭筒",
+  "name": "火箭筒_[A动画] Lv1",
   "sourceUnit": "RGM_79",
   "weapon": {
     "id": "EF_HypeBazooka",
@@ -180,7 +180,8 @@
     "energyCost": 0,
     "reloadEnergy": 165,
     "infiniteAmmo": false,
-    "icon": "ui/weapon-icons/Bazooka_1.png"
+    "icon": "ui/weapon-icons/Bazooka_1.png",
+    "template": "bazooka_single"
   },
   "presentation": {
     "layers": [
@@ -223,7 +224,8 @@
           "kit": [
             "bazooka"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "EF_HypeBazooka"
         },
         "requiredParts": [
           "rightArm"
@@ -681,5 +683,11 @@
       "EF_HypeBazooka.png": "weapons/EF_HypeBazooka/EF_HypeBazooka.png"
     }
   },
-  "mountType": "handheld"
+  "mountType": "handheld",
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/EF_HypeBazooka.gw",
+    "damageComponents": {
+      "shell": 8500
+    }
+  }
 }

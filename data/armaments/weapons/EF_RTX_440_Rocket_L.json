@@ -16,9 +16,9 @@
     "sourceName": "EF_RTX_440_Rocket_L",
     "slot": "primary",
     "clip": "Common_Cannon_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 1750,
     "damageComponents": {
-      "shell": 1500
+      "shell": 1750
     },
     "hitsPerShot": 1,
     "attack": {
@@ -248,7 +248,7 @@
       "rightArm"
     ],
     "tuning": {
-      "magazine": 3,
+      "magazine": 30,
       "reload": 2,
       "interval": 1,
       "windup": 0,
@@ -257,8 +257,50 @@
       "switchTime": 0.1
     },
     "volley": {
-      "count": 3,
-      "interval": 0.12
+      "count": 10,
+      "interval": 0.14999999999999997,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        },
+        {
+          "time": 0.14999999999999997,
+          "barrel": 1
+        },
+        {
+          "time": 0.3,
+          "barrel": 0
+        },
+        {
+          "time": 0.45,
+          "barrel": 1
+        },
+        {
+          "time": 0.6000000000000001,
+          "barrel": 0
+        },
+        {
+          "time": 0.75,
+          "barrel": 1
+        },
+        {
+          "time": 0.8999999999999999,
+          "barrel": 0
+        },
+        {
+          "time": 1.0499999999999998,
+          "barrel": 1
+        },
+        {
+          "time": 1.1999999999999997,
+          "barrel": 0
+        },
+        {
+          "time": 1.3499999999999996,
+          "barrel": 1
+        }
+      ]
     },
     "energyMode": "magazine",
     "energyCost": 0,
@@ -274,7 +316,55 @@
       "mergedInto": "EF_RTX_440_Rocket"
     },
     "balanceStatus": "placeholder",
-    "switchAnimation": false
+    "switchAnimation": false,
+    "template": "missile_mounted",
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0.14999999999999997,
+        "barrel": 1
+      },
+      {
+        "time": 0.3,
+        "barrel": 0
+      },
+      {
+        "time": 0.45,
+        "barrel": 1
+      },
+      {
+        "time": 0.6000000000000001,
+        "barrel": 0
+      },
+      {
+        "time": 0.75,
+        "barrel": 1
+      },
+      {
+        "time": 0.8999999999999999,
+        "barrel": 0
+      },
+      {
+        "time": 1.0499999999999998,
+        "barrel": 1
+      },
+      {
+        "time": 1.1999999999999997,
+        "barrel": 0
+      },
+      {
+        "time": 1.3499999999999996,
+        "barrel": 1
+      }
+    ],
+    "burst": {
+      "count": 10,
+      "interval": 0.14999999999999997,
+      "cooldown": 1
+    }
   },
   "presentation": {
     "layers": [],
@@ -946,5 +1036,11 @@
       }
     },
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/EF_RTX_440_Rocket.gw",
+    "damageComponents": {
+      "shell": 1750
+    }
   }
 }

@@ -21,7 +21,7 @@
       "file": "../../sounds/BeamCannon_2.ogg",
       "volume": 0.6
     },
-    "damagePerShot": 1500,
+    "damagePerShot": 10500,
     "hitsPerShot": 1,
     "attack": {
       "steps": [
@@ -60,7 +60,8 @@
       "alpha": 0.85
     },
     "damageComponents": {
-      "beam": 1500
+      "beam": 8000,
+      "beamAP": 2500
     },
     "partBreakModifier": 1,
     "muzzleEffects": [
@@ -178,8 +179,8 @@
       "en": 25
     },
     "tuning": {
-      "magazine": 0,
-      "reload": 0,
+      "magazine": 3,
+      "reload": 2.5,
       "interval": 1,
       "windup": 0,
       "speed": 1200,
@@ -187,18 +188,35 @@
       "switchTime": 0.1,
       "projectileSpeedMultiplier": 8
     },
-    "energyMode": "heat",
-    "energyCost": 10,
-    "reloadEnergy": 0,
-    "infiniteAmmo": true,
-    "heat": {
-      "perShot": 30,
-      "recovery": 7.5,
-      "overheatRecovery": 10
-    },
+    "energyMode": "magazine",
+    "energyCost": 0,
+    "reloadEnergy": 30,
+    "infiniteAmmo": false,
     "icon": "ui/weapon-icons/BeamRifle_1.png",
     "balanceStatus": "placeholder",
-    "switchAnimation": false
+    "switchAnimation": false,
+    "template": "cannon_mounted",
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      }
+    ],
+    "volley": {
+      "count": 1,
+      "interval": 0,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        }
+      ]
+    },
+    "burst": {
+      "count": 1,
+      "interval": 0.1,
+      "cooldown": 1
+    }
   },
   "presentation": {
     "layers": [],
@@ -870,5 +888,12 @@
       }
     },
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Beam/EF_RX_77_4_BeamCannon.gw",
+    "damageComponents": {
+      "beam": 8000,
+      "beamAP": 2500
+    }
   }
 }

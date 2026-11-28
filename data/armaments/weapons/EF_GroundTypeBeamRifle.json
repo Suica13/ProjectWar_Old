@@ -1,6 +1,6 @@
 {
   "id": "EF_GroundTypeBeamRifle",
-  "name": "光束步枪",
+  "name": "光束步枪_[A动画] Lv1",
   "sourceUnit": "RGM_79_G",
   "weapon": {
     "id": "EF_GroundTypeBeamRifle",
@@ -185,7 +185,10 @@
       "recovery": 7.5,
       "overheatRecovery": 10
     },
-    "icon": "ui/weapon-icons/BeamRifle_1.png"
+    "icon": "ui/weapon-icons/BeamRifle_1.png",
+    "template": "beam_rifle_single",
+    "fireMode": "semi",
+    "pellets": 1
   },
   "presentation": {
     "layers": [
@@ -227,7 +230,8 @@
           "kit": [
             "beam_rifle"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "EF_GroundTypeBeamRifle"
         },
         "requiredParts": [
           "rightArm"
@@ -685,5 +689,11 @@
       "EF_GroundTypeBeamRifle.png": "weapons/EF_GroundTypeBeamRifle/EF_GroundTypeBeamRifle.png"
     }
   },
-  "mountType": "handheld"
+  "mountType": "handheld",
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Beam/EF_GroundTypeBeamRifle.gw",
+    "damageComponents": {
+      "beam": 7000
+    }
+  }
 }

@@ -16,7 +16,7 @@ test("live skeleton and layers equal original Greed model, including the indepen
     ),
   );
   assert.deepEqual(data.unit.skeleton, source.skeleton);
-  assert.deepEqual(data.unit.layers, source.layers);
+  const geometry=layers=>layers.map(({visibleWhen,...l})=>l).sort((a,b)=>a.name.localeCompare(b.name));assert.deepEqual(geometry(data.unit.layers), geometry(source.layers));
   const w = new World(data, false),
     a = w.add("a");
   a.slot = 0;

@@ -9512,10 +9512,7 @@
       "curves": {}
     }
   },
-  "originalSlots": {
-    "3": "ZN_MSM_04_BG",
-    "4": "ZN_MSM_04_MS"
-  },
+  "originalSlots": {},
   "originalKitMelee": {},
   "originalKitSlots": {
     "standard": 1

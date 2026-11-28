@@ -16,9 +16,9 @@
     "sourceName": "Common_DoubleCannon_B2_L",
     "slot": "primary",
     "clip": "Common_Cannon_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 5250,
     "damageComponents": {
-      "shell": 1500
+      "shell": 5250
     },
     "hitsPerShot": 1,
     "attack": {
@@ -211,7 +211,7 @@
       "backpack"
     ],
     "tuning": {
-      "magazine": 5,
+      "magazine": 12,
       "reload": 2,
       "interval": 1,
       "windup": 0,
@@ -232,7 +232,53 @@
       "mergedInto": "Common_DoubleCannon_B2"
     },
     "balanceStatus": "placeholder",
-    "switchAnimation": false
+    "switchAnimation": false,
+    "template": "cannon_mounted",
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0,
+        "barrel": 1
+      },
+      {
+        "time": 0.6,
+        "barrel": 0
+      },
+      {
+        "time": 0.6,
+        "barrel": 1
+      }
+    ],
+    "volley": {
+      "count": 4,
+      "interval": 0,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        },
+        {
+          "time": 0,
+          "barrel": 1
+        },
+        {
+          "time": 0.6,
+          "barrel": 0
+        },
+        {
+          "time": 0.6,
+          "barrel": 1
+        }
+      ]
+    },
+    "burst": {
+      "count": 4,
+      "interval": 0.19999999999999998,
+      "cooldown": 1
+    }
   },
   "presentation": {
     "layers": [],
@@ -904,5 +950,11 @@
       }
     },
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/Common_DoubleCannon_B2.gw",
+    "damageComponents": {
+      "shell": 5250
+    }
   }
 }

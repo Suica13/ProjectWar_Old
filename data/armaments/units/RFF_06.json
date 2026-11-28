@@ -56,7 +56,7 @@
   "attributes": {
     "name": "扎尼",
     "stats": {
-      "hp": 20000,
+      "hp": 13500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -114,5 +114,10 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RFF_06/RFF_06.ini",
+    "hp": 13500
+  },
+  "kitSecondarySlots": {}
 }

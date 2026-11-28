@@ -1,11 +1,11 @@
 {
   "unit": "MS_06E",
   "allowedWeapons": [
-    "ZN_HeatHawk_A@MS_06E",
+    "ZN_HeatHawk_A",
     "ZN_105mmMG@MS_06E"
   ],
   "handheldSlots": {
-    "0": "ZN_HeatHawk_A@MS_06E",
+    "0": "ZN_HeatHawk_A",
     "1": "ZN_105mmMG@MS_06E"
   },
   "fixedSlots": {
@@ -34,7 +34,7 @@
   "attributes": {
     "name": "扎古强行侦查型",
     "stats": {
-      "hp": 20000,
+      "hp": 13000,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -92,5 +92,10 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06E/MS_06E.ini",
+    "hp": 13000
+  },
+  "kitSecondarySlots": {}
 }

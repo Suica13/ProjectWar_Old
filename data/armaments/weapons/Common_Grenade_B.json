@@ -1,6 +1,6 @@
 {
   "id": "Common_Grenade_B",
-  "name": "手雷",
+  "name": "手雷_[Common_Throw_A动画] Lv2",
   "sourceUnit": "RX_77_3",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,9 @@
     "sourceName": "Common_Grenade_B",
     "slot": "primary",
     "clip": "Common_Throw_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 4500,
     "damageComponents": {
-      "shell": 1500
+      "shell": 4500
     },
     "hitsPerShot": 1,
     "attack": {
@@ -199,7 +199,8 @@
     "icon": "ui/weapon-icons/Ciws_1.png",
     "switchAnimation": false,
     "displayIndex": 2,
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "grenade"
   },
   "presentation": {
     "layers": [],
@@ -1019,5 +1020,11 @@
       }
     },
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/Common_Grenade_B.gw",
+    "damageComponents": {
+      "shell": 4500
+    }
   }
 }

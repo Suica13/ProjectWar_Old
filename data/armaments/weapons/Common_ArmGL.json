@@ -16,9 +16,9 @@
     "sourceName": "Common_ArmGL",
     "slot": "primary",
     "clip": "Common_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 3500,
     "damageComponents": {
-      "shell": 1500
+      "shell": 3500
     },
     "hitsPerShot": 1,
     "attack": {
@@ -209,7 +209,9 @@
     "infiniteAmmo": false,
     "icon": "ui/weapon-icons/Ciws_1.png",
     "switchAnimation": false,
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "machine_gun_auto",
+    "fireMode": "auto"
   },
   "presentation": {
     "layers": [],
@@ -681,5 +683,11 @@
       }
     },
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/Common_ArmGL.gw",
+    "damageComponents": {
+      "shell": 3500
+    }
   }
 }

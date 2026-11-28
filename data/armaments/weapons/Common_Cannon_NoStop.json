@@ -16,9 +16,9 @@
     "sourceName": "Common_Cannon_NoStop",
     "slot": "primary",
     "clip": "Common_Cannon_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 10000,
     "damageComponents": {
-      "shell": 1500
+      "shell": 10000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -172,7 +172,7 @@
       "backpack"
     ],
     "tuning": {
-      "magazine": 5,
+      "magazine": 3,
       "reload": 2,
       "interval": 1,
       "windup": 0,
@@ -186,7 +186,29 @@
     "infiniteAmmo": false,
     "icon": "ui/weapon-icons/ShellCannon_1.png",
     "balanceStatus": "placeholder",
-    "switchAnimation": false
+    "switchAnimation": false,
+    "template": "cannon_mounted",
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      }
+    ],
+    "volley": {
+      "count": 1,
+      "interval": 0,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        }
+      ]
+    },
+    "burst": {
+      "count": 1,
+      "interval": 0.1,
+      "cooldown": 1
+    }
   },
   "presentation": {
     "layers": [],
@@ -858,5 +880,11 @@
       }
     },
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/Common_Cannon_NoStop.gw",
+    "damageComponents": {
+      "shell": 10000
+    }
   }
 }

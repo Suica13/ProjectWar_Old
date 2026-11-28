@@ -1,21 +1,22 @@
 {
   "id": "EF_SHM",
-  "name": "近身格斗",
+  "name": "超级流星锤",
   "sourceUnit": "RX_78_2",
   "mountType": "handheld",
   "weapon": {
     "id": "EF_SHM",
-    "name": "近身格斗",
+    "name": "超级流星锤",
     "type": "melee",
     "min": 1,
     "max": 1,
     "en": 10,
     "sourceName": "EF_SHM",
-    "slot": "secondary",
+    "slot": "primary",
     "clip": "Common_Melee_B",
-    "damagePerShot": 5000,
+    "damagePerShot": 12000,
     "damageComponents": {
-      "melee": 5000
+      "melee": 6000,
+      "meleeShell": 6000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -59,7 +60,7 @@
     "nativePayload": {
       "CqbDamage": 6000,
       "CqbShellDamage": 6000,
-      "DpDamage": 300,
+      "DpDamage": 1000,
       "PartBreakModifier": 1.5,
       "CockpitBreakModifier": 1,
       "PilotDamageModifier": 1,
@@ -126,23 +127,17 @@
     },
     "localization": {
       "zh": {
-        "name": "光束军刀"
-      },
-      "ja": {
-        "name": "ビーム・サーベル"
-      },
-      "en": {
-        "name": "Beam Saber"
+        "name": "超级流星锤"
       }
     },
     "requiredParts": [
       "rightArm"
     ],
     "muzzle": {
-      "bone": "Body",
+      "bone": "RightArm",
       "offset": {
-        "x": 11,
-        "y": 17
+        "x": 0,
+        "y": 16
       }
     },
     "legacyBalance": {
@@ -153,127 +148,49 @@
       "damagePerShot": 5000,
       "en": 0
     },
-    "combos": [
-      {
-        "playOnFullBodyLayer": 0,
-        "animationDuration": 1.36,
-        "attackSoundVolume": 0.15,
-        "effectStart": 0,
-        "effectPlaybackSpeed": 1,
-        "effectSkipSound": 0,
-        "hitEffectSkipSound": 0,
-        "hitFeedbackStrength": 1,
-        "hitboxStartFrame": 7,
-        "hitboxEndFrame": 23,
-        "comboAcceptStart": 0.5,
-        "comboHoldTime": 0.5,
-        "beamDamage": 0,
-        "shellDamage": 0,
-        "cqbDamage": 5000,
-        "dpDamage": 300,
-        "partBreakMultiplierPercent": 100,
-        "maxTargets": 2,
-        "damageFalloffRate": 1,
-        "additionalMovementStart": 0,
-        "additionalMovementEnd": 0.25,
-        "additionalMovementDirection": 0,
-        "additionalMovementBaseDistance": 2,
-        "additionalMovementMaxDistance": 4,
-        "additionalMovementSpeedFactor": 0.15,
-        "playBoostStartEffect": 0,
-        "hitStart": 0.24,
-        "hitEnd": 0.43999999999999995,
-        "clip": "Common_Melee_B",
-        "playbackRate": 1.25,
-        "sourceWindup": 0.6
-      }
-    ],
     "tuning": {
       "magazine": 0,
       "reload": 0,
-      "interval": 1,
-      "windup": 0,
-      "range": 140,
-      "speed": 0,
-      "switchTime": 0.35
+      "interval": 5,
+      "windup": 0.5,
+      "range": 300,
+      "speed": 1500,
+      "switchTime": 0.35,
+      "lifetime": 0.2
     },
     "energyMode": "none",
     "energyCost": 0,
     "reloadEnergy": 0,
     "infiniteAmmo": true,
     "icon": "ui/weapon-icons/Cqb_1.png",
-    "balanceStatus": "placeholder"
+    "balanceStatus": "native",
+    "template": "tether_melee",
+    "fireMode": "semi",
+    "secondaryWindup": 0.5,
+    "projectile": {
+      "texture": "../../projectiles/EF_SHM.png",
+      "scale": 0.75,
+      "speed": 75,
+      "forwardOffset": 0,
+      "rotation": 0,
+      "motion": "tether",
+      "tether": {
+        "mount": {
+          "bone": "RightArm",
+          "offset": {
+            "x": 0,
+            "y": 16
+          }
+        },
+        "color": "#777777",
+        "width": 2.5,
+        "hold": 0.25,
+        "retract": 0.35
+      }
+    }
   },
   "presentation": {
     "layers": [
-      {
-        "name": "EF_HypeBazooka_NotUsing",
-        "texture": "EF_HypeBazooka.png",
-        "bone": "Pelvis",
-        "order": 0,
-        "scale": 0.7,
-        "scaleY": -1,
-        "rotation": 90,
-        "offset": {
-          "x": -1,
-          "y": -9
-        },
-        "visibleWhen": {
-          "kit": [
-            "kit_0"
-          ],
-          "weaponDisplayIndex": {
-            "not": 0
-          }
-        },
-        "requiredParts": [
-          "rightArm"
-        ]
-      },
-      {
-        "name": "EF_RX_78_2_BR_NotUsing",
-        "texture": "EF_RX_78_2_BR.png",
-        "bone": "Pelvis",
-        "order": 3,
-        "scale": 0.75,
-        "rotation": -90,
-        "offset": {
-          "x": 3.5,
-          "y": -8.5
-        },
-        "visibleWhen": {
-          "kit": [
-            "kit_1"
-          ],
-          "weaponDisplayIndex": {
-            "not": 0
-          }
-        },
-        "requiredParts": [
-          "rightArm"
-        ]
-      },
-      {
-        "name": "EF_RX_78_2_BR",
-        "texture": "EF_RX_78_2_BR.png",
-        "bone": "RightArm",
-        "order": 4.5,
-        "scale": 0.85,
-        "rotation": 0,
-        "offset": {
-          "x": 0,
-          "y": 12
-        },
-        "visibleWhen": {
-          "kit": [
-            "kit_1"
-          ],
-          "weaponDisplayIndex": 0
-        },
-        "requiredParts": [
-          "rightArm"
-        ]
-      },
       {
         "name": "EF_SHM_NotUsing",
         "texture": "EF_SHM.png",
@@ -286,9 +203,6 @@
           "y": -10.5
         },
         "visibleWhen": {
-          "kit": [
-            "main_2"
-          ],
           "weaponDisplayIndex": {
             "not": 0
           }
@@ -309,35 +223,13 @@
           "y": 15
         },
         "visibleWhen": {
-          "kit": [
-            "main_2"
-          ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "EF_SHM"
         },
         "requiredParts": [
           "rightArm"
-        ]
-      },
-      {
-        "name": "EF_HypeBazooka",
-        "texture": "EF_HypeBazooka.png",
-        "bone": "RightArm",
-        "order": 6.5,
-        "scale": 0.8,
-        "rotation": 0,
-        "offset": {
-          "x": 1,
-          "y": 7
-        },
-        "visibleWhen": {
-          "kit": [
-            "kit_0"
-          ],
-          "weaponDisplayIndex": 0
-        },
-        "requiredParts": [
-          "rightArm"
-        ]
+        ],
+        "tetherWeapon": "EF_SHM"
       }
     ],
     "animations": {
@@ -1308,9 +1200,14 @@
       }
     },
     "textures": {
-      "EF_RX_78_2_BR.png": "weapons/EF_SHM/EF_RX_78_2_BR.png",
-      "EF_SHM.png": "weapons/EF_SHM/EF_SHM.png",
-      "EF_HypeBazooka.png": "weapons/EF_SHM/EF_HypeBazooka.png"
+      "EF_SHM.png": "weapons/EF_SHM/EF_SHM.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Cqb/EF_SHM.gw",
+    "damageComponents": {
+      "melee": 6000,
+      "meleeShell": 6000
     }
   }
 }

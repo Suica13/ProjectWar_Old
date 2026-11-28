@@ -2,7 +2,7 @@
   "id": "ZN_MS_07B3_HandMG@MS_07H8",
   "name": "机枪",
   "sourceUnit": "MS_07H8",
-  "mountType": "handheld",
+  "mountType": "fixed",
   "weapon": {
     "id": "ZN_MS_07B3_HandMG",
     "name": "机枪",
@@ -13,9 +13,9 @@
     "sourceName": "ZN_MS_07B3_HandMG",
     "slot": "primary",
     "clip": "Common_Shoot_A_L",
-    "damagePerShot": 1500,
+    "damagePerShot": 475,
     "damageComponents": {
-      "shell": 1500
+      "shell": 475
     },
     "hitsPerShot": 1,
     "attack": {
@@ -276,7 +276,9 @@
     "icon": "ui/weapon-icons/Ciws_1.png",
     "switchAnimation": false,
     "displayIndex": 0,
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "machine_gun_auto",
+    "fireMode": "auto"
   },
   "presentation": {
     "layers": [],
@@ -728,5 +730,14 @@
       }
     },
     "textures": {}
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_MS_07B3_HandMG.gw",
+    "damageComponents": {
+      "shell": 475
+    }
+  },
+  "compatibleUnits": [
+    "MS_07H8"
+  ]
 }

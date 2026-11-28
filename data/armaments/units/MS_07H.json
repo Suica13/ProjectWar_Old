@@ -1,17 +1,16 @@
 {
   "unit": "MS_07H",
   "allowedWeapons": [
-    "ZN_MS_07B_HandMG@MS_07H",
     "ZN_120mmMG@MS_07H",
     "ZN_270mmBazooka@MS_07H"
   ],
   "handheldSlots": {
-    "1": "ZN_MS_07B_HandMG@MS_07H",
     "3": "ZN_120mmMG@MS_07H",
     "4": "ZN_270mmBazooka@MS_07H"
   },
   "fixedSlots": {
     "0": "Common_Cqb_A@MS_07H",
+    "1": "ZN_MS_07B_HandMG@MS_07H",
     "2": "none@MS_07H"
   },
   "kitMelee": {},
@@ -117,5 +116,14 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_07H/MS_07H.ini",
+    "hp": 20000
+  },
+  "kitSecondarySlots": {
+    "kit_1": [
+      1
+    ]
   }
 }

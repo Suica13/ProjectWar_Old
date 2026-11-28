@@ -17,7 +17,8 @@
     "1": "Common_DoubleCannon@RX_77_3D",
     "2": "none@RX_77_3D",
     "3": "Common_DoubleCannon_L",
-    "8": "Common_DoubleVulcan_MS@RX_77_3D"
+    "8": "Common_DoubleVulcan_MS@RX_77_3D",
+    "9": "Common_MortarDouble@RX_77_3D__native"
   },
   "kitMelee": {},
   "kits": [
@@ -93,7 +94,7 @@
   "attributes": {
     "name": "钢加农重装型D",
     "stats": {
-      "hp": 20000,
+      "hp": 40000,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -151,5 +152,26 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_77_3D/RX_77_3D.ini",
+    "hp": 40000
+  },
+  "kitSecondarySlots": {
+    "kit_4": [
+      9,
+      1,
+      8
+    ],
+    "kit_6": [
+      9,
+      1,
+      8
+    ],
+    "kit_5": [
+      9,
+      1,
+      8
+    ]
   }
 }

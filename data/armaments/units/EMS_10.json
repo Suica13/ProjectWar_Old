@@ -1,12 +1,12 @@
 {
   "unit": "EMS_10",
   "allowedWeapons": [
-    "ZN_HeatHawk_F@EMS_10",
+    "ZN_HeatHawk_F",
     "ZN_120mmMG@EMS_10",
     "ZN_270mmBazooka@EMS_10"
   ],
   "handheldSlots": {
-    "0": "ZN_HeatHawk_F@EMS_10",
+    "0": "ZN_HeatHawk_F",
     "1": "ZN_120mmMG@EMS_10",
     "3": "ZN_270mmBazooka@EMS_10"
   },
@@ -60,7 +60,7 @@
   "attributes": {
     "name": "兹达",
     "stats": {
-      "hp": 20000,
+      "hp": 16500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -118,5 +118,17 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/EMS_10/EMS_10.ini",
+    "hp": 16500
+  },
+  "kitSecondarySlots": {
+    "kit_0": [
+      4
+    ],
+    "kit_1": [
+      4
+    ]
   }
 }

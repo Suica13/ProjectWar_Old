@@ -57,7 +57,7 @@
   "attributes": {
     "name": "机动扎古",
     "stats": {
-      "hp": 20000,
+      "hp": 23500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -115,5 +115,10 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_11/MS_11.ini",
+    "hp": 23500
+  },
+  "kitSecondarySlots": {}
 }

@@ -1,6 +1,6 @@
 {
   "id": "EF_100mmMG_Blue",
-  "name": "100mm机枪",
+  "name": "100mm机枪_[A动画] Lv1",
   "sourceUnit": "RX_79_BD_1",
   "mountType": "handheld",
   "weapon": {
@@ -288,7 +288,9 @@
     "icon": "ui/weapon-icons/Ciws_1.png",
     "switchAnimation": false,
     "displayIndex": 0,
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "machine_gun_auto",
+    "fireMode": "auto"
   },
   "presentation": {
     "layers": [
@@ -330,7 +332,8 @@
           "kit": [
             "kit_0"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "EF_100mmMG_Blue"
         },
         "requiredParts": [
           "rightArm"
@@ -806,6 +809,12 @@
     },
     "textures": {
       "EF_100mmMG_Blue.png": "weapons/EF_100mmMG_Blue/EF_100mmMG_Blue.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/EF_100mmMG_Blue.gw",
+    "damageComponents": {
+      "shell": 1500
     }
   }
 }

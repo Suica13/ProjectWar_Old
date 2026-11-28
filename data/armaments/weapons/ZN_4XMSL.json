@@ -1,6 +1,6 @@
 {
   "id": "ZN_4XMSL",
-  "name": "4X导弹货柜",
+  "name": "4X导弹货柜_[A动画] Lv1",
   "sourceUnit": "MS_06G",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,9 @@
     "sourceName": "ZN_4XMSL",
     "slot": "primary",
     "clip": "Common_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 5500,
     "damageComponents": {
-      "shell": 1500
+      "shell": 5500
     },
     "hitsPerShot": 1,
     "attack": {
@@ -181,7 +181,7 @@
       "rightArm"
     ],
     "tuning": {
-      "magazine": 3,
+      "magazine": 2,
       "reload": 2,
       "interval": 1,
       "windup": 0,
@@ -190,8 +190,18 @@
       "switchTime": 0.5
     },
     "volley": {
-      "count": 3,
-      "interval": 0.12
+      "count": 2,
+      "interval": 0.5,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        },
+        {
+          "time": 0.5,
+          "barrel": 0
+        }
+      ]
     },
     "energyMode": "magazine",
     "energyCost": 0,
@@ -199,7 +209,23 @@
     "infiniteAmmo": false,
     "lockSeconds": 2,
     "icon": "ui/weapon-icons/Missile_1.png",
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "missile_handheld",
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0.5,
+        "barrel": 0
+      }
+    ],
+    "burst": {
+      "count": 2,
+      "interval": 0.5,
+      "cooldown": 1
+    }
   },
   "presentation": {
     "layers": [
@@ -218,7 +244,8 @@
           "kit": [
             "kit_2"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "ZN_4XMSL"
         },
         "requiredParts": [
           "rightArm"
@@ -694,6 +721,12 @@
     },
     "textures": {
       "ZN_4XMSL.png": "weapons/ZN_4XMSL/ZN_4XMSL.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_4XMSL.gw",
+    "damageComponents": {
+      "shell": 5500
     }
   }
 }

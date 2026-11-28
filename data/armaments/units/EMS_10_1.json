@@ -1,20 +1,21 @@
 {
   "unit": "EMS_10_1",
   "allowedWeapons": [
-    "ZN_HeatHawk_F@EMS_10_1",
+    "ZN_HeatHawk_F",
     "ZN_120mmMG@EMS_10_1",
     "ZN_270mmBazooka@EMS_10_1",
     "ZN_135mmAntiShipSniper"
   ],
   "handheldSlots": {
-    "0": "ZN_HeatHawk_F@EMS_10_1",
+    "0": "ZN_HeatHawk_F",
     "1": "ZN_120mmMG@EMS_10_1",
     "3": "ZN_270mmBazooka@EMS_10_1",
     "4": "ZN_135mmAntiShipSniper"
   },
   "fixedSlots": {
     "2": "none@EMS_10_1",
-    "5": "ZN_Panzerfaust_Orange@EMS_10_1"
+    "5": "ZN_Panzerfaust_Orange@EMS_10_1",
+    "6": "ZN_135mmAntiShipSniper_Sniper_Aim@EMS_10_1__native"
   },
   "kitMelee": {},
   "kits": [
@@ -73,7 +74,7 @@
   "attributes": {
     "name": "兹达[指挥官机]",
     "stats": {
-      "hp": 20000,
+      "hp": 18500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -131,5 +132,21 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/EMS_10_1/EMS_10_1.ini",
+    "hp": 18500
+  },
+  "kitSecondarySlots": {
+    "kit_2": [
+      6,
+      5
+    ],
+    "kit_0": [
+      5
+    ],
+    "kit_1": [
+      5
+    ]
   }
 }

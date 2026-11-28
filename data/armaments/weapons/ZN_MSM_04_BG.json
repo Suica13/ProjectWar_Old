@@ -2,7 +2,7 @@
   "id": "ZN_MSM_04_BG",
   "name": "光束炮",
   "sourceUnit": "MSM_04",
-  "mountType": "handheld",
+  "mountType": "fixed",
   "weapon": {
     "id": "ZN_MSM_04_BG",
     "name": "光束炮",
@@ -18,7 +18,7 @@
       "file": "../../sounds/BeamSprayGun_1.ogg",
       "volume": 0.6
     },
-    "damagePerShot": 1500,
+    "damagePerShot": 3250,
     "hitsPerShot": 1,
     "attack": {
       "steps": [
@@ -61,7 +61,7 @@
       "homingTurnRate": 2.8
     },
     "damageComponents": {
-      "beam": 1500
+      "beam": 3250
     },
     "partBreakModifier": 1,
     "muzzleEffects": [
@@ -181,7 +181,7 @@
       "windup": 0,
       "speed": 1200,
       "range": 1500,
-      "switchTime": 0.5,
+      "switchTime": 0.1,
       "projectileSpeedMultiplier": 8
     },
     "energyMode": "heat",
@@ -195,7 +195,9 @@
     },
     "icon": "ui/weapon-icons/BeamRifle_1.png",
     "balanceStatus": "placeholder",
-    "lockSeconds": 2
+    "lockSeconds": 2,
+    "switchAnimation": false,
+    "template": "beam_gun_single"
   },
   "presentation": {
     "layers": [],
@@ -667,5 +669,14 @@
       }
     },
     "textures": {}
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Beam/ZN_MSM_04_BG.gw",
+    "damageComponents": {
+      "beam": 3250
+    }
+  },
+  "compatibleUnits": [
+    "MSM_04"
+  ]
 }

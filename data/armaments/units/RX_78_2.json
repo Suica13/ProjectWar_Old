@@ -3,12 +3,14 @@
   "allowedWeapons": [
     "EF_SHM",
     "EF_HypeBazooka@RX_78_2",
-    "EF_RX_78_2_BR"
+    "EF_RX_78_2_BR",
+    "EF_BeamSaber_AF"
   ],
   "handheldSlots": {
-    "0": "EF_SHM",
+    "0": "EF_BeamSaber_AF",
     "1": "EF_HypeBazooka@RX_78_2",
-    "3": "EF_RX_78_2_BR"
+    "3": "EF_RX_78_2_BR",
+    "5": "EF_SHM"
   },
   "fixedSlots": {
     "2": "none@RX_78_2",
@@ -39,29 +41,27 @@
     },
     {
       "id": "main_2",
-      "name": "近身格斗套件",
+      "name": "超级流星锤套件",
       "cost": 0
     }
   ],
   "kitSlots": {
     "kit_1": 3,
     "kit_0": 1,
-    "main_2": 4
+    "main_2": 5
   },
   "kitMainSlots": {
     "kit_1": [
       0,
-      3,
-      4
+      3
     ],
     "kit_0": [
       0,
-      1,
-      4
+      1
     ],
     "main_2": [
       0,
-      4
+      5
     ]
   },
   "actions": [
@@ -70,7 +70,7 @@
   "attributes": {
     "name": "高达",
     "stats": {
-      "hp": 20000,
+      "hp": 37500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -128,5 +128,20 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_78_2/RX_78_2.ini",
+    "hp": 37500
+  },
+  "kitSecondarySlots": {
+    "kit_1": [
+      4
+    ],
+    "kit_0": [
+      4
+    ],
+    "main_2": [
+      4
+    ]
   }
 }

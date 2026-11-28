@@ -7,7 +7,8 @@
     "1": "EF_RX_75R_Cannon",
     "2": "none@RX_75R",
     "3": "EF_RX_75R_Cannon_Fake",
-    "4": "EF_RX_75R_DoubleMG"
+    "4": "EF_RX_75R_DoubleMG",
+    "5": "Common_MortarDouble_RX_75R@RX_75R__native"
   },
   "kitMelee": {},
   "kits": [
@@ -33,7 +34,7 @@
   "attributes": {
     "name": "量产型钢坦克",
     "stats": {
-      "hp": 20000,
+      "hp": 12500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -91,5 +92,16 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_75R/RX_75R.ini",
+    "hp": 12500
+  },
+  "kitSecondarySlots": {
+    "standard": [
+      1,
+      4,
+      5
+    ]
   }
 }

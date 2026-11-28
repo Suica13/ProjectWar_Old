@@ -1,6 +1,6 @@
 {
   "id": "EF_90mmMG",
-  "name": "90mm机枪",
+  "name": "90mm机枪_[A/A_FA动画] Lv1",
   "sourceUnit": "RGM_79",
   "weapon": {
     "id": "EF_90mmMG",
@@ -16,7 +16,7 @@
       "file": "../../sounds/MachineGun_1.ogg",
       "volume": 0.3
     },
-    "damagePerShot": 906.25,
+    "damagePerShot": 725,
     "hitsPerShot": 1,
     "attack": {
       "steps": [
@@ -148,7 +148,7 @@
       "alpha": 1
     },
     "damageComponents": {
-      "shell": 906.25
+      "shell": 725
     },
     "en": 20,
     "partBreakModifier": 1,
@@ -267,7 +267,9 @@
     "energyCost": 0,
     "reloadEnergy": 60,
     "infiniteAmmo": false,
-    "icon": "ui/weapon-icons/MachineGun_1.png"
+    "icon": "ui/weapon-icons/MachineGun_1.png",
+    "template": "machine_gun_auto",
+    "fireMode": "auto"
   },
   "presentation": {
     "layers": [
@@ -309,7 +311,8 @@
           "kit": [
             "machine_gun"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "EF_90mmMG"
         },
         "requiredParts": [
           "rightArm"
@@ -1104,5 +1107,11 @@
       "EF_90mmMG.png": "weapons/EF_90mmMG/EF_90mmMG.png"
     }
   },
-  "mountType": "handheld"
+  "mountType": "handheld",
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/EF_90mmMG.gw",
+    "damageComponents": {
+      "shell": 725
+    }
+  }
 }

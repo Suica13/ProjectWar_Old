@@ -16,9 +16,9 @@
     "sourceName": "Common_MortarDouble",
     "slot": "skill",
     "clip": "Common_Cannon_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 3000,
     "damageComponents": {
-      "shell": 1500
+      "shell": 3000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -268,7 +268,8 @@
     },
     "description": "迫击炮技能：攻击目标单元格，每回合一次，使用后本回合不能普通攻击。",
     "maxUsesPerTurn": 1,
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "mortar_barrage"
   },
   "presentation": {
     "layers": [],
@@ -940,5 +941,11 @@
       }
     },
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/Common_MortarDouble.gw",
+    "damageComponents": {
+      "shell": 3000
+    }
   }
 }

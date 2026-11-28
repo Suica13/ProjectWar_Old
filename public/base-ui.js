@@ -1,5 +1,8 @@
+import {profileFiles} from './profile-files.js';
+import {previewActor} from './unit-preview.js';
+import {mountUnitEditor} from './unit-editor.js';
 import { ROOM_CAPACITY } from "./room-limits.js";
-import { loadoutCost,costLabel,orderedInventory,inventoryNumber,unitData, UNIT_IDS, kitSlot, normalizeLoadout, normalizeFormation, formationLoadouts, mainSlots, normalizeInventory, inventoryUnits } from "./catalog.js";
+import { loadoutCost,costLabel,orderedInventory,inventoryNumber,unitData, UNIT_IDS, kitSlot, normalizeLoadout, normalizeFormation, formationLoadouts, mainSlots, secondarySlots, normalizeInventory, inventoryUnits } from "./catalog.js";
 import { assetUrl } from "./assets.js";
 import { drawActor } from "./skeleton.js";
 import { drawRoleBadge } from "./unit-badge.js";
@@ -31,20 +34,14 @@ const fresh = () => ({
   secondary: true,
   facilities: { hq: 1, factory: 1, giantFactory: 1, beacon: 1, academy: 1 },
 });
-export function validateProfile(value) {
+let profileCatalog;
+export function validateProfile(value, catalog=profileCatalog) {
+  const knownKit=(unit,kit)=>typeof kit==='string' && (catalog ? unitData(catalog,unit).unit.weaponKits.some(k=>k.id===kit) : /^(?:beam_spray|machine_gun|bazooka|beam_rifle|cannon|missile_launcher|kit_\d+|special_[\w]+)$/.test(kit));
   if (
     value?.version !== 1 ||
     !UNIT_IDS.includes(value.unit) ||
     ![0, 1].includes(value.main) ||
-    (value.kit !== undefined &&
-      ![
-        "beam_spray",
-        "machine_gun",
-        "bazooka",
-        "beam_rifle",
-        "cannon",
-        "missile_launcher", "kit_2", "kit_4",
-      ].includes(value.kit)) ||
+    (value.kit !== undefined && !knownKit(value.unit,value.kit)) ||
     typeof value.secondary !== "boolean" ||
     typeof value.name !== "string" ||
     !value.name.trim() ||
@@ -65,15 +62,7 @@ export function validateProfile(value) {
     }).map(id=>[id,{name:String(value.unitPilots[id].name||""),portrait:value.unitPilots[id].portrait}])),
     unit: value.unit,
     loadouts: Object.fromEntries(
-      UNIT_IDS.filter((id) =>
-        [
-          "beam_spray",
-          "machine_gun",
-          "bazooka",
-          "beam_rifle",
-          "cannon",
-          "missile_launcher", "kit_2", "kit_4",
-        ].includes(value.loadouts?.[id]),
+      UNIT_IDS.filter((id) => knownKit(id,value.loadouts?.[id])
       ).map((id) => [id, value.loadouts[id]]),
     ),
     main: 1,
@@ -84,6 +73,7 @@ export function validateProfile(value) {
 export class BaseUI {
   constructor(data, images, actions) {
     this.data = data;
+    profileCatalog=data;
     this.images = images;
     this.actions = actions;
     this.page = "lobby";
@@ -94,9 +84,9 @@ export class BaseUI {
     });
     this.profile = fresh();
     try {
-      const stored = localStorage.getItem("projectwar-profile");
+      const stored = profileFiles.restored || localStorage.getItem("projectwar-profile");
       if (stored) this.profile = validateProfile(JSON.parse(stored));
-    } catch {}
+    } catch {profileFiles.rejectRestore();}
     document
       .querySelectorAll("[data-page]")
       .forEach((b) => (b.onclick = () => this.go(b.dataset.page)));
@@ -111,6 +101,7 @@ export class BaseUI {
       ...this.profile,
       ...normalizeLoadout(this.data, this.profile),
     };
+    profileFiles.mount(this, validateProfile);
     this.render();
     this.go("lobby");
   }
@@ -121,6 +112,7 @@ export class BaseUI {
     this.profile.loadouts = { [this.profile.unit]: this.profile.kit, ...this.profile.loadouts };
     try {
       localStorage.setItem("projectwar-profile", JSON.stringify(this.profile));
+      profileFiles.save(this.profile);
       $("menuNotice").textContent = "配置已保存";
     } catch {
       $("menuNotice").textContent = "浏览器不允许本地保存，请检查存储权限";
@@ -375,7 +367,7 @@ export class BaseUI {
     };
     const chosen = [
       ...mainSlots(data,this.profile.kit).map((slot,index)=>[`MAIN ${index+1}`,data.weapons[slot]]),
-      ["副武器 1 / Q", data.weapons[2]],
+      ...secondarySlots(data,this.profile.kit).map((slot,i)=>[`SUB ${i+1} / Q / Tab`,data.weapons[slot]]),
       ...(data.skills || []).map((w) => ["技能", w]),
     ];
     for (const [slot, w] of chosen) {
@@ -395,7 +387,7 @@ export class BaseUI {
         desc = document.createElement("p");
       tag.textContent = w.slot === "skill" ? "\u884c\u52a8 / E" : slot;
       const slotBadge=document.createElement("b");slotBadge.className="armament-slot";
-      slotBadge.textContent=w.slot==="skill"?"E":w===data.weapons[2]?"Q":String(mainSlots(data,this.profile.kit).indexOf(data.weapons.indexOf(w))+1);
+      slotBadge.textContent=w.slot==="skill"?"E":secondarySlots(data,this.profile.kit).includes(data.weapons.indexOf(w))?"Q":String(mainSlots(data,this.profile.kit).indexOf(data.weapons.indexOf(w))+1);
       slotBadge.title=tag.textContent;card.append(slotBadge);
       title.textContent = w.name;
       desc.textContent = `伤害 ${w.damagePerShot || 0} · DP ${w.nativePayload?.DpDamage || 0}`;
@@ -447,6 +439,13 @@ export class BaseUI {
       card.append(more);
       $("armamentList").append(card);
     }
+    for(const ability of u.abilities||[]){
+      const card=document.createElement('article');card.className='armament-card';card.dataset.kind='skills';
+      const img=document.createElement('img');img.className='armament-icon';if(ability.icon)img.src=assetUrl(ability.icon);else img.hidden=true;img.alt='';
+      const name=document.createElement('strong');name.textContent=ability.name;
+      const detail=document.createElement('span');detail.textContent=(ability.type==='fullboost'&&u.abilities.some(a=>a.type==='overdrive'))?'H \u6309\u4f4f 1s / 60s':ability.type==='transform'?'T \u53d8\u5f62':ability.type==='flight'?'G \u5207\u6362\u98de\u884c':'F \u6309\u4f4f 1s / 60s';
+      card.append(img,name,detail);$('armamentList').append(card);
+    }
     const selectTab = (tab) => {
       this.armamentTab = tab;
       document
@@ -465,6 +464,7 @@ export class BaseUI {
     this.storage();
     $("customUnitList").scrollTop=listScroll;
     this.draw($("hangarPreview"), 0, 1.5, this.profile.unit);
+    mountUnitEditor(this);
   }
   storage(host=$("customUnitList"),pick=null) {
     if(!host)return;
@@ -560,7 +560,7 @@ export class BaseUI {
       card.querySelector(".formation-switch").onclick = () => this.openFormationPicker(index);
       card.querySelector(".formation-customize").onclick = () => this.openCustomize(id,index);
       host.append(card);
-      this.draw(card.querySelector('canvas'), 0, 4, id);
+      this.draw(card.querySelector('canvas'), 0, 4, id, kit);
     });
   }
   facilities() {
@@ -661,30 +661,12 @@ export class BaseUI {
         l.img.height * l.scale * scale,
       );
   }
-  draw(canvas, time, scale = 6, unitId = this.profile.unit) {
+  draw(canvas, time, scale = 6, unitId = this.profile.unit, selectedKit) {
     const data = unitData(this.data, unitId),
       images = this.images.units?.[unitId] || this.images;
     const c = canvas.getContext("2d");
     c.clearRect(0, 0, canvas.width, canvas.height);
-    const a = {
-        x: 0,
-        y: 0,
-        angle: Math.PI / 2,
-        unitId,
-        staticPose: true,
-        slot: 1,
-        kit:
-          this.profile.unit === unitId
-            ? this.profile.kit
-            : this.profile.loadouts?.[unitId] || data.unit.weaponKits[0].id,
-        shield: data.unit.shield.hp,
-        hp: data.unit.stats.hp,
-        clip: "Common_Idle",
-        clipStart: 0,
-        walkStart: 0,
-        preview: true,
-      },
-      pose = {};
+    const a = previewActor(this.data,this.profile,unitId,selectedKit);
     // ProjectGreed uses one map-cell camera and model origin, not sprite bounds.
     scale =
       ((Math.min(canvas.width, canvas.height) - 48) / 160) *
@@ -694,6 +676,8 @@ export class BaseUI {
     a.x = canvas.width / 2;
     a.y = canvas.height / 2;
     canvas.dataset.previewScale = String(scale);
+    canvas.dataset.previewWeapon = unitData(this.data,a).weapons[a.slot]?.id || "";
+    canvas.dataset.previewKit = a.kit;
     drawActor(c, data, images, a, 0, scale);
   }
   frame() {}

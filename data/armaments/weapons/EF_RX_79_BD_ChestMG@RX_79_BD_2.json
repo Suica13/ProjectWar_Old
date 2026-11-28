@@ -16,9 +16,9 @@
     "sourceName": "EF_RX_79_BD_ChestMG",
     "slot": "primary",
     "clip": null,
-    "damagePerShot": 1500,
+    "damagePerShot": 550,
     "damageComponents": {
-      "shell": 1500
+      "shell": 550
     },
     "hitsPerShot": 1,
     "attack": {
@@ -302,11 +302,19 @@
       "EF_RX_79_BD_ChestMG",
       "EF_RX_79_BD_ChestMG_L"
     ],
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "machine_gun_auto",
+    "fireMode": "auto"
   },
   "presentation": {
     "layers": [],
     "animations": {},
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/EF_RX_79_BD_ChestMG.gw",
+    "damageComponents": {
+      "shell": 550
+    }
   }
 }

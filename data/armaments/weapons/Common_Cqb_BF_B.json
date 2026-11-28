@@ -16,10 +16,10 @@
     "sourceName": "Common_Cqb_BF_B",
     "slot": "secondary",
     "clip": "Common_Melee_B",
-    "damagePerShot": 8000,
+    "damagePerShot": 4000,
     "damageComponents": {
-      "melee": 4000,
-      "meleeShell": 4000
+      "melee": 2000,
+      "meleeShell": 2000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -79,7 +79,7 @@
     "nativePayload": {
       "CqbDamage": 2000,
       "CqbShellDamage": 2000,
-      "DpDamage": 937.5,
+      "DpDamage": 750,
       "PartBreakModifier": 0.5,
       "CockpitBreakModifier": 1,
       "PilotDamageModifier": 1,
@@ -174,8 +174,8 @@
         "comboHoldTime": 0.5,
         "beamDamage": 0,
         "shellDamage": 0,
-        "cqbDamage": 4000,
-        "dpDamage": 937.5,
+        "cqbDamage": 2000,
+        "dpDamage": 750,
         "partBreakMultiplierPercent": 100,
         "maxTargets": 2,
         "damageFalloffRate": 1,
@@ -211,8 +211,8 @@
         "comboHoldTime": 0.5,
         "beamDamage": 0,
         "shellDamage": 0,
-        "cqbDamage": 4000,
-        "dpDamage": 937.5,
+        "cqbDamage": 2000,
+        "dpDamage": 750,
         "partBreakMultiplierPercent": 100,
         "maxTargets": 2,
         "damageFalloffRate": 1,
@@ -248,11 +248,19 @@
     "energyCost": 0,
     "reloadEnergy": 0,
     "infiniteAmmo": true,
-    "icon": "ui/weapon-icons/Cqb_1.png"
+    "icon": "ui/weapon-icons/Cqb_1.png",
+    "template": "intrinsic_melee"
   },
   "presentation": {
     "layers": [],
     "animations": {},
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Cqb/Common_Cqb_BF.gw",
+    "damageComponents": {
+      "melee": 2000,
+      "meleeShell": 2000
+    }
   }
 }

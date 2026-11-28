@@ -1,6 +1,6 @@
 {
   "id": "ZN_120mmMGShortVer",
-  "name": "120mm机枪",
+  "name": "120mm机枪_[A动画] Lv1",
   "sourceUnit": "MS_06D",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,9 @@
     "sourceName": "ZN_120mmMGShortVer",
     "slot": "primary",
     "clip": "Common_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 450,
     "damageComponents": {
-      "shell": 1500
+      "shell": 450
     },
     "hitsPerShot": 1,
     "attack": {
@@ -320,7 +320,9 @@
     "icon": "ui/weapon-icons/Ciws_1.png",
     "switchAnimation": false,
     "displayIndex": 0,
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "machine_gun_auto",
+    "fireMode": "auto"
   },
   "presentation": {
     "layers": [
@@ -362,7 +364,8 @@
           "kit": [
             "kit_0"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "ZN_120mmMGShortVer"
         },
         "requiredParts": [
           "rightArm"
@@ -838,6 +841,12 @@
     },
     "textures": {
       "ZN_120mmMGShortVer.png": "weapons/ZN_120mmMGShortVer/ZN_120mmMGShortVer.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_120mmMGShortVer.gw",
+    "damageComponents": {
+      "shell": 450
     }
   }
 }

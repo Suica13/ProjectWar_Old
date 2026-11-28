@@ -202,27 +202,6 @@
       ]
     },
     {
-      "name": "EF_BeamJavelin_BF",
-      "texture": "EF_BeamJavelin.png",
-      "bone": "RightWeapon",
-      "order": 4.5,
-      "scale": 1,
-      "rotation": 0,
-      "frames": 2,
-      "frame": 1,
-      "offset": {
-        "x": 9,
-        "y": 22
-      },
-      "visibleWhen": {
-        "weaponDisplayIndex": 1,
-        "heldWeapon": "EF_BeamJavelin_BF_B"
-      },
-      "requiredParts": [
-        "rightArm"
-      ]
-    },
-    {
       "name": "Body",
       "texture": "RX_78_1_Body_1.png",
       "bone": "Body",
@@ -265,47 +244,6 @@
           ]
         }
       }
-    },
-    {
-      "name": "EF_BeamSaber_Double_AALDF",
-      "texture": "EF_BeamSaber.png",
-      "bone": "RightWeapon",
-      "order": 5.4,
-      "scale": 0.85,
-      "rotation": -16,
-      "frames": 5,
-      "frame": 1,
-      "offset": {
-        "x": 6,
-        "y": 22
-      },
-      "visibleWhen": {
-        "weaponDisplayIndex": 2
-      },
-      "requiredParts": [
-        "rightArm"
-      ]
-    },
-    {
-      "name": "EF_BeamSaber_Double_AALDF_L",
-      "texture": "EF_BeamSaber.png",
-      "bone": "LeftWeapon",
-      "order": 5.4,
-      "scale": 0.85,
-      "scaleX": -1,
-      "rotation": 16,
-      "frames": 5,
-      "frame": 1,
-      "offset": {
-        "x": -6,
-        "y": 22
-      },
-      "visibleWhen": {
-        "weaponDisplayIndex": 2
-      },
-      "requiredParts": [
-        "leftArm"
-      ]
     },
     {
       "name": "EF_100mmMG",
@@ -14392,14 +14330,14 @@
     }
   },
   "originalSlots": {
-    "0": "EF_BeamJavelin_BF_B",
+    "0": "EF_BeamJavelin_BF",
     "1": "EF_100mmMG@RX_78_1",
     "3": "EF_HypeBazooka@RX_78_1",
     "4": "EF_RX_78_1_BR"
   },
   "originalKitMelee": {
-    "machine_gun": "EF_BeamJavelin_BF_B",
-    "bazooka": "EF_BeamJavelin_BF_B",
+    "machine_gun": "EF_BeamJavelin_BF",
+    "bazooka": "EF_BeamJavelin_BF",
     "beam_rifle": "EF_BeamSaber_Double_AALDF"
   },
   "originalKitSlots": {

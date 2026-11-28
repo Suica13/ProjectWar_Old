@@ -78,7 +78,7 @@
   "attributes": {
     "name": "吉姆",
     "stats": {
-      "hp": 26500,
+      "hp": 21000,
       "en": 750,
       "cost": 250,
       "adaptability": {
@@ -136,5 +136,20 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini",
+    "hp": 21000
+  },
+  "kitSecondarySlots": {
+    "beam_spray": [
+      2
+    ],
+    "machine_gun": [
+      2
+    ],
+    "bazooka": [
+      2
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "id": "ZN_TwinBeamSword_A",
-  "name": "双刃光束剑",
+  "name": "双刃光束军刀_A Lv1",
   "sourceUnit": "MS_14A",
   "weapon": {
     "id": "ZN_TwinBeamSword_A",
-    "name": "双刃光束剑",
+    "name": "双刃光束军刀_A Lv1",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -12,10 +12,10 @@
     "clip": "Common_Melee_A",
     "slot": "secondary",
     "sourceName": "ZN_TwinBeamSword_A",
-    "damagePerShot": 14000,
+    "damagePerShot": 6000,
     "damageComponents": {
-      "melee": 7000,
-      "meleeBeam": 7000
+      "melee": 3000,
+      "meleeBeam": 3000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -52,9 +52,9 @@
     "partBreakModifier": 1.25,
     "category": "melee",
     "nativePayload": {
-      "CqbDamage": 3500,
-      "CqbBeamDamage": 3500,
-      "DpDamage": 1062.5,
+      "CqbDamage": 3000,
+      "CqbBeamDamage": 3000,
+      "DpDamage": 750,
       "PartBreakModifier": 1.25,
       "CockpitBreakModifier": 0.75,
       "PilotDamageModifier": 1,
@@ -114,17 +114,11 @@
     },
     "changeHeldWeapon": true,
     "displayIndex": 1,
-    "level": 2,
-    "levelSource": "Units/BattleUnits/Weapon/Cqb/ZN_TwinBeamSword_A_Lv2.gw",
+    "level": 1,
+    "levelSource": "Units/BattleUnits/Weapon/Cqb/ZN_TwinBeamSword_A.gw",
     "localization": {
       "zh": {
-        "name": "双刃光束剑"
-      },
-      "en": {
-        "name": "Twin Beam Sword"
-      },
-      "ja": {
-        "name": "ビーム・ナギナタ"
+        "name": "双刃光束军刀_A Lv1"
       }
     },
     "source": {
@@ -154,41 +148,6 @@
         "y": 0
       }
     },
-    "combos": [
-      {
-        "playOnFullBodyLayer": 0,
-        "animationDuration": 1.36,
-        "attackSoundVolume": 0.15,
-        "effectStart": 0,
-        "effectPlaybackSpeed": 1,
-        "effectSkipSound": 0,
-        "hitEffectSkipSound": 0,
-        "hitFeedbackStrength": 1,
-        "hitboxStartFrame": 7,
-        "hitboxEndFrame": 23,
-        "comboAcceptStart": 0.5,
-        "comboHoldTime": 0.5,
-        "beamDamage": 7000,
-        "shellDamage": 0,
-        "cqbDamage": 7000,
-        "dpDamage": 1062.5,
-        "partBreakMultiplierPercent": 100,
-        "maxTargets": 2,
-        "damageFalloffRate": 1,
-        "additionalMovementStart": 0,
-        "additionalMovementEnd": 0.25,
-        "additionalMovementDirection": 0,
-        "additionalMovementBaseDistance": 2,
-        "additionalMovementMaxDistance": 4,
-        "additionalMovementSpeedFactor": 0.15,
-        "playBoostStartEffect": 0,
-        "hitStart": 0.24,
-        "hitEnd": 0.43999999999999995,
-        "clip": "Common_Melee_A",
-        "playbackRate": 1.25,
-        "sourceWindup": 0.6
-      }
-    ],
     "tuning": {
       "magazine": 0,
       "reload": 0,
@@ -203,29 +162,16 @@
     "energyCost": 0,
     "reloadEnergy": 0,
     "infiniteAmmo": true,
-    "icon": "ui/weapon-icons/Cqb_1.png"
+    "icon": "ui/weapon-icons/Cqb_1.png",
+    "template": "melee_A",
+    "meleeEffects": [
+      [
+        "Cqb_Fire_1_Yellow_R"
+      ]
+    ]
   },
   "presentation": {
     "layers": [
-      {
-        "name": "Body_BeamSaber",
-        "texture": "ZN_TwinBeamSword.png",
-        "bone": "Body",
-        "order": 3,
-        "scaleY": 0.75,
-        "rotation": 75,
-        "frames": 2,
-        "frame": 0,
-        "offset": {
-          "x": 10,
-          "y": -7.5
-        },
-        "visibleWhen": {
-          "weaponDisplayIndex": {
-            "not": 1
-          }
-        }
-      },
       {
         "name": "ZN_TwinBeamSword_A",
         "texture": "ZN_TwinBeamSword.png",
@@ -240,7 +186,8 @@
           "y": 24
         },
         "visibleWhen": {
-          "weaponDisplayIndex": 1
+          "weaponDisplayIndex": 1,
+          "heldWeapon": "ZN_TwinBeamSword_A"
         },
         "requiredParts": [
           "rightArm"
@@ -1138,5 +1085,18 @@
       "ZN_TwinBeamSword.png": "weapons/ZN_TwinBeamSword_A/ZN_TwinBeamSword.png"
     }
   },
-  "mountType": "handheld"
+  "mountType": "handheld",
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Cqb/ZN_TwinBeamSword_A.gw",
+    "damageComponents": {
+      "melee": 3000,
+      "meleeBeam": 3000
+    }
+  },
+  "sharedMelee": true,
+  "meleeVariant": {
+    "combo": "A",
+    "level": 1,
+    "color": "Yellow"
+  }
 }

@@ -262,30 +262,6 @@
       ]
     },
     {
-      "name": "ZN_HeatSaber_AF",
-      "texture": "ZN_HeatSaber.png",
-      "bone": "RightArm",
-      "order": 5.5,
-      "scale": 1,
-      "rotation": -15,
-      "frames": 2,
-      "frame": 1,
-      "offset": {
-        "x": 3,
-        "y": 30
-      },
-      "requiredParts": [
-        "rightArm"
-      ],
-      "visibleWhen": {
-        "kit": [
-          "kit_1",
-          "kit_0"
-        ],
-        "weaponDisplayIndex": 1
-      }
-    },
-    {
       "name": "ShoulderL",
       "texture": "MS_09D_ShoulderL_1.png",
       "bone": "LeftShoulder",
@@ -10831,7 +10807,7 @@
     }
   },
   "originalSlots": {
-    "0": "ZN_HeatSaber_AF_A",
+    "0": "ZN_HeatSaber_AF",
     "1": "ZN_MMP80MG@MS_09D",
     "3": "ZN_360mmBazooka@MS_09D"
   },

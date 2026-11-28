@@ -39,7 +39,7 @@
   "attributes": {
     "name": "伊芙利特改",
     "stats": {
-      "hp": 20000,
+      "hp": 32500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -97,5 +97,15 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_08TX_Kai/MS_08TX_Kai.ini",
+    "hp": 32500
+  },
+  "kitSecondarySlots": {
+    "standard": [
+      3,
+      4
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "id": "EF_BeamSaber_Double_AALDF",
-  "name": "双光束军刀",
+  "name": "光束军刀_双持_AALDoubleF Lv1",
   "sourceUnit": "RX_78_1",
   "weapon": {
     "id": "EF_BeamSaber_Double_AALDF",
-    "name": "双光束军刀",
+    "name": "光束军刀_双持_AALDoubleF Lv1",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -12,10 +12,10 @@
     "sourceName": "EF_BeamSaber_Double_AALDF",
     "slot": "secondary",
     "clip": "Common_Melee_A",
-    "damagePerShot": 13000,
+    "damagePerShot": 5000,
     "damageComponents": {
-      "melee": 6500,
-      "meleeBeam": 6500
+      "melee": 2500,
+      "meleeBeam": 2500
     },
     "hitsPerShot": 1,
     "attack": {
@@ -104,9 +104,9 @@
       "space": 1
     },
     "nativePayload": {
-      "CqbDamage": 3250,
-      "CqbBeamDamage": 3250,
-      "DpDamage": 937.5,
+      "CqbDamage": 2500,
+      "CqbBeamDamage": 2500,
+      "DpDamage": 750,
       "PartBreakModifier": 1.25,
       "CockpitBreakModifier": 0.75,
       "PilotDamageModifier": 1,
@@ -167,17 +167,11 @@
       ]
     },
     "category": "melee",
-    "level": 2,
-    "levelSource": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_Double_AALDF_Lv2.gw",
+    "level": 1,
+    "levelSource": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_Double_AALDF.gw",
     "localization": {
       "zh": {
-        "name": "双光束军刀"
-      },
-      "en": {
-        "name": "Twin Beam Sabers"
-      },
-      "ja": {
-        "name": "二刀ビーム・サーベル"
+        "name": "光束军刀_双持_AALDoubleF Lv1"
       }
     },
     "requiredParts": [],
@@ -232,120 +226,6 @@
         "pilotCqbSkillFinal"
       ]
     },
-    "combos": [
-      {
-        "playOnFullBodyLayer": 0,
-        "animationDuration": 1.3199999999999998,
-        "attackSoundVolume": 0.15,
-        "effectStart": 0,
-        "effectPlaybackSpeed": 1,
-        "effectSkipSound": 0,
-        "hitEffectSkipSound": 0,
-        "hitFeedbackStrength": 1,
-        "hitboxStartFrame": 7,
-        "hitboxEndFrame": 23,
-        "comboAcceptStart": 0.5,
-        "comboHoldTime": 0.5,
-        "beamDamage": 6500,
-        "shellDamage": 0,
-        "cqbDamage": 6500,
-        "dpDamage": 937.5,
-        "partBreakMultiplierPercent": 100,
-        "maxTargets": 2,
-        "damageFalloffRate": 1,
-        "additionalMovementStart": 0,
-        "additionalMovementEnd": 0.25,
-        "additionalMovementDirection": 0,
-        "additionalMovementBaseDistance": 2,
-        "additionalMovementMaxDistance": 4,
-        "additionalMovementSpeedFactor": 0.15,
-        "playBoostStartEffect": 0,
-        "hitStart": 0.2,
-        "hitEnd": 0.4,
-        "clip": "Common_Melee_A",
-        "playbackRate": 1.25,
-        "sourceWindup": 0.6,
-        "swingEffects": [
-          "Cqb_Fire_1_Pink_R"
-        ],
-        "strikes": 1
-      },
-      {
-        "playOnFullBodyLayer": 0,
-        "animationDuration": 1.5599999999999998,
-        "attackSoundVolume": 0.15,
-        "effectStart": 0,
-        "effectPlaybackSpeed": 1,
-        "effectSkipSound": 0,
-        "hitEffectSkipSound": 0,
-        "hitFeedbackStrength": 1,
-        "hitboxStartFrame": 7,
-        "hitboxEndFrame": 23,
-        "comboAcceptStart": 0.5,
-        "comboHoldTime": 0.5,
-        "beamDamage": 6500,
-        "shellDamage": 0,
-        "cqbDamage": 6500,
-        "dpDamage": 937.5,
-        "partBreakMultiplierPercent": 100,
-        "maxTargets": 2,
-        "damageFalloffRate": 1,
-        "additionalMovementStart": 0,
-        "additionalMovementEnd": 0.25,
-        "additionalMovementDirection": 0,
-        "additionalMovementBaseDistance": 2,
-        "additionalMovementMaxDistance": 4,
-        "additionalMovementSpeedFactor": 0.15,
-        "playBoostStartEffect": 0,
-        "hitStart": 0.2,
-        "hitEnd": 0.4,
-        "clip": "Common_Melee_A_L",
-        "playbackRate": 1.25,
-        "sourceWindup": 0.3,
-        "swingEffects": [
-          "Cqb_Fire_1_Pink_L"
-        ],
-        "strikes": 1
-      },
-      {
-        "playOnFullBodyLayer": 0,
-        "animationDuration": 1.5599999999999998,
-        "attackSoundVolume": 0.15,
-        "effectStart": 0,
-        "effectPlaybackSpeed": 1,
-        "effectSkipSound": 0,
-        "hitEffectSkipSound": 0,
-        "hitFeedbackStrength": 1,
-        "hitboxStartFrame": 7,
-        "hitboxEndFrame": 23,
-        "comboAcceptStart": 0.5,
-        "comboHoldTime": 0.5,
-        "beamDamage": 6500,
-        "shellDamage": 0,
-        "cqbDamage": 6500,
-        "dpDamage": 937.5,
-        "partBreakMultiplierPercent": 100,
-        "maxTargets": 2,
-        "damageFalloffRate": 1,
-        "additionalMovementStart": 0,
-        "additionalMovementEnd": 0.25,
-        "additionalMovementDirection": 0,
-        "additionalMovementBaseDistance": 2,
-        "additionalMovementMaxDistance": 4,
-        "additionalMovementSpeedFactor": 0.15,
-        "playBoostStartEffect": 0,
-        "hitStart": 0.2,
-        "hitEnd": 0.4,
-        "clip": "Common_Melee_Double_F",
-        "playbackRate": 1.25,
-        "sourceWindup": 0.3,
-        "swingEffects": [
-          "Cqb_Fire_1_Pink_R",
-          "Cqb_Fire_1_Pink_L"
-        ],
-        "strikes": 2
-      }
-    ],
     "tuning": {
       "magazine": 0,
       "reload": 0,
@@ -360,7 +240,20 @@
     "energyCost": 0,
     "reloadEnergy": 0,
     "infiniteAmmo": true,
-    "icon": "ui/weapon-icons/Cqb_1.png"
+    "icon": "ui/weapon-icons/Cqb_1.png",
+    "template": "melee_A_A_L_Double_F",
+    "meleeEffects": [
+      [
+        "Cqb_Fire_1_Pink_R"
+      ],
+      [
+        "Cqb_Fire_1_Pink_L"
+      ],
+      [
+        "Cqb_Fire_1_Pink_R",
+        "Cqb_Fire_1_Pink_L"
+      ]
+    ]
   },
   "presentation": {
     "layers": [
@@ -378,7 +271,8 @@
           "y": 22
         },
         "visibleWhen": {
-          "weaponDisplayIndex": 2
+          "weaponDisplayIndex": 2,
+          "heldWeapon": "EF_BeamSaber_Double_AALDF"
         },
         "requiredParts": [
           "rightArm"
@@ -399,7 +293,8 @@
           "y": 22
         },
         "visibleWhen": {
-          "weaponDisplayIndex": 2
+          "weaponDisplayIndex": 2,
+          "heldWeapon": "EF_BeamSaber_Double_AALDF"
         },
         "requiredParts": [
           "leftArm"
@@ -2672,6 +2567,86 @@
               ]
             ]
           },
+          "Attachment12": {
+            "x": [
+              [
+                0.25,
+                0
+              ],
+              [
+                0.5,
+                0
+              ],
+              [
+                0.75,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1.5,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0.25,
+                0
+              ],
+              [
+                0.5,
+                0
+              ],
+              [
+                0.75,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1.5,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0.25,
+                60
+              ],
+              [
+                0.5,
+                60
+              ],
+              [
+                0.75,
+                0
+              ],
+              [
+                1,
+                -90
+              ],
+              [
+                1.5,
+                -90
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
           "LeftWeapon": {
             "x": [
               [
@@ -3020,8 +2995,21 @@
       }
     },
     "textures": {
-      "EF_BeamSaber.png": "weapons/EF_BeamSaber_Double_AALDF/EF_BeamSaber.png"
+      "EF_BeamSaber.png": "weapons/shared-melee/EF_BeamSaber.png"
     }
   },
-  "mountType": "handheld"
+  "mountType": "handheld",
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_Double_AALDF.gw",
+    "damageComponents": {
+      "melee": 2500,
+      "meleeBeam": 2500
+    }
+  },
+  "sharedMelee": true,
+  "meleeVariant": {
+    "combo": "AALDoubleF",
+    "level": 1,
+    "color": "Pink"
+  }
 }

@@ -1,6 +1,6 @@
 {
   "id": "ZN_MS_06C_Bombing_Nuke",
-  "name": "核弹轰炸",
+  "name": "核弹轰炸_[A_LongTime/A动画] Lv1",
   "sourceUnit": "MS_06C",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,9 @@
     "sourceName": "ZN_MS_06C_Bombing_Nuke",
     "slot": "primary",
     "clip": "Common_Shoot_A_LongTime",
-    "damagePerShot": 1500,
+    "damagePerShot": 12000,
     "damageComponents": {
-      "shell": 1500
+      "shell": 12000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -226,7 +226,8 @@
       "shape": "circle"
     },
     "description": "指定目标格为圆心，半径3格圆形范围造成30000基础实弹伤害；每条命限用1次。",
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "nuke"
   },
   "presentation": {
     "layers": [
@@ -269,7 +270,8 @@
           "kit": [
             "standard"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "ZN_MS_06C_Bombing_Nuke"
         },
         "requiredParts": [
           "rightArm"
@@ -1210,6 +1212,12 @@
     },
     "textures": {
       "ZN_270mmBazookaEarly.png": "weapons/ZN_MS_06C_Bombing_Nuke/ZN_270mmBazookaEarly.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_MS_06C_Bombing_Nuke.gw",
+    "damageComponents": {
+      "shell": 12000
     }
   }
 }

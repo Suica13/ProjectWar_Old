@@ -1,6 +1,6 @@
 {
   "id": "EF_GroundTypeMissileLauncher@RX_79_G",
-  "name": "陆战型导弹发射器",
+  "name": "陆战型导弹发射器_[A动画] Lv2",
   "sourceUnit": "RX_79_G",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,9 @@
     "sourceName": "EF_GroundTypeMissileLauncher",
     "slot": "primary",
     "clip": "Common_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 4500,
     "damageComponents": {
-      "shell": 1500
+      "shell": 4500
     },
     "hitsPerShot": 1,
     "attack": {
@@ -206,7 +206,21 @@
     },
     "volley": {
       "count": 3,
-      "interval": 0.12
+      "interval": 0.3,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        },
+        {
+          "time": 0.3,
+          "barrel": 0
+        },
+        {
+          "time": 0.5999999999999999,
+          "barrel": 0
+        }
+      ]
     },
     "energyMode": "magazine",
     "energyCost": 0,
@@ -214,7 +228,27 @@
     "infiniteAmmo": false,
     "lockSeconds": 2,
     "icon": "ui/weapon-icons/Missile_1.png",
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "missile_handheld",
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0.3,
+        "barrel": 0
+      },
+      {
+        "time": 0.5999999999999999,
+        "barrel": 0
+      }
+    ],
+    "burst": {
+      "count": 3,
+      "interval": 0.29999999999999993,
+      "cooldown": 1
+    }
   },
   "presentation": {
     "layers": [
@@ -233,7 +267,8 @@
           "kit": [
             "missile_launcher"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "EF_GroundTypeMissileLauncher"
         },
         "requiredParts": [
           "rightArm"
@@ -689,6 +724,12 @@
     },
     "textures": {
       "EF_GroundTypeMissileLauncher.png": "weapons/EF_GroundTypeMissileLauncher@RX_79_G/EF_GroundTypeMissileLauncher.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeMissileLauncher_Lv2.gw",
+    "damageComponents": {
+      "shell": 4500
     }
   }
 }

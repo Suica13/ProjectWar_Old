@@ -1,11 +1,11 @@
 {
   "id": "ZN_HeatSaber_F",
-  "name": "热能军刀",
+  "name": "热能军刀_F Lv1",
   "sourceUnit": "MS_10",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_HeatSaber_F",
-    "name": "热能军刀",
+    "name": "热能军刀_F Lv1",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -15,7 +15,8 @@
     "clip": "Common_Melee_F",
     "damagePerShot": 5000,
     "damageComponents": {
-      "melee": 5000
+      "melee": 2500,
+      "meleeShell": 2500
     },
     "hitsPerShot": 1,
     "attack": {
@@ -61,7 +62,7 @@
     "nativePayload": {
       "CqbDamage": 2500,
       "CqbShellDamage": 2500,
-      "DpDamage": 300,
+      "DpDamage": 750,
       "PartBreakModifier": 1.25,
       "CockpitBreakModifier": 0.75,
       "PilotDamageModifier": 1,
@@ -128,13 +129,7 @@
     },
     "localization": {
       "zh": {
-        "name": "光束军刀"
-      },
-      "ja": {
-        "name": "ビーム・サーベル"
-      },
-      "en": {
-        "name": "Beam Saber"
+        "name": "热能军刀_F Lv1"
       }
     },
     "requiredParts": [
@@ -155,41 +150,6 @@
       "damagePerShot": 5000,
       "en": 0
     },
-    "combos": [
-      {
-        "playOnFullBodyLayer": 0,
-        "animationDuration": 1.36,
-        "attackSoundVolume": 0.15,
-        "effectStart": 0,
-        "effectPlaybackSpeed": 1,
-        "effectSkipSound": 0,
-        "hitEffectSkipSound": 0,
-        "hitFeedbackStrength": 1,
-        "hitboxStartFrame": 7,
-        "hitboxEndFrame": 23,
-        "comboAcceptStart": 0.5,
-        "comboHoldTime": 0.5,
-        "beamDamage": 0,
-        "shellDamage": 0,
-        "cqbDamage": 5000,
-        "dpDamage": 300,
-        "partBreakMultiplierPercent": 100,
-        "maxTargets": 2,
-        "damageFalloffRate": 1,
-        "additionalMovementStart": 0,
-        "additionalMovementEnd": 0.25,
-        "additionalMovementDirection": 0,
-        "additionalMovementBaseDistance": 2,
-        "additionalMovementMaxDistance": 4,
-        "additionalMovementSpeedFactor": 0.15,
-        "playBoostStartEffect": 0,
-        "hitStart": 0.24,
-        "hitEnd": 0.43999999999999995,
-        "clip": "Common_Melee_F",
-        "playbackRate": 1.25,
-        "sourceWindup": 0.6
-      }
-    ],
     "tuning": {
       "magazine": 0,
       "reload": 0,
@@ -204,32 +164,16 @@
     "reloadEnergy": 0,
     "infiniteAmmo": true,
     "icon": "ui/weapon-icons/Cqb_1.png",
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "melee_F",
+    "meleeEffects": [
+      [
+        "Cqb_Fire_1_Yellow_L"
+      ]
+    ]
   },
   "presentation": {
     "layers": [
-      {
-        "name": "Body_HeatSaber",
-        "texture": "ZN_HeatSaber.png",
-        "bone": "Body",
-        "order": 4,
-        "scaleX": -1,
-        "rotation": -90,
-        "frames": 2,
-        "frame": 0,
-        "offset": {
-          "x": 0,
-          "y": -8
-        },
-        "requiredParts": [
-          "rightArm"
-        ],
-        "visibleWhen": {
-          "weaponDisplayIndex": {
-            "not": 1
-          }
-        }
-      },
       {
         "name": "ZN_HeatSaber_F",
         "texture": "ZN_HeatSaber.png",
@@ -244,12 +188,8 @@
           "y": 30
         },
         "visibleWhen": {
-          "kit": [
-            "kit_0",
-            "kit_1",
-            "kit_2"
-          ],
-          "weaponDisplayIndex": 1
+          "weaponDisplayIndex": 1,
+          "heldWeapon": "ZN_HeatSaber_F"
         },
         "requiredParts": [
           "rightArm"
@@ -1226,5 +1166,18 @@
     "textures": {
       "ZN_HeatSaber.png": "weapons/ZN_HeatSaber_F/ZN_HeatSaber.png"
     }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Cqb/ZN_HeatSaber_F.gw",
+    "damageComponents": {
+      "melee": 2500,
+      "meleeShell": 2500
+    }
+  },
+  "sharedMelee": true,
+  "meleeVariant": {
+    "combo": "F",
+    "level": 1,
+    "color": null
   }
 }

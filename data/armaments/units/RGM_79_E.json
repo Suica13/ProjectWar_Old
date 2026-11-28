@@ -1,12 +1,12 @@
 {
   "unit": "RGM_79_E",
   "allowedWeapons": [
-    "EF_BeamSaber_A@RGM_79_E",
+    "EF_BeamSaber_A",
     "EF_90mmMG@RGM_79_E",
     "EF_HypeBazooka@RGM_79_E"
   ],
   "handheldSlots": {
-    "0": "EF_BeamSaber_A@RGM_79_E",
+    "0": "EF_BeamSaber_A",
     "1": "EF_90mmMG@RGM_79_E",
     "3": "EF_HypeBazooka@RGM_79_E"
   },
@@ -62,7 +62,7 @@
   "attributes": {
     "name": "吉姆初期型",
     "stats": {
-      "hp": 20000,
+      "hp": 12500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -120,5 +120,17 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79_E/RGM_79_E.ini",
+    "hp": 12500
+  },
+  "kitSecondarySlots": {
+    "kit_0": [
+      4
+    ],
+    "kit_1": [
+      4
+    ]
   }
 }

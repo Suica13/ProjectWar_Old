@@ -58,7 +58,7 @@
     "nativePayload": {
       "CqbDamage": 2500,
       "CqbShellDamage": 2500,
-      "DpDamage": 1250,
+      "DpDamage": 1000,
       "PartBreakModifier": 0.75,
       "CockpitBreakModifier": 0.75,
       "PilotDamageModifier": 1,
@@ -154,11 +154,19 @@
     "energyCost": 0,
     "reloadEnergy": 0,
     "infiniteAmmo": true,
-    "icon": "ui/weapon-icons/Cqb_1.png"
+    "icon": "ui/weapon-icons/Cqb_1.png",
+    "template": "action_tackle"
   },
   "presentation": {
     "layers": [],
     "animations": {},
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Cqb/Common_Push_A.gw",
+    "damageComponents": {
+      "melee": 2500,
+      "meleeShell": 2500
+    }
   }
 }

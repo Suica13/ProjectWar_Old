@@ -18,7 +18,8 @@
     "clip": "Common_Push_A",
     "damagePerShot": 5000,
     "damageComponents": {
-      "melee": 5000
+      "melee": 2500,
+      "meleeShell": 2500
     },
     "hitsPerShot": 1,
     "attack": {
@@ -58,9 +59,9 @@
     },
     "category": "melee",
     "nativePayload": {
-      "CqbDamage": 3250,
-      "CqbShellDamage": 3250,
-      "DpDamage": 300,
+      "CqbDamage": 2500,
+      "CqbShellDamage": 2500,
+      "DpDamage": 1000,
       "PartBreakModifier": 0.75,
       "CockpitBreakModifier": 0.75,
       "PilotDamageModifier": 1,
@@ -113,8 +114,8 @@
       ]
     },
     "displayIndex": 1,
-    "level": 2,
-    "levelSource": "Units/BattleUnits/Weapon/Cqb/Common_Push_A_Lv2.gw",
+    "level": 1,
+    "levelSource": "Units/BattleUnits/Weapon/Cqb/Common_Push_A.gw",
     "source": {
       "file": "Units/BattleUnits/Weapon/Cqb/Common_Push_A.gw",
       "barrelX": 0,
@@ -171,8 +172,8 @@
         "comboHoldTime": 0.5,
         "beamDamage": 0,
         "shellDamage": 0,
-        "cqbDamage": 5000,
-        "dpDamage": 300,
+        "cqbDamage": 2500,
+        "dpDamage": 1000,
         "partBreakMultiplierPercent": 100,
         "maxTargets": 2,
         "damageFalloffRate": 1,
@@ -204,7 +205,8 @@
     "reloadEnergy": 0,
     "infiniteAmmo": true,
     "icon": "ui/weapon-icons/Cqb_1.png",
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "action_tackle"
   },
   "presentation": {
     "layers": [],
@@ -864,5 +866,12 @@
       }
     },
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Cqb/Common_Push_A.gw",
+    "damageComponents": {
+      "melee": 2500,
+      "meleeShell": 2500
+    }
   }
 }

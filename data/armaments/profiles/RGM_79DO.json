@@ -256,30 +256,6 @@
       ]
     },
     {
-      "name": "EF_BeamSaber_AF",
-      "texture": "EF_BeamSaber.png",
-      "bone": "RightWeapon",
-      "order": 5.5,
-      "scale": 0.85,
-      "rotation": -16,
-      "frames": 5,
-      "frame": 1,
-      "offset": {
-        "x": 6,
-        "y": 22
-      },
-      "requiredParts": [
-        "rightArm"
-      ],
-      "visibleWhen": {
-        "kit": [
-          "kit_0",
-          "kit_2"
-        ],
-        "weaponDisplayIndex": 1
-      }
-    },
-    {
       "name": "ShoulderL",
       "texture": "RGM_79DO_ShoulderL_1.png",
       "bone": "LeftShoulder",
@@ -10355,7 +10331,7 @@
     }
   },
   "originalSlots": {
-    "0": "EF_BeamSaber_AF_A@RGM_79DO",
+    "0": "EF_BeamSaber_AF",
     "1": "EF_RGM_79DO_BR",
     "3": "EF_RGM_79DO_BR_R",
     "4": "EF_HypeBazooka@RGM_79DO",

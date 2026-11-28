@@ -1,6 +1,6 @@
 {
   "id": "ZN_MMP80MG@MS_09D",
-  "name": "MMP-80机枪",
+  "name": "MMP-80机枪_[A动画] Lv1",
   "sourceUnit": "MS_09D",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,9 @@
     "sourceName": "ZN_MMP80MG",
     "slot": "primary",
     "clip": "Common_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 725,
     "damageComponents": {
-      "shell": 1500
+      "shell": 725
     },
     "hitsPerShot": 1,
     "attack": {
@@ -287,7 +287,9 @@
     "icon": "ui/weapon-icons/Ciws_1.png",
     "switchAnimation": false,
     "displayIndex": 0,
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "machine_gun_auto",
+    "fireMode": "auto"
   },
   "presentation": {
     "layers": [
@@ -329,7 +331,8 @@
           "kit": [
             "kit_0"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "ZN_MMP80MG"
         },
         "requiredParts": [
           "rightArm"
@@ -805,6 +808,12 @@
     },
     "textures": {
       "ZN_MMP80MG.png": "weapons/ZN_MMP80MG@MS_09D/ZN_MMP80MG.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_MMP80MG.gw",
+    "damageComponents": {
+      "shell": 725
     }
   }
 }

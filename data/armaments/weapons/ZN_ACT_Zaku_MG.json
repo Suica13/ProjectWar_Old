@@ -1,6 +1,6 @@
 {
   "id": "ZN_ACT_Zaku_MG",
-  "name": "机枪",
+  "name": "机枪_[A动画] Lv1",
   "sourceUnit": "MS_11",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,10 @@
     "sourceName": "ZN_ACT_Zaku_MG",
     "slot": "primary",
     "clip": "Common_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 675,
     "damageComponents": {
-      "shell": 1500
+      "shell": 425,
+      "shellAP": 250
     },
     "hitsPerShot": 1,
     "attack": {
@@ -278,7 +279,9 @@
     "icon": "ui/weapon-icons/Ciws_1.png",
     "switchAnimation": false,
     "displayIndex": 0,
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "machine_gun_auto",
+    "fireMode": "auto"
   },
   "presentation": {
     "layers": [
@@ -320,7 +323,8 @@
           "kit": [
             "kit_0"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "ZN_ACT_Zaku_MG"
         },
         "requiredParts": [
           "rightArm"
@@ -796,6 +800,13 @@
     },
     "textures": {
       "ZN_ACT_Zaku_MG.png": "weapons/ZN_ACT_Zaku_MG/ZN_ACT_Zaku_MG.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_ACT_Zaku_MG.gw",
+    "damageComponents": {
+      "shell": 425,
+      "shellAP": 250
     }
   }
 }

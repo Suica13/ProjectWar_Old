@@ -1,6 +1,6 @@
 {
   "id": "EF_180mmCannon",
-  "name": "180mm加农炮",
+  "name": "180mm加农炮_[Two_Handed_A动画] Lv1",
   "sourceUnit": "RGM_79_G",
   "weapon": {
     "id": "EF_180mmCannon",
@@ -12,9 +12,9 @@
     "sourceName": "EF_180mmCannon",
     "slot": "primary",
     "clip": "Common_Shoot_Two_Handed_A",
-    "damagePerShot": 7500,
+    "damagePerShot": 8000,
     "damageComponents": {
-      "shell": 7500
+      "shell": 8000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -172,7 +172,7 @@
       "rightArm"
     ],
     "tuning": {
-      "magazine": 8,
+      "magazine": 3,
       "reload": 3.5,
       "interval": 1,
       "windup": 0.35,
@@ -184,7 +184,29 @@
     "energyCost": 0,
     "reloadEnergy": 105,
     "infiniteAmmo": false,
-    "icon": "ui/weapon-icons/ShellCannon_1.png"
+    "icon": "ui/weapon-icons/ShellCannon_1.png",
+    "template": "cannon_handheld",
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      }
+    ],
+    "volley": {
+      "count": 1,
+      "interval": 0,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        }
+      ]
+    },
+    "burst": {
+      "count": 1,
+      "interval": 0.1,
+      "cooldown": 1
+    }
   },
   "presentation": {
     "layers": [
@@ -227,7 +249,8 @@
           "kit": [
             "cannon"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "EF_180mmCannon"
         },
         "requiredParts": [
           "rightArm"
@@ -565,5 +588,11 @@
       "EF_180mmCannon.png": "weapons/EF_180mmCannon/EF_180mmCannon.png"
     }
   },
-  "mountType": "handheld"
+  "mountType": "handheld",
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/EF_180mmCannon.gw",
+    "damageComponents": {
+      "shell": 8000
+    }
+  }
 }

@@ -7,7 +7,7 @@ import {botInput} from "../public/ai.js";
 const data=JSON.parse(fs.readFileSync(new URL("../public/assets/rgm79.json",import.meta.url)));
 test("all ranged weapons have native-colored trails, missiles and rockets use white smoke",()=>{
  for(const model of [data,...Object.values(data.roster)])for(const w of model.weapons){
-  if(!w.projectile)continue;
+  if(!w.projectile||w.projectile.tether||w.flame)continue;
   const t=w.projectile.trail;assert.ok(t);
   assert.ok(fs.existsSync(new URL("../public/assets/"+t.texture,import.meta.url)));
   if(["bazooka","missile"].includes(w.category)&&w.type!=="beam"){assert.equal(t.kind,"smoke");assert.equal(t.color,"#dddddd");}

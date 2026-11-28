@@ -287,52 +287,6 @@
       ]
     },
     {
-      "name": "ZN_HeatHawk_A",
-      "texture": "ZN_HeatHawk.png",
-      "bone": "RightArm",
-      "order": 5.5,
-      "scale": 0.85,
-      "scaleX": -1,
-      "rotation": 0,
-      "offset": {
-        "x": 3,
-        "y": 19
-      },
-      "visibleWhen": {
-        "kit": [
-          "kit_0",
-          "kit_1"
-        ],
-        "weaponDisplayIndex": 1
-      },
-      "requiredParts": [
-        "rightArm"
-      ]
-    },
-    {
-      "name": "ZN_HeatHawk_A_Step2",
-      "texture": "ZN_HeatHawk.png",
-      "bone": "RightArm",
-      "order": 5.5,
-      "scale": 0.85,
-      "scaleX": 1,
-      "rotation": 25,
-      "offset": {
-        "x": 12,
-        "y": 18
-      },
-      "requiredParts": [
-        "rightArm"
-      ],
-      "visibleWhen": {
-        "kit": [
-          "kit_0",
-          "kit_1"
-        ],
-        "weaponDisplayIndex": 11
-      }
-    },
-    {
       "name": "ShoulderL",
       "texture": "MS_06JK_ShoulderL_1.png",
       "bone": "LeftShoulder",
@@ -10440,7 +10394,7 @@
     }
   },
   "originalSlots": {
-    "0": "ZN_HeatHawk_A@MS_06JK",
+    "0": "ZN_HeatHawk_A",
     "1": "ZN_120mmMG_AntiAir@MS_06JK",
     "3": "ZN_MS_06K_BigGun@MS_06JK",
     "4": "ZN_MS_06K_BigGun_L@MS_06JK"

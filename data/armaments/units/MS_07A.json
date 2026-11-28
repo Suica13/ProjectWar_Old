@@ -1,13 +1,13 @@
 {
   "unit": "MS_07A",
   "allowedWeapons": [
-    "ZN_HeatHawk_A@MS_07A",
+    "ZN_HeatHawk_A",
     "ZN_120mmMG@MS_07A",
     "ZN_270mmBazooka@MS_07A",
     "ZN_120mmMG_AntiAir"
   ],
   "handheldSlots": {
-    "0": "ZN_HeatHawk_A@MS_07A",
+    "0": "ZN_HeatHawk_A",
     "1": "ZN_120mmMG@MS_07A",
     "3": "ZN_270mmBazooka@MS_07A",
     "4": "ZN_120mmMG_AntiAir"
@@ -80,7 +80,7 @@
   "attributes": {
     "name": "老虎 A型",
     "stats": {
-      "hp": 20000,
+      "hp": 16500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -138,5 +138,10 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_07B/MS_07A.ini",
+    "hp": 16500
+  },
+  "kitSecondarySlots": {}
 }

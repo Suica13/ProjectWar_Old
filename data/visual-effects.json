@@ -1,37 +1,718 @@
-﻿{
-    "effects":  {
-
-                },
-    "deathTransition":  {
-                            "fade":  0.8,
-                            "duration":  1.8000000000000005,
-                            "hold":  2,
-                            "texture":  "effects/textures/Death_Static.png",
-                            "frameDurations":  [
-                                                   0.1,
-                                                   0.1,
-                                                   0.1,
-                                                   0.1,
-                                                   0.1,
-                                                   0.1,
-                                                   0.1,
-                                                   0.1,
-                                                   0.1,
-                                                   0.1,
-                                                   0.1,
-                                                   0.1,
-                                                   0.1,
-                                                   0.1,
-                                                   0.1,
-                                                   0.1,
-                                                   0.1,
-                                                   0.1
-                                               ],
-                            "frames":  18,
-                            "crackTextures":  [
-                                                  "effects/textures/DMG_1.png",
-                                                  "effects/textures/DMG_2.png"
-                                              ],
-                            "crackFade":  0.35
-                        }
+{
+  "effects": {
+    "Cqb_Fire_1_Yellow_R_S": {
+      "texture": "textures/Cqb_Fire_1_Yellow_R.png",
+      "frames": 9,
+      "startFrame": 0,
+      "endFrame": 8,
+      "fps": 18,
+      "scaleFrom": 0.75,
+      "scaleTo": 0.5,
+      "alpha": 1,
+      "rotation": 90,
+      "offset": {
+        "x": 7.5,
+        "y": 11
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "Resource/Image/Fx/Weapon/Cqb/Common/Cqb_Fire_1_Yellow_R.gw",
+      "duration": 0.5
+    },
+    "Cqb_Fire_1_Yellow_L_S": {
+      "texture": "textures/Cqb_Fire_1_Yellow_L.png",
+      "frames": 9,
+      "startFrame": 0,
+      "endFrame": 8,
+      "fps": 18,
+      "scaleFrom": 0.75,
+      "scaleTo": 0.5,
+      "alpha": 1,
+      "rotation": 90,
+      "offset": {
+        "x": -7.5,
+        "y": 11
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "Resource/Image/Fx/Weapon/Cqb/Common/Cqb_Fire_1_Yellow_L.gw",
+      "duration": 0.5
+    },
+    "Cqb_Fire_1_Green_R_S": {
+      "texture": "textures/Cqb_Fire_1_Green_R.png",
+      "frames": 9,
+      "startFrame": 0,
+      "endFrame": 8,
+      "fps": 18,
+      "scaleFrom": 1,
+      "scaleTo": 0.75,
+      "alpha": 1,
+      "rotation": 90,
+      "offset": {
+        "x": 7.5,
+        "y": 11
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "Resource/Image/Fx/Weapon/Cqb/Common/Cqb_Fire_1_Green_R.gw",
+      "duration": 0.5
+    },
+    "Cqb_Fire_1_Green_L_S": {
+      "texture": "textures/Cqb_Fire_1_Green_L.png",
+      "frames": 9,
+      "startFrame": 0,
+      "endFrame": 8,
+      "fps": 18,
+      "scaleFrom": 1,
+      "scaleTo": 0.75,
+      "alpha": 1,
+      "rotation": 90,
+      "offset": {
+        "x": -7.5,
+        "y": 11
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "Resource/Image/Fx/Weapon/Cqb/Common/Cqb_Fire_1_Green_L.gw",
+      "duration": 0.5
+    },
+    "Cqb_Fire_1_Blue_R_S": {
+      "texture": "textures/Cqb_Fire_1_Blue_R.png",
+      "frames": 9,
+      "startFrame": 0,
+      "endFrame": 8,
+      "fps": 18,
+      "scaleFrom": 1,
+      "scaleTo": 0.75,
+      "alpha": 1,
+      "rotation": 90,
+      "offset": {
+        "x": 7.5,
+        "y": 11
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "Resource/Image/Fx/Weapon/Cqb/Common/Cqb_Fire_1_Blue_R.gw",
+      "duration": 0.5
+    },
+    "Cqb_Fire_1_Blue_L_S": {
+      "texture": "textures/Cqb_Fire_1_Blue_L.png",
+      "frames": 9,
+      "startFrame": 0,
+      "endFrame": 8,
+      "fps": 18,
+      "scaleFrom": 1,
+      "scaleTo": 0.75,
+      "alpha": 1,
+      "rotation": 90,
+      "offset": {
+        "x": -7.5,
+        "y": 11
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "Resource/Image/Fx/Weapon/Cqb/Common/Cqb_Fire_1_Blue_L.gw",
+      "duration": 0.5
+    },
+    "Cqb_Fire_1_Green_R": {
+      "texture": "textures/Cqb_Fire_1_Green_R.png",
+      "frames": 9,
+      "startFrame": 0,
+      "endFrame": 8,
+      "fps": 18,
+      "scaleFrom": 1,
+      "scaleTo": 0.75,
+      "alpha": 1,
+      "rotation": 90,
+      "offset": {
+        "x": 7.5,
+        "y": 11
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "Resource/Image/Fx/Weapon/Cqb/Common/Cqb_Fire_1_Green_R.gw",
+      "duration": 0.5
+    },
+    "Cqb_Fire_1_Blue_R": {
+      "texture": "textures/Cqb_Fire_1_Blue_R.png",
+      "frames": 9,
+      "startFrame": 0,
+      "endFrame": 8,
+      "fps": 18,
+      "scaleFrom": 1,
+      "scaleTo": 0.75,
+      "alpha": 1,
+      "rotation": 90,
+      "offset": {
+        "x": 7.5,
+        "y": 11
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "Resource/Image/Fx/Weapon/Cqb/Common/Cqb_Fire_1_Blue_R.gw",
+      "duration": 0.5
+    },
+    "Cqb_Fire_1_Green_L": {
+      "texture": "textures/Cqb_Fire_1_Green_L.png",
+      "frames": 9,
+      "startFrame": 0,
+      "endFrame": 8,
+      "fps": 18,
+      "scaleFrom": 1,
+      "scaleTo": 0.75,
+      "alpha": 1,
+      "rotation": 90,
+      "offset": {
+        "x": -7.5,
+        "y": 11
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "Resource/Image/Fx/Weapon/Cqb/Common/Cqb_Fire_1_Green_L.gw",
+      "duration": 0.5
+    },
+    "Cqb_Fire_1_Blue_L": {
+      "texture": "textures/Cqb_Fire_1_Blue_L.png",
+      "frames": 9,
+      "startFrame": 0,
+      "endFrame": 8,
+      "fps": 18,
+      "scaleFrom": 1,
+      "scaleTo": 0.75,
+      "alpha": 1,
+      "rotation": 90,
+      "offset": {
+        "x": -7.5,
+        "y": 11
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "Resource/Image/Fx/Weapon/Cqb/Common/Cqb_Fire_1_Blue_L.gw",
+      "duration": 0.5
+    },
+    "Cqb_Fire_2_Green_R": {
+      "texture": "textures/Cqb_Fire_2_Green.png",
+      "frames": 6,
+      "startFrame": 0,
+      "endFrame": 5,
+      "fps": 15,
+      "scaleFrom": 0.45,
+      "scaleTo": 0.25,
+      "alpha": 0.85,
+      "rotation": 90,
+      "offset": {
+        "x": 13.5,
+        "y": 8
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "Resource/Image/Fx/Weapon/Cqb/Common/Cqb_Fire_2_Green_R.gw",
+      "duration": 0.4
+    },
+    "Cqb_Fire_2_Blue_R": {
+      "texture": "textures/Cqb_Fire_2_Blue.png",
+      "frames": 6,
+      "startFrame": 0,
+      "endFrame": 5,
+      "fps": 15,
+      "scaleFrom": 0.45,
+      "scaleTo": 0.25,
+      "alpha": 0.85,
+      "rotation": 90,
+      "offset": {
+        "x": 13.5,
+        "y": 8
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "Resource/Image/Fx/Weapon/Cqb/Common/Cqb_Fire_2_Blue_R.gw",
+      "duration": 0.4
+    },
+    "Cqb_Fire_2_Pink_L": {
+      "texture": "textures/Cqb_Fire_2_Pink.png",
+      "frames": 6,
+      "startFrame": 0,
+      "endFrame": 5,
+      "fps": 15,
+      "scaleFrom": 0.45,
+      "scaleTo": 0.25,
+      "alpha": 0.85,
+      "rotation": 90,
+      "offset": {
+        "x": -13.5,
+        "y": 8
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "MOD native melee action: Cqb_Fire_2_Pink_L",
+      "duration": 0.4
+    },
+    "Cqb_Fire_2_Green_L": {
+      "texture": "textures/Cqb_Fire_2_Green.png",
+      "frames": 6,
+      "startFrame": 0,
+      "endFrame": 5,
+      "fps": 15,
+      "scaleFrom": 0.45,
+      "scaleTo": 0.25,
+      "alpha": 0.85,
+      "rotation": 90,
+      "offset": {
+        "x": -13.5,
+        "y": 8
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "Resource/Image/Fx/Weapon/Cqb/Common/Cqb_Fire_2_Green_L.gw",
+      "duration": 0.4
+    },
+    "Cqb_Fire_2_Blue_L": {
+      "texture": "textures/Cqb_Fire_2_Blue.png",
+      "frames": 6,
+      "startFrame": 0,
+      "endFrame": 5,
+      "fps": 15,
+      "scaleFrom": 0.45,
+      "scaleTo": 0.25,
+      "alpha": 0.85,
+      "rotation": 90,
+      "offset": {
+        "x": -13.5,
+        "y": 8
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "Resource/Image/Fx/Weapon/Cqb/Common/Cqb_Fire_2_Blue_L.gw",
+      "duration": 0.4
+    },
+    "Cqb_Fire_1_Pink_R_S": {
+      "texture": "textures/Cqb_Fire_1_Pink_R.png",
+      "frames": 9,
+      "startFrame": 0,
+      "endFrame": 8,
+      "fps": 18,
+      "scaleFrom": 0.75,
+      "scaleTo": 0.5,
+      "alpha": 1,
+      "rotation": 90,
+      "offset": {
+        "x": 7.5,
+        "y": 11
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "Resource/Image/Fx/Weapon/Cqb/Common/Cqb_Fire_1_Pink_R.gw",
+      "duration": 0.5
+    },
+    "Cqb_Fire_1_Pink_L_S": {
+      "texture": "textures/Cqb_Fire_1_Pink_L.png",
+      "frames": 9,
+      "startFrame": 0,
+      "endFrame": 8,
+      "fps": 18,
+      "scaleFrom": 0.75,
+      "scaleTo": 0.5,
+      "alpha": 1,
+      "rotation": 90,
+      "offset": {
+        "x": -7.5,
+        "y": 11
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "Resource/Image/Fx/Weapon/Cqb/Common/Cqb_Fire_1_Pink_L.gw",
+      "duration": 0.5
+    },
+    "Cqb_Fire_1_Pink_R": {
+      "texture": "textures/Cqb_Fire_1_Pink_R.png",
+      "frames": 9,
+      "startFrame": 0,
+      "endFrame": 8,
+      "fps": 18,
+      "scaleFrom": 1,
+      "scaleTo": 0.75,
+      "alpha": 1,
+      "rotation": 90,
+      "offset": {
+        "x": 7.5,
+        "y": 11
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "Resource/Image/Fx/Weapon/Cqb/Common/Cqb_Fire_1_Pink_R.gw",
+      "duration": 0.5
+    },
+    "Cqb_Fire_1_Pink_L": {
+      "texture": "textures/Cqb_Fire_1_Pink_L.png",
+      "frames": 9,
+      "startFrame": 0,
+      "endFrame": 8,
+      "fps": 18,
+      "scaleFrom": 1,
+      "scaleTo": 0.75,
+      "alpha": 1,
+      "rotation": 90,
+      "offset": {
+        "x": -7.5,
+        "y": 11
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "Resource/Image/Fx/Weapon/Cqb/Common/Cqb_Fire_1_Pink_L.gw",
+      "duration": 0.5
+    },
+    "Cqb_Fire_2_Pink_R": {
+      "texture": "textures/Cqb_Fire_2_Pink.png",
+      "frames": 6,
+      "startFrame": 0,
+      "endFrame": 5,
+      "fps": 15,
+      "scaleFrom": 0.45,
+      "scaleTo": 0.25,
+      "alpha": 0.85,
+      "rotation": 90,
+      "offset": {
+        "x": 13.5,
+        "y": 8
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "MOD native melee action: Cqb_Fire_2_Pink_R",
+      "duration": 0.4
+    },
+    "Cqb_Fire_1_Yellow_R": {
+      "texture": "textures/Cqb_Fire_1_Yellow_R.png",
+      "frames": 9,
+      "startFrame": 0,
+      "endFrame": 8,
+      "fps": 18,
+      "scaleFrom": 1,
+      "scaleTo": 0.75,
+      "alpha": 1,
+      "rotation": 90,
+      "offset": {
+        "x": 7.5,
+        "y": 11
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "Resource/Image/Fx/Weapon/Cqb/Common/Cqb_Fire_1_Yellow_R.gw",
+      "duration": 0.5
+    },
+    "Cqb_Fire_1_Yellow_L": {
+      "texture": "textures/Cqb_Fire_1_Yellow_L.png",
+      "frames": 9,
+      "startFrame": 0,
+      "endFrame": 8,
+      "fps": 18,
+      "scaleFrom": 1,
+      "scaleTo": 0.75,
+      "alpha": 1,
+      "rotation": 90,
+      "offset": {
+        "x": -7.5,
+        "y": 11
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "Resource/Image/Fx/Weapon/Cqb/Common/Cqb_Fire_1_Yellow_L.gw",
+      "duration": 0.5
+    },
+    "Cqb_Fire_2_Yellow_R": {
+      "texture": "textures/Cqb_Fire_2_Yellow.png",
+      "frames": 6,
+      "startFrame": 0,
+      "endFrame": 5,
+      "fps": 15,
+      "scaleFrom": 0.45,
+      "scaleTo": 0.25,
+      "alpha": 0.85,
+      "rotation": 90,
+      "offset": {
+        "x": 13.5,
+        "y": 8
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "MOD native melee action: Cqb_Fire_2_Yellow_R",
+      "duration": 0.4
+    },
+    "Cqb_Fire_2_Yellow_L": {
+      "texture": "textures/Cqb_Fire_2_Yellow.png",
+      "frames": 6,
+      "startFrame": 0,
+      "endFrame": 5,
+      "fps": 15,
+      "scaleFrom": 0.45,
+      "scaleTo": 0.25,
+      "alpha": 0.85,
+      "rotation": 90,
+      "offset": {
+        "x": -13.5,
+        "y": 8
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "Resource/Image/Fx/Weapon/Cqb/Common/Cqb_Fire_2_Yellow_L.gw",
+      "duration": 0.4
+    },
+    "Cqb_Hit_1": {
+      "texture": "textures/Cqb_Hit_1.png",
+      "frames": 5,
+      "startFrame": 0,
+      "endFrame": 4,
+      "fps": 6,
+      "scaleFrom": 1.25,
+      "scaleTo": 1,
+      "alpha": 0.75,
+      "rotation": -180,
+      "offset": {
+        "x": -5,
+        "y": -15
+      },
+      "drift": 9,
+      "sounds": [
+        {
+          "file": "../sounds/Cqb_Hit_1.ogg",
+          "volume": 0.5
+        },
+        {
+          "file": "../sounds/Cqb_Hit_2.ogg",
+          "volume": 0.5
+        },
+        {
+          "file": "../sounds/Cqb_Hit_3.ogg",
+          "volume": 0.5
+        }
+      ],
+      "source": "Resource/Image/Fx/Weapon/Cqb/Common/Cqb_Hit_1.gw",
+      "duration": 0.8333333333333334
+    },
+    "Beam_Fire_1_Pink": {
+      "texture": "textures/Beam_Fire_1_Pink.png",
+      "frames": 5,
+      "startFrame": 0,
+      "endFrame": 4,
+      "fps": 12,
+      "scaleFrom": 0.6,
+      "scaleTo": 0.6,
+      "alpha": 0.85,
+      "rotation": -90,
+      "offset": {
+        "x": 0,
+        "y": 25
+      },
+      "drift": 0,
+      "attached": true,
+      "sounds": [],
+      "source": "MOD native turret shoot_flame: Beam_Fire_1_Pink",
+      "duration": 0.4166666666666667
+    },
+    "Beam_Hit_2_Pink": {
+      "texture": "textures/Beam_Hit_2_Pink.png",
+      "frames": 6,
+      "startFrame": 0,
+      "endFrame": 5,
+      "fps": 12,
+      "scaleFrom": 0.85,
+      "scaleTo": 0.85,
+      "alpha": 0.85,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 20
+      },
+      "drift": 45,
+      "sounds": [
+        {
+          "file": "../sounds/Beam_Hit_1.ogg",
+          "volume": 0.25
+        }
+      ],
+      "source": "MOD native Beam_Hit_2_Pink",
+      "duration": 0.5
+    },
+    "BZ_Fire_1": {
+      "texture": "textures/BZ_Fire_1.png",
+      "frames": 5,
+      "startFrame": 0,
+      "endFrame": 4,
+      "fps": 6,
+      "scaleFrom": 1.25,
+      "scaleTo": 1.25,
+      "alpha": 0.85,
+      "rotation": -90,
+      "offset": {
+        "x": -2.5,
+        "y": 20
+      },
+      "drift": 0,
+      "attached": false,
+      "sounds": [],
+      "source": "MOD native turret shoot_flame: BZ_Fire_1",
+      "duration": 0.8333333333333334
+    },
+    "Explosion_Hit_1": {
+      "texture": "textures/Explosion_Hit_1.png",
+      "frames": 5,
+      "startFrame": 0,
+      "endFrame": 4,
+      "fps": 9,
+      "scaleFrom": 1.35,
+      "scaleTo": 1.35,
+      "alpha": 0.85,
+      "rotation": -90,
+      "offset": {
+        "x": -1,
+        "y": 10
+      },
+      "drift": 0,
+      "sounds": [
+        {
+          "file": "../sounds/Explosion_Hit_1.ogg",
+          "volume": 0.35
+        }
+      ],
+      "source": "Resource/Image/Fx/Weapon/Shell/Common/Explosion_Hit_1.gw",
+      "duration": 0.5555555555555556
+    },
+    "MG_Fire_1": {
+      "texture": "textures/MG_Fire_1.png",
+      "frames": 2,
+      "startFrame": 0,
+      "endFrame": 1,
+      "fps": 18,
+      "scaleFrom": 0.75,
+      "scaleTo": 0.75,
+      "alpha": 1,
+      "rotation": -90,
+      "offset": {
+        "x": 0,
+        "y": 20
+      },
+      "drift": 0,
+      "attached": true,
+      "sounds": [],
+      "source": "MOD native turret shoot_flame: MG_Fire_1",
+      "duration": 0.1111111111111111
+    },
+    "MG_Hit_1": {
+      "texture": "textures/MG_Hit_1.png",
+      "frames": 2,
+      "startFrame": 0,
+      "endFrame": 1,
+      "fps": 12,
+      "scaleFrom": 0.5,
+      "scaleTo": 0.5,
+      "alpha": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "drift": 30,
+      "sounds": [
+        {
+          "file": "../sounds/MachineGun_Hit_1.ogg",
+          "volume": 0.15
+        }
+      ],
+      "source": "Resource/Image/Fx/Weapon/Shell/Common/MG_Hit_1.gw",
+      "duration": 0.16666666666666666
+    },
+    "Burned_1": {
+      "texture": "textures/Burned_1.png",
+      "frames": 5,
+      "startFrame": 0,
+      "endFrame": 4,
+      "fps": 15,
+      "duration": 0.3333333333333333,
+      "scaleFrom": 1.125,
+      "scaleTo": 1.125,
+      "alpha": 0.85,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "drift": 0,
+      "sounds": [],
+      "crossFade": true
+    },
+    "Flamethrower_Fire_1": {
+      "texture": "textures/Flamethrower_Fire_1.png",
+      "frames": 15,
+      "startFrame": 0,
+      "endFrame": 14,
+      "fps": 30,
+      "duration": 0.5,
+      "scaleFrom": 0.23,
+      "scaleTo": 0.23,
+      "alpha": 0.85,
+      "rotation": -90,
+      "offset": {
+        "x": 0,
+        "y": 58
+      },
+      "drift": 0,
+      "sounds": [],
+      "crossFade": true
+    },
+    "Stun_1": {
+      "texture": "textures/Stun_1.png",
+      "frames": 5,
+      "startFrame": 0,
+      "endFrame": 4,
+      "fps": 7.5,
+      "scaleFrom": 0.85,
+      "scaleTo": 0.85,
+      "alpha": 0.85,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "drift": 0,
+      "sounds": [
+        {
+          "file": "sounds/Stun_1.ogg",
+          "volume": 0.45
+        }
+      ],
+      "source": "Template/Unit/BattleUnit_Graphics.ini [decal_Stun]; Main/Template/Unit/BattleUnitCore.ini 0.2s UpdateSub",
+      "duration": 0.6666666666666666
+    }
+  },
+  "deathTransition": {
+    "fade": 0.8,
+    "duration": 1.8000000000000005,
+    "hold": 2,
+    "texture": "effects/textures/Death_Static.png",
+    "frameDurations": [
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+    ],
+    "frames": 18,
+    "crackTextures": [
+      "effects/textures/DMG_1.png",
+      "effects/textures/DMG_2.png"
+    ],
+    "crackFade": 0.35
+  }
 }

@@ -1,14 +1,14 @@
 {
   "unit": "RGM_79DO",
   "allowedWeapons": [
-    "EF_BeamSaber_AF_A@RGM_79DO",
+    "EF_BeamSaber_AF",
     "EF_RGM_79DO_BR",
     "EF_RGM_79DO_BR_R",
     "EF_HypeBazooka@RGM_79DO",
     "EF_90mmMG@RGM_79DO"
   ],
   "handheldSlots": {
-    "0": "EF_BeamSaber_AF_A@RGM_79DO",
+    "0": "EF_BeamSaber_AF",
     "1": "EF_RGM_79DO_BR",
     "3": "EF_RGM_79DO_BR_R",
     "4": "EF_HypeBazooka@RGM_79DO",
@@ -63,7 +63,7 @@
   "attributes": {
     "name": "吉姆优越型",
     "stats": {
-      "hp": 20000,
+      "hp": 28500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -121,5 +121,10 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79DO/RGM_79DO.ini",
+    "hp": 28500
+  },
+  "kitSecondarySlots": {}
 }

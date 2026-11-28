@@ -1,6 +1,6 @@
 {
   "id": "ZN_BeamBazooka",
-  "name": "火箭筒",
+  "name": "火箭筒_[A动画] Lv1",
   "sourceUnit": "MS_10",
   "mountType": "handheld",
   "weapon": {
@@ -18,7 +18,7 @@
       "file": "../../sounds/BeamCannon_2.ogg",
       "volume": 0.5
     },
-    "damagePerShot": 1500,
+    "damagePerShot": 13500,
     "hitsPerShot": 1,
     "attack": {
       "steps": [
@@ -60,7 +60,8 @@
       }
     },
     "damageComponents": {
-      "beam": 1500
+      "beam": 9000,
+      "beamAP": 4500
     },
     "partBreakModifier": 1.25,
     "muzzleEffects": [
@@ -202,7 +203,8 @@
       "Beam_Exp_1_Yellow",
       "Beam_Hit_2_Yellow"
     ],
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "beam_bazooka"
   },
   "presentation": {
     "layers": [
@@ -245,7 +247,8 @@
           "kit": [
             "kit_1"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "ZN_BeamBazooka"
         },
         "requiredParts": [
           "rightArm"
@@ -721,6 +724,13 @@
     },
     "textures": {
       "ZN_BeamBazooka.png": "weapons/ZN_BeamBazooka/ZN_BeamBazooka.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Beam/ZN_BeamBazooka.gw",
+    "damageComponents": {
+      "beam": 9000,
+      "beamAP": 4500
     }
   }
 }

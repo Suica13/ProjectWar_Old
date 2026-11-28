@@ -168,50 +168,6 @@
       ]
     },
     {
-      "name": "ZN_HeatSword_MS_07H8_A",
-      "texture": "ZN_HeatSword_MS_07B3.png",
-      "bone": "RightArm",
-      "order": 5.5,
-      "scale": 0.85,
-      "scaleX": -1,
-      "rotation": -15,
-      "offset": {
-        "x": 1,
-        "y": 26
-      },
-      "visibleWhen": {
-        "kit": [
-          "kit_0"
-        ],
-        "weaponDisplayIndex": 1
-      },
-      "requiredParts": [
-        "rightArm"
-      ]
-    },
-    {
-      "name": "ZN_HeatSword_MS_07H8_A_Step2",
-      "texture": "ZN_HeatSword_MS_07B3.png",
-      "bone": "RightArm",
-      "order": 5.5,
-      "scale": 0.85,
-      "scaleX": 1,
-      "rotation": 15,
-      "offset": {
-        "x": 4,
-        "y": 23.5
-      },
-      "requiredParts": [
-        "rightArm"
-      ],
-      "visibleWhen": {
-        "kit": [
-          "kit_0"
-        ],
-        "weaponDisplayIndex": 11
-      }
-    },
-    {
       "name": "ShoulderL",
       "texture": "MS_07H8_ShoulderL_1.png",
       "bone": "LeftShoulder",
@@ -8943,7 +8899,6 @@
   },
   "originalSlots": {
     "0": "ZN_HeatSword_MS_07H8_A",
-    "1": "ZN_MS_07B3_HandMG@MS_07H8",
     "3": "ZN_MS_07B3_Minigun@MS_07H8"
   },
   "originalKitMelee": {},

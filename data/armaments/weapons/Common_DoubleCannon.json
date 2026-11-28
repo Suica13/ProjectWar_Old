@@ -201,14 +201,46 @@
     "infiniteAmmo": false,
     "volley": {
       "count": 2,
-      "interval": 0
+      "interval": 0,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        },
+        {
+          "time": 0,
+          "barrel": 1
+        }
+      ]
     },
     "icon": "ui/weapon-icons/ShellCannon_1.png",
-    "switchAnimation": false
+    "switchAnimation": false,
+    "template": "cannon_mounted",
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0,
+        "barrel": 1
+      }
+    ],
+    "burst": {
+      "count": 2,
+      "interval": 0.01,
+      "cooldown": 1.5
+    }
   },
   "presentation": {
     "layers": [],
     "animations": {},
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/Common_DoubleCannon.gw",
+    "damageComponents": {
+      "shell": 6500
+    }
   }
 }

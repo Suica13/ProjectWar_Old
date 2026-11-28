@@ -96,3 +96,10 @@ test('authoritative touchdown before next render clears airborne elevation witho
  const shown=predictor.render(w.snapshot().actors[0],1200);assert.equal(shown.elevation,0);assert.equal(shown.entryActive,false);
  predictor.input(a.id,{x:1,y:0,slot:a.slot,aim:0},1220);assert.ok(predictor.world.actors.get(a.id).x>1000);
 });
+
+test('authoritative system expiry overrides local active state with clock-adjusted one-second STUN',()=>{
+ const w=new World(data,false),a=w.add('a');w.equip(a,{unit:'RX_79_BD_1'});w.time=10;a.systemId='EXAM';a.systemStartedAt=9;a.systemUntil=70;
+ const local=new LocalMotion({...data,battleMap:null});local.accept(w.snapshot(),'a',0);local.world.time=12;const own=local.world.actors.get('a');own.systemStartedAt=11;
+ a.systemId=null;a.systemForcedEndAt=10;a.stun='stun';a.stunUntil=11;local.accept(w.snapshot(),'a',20);
+ assert.equal(own.systemId,null);assert.equal(own.stun,'stun');assert.equal(own.stunUntil,13);
+});

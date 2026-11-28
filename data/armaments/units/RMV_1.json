@@ -6,7 +6,8 @@
     "0": "Common_Cqb_BF_B@RMV_1",
     "1": "EF_RMV_1_Cannon",
     "2": "none@RMV_1",
-    "3": "EF_RMV_1_DoubleMS"
+    "3": "EF_RMV_1_DoubleMS",
+    "4": "Common_MortarDouble@RMV_1__native"
   },
   "kitMelee": {},
   "kits": [
@@ -27,12 +28,12 @@
     ]
   },
   "actions": [
-    "Common_MortarDouble"
+    "Common_Push_A@RMV_1__native"
   ],
   "attributes": {
     "name": "钢坦克II",
     "stats": {
-      "hp": 20000,
+      "hp": 10000,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -90,5 +91,16 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RMV_1/RMV_1.ini",
+    "hp": 10000
+  },
+  "kitSecondarySlots": {
+    "standard": [
+      4,
+      1,
+      3
+    ]
   }
 }

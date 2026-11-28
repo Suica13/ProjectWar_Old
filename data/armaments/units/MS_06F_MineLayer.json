@@ -1,12 +1,12 @@
 {
   "unit": "MS_06F_MineLayer",
   "allowedWeapons": [
-    "ZN_HeatHawk_A@MS_06F_MineLayer",
+    "ZN_HeatHawk_A",
     "ZN_120mmMG@MS_06F_MineLayer",
     "ZN_270mmBazooka@MS_06F_MineLayer"
   ],
   "handheldSlots": {
-    "0": "ZN_HeatHawk_A@MS_06F_MineLayer",
+    "0": "ZN_HeatHawk_A",
     "1": "ZN_120mmMG@MS_06F_MineLayer",
     "3": "ZN_270mmBazooka@MS_06F_MineLayer"
   },
@@ -57,7 +57,7 @@
   "attributes": {
     "name": "扎古II[布雷者]",
     "stats": {
-      "hp": 20000,
+      "hp": 15000,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -115,5 +115,10 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06F/MS_06F_MineLayer.ini",
+    "hp": 15000
+  },
+  "kitSecondarySlots": {}
 }

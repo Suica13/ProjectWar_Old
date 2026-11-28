@@ -1,6 +1,6 @@
 {
   "id": "EF_GroundTypeBazooka",
-  "name": "陆战型火箭筒",
+  "name": "陆战型火箭筒_[A动画] Lv1",
   "sourceUnit": "RGM_79_G",
   "weapon": {
     "id": "EF_GroundTypeBazooka",
@@ -184,7 +184,8 @@
     "energyCost": 0,
     "reloadEnergy": 165,
     "infiniteAmmo": false,
-    "icon": "ui/weapon-icons/Bazooka_1.png"
+    "icon": "ui/weapon-icons/Bazooka_1.png",
+    "template": "bazooka_single"
   },
   "presentation": {
     "layers": [
@@ -227,7 +228,8 @@
           "kit": [
             "bazooka"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "EF_GroundTypeBazooka"
         },
         "requiredParts": [
           "rightArm"
@@ -685,5 +687,11 @@
       "EF_GroundTypeBazooka.png": "weapons/EF_GroundTypeBazooka/EF_GroundTypeBazooka.png"
     }
   },
-  "mountType": "handheld"
+  "mountType": "handheld",
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeBazooka.gw",
+    "damageComponents": {
+      "shell": 7500
+    }
+  }
 }

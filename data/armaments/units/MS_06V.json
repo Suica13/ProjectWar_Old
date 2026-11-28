@@ -8,7 +8,8 @@
     "2": "none@MS_06V",
     "3": "ZN_MS_06V_Cannon_Fake",
     "4": "Common_DoubleVulcan_MTank",
-    "5": "ZN_MS_06V_MG"
+    "5": "ZN_MS_06V_MG",
+    "6": "Common_Mortar@MS_06V__native"
   },
   "kitMelee": {},
   "kits": [
@@ -36,7 +37,7 @@
   "attributes": {
     "name": "扎古坦克",
     "stats": {
-      "hp": 20000,
+      "hp": 8500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -94,5 +95,19 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06V/MS_06V.ini",
+    "hp": 8500
+  },
+  "kitSecondarySlots": {
+    "standard": [
+      1,
+      4,
+      5
+    ]
+  },
+  "formOnlySlots": [
+    6
+  ]
 }

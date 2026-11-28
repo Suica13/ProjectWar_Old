@@ -18,10 +18,10 @@
     "sourceName": "Common_Push_A",
     "changeHeldWeapon": false,
     "partBreakModifier": 0.75,
-    "damagePerShot": 6500,
+    "damagePerShot": 5000,
     "damageComponents": {
-      "melee": 3250,
-      "meleeShell": 3250
+      "melee": 2500,
+      "meleeShell": 2500
     },
     "hitsPerShot": 1,
     "attack": {
@@ -52,9 +52,9 @@
     },
     "hitEffect": "Cqb_Hit_1",
     "nativePayload": {
-      "CqbDamage": 3250,
-      "CqbShellDamage": 3250,
-      "DpDamage": 1250,
+      "CqbDamage": 2500,
+      "CqbShellDamage": 2500,
+      "DpDamage": 1000,
       "PartBreakModifier": 0.75,
       "CockpitBreakModifier": 0.75,
       "PilotDamageModifier": 1,
@@ -113,8 +113,8 @@
       ]
     },
     "category": "melee",
-    "level": 2,
-    "levelSource": "Units/BattleUnits/Weapon/Cqb/Common_Push_A_Lv2.gw",
+    "level": 1,
+    "levelSource": "Units/BattleUnits/Weapon/Cqb/Common_Push_A.gw",
     "localization": {
       "zh": {
         "name": "冲撞"
@@ -151,11 +151,19 @@
     "energyCost": 0,
     "reloadEnergy": 0,
     "infiniteAmmo": true,
-    "icon": "ui/weapon-icons/Cqb_1.png"
+    "icon": "ui/weapon-icons/Cqb_1.png",
+    "template": "action_tackle"
   },
   "presentation": {
     "layers": [],
     "animations": {},
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Cqb/Common_Push_A.gw",
+    "damageComponents": {
+      "melee": 2500,
+      "meleeShell": 2500
+    }
   }
 }

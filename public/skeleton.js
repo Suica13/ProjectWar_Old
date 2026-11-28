@@ -131,6 +131,13 @@ export function runtimePose(data, key, elapsed, loop = false) {
 }
 export function actorLocalPose(data, a, time) {
   data = unitData(data, a);
+  if(!a.secondaryPoseSample&&!a.entryActive&&!a.attack&&!a.guarding&&!a.stun&&a.hp>0&&time<(a.secondaryClipUntil||0)){
+    const base=actorLocalPose(data,{...a,secondaryPoseSample:true},time),clip=data.animations[a.secondaryClip];
+    if(clip){const age=Math.max(0,time-a.secondaryClipStart),raw=sample(clip,age),shot=data.unit.rig?.version===1?raw:localizePose(data.unit,raw),pose={...base};
+      for(const [bone,value]of Object.entries(shot))if(!a.moving||![...LOWER_BONES,"Pelvis","LeftLeg","RightLeg","LeftFoot","RightFoot"].includes(bone))pose[bone]=value;
+      return blendPose(base,pose,Math.min(1,age/.06,Math.max(0,(a.secondaryClipUntil-time)/.12)));
+    }
+  }
   // Brake with the unit's native reversing thrust clip before touchdown.
   const landingAge=a.entryLandedAt==null?Infinity:time-a.entryLandedAt;
   if(!a.entryPoseSample && a.hp>0 && !a.stun && (a.entryActive||landingAge<LANDING_SETTLE)){
@@ -147,6 +154,10 @@ export function actorLocalPose(data, a, time) {
     const progress=acting?landingAge/.08:Math.max(0,(landingAge-.18)/(LANDING_SETTLE-.18));
     return blendPose(braking,grounded,progress);
   }
+  const systemAge=time-(a.systemStartedAt??-100),systemClip=data.animations.Common_System_A;
+  if(a.systemId&&a.hp>0&&!a.stun&&systemClip&&systemAge>=0&&systemAge<systemClip.duration&&!a.attack&&!a.guarding){
+    const pose=sample(systemClip,systemAge);return data.unit.rig?.version===1?pose:localizePose(data.unit,pose);
+  }
   if (data.unit.rig?.version === 1) return originalPose(data, a, time);
   if (!data.runtimeAnimations)
     return localizePose(data.unit, actorPose(data, a, time));
@@ -162,7 +173,7 @@ export function actorLocalPose(data, a, time) {
     a.hp <= 0
       ? "Common_Dead"
       : a.stun
-        ? a.stun === "down"
+        ? a.stun === "stun" && data.animations.Common_Stun ? "Common_Stun" : a.stun === "down"
           ? "Common_Stagger"
           : "Common_Daze"
         : a.guarding && !a.boosting && !a.moving
@@ -211,10 +222,10 @@ export function actorLocalPose(data, a, time) {
     a.slot === 1 &&
     !a.guarding &&
     a.lastShot &&
-    time - a.lastShot[1] < 1.05
+    time - a.lastShot[1] >= 0 && time - a.lastShot[1] < 2.15
   ) {
     const since = time - a.lastShot[1];
-    if (since < 0.9) {
+    if (since < 2) {
       action = "Common_Shoot_A2";
       actionElapsed =
         Math.min(1, since / 0.15) *
@@ -222,7 +233,7 @@ export function actorLocalPose(data, a, time) {
     } else {
       action = "ShootEnd";
       actionElapsed =
-        ((since - 0.9) / 0.15) * data.runtimeAnimations.ShootEnd.duration;
+        ((since - 2) / 0.15) * data.runtimeAnimations.ShootEnd.duration;
     }
   }
 
@@ -264,12 +275,12 @@ export function originalPose(data, a, time) {
     : a.hp <= 0
       ? "Common_Dead"
       : a.stun
-        ? a.stun === "down"
+        ? a.stun === "stun" && data.animations.Common_Stun ? "Common_Stun" : a.stun === "down"
           ? "Common_Stagger"
           : "Common_Daze"
         : a.guarding
           ? "Guard"
-          : (a.boosting || (a.unitId === "MS_09" && a.moving))
+          : (a.boosting || a.flying || (a.unitId === "MS_09" && a.moving))
             ? Math.cos((a.moveAngle || 0) - a.angle) < 0
               ? "OnMovingReversing"
               : "OnMoving"
@@ -285,8 +296,7 @@ export function originalPose(data, a, time) {
   const restingPose = sample(locomotion, elapsed % locomotion.duration);
   let shotAge = null;
 
-  const shotHold =
-    a.slot > 0 && !/MG|Vulcan/i.test(data.weapons[a.slot]?.id || "") ? 2 : 0.2;
+  const shotHold = 2;
   if (!a.preview && a.attack?.slot === 0) {
     const combo = data.weapons[0].combos[a.attack.comboIndex || 0];
     key = a.attack.skill ? data.skills[0].clip : combo.clip;
@@ -301,6 +311,8 @@ export function originalPose(data, a, time) {
       elapsed = Math.min(age, 0.24) * 1.25;
     }
     once = true;
+  } else if(a.attack?.slot>0 && data.weapons[a.slot].throwRelease){
+    key=data.weapons[a.slot].clip;elapsed=Math.max(0,time-a.clipStart);once=true;
   } else if(a.charging && a.chargeSlot===a.slot && a.hp>0 && !a.stun && !a.guarding){
     key=data.weapons[a.slot].clip;elapsed=.3;once=true;
   } else if (
@@ -312,9 +324,10 @@ export function originalPose(data, a, time) {
     time - a.lastShot?.[a.slot] >= 0 &&
     time - a.lastShot?.[a.slot] < shotHold + 0.12
   ) {
-    key = data.weapons[a.slot].clip;
-    elapsed = time - a.lastShot[a.slot];
-    shotAge = elapsed;
+    const weapon=data.weapons[a.slot];
+    key = (weapon.continuousFirePose?weapon.clip:weapon.shotClips?.[a.primaryBarrel]) || weapon.clip;
+    shotAge = time-a.lastShot[a.slot];
+    elapsed = time-(weapon.continuousFirePose?(a.firePoseStart?.[a.slot]??a.lastShot[a.slot]):a.lastShot[a.slot])+(weapon.throwRelease||0);
     once = true;
   }
   const clip = data.animations[key] || data.animations.Common_Idle;
@@ -362,7 +375,7 @@ export function originalPose(data, a, time) {
     a.attack?.slot !== 0 &&
     (a.guarding || key.startsWith("Common_Shoot"))
   ) {
-    const legClip = data.animations[a.boosting || a.unitId === "MS_09" ? "OnMoving" : "OnMovingWalk"];
+    const legClip = data.animations[a.boosting || a.flying || a.unitId === "MS_09" ? "OnMoving" : "OnMovingWalk"];
     const legs = sample(
       legClip,
       Math.max(0, time - a.walkStart) % legClip.duration,
@@ -486,11 +499,11 @@ export function blendPose(from, to, weight) {
 }
 export function muzzlePosition(data, a, slot, time, scale = 2.6) {
   data = unitData(data, a);
-  const rawMuzzle = data.weapons[slot].muzzle,
+  const rawMuzzle = data.weapons[slot].muzzle||{bone:"Body",offset:{x:0,y:0}},
     m = rawMuzzle.mounts?.[(a.primaryBarrel||0)%rawMuzzle.mounts.length] || rawMuzzle,
     pose = actorLocalPose(data, a, time);
   if (m.layer) {
-    const l = data.unit.layers.find((l) => l.name === m.layer),
+    const l = data.unit.layers.find((l) => l.name === m.layer)||{bone:"Body",offset:{x:0,y:0}},
       t = transform(data.unit, l, a.angle, pose);
     const x = m.point.x * t.scaleX,
       y = m.point.y * t.scaleY;
@@ -509,19 +522,30 @@ export function muzzlePosition(data, a, slot, time, scale = 2.6) {
   const t = transform(data.unit, { bone: m.bone, offset }, a.angle, pose);
   return { x: a.x + t.x * scale, y: a.y + t.y * scale };
 }
-export function visible(layer, a, data) {
+function timeSinceShot(a,time){return (time??a.renderTime??a.poseTime??Infinity)-(a.lastShot?.[a.slot]??-Infinity);}
+function displayedWeaponSlot(a,data,time){
+ const secondary=data?.weapons[a.secondarySlot];
+ return !a.attack&&(secondary?.projectile?.tether||secondary?.changeHeldWeapon)&&time<(a.secondaryClipUntil||0)?a.secondarySlot:a.slot??data?.kitSlots?.[a.kit]??1;
+}
+export function weaponDisplayIndex(a,data,time){
+ const slot=displayedWeaponSlot(a,data,time),w=data?.weapons[slot];
+ if(a.attack?.slot===0&&!a.attack.skill&&slot===0)return w?.combos?.[Math.max(0,a.attack.comboIndex??a.comboIndex??0)]?.displayIndex??w?.displayIndex??1;
+ return w?.readyDisplayIndex??w?.displayIndex??(slot===0?1:0);
+}
+export function visible(layer, a, data, time) {
+  if(layer.tetherWeapon){
+    const slot=data.weapons.findIndex(w=>w.id===layer.tetherWeapon),w=data.weapons[slot],tether=w?.projectile?.tether;
+    const shot=a.lastShot?.[slot],age=time-shot;
+    if(tether&&shot!=null&&age>=0&&age<w.tuning.range/w.tuning.speed+tether.hold+tether.retract)return false;
+  }
   const onLand=!a.entryActive&&(a.elevation||0)<=8;
   if(a.unitId==="MS_09"&&!onLand&&(layer.visibleWhen?.moving||layer.visibleWhen?.sustainedThrust))return false;
   const vars = {
-    kit: a.kit || "beam_spray",
+    kit: a.transformed ? (data.unit.abilities?.find(s=>s.type==='transform')?.form.kitMap?.[a.kit]||data.unit.abilities?.find(s=>s.type==='transform')?.form.defaultKit||a.kit) : a.kit || "beam_spray",
+    heldAttacking:!!a.attack||!!a.charging||timeSinceShot(a,time)<2||displayedWeaponSlot(a,data,time)===a.secondarySlot&&time<(a.secondaryClipUntil||0),
     heldWeapon:
-      data?.weapons[a.slot ?? data.kitSlots?.[a.kit] ?? 1]?.id,
-    weaponDisplayIndex:
-      a.slot === 0
-        ? data?.weapons[0]?.id === "ZN_HeatHawk_A" && a.attack?.slot === 0 && !a.attack.skill
-          ? 11
-          : (data?.weapons[0]?.displayIndex ?? 1)
-        : 0,
+      data?.weapons[displayedWeaponSlot(a,data,time)]?.id,
+    weaponDisplayIndex:weaponDisplayIndex(a,data,time),
     shieldVisible: a.shield > 0,
     visorClosed: false,
     thrustActive: false,
@@ -542,7 +566,7 @@ export async function loadImages(data) {
   for (const model of [data, ...Object.values(data.roster || {})]) {
     const images = (units[model.unit.id] = {});
     await Promise.all(
-      Object.entries(model.unit.materials.textures).map(
+      Object.entries({...model.unit.materials.textures,...Object.assign({},...(model.unit.abilities||[]).map(a=>a.form?.textures||{}))}).map(
         async ([name, file]) => {
           const image = new Image();
           image.src = assetUrl(file.startsWith("@/") ? file.slice(2) : `units/${model.unit.id}/${file}`);
@@ -564,7 +588,12 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
   ctx.scale(scale, scale);
   let thrustDrawn = false;
   ctx.imageSmoothingEnabled = false;
-  const layers = data.unit.layers;
+  let layers = data.unit.layers;
+  const system=data.unit.abilities?.find(s=>s.id===a.systemId);
+  if(system?.form){
+    if(!system.renderLayers){const replacements=new Map(system.form.layers.map(l=>[l.name,l.texture]));system.renderLayers=layers.map(l=>replacements.has(l.name)?{...l,texture:replacements.get(l.name)}:l);}
+    layers=system.renderLayers;
+  }
   if (!sortedLayers.has(layers)) sortedLayers.set(layers, [...layers].sort((a,b) => a.order-b.order));
   for (const layer of sortedLayers.get(layers)) {
     if (
@@ -573,9 +602,9 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
         (data.unit.layers.find((l) => l.name === "Body")?.order ?? 5)
     ) {
       thrustDrawn = true;
-      if (a.boosting && (!a.overheated || a.attack?.skill) && a.hp > 0) drawThrusters(ctx, data, pose, a, time, crowded);
+      if ((a.boosting||a.flying) && (!a.overheated || a.attack?.skill || a.systemId&&data.unit.abilities?.find(s=>s.id===a.systemId)?.type==="overboost") && a.hp > 0) drawThrusters(ctx, data, pose, a, time, crowded);
     }
-    if (!visible(layer, a, data)) continue;
+    if (!visible(layer, a, data, time)) continue;
     const img = images[layer.texture],
       t = transform(data.unit, layer, a.angle, pose),
       frames = layer.frames || 1,
@@ -594,6 +623,7 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
         : 1;
     ctx.scale(t.scaleX * hoverScale, t.scaleY * hoverScale);
     ctx.globalAlpha = layer.alpha ?? 1;
+    if(layer.hueRotate)ctx.filter = `hue-rotate(${layer.hueRotate}deg)`;
     ctx.drawImage(img, frame * fw, 0, fw, fh, -fw / 2, -fh / 2, fw, fh);
     ctx.restore();
   }
@@ -602,12 +632,14 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
 }
 
 function drawThrusters(ctx, data, pose, a, time, crowded) {
+  const red=!!a.systemId&&data.unit.abilities?.find(s=>s.id===a.systemId)?.type&&["overdrive","overboost"].includes(data.unit.abilities.find(s=>s.id===a.systemId).type);
   const mount = transform(data.unit, { bone: "Body" }, a.angle, pose);
   ctx.save();
   ctx.translate(mount.x, mount.y);
   ctx.rotate(mount.rotation - Math.PI / 2);
   if (!crowded) ctx.globalCompositeOperation = "lighter";
   ctx.globalAlpha *= 0.62;
+  ctx.scale(1.12,1.10);
   const pulse = 1 + 0.05 * Math.sin(time * 39) + 0.03 * Math.sin(time * 67);
   for (const side of [-5, 5]) {
     const reversing = Math.cos((a.moveAngle ?? a.angle) - a.angle) < -0.25;
@@ -615,19 +647,19 @@ function drawThrusters(ctx, data, pose, a, time, crowded) {
     ctx.save();
     ctx.translate(-7, side);
     if (crowded) {
-      ctx.fillStyle = "#71caff";
+      ctx.fillStyle = red?"#ff6476":"#71caff";
       ctx.beginPath();ctx.moveTo(0,-2);ctx.lineTo(-length,0);ctx.lineTo(0,2);ctx.fill();
       ctx.restore();continue;
     }
     const glow = ctx.createRadialGradient(-4, 0, 0, -4, 0, length * 0.55);
-    glow.addColorStop(0, "rgba(110,220,255,.2)");
+    glow.addColorStop(0, red?"rgba(255,60,90,.2)":"rgba(110,220,255,.2)");
     glow.addColorStop(1, "rgba(50,120,255,0)");
     ctx.fillStyle = glow;
     ctx.fillRect(-length * 2, -length, length * 2, length * 2);
     const jet = ctx.createLinearGradient(0, 0, -length, 0);
     jet.addColorStop(0, "rgba(255,255,255,1)");
-    jet.addColorStop(0.2, "rgba(170,245,255,.95)");
-    jet.addColorStop(0.65, "rgba(70,160,255,.55)");
+    jet.addColorStop(0.2, red?"rgba(255,170,180,.95)":"rgba(170,245,255,.95)");
+    jet.addColorStop(0.65, red?"rgba(255,50,70,.55)":"rgba(70,160,255,.55)");
     jet.addColorStop(1, "rgba(40,100,255,0)");
     ctx.fillStyle = jet;
     ctx.beginPath();
@@ -650,7 +682,7 @@ export class OverheatSmoke {
     this.particles=this.particles.filter(p=>time-p.birth<p.life);
     const active=new Set();
     for(const a of actors){
-      if(!a.overheated||a.attack?.skill||a.hp<=0)continue;
+      if(!a.overheated||a.attack?.skill||a.hp<=0||a.systemId&&unitData(data,a).unit.abilities?.find(s=>s.id===a.systemId)?.type==="overboost")continue;
       active.add(a.id);
       if(time<(this.emitters.get(a.id)??-Infinity))continue;
       this.emitters.set(a.id,time+.07);

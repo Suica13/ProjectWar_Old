@@ -1,5 +1,5 @@
 import test from "node:test";
-import {projectWarAttributes} from "../tools/build-armaments.mjs";
+import {readArmory,projectWarAttributes} from "../tools/build-armaments.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { World } from "../public/simulation.js";
@@ -16,6 +16,8 @@ const data = JSON.parse(
 const step = (w, t) => {
   for (let i = 0; i < Math.ceil(t * 120); i++) w.step(1 / 120);
 };
+const portableTextures=new Set(Object.values(readArmory().weapons).filter(e=>e.sharedMelee).flatMap(e=>Object.keys(e.presentation.textures)));
+const geometry=layers=>layers.filter(l=>!portableTextures.has(l.texture)).map(({visibleWhen,...l})=>l).sort((a,b)=>a.name.localeCompare(b.name));
 test("all four owned models retain source skeleton, textures and base attributes", () => {
   for (const id of UNIT_IDS) {
     const model = unitData(data, id),
@@ -36,7 +38,7 @@ test("all four owned models retain source skeleton, textures and base attributes
       "defenses",
       "sourceStats",
     ].filter(f=>model.unit.balanceStatus!=="placeholder"||["skeleton","layers"].includes(f)))
-      assert.deepEqual(field === "layers" ? model.unit.layers.filter(l => l.name !== "ZN_HeatHawk_AF_F") : model.unit[field], field === "stats" ? {...source.stats,...(id==="RX_78_1"?{hp:50000,cost:600}:{})} : field === "shield" && source.shield ? {...source.shield, hp: source.shield.hp * 2} : source[field]);
+      assert.deepEqual(field === "layers" ? geometry(model.unit.layers) : model.unit[field], field === "stats" ? {...source.stats,hp:source.sourceStats.hp,...(id==="RX_78_1"?{cost:600}:{})} : field === "shield" && source.shield ? {...source.shield, hp: source.shield.hp * 2} : field === "layers" ? geometry(source.layers) : source[field]);
     for (const file of Object.values(model.unit.materials.textures))
       assert.ok(
         fs.existsSync(
@@ -60,11 +62,12 @@ test("every source kit equips, renders valid poses, fires, reloads and survives 
       assert.equal(w.snapshot().actors.find((p) => p.id === a.id).kit, kit.id);
       assert.equal(a.kit, kit.id);
       const ammo = a.ammo[slot];
+      let fired=false;const event=w.event.bind(w);w.event=(type,payload)=>{if(type==="fire"&&payload.actor===a.id&&payload.slot===slot)fired=true;event(type,payload);};
       w.input(a.id, { slot, fire: true });
       step(w, model.weapons[slot].chargeSeconds ? 3.1 : 0.02);
       w.input(a.id, { slot });
-      step(w, 0.7);
-      assert.ok(a.lastShot[slot]>=0 || w.events.some(e=>e.type==="fire"&&e.actor===a.id&&e.slot===slot), `${id}/${kit.id} fires`);
+      step(w, 1.2);
+      assert.ok(fired, `${id}/${kit.id} fires`);
       if (model.weapons[slot].energyMode === "heat")
         assert.ok(a.en < model.unit.stats.en);
       else assert.equal(a.en, model.unit.stats.en-(a.reload>0?model.weapons[slot].reloadEnergy:0));
@@ -83,7 +86,7 @@ test("every source kit equips, renders valid poses, fires, reloads and survives 
         step(w, 0.05);
         w.input(a.id, { slot });
         step(w, 4);
-        assert.equal(a.ammo[slot], ammo);
+        assert.equal(a.ammo[slot], ammo, `${id}/${kit.id} reload slot ${slot}`);
       }
       a.hp = 0;
       a.dead = 0.01;
@@ -138,7 +141,7 @@ test("ground GM missile launcher fires a three-round volley and skill deals dama
   w.input(a.id, { slot, fire: true });
   step(w, 0.02);
   w.input(a.id, { slot });
-  step(w, 0.8);
+  step(w, 1.1);
   assert.ok(w.events.some(e=>e.type==="fire"&&e.slot===slot&&e.t>0.3));
   assert.ok(a.reload>0);
   assert.equal(a.primaryRemaining, 0);

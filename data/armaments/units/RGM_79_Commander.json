@@ -1,13 +1,13 @@
 {
   "unit": "RGM_79_Commander",
   "allowedWeapons": [
-    "EF_BeamSaber_A@RGM_79_Commander",
+    "EF_BeamSaber_A",
     "EF_BeamGun",
     "EF_HypeBazooka@RGM_79_Commander",
     "EF_90mmMG@RGM_79_Commander"
   ],
   "handheldSlots": {
-    "0": "EF_BeamSaber_A@RGM_79_Commander",
+    "0": "EF_BeamSaber_A",
     "1": "EF_BeamGun",
     "3": "EF_HypeBazooka@RGM_79_Commander",
     "4": "EF_90mmMG@RGM_79_Commander"
@@ -84,7 +84,7 @@
   "attributes": {
     "name": "吉姆[指挥官机]",
     "stats": {
-      "hp": 20000,
+      "hp": 23000,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -142,5 +142,20 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79_Commander.ini",
+    "hp": 23000
+  },
+  "kitSecondarySlots": {
+    "kit_0": [
+      5
+    ],
+    "kit_2": [
+      5
+    ],
+    "kit_1": [
+      5
+    ]
   }
 }

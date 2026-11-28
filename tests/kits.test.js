@@ -28,7 +28,7 @@ test("live base attributes equal Greed source, including defenses and attack bon
     "defenses",
     "attackBonuses",
   ])
-    assert.deepEqual(data.unit[key], key === "stats" ? {...source.stats, hp: source.stats.hp} : key === "shield" && source.shield ? {...source.shield, hp: source.shield.hp * 2} : source[key]);
+    assert.deepEqual(data.unit[key], key === "stats" ? {...source.stats, hp: source.sourceStats.hp} : key === "shield" && source.shield ? {...source.shield, hp: source.shield.hp * 2} : source[key]);
 });
 test("melee first contact and effect occur at 0.24s, never before", () => {
   const w = new World(data, false),
@@ -66,6 +66,7 @@ test("machine gun spends EN on reload only and displays its own kit", () => {
     visible(
       data.unit.layers.find((l) => l.name === "EF_90mmMG"),
       a,
+      data,
     ),
     true,
   );
@@ -73,6 +74,7 @@ test("machine gun spends EN on reload only and displays its own kit", () => {
     visible(
       data.unit.layers.find((l) => l.name === "EF_BeamSprayGun"),
       a,
+      data,
     ),
     false,
   );

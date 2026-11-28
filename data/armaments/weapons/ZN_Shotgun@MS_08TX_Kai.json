@@ -1,6 +1,6 @@
 {
   "id": "ZN_Shotgun@MS_08TX_Kai",
-  "name": "实弹霰弹枪",
+  "name": "实弹霰弹枪_[A/Common_Reload_B动画] Lv1",
   "sourceUnit": "MS_08TX_Kai",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,10 @@
     "sourceName": "ZN_Shotgun",
     "slot": "primary",
     "clip": "Common_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 1200,
     "damageComponents": {
-      "shell": 1500
+      "shell": 600,
+      "shellAP": 600
     },
     "hitsPerShot": 1,
     "attack": {
@@ -194,13 +195,8 @@
       "switchTime": 0.1,
       "projectileSpeedMultiplier": 8
     },
-    "burst": {
-      "count": 16,
-      "interval": 0.1,
-      "cooldown": 4
-    },
     "energyMode": "magazine",
-    "pellets": 1,
+    "pellets": 8,
     "energyCost": 0,
     "reloadEnergy": 30,
     "infiniteAmmo": false,
@@ -209,7 +205,9 @@
     "displayIndex": 0,
     "nativeProjectile": "Projectile_ShellShotGun",
     "weaponClass": "shell_shotgun",
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "shell_shotgun",
+    "fireMode": "semi"
   },
   "presentation": {
     "layers": [
@@ -252,7 +250,8 @@
           "kit": [
             "standard"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "ZN_Shotgun"
         },
         "requiredParts": [
           "rightArm"
@@ -1449,6 +1448,13 @@
     },
     "textures": {
       "ZN_Shotgun.png": "weapons/ZN_Shotgun@MS_08TX_Kai/ZN_Shotgun.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_Shotgun.gw",
+    "damageComponents": {
+      "shell": 600,
+      "shellAP": 600
     }
   }
 }

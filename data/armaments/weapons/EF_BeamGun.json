@@ -1,6 +1,6 @@
 {
   "id": "EF_BeamGun",
-  "name": "光束枪",
+  "name": "光束枪_[A动画] Lv1",
   "sourceUnit": "RGM_79_Commander",
   "mountType": "handheld",
   "weapon": {
@@ -18,7 +18,7 @@
       "file": "../../sounds/BeamGun_1.ogg",
       "volume": 0.6
     },
-    "damagePerShot": 1500,
+    "damagePerShot": 3750,
     "hitsPerShot": 1,
     "attack": {
       "steps": [
@@ -60,7 +60,7 @@
       }
     },
     "damageComponents": {
-      "beam": 1500
+      "beam": 3750
     },
     "partBreakModifier": 1,
     "muzzleEffects": [
@@ -193,7 +193,8 @@
       "overheatRecovery": 10
     },
     "icon": "ui/weapon-icons/BeamRifle_1.png",
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "beam_gun_single"
   },
   "presentation": {
     "layers": [
@@ -235,7 +236,8 @@
           "kit": [
             "kit_0"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "EF_BeamGun"
         },
         "requiredParts": [
           "rightArm"
@@ -711,6 +713,12 @@
     },
     "textures": {
       "EF_BeamGun.png": "weapons/EF_BeamGun/EF_BeamGun.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Beam/EF_BeamGun.gw",
+    "damageComponents": {
+      "beam": 3750
     }
   }
 }

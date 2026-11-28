@@ -1,7 +1,7 @@
 {
   "unit": "RX_79_G_WithBackpack",
   "allowedWeapons": [
-    "EF_BeamSaber_A@RX_79_G_WithBackpack",
+    "EF_BeamSaber_A",
     "EF_GroundTypeBazooka@RX_79_G_WithBackpack",
     "EF_100mmMG@RX_79_G_WithBackpack",
     "EF_GroundTypeBeamRifle@RX_79_G_WithBackpack",
@@ -9,7 +9,7 @@
     "EF_GroundTypeMissileLauncher@RX_79_G_WithBackpack"
   ],
   "handheldSlots": {
-    "0": "EF_BeamSaber_A@RX_79_G_WithBackpack",
+    "0": "EF_BeamSaber_A",
     "1": "EF_GroundTypeBazooka@RX_79_G_WithBackpack",
     "3": "EF_100mmMG@RX_79_G_WithBackpack",
     "4": "EF_GroundTypeBeamRifle@RX_79_G_WithBackpack",
@@ -110,7 +110,7 @@
   "attributes": {
     "name": "陆战型高达[武器货柜]",
     "stats": {
-      "hp": 20000,
+      "hp": 35000,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -168,5 +168,26 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_79_G/RX_79_G_WithBackpack.ini",
+    "hp": 35000
+  },
+  "kitSecondarySlots": {
+    "kit_1": [
+      7
+    ],
+    "kit_0": [
+      7
+    ],
+    "kit_2": [
+      7
+    ],
+    "kit_3": [
+      7
+    ],
+    "kit_4": [
+      7
+    ]
   }
 }

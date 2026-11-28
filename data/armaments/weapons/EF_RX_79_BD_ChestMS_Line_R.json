@@ -16,9 +16,9 @@
     "sourceName": "EF_RX_79_BD_ChestMS_Line_R",
     "slot": "primary",
     "clip": "Common_Cannon_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 4000,
     "damageComponents": {
-      "shell": 1500
+      "shell": 4000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -191,7 +191,7 @@
       "rightArm"
     ],
     "tuning": {
-      "magazine": 3,
+      "magazine": 6,
       "reload": 2,
       "interval": 1,
       "windup": 0,
@@ -200,8 +200,18 @@
       "switchTime": 0.1
     },
     "volley": {
-      "count": 3,
-      "interval": 0.12
+      "count": 2,
+      "interval": 0,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        },
+        {
+          "time": 0,
+          "barrel": 1
+        }
+      ]
     },
     "energyMode": "magazine",
     "energyCost": 0,
@@ -217,7 +227,23 @@
       "mergedInto": "EF_RX_79_BD_ChestMS_Line"
     },
     "balanceStatus": "placeholder",
-    "switchAnimation": false
+    "switchAnimation": false,
+    "template": "missile_mounted",
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0,
+        "barrel": 1
+      }
+    ],
+    "burst": {
+      "count": 2,
+      "interval": 0.01,
+      "cooldown": 1
+    }
   },
   "presentation": {
     "layers": [],
@@ -889,5 +915,11 @@
       }
     },
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/EF_RX_79_BD_ChestMS_Line.gw",
+    "damageComponents": {
+      "shell": 4000
+    }
   }
 }

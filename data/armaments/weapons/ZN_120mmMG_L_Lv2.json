@@ -1,0 +1,758 @@
+{
+  "id": "ZN_120mmMG_L_Lv2",
+  "name": "120mm机枪_[左手动画] Lv2",
+  "sourceUnit": "MS_06F",
+  "weapon": {
+    "id": "ZN_120mmMG_L_Lv2",
+    "name": "120mm机枪 Lv2",
+    "type": "shell",
+    "min": 2,
+    "max": 3,
+    "en": 20,
+    "sourceName": "ZN_120mmMG_L",
+    "slot": "primary",
+    "clip": "Common_Shoot_A_L",
+    "damagePerShot": 725,
+    "damageComponents": {
+      "shell": 725
+    },
+    "hitsPerShot": 1,
+    "attack": {
+      "steps": [
+        {
+          "weaponDisplayIndex": 0,
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.3
+        },
+        {
+          "animation": "Common_Shoot_A_L",
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.125
+        },
+        {
+          "animation": "Common_Shoot_A_L",
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.125
+        },
+        {
+          "animation": "Common_Shoot_A_L",
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.125
+        },
+        {
+          "animation": "Common_Shoot_A_L",
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.125
+        },
+        {
+          "animation": "Common_Shoot_A_L",
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.125
+        },
+        {
+          "animation": "Common_Shoot_A_L",
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.125
+        },
+        {
+          "animation": "Common_Shoot_A_L",
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.125
+        },
+        {
+          "animation": "Common_Shoot_A_L",
+          "delay": 0
+        },
+        {
+          "delay": 0.3
+        }
+      ],
+      "startAnimation": null
+    },
+    "partBreakModifier": 1,
+    "changeHeldWeapon": true,
+    "projectile": {
+      "texture": "../../projectiles/MG_1.png",
+      "scale": 0.5,
+      "speed": 75,
+      "forwardOffset": -10,
+      "rotation": 0,
+      "trail": {
+        "kind": "tracer",
+        "texture": "projectiles/MG_1.png",
+        "color": "#ffe4a0",
+        "lifetime": 0.065,
+        "alpha": 1,
+        "width": 3,
+        "glow": 4,
+        "opaque": true
+      },
+      "alpha": 1
+    },
+    "hitEffect": "MG_Hit_1",
+    "sound": {
+      "file": "../../sounds/MachineGun_2.ogg",
+      "volume": 0.3
+    },
+    "targetModifiers": {
+      "air": 1,
+      "water": 0.75,
+      "ground": 1,
+      "space": 1
+    },
+    "muzzleEffects": [
+      "MG_Fire_1"
+    ],
+    "category": "machine_gun",
+    "nativePayload": {
+      "ShellDamage": 725,
+      "DpDamage": 30,
+      "WeaponAccuracy": 100,
+      "PartBreakModifier": 1,
+      "CockpitBreakModifier": 1,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiSizeLargeDamage": 1,
+      "AntiSizeSmallDamage": 0.75,
+      "AntiSizeLargeAccuracy": 1,
+      "AntiSizeSmallAccuracy": 0.75,
+      "AntiBuilding": 1,
+      "AntiAqua": 0.75,
+      "AntiAir": 1,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "HeightChangeSpeed": 2,
+      "HeightHitRange": 20,
+      "ProjectileSpeed": 75,
+      "ProjectileSpread": 5,
+      "ProjectileLife": 25
+    },
+    "antiSize": {
+      "small": {
+        "damage": 0.75,
+        "accuracy": 0.75
+      },
+      "large": {
+        "damage": 1,
+        "accuracy": 1
+      }
+    },
+    "nativeTiming": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_L.gw",
+      "barrel": "ZN_120mmMG_L",
+      "entry": "hiddenAction_ZN_120mmMG_L_Fire",
+      "cooldown": 1.5,
+      "duration": 1.475,
+      "firstShot": 0.3,
+      "lastShot": 1.175,
+      "firingEvents": 8,
+      "projectiles": 8,
+      "declaredEnergy": 20,
+      "energyMode": "perVolley",
+      "energyPerEmission": 0,
+      "energy": 20,
+      "actions": [
+        "hiddenAction_ZN_120mmMG_L_Fire",
+        "hiddenAction_SetAttackingOn",
+        "hiddenAction_SendEnemyTryAttack_Shoot",
+        "hiddenAction_ZN_120mmMG_L_SetWeaponIndex",
+        "hiddenAction_ZN_120mmMG_L_B8_Step_1",
+        "hiddenAction_ZN_120mmMG_L_Fire_Step_1",
+        "hiddenAction_ZN_120mmMG_L_Fire_Step_2",
+        "hiddenAction_ZN_120mmMG_L_Fire_Step_3",
+        "hiddenAction_ZN_120mmMG_L_Fire_Step_Final",
+        "hiddenAction_SetAttackingOff"
+      ]
+    },
+    "displayIndex": 0,
+    "level": 2,
+    "levelSource": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_L_Lv2.gw",
+    "localization": {
+      "zh": {
+        "name": "120mm机枪 Lv2"
+      }
+    },
+    "source": {
+      "file": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_TwoHand.gw",
+      "barrelX": 11,
+      "barrelY": 30,
+      "damageComponents": {
+        "shell": 575
+      },
+      "projectileCount": 1,
+      "barrels": [
+        {
+          "id": "ZN_120mmMG",
+          "x": 11,
+          "y": 30
+        }
+      ]
+    },
+    "muzzle": {
+      "layer": "ZN_120mmMG_L",
+      "point": {
+        "x": 9.18485099360515e-16,
+        "y": -15
+      }
+    },
+    "requiredParts": [
+      "rightArm"
+    ],
+    "tuning": {
+      "magazine": 25,
+      "reload": 2.5,
+      "interval": 0.13,
+      "windup": 0,
+      "speed": 1800,
+      "range": 1500,
+      "switchTime": 0.5
+    },
+    "energyMode": "magazine",
+    "energyCost": 0,
+    "reloadEnergy": 60,
+    "infiniteAmmo": false,
+    "icon": "ui/weapon-icons/MachineGun_1.png",
+    "template": "machine_gun_auto",
+    "fireMode": "auto",
+    "hit": 100,
+    "sourceHit": 100,
+    "hitMultiplier": 1,
+    "hitBonus": 0,
+    "actionCost": 3
+  },
+  "presentation": {
+    "layers": [
+      {
+        "name": "ZN_120mmMG_L",
+        "texture": "ZN_120mmMG.png",
+        "bone": "LeftArm",
+        "order": 5.5,
+        "scale": 1,
+        "rotation": 0,
+        "offset": {
+          "x": -2,
+          "y": 15
+        },
+        "visibleWhen": {
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "ZN_120mmMG_L_Lv2"
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      }
+    ],
+    "textures": {
+      "ZN_120mmMG.png": "weapons/ZN_120mmMG_L/ZN_120mmMG.png"
+    },
+    "animations": {
+      "Common_Shoot_A_L": {
+        "duration": 2,
+        "curves": {
+          "Head": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Eye": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Pelvis": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Body": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                30
+              ],
+              [
+                2,
+                30
+              ]
+            ]
+          },
+          "LeftArm": {
+            "x": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                0.2,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "y": [
+              [
+                0,
+                2
+              ],
+              [
+                0.2,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                0.2,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "RightArm": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -4.5
+              ],
+              [
+                2,
+                -4.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                30
+              ],
+              [
+                2,
+                30
+              ]
+            ]
+          },
+          "LeftShoulder": {
+            "x": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "y": [
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -5
+              ],
+              [
+                2,
+                -5
+              ]
+            ]
+          },
+          "RightShoulder": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -4.5
+              ],
+              [
+                2,
+                -4.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                30
+              ],
+              [
+                2,
+                30
+              ]
+            ]
+          },
+          "LeftWeapon": {
+            "x": [
+              [
+                0,
+                0.5
+              ],
+              [
+                0.2,
+                0.5
+              ],
+              [
+                2,
+                0.5
+              ]
+            ],
+            "y": [
+              [
+                0,
+                2
+              ],
+              [
+                0.2,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                0.2,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "RightWeapon": {
+            "x": [
+              [
+                0,
+                1
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                30
+              ]
+            ]
+          },
+          "Attachment12": {
+            "x": [
+              [
+                0,
+                -0.5
+              ]
+            ],
+            "y": [
+              [
+                0,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "LeftFoot": {
+            "y": [
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                4
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          },
+          "LeftLeg": {
+            "y": [
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                4
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          },
+          "RightFoot": {
+            "y": [
+              [
+                0,
+                -3
+              ],
+              [
+                2,
+                -3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -6
+              ],
+              [
+                2,
+                -6
+              ]
+            ]
+          },
+          "RightLeg": {
+            "y": [
+              [
+                0,
+                -3
+              ],
+              [
+                2,
+                -3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -6
+              ],
+              [
+                2,
+                -6
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  "mountType": "handheld",
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_L_Lv2.gw",
+    "damageComponents": {
+      "shell": 725
+    }
+  },
+  "sharedTextureVariant": true,
+  "libraryVariant": {
+    "base": "ZN_120mmMG",
+    "nativeLevelOne": "ZN_120mmMG_L__lv1",
+    "animation": "左手动画",
+    "upgradeOf": "ZN_120mmMG_L"
+  }
+}

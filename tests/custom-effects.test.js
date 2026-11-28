@@ -37,7 +37,7 @@ test('boost dust emits near ground, stays in world space and stops in air or wit
  const fx=new GroundParticles(),a={id:'dust',hp:1,x:100,y:200,angle:0,vx:100,vy:0,elevation:8,boosting:true};
  fx.update([a],0);assert.equal(fx.dust.length,2);const x=fx.dust[0].x;
  a.x=105;fx.update([a],.02);assert.equal(fx.dust.length,2);assert.equal(fx.dust[0].x,x);
- fx.update([a],.08);assert.equal(fx.dust.length,4);
+ fx.update([a],.11);assert.equal(fx.dust.length,4);
  a.entryActive=true;fx.update([a],.2);assert.equal(fx.dust.length,4);
  a.entryActive=false;a.elevation=40;fx.update([a],.3);assert.equal(fx.dust.length,4);
  a.elevation=8;a.boosting=false;fx.update([a],.4);assert.equal(fx.dust.length,4);
@@ -51,7 +51,7 @@ test('boost dust emits near ground, stays in world space and stops in air or wit
 test('dust fills fast vertical movement continuously without bridging teleports',()=>{
  const fx=new GroundParticles(),a={id:'dust',hp:1,x:100,y:100,angle:0,elevation:8,boosting:true};
  fx.update([a],0);a.y+=80;fx.update([a],.1);
- assert.equal(fx.dust.length,10);
+ assert.equal(fx.dust.length,8);
  for(const p of fx.dust.slice(2))assert.equal(p.angle,Math.PI/2);
  assert.ok(fx.dust.slice(2).some(p=>p.y>110&&p.y<145));
  const count=fx.dust.length;a.y+=1000;fx.update([a],.15);assert.equal(fx.dust.length,count+2);

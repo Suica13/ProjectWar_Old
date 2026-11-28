@@ -78,7 +78,7 @@
   "attributes": {
     "name": "格鲁古古",
     "stats": {
-      "hp": 35500,
+      "hp": 28500,
       "en": 750,
       "cost": 375,
       "adaptability": {
@@ -136,5 +136,10 @@
     },
     "boostCapacity": 135,
     "combatRole": "general"
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_14A/MS_14A.ini",
+    "hp": 28500
+  },
+  "kitSecondarySlots": {}
 }

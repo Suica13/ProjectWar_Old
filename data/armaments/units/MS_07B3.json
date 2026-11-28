@@ -1,17 +1,16 @@
 {
   "unit": "MS_07B3",
   "allowedWeapons": [
-    "ZN_MS_07B_HeatRod@MS_07B3",
-    "ZN_MS_07B3_HandMG",
-    "ZN_MS_07B3_Minigun"
+    "ZN_HeatSword_MS_07B3_BF_B"
   ],
   "handheldSlots": {
-    "0": "ZN_MS_07B_HeatRod@MS_07B3",
-    "1": "ZN_MS_07B3_HandMG",
-    "3": "ZN_MS_07B3_Minigun"
+    "0": "ZN_HeatSword_MS_07B3_BF_B"
   },
   "fixedSlots": {
-    "2": "none@MS_07B3"
+    "1": "ZN_MS_07B3_HandMG",
+    "2": "none@MS_07B3",
+    "3": "ZN_MS_07B3_Minigun",
+    "4": "ZN_MS_07B_HeatRod@MS_07B3"
   },
   "kitMelee": {},
   "kits": [
@@ -28,7 +27,8 @@
     "standard": [
       0,
       1,
-      3
+      3,
+      4
     ]
   },
   "actions": [
@@ -37,7 +37,7 @@
   "attributes": {
     "name": "老虎特装型",
     "stats": {
-      "hp": 20000,
+      "hp": 27500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -95,5 +95,15 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_07B3/MS_07B3.ini",
+    "hp": 27500
+  },
+  "kitSecondarySlots": {
+    "standard": [
+      1,
+      3
+    ]
   }
 }

@@ -1,13 +1,13 @@
 {
   "unit": "MS_06S",
   "allowedWeapons": [
-    "ZN_HeatHawk_A@MS_06S",
+    "ZN_HeatHawk_A",
     "Common_Grenade_A",
     "ZN_120mmMG@MS_06S",
     "ZN_270mmBazooka@MS_06S"
   ],
   "handheldSlots": {
-    "0": "ZN_HeatHawk_A@MS_06S",
+    "0": "ZN_HeatHawk_A",
     "1": "Common_Grenade_A",
     "3": "ZN_120mmMG@MS_06S",
     "4": "ZN_270mmBazooka@MS_06S"
@@ -61,7 +61,7 @@
   "attributes": {
     "name": "扎古II S型",
     "stats": {
-      "hp": 20000,
+      "hp": 17500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -119,5 +119,10 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06F/MS_06S.ini",
+    "hp": 17500
+  },
+  "kitSecondarySlots": {}
 }

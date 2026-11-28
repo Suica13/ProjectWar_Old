@@ -43,7 +43,7 @@ test("extracted resources retain source hashes; all animation and weapon depende
   assert.equal(data.unit.rig.version, 1);
   assert.deepEqual(
     data.weapons.map((w) => w.damagePerShot),
-    [10000, 5000, 187.5, 906.25, 8500],
+    [5000, 5000, 150, 725, 8500],
   );
 });
 test("screen-axis WASD normalizes diagonals and boost builds independent heat", () => {
@@ -133,10 +133,10 @@ test("shield absorbs frontal damage, rear hits bypass and guarding prevents firi
   a.angle = -Math.PI / 2;
   a.guarding = true;
   w.damage(a, null, data.weapons[2], Math.PI / 2);
-  assert.equal(a.hp, 26500);
+  assert.equal(a.hp, 21000);
   assert.ok(a.shield < 8000);
   w.damage(a, null, data.weapons[1], -Math.PI / 2);
-  assert.ok(a.hp < 26500);
+  assert.ok(a.hp < 21000);
   w.input(a.id, { guard: true, fire: true });
   advance(w, 0.5);
   assert.equal(a.ammo[1], 0);
@@ -154,18 +154,18 @@ test("saber uses original MOD active window and damages the front arc once per s
   w.step(1 / 60);
   w.input(a.id, { slot: 0 });
   advance(w, 0.08);
-  assert.equal(b.hp, 26500);
+  assert.equal(b.hp, 21000);
   assert.equal(
     w.events.some((e) => e.type === "fire" && e.slot === 0),
     false,
   );
   advance(w, 0.6);
-  assert.ok(b.hp < 26500);
+  assert.ok(b.hp < 21000);
   assert.equal(
     w.events.some((e) => e.type === "fire" && e.slot === 0),
     true,
   );
-  assert.equal(c.hp, 26500);
+  assert.equal(c.hp, 21000);
   const hp = b.hp;
   advance(w, 0.4);
   assert.equal(b.hp, hp);
@@ -176,7 +176,7 @@ test("destroyed units respawn and input cannot assign health or position", () =>
   const w = setup(),
     a = w.add("a");
   w.input("a", { hp: 999999, x: 100000, y: Infinity, slot: 99, aim: NaN });
-  assert.equal(a.hp, 26500);
+  assert.equal(a.hp, 21000);
   assert.equal(a.input.x, 1);
   assert.equal(a.input.y, 1);
   assert.equal(a.input.slot, 1);
@@ -184,7 +184,7 @@ test("destroyed units respawn and input cannot assign health or position", () =>
   w.damage(a, null, data.weapons[1], 0);
   assert.equal(a.clip, "Common_Dead");
   advance(w, 32.7);
-  assert.equal(a.hp, 26500);
+  assert.equal(a.hp, 21000);
 });
 test("all clips sample finite transforms; muzzle rotates with actor", () => {
   for (const clip of Object.values(data.animations))
@@ -250,7 +250,7 @@ test("all imported animation durations and keyframes match ProjectGreed source a
     );
     assert.equal(JSON.stringify(clip), JSON.stringify(source));
     for (const t of [0.1, 0.25, 0.6, 0.9]) {
-      const a = { clip: name, clipStart: 10, hp: 26500, attack: true };
+      const a = { clip: name, clipStart: 10, hp: 21000, attack: true };
       assert.deepEqual(
         JSON.parse(JSON.stringify(actorPose(data, a, 10 + t))),
         JSON.parse(

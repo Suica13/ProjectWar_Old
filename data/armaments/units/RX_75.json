@@ -8,7 +8,8 @@
     "2": "none@RX_75",
     "3": "EF_RX_75_Cannon_R",
     "4": "EF_RX_75_MS",
-    "5": "EF_RX_75_MS_L"
+    "5": "EF_RX_75_MS_L",
+    "6": "Common_MortarDouble_RX_75@RX_75__native"
   },
   "kitMelee": {},
   "kits": [
@@ -34,7 +35,7 @@
   "attributes": {
     "name": "钢坦克",
     "stats": {
-      "hp": 20000,
+      "hp": 30000,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -92,5 +93,16 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_75/RX_75.ini",
+    "hp": 30000
+  },
+  "kitSecondarySlots": {
+    "standard": [
+      6,
+      1,
+      4
+    ]
   }
 }

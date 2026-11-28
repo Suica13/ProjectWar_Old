@@ -1,3 +1,4 @@
+import {releaseCatalog} from '../public/editor-model.js';
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -33,6 +34,7 @@ for (const kind of ["Server"]) {
       "state-stream.js",
       "entry-animation.js",
       "simulation.js",
+      "unit-abilities.js",
       "pilot-sync.js",
       "combat-view.js",
       "ai.js",
@@ -48,6 +50,11 @@ for (const kind of ["Server"]) {
         path.join(root, "public", file),
         path.join(dest, "public", file),
       );
+    const release=releaseCatalog(JSON.parse(fs.readFileSync(path.join(root,'public/assets/rgm79.json'),'utf8')));
+    fs.writeFileSync(path.join(dest,'public/assets/rgm79.json'),JSON.stringify(release));
+    const catalogFile=path.join(dest,'public/catalog.js');fs.writeFileSync(catalogFile,fs.readFileSync(catalogFile,'utf8').replace(/export const UNIT_IDS = \[[\s\S]*?\];/,'export const UNIT_IDS = '+JSON.stringify([release.unit.id,...Object.keys(release.roster)])+';'));
+    // Include the complete local module closure (new simulation helpers included).
+    for(const file of fs.readdirSync(path.join(root,'public')).filter(f=>f.endsWith('.js')&&f!=='catalog.js'&&!['unit-editor.js','armament-compiler.js','editor-model.js','weapon-templates.js'].includes(f)))fs.copyFileSync(path.join(root,'public',file),path.join(dest,'public',file));
     fs.cpSync(
       path.join(root, "node_modules/ws"),
       path.join(dest, "node_modules/ws"),

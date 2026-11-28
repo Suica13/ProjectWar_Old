@@ -121,45 +121,6 @@
       ]
     },
     {
-      "name": "Body_BeamSaber",
-      "texture": "ZN_TwinBeamSword.png",
-      "bone": "Body",
-      "order": 3,
-      "scaleY": 0.75,
-      "rotation": 75,
-      "frames": 2,
-      "frame": 0,
-      "offset": {
-        "x": 10,
-        "y": -7.5
-      },
-      "visibleWhen": {
-        "weaponDisplayIndex": {
-          "not": 1
-        }
-      }
-    },
-    {
-      "name": "ZN_TwinBeamSword_A",
-      "texture": "ZN_TwinBeamSword.png",
-      "bone": "RightWeapon",
-      "order": 3.5,
-      "scale": 1,
-      "rotation": -16,
-      "frames": 2,
-      "frame": 1,
-      "offset": {
-        "x": 12,
-        "y": 24
-      },
-      "visibleWhen": {
-        "weaponDisplayIndex": 1
-      },
-      "requiredParts": [
-        "rightArm"
-      ]
-    },
-    {
       "name": "Crotch",
       "texture": "MS_14A_Crotch_1.png",
       "bone": "Pelvis",

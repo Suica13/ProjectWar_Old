@@ -59,7 +59,7 @@
   "attributes": {
     "name": "扎古II F型",
     "stats": {
-      "hp": 19000,
+      "hp": 15000,
       "en": 450,
       "cost": 100,
       "adaptability": {
@@ -117,5 +117,10 @@
     },
     "boostCapacity": 100,
     "combatRole": "general"
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06F/MS_06F.ini",
+    "hp": 15000
+  },
+  "kitSecondarySlots": {}
 }

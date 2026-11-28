@@ -1,16 +1,14 @@
 {
   "unit": "YMT_05",
-  "allowedWeapons": [
-    "ZN_105mmMG_L"
-  ],
-  "handheldSlots": {
-    "4": "ZN_105mmMG_L"
-  },
+  "allowedWeapons": [],
+  "handheldSlots": {},
   "fixedSlots": {
     "0": "Common_Cqb_A@YMT_05",
     "1": "ZN_YMT_05_MainCannon_AP",
     "2": "none@YMT_05",
-    "3": "ZN_YMT_05_MainCannon_HE"
+    "3": "ZN_YMT_05_MainCannon_HE",
+    "4": "ZN_105mmMG_L",
+    "5": "Common_Mortar_Bombing_Shell_Napalm@YMT_05__native"
   },
   "kitMelee": {},
   "kits": [
@@ -32,12 +30,12 @@
     ]
   },
   "actions": [
-    "Common_Mortar_Bombing_Shell_Napalm"
+    "Common_Push_A@YMT_05__native"
   ],
   "attributes": {
     "name": "斗狼",
     "stats": {
-      "hp": 20000,
+      "hp": 32500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -95,5 +93,17 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/YMT_05/YMT_05.ini",
+    "hp": 32500
+  },
+  "kitSecondarySlots": {
+    "kit_3": [
+      5,
+      1,
+      3,
+      4
+    ]
   }
 }

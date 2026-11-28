@@ -1,12 +1,12 @@
 {
   "unit": "MS_05",
   "allowedWeapons": [
-    "ZN_HeatHawk_A@MS_05",
+    "ZN_HeatHawk_A",
     "ZN_105mmMG",
     "ZN_270mmBazookaEarly"
   ],
   "handheldSlots": {
-    "0": "ZN_HeatHawk_A@MS_05",
+    "0": "ZN_HeatHawk_A",
     "1": "ZN_105mmMG",
     "3": "ZN_270mmBazookaEarly"
   },
@@ -57,7 +57,7 @@
   "attributes": {
     "name": "旧扎古",
     "stats": {
-      "hp": 20000,
+      "hp": 10000,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -115,5 +115,10 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_05/MS_05.ini",
+    "hp": 10000
+  },
+  "kitSecondarySlots": {}
 }

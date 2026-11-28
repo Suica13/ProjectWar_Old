@@ -16,9 +16,9 @@
     "sourceName": "Common_Cannon_AntiAir",
     "slot": "fixed",
     "clip": "Common_Cannon_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 1750,
     "damageComponents": {
-      "shell": 1500
+      "shell": 1750
     },
     "hitsPerShot": 1,
     "attack": {
@@ -174,7 +174,7 @@
       "backpack"
     ],
     "tuning": {
-      "magazine": 5,
+      "magazine": 3,
       "reload": 2,
       "interval": 1,
       "windup": 0,
@@ -193,7 +193,29 @@
       "radius": 1,
       "shape": "cross"
     },
-    "switchAnimation": false
+    "switchAnimation": false,
+    "template": "cannon_mounted",
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      }
+    ],
+    "volley": {
+      "count": 1,
+      "interval": 0,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        }
+      ]
+    },
+    "burst": {
+      "count": 1,
+      "interval": 0.1,
+      "cooldown": 1
+    }
   },
   "presentation": {
     "layers": [],
@@ -821,5 +843,11 @@
       }
     },
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/Common_Cannon_AntiAir.gw",
+    "damageComponents": {
+      "shell": 1750
+    }
   }
 }

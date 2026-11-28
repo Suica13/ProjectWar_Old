@@ -1,11 +1,11 @@
 {
   "id": "ZN_HeatSword_MS_07H8_A",
-  "name": "近身格斗",
+  "name": "热能剑_H8_A Lv1",
   "sourceUnit": "MS_07H8",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_HeatSword_MS_07H8_A",
-    "name": "近身格斗",
+    "name": "热能剑_H8_A Lv1",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -13,9 +13,10 @@
     "sourceName": "ZN_HeatSword_MS_07H8_A",
     "slot": "secondary",
     "clip": "Common_Melee_A",
-    "damagePerShot": 5000,
+    "damagePerShot": 6000,
     "damageComponents": {
-      "melee": 5000
+      "melee": 3000,
+      "meleeShell": 3000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -66,7 +67,7 @@
     "nativePayload": {
       "CqbDamage": 3000,
       "CqbShellDamage": 3000,
-      "DpDamage": 300,
+      "DpDamage": 750,
       "PartBreakModifier": 1.25,
       "CockpitBreakModifier": 0.75,
       "PilotDamageModifier": 1,
@@ -134,13 +135,7 @@
     },
     "localization": {
       "zh": {
-        "name": "光束军刀"
-      },
-      "ja": {
-        "name": "ビーム・サーベル"
-      },
-      "en": {
-        "name": "Beam Saber"
+        "name": "热能剑_H8_A Lv1"
       }
     },
     "requiredParts": [
@@ -161,41 +156,6 @@
       "damagePerShot": 5000,
       "en": 0
     },
-    "combos": [
-      {
-        "playOnFullBodyLayer": 0,
-        "animationDuration": 1.36,
-        "attackSoundVolume": 0.15,
-        "effectStart": 0,
-        "effectPlaybackSpeed": 1,
-        "effectSkipSound": 0,
-        "hitEffectSkipSound": 0,
-        "hitFeedbackStrength": 1,
-        "hitboxStartFrame": 7,
-        "hitboxEndFrame": 23,
-        "comboAcceptStart": 0.5,
-        "comboHoldTime": 0.5,
-        "beamDamage": 0,
-        "shellDamage": 0,
-        "cqbDamage": 5000,
-        "dpDamage": 300,
-        "partBreakMultiplierPercent": 100,
-        "maxTargets": 2,
-        "damageFalloffRate": 1,
-        "additionalMovementStart": 0,
-        "additionalMovementEnd": 0.25,
-        "additionalMovementDirection": 0,
-        "additionalMovementBaseDistance": 2,
-        "additionalMovementMaxDistance": 4,
-        "additionalMovementSpeedFactor": 0.15,
-        "playBoostStartEffect": 0,
-        "hitStart": 0.24,
-        "hitEnd": 0.43999999999999995,
-        "clip": "Common_Melee_A",
-        "playbackRate": 1.25,
-        "sourceWindup": 0.6
-      }
-    ],
     "tuning": {
       "magazine": 0,
       "reload": 0,
@@ -210,7 +170,13 @@
     "reloadEnergy": 0,
     "infiniteAmmo": true,
     "icon": "ui/weapon-icons/Cqb_1.png",
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "melee_A",
+    "meleeEffects": [
+      [
+        "Cqb_Fire_1_White_R"
+      ]
+    ]
   },
   "presentation": {
     "layers": [
@@ -227,14 +193,32 @@
           "y": 26
         },
         "visibleWhen": {
-          "kit": [
-            "kit_0"
-          ],
-          "weaponDisplayIndex": 1
+          "weaponDisplayIndex": 1,
+          "heldWeapon": "ZN_HeatSword_MS_07H8_A"
         },
         "requiredParts": [
           "rightArm"
         ]
+      },
+      {
+        "name": "ZN_HeatSword_MS_07H8_A_Step2",
+        "texture": "ZN_HeatSword_MS_07B3.png",
+        "bone": "RightArm",
+        "order": 5.5,
+        "scale": 0.85,
+        "scaleX": 1,
+        "rotation": 15,
+        "offset": {
+          "x": 4,
+          "y": 23.5
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "visibleWhen": {
+          "weaponDisplayIndex": 11,
+          "heldWeapon": "ZN_HeatSword_MS_07H8_A"
+        }
       }
     ],
     "animations": {
@@ -777,86 +761,6 @@
               ]
             ]
           },
-          "Attachment12": {
-            "x": [
-              [
-                0.25,
-                3
-              ],
-              [
-                0.5,
-                3
-              ],
-              [
-                0.75,
-                5
-              ],
-              [
-                1,
-                5
-              ],
-              [
-                1.5,
-                5
-              ],
-              [
-                2,
-                0
-              ]
-            ],
-            "y": [
-              [
-                0.25,
-                3
-              ],
-              [
-                0.5,
-                3
-              ],
-              [
-                0.75,
-                0
-              ],
-              [
-                1,
-                0
-              ],
-              [
-                1.5,
-                0
-              ],
-              [
-                2,
-                0
-              ]
-            ],
-            "dir": [
-              [
-                0.25,
-                25
-              ],
-              [
-                0.5,
-                25
-              ],
-              [
-                0.75,
-                -40
-              ],
-              [
-                1,
-                -70
-              ],
-              [
-                1.5,
-                -70
-              ],
-              [
-                2,
-                0
-              ]
-            ]
-          },
           "LeftWeapon": {
             "x": [
               [
@@ -1207,5 +1111,18 @@
     "textures": {
       "ZN_HeatSword_MS_07B3.png": "weapons/ZN_HeatSword_MS_07H8_A/ZN_HeatSword_MS_07B3.png"
     }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Cqb/ZN_HeatSword_MS_07H8_A.gw",
+    "damageComponents": {
+      "melee": 3000,
+      "meleeShell": 3000
+    }
+  },
+  "sharedMelee": true,
+  "meleeVariant": {
+    "combo": "A",
+    "level": 1,
+    "color": null
   }
 }

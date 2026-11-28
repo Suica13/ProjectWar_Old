@@ -1,11 +1,11 @@
 {
   "id": "ZN_HeatSword_Double_DBDF",
-  "name": "近身格斗",
+  "name": "热能剑_双持_DoubleBDoubleF Lv1",
   "sourceUnit": "MS_08TX_Kai",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_HeatSword_Double_DBDF",
-    "name": "近身格斗",
+    "name": "热能剑_双持_DoubleBDoubleF Lv1",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -15,7 +15,8 @@
     "clip": "Common_Melee_Double_B",
     "damagePerShot": 5000,
     "damageComponents": {
-      "melee": 5000
+      "melee": 2500,
+      "meleeShell": 2500
     },
     "hitsPerShot": 1,
     "attack": {
@@ -103,7 +104,7 @@
     "nativePayload": {
       "CqbDamage": 2500,
       "CqbShellDamage": 2500,
-      "DpDamage": 300,
+      "DpDamage": 750,
       "PartBreakModifier": 1.25,
       "CockpitBreakModifier": 0.75,
       "PilotDamageModifier": 1,
@@ -175,13 +176,7 @@
     },
     "localization": {
       "zh": {
-        "name": "光束军刀"
-      },
-      "ja": {
-        "name": "ビーム・サーベル"
-      },
-      "en": {
-        "name": "Beam Saber"
+        "name": "热能剑_双持_DoubleBDoubleF Lv1"
       }
     },
     "requiredParts": [],
@@ -200,41 +195,6 @@
       "damagePerShot": 5000,
       "en": 0
     },
-    "combos": [
-      {
-        "playOnFullBodyLayer": 0,
-        "animationDuration": 1.36,
-        "attackSoundVolume": 0.15,
-        "effectStart": 0,
-        "effectPlaybackSpeed": 1,
-        "effectSkipSound": 0,
-        "hitEffectSkipSound": 0,
-        "hitFeedbackStrength": 1,
-        "hitboxStartFrame": 7,
-        "hitboxEndFrame": 23,
-        "comboAcceptStart": 0.5,
-        "comboHoldTime": 0.5,
-        "beamDamage": 0,
-        "shellDamage": 0,
-        "cqbDamage": 5000,
-        "dpDamage": 300,
-        "partBreakMultiplierPercent": 100,
-        "maxTargets": 2,
-        "damageFalloffRate": 1,
-        "additionalMovementStart": 0,
-        "additionalMovementEnd": 0.25,
-        "additionalMovementDirection": 0,
-        "additionalMovementBaseDistance": 2,
-        "additionalMovementMaxDistance": 4,
-        "additionalMovementSpeedFactor": 0.15,
-        "playBoostStartEffect": 0,
-        "hitStart": 0.24,
-        "hitEnd": 0.43999999999999995,
-        "clip": "Common_Melee_Double_B",
-        "playbackRate": 1.25,
-        "sourceWindup": 0.6
-      }
-    ],
     "tuning": {
       "magazine": 0,
       "reload": 0,
@@ -253,7 +213,18 @@
       "leftArm",
       "rightArm"
     ],
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "melee_Double_B_Double_F",
+    "meleeEffects": [
+      [
+        "Cqb_Fire_2_Yellow_R",
+        "Cqb_Fire_2_Yellow_L"
+      ],
+      [
+        "Cqb_Fire_1_Yellow_R",
+        "Cqb_Fire_1_Yellow_L"
+      ]
+    ]
   },
   "presentation": {
     "layers": [
@@ -269,10 +240,8 @@
           "y": 26
         },
         "visibleWhen": {
-          "kit": [
-            "standard"
-          ],
-          "weaponDisplayIndex": 1
+          "weaponDisplayIndex": 1,
+          "heldWeapon": "ZN_HeatSword_Double_DBDF"
         },
         "requiredParts": [
           "rightArm"
@@ -294,10 +263,8 @@
           "leftArm"
         ],
         "visibleWhen": {
-          "kit": [
-            "standard"
-          ],
-          "weaponDisplayIndex": 1
+          "weaponDisplayIndex": 1,
+          "heldWeapon": "ZN_HeatSword_Double_DBDF"
         }
       }
     ],
@@ -2388,5 +2355,18 @@
     "textures": {
       "ZN_HeatSword_MS_08TX_Kai.png": "weapons/ZN_HeatSword_Double_DBDF/ZN_HeatSword_MS_08TX_Kai.png"
     }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Cqb/ZN_HeatSword_Double_DBDF.gw",
+    "damageComponents": {
+      "melee": 2500,
+      "meleeShell": 2500
+    }
+  },
+  "sharedMelee": true,
+  "meleeVariant": {
+    "combo": "DoubleBDoubleF",
+    "level": 1,
+    "color": null
   }
 }

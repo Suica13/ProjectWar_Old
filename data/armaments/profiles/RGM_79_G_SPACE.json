@@ -307,33 +307,6 @@
       ]
     },
     {
-      "name": "EF_BeamSaber_A",
-      "texture": "EF_BeamSaber.png",
-      "bone": "RightWeapon",
-      "order": 5.5,
-      "scale": 0.85,
-      "rotation": -16,
-      "frames": 5,
-      "frame": 1,
-      "offset": {
-        "x": 6,
-        "y": 22
-      },
-      "visibleWhen": {
-        "kit": [
-          "kit_1",
-          "kit_0",
-          "kit_2",
-          "kit_3",
-          "kit_4"
-        ],
-        "weaponDisplayIndex": 1
-      },
-      "requiredParts": [
-        "rightArm"
-      ]
-    },
-    {
       "name": "Shield",
       "texture": "EF_GroundTypeShield_B_Red.png",
       "bone": "LeftArm",
@@ -9811,7 +9784,7 @@
     }
   },
   "originalSlots": {
-    "0": "EF_BeamSaber_A@RGM_79_G_SPACE",
+    "0": "EF_BeamSaber_A",
     "1": "EF_GroundTypeBazooka@RGM_79_G_SPACE",
     "3": "EF_100mmMG@RGM_79_G_SPACE",
     "4": "EF_GroundTypeBeamRifle@RGM_79_G_SPACE",

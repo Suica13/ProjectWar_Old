@@ -16,10 +16,10 @@
     "sourceName": "Common_DoubleVulcan_MS",
     "slot": "fixed",
     "clip": null,
-    "damagePerShot": 308.75,
+    "damagePerShot": 247,
     "damageComponents": {
-      "shell": 281.25,
-      "shellAP": 27.5
+      "shell": 225,
+      "shellAP": 22
     },
     "hitsPerShot": 1,
     "attack": {
@@ -308,11 +308,20 @@
     "reloadEnergy": 0,
     "infiniteAmmo": true,
     "icon": "ui/weapon-icons/Ciws_1.png",
-    "switchAnimation": false
+    "switchAnimation": false,
+    "template": "machine_gun_auto",
+    "fireMode": "auto"
   },
   "presentation": {
     "layers": [],
     "animations": {},
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MS_Lv2.gw",
+    "damageComponents": {
+      "shell": 225,
+      "shellAP": 22
+    }
   }
 }

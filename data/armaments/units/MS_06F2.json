@@ -1,14 +1,14 @@
 {
   "unit": "MS_06F2",
   "allowedWeapons": [
-    "ZN_HeatHawk_A@MS_06F2",
+    "ZN_HeatHawk_A",
     "ZN_120mmMG@MS_06F2",
     "ZN_Panzerfaust",
     "ZN_360mmBazooka@MS_06F2",
     "ZN_120mmMG_AntiAir@MS_06F2"
   ],
   "handheldSlots": {
-    "0": "ZN_HeatHawk_A@MS_06F2",
+    "0": "ZN_HeatHawk_A",
     "1": "ZN_120mmMG@MS_06F2",
     "2": "ZN_Panzerfaust",
     "3": "ZN_360mmBazooka@MS_06F2",
@@ -91,7 +91,7 @@
   "attributes": {
     "name": "扎古II F2后期型",
     "stats": {
-      "hp": 20000,
+      "hp": 22000,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -149,5 +149,10 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06F2/MS_06F2.ini",
+    "hp": 22000
+  },
+  "kitSecondarySlots": {}
 }

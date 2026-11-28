@@ -76,7 +76,7 @@
   "attributes": {
     "name": "精灵高达",
     "stats": {
-      "hp": 20000,
+      "hp": 35000,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -134,5 +134,17 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_78XX/RX_78XX.ini",
+    "hp": 35000
+  },
+  "kitSecondarySlots": {
+    "kit_3": [
+      6
+    ],
+    "kit_1": [
+      6
+    ]
   }
 }

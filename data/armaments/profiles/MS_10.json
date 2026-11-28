@@ -120,28 +120,6 @@
       "visibleWhen": {}
     },
     {
-      "name": "Body_HeatSaber",
-      "texture": "ZN_HeatSaber.png",
-      "bone": "Body",
-      "order": 4,
-      "scaleX": -1,
-      "rotation": -90,
-      "frames": 2,
-      "frame": 0,
-      "offset": {
-        "x": 0,
-        "y": -8
-      },
-      "requiredParts": [
-        "rightArm"
-      ],
-      "visibleWhen": {
-        "weaponDisplayIndex": {
-          "not": 1
-        }
-      }
-    },
-    {
       "name": "ArmL_1",
       "texture": "MS_10_ArmL_2.png",
       "bone": "LeftArm",
@@ -240,31 +218,6 @@
         "y": 0
       },
       "visibleWhen": {}
-    },
-    {
-      "name": "ZN_HeatSaber_F",
-      "texture": "ZN_HeatSaber.png",
-      "bone": "RightArm",
-      "order": 5.5,
-      "scale": 1,
-      "rotation": -15,
-      "frames": 2,
-      "frame": 1,
-      "offset": {
-        "x": 3,
-        "y": 30
-      },
-      "visibleWhen": {
-        "kit": [
-          "kit_0",
-          "kit_1",
-          "kit_2"
-        ],
-        "weaponDisplayIndex": 1
-      },
-      "requiredParts": [
-        "rightArm"
-      ]
     },
     {
       "name": "ShoulderL",

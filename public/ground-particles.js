@@ -25,7 +25,7 @@ export class GroundParticles {
         vx:-Math.cos(angle)*(12+random()*12)-Math.sin(angle)*side*24,vy:-Math.sin(angle)*(12+random()*12)+Math.cos(angle)*side*24,
         t:time,angle,life:.55+random()*.2,size:17+random()*8});
     }
-    if(this.dust.length>1000)this.dust.splice(0,this.dust.length-1000);
+    if(this.dust.length>750)this.dust.splice(0,this.dust.length-750);
   }
   update(actors,time,enabled=true,visible=()=>true){
     this.dust=enabled?this.dust.filter(p=>time-p.t<p.life):[];
@@ -43,9 +43,9 @@ export class GroundParticles {
         const distance=Math.hypot(a.x-dustX,a.y-dustY),elapsed=time-dustAt;
         if(!Number.isFinite(dustAt)||distance>250||elapsed>.2){
           this.emitDust(a,time);dustAt=time;dustX=a.x;dustY=a.y;
-        }else if(distance>=20||elapsed>=.08){
+        }else if(distance>=28||elapsed>=.11){
           // Fill the travelled segment, rather than stamping isolated clouds per frame.
-          const count=Math.min(12,Math.ceil(Math.max(distance/20,elapsed/.08)));
+          const count=Math.min(12,Math.ceil(Math.max(distance/28,elapsed/.11)));
           const vx=distance>1?a.x-dustX:a.vx,vy=distance>1?a.y-dustY:a.vy;
           for(let i=1;i<=count;i++){
             const t=i/count;
@@ -71,7 +71,7 @@ export class GroundParticles {
       for(const p of this.dust){
         const age=time-p.t;if(age<0||age>=p.life)continue;
         const t=age/p.life,size=p.size*(1+t*1.8),drift=(1-Math.exp(-age*2))/2;
-        ctx.globalAlpha=Math.min(1,age/.04)*Math.pow(1-t,1.25)*.4;
+        ctx.globalAlpha=Math.min(1,age/.04)*Math.pow(1-t,1.25)*.27;
         ctx.save();ctx.translate(p.x+p.vx*drift,p.y+p.vy*drift);ctx.rotate(p.angle);
         ctx.drawImage(this.dustSprite,-size*1.4,-size*.8,size*2.8,size*1.6);ctx.restore();
       }

@@ -1,0 +1,635 @@
+{
+  "id": "ZN_135mmAntiShipSniper_Lv2",
+  "name": "狙击步枪_[Two_Handed_A动画] Lv2",
+  "sourceUnit": "EMS_10_1",
+  "mountType": "handheld",
+  "weapon": {
+    "id": "ZN_135mmAntiShipSniper_Lv2",
+    "name": "狙击步枪 Lv2",
+    "type": "shell",
+    "min": 3,
+    "max": 8,
+    "en": 45,
+    "sourceName": "ZN_135mmAntiShipSniper",
+    "slot": "primary",
+    "clip": "Common_Shoot_Two_Handed_A",
+    "damagePerShot": 12000,
+    "damageComponents": {
+      "shell": 12000
+    },
+    "hitsPerShot": 1,
+    "attack": {
+      "steps": [
+        {
+          "weaponDisplayIndex": 0,
+          "delay": 0
+        },
+        {
+          "animation": "Common_Shoot_Two_Handed_A",
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.35
+        },
+        {
+          "delay": 1
+        }
+      ],
+      "startAnimation": null
+    },
+    "partBreakModifier": 1,
+    "changeHeldWeapon": true,
+    "projectile": {
+      "texture": "../../projectiles/RailShell_1.png",
+      "scale": 0.85,
+      "speed": 100,
+      "forwardOffset": -2.5,
+      "rotation": 0,
+      "trail": {
+        "kind": "tracer",
+        "texture": "projectiles/MG_1.png",
+        "color": "#ffe4a0",
+        "lifetime": 0.0325,
+        "alpha": 1,
+        "width": 2,
+        "glow": 4,
+        "opaque": true
+      },
+      "alpha": 1
+    },
+    "hitEffect": "Explosion_Hit_2_XS",
+    "sound": {
+      "file": "../../sounds/ShellSniper.ogg",
+      "volume": 0.6
+    },
+    "targetModifiers": {
+      "air": 0.75,
+      "water": 0.5,
+      "ground": 1,
+      "space": 1
+    },
+    "muzzleEffects": [
+      "BZ_Fire_1_S"
+    ],
+    "nativePayload": {
+      "ShellDamage": 12000,
+      "DpDamage": 500,
+      "PartBreakModifier": 1,
+      "CockpitBreakModifier": 1,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiSizeLargeDamage": 1,
+      "AntiSizeSmallDamage": 0.75,
+      "AntiBuilding": 0.75,
+      "AntiAqua": 0.5,
+      "AntiAir": 0.75,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "HeightChangeSpeed": 2,
+      "HeightHitRange": 25,
+      "ProjectileSpeed": 120,
+      "ProjectileSpread": 1,
+      "ProjectileLife": 30,
+      "WeaponAccuracy": 150,
+      "AntiSizeLargeAccuracy": 1,
+      "AntiSizeSmallAccuracy": 0.75
+    },
+    "antiSize": {
+      "small": {
+        "damage": 0.75
+      },
+      "large": {
+        "damage": 1
+      }
+    },
+    "nativeTiming": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_135mmAntiShipSniper.gw",
+      "barrel": "ZN_135mmAntiShipSniper",
+      "entry": "hiddenAction_ZN_135mmAntiShipSniper_Fire",
+      "cooldown": 7.5,
+      "duration": 1.35,
+      "firstShot": 0.35,
+      "lastShot": 0.35,
+      "firingEvents": 1,
+      "projectiles": 1,
+      "declaredEnergy": 45,
+      "energyMode": "perVolley",
+      "energyPerEmission": 0,
+      "energy": 45,
+      "actions": [
+        "hiddenAction_ZN_135mmAntiShipSniper_Fire",
+        "hiddenAction_SetAttackingOn",
+        "hiddenAction_SendEnemyTryAttack_Shoot",
+        "hiddenAction_ZN_135mmAntiShipSniper_SetWeaponIndex",
+        "hiddenAction_ZN_135mmAntiShipSniper_B1_Step_1",
+        "hiddenAction_ZN_135mmAntiShipSniper_Fire_Step_1",
+        "hiddenAction_ZN_135mmAntiShipSniper_Fire_Step_2",
+        "hiddenAction_ZN_135mmAntiShipSniper_Fire_Step_Final",
+        "hiddenAction_SetAttackingOff"
+      ]
+    },
+    "category": "sniper",
+    "rangeRole": "short_secondary",
+    "level": 2,
+    "levelSource": "Units/BattleUnits/Weapon/Shell/ZN_135mmAntiShipSniper_Lv2.gw",
+    "source": {
+      "file": "Units/BattleUnits/Weapon/Shell/ZN_135mmAntiShipSniper.gw",
+      "barrels": [
+        {
+          "id": "ZN_135mmAntiShipSniper",
+          "x": 14,
+          "y": 35
+        }
+      ]
+    },
+    "muzzle": {
+      "mounts": [
+        {
+          "layer": "ZN_135mmAntiShipSniper_Attack",
+          "point": {
+            "x": 2.222222222222223,
+            "y": -16.666666666666668
+          }
+        }
+      ]
+    },
+    "localization": {
+      "zh": {
+        "name": "狙击步枪 Lv2"
+      }
+    },
+    "requiredParts": [
+      "rightArm"
+    ],
+    "legacyBalance": {
+      "damageComponents": {
+        "shell": 150
+      },
+      "damagePerShot": 150,
+      "en": 0
+    },
+    "tuning": {
+      "magazine": 5,
+      "reload": 2,
+      "interval": 1,
+      "windup": 0,
+      "speed": 1440,
+      "range": 1500,
+      "switchTime": 0.1,
+      "projectileSpeedMultiplier": 8
+    },
+    "burst": {
+      "count": 16,
+      "interval": 0.1,
+      "cooldown": 4
+    },
+    "energyMode": "magazine",
+    "pellets": 1,
+    "energyCost": 0,
+    "reloadEnergy": 30,
+    "infiniteAmmo": false,
+    "icon": "ui/weapon-icons/Ciws_1.png",
+    "switchAnimation": false,
+    "displayIndex": 0,
+    "balanceStatus": "placeholder",
+    "template": "sniper_single"
+  },
+  "presentation": {
+    "layers": [
+      {
+        "name": "ZN_135mmAntiShipSniper_NotUsing",
+        "texture": "ZN_135mmAntiShipSniper.png",
+        "bone": "Pelvis",
+        "order": 1,
+        "scale": 0.8,
+        "rotation": -90,
+        "offset": {
+          "x": 6,
+          "y": -7
+        },
+        "visibleWhen": {
+          "kit": [
+            "kit_2"
+          ],
+          "weaponDisplayIndex": {
+            "not": 0
+          }
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      },
+      {
+        "name": "ZN_135mmAntiShipSniper_Attack",
+        "texture": "ZN_135mmAntiShipSniper.png",
+        "bone": "RightArm",
+        "order": 5.5,
+        "scale": 0.9,
+        "rotation": 0,
+        "offset": {
+          "x": 3,
+          "y": 20
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "visibleWhen": {
+          "kit": [
+            "kit_2"
+          ],
+          "heldAttacking": true,
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "ZN_135mmAntiShipSniper_Lv2"
+        }
+      },
+      {
+        "name": "ZN_135mmAntiShipSniper_Idle",
+        "texture": "ZN_135mmAntiShipSniper.png",
+        "bone": "RightArm",
+        "order": 5.5,
+        "scale": 0.9,
+        "rotation": -85,
+        "offset": {
+          "x": -7,
+          "y": 12
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "visibleWhen": {
+          "kit": [
+            "kit_2"
+          ],
+          "heldAttacking": false,
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "ZN_135mmAntiShipSniper_Lv2"
+        }
+      }
+    ],
+    "animations": {
+      "Common_Shoot_Two_Handed_A": {
+        "duration": 4,
+        "curves": {
+          "Head": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                4,
+                -0.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ]
+          },
+          "Eye": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                4,
+                -0.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ]
+          },
+          "Pelvis": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ]
+          },
+          "Body": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                4,
+                -0.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                30
+              ],
+              [
+                4,
+                30
+              ]
+            ]
+          },
+          "LeftArm": {
+            "x": [
+              [
+                0,
+                3
+              ],
+              [
+                0.4,
+                3
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            "y": [
+              [
+                0,
+                6
+              ],
+              [
+                0.4,
+                7
+              ],
+              [
+                4,
+                6
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                75
+              ],
+              [
+                0.4,
+                75
+              ],
+              [
+                4,
+                75
+              ]
+            ]
+          },
+          "RightArm": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                0.4,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -3.5
+              ],
+              [
+                0.4,
+                -2.5
+              ],
+              [
+                4,
+                -3.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                0.4,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ]
+          },
+          "LeftShoulder": {
+            "x": [
+              [
+                0,
+                2
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "y": [
+              [
+                0,
+                5
+              ],
+              [
+                4,
+                5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                35
+              ],
+              [
+                4,
+                35
+              ]
+            ]
+          },
+          "RightShoulder": {
+            "x": [
+              [
+                0,
+                -1
+              ],
+              [
+                4,
+                -1
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -4.5
+              ],
+              [
+                4,
+                -4.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ]
+          },
+          "LeftWeapon": {
+            "x": [
+              [
+                0,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -1.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -30
+              ]
+            ]
+          },
+          "RightWeapon": {
+            "x": [
+              [
+                0,
+                -1
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -4.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "Attachment12": {
+            "x": [
+              [
+                0,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -2
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                55
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "textures": {
+      "ZN_135mmAntiShipSniper.png": "weapons/ZN_135mmAntiShipSniper/ZN_135mmAntiShipSniper.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_135mmAntiShipSniper_Lv2.gw",
+    "damageComponents": {
+      "shell": 12000
+    }
+  },
+  "libraryVariant": {
+    "upgradeOf": "ZN_135mmAntiShipSniper",
+    "animation": "Two_Handed_A动画",
+    "nativeLevelOne": "ZN_135mmAntiShipSniper__lv1"
+  }
+}

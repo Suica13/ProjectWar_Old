@@ -14,6 +14,7 @@ export function circleHitsMap(map, x, y, radius = 32) {
   });
 }
 export function resolveMapCollision(map, actor, radius = 32) {
+  if(actor.flying&&(actor.elevation||0)>48)return;
   if (!map) return;
   for (let pass = 0; pass < 3; pass++)
     for (const o of map.obstacles) {

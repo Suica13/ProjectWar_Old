@@ -1,13 +1,13 @@
 {
   "unit": "MS_06JK",
   "allowedWeapons": [
-    "ZN_HeatHawk_A@MS_06JK",
+    "ZN_HeatHawk_A",
     "ZN_120mmMG_AntiAir@MS_06JK",
     "ZN_MS_06K_BigGun@MS_06JK",
     "ZN_MS_06K_BigGun_L@MS_06JK"
   ],
   "handheldSlots": {
-    "0": "ZN_HeatHawk_A@MS_06JK",
+    "0": "ZN_HeatHawk_A",
     "1": "ZN_120mmMG_AntiAir@MS_06JK",
     "3": "ZN_MS_06K_BigGun@MS_06JK",
     "4": "ZN_MS_06K_BigGun_L@MS_06JK"
@@ -62,7 +62,7 @@
   "attributes": {
     "name": "扎古半加农",
     "stats": {
-      "hp": 20000,
+      "hp": 24500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -120,5 +120,17 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06JK/MS_06JK.ini",
+    "hp": 24500
+  },
+  "kitSecondarySlots": {
+    "kit_0": [
+      5
+    ],
+    "kit_1": [
+      5
+    ]
   }
 }

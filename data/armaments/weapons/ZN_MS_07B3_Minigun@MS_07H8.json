@@ -1,6 +1,6 @@
 {
   "id": "ZN_MS_07B3_Minigun@MS_07H8",
-  "name": "加特林盾牌",
+  "name": "加特林盾牌_[A_L动画] Lv1",
   "sourceUnit": "MS_07H8",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,10 @@
     "sourceName": "ZN_MS_07B3_Minigun",
     "slot": "primary",
     "clip": "Common_Shoot_A_L",
-    "damagePerShot": 1500,
+    "damagePerShot": 500,
     "damageComponents": {
-      "shell": 1500
+      "shell": 350,
+      "shellAP": 150
     },
     "hitsPerShot": 1,
     "attack": {
@@ -357,7 +358,9 @@
     "icon": "ui/weapon-icons/Ciws_1.png",
     "switchAnimation": false,
     "displayIndex": 0,
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "machine_gun_auto",
+    "fireMode": "auto"
   },
   "presentation": {
     "layers": [
@@ -373,7 +376,8 @@
           "y": 27
         },
         "visibleWhen": {
-          "shieldVisible": true
+          "shieldVisible": true,
+          "heldWeapon": "ZN_MS_07B3_Minigun"
         },
         "requiredParts": [
           "leftArm"
@@ -829,6 +833,13 @@
     },
     "textures": {
       "ZN_GattlingShield_Brown.png": "weapons/ZN_MS_07B3_Minigun@MS_07H8/ZN_GattlingShield_Brown.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_MS_07B3_Minigun.gw",
+    "damageComponents": {
+      "shell": 350,
+      "shellAP": 150
     }
   }
 }

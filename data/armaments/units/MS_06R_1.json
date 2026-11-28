@@ -1,12 +1,12 @@
 {
   "unit": "MS_06R_1",
   "allowedWeapons": [
-    "ZN_HeatHawk_A@MS_06R_1",
+    "ZN_HeatHawk_A",
     "ZN_120mmMG@MS_06R_1",
     "ZN_270mmBazooka@MS_06R_1"
   ],
   "handheldSlots": {
-    "0": "ZN_HeatHawk_A@MS_06R_1",
+    "0": "ZN_HeatHawk_A",
     "1": "ZN_120mmMG@MS_06R_1",
     "3": "ZN_270mmBazooka@MS_06R_1"
   },
@@ -57,7 +57,7 @@
   "attributes": {
     "name": "扎古II高机动型R-1",
     "stats": {
-      "hp": 20000,
+      "hp": 15000,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -115,5 +115,10 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06R_1/MS_06R_1.ini",
+    "hp": 15000
+  },
+  "kitSecondarySlots": {}
 }

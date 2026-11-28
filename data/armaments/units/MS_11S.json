@@ -57,7 +57,7 @@
   "attributes": {
     "name": "机动扎古[指挥官式样]",
     "stats": {
-      "hp": 20000,
+      "hp": 26500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -115,5 +115,10 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_11S/MS_11S.ini",
+    "hp": 26500
+  },
+  "kitSecondarySlots": {}
 }

@@ -1,4 +1,4 @@
-﻿# ProjectWar 0.3.7
+﻿# ProjectWar 0.3.8
 
 JavaScript + WebSocket 俯视角对战游戏。1920×1080 基准，固定摄像机，16:9 自动缩放。当前机体：吉姆、扎古ⅡF、陆战型吉姆、大魔、试作型高达、格鲁古古、钢加农。
 
@@ -96,8 +96,12 @@ node tools/import-rgm79.mjs F:/ProjectGreed F:/unity3D/UnityProject/ProjectDuel
 - 单位排序后重新编号，编组同步库存编号。名称同行显示最终 COST 与复活时间，例如 `375C 37.5S`。
 - 开场 10 秒选择机体后自动出击；死亡机体保留碰撞和受击直至爆炸，负耐久达 -25% 立即爆炸。
 
-运行 `npm.cmd run release` 生成 `build/v0.3.7` 的独立 HTML、Windows 服务端、版本清单与 SHA-256 校验值。
+运行 `npm.cmd run release` 生成 `build/v0.3.8` 的独立 HTML、Windows 服务端、版本清单与 SHA-256 校验值。
 
-## ?????????
+## Development unit editor and WIP releases
 
-???? [balance-editor.html](admin/balance-editor.html)???????????????????????????? COST?????? `npm.cmd run package:client` ??????????????? [????](data/armaments/README.md)?
+Open the root `client.html` (development build), then Base > Units > Edit. Edit unit attributes, WIP, shared weapon parameters, weapon library numbers, and per-kit equipment order/roles. Use the plus button to equip a weapon from the library. Fixed weapons remain restricted to their compatible units; action templates use the action slot. Removing a card only removes that kit binding.
+
+Save selects the ProjectWar directory on first use and writes `data/armaments/units`, `data/armaments/weapons`, and `public/assets/rgm79.json`. Shared changes affect every listed user of that library entry. The current page updates immediately. The directory picker requires Edge/Chrome; Cancel discards the unsaved editing session. `npm.cmd run client` also exposes the development editor on localhost.
+
+`admin/balance-editor.html` retains its standalone WIP checkbox. Run `npm.cmd run package:client` after saving: root `client.html` includes all units and editor data, while `build/ProjectWar-Client/client.html` excludes WIP units and has no editor entry. Windows server packaging applies the same filter to its runtime catalog and selectable unit IDs. WIP does not delete source units or shared weapons; an all-WIP catalog fails packaging. Rebuild/restart a running server to apply saved data.

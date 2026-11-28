@@ -1,6 +1,6 @@
 {
   "id": "EF_RGM_79DO_BR",
-  "name": "光束步枪",
+  "name": "光束步枪_[A动画] Lv1",
   "sourceUnit": "RGM_79DO",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,9 @@
     "sourceName": "EF_RGM_79DO_BR",
     "slot": "primary",
     "clip": "Common_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 5000,
     "damageComponents": {
-      "beam": 1500
+      "beam": 5000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -211,7 +211,10 @@
       "EF_RGM_79DO_BR",
       "EF_RGM_79DO_BR_R"
     ],
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "beam_rifle_single",
+    "fireMode": "semi",
+    "pellets": 1
   },
   "presentation": {
     "layers": [
@@ -226,7 +229,9 @@
           "x": 3,
           "y": 12
         },
-        "visibleWhen": {},
+        "visibleWhen": {
+          "heldWeapon": "EF_RGM_79DO_BR"
+        },
         "requiredParts": [
           "rightArm"
         ]
@@ -701,6 +706,12 @@
     },
     "textures": {
       "EF_RGM_79DO_BR.png": "weapons/EF_RGM_79DO_BR/EF_RGM_79DO_BR.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Beam/EF_RGM_79DO_BR.gw",
+    "damageComponents": {
+      "beam": 5000
     }
   }
 }

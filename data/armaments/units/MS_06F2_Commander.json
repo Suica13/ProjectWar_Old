@@ -77,7 +77,7 @@
   "attributes": {
     "name": "扎古II后期型[指挥官机]",
     "stats": {
-      "hp": 20000,
+      "hp": 25500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -135,5 +135,10 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06F2/MS_06F2_Commander.ini",
+    "hp": 25500
+  },
+  "kitSecondarySlots": {}
 }

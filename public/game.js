@@ -1,6 +1,13 @@
+import {isSniper,drawSniperScope,SCOPE_FOLLOW} from './sniper-scope.js';
+let scopeSlot=null;
+import {drawArtilleryWarnings} from './artillery.js';
+import {TacticalMap} from './tactical-map.js';
+let tacticalMap,artilleryRequest=null;
+import {AbilityPresentation} from "./ability-presentation.js";
+import {systemAbility,flightAbility,transformAbility} from "./unit-abilities.js";
 import {drawDeathTransition} from "./death-transition.js";
 import { ENTRY_STYLES, LANDING_SETTLE, presentEntry } from "./entry-animation.js";
-import { weaponEnergyBlocked } from "./catalog.js";
+import { weaponEnergyBlocked,secondarySlots } from "./catalog.js";
 import { ROOM_CAPACITY, TEAM_CAPACITY } from "./room-limits.js";
 import { restoreState, restoreFlightState } from "./state-stream.js";
 import {drawMapMarker,mapMarkers} from "./map-markers.js";
@@ -51,6 +58,7 @@ const $ = (id) => document.getElementById(id),
   displayContext = canvas.getContext("2d",{alpha:false,willReadFrequently:softwareRenderer}),
   view = $("viewport");
 const deathCanvas=document.createElement('canvas');deathCanvas.width=1920;deathCanvas.height=1080;deathCanvas.className='death-transition';deathCanvas.hidden=true;view.append(deathCanvas);const deathContext=deathCanvas.getContext('2d');
+const abilityPresentation=new AbilityPresentation(view);
 let ctx = displayContext, rasterCanvas, rasterTried = false, rasterBaseline = 0;
 let sampleStart = 0, sampleFrames = 0, slowFrames = 0;
 const W = 1920,
@@ -135,6 +143,7 @@ let visualTime = 0,
   lastFrame = performance.now(),
   fps = 60;
 function resetInput() {
+  scopeSlot=null;
   clearPads();
   keys.clear();
   mouseDown = false;
@@ -269,9 +278,12 @@ let lastEdge = "", lastInputAt = -Infinity;
 function send() {
   const author=state?.actors.find(a=>a.id===id);
   const self=author&&!localWorld?localMotion?.render(author,performance.now())||author:author;
-  const active = !blocked();
+  if(touch.secondary&&!blocked()&&!tacticalMap?.open){const model=unitData(data,self),weapon=model.weapons[self?.secondarySlot];if(weapon?.mortar){touch.secondary=false;tacticalMap.show({slot:self.secondarySlot,...weapon.mortar});tacticalMap.update(state,self);}}
+  const active = !blocked()&&!tacticalMap?.open;
   const input = {
     type: "input",
+    artillery:artilleryRequest,
+    boostSystem:active&&keys.has("KeyH"),
     x: active
       ? touch.x || Number(keys.has("KeyD")) - Number(keys.has("KeyA"))
       : 0,
@@ -290,7 +302,11 @@ function send() {
     guard: active && (touch.guard || keys.has("Space")),
     reload: active && (touch.reload || keys.has("KeyR")),
     secondary: active && (touch.secondary || keys.has("KeyQ")),
+    cycleSecondary:active&&(touch.cycleSecondary||keys.has("Tab")),
+    transform:active&&(touch.transform||keys.has("KeyT")),
     skill: active && (touch.skill || keys.has("KeyE")),
+    system: active && (touch.system || keys.has("KeyF")),
+    flight: active && (touch.flight || keys.has("KeyG")),
     lock,
     viewX: cameraPan.x, viewY: cameraPan.y,
   };
@@ -298,7 +314,7 @@ function send() {
   else if (started) {
     if (ws?.readyState !== WebSocket.OPEN) return;
     const now = performance.now();
-    const edge = [input.x,input.y,input.slot,input.fire,input.boost,input.guard,input.reload,input.secondary,input.skill,input.lock].join("|");
+    const edge = [input.artillery?.nonce,input.boostSystem,input.x,input.y,input.slot,input.fire,input.boost,input.guard,input.reload,input.secondary,input.cycleSecondary,input.transform,input.skill,input.system,input.flight,input.lock].join("|");
     input.seq = localMotion?.input(id, input, now);
     if (edge === lastEdge && (now - lastInputAt < 32 || ws.bufferedAmount > 4096)) return;
     lastEdge = edge;
@@ -308,6 +324,7 @@ function send() {
   }
 }
 function resetBattlePresentation() {
+  tacticalMap?.close();artilleryRequest=null;abilityPresentation.clear();
   view.classList.remove("battle-hud-ready");
   useRasterSurface(false);
   for (const surface of [canvas, rasterCanvas].filter(Boolean)) {
@@ -758,6 +775,11 @@ addEventListener(
   { capture: true },
 );
 addEventListener("keydown", (e) => {
+  if(started&&document.activeElement?.tagName!=='INPUT'&&['KeyM','Escape'].includes(e.code)&&tacticalMap?.open){e.preventDefault();tacticalMap.close();resetInput();send();return;}
+  if(!blocked()&&!e.repeat&&['KeyM','KeyB','KeyQ'].includes(e.code)){
+   const me=state.actors.find(a=>a.id===id),model=unitData(data,me),s=e.code==='KeyQ'?me.secondarySlot:secondarySlots(model,me.kit).find(s=>model.weapons[s].mortar),w=model.weapons[s];
+   if(e.code==='KeyM'||w?.mortar){e.preventDefault();resetInput();tacticalMap.show(e.code==='KeyM'?null:{slot:s,...w.mortar});tacticalMap.update(state,me);send();return;}
+  }
   if (
     e.code === "Enter" &&
     started &&
@@ -810,6 +832,8 @@ document.querySelectorAll("[data-slot]").forEach(
 function toggleLock() {
   const me = state?.actors.find((a) => a.id === id);
   if (!me) return;
+  if(isSniper(unitData(data,me).weapons[me.slot])){scopeSlot=scopeSlot===me.slot?null:me.slot;lock=null;return;}
+  scopeSlot=null;
   if (lock) {
     lock = null;
     aim = Math.atan2(cursor.y - anchor.y + cameraPan.y * cameraZoom, cursor.x - anchor.x + cameraPan.x * cameraZoom);
@@ -834,6 +858,8 @@ function toggleLock() {
   if (lock) audio.play(data.audio.lock, me, me, 0.4);
 }
 $("secondaryButton").onclick = () => {
+  if(blocked())return;const me=state.actors.find(a=>a.id===id),weapon=unitData(data,me).weapons[me.secondarySlot];
+  if(weapon?.mortar){resetInput();tacticalMap.show({slot:me.secondarySlot,...weapon.mortar});tacticalMap.update(state,me);send();return;}
   keys.add("KeyQ");
   send();
   keys.delete("KeyQ");
@@ -860,11 +886,16 @@ function screen(a, me) {
 }
 function updateHud(me) {
   const model = unitData(data, me);
-  const shownPrimary=me.slot>0?me.slot:me.primarySlot||1;
+  const sub=me.secondarySlot??2;
+  $('transformPad').hidden=!transformAbility(model.unit);$('cycleSecondaryPad').hidden=secondarySlots(model,me.kit).length<2;
+  $('systemPad').hidden=!systemAbility(model.unit);$('flightPad').hidden=!flightAbility(model.unit);
+  const shownPrimary=me.slot>0?me.slot:me.primarySlot??1;
   const keyIndex=mainSlots(model,me.kit).indexOf(shownPrimary)+1;
   document.querySelector('[data-slot="1"] kbd').textContent=String(keyIndex);
   $("meleeWeaponName").textContent = model.weapons[0].name;
-  $("secondaryWeaponName").textContent = model.weapons[2].name;
+  $("secondaryButton").hidden=!secondarySlots(model,me.kit).length;
+  $("secondaryButton").querySelector('kbd').textContent=secondarySlots(model,me.kit).length>1?'Q / Tab':'Q';
+  $("secondaryWeaponName").textContent = model.weapons[sub].name;
   for (const [key, max, label] of [
     ["hp", model.unit.stats.hp, "hp"],
   ]) {
@@ -908,11 +939,11 @@ function updateHud(me) {
   document.querySelector('[data-slot="1"]').hidden = me.slot === 0;
   $("ammoBeam").textContent = weaponPercent(shownPrimary);
   $("ammoVulcan").textContent =
-    me.secondaryEnabled === false ? "--" : weaponPercent(2);
+    me.secondaryEnabled === false ? "--" : weaponPercent(sub);
   $("meleeEnergy").textContent = weaponPercent(0);
   for (const [el, slot] of [
     ["ammoBeam", shownPrimary],
-    ["ammoVulcan", 2],
+    ["ammoVulcan", sub],
   ]) {
     $(el).classList.toggle("overheat", !!me.weaponHeatLocked?.[slot]);
     $(el).dataset.mode =
@@ -934,7 +965,7 @@ function updateHud(me) {
   for (const [iconId, slotId] of [
     ["meleeIcon", 0],
     ["primaryIcon", shownPrimary],
-    ["secondaryIcon", 2],
+    ["secondaryIcon", sub],
   ]) {
     const icon = model.weapons[slotId].icon;
     const img = $(iconId);
@@ -956,18 +987,18 @@ function updateHud(me) {
   for (const [button, slotId] of [
     [document.querySelector('[data-slot="0"]'), 0],
     [document.querySelector('[data-slot="1"]'), shownPrimary],
-    [$("secondaryButton"), 2],
+    [$("secondaryButton"), sub],
   ]) {
     const weapon = model.weapons[slotId];
     const reloading = me.reload > 0 && me.reloadSlot === slotId;
     const remaining =
-      slotId === 2
+      slotId === sub
         ? Math.max(0, (me.secondaryReady || 0) - (me.renderTime??state.time))
         : weapon.category === "machine_gun"
           ? 0
           : Math.max(0, (me.weaponReady[slotId] || 0) - (me.renderTime??state.time));
     const duration =
-      slotId === 2
+      slotId === sub
         ? weapon.burst?.cooldown || 1
         : slotId === 0
           ? model.melee.duration
@@ -986,7 +1017,7 @@ function updateHud(me) {
     button.classList.toggle("cooling", redFill || (!reloading && remaining > 0));
     button.dataset.actionProgress = String(Math.max(0, Math.min(1, progress)));
   }
-  sortieUI.update(state, me);
+  sortieUI.update(state, me);tacticalMap?.update(state,me);if(me.artilleryNonce===artilleryRequest?.nonce)artilleryRequest=null;
   view.classList.add("battle-hud-ready");
 }
 let radarTerrain;
@@ -1032,6 +1063,7 @@ function drawWorld(me, actors, time) {
 
   }
   for(const p of mapMarkers(data.battleMap,state.points))drawMapMarker(ctx,p.x,p.y,30,p.base,p.number,p.owner==null?"#bbb":p.owner===me.team?"#65cfff":"#ff707b");
+  drawArtilleryWarnings(ctx,[...state.projectiles,...(!localWorld?localMotion?.world?.projectiles||[]:[])],data,me.team,time);
   effects.drawGround(ctx,actors,time,visible);
   for (const a of actors) {
     const viewportPoint = screen(a, me);
@@ -1055,7 +1087,8 @@ function drawWorld(me, actors, time) {
     Math.max(0, time - state.time), crowded,
   );
   for (const p of visibleProjectiles) {
-    if (crowded && unitData(data,p).weapons[p.slot].projectile?.trail?.kind === "tracer") continue;
+    const wire=unitData(data,p).weapons[p.slot]?.projectile?.wireSeconds;
+    if(wire&&time-p.t<wire){const owner=actors.find(a=>a.id===p.owner);if(owner){const start=muzzlePosition(data,owner,p.slot,time);ctx.save();ctx.strokeStyle='#aab6c3aa';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(start.x,start.y-(owner.elevation||0));ctx.lineTo(p.x,p.y-(p.elevation||0));ctx.stroke();ctx.restore();}}
     drawProjectile(ctx, data, effectImages, p, typeof p.id==="string"?0:Math.max(0, time - state.time), crowded);
   }
   effects.draw(ctx, actors, time, me, started && !document.hidden, visible, crowded);
@@ -1085,6 +1118,7 @@ function drawWorld(me, actors, time) {
     }
   }
   if(!me.entryActive&&(!state.match.phase||state.match.phase==="active")){
+  if(scopeSlot!==null)drawSniperScope(ctx,cursor,screen(muzzlePosition(data,me,me.slot,time),me));
   ctx.strokeStyle = me.lock ? "#ffb77c" : "#9bd3d2";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
@@ -1132,8 +1166,11 @@ function drawWorld(me, actors, time) {
   ctx.restore();
   const weapon = unitData(data, me).weapons[me.slot],
     tune = weaponTuning(unitData(data, me), me.slot);
-  if(weapon.lockSeconds||weapon.chargeSeconds){
-    const progress=weapon.chargeSeconds?charge:me.missileLockProgress||0,empty=weapon.lockSeconds&&me.ammo[me.slot]<=0;
+  const secondaryAim=unitData(data,me).weapons[me.secondarySlot??2];
+  const showingCharge=weapon.chargeSeconds&&(me.charging||!secondaryAim.lockSeconds);
+  const lockWeapon=weapon.lockSeconds||showingCharge?weapon:secondaryAim;
+  if(lockWeapon.lockSeconds||showingCharge){
+    const progress=showingCharge?charge:me.missileLockProgress||0,empty=lockWeapon.lockSeconds&&me.ammo[lockWeapon===weapon?me.slot:me.secondarySlot??2]<=0;
     ctx.save();ctx.lineWidth=progress>=1&&!empty?3:2;
     ctx.strokeStyle=empty?"#ffffff":progress>=1?"#ff6262":me.missileLockTarget?"#f6d463":"#76e5a1";
     if(progress<1||empty){ctx.setLineDash([12,9]);ctx.lineDashOffset=-state.time*45;}
@@ -1333,6 +1370,7 @@ function frame(now) {
     for (const a of actors) if(!a.entryActive&&(a.entryLandedAt==null||sceneTime-a.entryLandedAt>=LANDING_SETTLE)&&(a.id!==id||localWorld||!localMotion?.world)) a.renderTime = state.match.ended || localWorld || a.id===id ? visualTime : sampled.time;
     if (me) {
       syncMousePointer();
+      if(me.hp<=0||me.entryActive||scopeSlot!==me.slot||!isSniper(unitData(data,me).weapons[me.slot]))scopeSlot=null;
       if (lastEffectsState !== state) {
         effects.ingest(state.events.filter(e=>!e.clientEventId||e.actor!==id), visualTime, me, started && !document.hidden);
         lastEffectsState = state;
@@ -1354,7 +1392,7 @@ function frame(now) {
         let offset = boundedViewAim(
           lead ? lead.x-me.x : (pointerAim.x-anchor.x)/cameraZoom+cameraPan.x,
           lead ? lead.y-me.y : (pointerAim.y-anchor.y)/cameraZoom+cameraPan.y, cameraPan);
-        const follow = me.hp > 0 && sortieUI?.panel.hidden ? .32 : 0;
+        const follow = me.hp > 0 && sortieUI?.panel.hidden ? (scopeSlot!==null?SCOPE_FOLLOW:.32) : 0;
         const blend = 1-Math.exp(-Math.min(dt,.1)/.14);
         cameraPan.x += (offset.x*follow-cameraPan.x)*blend;
         cameraPan.y += (offset.y*follow-cameraPan.y)*blend;
@@ -1378,7 +1416,9 @@ function frame(now) {
           performance.now() - received < 300,
       );
       if (now >= hudAt) { updateHud(me); lastHudState = state; hudAt = now + 50; }
+      tacticalMap?.present();
       sortieUI.present(state,sceneTime);
+      abilityPresentation.draw(unitData(data,me),effectImages,me,visualTime,!state.match.ended&&(!state.match.phase||state.match.phase==="active"));
       const deathFrame=!state.match.ended?drawDeathTransition(deathContext,data,effectImages,me,visualTime,W,H):null;
       deathCanvas.hidden=!deathFrame||deathFrame.finished;
     }
@@ -1412,6 +1452,7 @@ function frame(now) {
 try {
   data = await loadUnitData();
   mapCanvas = await loadBattleMap(data.battleMap);
+  tacticalMap=new TacticalMap(view,data,mapCanvas,request=>{artilleryRequest=request;mouseDown=false;send();});
   images = await loadImages(data);
   effectImages = await loadEffects(data);
   audio = new BattleAudio(data);
@@ -1424,6 +1465,7 @@ try {
     `${Object.keys(images).length} 张贴图 · ${Object.keys(data.unit.skeleton).length} 个骨骼挂点 · ${Object.keys(data.animations).length} 段动画`;
   $("serverAddress").value = await serverAddress();
   base = new BaseUI(data, images, {
+    editorRefresh:async()=>{Object.assign(effectImages,await loadEffects(data));},
     join: joinRoom,
     inRoom:()=>!!room,
     loadout: (profile) => {
@@ -1528,6 +1570,7 @@ try {
     $("pilotName").value = name;
     try {
       localStorage.setItem("projectwar-player-id", name);
+      base?.save();
     } catch {}
     return true;
   };
@@ -1579,6 +1622,7 @@ window.ProjectWar = {
     return a
       ? {
           spectating: spectator.target,
+          scoped: scopeSlot!==null,
           angle: 0,
           x: a.x + cameraPan.x,
           y: a.y + cameraPan.y,

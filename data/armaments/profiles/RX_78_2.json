@@ -1,30 +1,6 @@
 {
   "layers": [
     {
-      "name": "EF_HypeBazooka_NotUsing",
-      "texture": "EF_HypeBazooka.png",
-      "bone": "Pelvis",
-      "order": 0,
-      "scale": 0.7,
-      "scaleY": -1,
-      "rotation": 90,
-      "offset": {
-        "x": -1,
-        "y": -9
-      },
-      "visibleWhen": {
-        "kit": [
-          "kit_0"
-        ],
-        "weaponDisplayIndex": {
-          "not": 0
-        }
-      },
-      "requiredParts": [
-        "rightArm"
-      ]
-    },
-    {
       "name": "LeftFoot",
       "texture": "RX_78_2_Foot_1.png",
       "bone": "LeftFoot",
@@ -79,29 +55,6 @@
         "rightLeg"
       ],
       "visibleWhen": {}
-    },
-    {
-      "name": "EF_RX_78_2_BR_NotUsing",
-      "texture": "EF_RX_78_2_BR.png",
-      "bone": "Pelvis",
-      "order": 3,
-      "scale": 0.75,
-      "rotation": -90,
-      "offset": {
-        "x": 3.5,
-        "y": -8.5
-      },
-      "visibleWhen": {
-        "kit": [
-          "kit_1"
-        ],
-        "weaponDisplayIndex": {
-          "not": 0
-        }
-      },
-      "requiredParts": [
-        "rightArm"
-      ]
     },
     {
       "name": "Crotch",
@@ -186,27 +139,6 @@
       "independentClock": true
     },
     {
-      "name": "EF_RX_78_2_BR",
-      "texture": "EF_RX_78_2_BR.png",
-      "bone": "RightArm",
-      "order": 4.5,
-      "scale": 0.85,
-      "rotation": 0,
-      "offset": {
-        "x": 0,
-        "y": 12
-      },
-      "visibleWhen": {
-        "kit": [
-          "kit_1"
-        ],
-        "weaponDisplayIndex": 0
-      },
-      "requiredParts": [
-        "rightArm"
-      ]
-    },
-    {
       "name": "EF_BeamJavelin_BF",
       "texture": "EF_BeamJavelin.png",
       "bone": "RightWeapon",
@@ -237,29 +169,6 @@
         "y": 0
       },
       "visibleWhen": {}
-    },
-    {
-      "name": "EF_SHM_NotUsing",
-      "texture": "EF_SHM.png",
-      "bone": "Body",
-      "order": 5,
-      "scale": 0.55,
-      "rotation": 180,
-      "offset": {
-        "x": -10,
-        "y": -10.5
-      },
-      "visibleWhen": {
-        "kit": [
-          "main_2"
-        ],
-        "weaponDisplayIndex": {
-          "not": 0
-        }
-      },
-      "requiredParts": [
-        "rightArm"
-      ]
     },
     {
       "name": "Body_BeamSaberL",
@@ -336,27 +245,6 @@
       }
     },
     {
-      "name": "EF_SHM",
-      "texture": "EF_SHM.png",
-      "bone": "RightArm",
-      "order": 5.5,
-      "scale": 0.65,
-      "rotation": 0,
-      "offset": {
-        "x": 1,
-        "y": 15
-      },
-      "visibleWhen": {
-        "kit": [
-          "main_2"
-        ],
-        "weaponDisplayIndex": 0
-      },
-      "requiredParts": [
-        "rightArm"
-      ]
-    },
-    {
       "name": "EF_BeamSaber_AF_Fast",
       "texture": "EF_BeamSaber.png",
       "bone": "RightWeapon",
@@ -408,27 +296,6 @@
         "rightArm"
       ],
       "visibleWhen": {}
-    },
-    {
-      "name": "EF_HypeBazooka",
-      "texture": "EF_HypeBazooka.png",
-      "bone": "RightArm",
-      "order": 6.5,
-      "scale": 0.8,
-      "rotation": 0,
-      "offset": {
-        "x": 1,
-        "y": 7
-      },
-      "visibleWhen": {
-        "kit": [
-          "kit_0"
-        ],
-        "weaponDisplayIndex": 0
-      },
-      "requiredParts": [
-        "rightArm"
-      ]
     },
     {
       "name": "Shield",

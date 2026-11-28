@@ -2,15 +2,14 @@
   "unit": "MS_07H8",
   "allowedWeapons": [
     "ZN_HeatSword_MS_07H8_A",
-    "ZN_MS_07B3_HandMG@MS_07H8",
     "ZN_MS_07B3_Minigun@MS_07H8"
   ],
   "handheldSlots": {
     "0": "ZN_HeatSword_MS_07H8_A",
-    "1": "ZN_MS_07B3_HandMG@MS_07H8",
     "3": "ZN_MS_07B3_Minigun@MS_07H8"
   },
   "fixedSlots": {
+    "1": "ZN_MS_07B3_HandMG@MS_07H8",
     "2": "none@MS_07H8"
   },
   "kitMelee": {},
@@ -37,7 +36,7 @@
   "attributes": {
     "name": "老虎飞行型",
     "stats": {
-      "hp": 20000,
+      "hp": 24500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -95,5 +94,14 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_07H8/MS_07H8.ini",
+    "hp": 24500
+  },
+  "kitSecondarySlots": {
+    "kit_0": [
+      1
+    ]
   }
 }

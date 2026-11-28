@@ -2,7 +2,7 @@
   "id": "ZN_MS_07B_HeatRod",
   "name": "热能鞭",
   "sourceUnit": "MS_07B",
-  "mountType": "handheld",
+  "mountType": "fixed",
   "weapon": {
     "id": "ZN_MS_07B_HeatRod",
     "name": "热能鞭",
@@ -13,9 +13,9 @@
     "sourceName": "ZN_MS_07B_HeatRod",
     "slot": "secondary",
     "clip": "Common_Melee_B",
-    "damagePerShot": 5000,
+    "damagePerShot": 3500,
     "damageComponents": {
-      "melee": 5000
+      "melee": 3500
     },
     "hitsPerShot": 1,
     "attack": {
@@ -58,7 +58,7 @@
     "category": "melee",
     "nativePayload": {
       "CqbDamage": 3500,
-      "DpDamage": 300,
+      "DpDamage": 750,
       "PartBreakModifier": 3,
       "CockpitBreakModifier": 100,
       "PilotDamageModifier": 0.25,
@@ -138,10 +138,10 @@
       "rightArm"
     ],
     "muzzle": {
-      "bone": "Body",
+      "bone": "RightArm",
       "offset": {
-        "x": 11,
-        "y": 17
+        "x": 6,
+        "y": 6
       }
     },
     "legacyBalance": {
@@ -152,49 +152,15 @@
       "damagePerShot": 5000,
       "en": 0
     },
-    "combos": [
-      {
-        "playOnFullBodyLayer": 0,
-        "animationDuration": 1.36,
-        "attackSoundVolume": 0.15,
-        "effectStart": 0,
-        "effectPlaybackSpeed": 1,
-        "effectSkipSound": 0,
-        "hitEffectSkipSound": 0,
-        "hitFeedbackStrength": 1,
-        "hitboxStartFrame": 7,
-        "hitboxEndFrame": 23,
-        "comboAcceptStart": 0.5,
-        "comboHoldTime": 0.5,
-        "beamDamage": 0,
-        "shellDamage": 0,
-        "cqbDamage": 5000,
-        "dpDamage": 300,
-        "partBreakMultiplierPercent": 100,
-        "maxTargets": 2,
-        "damageFalloffRate": 1,
-        "additionalMovementStart": 0,
-        "additionalMovementEnd": 0.25,
-        "additionalMovementDirection": 0,
-        "additionalMovementBaseDistance": 2,
-        "additionalMovementMaxDistance": 4,
-        "additionalMovementSpeedFactor": 0.15,
-        "playBoostStartEffect": 0,
-        "hitStart": 0.24,
-        "hitEnd": 0.43999999999999995,
-        "clip": "Common_Melee_B",
-        "playbackRate": 1.25,
-        "sourceWindup": 0.6
-      }
-    ],
     "tuning": {
       "magazine": 0,
       "reload": 0,
       "interval": 1,
       "windup": 0,
-      "range": 1500,
-      "speed": 1200,
-      "switchTime": 0.35
+      "range": 220,
+      "speed": 1500,
+      "switchTime": 0.1,
+      "lifetime": 0.14666666666666667
     },
     "energyMode": "none",
     "energyCost": 0,
@@ -217,24 +183,26 @@
           }
         },
         "color": "#333333",
-        "width": 5,
+        "width": 2.5,
         "hold": 0.25,
         "retract": 0.35
       },
-      "trail": {
-        "kind": "tracer",
-        "texture": "projectiles/MG_1.png",
-        "color": "#ffe4a0",
-        "lifetime": 0.065,
-        "alpha": 1,
-        "width": 3,
-        "glow": 4,
-        "opaque": true
-      }
+      "hitRadiusMultiplier": 1.25
     },
     "rangeRole": "tether_melee",
     "onHitAPLoss": 0.25,
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "tether_melee",
+    "meleeEffects": [
+      []
+    ],
+    "switchAnimation": false,
+    "burst": {
+      "count": 1,
+      "interval": 0.1,
+      "cooldown": 5
+    },
+    "secondaryWindup": 0.5
   },
   "presentation": {
     "layers": [],
@@ -1206,5 +1174,14 @@
       }
     },
     "textures": {}
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Cqb/ZN_MS_07B_HeatRod.gw",
+    "damageComponents": {
+      "melee": 3500
+    }
+  },
+  "compatibleUnits": [
+    "MS_07B"
+  ]
 }

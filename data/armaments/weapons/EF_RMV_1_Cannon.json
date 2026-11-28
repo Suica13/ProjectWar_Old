@@ -16,9 +16,9 @@
     "sourceName": "EF_RMV_1_Cannon",
     "slot": "primary",
     "clip": null,
-    "damagePerShot": 1500,
+    "damagePerShot": 4000,
     "damageComponents": {
-      "shell": 1500
+      "shell": 4000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -162,7 +162,7 @@
       "rightArm"
     ],
     "tuning": {
-      "magazine": 5,
+      "magazine": 6,
       "reload": 2,
       "interval": 1,
       "windup": 0,
@@ -176,11 +176,47 @@
     "infiniteAmmo": false,
     "icon": "ui/weapon-icons/ShellCannon_1.png",
     "balanceStatus": "placeholder",
-    "switchAnimation": false
+    "switchAnimation": false,
+    "template": "cannon_mounted",
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0.1,
+        "barrel": 0
+      }
+    ],
+    "volley": {
+      "count": 2,
+      "interval": 0.1,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        },
+        {
+          "time": 0.1,
+          "barrel": 0
+        }
+      ]
+    },
+    "burst": {
+      "count": 2,
+      "interval": 0.1,
+      "cooldown": 1
+    }
   },
   "presentation": {
     "layers": [],
     "animations": {},
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/EF_RMV_1_Cannon.gw",
+    "damageComponents": {
+      "shell": 4000
+    }
   }
 }

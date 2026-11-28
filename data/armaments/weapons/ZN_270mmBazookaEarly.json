@@ -1,6 +1,6 @@
 {
   "id": "ZN_270mmBazookaEarly",
-  "name": "270mm火箭筒",
+  "name": "270mm火箭筒_[A动画] Lv1",
   "sourceUnit": "MS_05",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,9 @@
     "sourceName": "ZN_270mmBazookaEarly",
     "slot": "primary",
     "clip": "Common_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 7000,
     "damageComponents": {
-      "shell": 1500
+      "shell": 7000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -184,7 +184,8 @@
     "reloadEnergy": 30,
     "infiniteAmmo": false,
     "icon": "ui/weapon-icons/Bazooka_1.png",
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "bazooka_single"
   },
   "presentation": {
     "layers": [
@@ -227,7 +228,8 @@
           "kit": [
             "kit_1"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "ZN_270mmBazookaEarly"
         },
         "requiredParts": [
           "rightArm"
@@ -703,6 +705,12 @@
     },
     "textures": {
       "ZN_270mmBazookaEarly.png": "weapons/ZN_270mmBazookaEarly/ZN_270mmBazookaEarly.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_270mmBazookaEarly.gw",
+    "damageComponents": {
+      "shell": 7000
     }
   }
 }

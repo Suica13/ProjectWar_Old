@@ -1,12 +1,12 @@
 {
   "unit": "MS_09R",
   "allowedWeapons": [
-    "ZN_HeatSaber_A@MS_09R",
+    "ZN_HeatSaber_A",
     "ZN_120mmMG@MS_09R",
     "ZN_380mmBazooka@MS_09R"
   ],
   "handheldSlots": {
-    "0": "ZN_HeatSaber_A@MS_09R",
+    "0": "ZN_HeatSaber_A",
     "1": "ZN_120mmMG@MS_09R",
     "3": "ZN_380mmBazooka@MS_09R"
   },
@@ -68,7 +68,7 @@
   "attributes": {
     "name": "力克大魔",
     "stats": {
-      "hp": 20000,
+      "hp": 25000,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -126,5 +126,17 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_09/MS_09R.ini",
+    "hp": 25000
+  },
+  "kitSecondarySlots": {
+    "bazooka": [
+      2
+    ],
+    "machine_gun": [
+      2
+    ]
   }
 }

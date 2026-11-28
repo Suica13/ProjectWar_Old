@@ -1,14 +1,14 @@
 {
   "unit": "RX_78_1",
   "allowedWeapons": [
-    "EF_BeamJavelin_BF_B",
+    "EF_BeamJavelin_BF",
     "EF_100mmMG@RX_78_1",
     "EF_HypeBazooka@RX_78_1",
     "EF_RX_78_1_BR",
     "EF_BeamSaber_Double_AALDF"
   ],
   "handheldSlots": {
-    "0": "EF_BeamJavelin_BF_B",
+    "0": "EF_BeamJavelin_BF",
     "1": "EF_100mmMG@RX_78_1",
     "3": "EF_HypeBazooka@RX_78_1",
     "4": "EF_RX_78_1_BR"
@@ -17,8 +17,8 @@
     "2": "Common_DoubleVulcan_MS@RX_78_1"
   },
   "kitMelee": {
-    "machine_gun": "EF_BeamJavelin_BF_B",
-    "bazooka": "EF_BeamJavelin_BF_B",
+    "machine_gun": "EF_BeamJavelin_BF",
+    "bazooka": "EF_BeamJavelin_BF",
     "beam_rifle": "EF_BeamSaber_Double_AALDF"
   },
   "kits": [
@@ -83,7 +83,7 @@
   "attributes": {
     "name": "试作型高达",
     "stats": {
-      "hp": 50000,
+      "hp": 35000,
       "en": 900,
       "cost": 600,
       "adaptability": {
@@ -141,5 +141,20 @@
     },
     "boostCapacity": 145,
     "combatRole": "raid"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_78_1/RX_78_1.ini",
+    "hp": 35000
+  },
+  "kitSecondarySlots": {
+    "machine_gun": [
+      2
+    ],
+    "bazooka": [
+      2
+    ],
+    "beam_rifle": [
+      2
+    ]
   }
 }

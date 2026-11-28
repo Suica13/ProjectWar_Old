@@ -1,6 +1,6 @@
 {
   "id": "EF_100mmMG@RGM_79_G_SPACE",
-  "name": "100mm机枪",
+  "name": "100mm机枪_[A动画] Lv1",
   "sourceUnit": "RGM_79_G_SPACE",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,9 @@
     "sourceName": "EF_100mmMG",
     "slot": "primary",
     "clip": "Common_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 900,
     "damageComponents": {
-      "shell": 1500
+      "shell": 900
     },
     "hitsPerShot": 1,
     "attack": {
@@ -276,7 +276,9 @@
     "icon": "ui/weapon-icons/Ciws_1.png",
     "switchAnimation": false,
     "displayIndex": 0,
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "machine_gun_auto",
+    "fireMode": "auto"
   },
   "presentation": {
     "layers": [
@@ -318,7 +320,8 @@
           "kit": [
             "kit_1"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "EF_100mmMG"
         },
         "requiredParts": [
           "rightArm"
@@ -794,6 +797,12 @@
     },
     "textures": {
       "EF_100mmMG.png": "weapons/EF_100mmMG@RGM_79_G_SPACE/EF_100mmMG.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/EF_100mmMG.gw",
+    "damageComponents": {
+      "shell": 900
     }
   }
 }

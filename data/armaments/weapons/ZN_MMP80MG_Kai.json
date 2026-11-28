@@ -1,6 +1,6 @@
 {
   "id": "ZN_MMP80MG_Kai",
-  "name": "机枪",
+  "name": "机枪_[A动画] Lv1",
   "sourceUnit": "MS_06F2_Commander",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,9 @@
     "sourceName": "ZN_MMP80MG_Kai",
     "slot": "primary",
     "clip": "Common_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 900,
     "damageComponents": {
-      "shell": 1500
+      "shell": 900
     },
     "hitsPerShot": 1,
     "attack": {
@@ -302,7 +302,9 @@
     "icon": "ui/weapon-icons/Ciws_1.png",
     "switchAnimation": false,
     "displayIndex": 0,
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "machine_gun_auto",
+    "fireMode": "auto"
   },
   "presentation": {
     "layers": [
@@ -344,7 +346,8 @@
           "kit": [
             "kit_2"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "ZN_MMP80MG_Kai"
         },
         "requiredParts": [
           "rightArm"
@@ -820,6 +823,12 @@
     },
     "textures": {
       "ZN_MMP80MG_Kai.png": "weapons/ZN_MMP80MG_Kai/ZN_MMP80MG_Kai.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_MMP80MG_Kai.gw",
+    "damageComponents": {
+      "shell": 900
     }
   }
 }

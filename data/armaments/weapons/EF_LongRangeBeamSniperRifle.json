@@ -1,6 +1,6 @@
 {
   "id": "EF_LongRangeBeamSniperRifle",
-  "name": "光束狙击枪",
+  "name": "光束狙击枪_[Two_Handed_A动画] Lv1",
   "sourceUnit": "RGM_79_G_SP",
   "mountType": "handheld",
   "weapon": {
@@ -18,7 +18,7 @@
       "file": "../../sounds/BeamCannon_1.ogg",
       "volume": 0.6
     },
-    "damagePerShot": 1500,
+    "damagePerShot": 10000,
     "hitsPerShot": 1,
     "attack": {
       "steps": [
@@ -60,7 +60,8 @@
       }
     },
     "damageComponents": {
-      "beam": 1500
+      "beam": 6000,
+      "beamAP": 4000
     },
     "partBreakModifier": 1,
     "muzzleEffects": [
@@ -194,7 +195,8 @@
       "overheatRecovery": 10
     },
     "icon": "ui/weapon-icons/BeamRifle_1.png",
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "sniper_single"
   },
   "presentation": {
     "layers": [
@@ -240,7 +242,31 @@
             "kit_2"
           ],
           "heldAttacking": true,
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "EF_LongRangeBeamSniperRifle"
+        }
+      },
+      {
+        "name": "EF_LongRangeBeamSniperRifle_Idle",
+        "texture": "EF_LongRangeBeamSniperRifle.png",
+        "bone": "RightArm",
+        "order": 5.5,
+        "scale": 0.8,
+        "rotation": -80,
+        "offset": {
+          "x": -12,
+          "y": 13
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "visibleWhen": {
+          "kit": [
+            "kit_2"
+          ],
+          "heldAttacking": false,
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "EF_LongRangeBeamSniperRifle"
         }
       }
     ],
@@ -593,6 +619,13 @@
     },
     "textures": {
       "EF_LongRangeBeamSniperRifle.png": "weapons/EF_LongRangeBeamSniperRifle/EF_LongRangeBeamSniperRifle.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Beam/EF_LongRangeBeamSniperRifle.gw",
+    "damageComponents": {
+      "beam": 6000,
+      "beamAP": 4000
     }
   }
 }

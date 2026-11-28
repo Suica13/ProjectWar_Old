@@ -16,9 +16,9 @@
     "sourceName": "ZN_MS_06M_SMS_L",
     "slot": "primary",
     "clip": "Common_Cannon_Shoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 850,
     "damageComponents": {
-      "shell": 1500
+      "shell": 850
     },
     "hitsPerShot": 1,
     "attack": {
@@ -211,7 +211,7 @@
     "role": "guided_missile",
     "requiredParts": [],
     "tuning": {
-      "magazine": 3,
+      "magazine": 12,
       "reload": 2,
       "interval": 1,
       "windup": 0,
@@ -220,8 +220,26 @@
       "switchTime": 0.1
     },
     "volley": {
-      "count": 3,
-      "interval": 0.12
+      "count": 4,
+      "interval": 0.09999999999999998,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        },
+        {
+          "time": 0.09999999999999998,
+          "barrel": 1
+        },
+        {
+          "time": 0.19999999999999996,
+          "barrel": 0
+        },
+        {
+          "time": 0.29999999999999993,
+          "barrel": 1
+        }
+      ]
     },
     "energyMode": "magazine",
     "energyCost": 0,
@@ -241,7 +259,31 @@
       "leftArm",
       "rightArm"
     ],
-    "switchAnimation": false
+    "switchAnimation": false,
+    "template": "missile_mounted",
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0.09999999999999998,
+        "barrel": 1
+      },
+      {
+        "time": 0.19999999999999996,
+        "barrel": 0
+      },
+      {
+        "time": 0.29999999999999993,
+        "barrel": 1
+      }
+    ],
+    "burst": {
+      "count": 4,
+      "interval": 0.09999999999999998,
+      "cooldown": 1
+    }
   },
   "presentation": {
     "layers": [],
@@ -913,5 +955,11 @@
       }
     },
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_MS_06M_SMS.gw",
+    "damageComponents": {
+      "shell": 850
+    }
   }
 }

@@ -193,11 +193,18 @@
       "overheatRecovery": 10
     },
     "icon": "ui/weapon-icons/BeamRifle_1.png",
-    "switchAnimation": false
+    "switchAnimation": false,
+    "template": "beam_shotgun"
   },
   "presentation": {
     "layers": [],
     "animations": {},
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Beam/ZN_MS_09_ChestBeam.gw",
+    "damageComponents": {
+      "beam": 400
+    }
   }
 }

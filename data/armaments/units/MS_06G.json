@@ -1,13 +1,13 @@
 {
   "unit": "MS_06G",
   "allowedWeapons": [
-    "ZN_HeatHawk_A@MS_06G",
+    "ZN_HeatHawk_A",
     "ZN_120mmMG@MS_06G",
     "ZN_360mmBazooka@MS_06G",
     "ZN_4XMSL"
   ],
   "handheldSlots": {
-    "0": "ZN_HeatHawk_A@MS_06G",
+    "0": "ZN_HeatHawk_A",
     "1": "ZN_120mmMG@MS_06G",
     "3": "ZN_360mmBazooka@MS_06G",
     "4": "ZN_4XMSL"
@@ -69,7 +69,7 @@
   "attributes": {
     "name": "扎古II陆战高机动型",
     "stats": {
-      "hp": 20000,
+      "hp": 18500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -127,5 +127,10 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06G/MS_06G.ini",
+    "hp": 18500
+  },
+  "kitSecondarySlots": {}
 }

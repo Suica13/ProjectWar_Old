@@ -16,9 +16,9 @@
     "sourceName": "ZN_MS_12_MG",
     "slot": "primary",
     "clip": null,
-    "damagePerShot": 1500,
+    "damagePerShot": 300,
     "damageComponents": {
-      "shell": 1500
+      "shell": 300
     },
     "hitsPerShot": 1,
     "attack": {
@@ -259,11 +259,19 @@
     "infiniteAmmo": false,
     "icon": "ui/weapon-icons/Ciws_1.png",
     "switchAnimation": false,
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "machine_gun_auto",
+    "fireMode": "auto"
   },
   "presentation": {
     "layers": [],
     "animations": {},
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_MS_12_MG.gw",
+    "damageComponents": {
+      "shell": 300
+    }
   }
 }

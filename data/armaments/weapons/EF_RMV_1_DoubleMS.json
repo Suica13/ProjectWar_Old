@@ -16,9 +16,9 @@
     "sourceName": "EF_RMV_1_DoubleMS",
     "slot": "primary",
     "clip": null,
-    "damagePerShot": 1500,
+    "damagePerShot": 450,
     "damageComponents": {
-      "shell": 1500
+      "shell": 450
     },
     "hitsPerShot": 1,
     "attack": {
@@ -203,7 +203,7 @@
       "rightArm"
     ],
     "tuning": {
-      "magazine": 3,
+      "magazine": 24,
       "reload": 2,
       "interval": 1,
       "windup": 0,
@@ -212,8 +212,42 @@
       "switchTime": 0.1
     },
     "volley": {
-      "count": 3,
-      "interval": 0.12
+      "count": 8,
+      "interval": 0.125,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        },
+        {
+          "time": 0.125,
+          "barrel": 0
+        },
+        {
+          "time": 0.25,
+          "barrel": 0
+        },
+        {
+          "time": 0.375,
+          "barrel": 0
+        },
+        {
+          "time": 0.5,
+          "barrel": 0
+        },
+        {
+          "time": 0.625,
+          "barrel": 0
+        },
+        {
+          "time": 0.75,
+          "barrel": 0
+        },
+        {
+          "time": 0.875,
+          "barrel": 0
+        }
+      ]
     },
     "energyMode": "magazine",
     "energyCost": 0,
@@ -222,11 +256,57 @@
     "lockSeconds": 2,
     "icon": "ui/weapon-icons/Missile_1.png",
     "balanceStatus": "placeholder",
-    "switchAnimation": false
+    "switchAnimation": false,
+    "template": "missile_mounted",
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0.125,
+        "barrel": 0
+      },
+      {
+        "time": 0.25,
+        "barrel": 0
+      },
+      {
+        "time": 0.375,
+        "barrel": 0
+      },
+      {
+        "time": 0.5,
+        "barrel": 0
+      },
+      {
+        "time": 0.625,
+        "barrel": 0
+      },
+      {
+        "time": 0.75,
+        "barrel": 0
+      },
+      {
+        "time": 0.875,
+        "barrel": 0
+      }
+    ],
+    "burst": {
+      "count": 8,
+      "interval": 0.125,
+      "cooldown": 1
+    }
   },
   "presentation": {
     "layers": [],
     "animations": {},
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/EF_RMV_1_DoubleMS.gw",
+    "damageComponents": {
+      "shell": 450
+    }
   }
 }

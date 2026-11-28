@@ -43,14 +43,14 @@ test("melee active window catches entering targets, then closes; every rendered 
   b.x = a.x;
   b.y = a.y - 110;
   step(w, 0.04);
-  assert.ok(b.hp < 26500);
+  assert.ok(b.hp < 21000);
   const hp = b.hp;
   step(w, 0.25);
   assert.equal(b.hp, hp);
   const c = w.add("c", false, a.x, a.y - 100);
   c.team = 1;
   step(w, 0.1);
-  assert.equal(c.hp, 26500);
+  assert.equal(c.hp, 21000);
   for (let t = 0; t <= 2; t += 0.01) {
     const pose = actorLocalPose(
       data,

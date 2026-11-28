@@ -217,49 +217,6 @@
       "visibleWhen": {}
     },
     {
-      "name": "ZN_HeatSword_Double_DBDF",
-      "texture": "ZN_HeatSword_MS_08TX_Kai.png",
-      "bone": "RightArm",
-      "order": 5.4,
-      "scale": 1,
-      "rotation": -15,
-      "offset": {
-        "x": 3,
-        "y": 26
-      },
-      "visibleWhen": {
-        "kit": [
-          "standard"
-        ],
-        "weaponDisplayIndex": 1
-      },
-      "requiredParts": [
-        "rightArm"
-      ]
-    },
-    {
-      "name": "ZN_HeatSword_Double_DBDF_L",
-      "texture": "ZN_HeatSword_MS_08TX_Kai.png",
-      "bone": "LeftArm",
-      "order": 5.4,
-      "scale": 1,
-      "scaleX": -1,
-      "rotation": 15,
-      "offset": {
-        "x": -3,
-        "y": 26
-      },
-      "requiredParts": [
-        "leftArm"
-      ],
-      "visibleWhen": {
-        "kit": [
-          "standard"
-        ],
-        "weaponDisplayIndex": 1
-      }
-    },
-    {
       "name": "ZN_Shotgun",
       "texture": "ZN_Shotgun.png",
       "bone": "RightArm",

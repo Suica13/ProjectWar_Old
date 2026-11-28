@@ -1,4 +1,4 @@
-﻿import fs from 'node:fs';import path from 'node:path';
+import fs from 'node:fs';import path from 'node:path';
 const root=path.resolve(import.meta.dirname,'..'),directory=path.join(root,'data/armaments');
 const save=(file,v)=>{fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,JSON.stringify(v,null,2)+'\n');};
 const strings=(v,s=new Set())=>{if(typeof v==='string')s.add(v);else if(v&&typeof v==='object')for(const x of Object.values(v))strings(x,s);return s;};
@@ -8,6 +8,7 @@ export function registerModel(model){
  const profile={layers:model.unit.layers,materials:model.unit.materials.textures,animations:model.animations,originalSlots:{},originalKitMelee:{},originalKitSlots:model.kitSlots,originalKitMainSlots:model.kitMainSlots||{}};
  function register(w){
   const kind=w.disabled?'empty':w.slot==='skill'?'action':w.changeHeldWeapon&&!w.id.startsWith('Common_Cqb')?'handheld':w.type==='melee'?'action':'fixed';
+  if(kind==='handheld'&&w.type==='melee'){for(const f of fs.readdirSync(path.join(directory,'weapons'))){const e=JSON.parse(fs.readFileSync(path.join(directory,'weapons',f),'utf8'));if(e.sharedMelee&&e.weapon.id===w.id)return {key:e.id,kind};}}
   let key=w.id,weapon=structuredClone(w);if(kind==='fixed'){weapon.switchAnimation=false;weapon.tuning.switchTime=.1;}
   if(fs.existsSync(path.join(directory,'weapons',key+'.json')))key+='@'+id;
   const candidates=kind==='handheld'?model.unit.layers.filter(l=>l.name===w.muzzle?.layer||w.muzzle?.mounts?.some(m=>m.layer===l.name)||l.name===w.id||(w.type==='melee'&&!l.name.startsWith('Body_')&&l.visibleWhen?.weaponDisplayIndex===w.displayIndex&&(!l.visibleWhen.heldWeapon||l.visibleWhen.heldWeapon===w.id)&&!l.texture.startsWith(id+'_'))||l.visibleWhen?.heldWeapon===w.id):[];

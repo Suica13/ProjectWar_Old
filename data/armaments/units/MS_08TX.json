@@ -1,13 +1,13 @@
 {
   "unit": "MS_08TX",
   "allowedWeapons": [
-    "ZN_HeatSword_AF_A",
+    "ZN_HeatSword_AF",
     "ZN_Shotgun",
     "ZN_MMP80MG@MS_08TX",
     "ZN_360mmBazooka@MS_08TX"
   ],
   "handheldSlots": {
-    "0": "ZN_HeatSword_AF_A",
+    "0": "ZN_HeatSword_AF",
     "1": "ZN_Shotgun",
     "3": "ZN_MMP80MG@MS_08TX",
     "4": "ZN_360mmBazooka@MS_08TX"
@@ -73,7 +73,7 @@
   "attributes": {
     "name": "伊芙利特",
     "stats": {
-      "hp": 20000,
+      "hp": 28500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -131,5 +131,20 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_08TX/MS_08TX.ini",
+    "hp": 28500
+  },
+  "kitSecondarySlots": {
+    "kit_0": [
+      5
+    ],
+    "kit_1": [
+      5
+    ],
+    "kit_2": [
+      5
+    ]
   }
 }

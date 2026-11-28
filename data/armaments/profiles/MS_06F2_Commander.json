@@ -267,7 +267,7 @@
         "kit": [
           "kit_2"
         ],
-        "weaponDisplayIndex": 3
+        "weaponDisplayIndex": 4
       }
     },
     {
@@ -318,30 +318,6 @@
           "kit_4"
         ],
         "weaponDisplayIndex": 0
-      },
-      "requiredParts": [
-        "rightArm"
-      ]
-    },
-    {
-      "name": "ZN_HeatHawk_F",
-      "texture": "ZN_HeatHawk.png",
-      "bone": "RightArm",
-      "order": 5.5,
-      "scale": 0.85,
-      "scaleX": -1,
-      "rotation": 0,
-      "offset": {
-        "x": 3,
-        "y": 19
-      },
-      "visibleWhen": {
-        "kit": [
-          "kit_2",
-          "kit_3",
-          "kit_4"
-        ],
-        "weaponDisplayIndex": 1
       },
       "requiredParts": [
         "rightArm"

@@ -219,51 +219,6 @@
       "visibleWhen": {}
     },
     {
-      "name": "EF_BeamDagger_Double_AALDF",
-      "texture": "EF_BeamDagger.png",
-      "bone": "RightArm",
-      "order": 5.4,
-      "scale": 1,
-      "rotation": 0,
-      "offset": {
-        "x": 6,
-        "y": 22
-      },
-      "visibleWhen": {
-        "kit": [
-          "kit_3",
-          "kit_1"
-        ],
-        "weaponDisplayIndex": 1
-      },
-      "requiredParts": [
-        "rightArm"
-      ]
-    },
-    {
-      "name": "EF_BeamDagger_Double_AALDE_L",
-      "texture": "EF_BeamDagger.png",
-      "bone": "LeftArm",
-      "order": 5.4,
-      "scale": 1,
-      "scaleX": -1,
-      "rotation": 0,
-      "offset": {
-        "x": -6,
-        "y": 22
-      },
-      "requiredParts": [
-        "leftArm"
-      ],
-      "visibleWhen": {
-        "weaponDisplayIndex": 1,
-        "kit": [
-          "kit_3",
-          "kit_1"
-        ]
-      }
-    },
-    {
       "name": "EF_90mmMG",
       "texture": "EF_90mmMG.png",
       "bone": "RightArm",

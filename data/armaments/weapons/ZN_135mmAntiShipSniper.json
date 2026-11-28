@@ -1,6 +1,6 @@
 {
   "id": "ZN_135mmAntiShipSniper",
-  "name": "狙击步枪",
+  "name": "狙击步枪_[Two_Handed_A动画] Lv1",
   "sourceUnit": "EMS_10_1",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,9 @@
     "sourceName": "ZN_135mmAntiShipSniper",
     "slot": "primary",
     "clip": "Common_Shoot_Two_Handed_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 9000,
     "damageComponents": {
-      "shell": 1500
+      "shell": 9000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -198,7 +198,8 @@
     "icon": "ui/weapon-icons/Ciws_1.png",
     "switchAnimation": false,
     "displayIndex": 0,
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "sniper_single"
   },
   "presentation": {
     "layers": [
@@ -244,7 +245,31 @@
             "kit_2"
           ],
           "heldAttacking": true,
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "ZN_135mmAntiShipSniper"
+        }
+      },
+      {
+        "name": "ZN_135mmAntiShipSniper_Idle",
+        "texture": "ZN_135mmAntiShipSniper.png",
+        "bone": "RightArm",
+        "order": 5.5,
+        "scale": 0.9,
+        "rotation": -85,
+        "offset": {
+          "x": -7,
+          "y": 12
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "visibleWhen": {
+          "kit": [
+            "kit_2"
+          ],
+          "heldAttacking": false,
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "ZN_135mmAntiShipSniper"
         }
       }
     ],
@@ -597,6 +622,12 @@
     },
     "textures": {
       "ZN_135mmAntiShipSniper.png": "weapons/ZN_135mmAntiShipSniper/ZN_135mmAntiShipSniper.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_135mmAntiShipSniper.gw",
+    "damageComponents": {
+      "shell": 9000
     }
   }
 }

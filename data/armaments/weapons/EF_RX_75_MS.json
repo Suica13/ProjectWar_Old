@@ -16,9 +16,9 @@
     "sourceName": "EF_RX_75_MS",
     "slot": "primary",
     "clip": "Common_StandShoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 600,
     "damageComponents": {
-      "shell": 1500
+      "shell": 600
     },
     "hitsPerShot": 1,
     "attack": {
@@ -248,7 +248,7 @@
       "rightArm"
     ],
     "tuning": {
-      "magazine": 3,
+      "magazine": 30,
       "reload": 2,
       "interval": 1,
       "windup": 0,
@@ -257,8 +257,50 @@
       "switchTime": 0.1
     },
     "volley": {
-      "count": 3,
-      "interval": 0.12
+      "count": 10,
+      "interval": 0,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        },
+        {
+          "time": 0,
+          "barrel": 1
+        },
+        {
+          "time": 0.14999999999999997,
+          "barrel": 0
+        },
+        {
+          "time": 0.14999999999999997,
+          "barrel": 1
+        },
+        {
+          "time": 0.3,
+          "barrel": 0
+        },
+        {
+          "time": 0.3,
+          "barrel": 1
+        },
+        {
+          "time": 0.45,
+          "barrel": 0
+        },
+        {
+          "time": 0.45,
+          "barrel": 1
+        },
+        {
+          "time": 0.6000000000000001,
+          "barrel": 0
+        },
+        {
+          "time": 0.6000000000000001,
+          "barrel": 1
+        }
+      ]
     },
     "energyMode": "magazine",
     "energyCost": 0,
@@ -271,7 +313,55 @@
       "EF_RX_75_MS_L"
     ],
     "balanceStatus": "placeholder",
-    "switchAnimation": false
+    "switchAnimation": false,
+    "template": "missile_mounted",
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0,
+        "barrel": 1
+      },
+      {
+        "time": 0.14999999999999997,
+        "barrel": 0
+      },
+      {
+        "time": 0.14999999999999997,
+        "barrel": 1
+      },
+      {
+        "time": 0.3,
+        "barrel": 0
+      },
+      {
+        "time": 0.3,
+        "barrel": 1
+      },
+      {
+        "time": 0.45,
+        "barrel": 0
+      },
+      {
+        "time": 0.45,
+        "barrel": 1
+      },
+      {
+        "time": 0.6000000000000001,
+        "barrel": 0
+      },
+      {
+        "time": 0.6000000000000001,
+        "barrel": 1
+      }
+    ],
+    "burst": {
+      "count": 10,
+      "interval": 0.06666666666666668,
+      "cooldown": 1
+    }
   },
   "presentation": {
     "layers": [],
@@ -599,5 +689,11 @@
       }
     },
     "textures": {}
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/EF_RX_75_MS.gw",
+    "damageComponents": {
+      "shell": 600
+    }
   }
 }

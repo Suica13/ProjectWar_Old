@@ -1,11 +1,11 @@
 {
   "unit": "MS_06C",
   "allowedWeapons": [
-    "ZN_HeatHawk_A@MS_06C",
+    "ZN_HeatHawk_A",
     "ZN_MS_06C_Bombing_Nuke"
   ],
   "handheldSlots": {
-    "0": "ZN_HeatHawk_A@MS_06C",
+    "0": "ZN_HeatHawk_A",
     "1": "ZN_MS_06C_Bombing_Nuke"
   },
   "fixedSlots": {
@@ -34,7 +34,7 @@
   "attributes": {
     "name": "扎古II C型",
     "stats": {
-      "hp": 20000,
+      "hp": 14500,
       "en": 500,
       "cost": 250,
       "adaptability": {
@@ -92,5 +92,10 @@
     },
     "boostCapacity": 115,
     "combatRole": "general"
-  }
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06F/MS_06C.ini",
+    "hp": 14500
+  },
+  "kitSecondarySlots": {}
 }

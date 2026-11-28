@@ -212,50 +212,6 @@
       ]
     },
     {
-      "name": "ZN_HeatHawk_A",
-      "texture": "ZN_HeatHawk.png",
-      "bone": "RightArm",
-      "order": 5.5,
-      "scale": 0.85,
-      "scaleX": -1,
-      "rotation": 0,
-      "offset": {
-        "x": 3,
-        "y": 19
-      },
-      "visibleWhen": {
-        "kit": [
-          "main_0"
-        ],
-        "weaponDisplayIndex": 1
-      },
-      "requiredParts": [
-        "rightArm"
-      ]
-    },
-    {
-      "name": "ZN_HeatHawk_A_Step2",
-      "texture": "ZN_HeatHawk.png",
-      "bone": "RightArm",
-      "order": 5.5,
-      "scale": 0.85,
-      "scaleX": 1,
-      "rotation": 25,
-      "offset": {
-        "x": 12,
-        "y": 18
-      },
-      "requiredParts": [
-        "rightArm"
-      ],
-      "visibleWhen": {
-        "kit": [
-          "main_0"
-        ],
-        "weaponDisplayIndex": 11
-      }
-    },
-    {
       "name": "ShoulderL",
       "texture": "MS_06E_ShoulderL_1.png",
       "bone": "LeftShoulder",
@@ -9364,7 +9320,7 @@
     }
   },
   "originalSlots": {
-    "0": "ZN_HeatHawk_A@MS_06E",
+    "0": "ZN_HeatHawk_A",
     "1": "ZN_105mmMG@MS_06E"
   },
   "originalKitMelee": {},

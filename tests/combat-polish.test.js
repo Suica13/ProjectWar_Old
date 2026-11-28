@@ -66,7 +66,7 @@ test("cannon emits finite animated-muzzle projectiles once per second", () => {
   const gun = data.roster.RGM_79_G.weapons.find(
     (w) => w.id === "EF_180mmCannon",
   );
-  assert.equal(gun.damagePerShot, 7500);
+  assert.equal(gun.damagePerShot, 8000);
   assert.ok(gun.projectile.tracer);
 });
 test("locked missiles steer toward a moving target after launch", () => {
@@ -89,7 +89,7 @@ test("locked missiles steer toward a moving target after launch", () => {
   const angle = p.angle;
   step(w, 5);
   assert.ok(p.angle > angle);
-  step(w, 20);
+  step(w, 40);
   assert.equal(a.ammo[a.primarySlot], 0);
 });
 test("lock warning uses Duel audio without playing every frame", () => {

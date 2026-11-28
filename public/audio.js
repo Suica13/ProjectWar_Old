@@ -33,7 +33,7 @@ export class BattleAudio {
     const sounds = [
       ...Object.values(this.data.audio),
       ...[this.data, ...Object.values(this.data.roster || {})]
-        .flatMap((d) => [...d.weapons, ...(d.skills || [])])
+        .flatMap((d) => [...d.weapons, ...(d.skills || []),...(d.unit.abilities||[])])
         .map((w) => w.sound)
         .filter(Boolean),
       ...Object.values(this.data.effects).flatMap((e) => e.sounds || []),
@@ -146,7 +146,7 @@ export class BattleAudio {
     const active = new Set();
     for (const a of actors) {
       active.add(a.id);
-      const walking = enabled && a.hp > 0 && a.moving && !a.boosting && a.unitId !== "MS_09";
+      const walking = !a.flying && enabled && a.hp > 0 && a.moving && !a.boosting && a.unitId !== "MS_09";
       const previous = this.steps.get(a.id);
       if (walking) {
         const clip =
@@ -195,7 +195,7 @@ export class BattleAudio {
         previous.voice?.stop();
         this.steps.delete(a.id);
       }
-      if (enabled && a.hp > 0 && (a.boosting || a.unitId === "MS_09") && a.moving) {
+      if (enabled && a.hp > 0 && (a.flying || (a.boosting || a.unitId === "MS_09") && a.moving)) {
         if (!this.loops.has(a.id)) {
           const voice = this.play(
             this.data.audio.boost,

@@ -1,0 +1,977 @@
+{
+  "id": "ZN_Panzerfaust_Double",
+  "name": "ZN Panzerfaust Double_[双持动画] Lv1",
+  "sourceUnit": "MS_06F2",
+  "mountType": "handheld",
+  "weapon": {
+    "id": "ZN_Panzerfaust_Double",
+    "name": "ZN Panzerfaust Double",
+    "type": "shell",
+    "min": 2,
+    "max": 4,
+    "en": 40,
+    "sourceName": "ZN_Panzerfaust_Double",
+    "slot": "primary",
+    "clip": "Common_DoubleShoot_A_R",
+    "damagePerShot": 3500,
+    "damageComponents": {
+      "shell": 3500
+    },
+    "hitsPerShot": 1,
+    "attack": {
+      "steps": [
+        {
+          "weaponDisplayIndex": 3,
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1.25,
+          "requiredParts": [
+            "rightArm"
+          ],
+          "delay": 0.25
+        },
+        {
+          "animation": "Common_DoubleShoot_A_R",
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1.25,
+          "requiredParts": [
+            "leftArm"
+          ],
+          "delay": 0.1
+        },
+        {
+          "animation": "Common_DoubleShoot_A_L",
+          "delay": 0
+        },
+        {
+          "delay": 0.25
+        }
+      ],
+      "startAnimation": null
+    },
+    "partBreakModifier": 1.25,
+    "changeHeldWeapon": true,
+    "projectile": {
+      "texture": "../../projectiles/ZN_Panzerfaust_Black.png",
+      "scale": 1,
+      "speed": 55,
+      "forwardOffset": 0,
+      "rotation": 0,
+      "trail": {
+        "kind": "smoke",
+        "texture": "effects/trails/RocketTrailLine_1.png",
+        "color": "#dddddd",
+        "lifetime": 0.357,
+        "alpha": 0.45,
+        "width": 15.2,
+        "glow": 0
+      }
+    },
+    "hitEffect": "Explosion_Hit_1",
+    "sound": {
+      "file": "../../sounds/Bazooka_1.ogg",
+      "volume": 0.4
+    },
+    "targetModifiers": {
+      "air": 0.75,
+      "water": 0.75,
+      "ground": 1,
+      "space": 1
+    },
+    "muzzleEffects": [
+      "BZ_Fire_1",
+      "BZ_Fire_1"
+    ],
+    "nativePayload": {
+      "ShellDamage": 3500,
+      "ShellAPDamage": 2000,
+      "DpDamage": 500,
+      "WeaponAccuracy": 75,
+      "PartBreakModifier": 1.25,
+      "CockpitBreakModifier": 0.75,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiAqua": 0.75,
+      "AntiAir": 0.75,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "AntiSizeLargeDamage": 1.25,
+      "AntiSizeSmallDamage": 0.75,
+      "AntiSizeLargeAccuracy": 1.25,
+      "AntiSizeSmallAccuracy": 0.75,
+      "AntiBuilding": 1.5,
+      "HeightChangeSpeed": 2,
+      "HeightHitRange": 20,
+      "ProjectileSpeed": 55,
+      "ProjectileSpread": 1,
+      "ProjectileExplosionRange": 30,
+      "ProjectileLife": 35
+    },
+    "antiSize": {
+      "small": {
+        "damage": 0.75,
+        "accuracy": 0.75
+      },
+      "large": {
+        "damage": 1.25,
+        "accuracy": 1.25
+      }
+    },
+    "displayIndex": 3,
+    "nativeTiming": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_Panzerfaust_Double.gw",
+      "barrel": "ZN_Panzerfaust_Double",
+      "entry": "hiddenAction_ZN_Panzerfaust_Double_Fire",
+      "cooldown": 15,
+      "duration": 0.6,
+      "firstShot": 0.25,
+      "lastShot": 0.35,
+      "firingEvents": 2,
+      "projectiles": 2,
+      "declaredEnergy": 40,
+      "energyMode": "perVolley",
+      "energyPerEmission": 0,
+      "energy": 40,
+      "actions": [
+        "hiddenAction_ZN_Panzerfaust_Double_Fire",
+        "hiddenAction_SetAttackingOn",
+        "hiddenAction_SendEnemyTryAttack_Shoot",
+        "hiddenAction_ZN_Panzerfaust_Double_SetWeaponIndex",
+        "hiddenAction_ZN_Panzerfaust_Double_B2_Step_1",
+        "hiddenAction_ZN_Panzerfaust_Double_Fire_Step_1",
+        "hiddenAction_ZN_Panzerfaust_Double_Fire_Step_2",
+        "hiddenAction_ZN_Panzerfaust_Double_Fire_Step_3",
+        "hiddenAction_ZN_Panzerfaust_Double_SetWeaponIndex_Step2",
+        "hiddenAction_ZN_Panzerfaust_Double_Fire_Step_Final",
+        "hiddenAction_SetAttackingOff"
+      ]
+    },
+    "category": "bazooka",
+    "level": 1,
+    "levelSource": "Units/BattleUnits/Weapon/Shell/ZN_Panzerfaust_Double.gw",
+    "source": {
+      "file": "Units/BattleUnits/Weapon/Shell/ZN_Panzerfaust.gw",
+      "barrelX": 11,
+      "barrelY": 27,
+      "damageComponents": {
+        "shell": 4500
+      },
+      "projectileCount": 1,
+      "barrels": [
+        {
+          "id": "ZN_Panzerfaust",
+          "x": 11,
+          "y": 27
+        }
+      ]
+    },
+    "muzzle": {
+      "mounts": [
+        {
+          "layer": "ZN_Panzerfaust_Double",
+          "point": {
+            "x": -0.49999999999999906,
+            "y": -15
+          }
+        },
+        {
+          "layer": "ZN_Panzerfaust_Double_L",
+          "point": {
+            "x": -0.49999999999999906,
+            "y": -15
+          }
+        }
+      ]
+    },
+    "localization": {
+      "zh": {
+        "name": "ZN Panzerfaust Double"
+      }
+    },
+    "requiredParts": [
+      "rightArm"
+    ],
+    "tuning": {
+      "magazine": 5,
+      "reload": 2,
+      "interval": 1,
+      "windup": 0,
+      "speed": 1200,
+      "range": 1500,
+      "switchTime": 0.5
+    },
+    "energyMode": "magazine",
+    "energyCost": 0,
+    "reloadEnergy": 30,
+    "infiniteAmmo": false,
+    "icon": "ui/weapon-icons/Bazooka_1.png",
+    "balanceStatus": "placeholder",
+    "hit": 75,
+    "sourceHit": 75,
+    "hitMultiplier": 1,
+    "hitBonus": 0,
+    "mergedPositions": [
+      "ZN_Panzerfaust_Double",
+      "ZN_Panzerfaust_Double_L"
+    ],
+    "actionCost": 3,
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0.09999999999999998,
+        "barrel": 1
+      }
+    ],
+    "volley": {
+      "count": 2,
+      "interval": 0.09999999999999998,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        },
+        {
+          "time": 0.09999999999999998,
+          "barrel": 1
+        }
+      ]
+    },
+    "shotClips": [
+      "Common_DoubleShoot_A_R",
+      "Common_DoubleShoot_A_L"
+    ],
+    "template": "bazooka_volley"
+  },
+  "presentation": {
+    "layers": [
+      {
+        "name": "ZN_Panzerfaust_Double_NotUsing_L",
+        "texture": "ZN_Panzerfaust.png",
+        "bone": "LeftLeg",
+        "order": 2.5,
+        "scale": 0.85,
+        "rotation": 0,
+        "offset": {
+          "x": -8,
+          "y": 0
+        },
+        "requiredParts": [
+          "leftArm"
+        ],
+        "visibleWhen": {
+          "weaponDisplayIndex": {
+            "not": 3
+          },
+          "heldWeapon": "ZN_Panzerfaust_Double"
+        }
+      },
+      {
+        "name": "ZN_Panzerfaust_Double",
+        "texture": "ZN_Panzerfaust.png",
+        "bone": "RightArm",
+        "order": 4.5,
+        "scale": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 2.5,
+          "y": 12
+        },
+        "visibleWhen": {
+          "weaponDisplayIndex": 3,
+          "heldWeapon": "ZN_Panzerfaust_Double"
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      },
+      {
+        "name": "ZN_Panzerfaust_Double_L",
+        "texture": "ZN_Panzerfaust.png",
+        "bone": "LeftArm",
+        "order": 4.5,
+        "scale": 1,
+        "rotation": 0,
+        "offset": {
+          "x": -2.5,
+          "y": 12
+        },
+        "visibleWhen": {
+          "weaponDisplayIndex": 3,
+          "heldWeapon": "ZN_Panzerfaust_Double"
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      }
+    ],
+    "textures": {
+      "ZN_Panzerfaust.png": "weapons/ZN_Panzerfaust_Double/ZN_Panzerfaust.png"
+    },
+    "animations": {
+      "Common_DoubleShoot_A_R": {
+        "duration": 2,
+        "curves": {
+          "Head": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Eye": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Pelvis": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Body": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "LeftArm": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "RightArm": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -2
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "LeftShoulder": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "RightShoulder": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -2
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "LeftWeapon": {
+            "x": [
+              [
+                0,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "RightWeapon": {
+            "x": [
+              [
+                0,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -2
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "Attachment12": {
+            "x": [
+              [
+                0,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ]
+            ]
+          }
+        }
+      },
+      "Common_DoubleShoot_A_L": {
+        "duration": 2,
+        "curves": {
+          "Head": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Eye": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Pelvis": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Body": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "LeftArm": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -2
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "RightArm": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "LeftShoulder": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -2
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "RightShoulder": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "LeftWeapon": {
+            "x": [
+              [
+                0,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -2
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "RightWeapon": {
+            "x": [
+              [
+                0,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "Attachment12": {
+            "x": [
+              [
+                0,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -2
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_Panzerfaust_Double.gw",
+    "damageComponents": {
+      "shell": 3500
+    }
+  },
+  "sharedTextureVariant": true,
+  "libraryVariant": {
+    "base": "ZN_Panzerfaust",
+    "nativeLevelOne": "ZN_Panzerfaust_Double__lv1",
+    "animation": "双持动画"
+  }
+}

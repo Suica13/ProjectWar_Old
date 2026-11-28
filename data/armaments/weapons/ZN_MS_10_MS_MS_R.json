@@ -1,6 +1,6 @@
 {
   "id": "ZN_MS_10_MS_MS_R",
-  "name": "导弹发射器",
+  "name": "导弹发射器_[Common_StandShoot_A动画] Lv1",
   "sourceUnit": "MS_10",
   "mountType": "handheld",
   "weapon": {
@@ -13,9 +13,9 @@
     "sourceName": "ZN_MS_10_MS_MS_R",
     "slot": "primary",
     "clip": "Common_StandShoot_A",
-    "damagePerShot": 1500,
+    "damagePerShot": 800,
     "damageComponents": {
-      "shell": 1500
+      "shell": 800
     },
     "hitsPerShot": 1,
     "attack": {
@@ -234,7 +234,7 @@
       "rightArm"
     ],
     "tuning": {
-      "magazine": 3,
+      "magazine": 8,
       "reload": 2,
       "interval": 1,
       "windup": 0,
@@ -243,8 +243,42 @@
       "switchTime": 0.5
     },
     "volley": {
-      "count": 3,
-      "interval": 0.12
+      "count": 8,
+      "interval": 0.15000000000000002,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        },
+        {
+          "time": 0.15000000000000002,
+          "barrel": 1
+        },
+        {
+          "time": 0.15000000000000002,
+          "barrel": 0
+        },
+        {
+          "time": 0.30000000000000004,
+          "barrel": 1
+        },
+        {
+          "time": 0.30000000000000004,
+          "barrel": 0
+        },
+        {
+          "time": 0.45000000000000007,
+          "barrel": 1
+        },
+        {
+          "time": 0.45000000000000007,
+          "barrel": 0
+        },
+        {
+          "time": 0.6000000000000001,
+          "barrel": 1
+        }
+      ]
     },
     "energyMode": "magazine",
     "energyCost": 0,
@@ -259,6 +293,46 @@
         "paired_weapon"
       ],
       "mergedInto": "ZN_MS_10_MS_MS"
+    },
+    "template": "missile_handheld",
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0.15000000000000002,
+        "barrel": 1
+      },
+      {
+        "time": 0.15000000000000002,
+        "barrel": 0
+      },
+      {
+        "time": 0.30000000000000004,
+        "barrel": 1
+      },
+      {
+        "time": 0.30000000000000004,
+        "barrel": 0
+      },
+      {
+        "time": 0.45000000000000007,
+        "barrel": 1
+      },
+      {
+        "time": 0.45000000000000007,
+        "barrel": 0
+      },
+      {
+        "time": 0.6000000000000001,
+        "barrel": 1
+      }
+    ],
+    "burst": {
+      "count": 8,
+      "interval": 0.08571428571428573,
+      "cooldown": 1
     }
   },
   "presentation": {
@@ -280,7 +354,8 @@
           "kit": [
             "kit_2"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "ZN_MS_10_MS_MS_R"
         },
         "requiredParts": [
           "rightArm"
@@ -619,6 +694,12 @@
     },
     "textures": {
       "ZN_MS_10_MS.png": "weapons/ZN_MS_10_MS_MS_R/ZN_MS_10_MS.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Shell/ZN_MS_10_MS_MS.gw",
+    "damageComponents": {
+      "shell": 800
     }
   }
 }

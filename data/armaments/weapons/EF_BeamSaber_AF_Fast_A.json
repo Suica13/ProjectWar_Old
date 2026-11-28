@@ -1,11 +1,11 @@
 {
   "id": "EF_BeamSaber_AF_Fast_A",
-  "name": "光束军刀",
+  "name": "光束军刀_AFastFFast Lv1",
   "sourceUnit": "RX_80PR",
   "mountType": "handheld",
   "weapon": {
     "id": "EF_BeamSaber_AF_Fast_A",
-    "name": "光束军刀",
+    "name": "光束军刀_AFastFFast Lv1",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -15,7 +15,8 @@
     "clip": "Common_Melee_A_Fast",
     "damagePerShot": 5000,
     "damageComponents": {
-      "melee": 5000
+      "melee": 2500,
+      "meleeBeam": 2500
     },
     "hitsPerShot": 1,
     "attack": {
@@ -73,9 +74,9 @@
     },
     "category": "melee",
     "nativePayload": {
-      "CqbDamage": 3250,
-      "CqbBeamDamage": 3250,
-      "DpDamage": 300,
+      "CqbDamage": 2500,
+      "CqbBeamDamage": 2500,
+      "DpDamage": 750,
       "PartBreakModifier": 1.25,
       "CockpitBreakModifier": 0.75,
       "PilotDamageModifier": 1,
@@ -131,8 +132,8 @@
       ]
     },
     "displayIndex": 1,
-    "level": 2,
-    "levelSource": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_AF_Fast_Lv2.gw",
+    "level": 1,
+    "levelSource": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_AF_Fast.gw",
     "source": {
       "file": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_AF_Fast.gw",
       "barrels": [
@@ -145,13 +146,7 @@
     },
     "localization": {
       "zh": {
-        "name": "光束军刀"
-      },
-      "ja": {
-        "name": "ビーム・サーベル"
-      },
-      "en": {
-        "name": "Beam Saber"
+        "name": "光束军刀_AFastFFast Lv1"
       }
     },
     "requiredParts": [
@@ -172,41 +167,6 @@
       "damagePerShot": 5000,
       "en": 0
     },
-    "combos": [
-      {
-        "playOnFullBodyLayer": 0,
-        "animationDuration": 1.36,
-        "attackSoundVolume": 0.15,
-        "effectStart": 0,
-        "effectPlaybackSpeed": 1,
-        "effectSkipSound": 0,
-        "hitEffectSkipSound": 0,
-        "hitFeedbackStrength": 1,
-        "hitboxStartFrame": 7,
-        "hitboxEndFrame": 23,
-        "comboAcceptStart": 0.5,
-        "comboHoldTime": 0.5,
-        "beamDamage": 0,
-        "shellDamage": 0,
-        "cqbDamage": 5000,
-        "dpDamage": 300,
-        "partBreakMultiplierPercent": 100,
-        "maxTargets": 2,
-        "damageFalloffRate": 1,
-        "additionalMovementStart": 0,
-        "additionalMovementEnd": 0.25,
-        "additionalMovementDirection": 0,
-        "additionalMovementBaseDistance": 2,
-        "additionalMovementMaxDistance": 4,
-        "additionalMovementSpeedFactor": 0.15,
-        "playBoostStartEffect": 0,
-        "hitStart": 0.24,
-        "hitEnd": 0.43999999999999995,
-        "clip": "Common_Melee_A_Fast",
-        "playbackRate": 1.25,
-        "sourceWindup": 0.6
-      }
-    ],
     "tuning": {
       "magazine": 0,
       "reload": 0,
@@ -221,7 +181,16 @@
     "reloadEnergy": 0,
     "infiniteAmmo": true,
     "icon": "ui/weapon-icons/Cqb_1.png",
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "melee_A_Fast_F_Fast",
+    "meleeEffects": [
+      [
+        "Cqb_Fire_1_Pink_R"
+      ],
+      [
+        "Cqb_Fire_1_Pink_L"
+      ]
+    ]
   },
   "presentation": {
     "layers": [
@@ -242,12 +211,8 @@
           "rightArm"
         ],
         "visibleWhen": {
-          "kit": [
-            "kit_0",
-            "kit_2",
-            "kit_1"
-          ],
-          "weaponDisplayIndex": 1
+          "weaponDisplayIndex": 1,
+          "heldWeapon": "EF_BeamSaber_AF_Fast_A"
         }
       }
     ],
@@ -2184,7 +2149,20 @@
       }
     },
     "textures": {
-      "EF_BeamSaber.png": "weapons/EF_BeamSaber_AF_Fast_A/EF_BeamSaber.png"
+      "EF_BeamSaber.png": "weapons/shared-melee/EF_BeamSaber.png"
     }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_AF_Fast.gw",
+    "damageComponents": {
+      "melee": 2500,
+      "meleeBeam": 2500
+    }
+  },
+  "sharedMelee": true,
+  "meleeVariant": {
+    "combo": "AFastFFast",
+    "level": 1,
+    "color": "Pink"
   }
 }

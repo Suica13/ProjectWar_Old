@@ -1,6 +1,6 @@
 {
   "id": "ZN_LongRangeBeamSniperRifle",
-  "name": "光束狙击枪",
+  "name": "光束狙击枪_[Two_Handed_A动画] Lv1",
   "sourceUnit": "MS_05SP",
   "mountType": "handheld",
   "weapon": {
@@ -18,7 +18,7 @@
       "file": "../../sounds/BeamCannon_1.ogg",
       "volume": 0.6
     },
-    "damagePerShot": 1500,
+    "damagePerShot": 10000,
     "hitsPerShot": 1,
     "attack": {
       "steps": [
@@ -60,7 +60,8 @@
       }
     },
     "damageComponents": {
-      "beam": 1500
+      "beam": 6000,
+      "beamAP": 4000
     },
     "partBreakModifier": 1,
     "muzzleEffects": [
@@ -194,7 +195,8 @@
       "overheatRecovery": 10
     },
     "icon": "ui/weapon-icons/BeamRifle_1.png",
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "template": "sniper_single"
   },
   "presentation": {
     "layers": [
@@ -236,7 +238,8 @@
           "kit": [
             "kit_2"
           ],
-          "weaponDisplayIndex": 0
+          "weaponDisplayIndex": 0,
+          "heldWeapon": "ZN_LongRangeBeamSniperRifle"
         },
         "requiredParts": [
           "rightArm"
@@ -592,6 +595,13 @@
     },
     "textures": {
       "ZN_LongRangeBeamSniperRifle.png": "weapons/ZN_LongRangeBeamSniperRifle/ZN_LongRangeBeamSniperRifle.png"
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Beam/ZN_LongRangeBeamSniperRifle.gw",
+    "damageComponents": {
+      "beam": 6000,
+      "beamAP": 4000
     }
   }
 }
