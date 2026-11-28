@@ -1,8 +1,9 @@
+import {ObjectPool,expireParticles,trimParticles} from './object-pool.js';
 ﻿// Two staggered front/rear fans, sampled analytically in world space.
 export function particlePoint(p,t){const drag=(1-Math.exp(-2.6*t))/2.6,wave=Math.sin(t*14)*9*Math.exp(-t*3);return{x:p.x+p.vx*drag+Math.cos(p.direction)*wave,y:p.y+p.vy*drag+Math.sin(p.direction)*wave-Math.max(0,p.vz*t-180*t*t)};}
 export class GroundParticles {
-  constructor(){this.clear();}
-  clear(){this.motion=new Map();this.particles=[];this.dust=[];this.serial=0;}
+  constructor(){this.pool=new ObjectPool(1400);this.clear();}
+  clear(){for(const p of [...(this.particles||[]),...(this.dust||[])])this.pool.release(p);this.motion=new Map();this.particles=[];this.dust=[];this.serial=0;}
   emit(actor,time,landing){
     let seed=++this.serial;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
     const angle=actor.angle||0,count=landing?48:36;
@@ -11,9 +12,9 @@ export class GroundParticles {
       const spread=(arcIndex/(arcCount-1)-.5)*Math.PI*.92+(random()-.5)*.08;
       const side=spread<0?-1:1,lateral=side*13,forward=rear?-8:8;
       const direction=angle+(rear?Math.PI:0)+spread,speed=(landing?210:rear?240:155)+random()*45;
-      this.particles.push({x:actor.x+(actor.entryOffsetX||0)+Math.cos(angle)*forward-Math.sin(angle)*lateral,y:actor.y+(actor.entryOffsetY||0)+Math.sin(angle)*forward+Math.cos(angle)*lateral,vx:Math.cos(direction)*speed,vy:Math.sin(direction)*speed,direction,rear,wave:waveIndex,vz:25+random()*45,t:time+waveIndex*.055,life:.38+random()*.22,width:(.7+random()*.9)*1.2});
+      this.particles.push(Object.assign(this.pool.acquire(),{x:actor.x+(actor.entryOffsetX||0)+Math.cos(angle)*forward-Math.sin(angle)*lateral,y:actor.y+(actor.entryOffsetY||0)+Math.sin(angle)*forward+Math.cos(angle)*lateral,vx:Math.cos(direction)*speed,vy:Math.sin(direction)*speed,direction,rear,wave:waveIndex,vz:25+random()*45,t:time+waveIndex*.055,life:.38+random()*.22,width:(.7+random()*.9)*1.2}));
     }
-    if(this.particles.length>640)this.particles.splice(0,this.particles.length-640);
+    trimParticles(this.particles,640,this.pool);
   }
   emitDust(actor,time){
     let seed=++this.serial;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
@@ -21,15 +22,15 @@ export class GroundParticles {
     const angle=moving?Math.atan2(actor.vy,actor.vx):(actor.angle||0);
     for(const side of [-1,1]){
       const lateral=side*(10+random()*8),back=12+random()*10;
-      this.dust.push({x:actor.x-Math.cos(angle)*back-Math.sin(angle)*lateral,y:actor.y-Math.sin(angle)*back+Math.cos(angle)*lateral,
+      this.dust.push(Object.assign(this.pool.acquire(),{x:actor.x-Math.cos(angle)*back-Math.sin(angle)*lateral,y:actor.y-Math.sin(angle)*back+Math.cos(angle)*lateral,
         vx:-Math.cos(angle)*(12+random()*12)-Math.sin(angle)*side*24,vy:-Math.sin(angle)*(12+random()*12)+Math.cos(angle)*side*24,
-        t:time,angle,life:.55+random()*.2,size:17+random()*8});
+        t:time,angle,life:.55+random()*.2,size:17+random()*8}));
     }
-    if(this.dust.length>750)this.dust.splice(0,this.dust.length-750);
+    trimParticles(this.dust,750,this.pool);
   }
   update(actors,time,enabled=true,visible=()=>true){
-    this.dust=enabled?this.dust.filter(p=>time-p.t<p.life):[];
-    this.particles=enabled?this.particles.filter(p=>time-p.t<p.life):[];
+    expireParticles(this.dust,time,enabled,this.pool);
+    expireParticles(this.particles,time,enabled,this.pool);
     const ids=new Set();
     for(const a of actors){ids.add(a.id);const old=this.motion.get(a.id),airborne=!!a.entryActive||(a.elevation||0)>.01;
       if(enabled&&old&&a.hp>0&&old.alive&&visible(a)){

@@ -11,16 +11,17 @@ function changes(before, after) {
   for (const key of Object.keys(before)) if (!(key in after)) remove.push(key);
   return [set, remove];
 }
-export function stateDelta(before, after) {
+export function stateDelta(before, after, actorCache) {
   const { actors: prior, events: oldEvents, ...oldFields } = before;
   const { actors, events, ...fields } = after;
-  const byId = new Map(prior.map(actor => [actor.id, actor]));
+  let actorChanges=actorCache?.get(prior);
+  if(!actorChanges){const byId=new Map(prior.map(actor=>[actor.id,actor]));actorChanges=actors.map(actor=>[actor.id,...changes(byId.get(actor.id)||{},actor)]);actorCache?.set(prior,actorChanges);}
   return {
     fields: changes(oldFields, fields),
     // World appends immutable events with increasing IDs and expires a prefix.
     ...(events && { firstEvent: events[0]?.id ?? null,
       addedEvents: events.filter(event => event.id > (oldEvents?.at(-1)?.id ?? -1)) }),
-    actors: actors.map(actor => [actor.id, ...changes(byId.get(actor.id) || {}, actor)]),
+    actors: actorChanges,
   };
 }
 function apply(before, set, remove) {
@@ -41,10 +42,10 @@ export function restoreState(before, delta) {
 
 // Live projectiles retain creation order. Straight flight is deterministic
 // between snapshots. The server still decides hits, expiration and guidance.
-export function flightDelta(before, after) {
+export function flightDelta(before, after,actorCache) {
   const { projectiles: prior, ...left } = before;
   const { projectiles: current, ...right } = after;
-  const delta = stateDelta(left, right);
+  const delta = stateDelta(left, right,actorCache);
   const remaining = new Map(prior.map(p => [p.id,p]));
   const born = [], corrected = [];
   const dt = after.time - before.time;
@@ -58,6 +59,8 @@ export function flightDelta(before, after) {
         Math.abs(projected.life-p.life) > .00001) corrected.push(p);
   }
   delta.flight = { born, corrected, removed:[...remaining.keys()] };
+  // Re-entering an interest view can introduce an older projectile before survivors.
+  if(born.length && born[0].id < (prior.at(-1)?.id ?? -Infinity))delta.flight.order=current.map(p=>p.id);
   return delta;
 }
 function advanceFlight(p, dt) {
@@ -70,5 +73,6 @@ export function restoreFlightState(before, delta) {
   const gone = new Set(removed), updates = new Map(corrected.map(p => [p.id,p]));
   next.projectiles = before.projectiles.filter(p => !gone.has(p.id))
     .map(p => updates.get(p.id) || advanceFlight(p,next.time-before.time)).concat(born);
+  if(delta.flight.order){const rank=new Map(delta.flight.order.map((id,i)=>[id,i]));next.projectiles.sort((a,b)=>rank.get(a.id)-rank.get(b.id));}
   return next;
 }

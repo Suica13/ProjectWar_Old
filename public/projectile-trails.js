@@ -1,5 +1,14 @@
 import { unitData } from "./catalog.js";
 import { TUNING } from "./simulation.js";
+// Bake the blur once; per-segment Canvas shadows stall dense projectile scenes.
+const trailSprites=new WeakMap();
+function bakedTrail(image,trail){
+ let variants=trailSprites.get(image);if(!variants){variants=new Map();trailSprites.set(image,variants);}
+ const key=[trail.width,trail.glow,trail.color].join(':');if(variants.has(key))return variants.get(key);
+ const pad=Math.ceil(trail.glow*1.2)+2,canvas=document.createElement('canvas');canvas.width=Math.ceil(trail.width+pad*2);canvas.height=64+pad*2;
+ const ctx=canvas.getContext('2d');ctx.shadowColor=trail.color+'66';ctx.shadowBlur=trail.glow*.4;ctx.drawImage(image,(canvas.width-trail.width)/2,pad,trail.width,64);
+ variants.set(key,canvas);return canvas;
+}
 // World-space history preserves curved missile paths and survives projectile removal.
 export class ProjectileTrails {
   records = new Map();
@@ -75,12 +84,12 @@ export class ProjectileTrails {
         ctx.imageSmoothingEnabled = true;
         if (trail.glow) {
           ctx.globalCompositeOperation = "lighter";
-          ctx.shadowColor = trail.color + "66";
-          ctx.shadowBlur = trail.glow * 0.4;
+
         }
         const width =
           trail.width * (trail.kind === "smoke" ? 1 + 0.25 * fade : 1);
-        ctx.drawImage(image, -width / 2, -length / 2 - 1, width, length + 2);
+        if(trail.glow){const sprite=bakedTrail(image,trail),h=(length+2)*sprite.height/64;ctx.drawImage(sprite,-sprite.width/2,-h/2,sprite.width,h);}
+        else ctx.drawImage(image, -width / 2, -length / 2 - 1, width, length + 2);
         ctx.restore();
       }
     }

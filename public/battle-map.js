@@ -1,6 +1,8 @@
+import {createChunkedMap,drawChunkedMap} from './map-chunks.js';
+import {mapCandidates} from './spatial-grid.js';
 ﻿import { assetUrl } from "./assets.js";
 export function circleHitsMap(map, x, y, radius = 32) {
-  return !!map?.obstacles.some((o) => {
+  return !!mapCandidates(map,x-radius,y-radius,x+radius,y+radius).some((o) => {
     if (o.hp === 0) return false;
     const c = Math.cos(o.angle),
       s = Math.sin(o.angle),
@@ -17,7 +19,7 @@ export function resolveMapCollision(map, actor, radius = 32) {
   if(actor.flying&&(actor.elevation||0)>48)return;
   if (!map) return;
   for (let pass = 0; pass < 3; pass++)
-    for (const o of map.obstacles) {
+    for (const o of mapCandidates(map,actor.x-radius,actor.y-radius,actor.x+radius,actor.y+radius)) {
       if (o.hp === 0) continue;
       const c = Math.cos(o.angle),
         s = Math.sin(o.angle),
@@ -49,7 +51,7 @@ export function mapRayHit(map, x, y, endX, endY) {
 export function mapRayContact(map, x, y, endX, endY) {
   let nearest = Infinity;
   let obstacle = null;
-  for (const o of map?.obstacles || []) {
+  for (const o of mapCandidates(map,Math.min(x,endX),Math.min(y,endY),Math.max(x,endX),Math.max(y,endY))) {
     if (o.hp === 0) continue;
     const c = Math.cos(o.angle),
       s = Math.sin(o.angle),
@@ -127,49 +129,9 @@ export async function loadBattleMap(map) {
       images[file] = image;
     }),
   );
-  const canvas = document.createElement("canvas");
-  canvas.width = map.width;
-  canvas.height = map.height;
-  const ctx = canvas.getContext("2d",{willReadFrequently:true});
-  ctx.imageSmoothingEnabled = false;
-  ctx.fillStyle = "#36383b";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  for (const layer of map.layers)
-    for (let index = 0; index < layer.tiles.length; index++) {
-      const raw = layer.tiles[index] >>> 0,
-        gid = raw & 0x1fffffff;
-      if (!gid) continue;
-      const ts = [...map.tilesets].reverse().find((t) => t.firstgid <= gid),
-        n = gid - ts.firstgid,
-        x = (index % map.columns) * map.tileWidth,
-        y = Math.floor(index / map.columns) * map.tileHeight;
-      ctx.save();
-      ctx.translate(x + map.tileWidth / 2, y + map.tileHeight / 2);
-      if (raw & 0x20000000) ctx.transform(0, 1, 1, 0, 0, 0);
-      ctx.scale(raw & 0x80000000 ? -1 : 1, raw & 0x40000000 ? -1 : 1);
-      ctx.drawImage(
-        images[ts.file],
-        (n % ts.columns) * ts.tileWidth,
-        Math.floor(n / ts.columns) * ts.tileHeight,
-        ts.tileWidth,
-        ts.tileHeight,
-        -map.tileWidth / 2,
-        -map.tileHeight / 2,
-        map.tileWidth,
-        map.tileHeight,
-      );
-      ctx.restore();
-    }
-  const terrain = document.createElement("canvas");
-  terrain.width = canvas.width;
-  terrain.height = canvas.height;
-  terrain.getContext("2d",{willReadFrequently:true}).drawImage(canvas, 0, 0);
-  canvas.terrain = terrain;
-  canvas.spriteImages = images;
-  paintBuildings(ctx, map, images, []);
-  canvas.destroyedKey = "";
-  return canvas;
+  return createChunkedMap(map,images);
 }
+
 function paintBuildings(ctx, map, images, destroyed) {
   for (const sprite of map.sprites) {
     if (destroyed.includes(sprite.buildingId)) continue;
@@ -189,11 +151,11 @@ function paintBuildings(ctx, map, images, destroyed) {
 // Refresh only changed parcels of a cached map (radar or zoomed-out terrain).
 export function scaledMap(source, cache, ratio) {
   if (cache && cache.mapKey === source.destroyedKey) return cache;
-  const partial = cache && cache.mapKey === source.previousMapKey;
+  const partial = !source.chunked && cache && cache.mapKey === source.previousMapKey;
   if (!cache) {
     cache = document.createElement("canvas");
-    cache.width = Math.ceil(source.width * ratio);
-    cache.height = Math.ceil(source.height * ratio);
+    cache.width = Math.ceil(Math.min(source.width,(source.worldWidth||source.width)*ratio));
+    cache.height = Math.ceil(Math.min(source.height,(source.worldHeight||source.height)*ratio));
   }
   const paint = cache.getContext("2d",{willReadFrequently:true});
   if (partial) {
@@ -205,6 +167,7 @@ export function scaledMap(source, cache, ratio) {
   return cache;
 }
 export function drawBattleMap(ctx, map, canvas, buildings = [], bounds) {
+  if(canvas.chunked){drawChunkedMap(ctx,map,canvas,buildings,bounds);drawMapMarkers(ctx,map);return;}
   const destroyed = buildings.filter((b) => b.hp === 0).map((b) => b.id),
     key = destroyed.join(",");
   if (canvas.terrain && canvas.destroyedKey !== key) {
@@ -263,6 +226,9 @@ export function drawBattleMap(ctx, map, canvas, buildings = [], bounds) {
       ctx.drawImage(source,x*sx,y*sy,w*sx,h*sy,x,y,w,h);
     }
   } else ctx.drawImage(canvas, 0, 0);
+  drawMapMarkers(ctx,map);
+}
+function drawMapMarkers(ctx,map){
   ctx.lineWidth = 4;
   ctx.strokeStyle = "#bd585b";
   ctx.strokeRect(2, 2, map.width - 4, map.height - 4);

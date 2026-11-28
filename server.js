@@ -1,3 +1,4 @@
+import {interestSnapshot,validView} from './public/interest.js';
 import { receivePilot } from "./public/pilot-sync.js";
 import { ROOM_CAPACITY, TEAM_CAPACITY } from "./public/room-limits.js";
 import { stateDelta, flightDelta } from "./public/state-stream.js";
@@ -327,7 +328,7 @@ wss.on("connection", (ws, req) => {
         lobby(room);
         world.beginIntro();
         for (const c of room.clients) {
-          c.streamBase = null;
+          c.streamBase = null;c.view=null;
           c.ackedFrame = c.sentFrame;
           c.frameTimes.clear();
           c.feedbackMs = 0;
@@ -339,6 +340,7 @@ wss.on("connection", (ws, req) => {
         const ok = ws.room.world.deploy(ws.id, m.loadout, m.spawnId);
         send(ws, { type: "deployment", ok });
       } else if (m.type === "input" && ws.room?.world) {
+        if(validView(m.view))ws.view=m.view;
         if(m.pilot)receivePilot(ws.room.world,ws.id,m.pilot);
         else ws.room.world.input(ws.id, m);
         const actor = ws.room.world.actors.get(ws.id);
@@ -403,24 +405,27 @@ const timer = setInterval(() => {
             hasSnapshotBudget(ws,now,share) && (!ws.deltaStream || ws.sentFrame - ws.ackedFrame < window);
         });
         if (!peers.length) continue;
-        const full = JSON.stringify(room.world.snapshot());
-        const current = peers.some(ws => ws.deltaStream) ? compactActors(JSON.parse(full)) : null;
-        const keyframe = peers.some(ws => ws.deltaStream && !ws.streamBase) ? JSON.stringify(current) : null;
-        const legacyPatches = new Map(), flightPatches = new Map();
+        const snapshot=room.world.snapshot();
+        const full = peers.some(ws=>!ws.deltaStream)?JSON.stringify(snapshot):null;
+        const shared = peers.some(ws => ws.deltaStream) ? compactActors(structuredClone(snapshot)) : null;
+        const legacyPatches = new Map(), flightPatches = new Map(),actorPatchCache=new WeakMap();
         const world = room.world;
         const deliver = ws => {
           ws.snapshotPending = false;
           if (ws.readyState !== WebSocket.OPEN || ws.bufferedAmount || ws.room !== room || room.world !== world) return;
           if (!ws.deltaStream) { ws.send(full); return; }
+          const current=ws.deltaStream===2?interestSnapshot(shared,ws.view,ws.id):shared;
           const frame = ++ws.sentFrame;
           ws.frameTimes.set(frame,performance.now());
           if (ws.streamBase) {
             const patches = ws.deltaStream === 2 ? flightPatches : legacyPatches;
             const encode = ws.deltaStream === 2 ? flightDelta : stateDelta;
-            if (!patches.has(ws.streamBase)) patches.set(ws.streamBase, JSON.stringify(encode(ws.streamBase, current)));
-            ws.send('{"type":"state_patch","frame":' + frame + ',"delta":' + patches.get(ws.streamBase) + '}');
+            const filtered=current!==shared;
+            if (!filtered && !patches.has(ws.streamBase)) patches.set(ws.streamBase, JSON.stringify(encode(ws.streamBase, current,actorPatchCache)));
+            const patch=filtered?JSON.stringify(encode(ws.streamBase,current,actorPatchCache)):patches.get(ws.streamBase);
+            ws.send('{"type":"state_patch","frame":' + frame + ',"delta":' + patch + '}');
           } else {
-            ws.send('{"type":"state_full","frame":' + frame + ',"state":' + keyframe + '}');
+            ws.send('{"type":"state_full","frame":' + frame + ',"state":' + JSON.stringify(current) + '}');
           }
           ws.streamBase = current;
         };

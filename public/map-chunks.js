@@ -1,0 +1,48 @@
+﻿// Bounded full-resolution terrain cache; the returned canvas is a small overview.
+export function createChunkedMap(map,images,{chunkSize=1024,maxChunks=32,overviewSize=2048}={}){
+ const overview=document.createElement('canvas'),ratio=Math.min(1,overviewSize/Math.max(map.width,map.height));
+ overview.width=Math.ceil(map.width*ratio);overview.height=Math.ceil(map.height*ratio);
+ Object.assign(overview,{chunked:true,worldWidth:map.width,worldHeight:map.height,chunkSize,maxChunks,chunks:new Map(),spriteImages:images,destroyedIds:new Set(),destroyedKey:'',tilesets:[...map.tilesets].reverse()});
+ const ctx=overview.getContext('2d');ctx.scale(overview.width/map.width,overview.height/map.height);paintRegion(ctx,map,overview,{x:0,y:0,w:map.width,h:map.height});
+ return overview;
+}
+function paintRegion(ctx,map,cache,r){
+ ctx.save();ctx.beginPath();ctx.rect(r.x,r.y,r.w,r.h);ctx.clip();ctx.imageSmoothingEnabled=false;ctx.fillStyle='#36383b';ctx.fillRect(r.x,r.y,r.w,r.h);
+ const x0=Math.max(0,Math.floor(r.x/map.tileWidth)),x1=Math.min(map.columns-1,Math.floor((r.x+r.w)/map.tileWidth)),y0=Math.max(0,Math.floor(r.y/map.tileHeight)),y1=Math.min(Math.ceil(map.layers[0].tiles.length/map.columns)-1,Math.floor((r.y+r.h)/map.tileHeight));
+ for(const layer of map.layers)for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+  const raw=layer.tiles[y*map.columns+x]>>>0,gid=raw&0x1fffffff;if(!gid)continue;
+  const ts=cache.tilesets.find(t=>t.firstgid<=gid),n=gid-ts.firstgid;
+  ctx.save();ctx.translate((x+.5)*map.tileWidth,(y+.5)*map.tileHeight);
+  if(raw&0x20000000)ctx.transform(0,1,1,0,0,0);ctx.scale(raw&0x80000000?-1:1,raw&0x40000000?-1:1);
+  ctx.drawImage(cache.spriteImages[ts.file],n%ts.columns*ts.tileWidth,Math.floor(n/ts.columns)*ts.tileHeight,ts.tileWidth,ts.tileHeight,-map.tileWidth/2,-map.tileHeight/2,map.tileWidth,map.tileHeight);ctx.restore();
+ }
+ for(const s of map.sprites){if(cache.destroyedIds.has(s.buildingId)||!overlap(s,r))continue;ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.angle);ctx.drawImage(cache.spriteImages[s.file],-s.width*s.pivotX,-s.height*s.pivotY,s.width,s.height);ctx.restore();}
+ for(const o of map.obstacles){if(!cache.destroyedIds.has(o.id)||!overlap(o,r))continue;ctx.save();ctx.translate(o.x,o.y);ctx.rotate(o.angle);ctx.fillStyle='#181b1cc0';ctx.fillRect(-o.width/2,-o.height/2,o.width,o.height);ctx.fillStyle='#626464';for(let i=0;i<12;i++)ctx.fillRect(Math.sin(i*13)*o.width*.42,Math.cos(i*7)*o.height*.42,12+i%4*5,8+i%3*4);ctx.restore();}
+ ctx.restore();
+}
+function radius(o){return Math.ceil(Math.hypot(o.width*Math.max(o.pivotX??.5,1-(o.pivotX??.5)),o.height*Math.max(o.pivotY??.5,1-(o.pivotY??.5))))+32;}
+function overlap(o,r){const d=radius(o);return o.x+d>=r.x&&o.x-d<=r.x+r.w&&o.y+d>=r.y&&o.y-d<=r.y+r.h;}
+export function drawChunkedMap(ctx,map,cache,buildings,bounds){
+ const destroyed=buildings.filter(b=>b.hp===0).map(b=>b.id),key=destroyed.join(',');
+ if(cache.destroyedKey!==key){
+  const next=new Set(destroyed),changed=new Set([...next,...cache.destroyedIds].filter(id=>next.has(id)!==cache.destroyedIds.has(id))),regions=[];
+  for(const o of [...map.sprites,...map.obstacles])if(changed.has(o.buildingId||o.id)){const d=radius(o);regions.push({x:o.x-d,y:o.y-d,w:d*2,h:d*2});}
+  cache.destroyedIds=next;cache.destroyedKey=key;
+  for(const [id,chunk]of cache.chunks)if(regions.some(r=>r.x<chunk.x+chunk.canvas.width&&r.x+r.w>chunk.x&&r.y<chunk.y+chunk.canvas.height&&r.y+r.h>chunk.y)){chunk.canvas.width=chunk.canvas.height=1;cache.chunks.delete(id);}
+  const overview=cache.getContext('2d');for(const r of regions)paintRegion(overview,map,cache,r);
+ }
+ if(!bounds){ctx.drawImage(cache,0,0,map.width,map.height);return;}
+ const size=cache.chunkSize,x0=Math.max(0,Math.floor(bounds.x/size)),y0=Math.max(0,Math.floor(bounds.y/size)),x1=Math.min(Math.ceil(map.width/size)-1,Math.floor((bounds.x+bounds.width)/size)),y1=Math.min(Math.ceil(map.height/size)-1,Math.floor((bounds.y+bounds.height)/size));
+ // Extreme debug zoom uses the overview instead of thrashing the bounded cache.
+ if((x1-x0+1)*(y1-y0+1)>cache.maxChunks){ctx.drawImage(cache,0,0,map.width,map.height);return;}
+ for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+  const id=x+','+y;let chunk=cache.chunks.get(id);
+  if(chunk){cache.chunks.delete(id);cache.chunks.set(id,chunk);}else{
+   let recycled;
+   if(cache.chunks.size>=cache.maxChunks){const oldest=cache.chunks.keys().next().value,old=cache.chunks.get(oldest);recycled=old.canvas;cache.chunks.delete(oldest);}
+   const canvas=recycled||document.createElement('canvas'),width=Math.min(size,map.width-x*size),height=Math.min(size,map.height-y*size);if(canvas.width!==width)canvas.width=width;if(canvas.height!==height)canvas.height=height;
+   chunk={canvas,x:x*size,y:y*size};const paint=canvas.getContext('2d');paint.setTransform(1,0,0,1,0,0);paint.translate(-chunk.x,-chunk.y);paintRegion(paint,map,cache,{x:chunk.x,y:chunk.y,w:canvas.width,h:canvas.height});cache.chunks.set(id,chunk);
+  }
+  ctx.drawImage(chunk.canvas,chunk.x,chunk.y);
+ }
+}

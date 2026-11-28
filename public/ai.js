@@ -1,3 +1,4 @@
+import {MinHeap} from './spatial-grid.js';
 import { circleHitsMap, mapRayHit } from "./battle-map.js";
 export const AI_UNITS = ["RGM_79", "MS_06F", "RGM_79_G", "MS_09"];
 export function randomBot(data, serial, team = 1, random = Math.random) {
@@ -25,43 +26,27 @@ function route(world, a, goal) {
     cols = Math.ceil(map.width / size),
     rows = Math.ceil(map.height / size);
   let grid = grids.get(map);
-  if (!grid || grid.version !== world.navigationVersion) {
-    grid = { version: world.navigationVersion, blocked: new Set() };
-    for (let y = 0; y < rows; y++)
-      for (let x = 0; x < cols; x++)
-        if (circleHitsMap(map, x * size + 50, y * size + 50, 42))
-          grid.blocked.add(y * cols + x);
-    grids.set(map, grid);
-  }
+  if (!grid || grid.version !== world.navigationVersion) {grid={version:world.navigationVersion,blocked:new Map()};grids.set(map,grid);}
+  const blocked=k=>{if(!grid.blocked.has(k))grid.blocked.set(k,circleHitsMap(map,(k%cols)*size+50,Math.floor(k/cols)*size+50,42));return grid.blocked.get(k);};
+  if(world.aiPathBudget!=null&&world.aiPathBudget--<=0)return null;
   const cell = (p) =>
     Math.max(0, Math.min(rows - 1, Math.floor(p.y / size))) * cols +
     Math.max(0, Math.min(cols - 1, Math.floor(p.x / size)));
   const start = cell(a);
   let end = cell(goal);
-  if (grid.blocked.has(end)) {
-    let best = Infinity;
-    for (let i = 0; i < cols * rows; i++)
-      if (!grid.blocked.has(i)) {
-        const d = Math.hypot(
-          (i % cols) * size + 50 - goal.x,
-          Math.floor(i / cols) * size + 50 - goal.y,
-        );
-        if (d < best) {
-          best = d;
-          end = i;
-        }
-      }
-  }
+  if(blocked(end)){const origin=end;let best=Infinity;for(let dy=-8;dy<=8;dy++)for(let dx=-8;dx<=8;dx++){const x=origin%cols+dx,y=Math.floor(origin/cols)+dy;if(x<0||y<0||x>=cols||y>=rows)continue;const k=y*cols+x,d=dx*dx+dy*dy;if(d<best&&!blocked(k)){best=d;end=k;}}}
   const h = (i) =>
     Math.abs((i % cols) - (end % cols)) +
     Math.abs(Math.floor(i / cols) - Math.floor(end / cols));
-  const open = [start],
+  const open = new MinHeap(),
     cost = new Map([[start, 0]]),
     parent = new Map(),
     closed = new Set();
-  while (open.length) {
-    open.sort((a, b) => cost.get(a) + h(a) - cost.get(b) - h(b));
-    const n = open.shift();
+  open.push(start,h(start));
+  let expanded=0,closest=start;
+  while (open.length && expanded++<4096) {
+    const n = open.pop();
+    if(h(n)<h(closest))closest=n;
     if (n === end) {
       const result = [];
       let v = end;
@@ -90,7 +75,7 @@ function route(world, a, goal) {
         y < 0 ||
         x >= cols ||
         y >= rows ||
-        grid.blocked.has(k) ||
+        blocked(k) ||
         closed.has(k)
       )
         continue;
@@ -98,11 +83,11 @@ function route(world, a, goal) {
       if (next < (cost.get(k) ?? Infinity)) {
         cost.set(k, next);
         parent.set(k, n);
-        open.push(k);
+        open.push(k,next+h(k));
       }
     }
   }
-  return [];
+  const partial=[];for(let n=closest;n!==start;n=parent.get(n))partial.push({x:(n%cols)*size+50,y:Math.floor(n/cols)*size+50});return partial.reverse();
 }
 export function botInput(world, a, model) {
   if (!a.aiStyle) {
@@ -187,10 +172,12 @@ export function botInput(world, a, model) {
     dist >
       (melee || pursuingMelee ? meleeRange * 0.7 : range * style.range * 1.08)
   ) {
-    if (!a.aiPath || world.time >= (a.aiPathAt || 0)) {
-      a.aiPath = route(world, a, goal);
-      a.aiPathAt = world.time + 0.65 + style.strafe * 0.2;
+    if (!clear&&(!a.aiPath || world.time >= (a.aiPathAt || 0))) {
+      const path=route(world,a,goal);
+      if(path){a.aiPath=path;a.aiPathAt=world.time+.65+style.strafe*.2;}
+      else a.aiPathAt=world.time+.05;
     }
+    a.aiPath||=[];
     while (a.aiPath.length && distance(a.aiPath[0]) < 35) a.aiPath.shift();
     const next = clear ? goal : a.aiPath[0];
     if (next) {

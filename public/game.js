@@ -293,6 +293,7 @@ function send() {
   const active = !blocked()&&!tacticalMap?.open;
   const input = {
     type: "input",
+    view:cameraAnchor?{x:cameraAnchor.x+cameraPan.x,y:cameraAnchor.y+cameraPan.y,width:W/cameraZoom,height:H/cameraZoom}:null,
     artillery:artilleryRequest,
     boostSystem:active&&keys.has("KeyH"),
     x: active

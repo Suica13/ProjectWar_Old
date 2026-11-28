@@ -4,7 +4,7 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { setTimeout as sleep } from "node:timers/promises";
 import { WebSocket } from "ws";
-import { restoreState, stateDelta } from "../public/state-stream.js";
+import { restoreState, stateDelta, restoreFlightState } from "../public/state-stream.js";
 
 test("patches reconstruct actor order, removed fields and nested values", () => {
   const old = { actors: [{ id:"a", lock:"b", hp:2 }, { id:"b" }], points:[1] };
@@ -13,7 +13,7 @@ test("patches reconstruct actor order, removed fields and nested values", () => 
   assert.equal(old.actors[0].lock, "b");
 });
 
-test("2v2 slow receiver has bounded backlog and catches up with its saved slot", { timeout:10000 }, async () => {
+for(const stream of [1,2])test(`stream ${stream}: 2v2 slow receiver has bounded backlog and catches up with its saved slot`, { timeout:10000 }, async () => {
   const server = spawn(process.execPath, ["server.js"], {cwd:new URL("..", import.meta.url), env:{...process.env,PORT:"0"}});
   const peers = [];
   const send = (ws, message) => ws.send(JSON.stringify(message));
@@ -25,7 +25,7 @@ test("2v2 slow receiver has bounded backlog and catches up with its saved slot",
     const [log] = await once(server.stdout, "data");
     const port = String(log).match(/:(\d+)/)[1];
     for (let i=0;i<4;i++) {
-      const ws = new WebSocket(`ws://127.0.0.1:${port}/ws?stream=1`);
+      const ws = new WebSocket(`ws://127.0.0.1:${port}/ws?stream=${stream}`);
       peers.push(ws);
       Object.assign(ws,{frames:0,bytes:0,fullBytes:0,paused:i===3});
       ws.on("message", raw => {
@@ -33,7 +33,7 @@ test("2v2 slow receiver has bounded backlog and catches up with its saved slot",
         if (m.type==="room") ws.room=m;
         if (m.type==="welcome") ws.id=m.id;
         if (m.type==="state_full" || m.type==="state_patch") {
-          ws.state=m.state || restoreState(ws.state,m.delta);
+          ws.state=m.state || (stream===2?restoreFlightState:restoreState)(ws.state,m.delta);
           ws.frames++;
           ws.frame=m.frame;
           ws.bytes+=raw.length;
@@ -49,6 +49,8 @@ test("2v2 slow receiver has bounded backlog and catches up with its saved slot",
     const [host,,,slow]=peers;
     await until(()=>host.room.players.filter(p=>p.ready).length>=3);
     send(host,{type:"start"});
+    await until(()=>host.frames>=4);
+    for(const ws of peers)send(ws,{type:"input",view:{x:1800,y:2200,width:3000,height:1800}});
     await until(()=>host.frames>=12);
     assert.equal(slow.frames,3);
     assert.equal(host.state.actors.filter(a=>a.team===0).length,2);

@@ -1,3 +1,4 @@
+import {SpatialGrid} from './spatial-grid.js';
 import {canIntercept} from './weapon-parameters.js';
 import {splashRadii} from './splash.js';
 import {applyWeaponStatus,updateBurn} from './status-effects.js';
@@ -155,6 +156,7 @@ export class World {
     this.aiSeed=Math.floor(Math.random()*4294967296);
     this.match = { remaining: 600, gauge: [5000, 5000], ended: false };
     this.actors = new Map();
+    this.actorGrid=new SpatialGrid(256);this.nearbyActors=[];
     this.projectiles = [];
     this.events = [];
     this.serial = 0;
@@ -824,6 +826,7 @@ export class World {
     }
   }
   step(dt) {
+    this.aiPathBudget=4;
     if (this.match.ended) {
       this.match.endElapsed = (this.match.endElapsed || 0) + dt;
       this.match.returnRemaining = Math.max(
@@ -1523,6 +1526,7 @@ export class World {
           b.y = clamp(b.y + ny * push, 50, this.height - 50);
         }
     for (const a of live) resolveMapCollision(this.map, a, TUNING.radius);
+    this.actorGrid.clear();for(const actor of live)this.actorGrid.insert(actor);
     // Continuous active window; each target can be damaged only once per swing.
     for (const a of live) {
       const data = unitData(this.data, a);
@@ -1670,7 +1674,7 @@ export class World {
         wall = contact.t;
       let hit = null,
         nearest = wall;
-      for (const b of this.actors.values())
+      for (const b of this.actorGrid.query(Math.min(x,p.x)-hitRadius,Math.min(y,p.y)-hitRadius,Math.max(x,p.x)+hitRadius,Math.max(y,p.y)+hitRadius,this.nearbyActors))
         if (!p.groundTarget && !p.mine && this.hittable(b) && this.enemy(owner, b)) {
           const dx = p.x - x,
             dy = p.y - y,
@@ -1798,17 +1802,7 @@ export class World {
         .filter((o) => o.id)
         .map((o) => ({ id: o.id, hp: o.hp })),
       killFeed: this.killFeed,
-      actors: [...this.actors.values()].map(
-        ({
-          input,
-          aiPath,
-          aiPathAt,
-          aiDodgeDecisions,
-          aiObservation,
-          aiObserveAt,
-          ...a
-        }) => a,
-      ),
+      actors: [...this.actors.values()].map(actor=>{const wire={};for(const key of Object.keys(actor))if(key!=='input'&&!/^ai[A-Z]/.test(key))wire[key]=actor[key];return wire;}),
       projectiles: this.projectiles,
       events: this.events,
     };
