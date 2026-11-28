@@ -6,3 +6,5 @@ client.html
 .env
 .env.*
 !.env.example
+
+/client/

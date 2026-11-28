@@ -517,7 +517,7 @@ export function muzzlePosition(data, a, slot, time, scale = 2.6) {
     };
   }
   const offset = { ...m.offset };
-  if (slot === 2 && (a.secondaryBarrel ?? a.ammo[2]) % 2)
+  if (m.alternatingOffsetX && (a.secondaryBarrel ?? a.primaryBarrel ?? a.ammo?.[slot] ?? 0) % 2)
     offset.x += m.alternatingOffsetX || 0;
   const t = transform(data.unit, { bone: m.bone, offset }, a.angle, pose);
   return { x: a.x + t.x * scale, y: a.y + t.y * scale };
@@ -533,6 +533,7 @@ export function weaponDisplayIndex(a,data,time){
  return w?.readyDisplayIndex??w?.displayIndex??(slot===0?1:0);
 }
 export function visible(layer, a, data, time) {
+  if(layer.hidden)return false;
   if(layer.tetherWeapon&&data){
     const slot=data.weapons.findIndex(w=>w.id===layer.tetherWeapon),w=data.weapons[slot],tether=w?.projectile?.tether;
     const shot=a.lastShot?.[slot],age=time-shot;
