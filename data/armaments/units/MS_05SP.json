@@ -3,14 +3,13 @@
   "allowedWeapons": [
     "ZN_HeatHawk_A",
     "ZN_LongRangeBeamSniperRifle",
-    "ZN_105mmMG",
-    "ZN_LongRangeBeamSniperRifle_Sniper_Aim"
+    "ZN_105mmMG"
   ],
   "handheldSlots": {
     "0": "ZN_HeatHawk_A",
     "1": "ZN_LongRangeBeamSniperRifle",
     "3": "ZN_105mmMG",
-    "4": "ZN_LongRangeBeamSniperRifle_Sniper_Aim"
+    "4": "ZN_LongRangeBeamSniperRifle"
   },
   "fixedSlots": {
     "2": "none"

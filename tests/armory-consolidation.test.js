@@ -3,7 +3,7 @@ import {readArmory} from '../tools/build-armaments.mjs';import {equipmentFor} fr
 import {loadoutSpec} from '../public/weapon-loadout.js';import {unitData} from '../public/catalog.js';import {muzzlePosition} from '../public/skeleton.js';
 const armory=readArmory(),data=JSON.parse(fs.readFileSync('public/assets/rgm79.json'));
 test('shared armory contains no machine-specific weapon entries or unresolved aliases',()=>{
- assert.equal(Object.keys(armory.weapons).filter(k=>k.includes('@')).length,0);assert.equal(Object.keys(armory.aliases).length,294);
+ assert.equal(Object.keys(armory.weapons).filter(k=>k.includes('@')).length,0);assert.equal(Object.keys(armory.aliases).length,297);
  for(const key of Object.values(armory.aliases))assert.ok(armory.weapons[key],key);
  for(const[id,c]of Object.entries(armory.units))for(const kit of c.kits)for(const row of equipmentFor(armory,id,kit.id))assert.ok(armory.weapons[row.key],id+'/'+row.key);
 });

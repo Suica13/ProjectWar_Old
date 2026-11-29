@@ -58,7 +58,7 @@ Object.assign(base.images,newImages);await base.actions.editorRefresh?.();base.r
 }
 function showUsers(key){const d=el('dialog',null,'editor-dialog');d.append(el('h2','\u4f7f\u7528\u6b64\u6b66\u5668\u7684\u5355\u4f4d'));for(const u of weaponUsers(draft,key))d.append(el('p',u.name+' / '+u.id));const close=el('button','\u5173\u95ed');close.onclick=()=>d.close();d.append(close);d.onclose=()=>d.remove();document.body.append(d);d.showModal();}
 function addWeapon(base,rows,targetRole=null,targetOrder=null){
- const entries=Object.entries(draft.weapons).filter(([key,e])=>e.mountType!=='empty'&&(!targetRole|| (targetRole==='primary'?!/^Common_Push/.test(e.weapon.id):!!e.weapon.projectile||/^Common_Push/.test(e.weapon.id)))&&!e.weapon.disabled&&!e.weapon.availability?.mergedInto&&!/_Fake$/.test(e.weapon.id)&&(e.mountType!=='fixed'||e.compatibleUnits?.includes(base.profile.unit))&&!rows.some(r=>r.key===key));
+ const entries=Object.entries(draft.weapons).filter(([key,e])=>e.mountType!=='empty'&&(e.weapon.placeholder?e.reservedRole===(targetRole||'primary')&&e.reservedOrder===(targetOrder||Array.from({length:5},(_,i)=>i+1).find(i=>!rows.some(r=>r.role==='primary'&&r.order===i))):true)&&(e.weapon.placeholder||!targetRole|| (targetRole==='primary'?!/^Common_Push/.test(e.weapon.id):!!e.weapon.projectile||/^Common_Push/.test(e.weapon.id)))&&(!e.weapon.disabled||e.weapon.placeholder)&&!e.weapon.availability?.mergedInto&&!/_Fake$/.test(e.weapon.id)&&(e.mountType!=='fixed'||e.compatibleUnits?.includes(base.profile.unit))&&!rows.some(r=>r.key===key));
  openWeaponPicker(entries,(key,e)=>{const role=targetRole||(e.mountType==='fixed'||/^Common_Push/.test(e.weapon.id)?'secondary':'primary'),limit=role==='primary'?5:3,order=targetOrder||Array.from({length:limit},(_,i)=>i+1).find(i=>!rows.some(r=>r.role===role&&r.order===i));if(!order)return;rows.push({key,role,order});base.customize();});
 }
 function chooseWeaponIcon(entry,onchange){
@@ -122,7 +122,7 @@ export function mountUnitEditor(base){
  const users=el('button','\u4f7f\u7528\u5355\u4f4d');users.onclick=()=>showUsers(row.key);const remove=el('button','\u79fb\u9664');remove.onclick=()=>{rows.splice(rows.indexOf(row),1);base.customize();};controls.append(label,role,users,remove);effect.append(controls);
  if(row.role==='primary'&&entry.mountType==='handheld'){
  const index=rows.filter(r=>r.role==='primary').sort((a,b)=>a.order-b.order).indexOf(row),model=unitData(base.data,base.profile.unit);
- const candidates=Object.entries(draft.weapons).filter(([key,e])=>e.mountType==='handheld'&&e.weapon.tuning&&!e.weapon.disabled&&!e.weapon.availability?.mergedInto&&!/_Fake$/.test(e.weapon.id)&&(e.weapon.type==='melee')===(entry.weapon.type==='melee'));
+ const candidates=Object.entries(draft.weapons).filter(([key,e])=>e.mountType==='handheld'&&e.weapon.tuning&&(!e.weapon.disabled||e.weapon.placeholder)&&!e.weapon.availability?.mergedInto&&!/_Fake$/.test(e.weapon.id)&&(e.weapon.placeholder?e.reservedRole===row.role&&e.reservedOrder===row.order:entry.weapon.placeholder||(e.weapon.type==='melee')===(entry.weapon.type==='melee')));
  let allowed=[...new Set([row.key,...(c.mainWeaponSlots?.[index]??candidates.filter(([key])=>model.loadoutLibrary?.[key]).map(([key])=>key))])];
  const persist=()=>{c.mainWeaponSlots??={};c.mainWeaponSlots[index]=[...allowed];for(const key of allowed){if(!c.allowedWeapons.includes(key))c.allowedWeapons.push(key);if(!Object.values(c.handheldSlots).includes(key)&&!Object.values(c.kitMelee).includes(key)){const slot=Math.max(2,...Object.keys({...c.handheldSlots,...c.fixedSlots}).map(Number))+1;c.handheldSlots[slot]=key;}}};
  const renderAllowed=()=>{
@@ -149,7 +149,7 @@ export function mountUnitEditor(base){
 
  const detail=el('details'),summary=el('summary','\u6b66\u5668\u5c5e\u6027');detail.append(summary);detail.className='editor-fields';entry.libraryNumber??=Object.keys(draft.weapons).indexOf(row.key)+1;
  editFields({get libraryNumber(){return entry.libraryNumber;},set libraryNumber(v){entry.libraryNumber=v;}},detail,'');
- if(!renderWeaponParameters(entry,detail))editFields(entry.weapon,detail,'weapon.',(path,value)=>{
+ if(entry.weapon.placeholder)detail.append(el('p','预留空武器：不攻击、不增加 COST。可在下方配置以后允许替换的武器；解锁条件尚未启用。'));else if(!renderWeaponParameters(entry,detail))editFields(entry.weapon,detail,'weapon.',(path,value)=>{
  const w=entry.weapon,key=path.slice(7);if(key==='damagePerShot'){const total=Object.values(w.damageComponents||{}).reduce((s,v)=>s+v,0);for(const k of Object.keys(w.damageComponents||{}))w.damageComponents[k]=total?w.damageComponents[k]/total*value:0;}
  if(key.startsWith('damageComponents.'))w.damagePerShot=Object.values(w.damageComponents).reduce((s,v)=>s+v,0);
  if(key.startsWith('tuning.')||key.startsWith('heat.')||key.startsWith('projectile.')){w.editorOverrides??={};w.editorOverrides[key]=structuredClone(value);}

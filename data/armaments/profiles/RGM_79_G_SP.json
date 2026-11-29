@@ -9549,7 +9549,7 @@
     "0": "EF_BeamSaber_A",
     "1": "EF_LongRangeBeamSniperRifle",
     "3": "EF_100mmMG",
-    "4": "EF_LongRangeBeamSniperRifle_Sniper_Aim"
+    "4": "EF_LongRangeBeamSniperRifle"
   },
   "originalKitMelee": {},
   "originalKitSlots": {

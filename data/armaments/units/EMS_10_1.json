@@ -12,12 +12,12 @@
     "1": "ZN_120mmMG_Lv2_Common_Shoot_A",
     "3": "ZN_270mmBazooka",
     "4": "ZN_135mmAntiShipSniper",
-    "7": "ZN_120mmMG_Lv2_Burst3_Common_Shoot_A"
+    "7": "ZN_120mmMG_Lv2_Burst3_Common_Shoot_A",
+    "6": "ZN_135mmAntiShipSniper"
   },
   "fixedSlots": {
     "2": "none",
-    "5": "ZN_Panzerfaust_Orange",
-    "6": "ZN_135mmAntiShipSniper_Sniper_Aim"
+    "5": "ZN_Panzerfaust_Orange"
   },
   "kitMelee": {},
   "kits": [

@@ -130,9 +130,9 @@ export function formationLoadouts(root, profile) {
   }));
 }
 
-export function mainSlots(data,kit){return data.kitMainSlots?.[kit] || [0,kitSlot(data,kit)];}
+export function mainSlots(data,kit){return (data.kitMainSlots?.[kit] || [0,kitSlot(data,kit)]).filter(s=>!data.weapons[s]?.placeholder);}
 
-export function weaponSlotNumber(data,kit,slot,secondary=false){const slots=secondary?secondarySlots(data,kit):mainSlots(data,kit),index=slots.indexOf(slot),spec=data.equipmentSpec?.defaults||data.weaponLoadouts?.[kit];return spec?.[secondary?'secondaryOrders':'mainOrders']?.[index]??index+1;}
+export function weaponSlotNumber(data,kit,slot,secondary=false){const slots=(secondary?data.kitSecondarySlots?.[kit]:data.kitMainSlots?.[kit])||(secondary?secondarySlots(data,kit):mainSlots(data,kit)),index=slots.indexOf(slot),spec=data.equipmentSpec?.defaults||data.weaponLoadouts?.[kit];return spec?.[secondary?'secondaryOrders':'mainOrders']?.[index]??index+1;}
 
 export function orderedInventory(root,profile){
  const ids=inventoryUnits(profile),sort=profile.unitSort||"stock";
@@ -146,7 +146,7 @@ export function weaponEnergyBlocked(actor,weapon,slot){
   return actor.en<(weapon.energyCost||0);
 }
 
-export function secondarySlots(data,kit){return data.kitSecondarySlots?.[kit]??(data.weapons[2]?.disabled?[]:[2]);}
+export function secondarySlots(data,kit){return (data.kitSecondarySlots?.[kit]??(data.weapons[2]?.disabled?[]:[2])).filter(s=>!data.weapons[s]?.placeholder);}
 
 function transformedData(base,actor){
  if(!actor?.transformed)return base;

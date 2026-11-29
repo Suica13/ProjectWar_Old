@@ -59474,7 +59474,6 @@
               "ZN_HeatHawk_F",
               "ZN_135mmAntiShipSniper",
               "ZN_Panzerfaust_Orange",
-              "ZN_135mmAntiShipSniper_Sniper_Aim",
               "Common_Push_A"
             ]
           }
@@ -71880,21 +71879,19 @@
           "readyDisplayIndex": 0
         },
         {
-          "id": "ZN_135mmAntiShipSniper_Sniper_Aim",
-          "name": "狙击蓄力",
+          "id": "ZN_135mmAntiShipSniper",
+          "name": "狙击步枪",
           "type": "shell",
           "min": 3,
-          "max": 11,
-          "en": 75,
-          "clip": "Common_Shoot_Two_Handed_A_Stand",
-          "slot": "skill",
-          "sourceName": "ZN_135mmAntiShipSniper_Sniper_Aim",
-          "hitEffect": "Explosion_Hit_1",
-          "sound": {
-            "file": "../../sounds/ShellSniper.ogg",
-            "volume": 0.6
+          "max": 8,
+          "en": 10,
+          "sourceName": "ZN_135mmAntiShipSniper",
+          "slot": "primary",
+          "clip": "Common_Shoot_Two_Handed_A",
+          "damagePerShot": 9000,
+          "damageComponents": {
+            "shell": 9000
           },
-          "damagePerShot": 20000,
           "hitsPerShot": 1,
           "attack": {
             "steps": [
@@ -71903,7 +71900,7 @@
                 "delay": 0
               },
               {
-                "animation": "Common_Shoot_Two_Handed_A_Stand",
+                "animation": "Common_Shoot_Two_Handed_A",
                 "delay": 0
               },
               {
@@ -71911,15 +71908,20 @@
                 "muzzleIndex": 0,
                 "partBreakModifier": 1,
                 "requiredParts": [],
-                "delay": 0.25
+                "delay": 0.35
+              },
+              {
+                "delay": 1
               }
             ],
             "startAnimation": null
           },
+          "partBreakModifier": 1,
+          "changeHeldWeapon": true,
           "projectile": {
             "texture": "../../projectiles/RailShell_1.png",
             "scale": 0.85,
-            "speed": 1,
+            "speed": 100,
             "forwardOffset": -2.5,
             "rotation": 0,
             "trail": {
@@ -71932,39 +71934,43 @@
               "glow": 4,
               "opaque": true
             },
+            "alpha": 1,
             "scopedSpreadAngle": 2,
-            "spreadAngle": 15,
-            "alpha": 1
+            "spreadAngle": 15
           },
-          "damageComponents": {
-            "shell": 20000
+          "hitEffect": "Explosion_Hit_2_XS",
+          "sound": {
+            "file": "../../sounds/ShellSniper.ogg",
+            "volume": 0.6
           },
-          "partBreakModifier": 1,
+          "targetModifiers": {
+            "air": 0.75,
+            "water": 0.5,
+            "ground": 1,
+            "space": 1
+          },
           "muzzleEffects": [
             "BZ_Fire_1_S"
           ],
-          "category": "sniper",
           "nativePayload": {
-            "ShellDamage": 20000,
-            "DpDamage": 500,
+            "ShellDamage": 9000,
+            "DpDamage": 300,
             "PartBreakModifier": 1,
             "CockpitBreakModifier": 1,
-            "PilotDamageModifier": 0.75,
+            "PilotDamageModifier": 1,
             "PilotTrueDamage": 0,
             "AntiSizeLargeDamage": 1,
             "AntiSizeSmallDamage": 0.75,
-            "AntiBuilding": 0.25,
+            "AntiBuilding": 0.75,
             "AntiAqua": 0.5,
-            "AntiAir": 1,
+            "AntiAir": 0.75,
             "AntiLand": 1,
             "AntiSpace": 1,
-            "CantDodge": 1,
-            "HeightChangeSpeed": 0,
-            "HeightHitRange": 20,
-            "ProjectileSpeed": 1,
-            "ProjectileSpread": 0,
-            "ProjectileLife": 0,
-            "SubEquipmentIndex": 1
+            "HeightChangeSpeed": 2,
+            "HeightHitRange": 25,
+            "ProjectileSpeed": 100,
+            "ProjectileSpread": 1,
+            "ProjectileLife": 30
           },
           "antiSize": {
             "small": {
@@ -71974,67 +71980,45 @@
               "damage": 1
             }
           },
-          "targetModifiers": {
-            "air": 1,
-            "water": 0.5,
-            "ground": 1,
-            "space": 1
-          },
           "nativeTiming": {
-            "source": "Units/BattleUnits/Weapon/Shell/ZN_135mmAntiShipSniper_Sniper.gw",
-            "barrel": "ZN_135mmAntiShipSniper_Sniper_Aim",
-            "entry": "action_ZN_135mmAntiShipSniper_Sniper_Trigger",
-            "cooldown": 60,
-            "duration": 0.25,
-            "firstShot": 0.25,
-            "lastShot": 0.25,
+            "source": "Units/BattleUnits/Weapon/Shell/ZN_135mmAntiShipSniper.gw",
+            "barrel": "ZN_135mmAntiShipSniper",
+            "entry": "hiddenAction_ZN_135mmAntiShipSniper_Fire",
+            "cooldown": 7.5,
+            "duration": 1.35,
+            "firstShot": 0.35,
+            "lastShot": 0.35,
             "firingEvents": 1,
             "projectiles": 1,
-            "declaredEnergy": 75,
+            "declaredEnergy": 45,
             "energyMode": "perVolley",
             "energyPerEmission": 0,
-            "energy": 75,
+            "energy": 45,
             "actions": [
-              "action_ZN_135mmAntiShipSniper_Sniper_Trigger",
-              "hiddenAction_SetAttackingCantTurnOn",
-              "hiddenAction_SetAttackingCantMoveOn",
+              "hiddenAction_ZN_135mmAntiShipSniper_Fire",
               "hiddenAction_SetAttackingOn",
-              "hiddenAction_SetOnSkillOn",
-              "hiddenAction_ZN_135mmAntiShipSniper_Sniper_SetWeaponIndex",
-              "hiddenAction_ZN_135mmAntiShipSniper_Sniper_B1_Step_1",
-              "hiddenAction_ZN_135mmAntiShipSniper_Sniper_Fire_Step_1"
+              "hiddenAction_SendEnemyTryAttack_Shoot",
+              "hiddenAction_ZN_135mmAntiShipSniper_SetWeaponIndex",
+              "hiddenAction_ZN_135mmAntiShipSniper_B1_Step_1",
+              "hiddenAction_ZN_135mmAntiShipSniper_Fire_Step_1",
+              "hiddenAction_ZN_135mmAntiShipSniper_Fire_Step_2",
+              "hiddenAction_ZN_135mmAntiShipSniper_Fire_Step_Final",
+              "hiddenAction_SetAttackingOff"
             ]
           },
-          "changeHeldWeapon": false,
-          "displayIndex": 0,
+          "category": "sniper",
+          "rangeRole": "short_secondary",
           "level": 1,
-          "levelSource": "Units/BattleUnits/Weapon/Shell/ZN_135mmAntiShipSniper_Sniper.gw",
-          "localization": {
-            "zh": {
-              "name": "狙击蓄力"
-            },
-            "en": {
-              "name": "Charged Sniper Shot"
-            },
-            "ja": {
-              "name": "チャージ狙撃"
-            }
-          },
+          "levelSource": "Units/BattleUnits/Weapon/Shell/ZN_135mmAntiShipSniper.gw",
           "source": {
-            "file": "Units/BattleUnits/Weapon/Shell/ZN_135mmAntiShipSniper_Sniper.gw",
+            "file": "Units/BattleUnits/Weapon/Shell/ZN_135mmAntiShipSniper.gw",
             "barrels": [
               {
-                "id": "ZN_135mmAntiShipSniper_Sniper",
-                "x": 14,
-                "y": 35
-              },
-              {
-                "id": "ZN_135mmAntiShipSniper_Sniper_Aim",
+                "id": "ZN_135mmAntiShipSniper",
                 "x": 14,
                 "y": 35
               }
-            ],
-            "muzzleNote": "Native weapon has no standalone muzzle flash"
+            ]
           },
           "muzzle": {
             "mounts": [
@@ -72047,19 +72031,30 @@
               }
             ]
           },
+          "localization": {
+            "zh": {
+              "name": "头部火神炮"
+            },
+            "ja": {
+              "name": "頭部バルカン"
+            },
+            "en": {
+              "name": "Head Vulcans"
+            }
+          },
           "requiredParts": [
             "rightArm"
           ],
           "legacyBalance": {
             "damageComponents": {
-              "beam": 5000
+              "shell": 150
             },
-            "damagePerShot": 5000,
-            "en": 25
+            "damagePerShot": 150,
+            "en": 0
           },
           "tuning": {
-            "magazine": 0,
-            "reload": 0,
+            "magazine": 5,
+            "reload": 2,
             "interval": 1,
             "windup": 0,
             "speed": 2400,
@@ -72067,32 +72062,20 @@
             "switchTime": 0.1,
             "projectileSpeedMultiplier": 8
           },
-          "energyMode": "heat",
-          "energyCost": 10,
-          "reloadEnergy": 0,
-          "infiniteAmmo": true,
-          "heat": {
-            "perShot": 30,
-            "recovery": 7.5,
-            "overheatRecovery": 10
+          "burst": {
+            "count": 16,
+            "interval": 0.1,
+            "cooldown": 4
           },
-          "icon": "ui/weapon-icons/BeamRifle_1.png",
-          "noCounter": true,
-          "hitScale": 2,
-          "special": {
-            "type": "snipe",
-            "delayOwnTurns": 1,
-            "baseWeapon": "ZN_135mmAntiShipSniper"
-          },
-          "description": "本回合锁定目标，下次己方回合开始时目标仍在射程内则自动射击；命中率×2，伤害为原MOD技能的一半，EN不变。",
-          "sniperDamageBeforeHalving": {
-            "damagePerShot": 20000,
-            "damageComponents": {
-              "shell": 20000
-            }
-          },
-          "disabled": false,
+          "energyMode": "magazine",
+          "pellets": 1,
+          "energyCost": 0,
+          "reloadEnergy": 30,
+          "infiniteAmmo": false,
+          "icon": "ui/weapon-icons/Ciws_1.png",
           "switchAnimation": false,
+          "displayIndex": 0,
+          "balanceStatus": "placeholder",
           "template": "sniper_single",
           "accuracyDefaultsVersion": 1,
           "costIncrement": 0,
@@ -73413,7 +73396,6 @@
         ],
         "kit_2": [
           5,
-          6,
           8
         ]
       },
@@ -74842,7 +74824,7 @@
             "readyDisplayIndex": 0,
             "presentationFamily": "sniper"
           },
-          "slot": 4,
+          "slot": 6,
           "portable": true,
           "layers": [
             "ZN_135mmAntiShipSniper_NotUsing",
@@ -75042,232 +75024,6 @@
             "readyDisplayIndex": 0
           },
           "slot": 5,
-          "portable": false,
-          "layers": []
-        },
-        "ZN_135mmAntiShipSniper_Sniper_Aim": {
-          "weapon": {
-            "id": "ZN_135mmAntiShipSniper_Sniper_Aim",
-            "name": "狙击蓄力",
-            "type": "shell",
-            "min": 3,
-            "max": 11,
-            "en": 75,
-            "clip": "Common_Shoot_Two_Handed_A_Stand",
-            "slot": "skill",
-            "sourceName": "ZN_135mmAntiShipSniper_Sniper_Aim",
-            "hitEffect": "Explosion_Hit_1",
-            "sound": {
-              "file": "../../sounds/ShellSniper.ogg",
-              "volume": 0.6
-            },
-            "damagePerShot": 20000,
-            "hitsPerShot": 1,
-            "attack": {
-              "steps": [
-                {
-                  "weaponDisplayIndex": 0,
-                  "delay": 0
-                },
-                {
-                  "animation": "Common_Shoot_Two_Handed_A_Stand",
-                  "delay": 0
-                },
-                {
-                  "shots": 1,
-                  "muzzleIndex": 0,
-                  "partBreakModifier": 1,
-                  "requiredParts": [],
-                  "delay": 0.25
-                }
-              ],
-              "startAnimation": null
-            },
-            "projectile": {
-              "texture": "../../projectiles/RailShell_1.png",
-              "scale": 0.85,
-              "speed": 1,
-              "forwardOffset": -2.5,
-              "rotation": 0,
-              "trail": {
-                "kind": "tracer",
-                "texture": "projectiles/MG_1.png",
-                "color": "#ffe4a0",
-                "lifetime": 0.065,
-                "alpha": 1,
-                "width": 3,
-                "glow": 4,
-                "opaque": true
-              },
-              "scopedSpreadAngle": 2,
-              "spreadAngle": 15,
-              "alpha": 1
-            },
-            "damageComponents": {
-              "shell": 20000
-            },
-            "partBreakModifier": 1,
-            "muzzleEffects": [
-              "BZ_Fire_1_S"
-            ],
-            "category": "sniper",
-            "nativePayload": {
-              "ShellDamage": 20000,
-              "DpDamage": 500,
-              "PartBreakModifier": 1,
-              "CockpitBreakModifier": 1,
-              "PilotDamageModifier": 0.75,
-              "PilotTrueDamage": 0,
-              "AntiSizeLargeDamage": 1,
-              "AntiSizeSmallDamage": 0.75,
-              "AntiBuilding": 0.25,
-              "AntiAqua": 0.5,
-              "AntiAir": 1,
-              "AntiLand": 1,
-              "AntiSpace": 1,
-              "CantDodge": 1,
-              "HeightChangeSpeed": 0,
-              "HeightHitRange": 20,
-              "ProjectileSpeed": 1,
-              "ProjectileSpread": 0,
-              "ProjectileLife": 0,
-              "SubEquipmentIndex": 1
-            },
-            "antiSize": {
-              "small": {
-                "damage": 0.75
-              },
-              "large": {
-                "damage": 1
-              }
-            },
-            "targetModifiers": {
-              "air": 1,
-              "water": 0.5,
-              "ground": 1,
-              "space": 1
-            },
-            "nativeTiming": {
-              "source": "Units/BattleUnits/Weapon/Shell/ZN_135mmAntiShipSniper_Sniper.gw",
-              "barrel": "ZN_135mmAntiShipSniper_Sniper_Aim",
-              "entry": "action_ZN_135mmAntiShipSniper_Sniper_Trigger",
-              "cooldown": 60,
-              "duration": 0.25,
-              "firstShot": 0.25,
-              "lastShot": 0.25,
-              "firingEvents": 1,
-              "projectiles": 1,
-              "declaredEnergy": 75,
-              "energyMode": "perVolley",
-              "energyPerEmission": 0,
-              "energy": 75,
-              "actions": [
-                "action_ZN_135mmAntiShipSniper_Sniper_Trigger",
-                "hiddenAction_SetAttackingCantTurnOn",
-                "hiddenAction_SetAttackingCantMoveOn",
-                "hiddenAction_SetAttackingOn",
-                "hiddenAction_SetOnSkillOn",
-                "hiddenAction_ZN_135mmAntiShipSniper_Sniper_SetWeaponIndex",
-                "hiddenAction_ZN_135mmAntiShipSniper_Sniper_B1_Step_1",
-                "hiddenAction_ZN_135mmAntiShipSniper_Sniper_Fire_Step_1"
-              ]
-            },
-            "changeHeldWeapon": false,
-            "displayIndex": 0,
-            "level": 1,
-            "levelSource": "Units/BattleUnits/Weapon/Shell/ZN_135mmAntiShipSniper_Sniper.gw",
-            "localization": {
-              "zh": {
-                "name": "狙击蓄力"
-              },
-              "en": {
-                "name": "Charged Sniper Shot"
-              },
-              "ja": {
-                "name": "チャージ狙撃"
-              }
-            },
-            "source": {
-              "file": "Units/BattleUnits/Weapon/Shell/ZN_135mmAntiShipSniper_Sniper.gw",
-              "barrels": [
-                {
-                  "id": "ZN_135mmAntiShipSniper_Sniper",
-                  "x": 14,
-                  "y": 35
-                },
-                {
-                  "id": "ZN_135mmAntiShipSniper_Sniper_Aim",
-                  "x": 14,
-                  "y": 35
-                }
-              ],
-              "muzzleNote": "Native weapon has no standalone muzzle flash"
-            },
-            "muzzle": {
-              "mounts": [
-                {
-                  "layer": "ZN_135mmAntiShipSniper_Attack",
-                  "point": {
-                    "x": 2.222222222222223,
-                    "y": -16.666666666666668
-                  }
-                }
-              ]
-            },
-            "requiredParts": [
-              "rightArm"
-            ],
-            "legacyBalance": {
-              "damageComponents": {
-                "beam": 5000
-              },
-              "damagePerShot": 5000,
-              "en": 25
-            },
-            "tuning": {
-              "magazine": 0,
-              "reload": 0,
-              "interval": 1,
-              "windup": 0,
-              "speed": 2400,
-              "range": 1500,
-              "switchTime": 0.1,
-              "projectileSpeedMultiplier": 8
-            },
-            "energyMode": "heat",
-            "energyCost": 10,
-            "reloadEnergy": 0,
-            "infiniteAmmo": true,
-            "heat": {
-              "perShot": 30,
-              "recovery": 7.5,
-              "overheatRecovery": 10
-            },
-            "icon": "ui/weapon-icons/BeamRifle_1.png",
-            "noCounter": true,
-            "hitScale": 2,
-            "special": {
-              "type": "snipe",
-              "delayOwnTurns": 1,
-              "baseWeapon": "ZN_135mmAntiShipSniper"
-            },
-            "description": "本回合锁定目标，下次己方回合开始时目标仍在射程内则自动射击；命中率×2，伤害为原MOD技能的一半，EN不变。",
-            "sniperDamageBeforeHalving": {
-              "damagePerShot": 20000,
-              "damageComponents": {
-                "shell": 20000
-              }
-            },
-            "disabled": false,
-            "switchAnimation": false,
-            "template": "sniper_single",
-            "accuracyDefaultsVersion": 1,
-            "costIncrement": 0,
-            "continuousFirePose": false,
-            "readyDisplayIndex": 0,
-            "presentationFamily": "sniper"
-          },
-          "slot": 6,
           "portable": false,
           "layers": []
         },
@@ -75822,8 +75578,7 @@
           ],
           "secondaryOrders": [
             1,
-            2,
-            3
+            2
           ],
           "main": [
             "ZN_HeatHawk_F",
@@ -75831,7 +75586,6 @@
           ],
           "secondary": [
             "ZN_Panzerfaust_Orange",
-            "ZN_135mmAntiShipSniper_Sniper_Aim",
             "Common_Push_A"
           ],
           "actions": []
@@ -75955,7 +75709,7 @@
         "ZN_120mmMG@EMS_10_1_Burst3": "ZN_120mmMG_Lv2_Burst3_Common_Shoot_A",
         "ZN_120mmMG@EMS_10_Burst3": "ZN_120mmMG_Lv2_Burst3_Common_Shoot_A",
         "ZN_120mmMG@MS_06F2_Burst3": "ZN_120mmMG_Lv2_Burst3_Common_Shoot_A",
-        "ZN_135mmAntiShipSniper_Sniper_Aim@EMS_10_1__native": "ZN_135mmAntiShipSniper_Sniper_Aim",
+        "ZN_135mmAntiShipSniper_Sniper_Aim@EMS_10_1__native": "ZN_135mmAntiShipSniper",
         "ZN_270mmBazooka@EMS_10": "ZN_270mmBazooka",
         "ZN_270mmBazooka@EMS_10_1": "ZN_270mmBazooka",
         "ZN_270mmBazooka@MS_06F_MineLayer": "ZN_270mmBazooka",
@@ -75965,7 +75719,8 @@
         "ZN_270mmBazooka@MS_06S": "ZN_270mmBazooka",
         "ZN_270mmBazooka@MS_07A": "ZN_270mmBazooka",
         "ZN_270mmBazooka@MS_07H": "ZN_270mmBazooka",
-        "ZN_Panzerfaust_Orange@EMS_10_1": "ZN_Panzerfaust_Orange"
+        "ZN_Panzerfaust_Orange@EMS_10_1": "ZN_Panzerfaust_Orange",
+        "ZN_135mmAntiShipSniper_Sniper_Aim": "ZN_135mmAntiShipSniper"
       }
     },
     "MSM_03": {
@@ -116058,10 +115813,7 @@
                 "special_ZN_LongRangeBeamSniperRifle_Sniper_Aim"
               ],
               "weaponDisplayIndex": 0,
-              "heldWeapon": [
-                "ZN_LongRangeBeamSniperRifle",
-                "ZN_LongRangeBeamSniperRifle_Sniper_Aim"
-              ]
+              "heldWeapon": "ZN_LongRangeBeamSniperRifle"
             },
             "requiredParts": [
               "rightArm"
@@ -116717,7 +116469,7 @@
             "cost": 0,
             "weapons": [
               "ZN_HeatHawk_A",
-              "ZN_LongRangeBeamSniperRifle_Sniper_Aim",
+              "ZN_LongRangeBeamSniperRifle",
               "Common_Push_A"
             ]
           }
@@ -126790,21 +126542,21 @@
           "readyDisplayIndex": 0
         },
         {
-          "id": "ZN_LongRangeBeamSniperRifle_Sniper_Aim",
-          "name": "狙击蓄力",
+          "id": "ZN_LongRangeBeamSniperRifle",
+          "name": "光束狙击枪",
           "type": "beam",
           "min": 3,
-          "max": 11,
-          "en": 100,
-          "clip": "Common_Shoot_Two_Handed_A_Stand",
-          "slot": "skill",
-          "sourceName": "ZN_LongRangeBeamSniperRifle_Sniper_Aim",
-          "hitEffect": "Explosion_Hit_1",
+          "max": 8,
+          "en": 10,
+          "clip": "Common_Shoot_Two_Handed_A",
+          "slot": "primary",
+          "sourceName": "ZN_LongRangeBeamSniperRifle",
+          "hitEffect": "Beam_Hit_2_Yellow",
           "sound": {
             "file": "../../sounds/BeamCannon_1.ogg",
             "volume": 0.6
           },
-          "damagePerShot": 35000,
+          "damagePerShot": 10000,
           "hitsPerShot": 1,
           "attack": {
             "steps": [
@@ -126813,7 +126565,7 @@
                 "delay": 0
               },
               {
-                "animation": "Common_Shoot_Two_Handed_A_Stand",
+                "animation": "Common_Shoot_Two_Handed_A",
                 "delay": 0
               },
               {
@@ -126821,7 +126573,10 @@
                 "muzzleIndex": 0,
                 "partBreakModifier": 1,
                 "requiredParts": [],
-                "delay": 0.25
+                "delay": 0.35
+              },
+              {
+                "delay": 1
               }
             ],
             "startAnimation": null
@@ -126845,8 +126600,8 @@
             "spreadAngle": 15
           },
           "damageComponents": {
-            "beam": 20000,
-            "beamAP": 15000
+            "beam": 6000,
+            "beamAP": 4000
           },
           "partBreakModifier": 1,
           "muzzleEffects": [
@@ -126854,97 +126609,90 @@
           ],
           "category": "sniper",
           "nativePayload": {
-            "BeamDamage": 20000,
-            "BeamAPDamage": 15000,
-            "DpDamage": 750,
+            "BeamDamage": 6000,
+            "BeamAPDamage": 4000,
+            "DpDamage": 300,
             "PartBreakModifier": 1,
             "CockpitBreakModifier": 1,
-            "PilotDamageModifier": 0.75,
+            "PilotDamageModifier": 1,
             "PilotTrueDamage": 0,
-            "AntiSizeLargeDamage": 1.25,
+            "AntiSizeLargeDamage": 1,
             "AntiSizeSmallDamage": 0.75,
-            "AntiBuilding": 0.25,
+            "AntiBuilding": 0.75,
             "AntiAqua": 0.5,
-            "AntiAir": 1,
+            "AntiAir": 0.75,
             "AntiLand": 1,
             "AntiSpace": 1,
-            "CantDodge": 1,
-            "HeightChangeSpeed": 0,
-            "HeightHitRange": 20,
-            "ProjectileSpeed": 1,
-            "ProjectileSpread": 0,
-            "ProjectileLife": 0,
-            "SubEquipmentIndex": 1
+            "HeightChangeSpeed": 2,
+            "HeightHitRange": 25,
+            "ProjectileSpeed": 125,
+            "ProjectileSpread": 1,
+            "ProjectileLife": 30
           },
           "antiSize": {
             "small": {
               "damage": 0.75
             },
             "large": {
-              "damage": 1.25
+              "damage": 1
             }
           },
           "targetModifiers": {
-            "air": 1,
+            "air": 0.75,
             "water": 0.5,
             "ground": 1,
             "space": 1
           },
           "nativeTiming": {
-            "source": "Units/BattleUnits/Weapon/Beam/ZN_LongRangeBeamSniperRifle_Sniper.gw",
-            "barrel": "ZN_LongRangeBeamSniperRifle_Sniper_Aim",
-            "entry": "action_ZN_LongRangeBeamSniperRifle_Sniper_Trigger",
-            "cooldown": 60,
-            "duration": 0.25,
-            "firstShot": 0.25,
-            "lastShot": 0.25,
+            "source": "Units/BattleUnits/Weapon/Beam/ZN_LongRangeBeamSniperRifle.gw",
+            "barrel": "ZN_LongRangeBeamSniperRifle",
+            "entry": "hiddenAction_ZN_LongRangeBeamSniperRifle_Fire",
+            "cooldown": 7.5,
+            "duration": 1.35,
+            "firstShot": 0.35,
+            "lastShot": 0.35,
             "firingEvents": 1,
             "projectiles": 1,
-            "declaredEnergy": 100,
+            "declaredEnergy": 50,
             "energyMode": "perVolley",
             "energyPerEmission": 0,
-            "energy": 100,
+            "energy": 50,
             "actions": [
-              "action_ZN_LongRangeBeamSniperRifle_Sniper_Trigger",
-              "hiddenAction_SetAttackingCantTurnOn",
-              "hiddenAction_SetAttackingCantMoveOn",
+              "hiddenAction_ZN_LongRangeBeamSniperRifle_Fire",
               "hiddenAction_SetAttackingOn",
-              "hiddenAction_SetOnSkillOn",
-              "hiddenAction_ZN_LongRangeBeamSniperRifle_Sniper_SetWeaponIndex",
-              "hiddenAction_ZN_LongRangeBeamSniperRifle_Sniper_B1_Step_1",
-              "hiddenAction_ZN_LongRangeBeamSniperRifle_Sniper_Fire_Step_1"
+              "hiddenAction_SendEnemyTryAttack_Shoot",
+              "hiddenAction_ZN_LongRangeBeamSniperRifle_SetWeaponIndex",
+              "hiddenAction_ZN_LongRangeBeamSniperRifle_B1_Step_1",
+              "hiddenAction_ZN_LongRangeBeamSniperRifle_Fire_Step_1",
+              "hiddenAction_ZN_LongRangeBeamSniperRifle_Fire_Step_2",
+              "hiddenAction_ZN_LongRangeBeamSniperRifle_Fire_Step_Final",
+              "hiddenAction_SetAttackingOff"
             ]
           },
           "changeHeldWeapon": true,
           "displayIndex": 0,
           "level": 1,
-          "levelSource": "Units/BattleUnits/Weapon/Beam/ZN_LongRangeBeamSniperRifle_Sniper.gw",
+          "levelSource": "Units/BattleUnits/Weapon/Beam/ZN_LongRangeBeamSniperRifle.gw",
           "localization": {
             "zh": {
-              "name": "狙击蓄力"
-            },
-            "en": {
-              "name": "Charged Sniper Shot"
+              "name": "光束喷枪"
             },
             "ja": {
-              "name": "チャージ狙撃"
+              "name": "ビーム・スプレーガン"
+            },
+            "en": {
+              "name": "Beam Spray Gun"
             }
           },
           "source": {
-            "file": "Units/BattleUnits/Weapon/Beam/ZN_LongRangeBeamSniperRifle_Sniper.gw",
+            "file": "Units/BattleUnits/Weapon/Beam/ZN_LongRangeBeamSniperRifle.gw",
             "barrels": [
               {
-                "id": "ZN_LongRangeBeamSniperRifle_Sniper",
-                "x": 14,
-                "y": 35
-              },
-              {
-                "id": "ZN_LongRangeBeamSniperRifle_Sniper_Aim",
+                "id": "ZN_LongRangeBeamSniperRifle",
                 "x": 14,
                 "y": 35
               }
-            ],
-            "muzzleNote": "Native weapon has no standalone muzzle flash"
+            ]
           },
           "muzzle": {
             "mounts": [
@@ -126974,45 +126722,26 @@
             "windup": 0,
             "speed": 2400,
             "range": 1500,
-            "switchTime": 0.1,
+            "switchTime": 0.5,
             "projectileSpeedMultiplier": 8
           },
           "energyMode": "heat",
-          "energyCost": 100,
+          "energyCost": 10,
           "reloadEnergy": 0,
           "infiniteAmmo": true,
           "heat": {
-            "perShot": 50,
+            "perShot": 30,
             "recovery": 7.5,
-            "overheatRecovery": 10,
-            "fullCharge": 90
+            "overheatRecovery": 10
           },
           "icon": "ui/weapon-icons/BeamRifle_1.png",
-          "noCounter": true,
-          "hitScale": 2,
-          "special": {
-            "type": "snipe",
-            "delayOwnTurns": 1,
-            "baseWeapon": "ZN_LongRangeBeamSniperRifle"
-          },
-          "description": "本回合锁定目标，下次己方回合开始时目标仍在射程内则自动射击；命中率×2，伤害为原MOD技能的一半，EN不变。",
-          "sniperDamageBeforeHalving": {
-            "damagePerShot": 35000,
-            "damageComponents": {
-              "beam": 20000,
-              "beamAP": 15000
-            }
-          },
-          "disabled": false,
-          "chargeSeconds": 2,
-          "fireMode": "charge",
-          "template": "sniper_charge",
+          "balanceStatus": "placeholder",
+          "template": "sniper_single",
+          "accuracyDefaultsVersion": 1,
+          "costIncrement": 0,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
-          "presentationFamily": "beam",
-          "balanceTemplate": "charge-preserved",
-          "accuracyDefaultsVersion": 1,
-          "costIncrement": 0
+          "presentationFamily": "beam"
         },
         {
           "id": "Common_Push_A",
@@ -127331,7 +127060,7 @@
       ],
       "kitSlots": {
         "kit_2": 1,
-        "special_ZN_LongRangeBeamSniperRifle_Sniper_Aim": 4
+        "special_ZN_LongRangeBeamSniperRifle_Sniper_Aim": 1
       },
       "kitMainSlots": {
         "kit_2": [
@@ -127341,7 +127070,7 @@
         ],
         "special_ZN_LongRangeBeamSniperRifle_Sniper_Aim": [
           0,
-          4
+          1
         ]
       },
       "kitMelee": {
@@ -128522,7 +128251,7 @@
             "readyDisplayIndex": 0,
             "presentationFamily": "beam"
           },
-          "slot": 1,
+          "slot": 4,
           "portable": true,
           "layers": [
             "ZN_LongRangeBeamSniperRifle_NotUsing",
@@ -128841,239 +128570,6 @@
             "ZN_105mmMG"
           ]
         },
-        "ZN_LongRangeBeamSniperRifle_Sniper_Aim": {
-          "weapon": {
-            "id": "ZN_LongRangeBeamSniperRifle_Sniper_Aim",
-            "name": "狙击蓄力",
-            "type": "beam",
-            "min": 3,
-            "max": 11,
-            "en": 100,
-            "clip": "Common_Shoot_Two_Handed_A_Stand",
-            "slot": "skill",
-            "sourceName": "ZN_LongRangeBeamSniperRifle_Sniper_Aim",
-            "hitEffect": "Explosion_Hit_1",
-            "sound": {
-              "file": "../../sounds/BeamCannon_1.ogg",
-              "volume": 0.6
-            },
-            "damagePerShot": 35000,
-            "hitsPerShot": 1,
-            "attack": {
-              "steps": [
-                {
-                  "weaponDisplayIndex": 0,
-                  "delay": 0
-                },
-                {
-                  "animation": "Common_Shoot_Two_Handed_A_Stand",
-                  "delay": 0
-                },
-                {
-                  "shots": 1,
-                  "muzzleIndex": 0,
-                  "partBreakModifier": 1,
-                  "requiredParts": [],
-                  "delay": 0.25
-                }
-              ],
-              "startAnimation": null
-            },
-            "projectile": {
-              "texture": "../../projectiles/Beam_2_Yellow.png",
-              "scale": 1,
-              "speed": 125,
-              "forwardOffset": -7.5,
-              "rotation": 0,
-              "trail": {
-                "kind": "beam",
-                "texture": "effects/trails/Beam_TrailLine_1_Yellow.png",
-                "color": "#ffe16b",
-                "lifetime": 0.16666666666666666,
-                "alpha": 0.35,
-                "width": 11,
-                "glow": 16
-              },
-              "scopedSpreadAngle": 2,
-              "spreadAngle": 15
-            },
-            "damageComponents": {
-              "beam": 20000,
-              "beamAP": 15000
-            },
-            "partBreakModifier": 1,
-            "muzzleEffects": [
-              "Beam_Fire_1_Yellow"
-            ],
-            "category": "sniper",
-            "nativePayload": {
-              "BeamDamage": 20000,
-              "BeamAPDamage": 15000,
-              "DpDamage": 750,
-              "PartBreakModifier": 1,
-              "CockpitBreakModifier": 1,
-              "PilotDamageModifier": 0.75,
-              "PilotTrueDamage": 0,
-              "AntiSizeLargeDamage": 1.25,
-              "AntiSizeSmallDamage": 0.75,
-              "AntiBuilding": 0.25,
-              "AntiAqua": 0.5,
-              "AntiAir": 1,
-              "AntiLand": 1,
-              "AntiSpace": 1,
-              "CantDodge": 1,
-              "HeightChangeSpeed": 0,
-              "HeightHitRange": 20,
-              "ProjectileSpeed": 1,
-              "ProjectileSpread": 0,
-              "ProjectileLife": 0,
-              "SubEquipmentIndex": 1
-            },
-            "antiSize": {
-              "small": {
-                "damage": 0.75
-              },
-              "large": {
-                "damage": 1.25
-              }
-            },
-            "targetModifiers": {
-              "air": 1,
-              "water": 0.5,
-              "ground": 1,
-              "space": 1
-            },
-            "nativeTiming": {
-              "source": "Units/BattleUnits/Weapon/Beam/ZN_LongRangeBeamSniperRifle_Sniper.gw",
-              "barrel": "ZN_LongRangeBeamSniperRifle_Sniper_Aim",
-              "entry": "action_ZN_LongRangeBeamSniperRifle_Sniper_Trigger",
-              "cooldown": 60,
-              "duration": 0.25,
-              "firstShot": 0.25,
-              "lastShot": 0.25,
-              "firingEvents": 1,
-              "projectiles": 1,
-              "declaredEnergy": 100,
-              "energyMode": "perVolley",
-              "energyPerEmission": 0,
-              "energy": 100,
-              "actions": [
-                "action_ZN_LongRangeBeamSniperRifle_Sniper_Trigger",
-                "hiddenAction_SetAttackingCantTurnOn",
-                "hiddenAction_SetAttackingCantMoveOn",
-                "hiddenAction_SetAttackingOn",
-                "hiddenAction_SetOnSkillOn",
-                "hiddenAction_ZN_LongRangeBeamSniperRifle_Sniper_SetWeaponIndex",
-                "hiddenAction_ZN_LongRangeBeamSniperRifle_Sniper_B1_Step_1",
-                "hiddenAction_ZN_LongRangeBeamSniperRifle_Sniper_Fire_Step_1"
-              ]
-            },
-            "changeHeldWeapon": true,
-            "displayIndex": 0,
-            "level": 1,
-            "levelSource": "Units/BattleUnits/Weapon/Beam/ZN_LongRangeBeamSniperRifle_Sniper.gw",
-            "localization": {
-              "zh": {
-                "name": "狙击蓄力"
-              },
-              "en": {
-                "name": "Charged Sniper Shot"
-              },
-              "ja": {
-                "name": "チャージ狙撃"
-              }
-            },
-            "source": {
-              "file": "Units/BattleUnits/Weapon/Beam/ZN_LongRangeBeamSniperRifle_Sniper.gw",
-              "barrels": [
-                {
-                  "id": "ZN_LongRangeBeamSniperRifle_Sniper",
-                  "x": 14,
-                  "y": 35
-                },
-                {
-                  "id": "ZN_LongRangeBeamSniperRifle_Sniper_Aim",
-                  "x": 14,
-                  "y": 35
-                }
-              ],
-              "muzzleNote": "Native weapon has no standalone muzzle flash"
-            },
-            "muzzle": {
-              "mounts": [
-                {
-                  "layer": "ZN_LongRangeBeamSniperRifle",
-                  "point": {
-                    "x": 2.500000000000001,
-                    "y": -18.75
-                  }
-                }
-              ]
-            },
-            "requiredParts": [
-              "rightArm"
-            ],
-            "legacyBalance": {
-              "damageComponents": {
-                "beam": 5000
-              },
-              "damagePerShot": 5000,
-              "en": 25
-            },
-            "tuning": {
-              "magazine": 0,
-              "reload": 0,
-              "interval": 1,
-              "windup": 0,
-              "speed": 2400,
-              "range": 1500,
-              "switchTime": 0.1,
-              "projectileSpeedMultiplier": 8
-            },
-            "energyMode": "heat",
-            "energyCost": 100,
-            "reloadEnergy": 0,
-            "infiniteAmmo": true,
-            "heat": {
-              "perShot": 50,
-              "recovery": 7.5,
-              "overheatRecovery": 10,
-              "fullCharge": 90
-            },
-            "icon": "ui/weapon-icons/BeamRifle_1.png",
-            "noCounter": true,
-            "hitScale": 2,
-            "special": {
-              "type": "snipe",
-              "delayOwnTurns": 1,
-              "baseWeapon": "ZN_LongRangeBeamSniperRifle"
-            },
-            "description": "本回合锁定目标，下次己方回合开始时目标仍在射程内则自动射击；命中率×2，伤害为原MOD技能的一半，EN不变。",
-            "sniperDamageBeforeHalving": {
-              "damagePerShot": 35000,
-              "damageComponents": {
-                "beam": 20000,
-                "beamAP": 15000
-              }
-            },
-            "disabled": false,
-            "chargeSeconds": 2,
-            "fireMode": "charge",
-            "template": "sniper_charge",
-            "continuousFirePose": false,
-            "readyDisplayIndex": 0,
-            "presentationFamily": "beam",
-            "balanceTemplate": "charge-preserved",
-            "accuracyDefaultsVersion": 1,
-            "costIncrement": 0
-          },
-          "slot": 4,
-          "portable": true,
-          "layers": [
-            "ZN_LongRangeBeamSniperRifle_NotUsing",
-            "ZN_LongRangeBeamSniperRifle"
-          ]
-        },
         "Common_Push_A": {
           "weapon": {
             "id": "Common_Push_A",
@@ -129271,7 +128767,7 @@
           ],
           "main": [
             "ZN_HeatHawk_A",
-            "ZN_LongRangeBeamSniperRifle_Sniper_Aim"
+            "ZN_LongRangeBeamSniperRifle"
           ],
           "secondary": [
             "Common_Push_A"
@@ -129393,7 +128889,8 @@
         "none@YMT_05": "none",
         "ZN_105mmMG@MS_05SP": "ZN_105mmMG",
         "ZN_105mmMG@MS_06E": "ZN_105mmMG",
-        "ZN_LongRangeBeamSniperRifle_Sniper_Aim@MS_05SP__native": "ZN_LongRangeBeamSniperRifle_Sniper_Aim"
+        "ZN_LongRangeBeamSniperRifle_Sniper_Aim@MS_05SP__native": "ZN_LongRangeBeamSniperRifle",
+        "ZN_LongRangeBeamSniperRifle_Sniper_Aim": "ZN_LongRangeBeamSniperRifle"
       }
     },
     "MS_06C": {
@@ -628630,10 +628127,7 @@
               ],
               "heldAttacking": false,
               "weaponDisplayIndex": 0,
-              "heldWeapon": [
-                "EF_LongRangeBeamSniperRifle",
-                "EF_LongRangeBeamSniperRifle_Sniper_Aim"
-              ]
+              "heldWeapon": "EF_LongRangeBeamSniperRifle"
             }
           },
           {
@@ -628657,10 +628151,7 @@
               ],
               "heldAttacking": true,
               "weaponDisplayIndex": 0,
-              "heldWeapon": [
-                "EF_LongRangeBeamSniperRifle",
-                "EF_LongRangeBeamSniperRifle_Sniper_Aim"
-              ]
+              "heldWeapon": "EF_LongRangeBeamSniperRifle"
             }
           },
           {
@@ -629319,7 +628810,7 @@
             "cost": 0,
             "weapons": [
               "EF_BeamSaber_A",
-              "EF_LongRangeBeamSniperRifle_Sniper_Aim",
+              "EF_LongRangeBeamSniperRifle",
               "Common_Push_A"
             ]
           }
@@ -639882,21 +639373,21 @@
           "readyDisplayIndex": 0
         },
         {
-          "id": "EF_LongRangeBeamSniperRifle_Sniper_Aim",
-          "name": "狙击蓄力",
+          "id": "EF_LongRangeBeamSniperRifle",
+          "name": "光束狙击枪",
           "type": "beam",
           "min": 3,
-          "max": 11,
-          "en": 100,
-          "clip": "Common_Shoot_Two_Handed_A_Stand",
-          "slot": "skill",
-          "sourceName": "EF_LongRangeBeamSniperRifle_Sniper_Aim",
-          "hitEffect": "Explosion_Hit_1",
+          "max": 8,
+          "en": 10,
+          "clip": "Common_Shoot_Two_Handed_A",
+          "slot": "primary",
+          "sourceName": "EF_LongRangeBeamSniperRifle",
+          "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
             "file": "../../sounds/BeamCannon_1.ogg",
             "volume": 0.6
           },
-          "damagePerShot": 35000,
+          "damagePerShot": 10000,
           "hitsPerShot": 1,
           "attack": {
             "steps": [
@@ -639905,7 +639396,7 @@
                 "delay": 0
               },
               {
-                "animation": "Common_Shoot_Two_Handed_A_Stand",
+                "animation": "Common_Shoot_Two_Handed_A",
                 "delay": 0
               },
               {
@@ -639913,7 +639404,10 @@
                 "muzzleIndex": 0,
                 "partBreakModifier": 1,
                 "requiredParts": [],
-                "delay": 0.25
+                "delay": 0.35
+              },
+              {
+                "delay": 1
               }
             ],
             "startAnimation": null
@@ -639937,8 +639431,8 @@
             "spreadAngle": 15
           },
           "damageComponents": {
-            "beam": 20000,
-            "beamAP": 15000
+            "beam": 6000,
+            "beamAP": 4000
           },
           "partBreakModifier": 1,
           "muzzleEffects": [
@@ -639946,97 +639440,90 @@
           ],
           "category": "sniper",
           "nativePayload": {
-            "BeamDamage": 20000,
-            "BeamAPDamage": 15000,
-            "DpDamage": 750,
+            "BeamDamage": 6000,
+            "BeamAPDamage": 4000,
+            "DpDamage": 300,
             "PartBreakModifier": 1,
             "CockpitBreakModifier": 1,
-            "PilotDamageModifier": 0.75,
+            "PilotDamageModifier": 1,
             "PilotTrueDamage": 0,
-            "AntiSizeLargeDamage": 1.25,
+            "AntiSizeLargeDamage": 1,
             "AntiSizeSmallDamage": 0.75,
-            "AntiBuilding": 0.25,
+            "AntiBuilding": 0.75,
             "AntiAqua": 0.5,
-            "AntiAir": 1,
+            "AntiAir": 0.75,
             "AntiLand": 1,
             "AntiSpace": 1,
-            "CantDodge": 1,
-            "HeightChangeSpeed": 0,
-            "HeightHitRange": 20,
-            "ProjectileSpeed": 1,
-            "ProjectileSpread": 0,
-            "ProjectileLife": 0,
-            "SubEquipmentIndex": 1
+            "HeightChangeSpeed": 2,
+            "HeightHitRange": 25,
+            "ProjectileSpeed": 125,
+            "ProjectileSpread": 1,
+            "ProjectileLife": 30
           },
           "antiSize": {
             "small": {
               "damage": 0.75
             },
             "large": {
-              "damage": 1.25
+              "damage": 1
             }
           },
           "targetModifiers": {
-            "air": 1,
+            "air": 0.75,
             "water": 0.5,
             "ground": 1,
             "space": 1
           },
           "nativeTiming": {
-            "source": "Units/BattleUnits/Weapon/Beam/EF_LongRangeBeamSniperRifle_Sniper.gw",
-            "barrel": "EF_LongRangeBeamSniperRifle_Sniper_Aim",
-            "entry": "action_EF_LongRangeBeamSniperRifle_Sniper_Trigger",
-            "cooldown": 60,
-            "duration": 0.25,
-            "firstShot": 0.25,
-            "lastShot": 0.25,
+            "source": "Units/BattleUnits/Weapon/Beam/EF_LongRangeBeamSniperRifle.gw",
+            "barrel": "EF_LongRangeBeamSniperRifle",
+            "entry": "hiddenAction_EF_LongRangeBeamSniperRifle_Fire",
+            "cooldown": 7.5,
+            "duration": 1.35,
+            "firstShot": 0.35,
+            "lastShot": 0.35,
             "firingEvents": 1,
             "projectiles": 1,
-            "declaredEnergy": 100,
+            "declaredEnergy": 45,
             "energyMode": "perVolley",
             "energyPerEmission": 0,
-            "energy": 100,
+            "energy": 45,
             "actions": [
-              "action_EF_LongRangeBeamSniperRifle_Sniper_Trigger",
-              "hiddenAction_SetAttackingCantTurnOn",
-              "hiddenAction_SetAttackingCantMoveOn",
+              "hiddenAction_EF_LongRangeBeamSniperRifle_Fire",
               "hiddenAction_SetAttackingOn",
-              "hiddenAction_SetOnSkillOn",
-              "hiddenAction_EF_LongRangeBeamSniperRifle_Sniper_SetWeaponIndex",
-              "hiddenAction_EF_LongRangeBeamSniperRifle_Sniper_B1_Step_1",
-              "hiddenAction_EF_LongRangeBeamSniperRifle_Sniper_Fire_Step_1"
+              "hiddenAction_SendEnemyTryAttack_Shoot",
+              "hiddenAction_EF_LongRangeBeamSniperRifle_SetWeaponIndex",
+              "hiddenAction_EF_LongRangeBeamSniperRifle_B1_Step_1",
+              "hiddenAction_EF_LongRangeBeamSniperRifle_Fire_Step_1",
+              "hiddenAction_EF_LongRangeBeamSniperRifle_Fire_Step_2",
+              "hiddenAction_EF_LongRangeBeamSniperRifle_Fire_Step_Final",
+              "hiddenAction_SetAttackingOff"
             ]
           },
           "changeHeldWeapon": true,
           "displayIndex": 0,
           "level": 1,
-          "levelSource": "Units/BattleUnits/Weapon/Beam/EF_LongRangeBeamSniperRifle_Sniper.gw",
+          "levelSource": "Units/BattleUnits/Weapon/Beam/EF_LongRangeBeamSniperRifle.gw",
           "localization": {
             "zh": {
-              "name": "狙击蓄力"
-            },
-            "en": {
-              "name": "Charged Sniper Shot"
+              "name": "光束喷枪"
             },
             "ja": {
-              "name": "チャージ狙撃"
+              "name": "ビーム・スプレーガン"
+            },
+            "en": {
+              "name": "Beam Spray Gun"
             }
           },
           "source": {
-            "file": "Units/BattleUnits/Weapon/Beam/EF_LongRangeBeamSniperRifle_Sniper.gw",
+            "file": "Units/BattleUnits/Weapon/Beam/EF_LongRangeBeamSniperRifle.gw",
             "barrels": [
               {
-                "id": "EF_LongRangeBeamSniperRifle_Sniper",
-                "x": 11,
-                "y": 35
-              },
-              {
-                "id": "EF_LongRangeBeamSniperRifle_Sniper_Aim",
+                "id": "EF_LongRangeBeamSniperRifle",
                 "x": 11,
                 "y": 35
               }
-            ],
-            "muzzleNote": "Native weapon has no standalone muzzle flash"
+            ]
           },
           "muzzle": {
             "mounts": [
@@ -640066,45 +639553,26 @@
             "windup": 0,
             "speed": 2400,
             "range": 1500,
-            "switchTime": 0.1,
+            "switchTime": 0.5,
             "projectileSpeedMultiplier": 8
           },
           "energyMode": "heat",
-          "energyCost": 100,
+          "energyCost": 10,
           "reloadEnergy": 0,
           "infiniteAmmo": true,
           "heat": {
-            "perShot": 50,
+            "perShot": 30,
             "recovery": 7.5,
-            "overheatRecovery": 10,
-            "fullCharge": 90
+            "overheatRecovery": 10
           },
           "icon": "ui/weapon-icons/BeamRifle_1.png",
-          "noCounter": true,
-          "hitScale": 2,
-          "special": {
-            "type": "snipe",
-            "delayOwnTurns": 1,
-            "baseWeapon": "EF_LongRangeBeamSniperRifle"
-          },
-          "description": "本回合锁定目标，下次己方回合开始时目标仍在射程内则自动射击；命中率×2，伤害为原MOD技能的一半，EN不变。",
-          "sniperDamageBeforeHalving": {
-            "damagePerShot": 35000,
-            "damageComponents": {
-              "beam": 20000,
-              "beamAP": 15000
-            }
-          },
-          "disabled": false,
-          "chargeSeconds": 2,
-          "fireMode": "charge",
-          "template": "sniper_charge",
+          "balanceStatus": "placeholder",
+          "template": "sniper_single",
+          "accuracyDefaultsVersion": 1,
+          "costIncrement": 0,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
-          "presentationFamily": "beam",
-          "balanceTemplate": "charge-preserved",
-          "accuracyDefaultsVersion": 1,
-          "costIncrement": 0
+          "presentationFamily": "beam"
         },
         {
           "id": "EF_100mmMG_Burst3",
@@ -640778,7 +640246,7 @@
       ],
       "kitSlots": {
         "kit_2": 1,
-        "special_EF_LongRangeBeamSniperRifle_Sniper_Aim": 4
+        "special_EF_LongRangeBeamSniperRifle_Sniper_Aim": 1
       },
       "kitMainSlots": {
         "kit_2": [
@@ -640788,7 +640256,7 @@
         ],
         "special_EF_LongRangeBeamSniperRifle_Sniper_Aim": [
           0,
-          4
+          1
         ]
       },
       "kitMelee": {
@@ -641956,7 +641424,7 @@
             "readyDisplayIndex": 0,
             "presentationFamily": "beam"
           },
-          "slot": 1,
+          "slot": 4,
           "portable": true,
           "layers": [
             "EF_LongRangeBeamSniperRifle_NotUsing",
@@ -642325,240 +641793,6 @@
           "layers": [
             "EF_100mmMG_NotUsing",
             "EF_100mmMG"
-          ]
-        },
-        "EF_LongRangeBeamSniperRifle_Sniper_Aim": {
-          "weapon": {
-            "id": "EF_LongRangeBeamSniperRifle_Sniper_Aim",
-            "name": "狙击蓄力",
-            "type": "beam",
-            "min": 3,
-            "max": 11,
-            "en": 100,
-            "clip": "Common_Shoot_Two_Handed_A_Stand",
-            "slot": "skill",
-            "sourceName": "EF_LongRangeBeamSniperRifle_Sniper_Aim",
-            "hitEffect": "Explosion_Hit_1",
-            "sound": {
-              "file": "../../sounds/BeamCannon_1.ogg",
-              "volume": 0.6
-            },
-            "damagePerShot": 35000,
-            "hitsPerShot": 1,
-            "attack": {
-              "steps": [
-                {
-                  "weaponDisplayIndex": 0,
-                  "delay": 0
-                },
-                {
-                  "animation": "Common_Shoot_Two_Handed_A_Stand",
-                  "delay": 0
-                },
-                {
-                  "shots": 1,
-                  "muzzleIndex": 0,
-                  "partBreakModifier": 1,
-                  "requiredParts": [],
-                  "delay": 0.25
-                }
-              ],
-              "startAnimation": null
-            },
-            "projectile": {
-              "texture": "../../projectiles/Beam_2.png",
-              "scale": 1,
-              "speed": 125,
-              "forwardOffset": -7.5,
-              "rotation": 0,
-              "trail": {
-                "kind": "beam",
-                "texture": "effects/trails/Beam_TrailLine_1_Pink.png",
-                "color": "#ff78c7",
-                "lifetime": 0.16666666666666666,
-                "alpha": 0.35,
-                "width": 11,
-                "glow": 16
-              },
-              "scopedSpreadAngle": 2,
-              "spreadAngle": 15
-            },
-            "damageComponents": {
-              "beam": 20000,
-              "beamAP": 15000
-            },
-            "partBreakModifier": 1,
-            "muzzleEffects": [
-              "Beam_Fire_1_Pink"
-            ],
-            "category": "sniper",
-            "nativePayload": {
-              "BeamDamage": 20000,
-              "BeamAPDamage": 15000,
-              "DpDamage": 750,
-              "PartBreakModifier": 1,
-              "CockpitBreakModifier": 1,
-              "PilotDamageModifier": 0.75,
-              "PilotTrueDamage": 0,
-              "AntiSizeLargeDamage": 1.25,
-              "AntiSizeSmallDamage": 0.75,
-              "AntiBuilding": 0.25,
-              "AntiAqua": 0.5,
-              "AntiAir": 1,
-              "AntiLand": 1,
-              "AntiSpace": 1,
-              "CantDodge": 1,
-              "HeightChangeSpeed": 0,
-              "HeightHitRange": 20,
-              "ProjectileSpeed": 1,
-              "ProjectileSpread": 0,
-              "ProjectileLife": 0,
-              "SubEquipmentIndex": 1
-            },
-            "antiSize": {
-              "small": {
-                "damage": 0.75
-              },
-              "large": {
-                "damage": 1.25
-              }
-            },
-            "targetModifiers": {
-              "air": 1,
-              "water": 0.5,
-              "ground": 1,
-              "space": 1
-            },
-            "nativeTiming": {
-              "source": "Units/BattleUnits/Weapon/Beam/EF_LongRangeBeamSniperRifle_Sniper.gw",
-              "barrel": "EF_LongRangeBeamSniperRifle_Sniper_Aim",
-              "entry": "action_EF_LongRangeBeamSniperRifle_Sniper_Trigger",
-              "cooldown": 60,
-              "duration": 0.25,
-              "firstShot": 0.25,
-              "lastShot": 0.25,
-              "firingEvents": 1,
-              "projectiles": 1,
-              "declaredEnergy": 100,
-              "energyMode": "perVolley",
-              "energyPerEmission": 0,
-              "energy": 100,
-              "actions": [
-                "action_EF_LongRangeBeamSniperRifle_Sniper_Trigger",
-                "hiddenAction_SetAttackingCantTurnOn",
-                "hiddenAction_SetAttackingCantMoveOn",
-                "hiddenAction_SetAttackingOn",
-                "hiddenAction_SetOnSkillOn",
-                "hiddenAction_EF_LongRangeBeamSniperRifle_Sniper_SetWeaponIndex",
-                "hiddenAction_EF_LongRangeBeamSniperRifle_Sniper_B1_Step_1",
-                "hiddenAction_EF_LongRangeBeamSniperRifle_Sniper_Fire_Step_1"
-              ]
-            },
-            "changeHeldWeapon": true,
-            "displayIndex": 0,
-            "level": 1,
-            "levelSource": "Units/BattleUnits/Weapon/Beam/EF_LongRangeBeamSniperRifle_Sniper.gw",
-            "localization": {
-              "zh": {
-                "name": "狙击蓄力"
-              },
-              "en": {
-                "name": "Charged Sniper Shot"
-              },
-              "ja": {
-                "name": "チャージ狙撃"
-              }
-            },
-            "source": {
-              "file": "Units/BattleUnits/Weapon/Beam/EF_LongRangeBeamSniperRifle_Sniper.gw",
-              "barrels": [
-                {
-                  "id": "EF_LongRangeBeamSniperRifle_Sniper",
-                  "x": 11,
-                  "y": 35
-                },
-                {
-                  "id": "EF_LongRangeBeamSniperRifle_Sniper_Aim",
-                  "x": 11,
-                  "y": 35
-                }
-              ],
-              "muzzleNote": "Native weapon has no standalone muzzle flash"
-            },
-            "muzzle": {
-              "mounts": [
-                {
-                  "layer": "EF_LongRangeBeamSniperRifle_Attack",
-                  "point": {
-                    "x": 2.500000000000001,
-                    "y": -18.75
-                  }
-                }
-              ]
-            },
-            "requiredParts": [
-              "rightArm"
-            ],
-            "legacyBalance": {
-              "damageComponents": {
-                "beam": 5000
-              },
-              "damagePerShot": 5000,
-              "en": 25
-            },
-            "tuning": {
-              "magazine": 0,
-              "reload": 0,
-              "interval": 1,
-              "windup": 0,
-              "speed": 2400,
-              "range": 1500,
-              "switchTime": 0.1,
-              "projectileSpeedMultiplier": 8
-            },
-            "energyMode": "heat",
-            "energyCost": 100,
-            "reloadEnergy": 0,
-            "infiniteAmmo": true,
-            "heat": {
-              "perShot": 50,
-              "recovery": 7.5,
-              "overheatRecovery": 10,
-              "fullCharge": 90
-            },
-            "icon": "ui/weapon-icons/BeamRifle_1.png",
-            "noCounter": true,
-            "hitScale": 2,
-            "special": {
-              "type": "snipe",
-              "delayOwnTurns": 1,
-              "baseWeapon": "EF_LongRangeBeamSniperRifle"
-            },
-            "description": "本回合锁定目标，下次己方回合开始时目标仍在射程内则自动射击；命中率×2，伤害为原MOD技能的一半，EN不变。",
-            "sniperDamageBeforeHalving": {
-              "damagePerShot": 35000,
-              "damageComponents": {
-                "beam": 20000,
-                "beamAP": 15000
-              }
-            },
-            "disabled": false,
-            "chargeSeconds": 2,
-            "fireMode": "charge",
-            "template": "sniper_charge",
-            "continuousFirePose": false,
-            "readyDisplayIndex": 0,
-            "presentationFamily": "beam",
-            "balanceTemplate": "charge-preserved",
-            "accuracyDefaultsVersion": 1,
-            "costIncrement": 0
-          },
-          "slot": 4,
-          "portable": true,
-          "layers": [
-            "EF_LongRangeBeamSniperRifle_NotUsing",
-            "EF_LongRangeBeamSniperRifle_Attack",
-            "EF_LongRangeBeamSniperRifle_Idle"
           ]
         },
         "EF_100mmMG_Burst3": {
@@ -643121,7 +642355,7 @@
           ],
           "main": [
             "EF_BeamSaber_A",
-            "EF_LongRangeBeamSniperRifle_Sniper_Aim"
+            "EF_LongRangeBeamSniperRifle"
           ],
           "secondary": [
             "Common_Push_A"
@@ -643199,7 +642433,7 @@
         "EF_100mmMG@RGM_79_G_SPACE_Burst3": "EF_100mmMG_Burst3",
         "EF_100mmMG@RGM_79_G_SP_Burst3": "EF_100mmMG_Burst3",
         "EF_100mmMG@RGM_79_G_WithBackpack_Burst3": "EF_100mmMG_Burst3",
-        "EF_LongRangeBeamSniperRifle_Sniper_Aim@RGM_79_G_SP__native": "EF_LongRangeBeamSniperRifle_Sniper_Aim",
+        "EF_LongRangeBeamSniperRifle_Sniper_Aim@RGM_79_G_SP__native": "EF_LongRangeBeamSniperRifle",
         "none@EMS_10": "none",
         "none@EMS_10_1": "none",
         "none@MSM_03": "none",
@@ -643249,7 +642483,8 @@
         "none@RX_79_G_WithBackpack": "none",
         "none@RX_80PR": "none",
         "none@RX_80PR_GroundType": "none",
-        "none@YMT_05": "none"
+        "none@YMT_05": "none",
+        "EF_LongRangeBeamSniperRifle_Sniper_Aim": "EF_LongRangeBeamSniperRifle"
       }
     },
     "RGM_79_G_SPACE": {

@@ -4,14 +4,13 @@
     "EF_BeamSaber_A",
     "EF_LongRangeBeamSniperRifle",
     "EF_100mmMG",
-    "EF_LongRangeBeamSniperRifle_Sniper_Aim",
     "EF_100mmMG_Burst3"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_A",
     "1": "EF_LongRangeBeamSniperRifle",
     "3": "EF_100mmMG",
-    "4": "EF_LongRangeBeamSniperRifle_Sniper_Aim",
+    "4": "EF_LongRangeBeamSniperRifle",
     "5": "EF_100mmMG_Burst3"
   },
   "fixedSlots": {

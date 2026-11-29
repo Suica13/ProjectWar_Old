@@ -160,7 +160,7 @@
   "EF_HypeBazooka@RGM_79DO": "EF_HypeBazooka_Lv2",
   "EF_HypeBazooka@RX_78_1": "EF_HypeBazooka_Lv2",
   "EF_HypeBazooka@RX_78_2": "EF_HypeBazooka_Lv2",
-  "EF_LongRangeBeamSniperRifle_Sniper_Aim@RGM_79_G_SP__native": "EF_LongRangeBeamSniperRifle_Sniper_Aim",
+  "EF_LongRangeBeamSniperRifle_Sniper_Aim@RGM_79_G_SP__native": "EF_LongRangeBeamSniperRifle",
   "EF_RX_77_2_BR@RX_77_3": "EF_RX_77_2_BR",
   "EF_RX_77_2_BR@RX_77_3D": "EF_RX_77_2_BR",
   "EF_RX_79_BD_ChestMG@RX_79_BD_2": "EF_RX_79_BD_ChestMG",
@@ -255,7 +255,7 @@
   "ZN_120mmMG_AntiAir@MS_06F2_Burst3": "ZN_120mmMG_AntiAir_Burst3",
   "ZN_120mmMG_AntiAir@MS_06F2_Commander_Burst3": "ZN_120mmMG_AntiAir_Burst3",
   "ZN_120mmMG_AntiAir@MS_06JK_Burst3": "ZN_120mmMG_AntiAir_Burst3",
-  "ZN_135mmAntiShipSniper_Sniper_Aim@EMS_10_1__native": "ZN_135mmAntiShipSniper_Sniper_Aim",
+  "ZN_135mmAntiShipSniper_Sniper_Aim@EMS_10_1__native": "ZN_135mmAntiShipSniper",
   "ZN_270mmBazooka@EMS_10": "ZN_270mmBazooka",
   "ZN_270mmBazooka@EMS_10_1": "ZN_270mmBazooka",
   "ZN_270mmBazooka@MS_06F_MineLayer": "ZN_270mmBazooka",
@@ -274,7 +274,7 @@
   "ZN_380mmBazooka@MS_09R": "ZN_380mmBazooka",
   "ZN_ACT_Zaku_BR@MS_11S": "ZN_ACT_Zaku_BR",
   "ZN_ACT_Zaku_MG@MS_11S": "ZN_ACT_Zaku_MG",
-  "ZN_LongRangeBeamSniperRifle_Sniper_Aim@MS_05SP__native": "ZN_LongRangeBeamSniperRifle_Sniper_Aim",
+  "ZN_LongRangeBeamSniperRifle_Sniper_Aim@MS_05SP__native": "ZN_LongRangeBeamSniperRifle",
   "ZN_MMP80MG@MS_08TX": "ZN_MMP80MG_Common_Shoot_A",
   "ZN_MMP80MG@MS_09D": "ZN_MMP80MG_Common_Shoot_A",
   "ZN_MMP80MG@MS_08TX_Burst3": "ZN_MMP80MG_Burst3_Common_Shoot_A",
@@ -292,5 +292,8 @@
   "ZN_Panzerfaust@MS_06F2_Commander": "ZN_Panzerfaust",
   "ZN_Panzerfaust@MS_09D": "ZN_Panzerfaust_Common_Shoot_A_L",
   "ZN_Panzerfaust_Orange@EMS_10_1": "ZN_Panzerfaust_Orange",
-  "ZN_Shotgun@MS_08TX_Kai": "ZN_Shotgun"
+  "ZN_Shotgun@MS_08TX_Kai": "ZN_Shotgun",
+  "EF_LongRangeBeamSniperRifle_Sniper_Aim": "EF_LongRangeBeamSniperRifle",
+  "ZN_135mmAntiShipSniper_Sniper_Aim": "ZN_135mmAntiShipSniper",
+  "ZN_LongRangeBeamSniperRifle_Sniper_Aim": "ZN_LongRangeBeamSniperRifle"
 }

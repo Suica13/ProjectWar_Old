@@ -1,0 +1,35 @@
+{
+  "id": "Reserved_primary_1",
+  "name": "空武器（预留）",
+  "sourceUnit": "RFF_06",
+  "mountType": "handheld",
+  "compatibleUnits": [],
+  "weapon": {
+    "id": "Reserved_primary_1",
+    "name": "空武器（预留）",
+    "disabled": true,
+    "en": 0,
+    "type": "shell",
+    "damageComponents": {
+      "shell": 0
+    },
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "interval": 1,
+      "windup": 0,
+      "speed": 1,
+      "range": 1
+    },
+    "template": "disabled",
+    "costIncrement": 0,
+    "placeholder": true
+  },
+  "presentation": {
+    "layers": [],
+    "animations": {},
+    "textures": {}
+  },
+  "reservedRole": "primary",
+  "reservedOrder": 1
+}
