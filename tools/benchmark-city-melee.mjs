@@ -8,25 +8,28 @@ const result=await page.evaluate(async()=>{
  const {World}=await import('/public/simulation.js'),{loadImages}=await import('/public/skeleton.js'),{drawEnvironmentActor,drawEnvironmentShadows}=await import('/public/actor-composite.js'),{BattleGL}=await import('/public/battle-gl.js');
  const data=await(await fetch('/assets/rgm79.json')).json();data.roster={RGM_79_G:data.roster.RGM_79_G,MS_06F:data.roster.MS_06F,MS_09:data.roster.MS_09};
 
- const {FOREST_PVP_MAP}=await import('/public/pvp-maps.js'),{loadBattleMap,drawBattleMap}=await import('/public/battle-map.js'),{drawTreeCanopies,aboveTreeCanopy}=await import('/public/map-chunks.js');
- data.battleMap=FOREST_PVP_MAP;const images=await loadImages(data),terrain=await loadBattleMap(data.battleMap);
+ const {NEWCITY_MAP}=await import('/public/newcity-map.js'),{loadBattleMap,drawBattleMap}=await import('/public/battle-map.js'),{drawTreeCanopies,aboveTreeCanopy}=await import('/public/map-chunks.js');
+ data.battleMap=NEWCITY_MAP;const images=await loadImages(data),terrain=await loadBattleMap(data.battleMap);
  let seed=123;Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
- const world=new World(data,false,data.battleMap);world.aiSeed=123;
- const actors=Array.from({length:60},(_,i)=>{const a=world.add('bench'+i,i!==0,8500+i%10*200,5400+Math.floor(i/10)*210,'RGM_79_G');a.team=i%2;return a;});
+ const {CombatEffects,loadEffects,drawProjectile}=await import('/public/effects.js'),{ProjectileTrails}=await import('/public/projectile-trails.js');const fxImages=await loadEffects(data),effects=new CombatEffects(data,fxImages,{play(){},dryFire(){}}),trails=new ProjectileTrails(data,fxImages);
+ const world=new World(data,false,data.battleMap);world.aiSeed=123;world.profileAI={};
+ const actors=Array.from({length:60},(_,i)=>{const a=world.add('bench'+i,i!==0,data.battleMap.width/2+(i%10-5)*110,data.battleMap.height/2+(Math.floor(i/10)-3)*110,'RGM_79_G');a.team=i%2;return a;});
  const c=document.createElement('canvas');c.width=1920;c.height=1080;document.body.append(c);const ctx=new BattleGL(c),rows=[],times=[],sim=[],render=[],frames=[];let last;
  for(let frame=0;frame<480;frame++){
  await new Promise(requestAnimationFrame);const now=performance.now();if(frame>60)frames.push(now-last);last=now;
  const start=performance.now();world.step(1/60);const middle=performance.now();
- ctx.beginFrame();ctx.save();const bx=8200+Math.sin(frame/100)*800,by=5200;ctx.translate(-bx,-by);
- const bounds={x:bx,y:by,width:1920,height:1080};drawBattleMap(ctx,data.battleMap,terrain,world.snapshot().buildings,bounds);
+ ctx.beginFrame();ctx.save();const bx=data.battleMap.width/2-960+Math.sin(frame/100)*400,by=data.battleMap.height/2-540;ctx.translate(-bx,-by);
+ const bounds={x:bx,y:by,width:1920,height:1080};const snapshot=world.snapshot();effects.ingest(snapshot.events,world.time,actors[0],false);drawBattleMap(ctx,data.battleMap,terrain,snapshot.buildings,bounds);effects.drawGround(ctx,actors,world.time);
  const visible=actors.filter(a=>a.x>bx-200&&a.x<bx+2120&&a.y>by-200&&a.y<by+1280);
+ const gpuShadows=drawEnvironmentShadows(ctx,data,images,visible,world.time,2.6,true,actors[0]);
  for(const air of [false,true]){if(air)drawTreeCanopies(ctx,data.battleMap,terrain,bounds);for(const a of visible)if(aboveTreeCanopy(a)===air)drawEnvironmentActor(ctx,data,images,a,world.time,2.6,true,actors[0],false);}
+ trails.draw(ctx,world.projectiles,world.time,0,true);for(const p of world.projectiles)drawProjectile(ctx,data,fxImages,p,0,true);effects.draw(ctx,actors,world.time,actors[0],false,()=>true,true);
  ctx.restore();ctx.endFrame();if(frame>60){sim.push(middle-start);render.push(performance.now()-middle);times.push(performance.now()-start);}
  }
  const stats=v=>{v.sort((a,b)=>a-b);return {mean:+(v.reduce((a,b)=>a+b,0)/v.length).toFixed(2),p95:+v[Math.floor(v.length*.95)].toFixed(2),max:+v.at(-1).toFixed(2)};};
- rows.push({map:'forest',ai:59,frames:480,simulationMs:stats(sim),renderMs:stats(render),cpuMs:stats(times),frameMs:stats(frames)});
+ rows.push({map:'city',ai:59,frames:480,aiProfile:world.profileAI,simulationMs:stats(sim),renderMs:stats(render),cpuMs:stats(times),frameMs:stats(frames)});
  return {userAgent:navigator.userAgent,rows};});
 const {profile}=await session.send('Profiler.stop');const counts=new Map();for(const id of profile.samples||[])counts.set(id,(counts.get(id)||0)+1);result.hotspots=profile.nodes.map(n=>({name:n.callFrame.functionName,url:n.callFrame.url,line:n.callFrame.lineNumber,samples:counts.get(n.id)||0})).sort((a,b)=>b.samples-a.samples).slice(0,15);
-fs.mkdirSync('tmp/performance',{recursive:true});fs.writeFileSync('tmp/performance/forest-'+tag+'.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+fs.mkdirSync('tmp/performance',{recursive:true});fs.writeFileSync('tmp/performance/melee-'+tag+'.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));
 }finally{await browser.close();await new Promise(r=>server.close(r));}
 

@@ -19,12 +19,21 @@ export function circleHitsMap(map, x, y, radius = 32) {
     return Math.hypot(lx - nx, ly - ny) < radius;
   });
 }
+const hqExitStates=new WeakMap();
+function insideHQ(o,x,y,padding=0){const c=Math.cos(o.angle||0),s=Math.sin(o.angle||0),dx=x-o.x,dy=y-o.y;return Math.abs(dx*c+dy*s)<=o.width/2+padding&&Math.abs(-dx*s+dy*c)<=o.height/2+padding;}
+function hqExitState(map,actor,radius){
+ let state=hqExitStates.get(actor);
+ if(!state||state.map!==map||state.deployedAt!==actor.deployedAt){state={map,deployedAt:actor.deployedAt,allowed:new Set(map.obstacles.filter(o=>o.headquarters&&insideHQ(o,actor.x,actor.y)))};hqExitStates.set(actor,state);}
+ for(const o of state.allowed)if(!insideHQ(o,actor.x,actor.y,radius))state.allowed.delete(o);
+ return state.allowed;
+}
 export function resolveMapCollision(map, actor, radius = 32) {
   if(actor.flying&&(actor.elevation||0)>48)return;
   if (!map) return;
+  const exits=hqExitState(map,actor,radius);
   for (let pass = 0; pass < 3; pass++)
     for (const o of mapCandidates(map,actor.x-radius,actor.y-radius,actor.x+radius,actor.y+radius)) {
-      if (o.hp === 0 || o.nonBlocking) continue;
+      if (o.hp === 0 || o.nonBlocking || exits.has(o)) continue;
       const c = Math.cos(o.angle),
         s = Math.sin(o.angle),
         dx = actor.x - o.x,
@@ -56,8 +65,10 @@ export function mapMovementRayHit(map,x,y,endX,endY,radius=0){return mapRayConta
 export function mapRayContact(map, x, y, endX, endY, movement = false, radius = 0, accepts = null) {
   let nearest = Infinity;
   let obstacle = null;
-  for (const o of mapCandidates(map,Math.min(x,endX)-radius,Math.min(y,endY)-radius,Math.max(x,endX)+radius,Math.max(y,endY)+radius)) {
+  for (const o of mapCandidates(map,Math.min(x,endX)-radius,Math.min(y,endY)-radius,Math.max(x,endX)+radius,Math.max(y,endY)+radius,false)) {
     if (o.hp === 0 || (movement&&o.nonBlocking) || (accepts&&!accepts(o)) || (o.movementOnly && !movement)) continue;
+    if(movement&&o.headquarters&&insideHQ(o,x,y,radius)&&
+      (insideHQ(o,x,y)||Math.hypot(endX-o.x,endY-o.y)>Math.hypot(x-o.x,y-o.y)))continue;
     const c = Math.cos(o.angle),
       s = Math.sin(o.angle),
       dx = x - o.x,
@@ -124,6 +135,7 @@ export async function loadBattleMap(map) {
   prepareHeadquarters(map);
   if(map.environment==='space'&&!map.proceduralTheme)return createSpaceTerrain(map);
   if(map.id==='WATER_TEST')return createWaterTerrain(map);
+
   const files = new Set([
       ...map.tilesets.map((t) => t.file),
       ...(map.terrainChunks||[]).map(t=>t.file),
@@ -136,10 +148,7 @@ export async function loadBattleMap(map) {
       image.terrainTexture=!!map.terrainChunks?.some(t=>t.file===file);
       image.src = assetUrl(file);
       await image.decode();
-      if(map.proceduralTheme&&file==='maps/pvp/objects.png'){
-        const low=document.createElement('canvas');low.width=low.height=128;
-        low.getContext('2d').drawImage(image,0,0,128,128);images[file]=low;
-      }else images[file] = image;
+      images[file] = image;
     }),
   );
   return createChunkedMap(map,images);

@@ -1,7 +1,7 @@
-import {isMeleeSlot} from './weapon-state.js';
+﻿import {isMeleeSlot} from './weapon-state.js';
 import {mainSlots} from './catalog.js';
-import {MinHeap} from './spatial-grid.js';
-import { circleHitsMap, mapRayHit, mapMovementRayHit } from "./battle-map.js";
+import {MinHeap,SpatialGrid} from './spatial-grid.js';
+import { circleHitsMap, mapRayHit, mapRayContact, nearestBuildingPoint, mapMovementRayHit } from "./battle-map.js";
 export const AI_UNITS = ["RGM_79", "MS_06F", "RGM_79_G", "MS_09"];
 export function randomBot(data, serial, team = 1, random = Math.random) {
   const candidates=AI_UNITS.filter(id=>id===data.unit.id||data.roster?.[id]);if(!candidates.length)candidates.push(data.unit.id);
@@ -20,8 +20,32 @@ export function randomBot(data, serial, team = 1, random = Math.random) {
     loadout: { unit, kit },
   };
 }
+// One broad phase per simulation tick, shared by all bots. Include the entire
+// future trajectory so fast projectiles and distant artillery impacts remain visible.
+const threats=new WeakMap(),meleeCache=new WeakMap(),headquartersCache=new WeakMap();
+function enemyHeadquarters(world,team){const map=world.map;if(!map)return [];let list=headquartersCache.get(map);if(!list){list=map.obstacles.filter(b=>b.headquarters);headquartersCache.set(map,list);}return list.filter(b=>b.owner!==team&&b.hp>0);}
+function nearbyThreats(world,a){
+ let state=threats.get(world);
+ if(!state){state={grid:new SpatialGrid(512),time:NaN,out:[]};threats.set(world,state);}
+ if(state.time!==world.time||state.source!==world.projectiles||state.count!==world.projectiles.length){state.time=world.time;state.source=world.projectiles;state.count=world.projectiles.length;state.grid.clear();
+  for(const p of world.projectiles){
+   if(p.groundTarget){const model=world.data.roster?.[p.unitId]||world.data,r=(model.weapons[p.slot]?.nativePayload.ProjectileExplosionRange||35)*3+65;const g=p.groundTarget;state.grid.insert(p,g.x-r,g.y-r,g.x+r,g.y+r);}
+   else{const d=p.speed*Math.min(.65,p.life),x=p.x+Math.cos(p.angle)*d,y=p.y+Math.sin(p.angle)*d;state.grid.insert(p,Math.min(p.x,x)-85,Math.min(p.y,y)-85,Math.max(p.x,x)+85,Math.max(p.y,y)+85);}
+  }
+ }
+ const rx=Math.abs(a.vx||0)*.4,ry=Math.abs(a.vy||0)*.4;return state.grid.query(a.x-rx,a.y-ry,a.x+rx,a.y+ry,state.out);
+}
+function cachedMeleeSlots(model,kit){let cache=meleeCache.get(model);if(!cache){cache=new Map();meleeCache.set(model,cache);}if(!cache.has(kit))cache.set(kit,mainSlots(model,kit).filter(slot=>isMeleeSlot(model,slot)));return cache.get(kit);}
+function travelRayClear(world,a,goal){
+ const c=a.aiTravelRay;
+ if(!c||c.goal!==goal||c.version!==world.navigationVersion||world.time>=c.until||Math.abs(a.x-c.x)+Math.abs(a.y-c.y)>48||Math.abs(goal.x-c.gx)+Math.abs(goal.y-c.gy)>48){
+  const clear=mapMovementRayHit(world.map,a.x,a.y,goal.x,goal.y,36)===Infinity;
+  a.aiTravelRay={goal,version:world.navigationVersion,until:world.time+.12,x:a.x,y:a.y,gx:goal.x,gy:goal.y,clear};return clear;
+ }return c.clear;
+}
 const grids = new WeakMap();
-function route(world, a, goal) {
+function route(world,a,goal){if(!world.profileAI)return findRoute(world,a,goal);const t=performance.now();try{return findRoute(world,a,goal);}finally{world.profileAI.pathMs=(world.profileAI.pathMs||0)+performance.now()-t;world.profileAI.paths=(world.profileAI.paths||0)+1;}}
+function findRoute(world, a, goal) {
   const map = world.map;
   if (!map) return [goal];
   const size = 100,
@@ -95,7 +119,8 @@ function route(world, a, goal) {
   }
   const partial=[];for(let n=closest;n!==start;n=parent.get(n))partial.push({x:(n%cols)*size+50,y:Math.floor(n/cols)*size+50});return partial.reverse();
 }
-export function botInput(world, a, model) {
+export function botInput(world,a,model){if(!world.profileAI)return decideBotInput(world,a,model);const t=performance.now();try{return decideBotInput(world,a,model);}finally{world.profileAI.totalMs=(world.profileAI.totalMs||0)+performance.now()-t;world.profileAI.decisions=(world.profileAI.decisions||0)+1;}}
+function decideBotInput(world, a, model) {
   if (!a.aiStyle) {
     let seed = (2166136261 ^ (world.aiSeed||0)) >>> 0;
     for (const ch of a.id)
@@ -125,39 +150,52 @@ export function botInput(world, a, model) {
   const style = a.aiStyle,
     clock = world.time + style.phase;
   const distance = (b) => Math.hypot(b.x - a.x, b.y - a.y);
-  const perceived=b=>b.hp>0&&!b.entryActive&&world.enemy(a,b)&&distance(b)<=(style.sight||1800)&&mapRayHit(world.map,a.x,a.y,b.x,b.y)===Infinity;
+  const aliveEnemy=b=>b&&b.hp>0&&!b.entryActive&&world.enemy(a,b)&&distance(b)<=(style.sight||1800);
+  const perceived=b=>aliveEnemy(b)&&mapRayHit(world.map,a.x,a.y,b.x,b.y)===Infinity;
   let target = world.actors.get(a.aiTarget);
-  if (
-    !target ||
-    !perceived(target) ||
-    !world.enemy(a, target) ||
-    world.time >= (a.aiRetargetAt || 0)
-  ) {
-    target = [...world.actors.values()]
-      .filter(perceived)
-      .sort((b, c) => distance(b) - distance(c))[0];
-    a.aiTarget = target?.id;
-    a.aiRetargetAt = world.time + 1.5 + style.strafe * 0.3;
+  if(!aliveEnemy(target)){target=null;a.aiTarget=null;}
+  // Perception runs at 8鈥?0 Hz; firing, aim, movement and reaction timers still run every tick.
+  if(world.time>=(a.aiPerceptionAt||0)){
+    a.aiPerceptionAt=world.time+.1+(style.phase%1)*.025;
+    if(target&&!perceived(target)){target=null;a.aiTarget=null;}
+    if(!target||world.time>=(a.aiRetargetAt||0)){
+      let nearest=Infinity,chosen=null;
+      const sight=style.sight||1800;
+      const candidates=world.actorGrid?.cells.size?world.actorGrid.query(a.x-sight,a.y-sight,a.x+sight,a.y+sight):world.actors.values();
+      for(const b of candidates){if(!aliveEnemy(b))continue;const d=distance(b);if(d<nearest&&perceived(b)){nearest=d;chosen=b;}}
+      target=chosen;a.aiTarget=target?.id;a.aiRetargetAt=world.time+1.5+style.strafe*.3;
+    }
   }
+  const hq=enemyHeadquarters(world,a.team).reduce((best,b)=>!best||distance(b)<distance(best)?b:best,null);
   let point=world.points.find(p=>p.id===a.aiObjective&&p.owner!==a.team);
   if(!point||world.time>=(a.aiObjectiveAt||0)){
-    point=[...world.points].filter(p=>p.owner!==a.team).sort((b,c)=>{
-      const score=p=>distance(p)*(1+.35*Math.sin(style.phase+(p.x+p.y)*.01));return score(b)-score(c);
-    })[0];a.aiObjective=point?.id;a.aiObjectiveAt=world.time+4+style.strafe;
+    let best=Infinity;point=null;
+    for(const p of world.points){if(p.owner===a.team)continue;
+      const d=distance(p),remaining=hq?Math.hypot(p.x-hq.x,p.y-hq.y):0;
+      if(hq&&d+remaining>distance(hq)*1.35+600)continue;
+      const score=(d+remaining*.25)*(1+.12*Math.sin(style.phase+(p.x+p.y)*.01));
+      if(score<best){point=p;best=score;}
+    }
+    a.aiObjective=point?.id;a.aiObjectiveAt=world.time+4+style.strafe;
   }
-  const goal = target || point || world.points[Math.floor(style.phase)%Math.max(1,world.points.length)];
+  if(!target&&!point&&hq){const edge=nearestBuildingPoint(hq,a.x,a.y);a.aiHQGoal??={headquarters:true,vx:0,vy:0};Object.assign(a.aiHQGoal,edge,{id:hq.id,hp:hq.hp});target=a.aiHQGoal;}
+  const goal = target || point;
+  if((a.lastMeleeEnd||0)>0&&a.aiLastMeleeEnd!==a.lastMeleeEnd){a.aiLastMeleeEnd=a.lastMeleeEnd;a.aiDisengageUntil=world.time+1.6;a.aiMeleeUntil=0;a.aiMeleeReady=Math.max(a.aiMeleeReady||0,world.time+1.8);}
+  const activeMelee=!!a.attack&&!a.attack.skill&&isMeleeSlot(model,a.attack.slot);
+  if(activeMelee&&target)a.aiMeleeOpponent={x:target.x,y:target.y};
+  const disengaging=!activeMelee&&world.time<(a.aiDisengageUntil||0);
   if (!goal) return { slot: a.primarySlot, aim: a.angle };
   const dist = distance(goal),
-    clear = mapRayHit(world.map, a.x, a.y, goal.x, goal.y) === Infinity;
+    clear = !!target && (()=>{const ray=mapRayContact(world.map,a.x,a.y,goal.x,goal.y);return ray.t===Infinity||(target.headquarters&&ray.obstacle?.id===target.id);})();
   const gun = model.weapons[a.primarySlot>0?a.primarySlot:a.secondarySlot??2],
     range = gun.tuning.range;
-  const meleeSlots=mainSlots(model,a.kit).filter(slot=>isMeleeSlot(model,slot));
+  const meleeSlots=cachedMeleeSlots(model,a.kit);
   const meleeSlot=meleeSlots.find(slot=>(a.weaponReady[slot]||0)<=world.time)??meleeSlots[0];
   const meleeRange = (model.weapons[meleeSlot]?.tuning.range||0) * 1.35;
   const pursuingMelee =
-    !!target && (a.en <= 0 || style.personality === "brawler");
+    !!target && !disengaging && (a.en <= 0 || style.personality === "brawler");
   if (
-    target &&
+    target && !disengaging &&
     clear &&
     (dist < meleeRange + 30 || (target.stun && dist < 330)) &&
     world.time >= (a.aiMeleeReady || 0)
@@ -165,7 +203,7 @@ export function botInput(world, a, model) {
     a.aiMeleeUntil = world.time + 1.4;
     a.aiMeleeReady = world.time + 2.8;
   }
-  const melee = meleeSlot!==undefined && (
+  const melee = meleeSlot!==undefined && !disengaging && (
     (pursuingMelee && (a.en <= 0 || dist < meleeRange + 120)) ||
     (!!a.attack && isMeleeSlot(model,a.attack.slot)) ||
     (!!target && clear && world.time < (a.aiMeleeUntil || 0)));
@@ -174,7 +212,7 @@ export function botInput(world, a, model) {
     if(a.aiProgress&&a.aiWasMoving&&Math.hypot(a.x-a.aiProgress.x,a.y-a.aiProgress.y)<12){a.aiPath=null;a.aiPathAt=0;}
     a.aiProgress={x:a.x,y:a.y};a.aiProgressAt=world.time+.8;
   }
-  const travelClear=mapMovementRayHit(world.map,a.x,a.y,goal.x,goal.y,36)===Infinity;
+  const travelClear=travelRayClear(world,a,goal);
   const dx = (goal.x - a.x) / Math.max(1, dist),
     dy = (goal.y - a.y) / Math.max(1, dist);
   let x = 0,
@@ -185,7 +223,7 @@ export function botInput(world, a, model) {
     dist >
       (melee || pursuingMelee ? meleeRange * 0.7 : range * style.range * 1.08)
   ) {
-    if (!travelClear&&(!a.aiPath || world.time >= (a.aiPathAt || 0))) {
+    if (!travelClear&&world.time >= (a.aiPathAt || 0)) {
       const path=route(world,a,goal);
       if(path){a.aiPath=path;a.aiPathAt=world.time+.65+style.strafe*.2;}
       else a.aiPathAt=world.time+.05;
@@ -206,16 +244,17 @@ export function botInput(world, a, model) {
   }
   // Hold the capture area instead of crossing it and abandoning progress.
   if(!target&&goal&&dist<(goal.radius||100)*.45){x=0;y=0;}
+  if(disengaging){const from=a.aiMeleeOpponent||goal,rx=a.x-from.x,ry=a.y-from.y,d=Math.hypot(rx,ry)||1;x=rx/d;y=ry/d;if(Math.abs(x)+Math.abs(y)<.01){x=-Math.cos(a.angle);y=-Math.sin(a.angle);}}
   let dodging = false;
   a.aiDodgeDecisions ||= {};
-  for (const [key, decision] of Object.entries(a.aiDodgeDecisions))
-    if (world.time - decision.at > 5) delete a.aiDodgeDecisions[key];
-  for (const p of world.projectiles) {
+  if(world.time>=(a.aiDodgeCleanupAt||0)){a.aiDodgeCleanupAt=world.time+1;for (const key in a.aiDodgeDecisions)if(world.time-a.aiDodgeDecisions[key].at>5)delete a.aiDodgeDecisions[key];}
+  for (const p of nearbyThreats(world,a)) {
     const owner = world.actors.get(p.owner);
     if (!owner || !world.enemy(a, owner)) continue;
     const ground=p.groundTarget,remaining=p.flightRemaining??p.life;
     const blast=ground?((world.data.roster?.[p.unitId]||world.data).weapons[p.slot].nativePayload.ProjectileExplosionRange||35)*3:0;
     if(ground&&(remaining>1.4||Math.hypot(a.x+(a.vx||0)*Math.min(remaining,.4)-ground.x,a.y+(a.vy||0)*Math.min(remaining,.4)-ground.y)>blast+65))continue;
+    if(!ground){const reach=Math.max(0,p.speed)*Math.min(.65,p.life)+85;if(Math.abs(a.x-p.x)>reach||Math.abs(a.y-p.y)>reach)continue;}
     const vx = Math.cos(p.angle) * p.speed,
       vy = Math.sin(p.angle) * p.speed;
     const rx = a.x - p.x,
@@ -260,7 +299,7 @@ export function botInput(world, a, model) {
   const length = Math.max(1, Math.hypot(x, y));
   x /= length;
   y /= length;
-  if (mapMovementRayHit(world.map,a.x,a.y,a.x+x*90,a.y+y*90,34)!==Infinity) {
+  if ((x||y)&&mapMovementRayHit(world.map,a.x,a.y,a.x+x*90,a.y+y*90,34)!==Infinity) {
     const alternatives = [
       [-y, x],
       [y, -x],
@@ -311,7 +350,7 @@ export function botInput(world, a, model) {
     aimX:target?observed.x:undefined,aimY:target?observed.y:undefined,
     lock:
       gun.category === "missile" &&
-      target &&
+      target && !target.headquarters &&
       dist < range
         ? target.id
         : null,
@@ -320,10 +359,10 @@ export function botInput(world, a, model) {
       clear &&
       dist < (melee || isMeleeSlot(model,slot) ? meleeRange + 25 : range * 0.95) &&
       (gun.fireMode!=="semi" || (!a.input.fire && a.cooldown<=0 && !a.switchUntil && !a.reload && !a.weaponHeatLocked[a.slot])) &&
-      (melee || (gun.chargeSeconds ? (a.chargeElapsed||0)<gun.chargeSeconds : (!gun.lockSeconds || a.missileLockProgress>=1) && clock % style.volley < style.volley * 0.35)),
+      (melee || (gun.chargeSeconds ? (a.chargeElapsed||0)<gun.chargeSeconds : (!gun.lockSeconds || target.headquarters || a.missileLockProgress>=1) && clock % style.volley < style.volley * 0.35)),
     reload: !gun.infiniteAmmo && a.ammo[a.primarySlot] === 0,
     boost:
-      (dodging ||
+      (dodging || disengaging ||
         ((melee || pursuingMelee) && dist > meleeRange) ||
         dist > range * 0.95) &&
       a.heat < (model.unit.boostCapacity ?? 100) * .75 &&

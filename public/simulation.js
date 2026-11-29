@@ -9,7 +9,7 @@ import {deploymentPoints,resolveDeployment} from './deployment-points.js';
 import {shotSpreadDegrees,seededUnit,mortarOffset} from './weapon-accuracy.js';
 import {isMeleeSlot,meleeAction} from './weapon-state.js';
 import {isSniper} from './sniper-scope.js';
-import {SpatialGrid} from './spatial-grid.js';
+import {SpatialGrid,mapCandidates} from './spatial-grid.js';
 import {canIntercept} from './weapon-parameters.js';
 import {splashRadii} from './splash.js';
 import {applyWeaponStatus,updateBurn} from './status-effects.js';
@@ -106,7 +106,7 @@ export function movementVelocity(unit, actor, input) {
   if (unit.mobility || (unit.duel && unit.balanceSource !== "ProjectGreed")) {
     const d = unit.mobility || unit.duel,
       direction = movementDirection({
-        ...actor,
+        angle: actor.angle,
         moveAngle: Math.atan2(input.y, input.x),
       });
     const prefix = actor.boosting ? "boost" : "move";
@@ -619,12 +619,12 @@ export class World {
       Object.values(weapon.damageComponents).reduce((sum, v) => sum + v, 0) *
       (1 + (bonus+systemAttackBonus(unitData(this.data,owner).unit,owner,weapon.type === "melee" ? "melee" : "shooting")) / 100) *
       factor;
+    if (weapon.type === "melee" || building.headquarters) {
+      const point = contact || nearestBuildingPoint(building, owner.x, owner.y);
+      this.event("hit", { ...point, angle: contact?.angle ?? owner.angle, owner: owner.id, unitId: owner.unitId, damage: Math.round(amount), effect: weapon.hitEffect || (weapon.type === "melee" ? "Cqb_Hit_1" : "MG_Hit_1") });
+    }
     if(building.headquarters){this.match.gauge[building.owner]=Math.max(0,this.match.gauge[building.owner]-amount/1000);return;}
     building.hp = Math.max(0, building.hp - Math.round(amount));
-    if (weapon.type === "melee") {
-      const point = contact || nearestBuildingPoint(building, owner.x, owner.y);
-      this.event("hit", { ...point, angle: owner.angle, owner: owner.id, unitId: owner.unitId, damage: Math.round(amount), effect: weapon.hitEffect || "Cqb_Hit_1" });
-    }
     if (!building.hp) {
       this.navigationVersion = (this.navigationVersion || 0) + 1;
       this.event(building.material==="tree"?"treeDestroyed":"buildingDestroyed", {
@@ -1560,8 +1560,9 @@ export class World {
           const a = live[i],
             b = live[j],
             dx = b.x - a.x,
-            dy = b.y - a.y,
-            d = Math.hypot(dx, dy);
+            dy = b.y - a.y;
+          if(Math.abs(dx)>=TUNING.radius*2||Math.abs(dy)>=TUNING.radius*2)continue;
+          const d = Math.hypot(dx, dy);
           if (d >= TUNING.radius * 2) continue;
           const nx = d ? dx / d : 1,
             ny = d ? dy / d : 0,
@@ -1597,9 +1598,9 @@ export class World {
           !this.hittable(b) ||
           !this.enemy(a, b) ||
           a.attack.hitIds.includes(b.id) ||
-          mapRayHit(this.map, a.x, a.y, b.x, b.y) !== Infinity ||
           distance(a, b) >=
-            (weaponTuning(data,a.attack.slot).range * 1.35 + TUNING.radius) * 0.9
+            (weaponTuning(data,a.attack.slot).range * 1.35 + TUNING.radius) * 0.9 ||
+          mapRayHit(this.map, a.x, a.y, b.x, b.y) !== Infinity
         )
           continue;
         if (
@@ -1621,7 +1622,8 @@ export class World {
             : data.weapons[a.attack.slot];
         this.damage(b, a, weapon, a.angle);
       }
-      for (const building of this.map?.obstacles || []) {
+      const buildingReach=(weaponTuning(data,a.attack.slot).range*1.35+TUNING.radius)*.9;
+      for (const building of mapCandidates(this.map,a.x-buildingReach,a.y-buildingReach,a.x+buildingReach,a.y+buildingReach)) {
         if (
           !building.id ||
           !building.hp ||
@@ -1737,12 +1739,13 @@ export class World {
       }
       const weapon = projectileWeapon(data.weapons[p.slot],p);
       if (!hit && wall !== Infinity) {
-        this.damageBuilding(contact.obstacle, owner, weapon);
+        const impact={x:x+(p.x-x)*wall,y:y+(p.y-y)*wall,angle:p.angle,elevation:p.elevation};
+        this.damageBuilding(contact.obstacle, owner, weapon, 1, impact);
         p.directBuilding = contact.obstacle?.id;
         p.x = x + (p.x - x) * wall;
         p.y = y + (p.y - y) * wall;
         p.life = 0;
-        this.event("hit", {
+        if(!contact.obstacle.headquarters||contact.obstacle.owner===owner?.team)this.event("hit", {
           x: p.x,
           y: p.y,
           elevation:p.elevation,
@@ -1766,7 +1769,7 @@ export class World {
         const splashWeapon=splashDamageWeapon(weapon);
         const payload = weapon.nativePayload;
         const {inner,outer}=splashRadii(weapon,TUNING.scale);
-        for (const building of this.map?.obstacles || []) {
+        for (const building of mapCandidates(this.map,p.x-outer,p.y-outer,p.x+outer,p.y+outer)) {
           if (building.material==="tree" || !building.id || (building.id === p.directBuilding && weapon.explosionDamage==null) || !building.hp)
             continue;
           const point = nearestBuildingPoint(building, p.x, p.y),

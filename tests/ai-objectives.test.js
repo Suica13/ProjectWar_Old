@@ -1,0 +1,10 @@
+﻿import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {World} from '../public/simulation.js';import {botInput} from '../public/ai.js';import {unitData} from '../public/catalog.js';import {mapBases} from '../public/deployment-points.js';import {NEWCITY_MAP} from '../public/newcity-map.js';import {ORBITAL_PVP_MAP} from '../public/pvp-maps.js';
+const data=JSON.parse(fs.readFileSync('public/assets/rgm79.json'));
+function arena(){const map={width:4000,height:3000,spawns:[{x:500,y:1000},{x:3200,y:1000}],bases:[{id:'a',owner:0,x:500,y:1000},{id:'b',owner:1,x:3200,y:1000}],points:[{id:'route',x:1700,y:1000,radius:180,owner:null}],obstacles:[],sprites:[]};const w=new World(data,false,map),a=w.add('bot',true,1000,1000);a.team=0;return {w,a,model:unitData(data,a)};}
+test('AI captures en route, interrupts for an enemy, then attacks enemy HQ',()=>{const {w,a,model}=arena();let i=botInput(w,a,model);assert.equal(a.aiObjective,'route');assert.ok(i.x>0);assert.equal(i.aimX,undefined);
+ const enemy=w.add('enemy',false,1300,1000);enemy.team=1;w.time+=.2;i=botInput(w,a,model);assert.equal(a.aiTarget,enemy.id);assert.equal(i.aimX,enemy.x);
+ w.actors.delete(enemy.id);w.points[0].owner=0;a.x=2700;a.aiMeleeUntil=0;a.aiStyle.personality='ranged';a.aiStyle.phase=0;a.aiObservation=null;w.time=.01;i=botInput(w,a,model);assert.equal(a.aiObjective,undefined);assert.ok(a.aiHQGoal.headquarters);assert.equal(i.aimX,a.aiHQGoal.x);assert.equal(i.fire,true);
+});
+test('after melee ends AI backs away instead of waiting to repeat melee on a stunned enemy',()=>{const {w,a,model}=arena(),enemy=w.add('enemy',false,1100,1000);enemy.team=1;enemy.stun='daze';botInput(w,a,model);a.aiStyle.personality='brawler';w.time=2;a.lastMeleeEnd=2;a.attack=null;const i=botInput(w,a,model);assert.ok(i.x<-.8);assert.equal(i.slot,a.primarySlot);assert.ok(i.boost);assert.ok(a.aiMeleeReady>w.time);});
+test('three-base teams label middle 1, top 2, bottom 3',()=>{for(const map of [NEWCITY_MAP,ORBITAL_PVP_MAP])for(const team of [0,1])assert.deepEqual(mapBases(map).filter(b=>b.owner===team).sort((a,b)=>a.y-b.y).map(b=>b.number),[2,1,3]);});

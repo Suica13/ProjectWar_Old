@@ -42,7 +42,7 @@ for owner in [0,1]:
  group=sorted([b for b in bases if b[0]%2==owner],key=lambda b:b[2])
  for index,(_,x,y) in enumerate(group):
   label=('ABC' if owner==0 else 'XYZ')[index]
-  m['bases'].append(dict(id='base-'+label,name=label,number=index+1,owner=owner,x=x,y=y,angle=0 if owner==0 else math.pi))
+  m['bases'].append(dict(id='base-'+label,name=str([2,1,3][index]),number=[2,1,3][index],owner=owner,x=x,y=y,angle=0 if owner==0 else math.pi))
 m['spawns']=[next(b for b in m['bases'] if b['owner']==owner) for owner in [0,1]]
 # ProjectWar capture layout: four outer points plus one central point.
 for number in [1,2,7,10,11]:
@@ -51,6 +51,9 @@ for number in [1,2,7,10,11]:
  else:
   x,y=points[number-1];x+=(m['width']/2-x)*.25
  m['points'].append(dict(id='point-'+str(number),name=str(number),number=number,x=x,y=y,radius=180))
+for point in m['points']:
+ for texture in ['ControlPoint_A_Light.png','ControlPoint_A.png']:
+  m['sprites'].append(dict(file='maps/PVP_HK_01/'+texture,x=point['x'],y=point['y'],width=200,height=248,angle=0,pivotX=.5,pivotY=.5,label='ControlPoint_A'))
 for obj in r.findall('./objectgroup/object'):
  kind=props(obj).get('unit','');house=kind.startswith('House_HK');woods=kind.startswith('Woods_1')
  if not house and not woods:raise ValueError('Unknown map object '+kind)
