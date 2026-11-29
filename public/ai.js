@@ -43,6 +43,20 @@ function travelRayClear(world,a,goal){
   a.aiTravelRay={goal,version:world.navigationVersion,until:world.time+.12,x:a.x,y:a.y,gx:goal.x,gy:goal.y,clear};return clear;
  }return c.clear;
 }
+// Local spacing is sampled at 10 Hz; steering and collision remain full-rate.
+function formationSeparation(world,a){
+ if(world.time>=(a.aiSeparationAt||0)){
+  a.aiSeparationAt=world.time+.1+(a.aiStyle.phase%1)*.025;let x=0,y=0;
+  const radius=220,candidates=world.actorGrid?.cells.size?world.actorGrid.query(a.x-radius,a.y-radius,a.x+radius,a.y+radius):world.actors.values();
+  for(const b of candidates){if(b===a||b.hp<=0||b.entryActive||b.team!==a.team)continue;let dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);if(d>=radius)continue;
+   if(d<1){dx=a.id<b.id?-1:1;dy=0;d=1;}
+   const weight=(1-d/radius)**2;x+=dx/d*weight;y+=dy/d*weight;
+  }
+  const length=Math.max(1,Math.hypot(x,y));a.aiSeparation={x:x/length,y:y/length};
+ }return a.aiSeparation;
+}
+const targetLoads=new WeakMap();
+function targetLoad(world,team,id){let entry=targetLoads.get(world);if(!entry||entry.time!==world.time){entry={time:world.time,counts:new Map()};for(const b of world.actors.values())if(b.hp>0&&b.aiTarget){const key=b.team+':'+b.aiTarget;entry.counts.set(key,(entry.counts.get(key)||0)+1);}targetLoads.set(world,entry);}return entry.counts.get(team+':'+id)||0;}
 const grids = new WeakMap();
 function route(world,a,goal){if(!world.profileAI)return findRoute(world,a,goal);const t=performance.now();try{return findRoute(world,a,goal);}finally{world.profileAI.pathMs=(world.profileAI.pathMs||0)+performance.now()-t;world.profileAI.paths=(world.profileAI.paths||0)+1;}}
 function findRoute(world, a, goal) {
@@ -162,7 +176,7 @@ function decideBotInput(world, a, model) {
       let nearest=Infinity,chosen=null;
       const sight=style.sight||1800;
       const candidates=world.actorGrid?.cells.size?world.actorGrid.query(a.x-sight,a.y-sight,a.x+sight,a.y+sight):world.actors.values();
-      for(const b of candidates){if(!aliveEnemy(b))continue;const d=distance(b);if(d<nearest&&perceived(b)){nearest=d;chosen=b;}}
+      for(const b of candidates){if(!aliveEnemy(b))continue;const d=distance(b)*(1+.22*Math.max(0,targetLoad(world,a.team,b.id)-(a.aiTarget===b.id?1:0)));if(d<nearest&&perceived(b)){nearest=d;chosen=b;}}
       target=chosen;a.aiTarget=target?.id;a.aiRetargetAt=world.time+1.5+style.strafe*.3;
     }
   }
@@ -295,6 +309,10 @@ function decideBotInput(world, a, model) {
   if (world.time < (a.aiDodgeUntil || 0)) {
     ({ x, y } = a.aiDodgeVector);
     dodging = true;
+  }
+  if(!activeMelee&&!dodging){const separation=formationSeparation(world,a);x+=separation.x*1.8;y+=separation.y*1.8;
+    // Different approach sides avoid a single queue towards the same opponent.
+    if(target&&travelClear&&dist>range*.9&&!disengaging){const flank=Math.sin(style.phase)*.5;x-=dy*flank;y+=dx*flank;}
   }
   const length = Math.max(1, Math.hypot(x, y));
   x /= length;

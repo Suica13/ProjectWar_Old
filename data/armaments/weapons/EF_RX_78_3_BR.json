@@ -695,5 +695,6 @@
     "base": "EF_RX_78_2_BR",
     "nativeLevelOne": "EF_RX_78_3_BR__lv1",
     "animation": "A动画"
-  }
+  },
+  "compatibleUnits": []
 }

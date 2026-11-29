@@ -4,7 +4,13 @@
   "sourceUnit": "RGM_79",
   "mountType": "fixed",
   "compatibleUnits": [
-    "RGM_79"
+    "RGM_79",
+    "MSM_04",
+    "MS_06D",
+    "MS_08TX",
+    "RGM_79L",
+    "RGM_79_Commander",
+    "RGM_79_E"
   ],
   "weapon": {
     "id": "Common_DoubleVulcan_MS",

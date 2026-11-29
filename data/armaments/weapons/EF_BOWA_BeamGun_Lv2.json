@@ -699,5 +699,6 @@
     "upgradeOf": "EF_BOWA_BeamGun",
     "animation": "A动画",
     "nativeLevelOne": "EF_BOWA_BeamGun__lv1"
-  }
+  },
+  "compatibleUnits": []
 }

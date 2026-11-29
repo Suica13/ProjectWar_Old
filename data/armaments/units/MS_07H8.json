@@ -2,15 +2,15 @@
   "unit": "MS_07H8",
   "allowedWeapons": [
     "ZN_HeatSword_MS_07H8_A",
-    "ZN_MS_07B3_Minigun@MS_07H8"
+    "ZN_MS_07B3_Minigun_Common_Shoot_A_L"
   ],
   "handheldSlots": {
     "0": "ZN_HeatSword_MS_07H8_A",
-    "3": "ZN_MS_07B3_Minigun@MS_07H8"
+    "3": "ZN_MS_07B3_Minigun_Common_Shoot_A_L"
   },
   "fixedSlots": {
-    "1": "ZN_MS_07B3_HandMG@MS_07H8",
-    "2": "none@MS_07H8"
+    "1": "ZN_MS_07B3_HandMG",
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -31,7 +31,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MS_07H8"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "老虎飞行型",

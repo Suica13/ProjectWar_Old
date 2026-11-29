@@ -6,7 +6,7 @@ const read=file=>JSON.parse(fs.readFileSync(file,'utf8').replace(/^\uFEFF/,''));
 const clone=value=>structuredClone(value);
 export function readArmory(directory=path.join(root,'data/armaments')){
  const files=sub=>Object.fromEntries(fs.readdirSync(path.join(directory,sub)).filter(f=>f.endsWith('.json')).map(f=>[f.slice(0,-5),read(path.join(directory,sub,f))]));
- return {templates:fs.existsSync(path.join(directory,'templates.json'))?read(path.join(directory,'templates.json')):{},weapons:stripTurnBasedStats(files('weapons')),units:Object.fromEntries(Object.entries(stripTurnBasedStats(files('units'))).map(([id,c])=>[id,{...c,attributes:projectWarAttributes(c.attributes)}])),profiles:files('profiles'),roster:fs.existsSync(path.join(directory,'roster'))?files('roster'):{},music:fs.existsSync(path.join(directory,'music.json'))?read(path.join(directory,'music.json')):null};
+ return {aliases:fs.existsSync(path.join(directory,'aliases.json'))?read(path.join(directory,'aliases.json')):{},templates:fs.existsSync(path.join(directory,'templates.json'))?read(path.join(directory,'templates.json')):{},weapons:stripTurnBasedStats(files('weapons')),units:Object.fromEntries(Object.entries(stripTurnBasedStats(files('units'))).map(([id,c])=>[id,{...c,attributes:projectWarAttributes(c.attributes)}])),profiles:files('profiles'),roster:fs.existsSync(path.join(directory,'roster'))?files('roster'):{},music:fs.existsSync(path.join(directory,'music.json'))?read(path.join(directory,'music.json')):null};
 }
 export function buildArmaments(){
  const target=path.join(root,'public/assets/rgm79.json'),output=compileArmaments(read(target),readArmory());

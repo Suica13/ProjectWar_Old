@@ -3,19 +3,19 @@
   "allowedWeapons": [
     "ZN_HeatHawk_A",
     "Common_Grenade_A",
-    "ZN_120mmMG@MS_06S",
-    "ZN_270mmBazooka@MS_06S",
-    "ZN_120mmMG@MS_06S_Burst3"
+    "ZN_120mmMG",
+    "ZN_270mmBazooka",
+    "ZN_120mmMG_Burst3"
   ],
   "handheldSlots": {
     "0": "ZN_HeatHawk_A",
     "1": "Common_Grenade_A",
-    "3": "ZN_120mmMG@MS_06S",
-    "4": "ZN_270mmBazooka@MS_06S",
-    "5": "ZN_120mmMG@MS_06S_Burst3"
+    "3": "ZN_120mmMG",
+    "4": "ZN_270mmBazooka",
+    "5": "ZN_120mmMG_Burst3"
   },
   "fixedSlots": {
-    "2": "none@MS_06S"
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -58,7 +58,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MS_06S"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "扎古II S型",

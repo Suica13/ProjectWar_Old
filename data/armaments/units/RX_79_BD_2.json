@@ -2,19 +2,19 @@
   "unit": "RX_79_BD_2",
   "allowedWeapons": [
     "EF_BeamSaber_AF",
-    "EF_GroundTypeBeamRifle_Blue@RX_79_BD_2"
+    "EF_GroundTypeBeamRifle_Blue"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_AF",
-    "1": "EF_GroundTypeBeamRifle_Blue@RX_79_BD_2"
+    "1": "EF_GroundTypeBeamRifle_Blue"
   },
   "fixedSlots": {
-    "2": "none@RX_79_BD_2",
-    "3": "EF_RX_79_BD_ChestMS_Line@RX_79_BD_2",
-    "4": "EF_RX_79_BD_ChestMS_Line_R@RX_79_BD_2",
-    "5": "EF_RX_79_BD_ChestMG@RX_79_BD_2",
-    "6": "EF_RX_79_BD_ChestMG_L@RX_79_BD_2",
-    "7": "Common_DoubleVulcan_MS@RX_79_BD_2"
+    "2": "none",
+    "3": "EF_RX_79_BD_ChestMS_Line",
+    "4": "EF_RX_79_BD_ChestMS_Line_R",
+    "5": "EF_RX_79_BD_ChestMG",
+    "6": "EF_RX_79_BD_ChestMG_L",
+    "7": "Common_DoubleVulcan_MS_Lv2"
   },
   "kitMelee": {},
   "kits": [
@@ -37,7 +37,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@RX_79_BD_2"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "苍蓝宿命二号机",

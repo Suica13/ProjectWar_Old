@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {editorStore,handleEditorRequest} from './tools/editor-store.mjs';
-const editor=editorStore(import.meta.dirname);
+const editor=editorStore(import.meta.dirname,process.env.PROJECTWAR_EDITOR_RESUME_TOKEN);
+delete process.env.PROJECTWAR_EDITOR_RESUME_TOKEN;
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";

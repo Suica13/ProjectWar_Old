@@ -706,5 +706,6 @@
       "shell": 4500,
       "shellAP": 2000
     }
-  }
+  },
+  "compatibleUnits": []
 }

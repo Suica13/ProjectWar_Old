@@ -8,9 +8,9 @@
   },
   "fixedSlots": {
     "1": "ZN_MS_07B3_HandMG",
-    "2": "none@MS_07B3",
+    "2": "none",
     "3": "ZN_MS_07B3_Minigun",
-    "4": "ZN_MS_07B_HeatRod@MS_07B3"
+    "4": "ZN_MS_07B_HeatRod"
   },
   "kitMelee": {},
   "kits": [
@@ -32,7 +32,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MS_07B3"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "老虎特装型",

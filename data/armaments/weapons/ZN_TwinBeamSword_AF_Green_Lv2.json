@@ -2081,5 +2081,6 @@
   "libraryVariant": {
     "upgradeOf": "ZN_TwinBeamSword_AF_Green",
     "animation": "A / F动画"
-  }
+  },
+  "compatibleUnits": []
 }

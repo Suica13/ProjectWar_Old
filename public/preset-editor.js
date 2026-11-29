@@ -1,12 +1,13 @@
 
-import {equipmentFor,validateEquipment} from './editor-model.js';
+import {equipmentFor,validateEquipment,migrateEquipment} from './editor-model.js';
 import {unitData} from './catalog.js';
 import {replacementKeys} from './weapon-loadout.js';
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
 export function openPresetEditor(base,armory,apply){
  const unit=armory.units[base.profile.unit],legacy=unit.kits.filter(k=>!k.id.startsWith('__preset_')),model=unitData(base.data,base.profile.unit);
- let player=structuredClone(unit.acquisitionPreset||equipmentFor(armory,base.profile.unit,legacy[0].id));
+ let player=migrateEquipment(unit.acquisitionPreset||equipmentFor(armory,base.profile.unit,legacy[0].id));
  let ai=structuredClone(unit.aiPresets||legacy.map(k=>({name:k.name||k.id,rows:equipmentFor(armory,base.profile.unit,k.id)})));
+ for(const p of ai)p.rows=migrateEquipment(p.rows);
  const dialog=el('dialog',null,'editor-dialog preset-editor');dialog.id='weaponPresetEditor';
  dialog.append(el('h2','玩家默认配置 / AI 武器组'),el('p','玩家入手时使用默认配置，已有玩家装备不变。房间和训练场 AI 从预设组随机抽取；没有 AI 预设组时使用玩家默认配置。'));
  const body=el('div',null,'preset-groups'),error=el('p',null,'preset-error');

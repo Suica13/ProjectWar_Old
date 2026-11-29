@@ -718,5 +718,6 @@
     "base": "EF_HypeBazooka",
     "nativeLevelOne": "EF_HypeBazooka_ACE__lv1",
     "animation": "A动画"
-  }
+  },
+  "compatibleUnits": []
 }

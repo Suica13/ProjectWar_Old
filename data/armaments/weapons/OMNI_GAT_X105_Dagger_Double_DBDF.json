@@ -2376,5 +2376,6 @@
       "meleeBeam": 3000
     }
   },
-  "sharedMelee": true
+  "sharedMelee": true,
+  "compatibleUnits": []
 }

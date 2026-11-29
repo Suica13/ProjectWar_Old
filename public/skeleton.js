@@ -610,6 +610,9 @@ export async function loadImages(data) {
   }
   return { ...units[data.unit.id], units };
 }
+// Body and shadow use the same local pose and angle. Reuse exact layer transforms.
+const renderTransforms=new WeakMap();
+function renderTransform(unit,layer,angle,pose){let entry=renderTransforms.get(pose);if(!entry||entry.unit!==unit||entry.angle!==angle){entry={unit,angle,layers:new Map()};renderTransforms.set(pose,entry);}let t=entry.layers.get(layer);if(!t){t=transform(unit,layer,angle,pose);entry.layers.set(layer,t);}return t;}
 const sortedLayers = new WeakMap();
 export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = false) {
   scale*=elevationScale(a);
@@ -628,18 +631,19 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
     layers=system.renderLayers;
   }
   if (!sortedLayers.has(layers)) sortedLayers.set(layers, [...layers].sort((a,b) => a.order-b.order));
+  const bodyOrder=data.unit.layers.find(l=>l.name==="Body")?.order??5;
   for (const layer of sortedLayers.get(layers)) {
     if (
       !thrustDrawn &&
       layer.order >=
-        (data.unit.layers.find((l) => l.name === "Body")?.order ?? 5)
+        bodyOrder
     ) {
       thrustDrawn = true;
       if (!a.shadowPass && ((a.inSpace||data.battleMap?.environment==="space") ? a.moving : (a.boosting||a.flying)) && (a.inSpace||data.battleMap?.environment==="space"||!a.overheated || a.attack?.skill || a.systemId&&data.unit.abilities?.find(s=>s.id===a.systemId)?.type==="overboost") && a.hp > 0) drawThrusters(ctx, data, pose, a, time, crowded);
     }
     if (!visible(layer, a, data, time)||a.shadowPass&&(layer.shadowCaster===false||layer.visibleWhen?.sustainedThrust||layer.visibleWhen?.moving||layer.frameFps)) continue;
     const img = images[layer.texture],
-      t = transform(data.unit, layer, a.angle, pose),
+      t = renderTransform(data.unit, layer, a.angle, pose),
       frames = layer.frames || 1,
       fw = img.width / frames,
       fh = img.height;

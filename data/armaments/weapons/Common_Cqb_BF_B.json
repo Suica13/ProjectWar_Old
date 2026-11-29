@@ -4,7 +4,8 @@
   "sourceUnit": "RX_77_2",
   "mountType": "action",
   "compatibleUnits": [
-    "RX_77_2"
+    "RX_77_2",
+    "RX_77_3D"
   ],
   "weapon": {
     "id": "Common_Cqb_BF_B",

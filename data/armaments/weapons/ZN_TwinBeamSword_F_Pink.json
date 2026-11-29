@@ -1174,5 +1174,6 @@
     "combo": "F",
     "level": 1,
     "color": "Pink"
-  }
+  },
+  "compatibleUnits": []
 }

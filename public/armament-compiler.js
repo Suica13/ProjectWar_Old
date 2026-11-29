@@ -1,3 +1,4 @@
+import {unitWeaponEntry} from './weapon-adapters.js';
 import {resolveWeaponTemplates} from './weapon-templates.js';
 import {prepareEquipment,applyEquipment} from './editor-model.js';
 const clone=value=>structuredClone(value);
@@ -34,7 +35,7 @@ export function compileArmaments(source,armory){
   model.unit.aiWeaponKits=c.aiPresets?(c.aiPresets.length?c.aiPresets.map((_,i)=>'__preset_ai_'+i):[model.unit.defaultWeaponKit]):c.kits.map(k=>k.id);
   stripTurnBasedStats(model.unit.stats);
   const fixedWeapon=key=>{
-   const e=armory.weapons[key];
+   const e=unitWeaponEntry(armory,key,id);
    if(!e||e.mountType==='handheld'||!e.compatibleUnits?.includes(id))throw Error(`${id}: invalid fixed weapon binding ${key}`);
    Object.assign(model.animations,clone(e.presentation.animations));
    return clone(e.weapon);
@@ -58,12 +59,12 @@ export function compileArmaments(source,armory){
   for(const key of Object.keys(c.kitMelee))if(!kitIds.has(key))throw Error(`${id}: unknown melee kit ${key}`);
   const nativeKeys=new Set([...Object.values(profile.originalSlots),...Object.values(profile.originalKitMelee)]);
   // Remove portable native attachments only when their weapon is no longer equipped.
-  const removed=new Set();for(const key of nativeKeys)if(!used.has(key)&&armory.weapons[key].mountType==='handheld')for(const l of armory.weapons[key].presentation.layers)removed.add(l.name);
+  const removed=new Set();for(const key of nativeKeys)if(!used.has(key)&&armory.weapons[key].mountType==='handheld')for(const l of unitWeaponEntry(armory,key,id).presentation.layers)removed.add(l.name);
   model.unit.layers=model.unit.layers.filter(l=>!removed.has(l.name));
   const customized=JSON.stringify(c.handheldSlots)!==JSON.stringify(profile.originalSlots)||JSON.stringify(c.kitMelee)!==JSON.stringify(profile.originalKitMelee)||JSON.stringify(c.kitSlots)!==JSON.stringify(profile.originalKitSlots)||JSON.stringify(c.kits)!==JSON.stringify(profile.originalKits)||JSON.stringify(c.kitMainSlots)!==JSON.stringify(profile.originalKitMainSlots);
   const prepared=new Map();
   for(const key of used){
-   const entry=armory.weapons[key];let weapon=clone(entry.weapon);
+   const entry=unitWeaponEntry(armory,key,id);let weapon=clone(entry.weapon);
    const native=nativeKeys.has(key);
    const weaponSlots=[...keys].filter(([,v])=>v===key).map(([slot])=>slot);
    const kits=c.kits.filter(k=>c.kitMelee[k.id]===key||(!c.kitMelee[k.id]&&keys.get(0)===key)||(c.kitMainSlots[k.id]||[0,c.kitSlots[k.id]]).some(slot=>slot!==0&&weaponSlots.includes(slot))||(c.kitEquipment?.[k.id]||[]).some(e=>e.key===key)).map(k=>k.id);
@@ -128,13 +129,14 @@ export function compileArmaments(source,armory){
  for(const m of [output,...Object.values(output.roster)]){
   const c=armory.units[m.unit.id],profile=armory.profiles[m.unit.id],native=new Set([...Object.values(profile.originalSlots),...Object.values(profile.originalKitMelee)]),bindings={...c.fixedSlots,...c.handheldSlots};
   m.loadoutLibrary={};m.weaponLoadouts={};m.weaponReplacements=clone(c.mainWeaponSlots||{});
-  const add=(key,w,slot=null)=>{const e=armory.weapons[key];if(!e||!w)return;const prefix=`Armory_${key.replace(/[^a-zA-Z0-9_]/g,'_')}`;m.loadoutLibrary[key]={weapon:clone(w),slot,portable:e.mountType==='handheld',layers:e.presentation.layers.map(l=>native.has(key)?l.name:`${prefix}_${l.name}`)};};
+  const add=(key,w,slot=null)=>{const e=unitWeaponEntry(armory,key,m.unit.id);if(!e||!w)return;const prefix=`Armory_${key.replace(/[^a-zA-Z0-9_]/g,'_')}`;m.loadoutLibrary[key]={weapon:clone(w),slot,portable:e.mountType==='handheld',layers:e.presentation.layers.map(l=>native.has(key)?l.name:`${prefix}_${l.name}`)};};
   for(const[slot,key]of Object.entries(bindings))add(key,m.weapons[Number(slot)],Number(slot));
   for(const[kit,key]of Object.entries(c.kitMelee))add(key,m.kitMelee?.[kit]||m.weapons[0],m.weapons[0]?.id===m.kitMelee?.[kit]?.id?0:null);
-  for(const key of c.actions||[])add(key,armory.weapons[key].weapon);
+  for(const key of new Set([...(c.actions||[]),...Object.values(c.kitEquipment||{}).flat().filter(r=>/^Common_Push/.test(armory.weapons[r.key].weapon.id)).map(r=>r.key)])){const slot=m.weapons.findIndex(w=>w.actionWeapon&&w.id===armory.weapons[key].weapon.id);add(key,slot>=0?m.weapons[slot]:armory.weapons[key].weapon,slot>=0?slot:null);}
   for(const kit of c.kits){const rows=c.kitEquipment?.[kit.id];const keys=(role,slots)=>rows?rows.filter(r=>r.role===role).sort((a,b)=>a.order-b.order).map(r=>r.key):slots.map(slot=>slot===0?(c.kitMelee[kit.id]||bindings[slot]):bindings[slot]);
-   m.weaponLoadouts[kit.id]={main:keys('primary',m.kitMainSlots[kit.id]),secondary:keys('secondary',m.kitSecondarySlots[kit.id]),actions:rows?rows.filter(r=>r.role==='action').map(r=>r.key):(c.actions||[])};
+   m.weaponLoadouts[kit.id]={mainOrders:rows?.filter(r=>r.role==='primary').sort((a,b)=>a.order-b.order).map(r=>r.order),secondaryOrders:rows?.filter(r=>r.role==='secondary').sort((a,b)=>a.order-b.order).map(r=>r.order),main:keys('primary',m.kitMainSlots[kit.id]),secondary:keys('secondary',m.kitSecondarySlots[kit.id]),actions:rows?rows.filter(r=>r.role==='action').map(r=>r.key):(c.actions||[])};
   }
+  m.weaponAliases=Object.fromEntries(Object.entries(armory.aliases||{}).filter(([,key])=>m.loadoutLibrary[key]));
  }
 
  // Dedicated subdued mortar effects: shared bazooka/cannon assets stay unchanged.

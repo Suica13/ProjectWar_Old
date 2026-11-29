@@ -1702,5 +1702,6 @@
     "base": "EF_BeamSaber_A",
     "nativeLevelOne": "EF_BeamSaber_Double_DE__lv1",
     "animation": "双持动画"
-  }
+  },
+  "compatibleUnits": []
 }

@@ -4,7 +4,12 @@
   "sourceUnit": "RFF_06",
   "mountType": "action",
   "compatibleUnits": [
-    "RFF_06"
+    "RFF_06",
+    "MS_06K",
+    "MS_06M",
+    "MS_07H",
+    "RX_77_3",
+    "YMT_05"
   ],
   "weapon": {
     "id": "Common_Cqb_A",

@@ -838,5 +838,6 @@
     "upgradeOf": "ZN_120mmMG_AntiAir",
     "animation": "A动画",
     "nativeLevelOne": "ZN_120mmMG_AntiAir__lv1"
-  }
+  },
+  "compatibleUnits": []
 }

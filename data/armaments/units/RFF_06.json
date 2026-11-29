@@ -1,14 +1,14 @@
 {
   "unit": "RFF_06",
   "allowedWeapons": [
-    "EF_100mmMG@RFF_06",
+    "EF_100mmMG",
     "EF_RFF_06_Cannon",
-    "EF_100mmMG@RFF_06_Burst3"
+    "EF_100mmMG_Burst3"
   ],
   "handheldSlots": {
-    "1": "EF_100mmMG@RFF_06",
+    "1": "EF_100mmMG",
     "3": "EF_RFF_06_Cannon",
-    "4": "EF_100mmMG@RFF_06_Burst3"
+    "4": "EF_100mmMG_Burst3"
   },
   "fixedSlots": {
     "0": "Common_Cqb_A",
@@ -53,7 +53,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@RFF_06"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "扎尼",

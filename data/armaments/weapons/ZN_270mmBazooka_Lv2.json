@@ -699,5 +699,6 @@
     "upgradeOf": "ZN_270mmBazooka",
     "animation": "A动画",
     "nativeLevelOne": "ZN_270mmBazooka__lv1"
-  }
+  },
+  "compatibleUnits": []
 }

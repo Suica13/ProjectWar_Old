@@ -4,7 +4,8 @@
   "sourceUnit": "RX_79_BD_1",
   "mountType": "fixed",
   "compatibleUnits": [
-    "RX_79_BD_1"
+    "RX_79_BD_1",
+    "RX_79_BD_2"
   ],
   "weapon": {
     "id": "EF_RX_79_BD_ChestMG_L",

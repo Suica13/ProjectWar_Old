@@ -3,20 +3,20 @@
   "allowedWeapons": [
     "ZN_HeatSword_AF",
     "ZN_Shotgun",
-    "ZN_MMP80MG@MS_08TX",
-    "ZN_360mmBazooka@MS_08TX",
-    "ZN_MMP80MG@MS_08TX_Burst3"
+    "ZN_MMP80MG_Common_Shoot_A",
+    "ZN_360mmBazooka_Common_Shoot_A",
+    "ZN_MMP80MG_Burst3_Common_Shoot_A"
   ],
   "handheldSlots": {
     "0": "ZN_HeatSword_AF",
     "1": "ZN_Shotgun",
-    "3": "ZN_MMP80MG@MS_08TX",
-    "4": "ZN_360mmBazooka@MS_08TX",
-    "6": "ZN_MMP80MG@MS_08TX_Burst3"
+    "3": "ZN_MMP80MG_Common_Shoot_A",
+    "4": "ZN_360mmBazooka_Common_Shoot_A",
+    "6": "ZN_MMP80MG_Burst3_Common_Shoot_A"
   },
   "fixedSlots": {
-    "2": "none@MS_08TX",
-    "5": "Common_DoubleVulcan_MS@MS_08TX"
+    "2": "none",
+    "5": "Common_DoubleVulcan_MS"
   },
   "kitMelee": {},
   "kits": [
@@ -70,7 +70,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MS_08TX"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "伊芙利特",

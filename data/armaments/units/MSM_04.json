@@ -4,8 +4,8 @@
   "handheldSlots": {},
   "fixedSlots": {
     "0": "Common_Cqb_B",
-    "1": "Common_DoubleVulcan_MS@MSM_04",
-    "2": "none@MSM_04",
+    "1": "Common_DoubleVulcan_MS",
+    "2": "none",
     "3": "ZN_MSM_04_BG",
     "4": "ZN_MSM_04_MS"
   },
@@ -29,7 +29,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MSM_04"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "亚凯",

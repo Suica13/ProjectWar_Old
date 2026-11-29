@@ -1205,5 +1205,6 @@
     "combo": "AFast",
     "level": 1,
     "color": null
-  }
+  },
+  "compatibleUnits": []
 }

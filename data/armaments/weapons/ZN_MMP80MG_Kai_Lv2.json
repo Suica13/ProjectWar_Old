@@ -851,5 +851,6 @@
     "upgradeOf": "ZN_MMP80MG_Kai",
     "animation": "A动画",
     "nativeLevelOne": "ZN_MMP80MG_Kai__lv1"
-  }
+  },
+  "compatibleUnits": []
 }

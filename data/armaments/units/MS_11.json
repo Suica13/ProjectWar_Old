@@ -11,7 +11,7 @@
     "3": "ZN_ACT_Zaku_BR"
   },
   "fixedSlots": {
-    "2": "none@MS_11"
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -52,7 +52,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MS_11"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "机动扎古",

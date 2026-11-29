@@ -5,7 +5,7 @@
   "fixedSlots": {
     "0": "Common_Cqb_Double_A",
     "1": "ZN_MSM_03_ChestBeam",
-    "2": "none@MSM_03",
+    "2": "none",
     "3": "ZN_MSM_03_ChestBeam_L",
     "4": "ZN_MSM_03_SMS",
     "5": "ZN_MSM_03_SMS_L"
@@ -29,7 +29,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MSM_03"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "战蟹",

@@ -2185,5 +2185,6 @@
     "base": "ZN_HeatSword_A",
     "nativeLevelOne": "ZN_HeatSword_BF_B__lv1",
     "animation": "B / F动画"
-  }
+  },
+  "compatibleUnits": []
 }

@@ -699,5 +699,6 @@
     "upgradeOf": "EF_GroundTypeBazooka",
     "animation": "A动画",
     "nativeLevelOne": "EF_GroundTypeBazooka__lv1"
-  }
+  },
+  "compatibleUnits": []
 }

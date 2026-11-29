@@ -3202,5 +3202,6 @@
     "nativeLevelOne": "EF_BeamSaber_Large_Double_BBLDF_Yellow__lv1",
     "animation": "双持动画",
     "upgradeOf": "EF_BeamSaber_Large_Double_BBLDF_Yellow"
-  }
+  },
+  "compatibleUnits": []
 }

@@ -2,18 +2,18 @@
   "unit": "EMS_10",
   "allowedWeapons": [
     "ZN_HeatHawk_F",
-    "ZN_120mmMG@EMS_10",
-    "ZN_270mmBazooka@EMS_10",
-    "ZN_120mmMG@EMS_10_Burst3"
+    "ZN_120mmMG_Lv2_Common_Shoot_A",
+    "ZN_270mmBazooka",
+    "ZN_120mmMG_Lv2_Burst3_Common_Shoot_A"
   ],
   "handheldSlots": {
     "0": "ZN_HeatHawk_F",
-    "1": "ZN_120mmMG@EMS_10",
-    "3": "ZN_270mmBazooka@EMS_10",
-    "5": "ZN_120mmMG@EMS_10_Burst3"
+    "1": "ZN_120mmMG_Lv2_Common_Shoot_A",
+    "3": "ZN_270mmBazooka",
+    "5": "ZN_120mmMG_Lv2_Burst3_Common_Shoot_A"
   },
   "fixedSlots": {
-    "2": "none@EMS_10",
+    "2": "none",
     "4": "ZN_Panzerfaust_Orange"
   },
   "kitMelee": {},
@@ -57,7 +57,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@EMS_10"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "兹达",

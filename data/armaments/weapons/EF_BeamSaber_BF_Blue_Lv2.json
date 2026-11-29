@@ -2173,5 +2173,6 @@
     "upgradeOf": "EF_BeamSaber_BF_Blue",
     "animation": "B / F动画",
     "nativeLevelOne": "EF_BeamSaber_BF_B__lv1"
-  }
+  },
+  "compatibleUnits": []
 }

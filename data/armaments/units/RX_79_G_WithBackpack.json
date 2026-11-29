@@ -2,25 +2,25 @@
   "unit": "RX_79_G_WithBackpack",
   "allowedWeapons": [
     "EF_BeamSaber_A",
-    "EF_GroundTypeBazooka@RX_79_G_WithBackpack",
-    "EF_100mmMG@RX_79_G_WithBackpack",
-    "EF_GroundTypeBeamRifle@RX_79_G_WithBackpack",
-    "EF_180mmCannon@RX_79_G_WithBackpack",
-    "EF_GroundTypeMissileLauncher@RX_79_G_WithBackpack",
-    "EF_100mmMG@RX_79_G_WithBackpack_Burst3"
+    "EF_GroundTypeBazooka_Lv2",
+    "EF_100mmMG_Lv2",
+    "EF_GroundTypeBeamRifle",
+    "EF_180mmCannon_Lv2",
+    "EF_GroundTypeMissileLauncher_Lv2",
+    "EF_100mmMG_Lv2_Burst3"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_A",
-    "1": "EF_GroundTypeBazooka@RX_79_G_WithBackpack",
-    "3": "EF_100mmMG@RX_79_G_WithBackpack",
-    "4": "EF_GroundTypeBeamRifle@RX_79_G_WithBackpack",
-    "5": "EF_180mmCannon@RX_79_G_WithBackpack",
-    "6": "EF_GroundTypeMissileLauncher@RX_79_G_WithBackpack",
-    "8": "EF_100mmMG@RX_79_G_WithBackpack_Burst3"
+    "1": "EF_GroundTypeBazooka_Lv2",
+    "3": "EF_100mmMG_Lv2",
+    "4": "EF_GroundTypeBeamRifle",
+    "5": "EF_180mmCannon_Lv2",
+    "6": "EF_GroundTypeMissileLauncher_Lv2",
+    "8": "EF_100mmMG_Lv2_Burst3"
   },
   "fixedSlots": {
-    "2": "none@RX_79_G_WithBackpack",
-    "7": "Common_SingleVulcan_RX_79_G@RX_79_G_WithBackpack"
+    "2": "none",
+    "7": "Common_SingleVulcan_RX_79_G"
   },
   "kitMelee": {},
   "kits": [
@@ -107,7 +107,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@RX_79_G_WithBackpack"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "陆战型高达[武器货柜]",

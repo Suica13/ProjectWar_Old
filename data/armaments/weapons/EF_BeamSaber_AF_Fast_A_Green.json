@@ -2165,5 +2165,6 @@
     "combo": "AFastFFast",
     "level": 1,
     "color": "Green"
-  }
+  },
+  "compatibleUnits": []
 }

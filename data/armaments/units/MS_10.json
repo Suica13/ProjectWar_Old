@@ -2,7 +2,7 @@
   "unit": "MS_10",
   "allowedWeapons": [
     "ZN_HeatSaber_F",
-    "ZN_360mmBazooka@MS_10",
+    "ZN_360mmBazooka_Common_Shoot_A",
     "ZN_BeamBazooka",
     "ZN_MS_10_MS_AMS",
     "ZN_MS_10_MS_AMS_R",
@@ -11,7 +11,7 @@
   ],
   "handheldSlots": {
     "0": "ZN_HeatSaber_F",
-    "1": "ZN_360mmBazooka@MS_10",
+    "1": "ZN_360mmBazooka_Common_Shoot_A",
     "3": "ZN_BeamBazooka",
     "4": "ZN_MS_10_MS_AMS",
     "5": "ZN_MS_10_MS_AMS_R",
@@ -19,8 +19,8 @@
     "7": "ZN_MS_10_MS_MS_R"
   },
   "fixedSlots": {
-    "2": "none@MS_10",
-    "8": "ZN_MS_09_ChestBeam@MS_10"
+    "2": "none",
+    "8": "ZN_MS_09_ChestBeam"
   },
   "kitMelee": {},
   "kits": [
@@ -64,7 +64,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MS_10"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "培曾·多瓦吉",

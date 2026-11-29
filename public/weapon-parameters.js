@@ -1,6 +1,7 @@
 import {renderDamageControls} from './damage-profile.js';
 // Curated weapon controls shared by the in-game and standalone editors.
 export const PARAMETER_KINDS={
+ grenade:'手雷 · 单发投掷',
  mg_auto:'机枪 · 全自动',mg_burst:'机枪 · 连发',mg_semi:'机枪 · 半自动',
  bazooka:'火箭筒 · 半自动',hand_cannon:'手持加农炮 · 半自动',shoulder_cannon:'肩部加农炮 · 半自动',
  missile:'导弹发射器 · 半自动',beam_rifle:'光束步枪 · 半自动过热式',beam_gun:'光束枪 · 半自动过热式',
@@ -11,7 +12,8 @@ export const PARAMETER_KINDS={
  beam_shotgun:'光束霰弹枪 · 过热式',mine:'地雷 · 原地放置',shoulder_gatling:'肩部加特林 · 全自动'};
 export function parameterKind(entry){
  const w=entry.weapon,id=w.id||'',c=w.category;
- if(w.parameters?.kind)return w.parameters.kind;
+ if(w.parameters?.kind)return w.parameters.kind==='arm_grenade'&&/^Common_Grenade_/.test(id)?'grenade':w.parameters.kind;
+ if(c==='grenade'||/^Common_Grenade_/.test(id))return 'grenade';
  if(w.type==='melee'||w.projectile?.tether||w.flame||/Flamethrower/.test(id))return null;
  if(w.mortar)return 'mortar';
  if(/Mine|Landmine/i.test(id))return 'mine';
@@ -31,12 +33,12 @@ export function parameterKind(entry){
  if(c==='bazooka'&&w.type!=='beam')return 'bazooka';
  if(c==='cannon'&&w.type!=='beam')return entry.mountType==='fixed'?'shoulder_cannon':'hand_cannon';
  if(w.type==='beam')return c==='beam_gun'?'beam_gun':'beam_rifle';
- if(/Grenade/.test(id))return 'arm_grenade';
+ if(/Grenade/.test(id))return 'grenade';
  return null;
 }
 const heatKinds=new Set(['beam_rifle','beam_gun','charge_beam','arm_beam','beam_sniper','beam_shotgun']);
 const burstKinds=new Set(['mg_burst','leg_missile','arm_beam','arm_grenade','chest_mg','head_vulcan','mortar']);
-const explosiveKinds=new Set(['bazooka','hand_cannon','shoulder_cannon','missile','panzerfaust','mortar','leg_missile','arm_grenade','mine']);
+const explosiveKinds=new Set(['grenade','bazooka','hand_cannon','shoulder_cannon','missile','panzerfaust','mortar','leg_missile','arm_grenade','mine']);
 export const PARAMETER_LABELS={
  interval:'发射间隔（秒）',burstInterval:'连发间隔（秒）',count:'发射次数',damage:'子弹伤害',
  speed:'子弹速度',lifetime:'子弹寿命（秒）',spread:'子弹散布 / 开火偏移（度）',
@@ -82,7 +84,7 @@ export function weaponParameters(entry){
  speed2:w.fullCharge?.speed??(t.speed||1800)*1.25,lifetime2:w.fullCharge?.lifetime??life,spread2:w.fullCharge?.spread??p.spreadAngle??w.duel?.spreadAngle??0,
  heat:w.heat?.perShot??30,heat2:w.heat?.fullCharge??90,recovery:w.heat?.recovery??7.5,overheatedRecovery:w.heat?.overheatRecovery??10,
  scope:w.scopeExtraPercent??45.7142857143,artilleryRange:w.mortar?.range??3200,fallTime:w.mortar?.delay??3,fuse:w.mine?.fuseRadius??64,
- ...w.parameters};
+ ...w.parameters,kind};
 }
 function setDamage(w,value){
  const parts=w.damageComponents||{},sum=Object.values(parts).reduce((a,b)=>a+b,0);
@@ -106,7 +108,7 @@ export function applyWeaponParameters(entry){
  else if(!Number.isFinite(s[key])||s[key]<0||['speed','lifetime','lifetime2','speed2','interval','burstInterval','fallTime','charge'].includes(key)&&s[key]===0)throw Error('Invalid weapon parameter: '+key);}
  for(const key of ['count','magazine','pellets'])if(keys.includes(key)&&(!Number.isInteger(s[key])||s[key]<(key==='magazine'?0:1)))throw Error('Invalid weapon count: '+key);
  const t=w.tuning??={},p=w.projectile??={};t.interval=s.interval;t.switchTime=s.switchTime;
- const category={mg_auto:'machine_gun',mg_burst:'machine_gun',mg_semi:'machine_gun',chest_mg:'machine_gun',head_vulcan:'machine_gun',shoulder_gatling:'machine_gun',bazooka:'bazooka',panzerfaust:'bazooka',hand_cannon:'cannon',shoulder_cannon:'cannon',missile:'missile',leg_missile:'missile',beam_rifle:'beam_rifle',charge_beam:'beam_rifle',beam_gun:'beam_gun',arm_beam:'beam_gun',arm_grenade:'other',shotgun:'shell_shotgun',beam_shotgun:'beam_shotgun',shell_sniper:'sniper',beam_sniper:'sniper',mine:'other',mortar:'mortar'};
+ const category={grenade:'grenade',mg_auto:'machine_gun',mg_burst:'machine_gun',mg_semi:'machine_gun',chest_mg:'machine_gun',head_vulcan:'machine_gun',shoulder_gatling:'machine_gun',bazooka:'bazooka',panzerfaust:'bazooka',hand_cannon:'cannon',shoulder_cannon:'cannon',missile:'missile',leg_missile:'missile',beam_rifle:'beam_rifle',charge_beam:'beam_rifle',beam_gun:'beam_gun',arm_beam:'beam_gun',arm_grenade:'other',shotgun:'shell_shotgun',beam_shotgun:'beam_shotgun',shell_sniper:'sniper',beam_sniper:'sniper',mine:'other',mortar:'mortar'};
  w.category=category[s.kind];w.type=heatKinds.has(s.kind)?'beam':'shell';
  if(s.kind!=='charge_beam'){delete w.chargeSeconds;delete w.fullCharge;}
  if(s.kind!=='mortar')delete w.mortar;
@@ -144,7 +146,7 @@ export function applyWeaponParameters(entry){
   if(!w.mortar.schedule?.length){const start=t.windup??.5;w.mortar.count=3;w.mortar.schedule=Array.from({length:3},(_,i)=>({time:start+i*1.25,barrel:i%Math.max(1,w.muzzle?.mounts?.length||1)}));w.mortar.channel=start+3;}
  }
  if(s.kind==='hand_cannon')p.groundTarget=false;
- if(s.kind==='shoulder_cannon'||s.kind==='mortar')p.groundTarget=true;
+ if(s.kind==='shoulder_cannon'||s.kind==='mortar'||s.kind==='grenade')p.groundTarget=true;
  if(s.kind==='mine'){w.mine={fuseRadius:s.fuse};p.groundTarget=false;}
  if(s.kind==='shoulder_gatling')w.firingMoveMultiplier=.5;
 }

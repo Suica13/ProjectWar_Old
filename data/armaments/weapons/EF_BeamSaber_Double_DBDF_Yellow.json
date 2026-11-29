@@ -2357,5 +2357,6 @@
     "combo": "DoubleBDoubleF",
     "level": 1,
     "color": "Yellow"
-  }
+  },
+  "compatibleUnits": []
 }

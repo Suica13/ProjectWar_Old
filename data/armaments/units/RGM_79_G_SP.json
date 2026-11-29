@@ -3,19 +3,19 @@
   "allowedWeapons": [
     "EF_BeamSaber_A",
     "EF_LongRangeBeamSniperRifle",
-    "EF_100mmMG@RGM_79_G_SP",
-    "EF_LongRangeBeamSniperRifle_Sniper_Aim@RGM_79_G_SP__native",
-    "EF_100mmMG@RGM_79_G_SP_Burst3"
+    "EF_100mmMG",
+    "EF_LongRangeBeamSniperRifle_Sniper_Aim",
+    "EF_100mmMG_Burst3"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_A",
     "1": "EF_LongRangeBeamSniperRifle",
-    "3": "EF_100mmMG@RGM_79_G_SP",
-    "4": "EF_LongRangeBeamSniperRifle_Sniper_Aim@RGM_79_G_SP__native",
-    "5": "EF_100mmMG@RGM_79_G_SP_Burst3"
+    "3": "EF_100mmMG",
+    "4": "EF_LongRangeBeamSniperRifle_Sniper_Aim",
+    "5": "EF_100mmMG_Burst3"
   },
   "fixedSlots": {
-    "2": "none@RGM_79_G_SP"
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -46,7 +46,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@RGM_79_G_SP"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "吉姆狙击型",

@@ -1210,5 +1210,6 @@
       "melee": 6000,
       "meleeShell": 6000
     }
-  }
+  },
+  "compatibleUnits": []
 }

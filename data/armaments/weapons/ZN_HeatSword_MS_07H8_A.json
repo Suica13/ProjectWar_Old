@@ -1125,5 +1125,6 @@
     "combo": "A",
     "level": 1,
     "color": null
-  }
+  },
+  "compatibleUnits": []
 }

@@ -2,21 +2,21 @@
   "unit": "MS_06F2",
   "allowedWeapons": [
     "ZN_HeatHawk_A",
-    "ZN_120mmMG@MS_06F2",
+    "ZN_120mmMG_Lv2_Common_Shoot_A",
     "ZN_Panzerfaust",
-    "ZN_360mmBazooka@MS_06F2",
-    "ZN_120mmMG_AntiAir@MS_06F2",
-    "ZN_120mmMG@MS_06F2_Burst3",
-    "ZN_120mmMG_AntiAir@MS_06F2_Burst3"
+    "ZN_360mmBazooka_Common_Shoot_A",
+    "ZN_120mmMG_AntiAir",
+    "ZN_120mmMG_Lv2_Burst3_Common_Shoot_A",
+    "ZN_120mmMG_AntiAir_Burst3"
   ],
   "handheldSlots": {
     "0": "ZN_HeatHawk_A",
-    "1": "ZN_120mmMG@MS_06F2",
+    "1": "ZN_120mmMG_Lv2_Common_Shoot_A",
     "2": "ZN_Panzerfaust",
-    "3": "ZN_360mmBazooka@MS_06F2",
-    "4": "ZN_120mmMG_AntiAir@MS_06F2",
-    "5": "ZN_120mmMG@MS_06F2_Burst3",
-    "6": "ZN_120mmMG_AntiAir@MS_06F2_Burst3"
+    "3": "ZN_360mmBazooka_Common_Shoot_A",
+    "4": "ZN_120mmMG_AntiAir",
+    "5": "ZN_120mmMG_Lv2_Burst3_Common_Shoot_A",
+    "6": "ZN_120mmMG_AntiAir_Burst3"
   },
   "fixedSlots": {},
   "kitMelee": {},
@@ -90,7 +90,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MS_06F2"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "扎古II F2后期型",

@@ -2,19 +2,19 @@
   "unit": "RX_78_2",
   "allowedWeapons": [
     "EF_SHM",
-    "EF_HypeBazooka@RX_78_2",
+    "EF_HypeBazooka_Lv2",
     "EF_RX_78_2_BR",
     "EF_BeamSaber_AF"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_AF",
-    "1": "EF_HypeBazooka@RX_78_2",
+    "1": "EF_HypeBazooka_Lv2",
     "3": "EF_RX_78_2_BR",
     "5": "EF_SHM"
   },
   "fixedSlots": {
-    "2": "none@RX_78_2",
-    "4": "Common_DoubleVulcan_MS@RX_78_2"
+    "2": "none",
+    "4": "Common_DoubleVulcan_MS_Lv2"
   },
   "kitMelee": {},
   "kits": [
@@ -65,7 +65,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@RX_78_2"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "高达",

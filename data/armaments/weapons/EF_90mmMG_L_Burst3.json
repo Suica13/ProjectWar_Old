@@ -1171,5 +1171,6 @@
     "base": "EF_90mmMG",
     "nativeLevelOne": "EF_90mmMG_L__lv1",
     "animation": "A_L / A_FA动画"
-  }
+  },
+  "compatibleUnits": []
 }

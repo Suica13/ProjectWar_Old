@@ -7,7 +7,8 @@
     "EF_GroundTypeBeamRifle",
     "EF_180mmCannon",
     "EF_GroundTypeMissileLauncher",
-    "EF_100mmMG_Burst3"
+    "EF_100mmMG_Burst3",
+    "EF_BeamSaber_AF"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_A",
@@ -16,7 +17,8 @@
     "4": "EF_GroundTypeBeamRifle",
     "5": "EF_180mmCannon",
     "6": "EF_GroundTypeMissileLauncher",
-    "7": "EF_100mmMG_Burst3"
+    "7": "EF_100mmMG_Burst3",
+    "8": "EF_BeamSaber_AF"
   },
   "fixedSlots": {
     "2": "Empty"
@@ -120,7 +122,7 @@
     "stats": {
       "hp": 25000,
       "en": 750,
-      "cost": 325,
+      "cost": 350,
       "adaptability": {
         "ground": 100,
         "space": 50,
@@ -174,7 +176,7 @@
         }
       }
     },
-    "boostCapacity": 115,
+    "boostCapacity": 125,
     "combatRole": "general"
   },
   "nativeBalanceSource": {
@@ -213,5 +215,183 @@
     "baseTurnSpeed": 1.55,
     "shieldSpeed": 0.98
   },
-  "wip": false
+  "wip": false,
+  "kitEquipment": {
+    "machine_gun": [
+      {
+        "key": "EF_BeamSaber_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_100mmMG_Burst3",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_player": [
+      {
+        "key": "EF_BeamSaber_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_100mmMG_Burst3",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_ai_0": [
+      {
+        "key": "EF_BeamSaber_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_100mmMG_Burst3",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_ai_1": [
+      {
+        "key": "EF_BeamSaber_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_GroundTypeBazooka",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_ai_2": [
+      {
+        "key": "EF_BeamSaber_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_GroundTypeBeamRifle",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "EF_BeamSaber_A",
+      "EF_BeamSaber_AF"
+    ],
+    "1": [
+      "EF_100mmMG",
+      "EF_100mmMG_Burst3",
+      "EF_GroundTypeBazooka",
+      "EF_GroundTypeBeamRifle"
+    ]
+  },
+  "acquisitionPreset": [
+    {
+      "key": "EF_BeamSaber_AF",
+      "role": "primary",
+      "order": 1
+    },
+    {
+      "key": "EF_100mmMG_Burst3",
+      "role": "primary",
+      "order": 2
+    },
+    {
+      "key": "Common_Push_A",
+      "role": "secondary",
+      "order": 1
+    }
+  ],
+  "aiPresets": [
+    {
+      "name": "100mm机枪套件",
+      "rows": [
+        {
+          "key": "EF_BeamSaber_AF",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "EF_100mmMG_Burst3",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "Common_Push_A",
+          "role": "secondary",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "陆战型火箭筒套件",
+      "rows": [
+        {
+          "key": "EF_BeamSaber_AF",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "EF_GroundTypeBazooka",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "Common_Push_A",
+          "role": "secondary",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "陆战型光束步枪套件",
+      "rows": [
+        {
+          "key": "EF_BeamSaber_AF",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "EF_GroundTypeBeamRifle",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "Common_Push_A",
+          "role": "secondary",
+          "order": 1
+        }
+      ]
+    }
+  ]
 }

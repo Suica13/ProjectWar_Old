@@ -8,7 +8,7 @@
   },
   "fixedSlots": {
     "1": "ZN_MS_07B_HandMG",
-    "2": "none@MS_07B",
+    "2": "none",
     "3": "ZN_MS_07B_HeatRod"
   },
   "kitMelee": {},
@@ -30,7 +30,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MS_07B"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "老虎 B型",

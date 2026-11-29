@@ -177,9 +177,9 @@
     "min": 2,
     "max": 3,
     "en": 20,
-    "damagePerShot": 1035,
+    "damagePerShot": 1250,
     "damageComponents": {
-      "shell": 1035
+      "shell": 1250
     },
     "hitsPerShot": 1,
     "partBreakModifier": 1,
@@ -219,7 +219,7 @@
     ],
     "nativePayload": {
       "ShellDamage": 900,
-      "DpDamage": 90,
+      "DpDamage": 100,
       "PartBreakModifier": 1,
       "CockpitBreakModifier": 1,
       "PilotDamageModifier": 1,
@@ -253,7 +253,7 @@
       "speed": 1800,
       "range": 1500,
       "switchTime": 0.5,
-      "lifetime": 1.0416666666666667
+      "lifetime": 1
     },
     "energyMode": "magazine",
     "energyCost": 0,
@@ -266,27 +266,51 @@
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
     "parameters": {
+      "kind": "mg_burst",
       "interval": 0.5,
-      "damage": 1035,
+      "burstInterval": 0.125,
+      "count": 3,
+      "damage": 1250,
       "speed": 1800,
-      "lifetime": 1.0416666666666667,
+      "lifetime": 1,
       "spread": 3,
       "magazine": 25,
       "reload": 2.5,
-      "reloadEN": 60,
       "switchTime": 0.5,
+      "reloadEN": 60,
       "shotEN": 0,
       "hold": 2,
-      "kind": "mg_burst",
-      "count": 3,
-      "burstInterval": 0.13
+      "explosionRadius": 0,
+      "explosionDamage": 1250,
+      "lock": 3,
+      "turn": 160.42818263663048,
+      "tracking": 1.0416666666666667,
+      "vulnerable": [
+        "melee",
+        "vulcan"
+      ],
+      "pellets": 1,
+      "pelletSpread": 24,
+      "charge": 2,
+      "damage2": 1875,
+      "speed2": 2250,
+      "lifetime2": 1.0416666666666667,
+      "spread2": 3,
+      "heat": 30,
+      "heat2": 90,
+      "recovery": 7.5,
+      "overheatedRecovery": 10,
+      "scope": 45.7142857143,
+      "artilleryRange": 3200,
+      "fallTime": 3,
+      "fuse": 64
     },
     "shotHold": 2,
     "explicitLifetime": true,
     "pellets": 1,
     "burst": {
       "count": 3,
-      "interval": 0.13,
+      "interval": 0.125,
       "cooldown": 0.5
     },
     "fireCycle": [
@@ -295,33 +319,41 @@
         "barrel": 0
       },
       {
-        "time": 0.13,
+        "time": 0.125,
         "barrel": 0
       },
       {
-        "time": 0.26,
+        "time": 0.25,
         "barrel": 0
       }
     ],
     "volley": {
       "count": 3,
-      "interval": 0.13,
+      "interval": 0.125,
       "schedule": [
         {
           "time": 0,
           "barrel": 0
         },
         {
-          "time": 0.13,
+          "time": 0.125,
           "barrel": 0
         },
         {
-          "time": 0.26,
+          "time": 0.25,
           "barrel": 0
         }
       ]
     },
-    "burstRecovery": 0.5
+    "burstRecovery": 0.5,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "shell": 1250
+        },
+        "dp": 100
+      }
+    }
   },
   "presentation": {
     "layers": [
@@ -828,5 +860,7 @@
     "damageComponents": {
       "shell": 900
     }
-  }
+  },
+  "libraryNumber": 152,
+  "compatibleUnits": []
 }

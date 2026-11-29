@@ -3068,5 +3068,6 @@
     "combo": "AALDoubleF",
     "level": 1,
     "color": "Yellow"
-  }
+  },
+  "compatibleUnits": []
 }

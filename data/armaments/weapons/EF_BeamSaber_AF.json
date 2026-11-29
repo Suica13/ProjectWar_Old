@@ -191,7 +191,7 @@
         "Cqb_Fire_1_Pink_L"
       ]
     ],
-    "costIncrement": 0
+    "costIncrement": 50
   },
   "presentation": {
     "layers": [
@@ -2086,5 +2086,6 @@
     "level": 1,
     "color": "Pink"
   },
-  "libraryNumber": 193
+  "libraryNumber": 193,
+  "compatibleUnits": []
 }

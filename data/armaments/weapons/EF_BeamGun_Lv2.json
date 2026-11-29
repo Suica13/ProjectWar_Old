@@ -725,5 +725,6 @@
     "upgradeOf": "EF_BeamGun",
     "animation": "A动画",
     "nativeLevelOne": "EF_BeamGun__lv1"
-  }
+  },
+  "compatibleUnits": []
 }

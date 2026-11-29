@@ -3,13 +3,13 @@
   "allowedWeapons": [],
   "handheldSlots": {},
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@RX_75",
+    "0": "Common_Cqb_BF_B_Common_Idle",
     "1": "EF_RX_75_Cannon",
-    "2": "none@RX_75",
+    "2": "none",
     "3": "EF_RX_75_Cannon_R",
     "4": "EF_RX_75_MS",
     "5": "EF_RX_75_MS_L",
-    "6": "Common_MortarDouble_RX_75@RX_75__native"
+    "6": "Common_MortarDouble_RX_75"
   },
   "kitMelee": {},
   "kits": [
@@ -30,7 +30,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@RX_75"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "钢坦克",

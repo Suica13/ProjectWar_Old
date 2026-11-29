@@ -631,5 +631,6 @@
       "beam": 6000,
       "beamAP": 4000
     }
-  }
+  },
+  "compatibleUnits": []
 }

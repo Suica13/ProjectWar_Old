@@ -1,21 +1,21 @@
 {
   "unit": "RX_77_3",
   "allowedWeapons": [
-    "EF_RX_77_2_BR@RX_77_3",
+    "EF_RX_77_2_BR",
     "Common_Grenade_B"
   ],
   "handheldSlots": {
-    "5": "EF_RX_77_2_BR@RX_77_3",
+    "5": "EF_RX_77_2_BR",
     "6": "Common_Grenade_B"
   },
   "fixedSlots": {
-    "0": "Common_Cqb_A@RX_77_3",
+    "0": "Common_Cqb_A",
     "1": "Common_DoubleCannon_B2",
-    "2": "none@RX_77_3",
+    "2": "none",
     "3": "Common_DoubleCannon_B2_L",
     "4": "EF_RX_77_4_BeamCannon",
-    "7": "Common_DoubleVulcan_MS@RX_77_3",
-    "8": "Common_MortarDouble_B4@RX_77_3__native"
+    "7": "Common_DoubleVulcan_MS_Lv2",
+    "8": "Common_MortarDouble_B4_Lv2"
   },
   "kitMelee": {},
   "kits": [
@@ -73,7 +73,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@RX_77_3"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "钢加农重装型",

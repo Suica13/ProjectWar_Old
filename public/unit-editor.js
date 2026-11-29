@@ -57,9 +57,9 @@ Object.assign(base.images,newImages);await base.actions.editorRefresh?.();base.r
  }catch(e){status(e.name==='AbortError'?'\u5df2\u53d6\u6d88\u4fdd\u5b58':e.message);}finally{base.editorSaving=false;button.disabled=false;}
 }
 function showUsers(key){const d=el('dialog',null,'editor-dialog');d.append(el('h2','\u4f7f\u7528\u6b64\u6b66\u5668\u7684\u5355\u4f4d'));for(const u of weaponUsers(draft,key))d.append(el('p',u.name+' / '+u.id));const close=el('button','\u5173\u95ed');close.onclick=()=>d.close();d.append(close);d.onclose=()=>d.remove();document.body.append(d);d.showModal();}
-function addWeapon(base,rows){
- const entries=Object.entries(draft.weapons).filter(([key,e])=>e.mountType!=='empty'&&!e.weapon.disabled&&!e.weapon.availability?.mergedInto&&!/_Fake$/.test(e.weapon.id)&&(e.mountType!=='fixed'||e.compatibleUnits?.includes(base.profile.unit))&&!rows.some(r=>r.key===key));
- openWeaponPicker(entries,(key,e)=>{const role=e.mountType==='action'?'action':e.mountType==='fixed'?'secondary':'primary';rows.push({key,role,order:Math.max(0,...rows.filter(r=>r.role===role).map(r=>r.order))+1});base.customize();});
+function addWeapon(base,rows,targetRole=null,targetOrder=null){
+ const entries=Object.entries(draft.weapons).filter(([key,e])=>e.mountType!=='empty'&&(!targetRole|| (targetRole==='primary'?!/^Common_Push/.test(e.weapon.id):!!e.weapon.projectile||/^Common_Push/.test(e.weapon.id)))&&!e.weapon.disabled&&!e.weapon.availability?.mergedInto&&!/_Fake$/.test(e.weapon.id)&&(e.mountType!=='fixed'||e.compatibleUnits?.includes(base.profile.unit))&&!rows.some(r=>r.key===key));
+ openWeaponPicker(entries,(key,e)=>{const role=targetRole||(e.mountType==='fixed'||/^Common_Push/.test(e.weapon.id)?'secondary':'primary'),limit=role==='primary'?5:3,order=targetOrder||Array.from({length:limit},(_,i)=>i+1).find(i=>!rows.some(r=>r.role===role&&r.order===i));if(!order)return;rows.push({key,role,order});base.customize();});
 }
 function chooseWeaponIcon(entry,onchange){
  const dialog=el('dialog',null,'editor-dialog weapon-icon-picker'),search=el('input'),list=el('div',null,'weapon-icon-options');
@@ -72,7 +72,7 @@ function chooseWeaponIcon(entry,onchange){
 }
 export function mountUnitEditor(base){
  if(!config)return;
- const banner=document.querySelector('.custom-banner'),button=el('button',editing?'\u4fdd\u5b58':'\u7f16\u8f91');button.id='unitEditorToggle';button.type='button';banner.append(button);button.onclick=()=>{if(editing)save(base,button);else{draft=structuredClone(saved);const spec=loadoutSpec(unitData(base.data,base.profile.unit),base.profile.kit);if(spec){const unit=draft.units[base.profile.unit];unit.kitEquipment??={};unit.kitEquipment[spec.legacy]=[...spec.keys.map((key,i)=>({key,role:'primary',order:i+1})),...spec.defaults.secondary.map((key,i)=>({key,role:'secondary',order:i+1})),...spec.defaults.actions.map((key,i)=>({key,role:'action',order:i+1}))];}editing=true;base.customize();}};
+ const banner=document.querySelector('.custom-banner'),button=el('button',editing?'\u4fdd\u5b58':'\u7f16\u8f91');button.id='unitEditorToggle';button.type='button';banner.append(button);button.onclick=()=>{if(editing)save(base,button);else{draft=structuredClone(saved);const spec=loadoutSpec(unitData(base.data,base.profile.unit),base.profile.kit);if(spec){const unit=draft.units[base.profile.unit];unit.kitEquipment??={};unit.kitEquipment[spec.legacy]=[...spec.keys.map((key,i)=>({key,role:'primary',order:spec.defaults.mainOrders?.[i]??i+1})),...spec.defaults.secondary.map((key,i)=>({key,role:'secondary',order:spec.defaults.secondaryOrders?.[i]??i+1})),...spec.defaults.actions.map((key,i)=>({key,role:'action',order:i+1}))];}editing=true;base.customize();}};
  const message=el('span',null,'unit-editor-status');message.id='unitEditorStatus';banner.append(message);
  const native=el('button','\u539f MOD \u6b66\u5668\u914d\u7f6e');native.id='nativeWeaponConfigurations';native.onclick=()=>{
   const d=el('dialog',null,'editor-dialog'),search=el('input'),list=el('div');search.placeholder='\u641c\u7d22\u6b66\u5668 / \u89e3\u9501\u6761\u4ef6';
@@ -99,7 +99,9 @@ export function mountUnitEditor(base){
  const selectedEditorWeapon=base.editorWeaponKey;
  const activate=(card,panel)=>{base.editorWeaponKey=card.dataset.weaponKey;for(const child of host.children)child.hidden=child!==panel;for(const child of list.children)child.classList.toggle('selected',child===card);};
 
- for(const row of rows){const entry=draft.weapons[row.key],card=el('article',null,'armament-card editor-weapon-card');card.dataset.weaponKey=row.key;
+ for(const position of [...Array.from({length:5},(_,i)=>({role:'primary',order:i+1})),...Array.from({length:3},(_,i)=>({role:'secondary',order:i+1}))]){const row=rows.find(r=>r.role===position.role&&r.order===position.order);
+ if(!row){const empty=el('button',(position.role==='primary'?'主武器 ':'副武器 ')+position.order+' · 未配置 +','armament-card empty-editor-slot');empty.dataset.slotRole=position.role;empty.dataset.slotOrder=position.order;empty.onclick=()=>addWeapon(base,rows,position.role,position.order);list.append(empty);continue;}
+ const entry=draft.weapons[row.key],card=el('article',null,'armament-card editor-weapon-card');card.dataset.weaponKey=row.key;
  const panel=el('div',null,'editor-detail-panels'),effect=el('section',null,'weapon-effect-panel'),replacements=el('section',null,'weapon-replacement-panel');
  panel.append(effect,replacements);panel.hidden=true;host.append(panel);
  replacements.append(el('h3','可替换武器'));const replacementList=el('div',null,'weapon-replacement-list');replacements.append(replacementList);
@@ -115,8 +117,8 @@ export function mountUnitEditor(base){
  const smallIcon=card.querySelector('.armament-icon');if(smallIcon){smallIcon.title='更换武器图标';smallIcon.onclick=e=>{e.stopPropagation();changeIcon();};}
 
 
- const controls=el('div',null,'editor-equipment-controls');const order=el('input');order.type='number';order.min=1;order.max=99;order.value=row.order;order.dataset.field='order';order.oninput=()=>row.order=order.valueAsNumber;const label=el('label','\u88c5\u5907\u5e8f\u53f7');label.append(order);
- const role=el('select');role.dataset.field='role';for(const[k,n]of [['primary','\u4e3b\u6b66\u5668'],['secondary','\u526f\u6b66\u5668'],['action','\u884c\u52a8']])role.add(new Option(n,k));role.value=row.role;role.onchange=()=>{row.role=role.value;row.order=Math.max(0,...rows.filter(r=>r!==row&&r.role===row.role).map(r=>r.order))+1;base.customize();};
+ const controls=el('div',null,'editor-equipment-controls');const order=el('input');order.type='number';order.min=1;order.max=row.role==='primary'?5:3;order.value=row.order;order.dataset.field='order';order.oninput=()=>row.order=order.valueAsNumber;const label=el('label','\u88c5\u5907\u5e8f\u53f7');label.append(order);
+ const role=el('select');role.dataset.field='role';for(const[k,n]of [['primary','\u4e3b\u6b66\u5668'],['secondary','\u526f\u6b66\u5668']])role.add(new Option(n,k));role.value=row.role;role.onchange=()=>{row.role=role.value;row.order=Math.max(0,...rows.filter(r=>r!==row&&r.role===row.role).map(r=>r.order))+1;base.customize();};
  const users=el('button','\u4f7f\u7528\u5355\u4f4d');users.onclick=()=>showUsers(row.key);const remove=el('button','\u79fb\u9664');remove.onclick=()=>{rows.splice(rows.indexOf(row),1);base.customize();};controls.append(label,role,users,remove);effect.append(controls);
  if(row.role==='primary'&&entry.mountType==='handheld'){
  const index=rows.filter(r=>r.role==='primary').sort((a,b)=>a.order-b.order).indexOf(row),model=unitData(base.data,base.profile.unit);
@@ -159,7 +161,7 @@ export function mountUnitEditor(base){
  if(selectedEditorWeapon===row.key||host.children.length===1)activate(card,panel);
 
  }
- const add=el('button','+');add.id='addEditorWeapon';add.title='\u6dfb\u52a0\u6b66\u5668';add.onclick=()=>addWeapon(base,rows);list.append(add);
+
 }
 
 export const isDeveloperBuild=()=>!!config;

@@ -2,20 +2,20 @@
   "unit": "MS_06G",
   "allowedWeapons": [
     "ZN_HeatHawk_A",
-    "ZN_120mmMG@MS_06G",
-    "ZN_360mmBazooka@MS_06G",
+    "ZN_120mmMG_Common_Shoot_A",
+    "ZN_360mmBazooka_Common_Shoot_A",
     "ZN_4XMSL",
-    "ZN_120mmMG@MS_06G_Burst3"
+    "ZN_120mmMG_Burst3_Common_Shoot_A"
   ],
   "handheldSlots": {
     "0": "ZN_HeatHawk_A",
-    "1": "ZN_120mmMG@MS_06G",
-    "3": "ZN_360mmBazooka@MS_06G",
+    "1": "ZN_120mmMG_Common_Shoot_A",
+    "3": "ZN_360mmBazooka_Common_Shoot_A",
     "4": "ZN_4XMSL",
-    "5": "ZN_120mmMG@MS_06G_Burst3"
+    "5": "ZN_120mmMG_Burst3_Common_Shoot_A"
   },
   "fixedSlots": {
-    "2": "none@MS_06G"
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -66,7 +66,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MS_06G"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "扎古II陆战高机动型",

@@ -1104,5 +1104,6 @@
   "libraryVariant": {
     "upgradeOf": "ZN_TwinBeamSword_A_Pink",
     "animation": "A动画"
-  }
+  },
+  "compatibleUnits": []
 }

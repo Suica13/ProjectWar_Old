@@ -3067,5 +3067,6 @@
   "libraryVariant": {
     "upgradeOf": "EF_BeamJavelin_AFB_Yellow",
     "animation": "A / F / B动画"
-  }
+  },
+  "compatibleUnits": []
 }

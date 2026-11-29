@@ -4,7 +4,10 @@
   "sourceUnit": "MS_09",
   "mountType": "fixed",
   "compatibleUnits": [
-    "MS_09"
+    "MS_09",
+    "MS_09D",
+    "MS_09R",
+    "MS_10"
   ],
   "weapon": {
     "id": "ZN_MS_09_ChestBeam",

@@ -737,5 +737,6 @@
     "upgradeOf": "EF_GroundTypeMissileLauncher",
     "animation": "A动画",
     "nativeLevelOne": "EF_GroundTypeMissileLauncher__lv1"
-  }
+  },
+  "compatibleUnits": []
 }

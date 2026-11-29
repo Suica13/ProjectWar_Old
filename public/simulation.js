@@ -366,7 +366,8 @@ export class World {
     if (a && a.hp > 0 && !a.stun && !a.entryActive) {
       const data = unitData(this.data, a);
       const next = cleanInput(value);
-      if (!mainSlots(data,a.kit).includes(next.slot)) next.slot = a.primarySlot ?? 1;
+      if (!mainSlots(data,a.kit).includes(next.slot)) next.slot = a.primarySlot ?? 0;
+      if(!mainSlots(data,a.kit).length)next.fire=false;
       if(next.fire&&!a.input.fire)a.firePressPending=true;
       if(a.input.fire && !next.fire)a.chargeReleasePending=true;
       if (
@@ -1169,6 +1170,7 @@ export class World {
         const volley=data.weapons[a.primaryBurstSlot].volley,index=volley.count-a.primaryRemaining;
         a.primaryNext += volley.schedule ? (volley.schedule[index]?.time??0)-(volley.schedule[index-1]?.time??0) : volley.interval;
       }
+      if(a.secondaryPending&&data.weapons[a.secondarySlot]?.actionWeapon){a.secondaryPending=false;if(a.secondaryEnabled!==false)a.skillPending=true;}
       if (a.skillPending) {
         a.skillPending = false;
         if (
@@ -1228,7 +1230,7 @@ export class World {
       };
       if (a.secondaryPending) {
         if (
-          !data.weapons[sub].mortar && a.secondaryEnabled !== false && availableSecondary.length>0 &&
+          !data.weapons[sub].actionWeapon && !data.weapons[sub].mortar && a.secondaryEnabled !== false && availableSecondary.length>0 &&
           this.time >= a.secondaryReady &&
           !a.secondaryRemaining &&
           !a.guarding &&

@@ -2,17 +2,17 @@
   "unit": "MS_06J",
   "allowedWeapons": [
     "ZN_HeatHawk_A",
-    "ZN_120mmMG@MS_06J",
-    "ZN_270mmBazooka@MS_06J",
+    "ZN_120mmMG_Common_Shoot_A",
+    "ZN_270mmBazooka",
     "ZN_MagellaCannon",
-    "ZN_120mmMG@MS_06J_Burst3"
+    "ZN_120mmMG_Burst3_Common_Shoot_A"
   ],
   "handheldSlots": {
     "0": "ZN_HeatHawk_A",
-    "1": "ZN_120mmMG@MS_06J",
-    "3": "ZN_270mmBazooka@MS_06J",
+    "1": "ZN_120mmMG_Common_Shoot_A",
+    "3": "ZN_270mmBazooka",
     "4": "ZN_MagellaCannon",
-    "5": "ZN_120mmMG@MS_06J_Burst3"
+    "5": "ZN_120mmMG_Burst3_Common_Shoot_A"
   },
   "fixedSlots": {
     "2": "ZN_MS_06J_LegMS"
@@ -88,7 +88,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MS_06J"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "扎古II J型",

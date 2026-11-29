@@ -835,5 +835,6 @@
     "damageComponents": {
       "shell": 750
     }
-  }
+  },
+  "compatibleUnits": []
 }

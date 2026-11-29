@@ -2,18 +2,18 @@
   "unit": "MS_06R_1",
   "allowedWeapons": [
     "ZN_HeatHawk_A",
-    "ZN_120mmMG@MS_06R_1",
-    "ZN_270mmBazooka@MS_06R_1",
-    "ZN_120mmMG@MS_06R_1_Burst3"
+    "ZN_120mmMG_Common_Shoot_A",
+    "ZN_270mmBazooka",
+    "ZN_120mmMG_Burst3_Common_Shoot_A"
   ],
   "handheldSlots": {
     "0": "ZN_HeatHawk_A",
-    "1": "ZN_120mmMG@MS_06R_1",
-    "3": "ZN_270mmBazooka@MS_06R_1",
-    "4": "ZN_120mmMG@MS_06R_1_Burst3"
+    "1": "ZN_120mmMG_Common_Shoot_A",
+    "3": "ZN_270mmBazooka",
+    "4": "ZN_120mmMG_Burst3_Common_Shoot_A"
   },
   "fixedSlots": {
-    "2": "none@MS_06R_1"
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -54,7 +54,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MS_06R_1"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "扎古II高机动型R-1",

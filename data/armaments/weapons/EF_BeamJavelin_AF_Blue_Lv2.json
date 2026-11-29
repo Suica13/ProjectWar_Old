@@ -2084,5 +2084,6 @@
   "libraryVariant": {
     "upgradeOf": "EF_BeamJavelin_AF_Blue",
     "animation": "A / F动画"
-  }
+  },
+  "compatibleUnits": []
 }

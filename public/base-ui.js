@@ -9,7 +9,7 @@ import {profileFiles} from './profile-files.js';
 import {previewActor} from './unit-preview.js';
 import {mountUnitEditor} from './unit-editor.js';
 import { ROOM_CAPACITY } from "./room-limits.js";
-import { respawnSeconds,loadoutCost,costLabel,orderedInventory,inventoryNumber,unitData, UNIT_IDS, kitSlot, normalizeLoadout, normalizeFormation, formationLoadouts, mainSlots, secondarySlots, normalizeInventory, inventoryUnits } from "./catalog.js";
+import { respawnSeconds,loadoutCost,costLabel,orderedInventory,inventoryNumber,unitData, UNIT_IDS, kitSlot, normalizeLoadout, normalizeFormation, formationLoadouts, mainSlots, weaponSlotNumber, secondarySlots, normalizeInventory, inventoryUnits } from "./catalog.js";
 import { assetUrl } from "./assets.js";
 import { drawActor } from "./skeleton.js";
 import { drawRoleBadge } from "./unit-badge.js";
@@ -345,9 +345,8 @@ export class BaseUI {
     });
     selectInfo(Math.min(this.infoTab || 0, panels.length - 1));
     const chosen = [
-      ...mainSlots(data,this.profile.kit).map((slot,index)=>[`MAIN ${index+1}`,data.weapons[slot]]),
-      ...secondarySlots(data,this.profile.kit).map((slot,i)=>[`SUB ${i+1} / Q / Tab`,data.weapons[slot]]),
-      ...(data.skills || []).map((w) => ["技能", w]),
+      ...mainSlots(data,this.profile.kit).map((slot,index)=>[`MAIN ${weaponSlotNumber(data,this.profile.kit,slot)}`,data.weapons[slot]]),
+      ...secondarySlots(data,this.profile.kit).map((slot,i)=>[`SUB ${weaponSlotNumber(data,this.profile.kit,slot,true)} / Q / Tab`,data.weapons[slot]]),
     ];
     for (const [slot, w] of chosen) {
       if (w.disabled) continue;
@@ -366,7 +365,7 @@ export class BaseUI {
         desc = document.createElement("p");
       tag.textContent = w.slot === "skill" ? "\u884c\u52a8 / E" : slot;
       const slotBadge=document.createElement("b");slotBadge.className="armament-slot";
-      slotBadge.textContent=w.slot==="skill"?"E":secondarySlots(data,this.profile.kit).includes(data.weapons.indexOf(w))?"Q":String(mainSlots(data,this.profile.kit).indexOf(data.weapons.indexOf(w))+1);
+      slotBadge.textContent=secondarySlots(data,this.profile.kit).includes(data.weapons.indexOf(w))?"Q":String(weaponSlotNumber(data,this.profile.kit,data.weapons.indexOf(w)));
       slotBadge.title=tag.textContent;card.append(slotBadge);
       title.textContent = w.name;
       desc.textContent = `伤害 ${w.damagePerShot || 0} · DP ${w.nativePayload?.DpDamage || 0} · COST +${w.costIncrement||0}`;

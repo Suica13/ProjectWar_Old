@@ -2181,5 +2181,6 @@
     "base": "EF_BeamDagger_Double_AALDF",
     "nativeLevelOne": "EF_BeamDagger_BF_B__lv1",
     "animation": "B / F动画"
-  }
+  },
+  "compatibleUnits": []
 }

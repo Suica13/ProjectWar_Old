@@ -3066,5 +3066,6 @@
     "combo": "AALDoubleF",
     "level": 1,
     "color": "Pink"
-  }
+  },
+  "compatibleUnits": []
 }

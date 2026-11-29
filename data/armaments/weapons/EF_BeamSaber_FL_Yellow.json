@@ -1177,5 +1177,6 @@
     "base": "EF_BeamSaber_AFB_Yellow",
     "nativeLevelOne": "EF_BeamSaber_FL_Yellow__lv1",
     "animation": "左手动画"
-  }
+  },
+  "compatibleUnits": []
 }

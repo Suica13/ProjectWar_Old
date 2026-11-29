@@ -3,13 +3,13 @@
   "allowedWeapons": [],
   "handheldSlots": {},
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@MS_06V",
+    "0": "Common_Cqb_BF_B_Common_Idle",
     "1": "ZN_MS_06V_Cannon",
-    "2": "none@MS_06V",
+    "2": "none",
     "3": "ZN_MS_06V_Cannon_Fake",
     "4": "Common_DoubleVulcan_MTank",
     "5": "ZN_MS_06V_MG",
-    "6": "Common_Mortar@MS_06V__native"
+    "6": "Common_Mortar_Common_Cannon_Shoot_A"
   },
   "kitMelee": {},
   "kits": [
@@ -32,7 +32,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MS_06V"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "扎古坦克",

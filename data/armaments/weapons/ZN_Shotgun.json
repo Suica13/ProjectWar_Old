@@ -1459,5 +1459,6 @@
       "shell": 600,
       "shellAP": 600
     }
-  }
+  },
+  "compatibleUnits": []
 }

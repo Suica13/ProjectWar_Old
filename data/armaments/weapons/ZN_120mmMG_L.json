@@ -779,5 +779,6 @@
     "base": "ZN_120mmMG",
     "nativeLevelOne": "ZN_120mmMG_L__lv1",
     "animation": "左手动画"
-  }
+  },
+  "compatibleUnits": []
 }

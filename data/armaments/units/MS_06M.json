@@ -7,8 +7,8 @@
     "1": "ZN_MS_06M_MSL"
   },
   "fixedSlots": {
-    "0": "Common_Cqb_A@MS_06M",
-    "2": "none@MS_06M",
+    "0": "Common_Cqb_A",
+    "2": "none",
     "3": "ZN_MS_06M_SMS",
     "4": "ZN_MS_06M_SMS_L"
   },
@@ -31,7 +31,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MS_06M"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "水中型扎古",

@@ -1259,5 +1259,6 @@
       "meleeBeam": 2500
     }
   },
-  "sharedMelee": true
+  "sharedMelee": true,
+  "compatibleUnits": []
 }

@@ -730,5 +730,6 @@
     "upgradeOf": "ZN_BeamBazooka",
     "animation": "A动画",
     "nativeLevelOne": "ZN_BeamBazooka__lv1"
-  }
+  },
+  "compatibleUnits": []
 }

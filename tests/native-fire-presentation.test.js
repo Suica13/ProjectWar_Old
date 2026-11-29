@@ -4,12 +4,12 @@ const report=JSON.parse(fs.readFileSync('data/native-fire-presentation.json')),a
 test('all audited ranged weapons retain their native firing sound after template compilation',()=>{
  assert.equal(report.unresolved.length,0);assert.ok(report.checked>=284);
  for(const[key,native]of Object.entries(report.weapons)){
-  const w=armory.weapons[key].weapon;assert.deepEqual(w.sound||null,native.sound,key);
+  const w=armory.weapons[armory.aliases?.[key]||key].weapon;assert.deepEqual(w.sound||null,native.sound,key);
   if(w.sound)assert.ok(fs.existsSync('public/assets/'+w.sound.file.replace('../../','')),key);
  }
 });
 test('beam guns use the small native projectile, beam rifles retain their own projectile',()=>{
- for(const key of report.smallBeams)assert.equal(armory.weapons[key].weapon.projectile.texture,'../../projectiles/Beam_1.png',key);
+ for(const key of report.smallBeams)assert.equal(armory.weapons[armory.aliases?.[key]||key].weapon.projectile.texture,'../../projectiles/Beam_1.png',key);
  assert.equal(armory.weapons.EF_GroundTypeBeamRifle.weapon.projectile.texture,'../../projectiles/Beam_2.png');
 });
 test('fresh template imports preserve native sound and small beam texture without changing template numbers',()=>{

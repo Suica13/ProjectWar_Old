@@ -2,23 +2,23 @@
   "unit": "RX_78XX",
   "allowedWeapons": [
     "EF_BeamDagger_Double_AALDF",
-    "EF_90mmMG@RX_78XX",
+    "EF_90mmMG_Lv2",
     "EF_75mmMG_Double",
     "EF_75mmMG_Double_L",
-    "Common_Grenade_B@RX_78XX",
-    "EF_90mmMG@RX_78XX_Burst3"
+    "Common_Grenade_B",
+    "EF_90mmMG_Lv2_Burst3"
   ],
   "handheldSlots": {
     "0": "EF_BeamDagger_Double_AALDF",
-    "1": "EF_90mmMG@RX_78XX",
+    "1": "EF_90mmMG_Lv2",
     "3": "EF_75mmMG_Double",
     "4": "EF_75mmMG_Double_L",
-    "5": "Common_Grenade_B@RX_78XX",
-    "7": "EF_90mmMG@RX_78XX_Burst3"
+    "5": "Common_Grenade_B",
+    "7": "EF_90mmMG_Lv2_Burst3"
   },
   "fixedSlots": {
-    "2": "none@RX_78XX",
-    "6": "Common_DoubleVulcan_MS@RX_78XX"
+    "2": "none",
+    "6": "Common_DoubleVulcan_MS_Lv2"
   },
   "kitMelee": {},
   "kits": [
@@ -73,7 +73,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@RX_78XX"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "精灵高达",

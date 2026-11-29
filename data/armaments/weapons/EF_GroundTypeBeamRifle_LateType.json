@@ -701,5 +701,6 @@
     "base": "EF_GroundTypeBeamRifle",
     "nativeLevelOne": "EF_GroundTypeBeamRifle_LateType__lv1",
     "animation": "A动画"
-  }
+  },
+  "compatibleUnits": []
 }

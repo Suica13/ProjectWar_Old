@@ -2,19 +2,19 @@
   "unit": "RGM_79_E",
   "allowedWeapons": [
     "EF_BeamSaber_A",
-    "EF_90mmMG@RGM_79_E",
-    "EF_HypeBazooka@RGM_79_E",
-    "EF_90mmMG@RGM_79_E_Burst3"
+    "EF_90mmMG",
+    "EF_HypeBazooka",
+    "EF_90mmMG_Burst3"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_A",
-    "1": "EF_90mmMG@RGM_79_E",
-    "3": "EF_HypeBazooka@RGM_79_E",
-    "5": "EF_90mmMG@RGM_79_E_Burst3"
+    "1": "EF_90mmMG",
+    "3": "EF_HypeBazooka",
+    "5": "EF_90mmMG_Burst3"
   },
   "fixedSlots": {
-    "2": "none@RGM_79_E",
-    "4": "Common_DoubleVulcan_MS@RGM_79_E"
+    "2": "none",
+    "4": "Common_DoubleVulcan_MS"
   },
   "kitMelee": {},
   "kits": [
@@ -59,7 +59,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@RGM_79_E"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "吉姆初期型",

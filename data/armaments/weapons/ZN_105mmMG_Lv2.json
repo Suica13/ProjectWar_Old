@@ -801,5 +801,6 @@
     "upgradeOf": "ZN_105mmMG",
     "animation": "A动画",
     "nativeLevelOne": "ZN_105mmMG__lv1"
-  }
+  },
+  "compatibleUnits": []
 }

@@ -697,5 +697,6 @@
       "shell": 8500
     }
   },
-  "libraryNumber": 301
+  "libraryNumber": 301,
+  "compatibleUnits": []
 }

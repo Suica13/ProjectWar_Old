@@ -2181,5 +2181,6 @@
     "upgradeOf": "ZN_HeatHawk_BF",
     "animation": "B / F动画",
     "nativeLevelOne": "ZN_HeatHawk_A__lv1"
-  }
+  },
+  "compatibleUnits": []
 }

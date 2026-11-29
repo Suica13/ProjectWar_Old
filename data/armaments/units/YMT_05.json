@@ -3,12 +3,12 @@
   "allowedWeapons": [],
   "handheldSlots": {},
   "fixedSlots": {
-    "0": "Common_Cqb_A@YMT_05",
+    "0": "Common_Cqb_A",
     "1": "ZN_YMT_05_MainCannon_AP",
-    "2": "none@YMT_05",
+    "2": "none",
     "3": "ZN_YMT_05_MainCannon_HE",
     "4": "ZN_105mmMG_L",
-    "5": "Common_Mortar_Bombing_Shell_Napalm@YMT_05__native"
+    "5": "Common_Mortar_Bombing_Shell_Napalm_Common_Cannon_Shoot_A"
   },
   "kitMelee": {},
   "kits": [
@@ -30,7 +30,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@YMT_05__native"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "斗狼",

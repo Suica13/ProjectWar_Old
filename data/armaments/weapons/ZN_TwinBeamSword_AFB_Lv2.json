@@ -3063,5 +3063,6 @@
   "libraryVariant": {
     "upgradeOf": "ZN_TwinBeamSword_AFB",
     "animation": "A / F / B动画"
-  }
+  },
+  "compatibleUnits": []
 }

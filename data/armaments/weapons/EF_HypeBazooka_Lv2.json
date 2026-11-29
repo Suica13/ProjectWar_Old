@@ -695,5 +695,6 @@
     "upgradeOf": "EF_HypeBazooka",
     "animation": "A动画",
     "nativeLevelOne": "EF_HypeBazooka__lv1"
-  }
+  },
+  "compatibleUnits": []
 }

@@ -191,7 +191,7 @@
     "baseTurnSpeed": 1.75,
     "shieldSpeed": 0.95
   },
-  "wip": false,
+  "wip": true,
   "kitEquipment": {
     "beam_spray": [
       {
@@ -211,8 +211,8 @@
       },
       {
         "key": "Common_Push_A",
-        "role": "action",
-        "order": 1
+        "role": "secondary",
+        "order": 2
       }
     ]
   },

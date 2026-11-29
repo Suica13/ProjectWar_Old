@@ -1,10 +1,23 @@
 ﻿import fs from 'node:fs';import path from 'node:path';import {createHash,randomBytes} from 'node:crypto';
+import {Worker} from 'node:worker_threads';
 import {readArmory,compileArmaments} from './build-armaments.mjs';
 const revision=a=>createHash('sha256').update(JSON.stringify(a)).digest('hex');
-export function editorStore(root){
- const directory=path.join(root,'data/armaments'),runtimeFile=path.join(root,'public/assets/rgm79.json'),token=randomBytes(32).toString('hex');
+export function editorStore(root,saveToken=randomBytes(32).toString('hex')){
+ const directory=path.join(root,'data/armaments'),runtimeFile=path.join(root,'public/assets/rgm79.json'),token=saveToken;
+ let pendingSave=Promise.resolve();
  return {
   data(){const armory=readArmory(directory);return{armory,revision:revision(armory),saveToken:token,saveEndpoint:'/editor-save',nativeConfigurations:JSON.parse(fs.readFileSync(path.join(directory,'native-configurations.json'),'utf8'))};},
+  // A fresh worker reloads the entire compiler dependency graph on every save.
+  // Queue transactions so revision checks and source writes remain serialized.
+  saveFresh(body){
+   const run=()=>new Promise((resolve,reject)=>{
+    const worker=new Worker(new URL('./editor-save-worker.mjs',import.meta.url),{workerData:{root,token,body}});
+    let settled=false;
+    worker.once('message',message=>{settled=true;if(message.error)reject(Object.assign(Error(message.error),{status:message.status}));else resolve(message.result);});
+    worker.once('error',reject);worker.once('exit',code=>{if(!settled)reject(Error('Editor save worker exited: '+code));});
+   });
+   const next=pendingSave.then(run);pendingSave=next.catch(()=>{});return next;
+  },
   save(body){
    if(body.token!==token)throw Object.assign(Error('Invalid editor token'),{status:403});
    const old=readArmory(directory);if(body.revision!==revision(old))throw Object.assign(Error('Project changed; reload the editor before saving.'),{status:409});
@@ -27,6 +40,6 @@ export async function handleEditorRequest(store,req,res){
  const respond=(code,data)=>{res.writeHead(code,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data));};
  if(req.method!=='POST'){respond(405,{error:'POST required'});return;}
  if(req.headers.origin&&req.headers.origin!==`http://${req.headers.host}`){respond(403,{error:'Local editor origin required'});return;}
- try{let bytes=0,parts=[];for await(const part of req){bytes+=part.length;if(bytes>16*1024*1024)throw Error('Configuration too large');parts.push(part);}respond(200,store.save(JSON.parse(Buffer.concat(parts).toString('utf8'))));}
+ try{let bytes=0,parts=[];for await(const part of req){bytes+=part.length;if(bytes>16*1024*1024)throw Error('Configuration too large');parts.push(part);}respond(200,await store.saveFresh(JSON.parse(Buffer.concat(parts).toString('utf8'))));}
  catch(error){respond(error.status||400,{error:error.message});}
 }

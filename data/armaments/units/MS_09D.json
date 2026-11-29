@@ -2,20 +2,20 @@
   "unit": "MS_09D",
   "allowedWeapons": [
     "ZN_HeatSaber_AF",
-    "ZN_MMP80MG@MS_09D",
-    "ZN_360mmBazooka@MS_09D",
-    "ZN_MMP80MG@MS_09D_Burst3"
+    "ZN_MMP80MG_Common_Shoot_A",
+    "ZN_360mmBazooka_Common_Shoot_A",
+    "ZN_MMP80MG_Burst3_Common_Shoot_A"
   ],
   "handheldSlots": {
     "0": "ZN_HeatSaber_AF",
-    "1": "ZN_MMP80MG@MS_09D",
-    "3": "ZN_360mmBazooka@MS_09D",
-    "6": "ZN_MMP80MG@MS_09D_Burst3"
+    "1": "ZN_MMP80MG_Common_Shoot_A",
+    "3": "ZN_360mmBazooka_Common_Shoot_A",
+    "6": "ZN_MMP80MG_Burst3_Common_Shoot_A"
   },
   "fixedSlots": {
-    "2": "none@MS_09D",
-    "4": "ZN_MS_09_ChestBeam@MS_09D",
-    "5": "ZN_Panzerfaust@MS_09D"
+    "2": "none",
+    "4": "ZN_MS_09_ChestBeam",
+    "5": "ZN_Panzerfaust_Common_Shoot_A_L"
   },
   "kitMelee": {},
   "kits": [
@@ -48,7 +48,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MS_09D"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "大魔热带式样",

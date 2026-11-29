@@ -2,25 +2,25 @@
   "unit": "RX_80PR",
   "allowedWeapons": [
     "EF_BeamSaber_AF_Fast_A",
-    "EF_90mmMG@RX_80PR",
-    "EF_GroundTypeBeamRifle@RX_80PR",
-    "EF_GroundTypeBazooka@RX_80PR",
-    "EF_90mmMG@RX_80PR_Burst3"
+    "EF_90mmMG_Lv2",
+    "EF_GroundTypeBeamRifle",
+    "EF_GroundTypeBazooka_Lv2",
+    "EF_90mmMG_Lv2_Burst3"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_AF_Fast_A",
-    "1": "EF_90mmMG@RX_80PR",
-    "3": "EF_GroundTypeBeamRifle@RX_80PR",
-    "4": "EF_GroundTypeBazooka@RX_80PR",
-    "10": "EF_90mmMG@RX_80PR_Burst3"
+    "1": "EF_90mmMG_Lv2",
+    "3": "EF_GroundTypeBeamRifle",
+    "4": "EF_GroundTypeBazooka_Lv2",
+    "10": "EF_90mmMG_Lv2_Burst3"
   },
   "fixedSlots": {
-    "2": "none@RX_80PR",
+    "2": "none",
     "5": "Common_ArmBR_Pink",
     "6": "Common_ArmBR_Pink_L",
     "7": "EF_RX_80PR_LegMS",
     "8": "EF_RX_80PR_LegMS_L",
-    "9": "Common_DoubleVulcan_MS@RX_80PR"
+    "9": "Common_DoubleVulcan_MS_Lv2"
   },
   "kitMelee": {},
   "kits": [
@@ -91,7 +91,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@RX_80PR"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "苍白骑士",

@@ -4,20 +4,20 @@
     "EF_BeamSaber_AF",
     "EF_RGM_79DO_BR",
     "EF_RGM_79DO_BR_R",
-    "EF_HypeBazooka@RGM_79DO",
-    "EF_90mmMG@RGM_79DO",
-    "EF_90mmMG@RGM_79DO_Burst3"
+    "EF_HypeBazooka_Lv2",
+    "EF_90mmMG_Lv2",
+    "EF_90mmMG_Lv2_Burst3"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_AF",
     "1": "EF_RGM_79DO_BR",
     "3": "EF_RGM_79DO_BR_R",
-    "4": "EF_HypeBazooka@RGM_79DO",
-    "5": "EF_90mmMG@RGM_79DO",
-    "6": "EF_90mmMG@RGM_79DO_Burst3"
+    "4": "EF_HypeBazooka_Lv2",
+    "5": "EF_90mmMG_Lv2",
+    "6": "EF_90mmMG_Lv2_Burst3"
   },
   "fixedSlots": {
-    "2": "none@RGM_79DO"
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -60,7 +60,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@RGM_79DO"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "吉姆优越型",

@@ -8,10 +8,10 @@
   },
   "fixedSlots": {
     "0": "Common_Cqb_BF_B",
-    "2": "Common_DoubleVulcan_MS@RX_77_2",
+    "2": "Common_DoubleVulcan_MS_Lv2",
     "3": "Common_DoubleCannon",
     "4": "EF_RX_77_2_MS",
-    "5": "Common_MortarDouble@RX_77_2__native"
+    "5": "Common_MortarDouble_Lv2"
   },
   "kitMelee": {},
   "kits": [
@@ -65,7 +65,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@RX_77_2"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "钢加农",

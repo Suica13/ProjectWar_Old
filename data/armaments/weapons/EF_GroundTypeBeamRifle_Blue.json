@@ -719,5 +719,6 @@
     "damageComponents": {
       "beam": 6000
     }
-  }
+  },
+  "compatibleUnits": []
 }

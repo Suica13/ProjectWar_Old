@@ -3,11 +3,11 @@
   "allowedWeapons": [],
   "handheldSlots": {},
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@MS_12",
+    "0": "Common_Cqb_BF_B_Common_Idle",
     "1": "ZN_MS_12_Cannon",
-    "2": "none@MS_12",
+    "2": "none",
     "3": "ZN_MS_12_MG",
-    "4": "Common_Mortar@MS_12__native"
+    "4": "Common_Mortar_Common_Cannon_Shoot_A"
   },
   "kitMelee": {},
   "kits": [
@@ -28,7 +28,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MS_12__native"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "吉刚",

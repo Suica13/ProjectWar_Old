@@ -2,14 +2,14 @@
   "unit": "MS_06E",
   "allowedWeapons": [
     "ZN_HeatHawk_A",
-    "ZN_105mmMG@MS_06E"
+    "ZN_105mmMG"
   ],
   "handheldSlots": {
     "0": "ZN_HeatHawk_A",
-    "1": "ZN_105mmMG@MS_06E"
+    "1": "ZN_105mmMG"
   },
   "fixedSlots": {
-    "2": "none@MS_06E"
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -29,7 +29,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MS_06E"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "扎古强行侦查型",

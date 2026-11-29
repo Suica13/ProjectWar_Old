@@ -111,10 +111,10 @@
     "muzzle": {
       "mounts": [
         {
-          "bone": "Body",
-          "offset": {
-            "x": 11,
-            "y": 10
+          "layer": "ZN_MS_06K_BigGun_R",
+          "point": {
+            "x": -1.176470588235294,
+            "y": -2.9411764705882355
           }
         },
         {
@@ -681,5 +681,6 @@
     "damageComponents": {
       "shell": 1250
     }
-  }
+  },
+  "compatibleUnits": []
 }

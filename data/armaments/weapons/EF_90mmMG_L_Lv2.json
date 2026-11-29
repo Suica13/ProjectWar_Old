@@ -1137,5 +1137,6 @@
     "nativeLevelOne": "EF_90mmMG_L__lv1",
     "animation": "A_L / A_FA动画",
     "upgradeOf": "EF_90mmMG_L"
-  }
+  },
+  "compatibleUnits": []
 }

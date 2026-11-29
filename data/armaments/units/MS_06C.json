@@ -9,7 +9,7 @@
     "1": "ZN_MS_06C_Bombing_Nuke"
   },
   "fixedSlots": {
-    "2": "none@MS_06C"
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -29,7 +29,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MS_06C"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "扎古II C型",

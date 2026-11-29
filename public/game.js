@@ -1,3 +1,4 @@
+import {renderInterest} from './render-interest.js';
 import {drawTreeCanopies,aboveTreeCanopy} from './map-chunks.js';
 import {pvpMapById} from './pvp-map-catalog.js';
 import {drawEnvironmentActor,drawEnvironmentShadows} from './actor-composite.js';
@@ -35,7 +36,7 @@ import { drawRoleBadge } from "./unit-badge.js";
 import { Spectator } from "./spectator.js";
 import { loadBattleMap, drawBattleMap, scaledMap, warmBattleMap } from "./battle-map.js";
 import { settings, volume, saveSettings } from "./settings.js";
-import { unitData, mainSlots, formationLoadouts } from "./catalog.js";
+import { unitData, mainSlots, weaponSlotNumber, formationLoadouts } from "./catalog.js";
 import {
   World,
   weaponTuning,
@@ -865,7 +866,8 @@ addEventListener("keydown", (e) => {
   if (/^Digit[1-5]$/.test(e.code)) {
     const actor=state?.actors.find(a=>a.id===id);
     const equipped=mainSlots(unitData(data,actor||base.profile.unit),actor?.kit||base.profile.kit);
-    const selected=equipped[Number(e.code.slice(-1))-1];
+    const model=unitData(data,actor||base.profile.unit),kit=actor?.kit||base.profile.kit;
+    const selected=equipped.find(s=>weaponSlotNumber(model,kit,s)===Number(e.code.slice(-1)));
     if(selected!=null)slot=selected;
   }
   send();
@@ -953,13 +955,17 @@ function updateHud(me) {
   const model = unitData(data, me);
   const sub=me.secondarySlot??2;
   const hasSecondary=secondarySlots(model,me.kit).length>0&&!!model.weapons[sub];
+  $('skillPad').hidden=true;
   $('transformPad').hidden=!transformAbility(model.unit);$('cycleSecondaryPad').hidden=secondarySlots(model,me.kit).length<2;
   $('systemPad').hidden=!systemAbility(model.unit);$('flightPad').hidden=!flightAbility(model.unit);
   const shownPrimary=me.slot>0?me.slot:me.primarySlot??1;
-  const keyIndex=mainSlots(model,me.kit).indexOf(shownPrimary)+1;
+  const equippedMain=mainSlots(model,me.kit);
+  document.querySelector('[data-slot="0"]').hidden=!equippedMain.includes(0);
+  document.querySelector('[data-slot="1"]').hidden=!equippedMain.some(s=>s!==0);
+  const keyIndex=weaponSlotNumber(model,me.kit,shownPrimary);
   document.querySelector('[data-slot="1"] kbd').textContent=String(keyIndex);
   $("meleeWeaponName").textContent = model.weapons[0].name;
-  $("secondaryButton").hidden=false;
+  $("secondaryButton").hidden=!hasSecondary;
   $("secondaryButton").disabled=!hasSecondary;
   $("secondaryButton").classList.toggle("empty-slot",!hasSecondary);
   $("secondaryButton").querySelector('kbd').textContent=secondarySlots(model,me.kit).length>1?'Q / Tab':'Q';
@@ -1146,7 +1152,7 @@ function drawWorld(me, actors, time) {
   }
   drawArtilleryWarnings(ctx,[...state.projectiles,...(!localWorld?localMotion?.world?.projectiles||[]:[])],data,me.team,time);
   effects.drawGround(ctx,actors.map(a=>({...a,inSpace:data.battleMap?.environment==="space",submerged:isSubmerged(data.battleMap,a),overWater:waterAt(data.battleMap,a)})),time,visible);
-  const visibleActors=actors.filter(a=>visible(a)&&!(a.hp<=0&&(a.exploded||time-a.clipStart>=data.presentation.deathDelay)));
+  const visibleActors=renderInterest(actors,me,bounds,time).filter(a=>!(a.hp<=0&&(a.exploded||time-a.clipStart>=data.presentation.deathDelay)));
   const gpuShadows=settings.shadows&&drawEnvironmentShadows(ctx,data,images,visibleActors,time,TUNING.scale,crowded,me);
   for(const airborne of [false,true]) {
   if(airborne)drawTreeCanopies(ctx,data.battleMap,mapCanvas,bounds);

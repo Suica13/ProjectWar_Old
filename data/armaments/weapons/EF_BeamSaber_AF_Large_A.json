@@ -2091,5 +2091,6 @@
     "base": "EF_BeamSaber_A",
     "nativeLevelOne": "EF_BeamSaber_AF_Large_A__lv1",
     "animation": "A / F动画"
-  }
+  },
+  "compatibleUnits": []
 }

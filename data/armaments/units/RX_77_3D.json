@@ -1,26 +1,26 @@
 {
   "unit": "RX_77_3D",
   "allowedWeapons": [
-    "EF_RX_77_2_BR@RX_77_3D",
+    "EF_RX_77_2_BR",
     "EF_BalzacBazooka",
-    "EF_90mmMG@RX_77_3D",
-    "Common_Grenade_B@RX_77_3D",
-    "EF_90mmMG@RX_77_3D_Burst3"
+    "EF_90mmMG_Lv2",
+    "Common_Grenade_B",
+    "EF_90mmMG_Lv2_Burst3"
   ],
   "handheldSlots": {
-    "4": "EF_RX_77_2_BR@RX_77_3D",
+    "4": "EF_RX_77_2_BR",
     "5": "EF_BalzacBazooka",
-    "6": "EF_90mmMG@RX_77_3D",
-    "7": "Common_Grenade_B@RX_77_3D",
-    "10": "EF_90mmMG@RX_77_3D_Burst3"
+    "6": "EF_90mmMG_Lv2",
+    "7": "Common_Grenade_B",
+    "10": "EF_90mmMG_Lv2_Burst3"
   },
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@RX_77_3D",
-    "1": "Common_DoubleCannon@RX_77_3D",
-    "2": "none@RX_77_3D",
+    "0": "Common_Cqb_BF_B",
+    "1": "Common_DoubleCannon",
+    "2": "none",
     "3": "Common_DoubleCannon_L",
-    "8": "Common_DoubleVulcan_MS@RX_77_3D",
-    "9": "Common_MortarDouble@RX_77_3D__native"
+    "8": "Common_DoubleVulcan_MS_Lv2",
+    "9": "Common_MortarDouble_Lv2"
   },
   "kitMelee": {},
   "kits": [
@@ -91,7 +91,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@RX_77_3D"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "钢加农重装型D",

@@ -7,7 +7,7 @@ function setup(unit='RGM_79_G'){const data=structuredClone(source),world=new Wor
 function configure(w,kind,values={}){const entry={weapon:w,mountType:'handheld'};w.parameters={...weaponParameters(entry),kind,...values};applyWeaponParameters(entry);return w;}
 const step=(w,n)=>{for(let i=0;i<n;i++)w.step(1/60);};
 test('every listed family has a compact schema and no native payload / art fields',()=>{
- assert.equal(Object.keys(PARAMETER_KINDS).length,23);
+ assert.equal(Object.keys(PARAMETER_KINDS).length,24);
  for(const k of Object.keys(PARAMETER_KINDS)){const fields=parameterFields(k);assert.ok(fields.length>=11&&fields.length<=25,k);assert.equal(new Set(fields).size,fields.length);assert.ok(!fields.includes('nativePayload'));}
  assert.ok(parameterFields('charge_beam').includes('damage2'));assert.ok(!parameterFields('beam_rifle').includes('reload'));
  assert.ok(parameterFields('missile').includes('vulnerable'));assert.ok(parameterFields('mortar').includes('fallTime'));

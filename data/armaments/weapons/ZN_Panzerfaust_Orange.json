@@ -4,7 +4,8 @@
   "sourceUnit": "EMS_10",
   "mountType": "fixed",
   "compatibleUnits": [
-    "EMS_10"
+    "EMS_10",
+    "EMS_10_1"
   ],
   "weapon": {
     "id": "ZN_Panzerfaust_Orange",

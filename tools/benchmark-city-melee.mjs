@@ -4,7 +4,7 @@ const server=http.createServer((req,res)=>{let url=new URL(req.url,'http://local
 const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
 try{const page=await browser.newPage({viewport:{width:1920,height:1080}});await page.goto('http://127.0.0.1:'+server.address().port);
 const session=await page.context().newCDPSession(page);await session.send("Profiler.enable");await session.send("Profiler.start");
-const result=await page.evaluate(async()=>{
+const result=await page.evaluate(async(useLOD)=>{
  const {World}=await import('/public/simulation.js'),{loadImages}=await import('/public/skeleton.js'),{drawEnvironmentActor,drawEnvironmentShadows}=await import('/public/actor-composite.js'),{BattleGL}=await import('/public/battle-gl.js');
  const data=await(await fetch('/assets/rgm79.json')).json();data.roster={RGM_79_G:data.roster.RGM_79_G,MS_06F:data.roster.MS_06F,MS_09:data.roster.MS_09};
 
@@ -20,7 +20,7 @@ const result=await page.evaluate(async()=>{
  const start=performance.now();world.step(1/60);const middle=performance.now();
  ctx.beginFrame();ctx.save();const bx=data.battleMap.width/2-960+Math.sin(frame/100)*400,by=data.battleMap.height/2-540;ctx.translate(-bx,-by);
  const bounds={x:bx,y:by,width:1920,height:1080};const snapshot=world.snapshot();effects.ingest(snapshot.events,world.time,actors[0],false);drawBattleMap(ctx,data.battleMap,terrain,snapshot.buildings,bounds);effects.drawGround(ctx,actors,world.time);
- const visible=actors.filter(a=>a.x>bx-200&&a.x<bx+2120&&a.y>by-200&&a.y<by+1280);
+ const {renderInterest}=await import('/public/render-interest.js');const visible=renderInterest(actors,actors[0],bounds,world.time,useLOD);
  const gpuShadows=drawEnvironmentShadows(ctx,data,images,visible,world.time,2.6,true,actors[0]);
  for(const air of [false,true]){if(air)drawTreeCanopies(ctx,data.battleMap,terrain,bounds);for(const a of visible)if(aboveTreeCanopy(a)===air)drawEnvironmentActor(ctx,data,images,a,world.time,2.6,true,actors[0],false);}
  trails.draw(ctx,world.projectiles,world.time,0,true);for(const p of world.projectiles)drawProjectile(ctx,data,fxImages,p,0,true);effects.draw(ctx,actors,world.time,actors[0],false,()=>true,true);
@@ -28,7 +28,7 @@ const result=await page.evaluate(async()=>{
  }
  const stats=v=>{v.sort((a,b)=>a-b);return {mean:+(v.reduce((a,b)=>a+b,0)/v.length).toFixed(2),p95:+v[Math.floor(v.length*.95)].toFixed(2),max:+v.at(-1).toFixed(2)};};
  rows.push({map:'city',ai:59,frames:480,aiProfile:world.profileAI,simulationMs:stats(sim),renderMs:stats(render),cpuMs:stats(times),frameMs:stats(frames)});
- return {userAgent:navigator.userAgent,rows};});
+ return {userAgent:navigator.userAgent,rows};},process.env.RENDER_LOD!=='0');
 const {profile}=await session.send('Profiler.stop');const counts=new Map();for(const id of profile.samples||[])counts.set(id,(counts.get(id)||0)+1);result.hotspots=profile.nodes.map(n=>({name:n.callFrame.functionName,url:n.callFrame.url,line:n.callFrame.lineNumber,samples:counts.get(n.id)||0})).sort((a,b)=>b.samples-a.samples).slice(0,15);
 fs.mkdirSync('tmp/performance',{recursive:true});fs.writeFileSync('tmp/performance/melee-'+tag+'.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));
 }finally{await browser.close();await new Promise(r=>server.close(r));}

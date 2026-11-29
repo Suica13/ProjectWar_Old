@@ -3,15 +3,15 @@
   "allowedWeapons": [],
   "handheldSlots": {},
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@RTX_440",
+    "0": "Common_Cqb_BF_B_Common_Idle",
     "1": "EF_RTX_440_Rocket",
-    "2": "none@RTX_440",
+    "2": "none",
     "3": "EF_RTX_440_Rocket_L",
     "4": "Common_Cannon_NoStop",
     "5": "EF_RTX_440_HandGun",
     "6": "EF_RTX_440_HandGun_L",
     "7": "EF_RTX_440_Flamethrower",
-    "8": "Common_Mortar_Bombing_MS@RTX_440__native"
+    "8": "Common_Mortar_Bombing_MS"
   },
   "kitMelee": {},
   "kits": [
@@ -34,7 +34,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@RTX_440"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "强袭型钢坦克",

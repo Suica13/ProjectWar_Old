@@ -672,5 +672,6 @@
     "upgradeOf": "ZN_380mmBazooka",
     "animation": "A动画",
     "nativeLevelOne": "ZN_360mmBazooka__lv1"
-  }
+  },
+  "compatibleUnits": []
 }

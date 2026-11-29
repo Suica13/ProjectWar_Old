@@ -1106,5 +1106,6 @@
     "upgradeOf": "EF_BeamSaber_A",
     "animation": "A动画",
     "nativeLevelOne": "EF_BeamSaber_A__lv1"
-  }
+  },
+  "compatibleUnits": []
 }

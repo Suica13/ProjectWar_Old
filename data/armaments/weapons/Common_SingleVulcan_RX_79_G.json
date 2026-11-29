@@ -4,7 +4,8 @@
   "sourceUnit": "RX_79_G",
   "mountType": "fixed",
   "compatibleUnits": [
-    "RX_79_G"
+    "RX_79_G",
+    "RX_79_G_WithBackpack"
   ],
   "weapon": {
     "id": "Common_SingleVulcan_RX_79_G",

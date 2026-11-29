@@ -2169,5 +2169,6 @@
     "upgradeOf": "EF_BeamJavelin_BF",
     "animation": "B / F动画"
   },
-  "libraryNumber": 189
+  "libraryNumber": 189,
+  "compatibleUnits": []
 }

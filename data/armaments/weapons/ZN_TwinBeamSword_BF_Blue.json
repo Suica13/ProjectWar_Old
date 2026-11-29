@@ -2157,5 +2157,6 @@
     "combo": "BF",
     "level": 1,
     "color": "Blue"
-  }
+  },
+  "compatibleUnits": []
 }

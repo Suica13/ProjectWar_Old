@@ -2331,5 +2331,6 @@
     "nativeLevelOne": "GBO2_EF_BeamSaber_Double_DBDF__lv1",
     "animation": "双持动画"
   },
-  "libraryNumber": 386
+  "libraryNumber": 386,
+  "compatibleUnits": []
 }

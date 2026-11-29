@@ -3,11 +3,11 @@
   "allowedWeapons": [],
   "handheldSlots": {},
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@RMV_1",
+    "0": "Common_Cqb_BF_B_Common_Idle",
     "1": "EF_RMV_1_Cannon",
-    "2": "none@RMV_1",
+    "2": "none",
     "3": "EF_RMV_1_DoubleMS",
-    "4": "Common_MortarDouble@RMV_1__native"
+    "4": "Common_MortarDouble_Common_Cannon_Shoot_A"
   },
   "kitMelee": {},
   "kits": [
@@ -28,7 +28,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@RMV_1__native"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "钢坦克II",

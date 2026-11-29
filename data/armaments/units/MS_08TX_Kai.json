@@ -2,14 +2,14 @@
   "unit": "MS_08TX_Kai",
   "allowedWeapons": [
     "ZN_HeatSword_Double_DBDF",
-    "ZN_Shotgun@MS_08TX_Kai"
+    "ZN_Shotgun"
   ],
   "handheldSlots": {
     "0": "ZN_HeatSword_Double_DBDF",
-    "1": "ZN_Shotgun@MS_08TX_Kai"
+    "1": "ZN_Shotgun"
   },
   "fixedSlots": {
-    "2": "none@MS_08TX_Kai",
+    "2": "none",
     "3": "Common_ArmGL",
     "4": "ZN_MS_08TX_Kai_LegMS",
     "5": "ZN_MS_08TX_Kai_LegMS_L"
@@ -34,7 +34,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MS_08TX_Kai"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "伊芙利特改",

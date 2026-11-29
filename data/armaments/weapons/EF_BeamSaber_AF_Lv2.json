@@ -2089,5 +2089,6 @@
   "libraryVariant": {
     "upgradeOf": "EF_BeamSaber_AF",
     "animation": "A / F动画"
-  }
+  },
+  "compatibleUnits": []
 }

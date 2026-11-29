@@ -804,5 +804,6 @@
       "shell": 425,
       "shellAP": 250
     }
-  }
+  },
+  "compatibleUnits": []
 }

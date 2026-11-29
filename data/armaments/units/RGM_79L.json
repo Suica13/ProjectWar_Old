@@ -2,18 +2,18 @@
   "unit": "RGM_79L",
   "allowedWeapons": [
     "EF_BeamSaber_BF",
-    "EF_90mmMG@RGM_79L",
+    "EF_90mmMG",
     "EF_BOWA_BeamGun",
-    "EF_90mmMG@RGM_79L_Burst3"
+    "EF_90mmMG_Burst3"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_BF",
-    "1": "EF_90mmMG@RGM_79L",
+    "1": "EF_90mmMG",
     "3": "EF_BOWA_BeamGun",
-    "4": "EF_90mmMG@RGM_79L_Burst3"
+    "4": "EF_90mmMG_Burst3"
   },
   "fixedSlots": {
-    "2": "Common_DoubleVulcan_MS@RGM_79L"
+    "2": "Common_DoubleVulcan_MS"
   },
   "kitMelee": {},
   "kits": [
@@ -65,7 +65,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@RGM_79L"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "轻装吉姆",

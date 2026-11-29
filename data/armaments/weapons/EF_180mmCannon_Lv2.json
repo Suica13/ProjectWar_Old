@@ -599,5 +599,6 @@
     "upgradeOf": "EF_180mmCannon",
     "animation": "Two_Handed_A动画",
     "nativeLevelOne": "EF_180mmCannon__lv1"
-  }
+  },
+  "compatibleUnits": []
 }

@@ -2170,5 +2170,6 @@
     "nativeLevelOne": "EF_BeamSaber_BF_Yellow_B__lv1",
     "animation": "B / F动画",
     "upgradeOf": "EF_BeamSaber_BF_Yellow_B"
-  }
+  },
+  "compatibleUnits": []
 }

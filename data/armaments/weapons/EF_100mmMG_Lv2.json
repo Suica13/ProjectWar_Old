@@ -798,5 +798,6 @@
     "upgradeOf": "EF_100mmMG",
     "animation": "A动画",
     "nativeLevelOne": "EF_100mmMG__lv1"
-  }
+  },
+  "compatibleUnits": []
 }

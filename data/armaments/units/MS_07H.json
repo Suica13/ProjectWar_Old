@@ -1,19 +1,19 @@
 {
   "unit": "MS_07H",
   "allowedWeapons": [
-    "ZN_120mmMG@MS_07H",
-    "ZN_270mmBazooka@MS_07H",
-    "ZN_120mmMG@MS_07H_Burst3"
+    "ZN_120mmMG_Common_Shoot_A",
+    "ZN_270mmBazooka",
+    "ZN_120mmMG_Burst3_Common_Shoot_A"
   ],
   "handheldSlots": {
-    "3": "ZN_120mmMG@MS_07H",
-    "4": "ZN_270mmBazooka@MS_07H",
-    "5": "ZN_120mmMG@MS_07H_Burst3"
+    "3": "ZN_120mmMG_Common_Shoot_A",
+    "4": "ZN_270mmBazooka",
+    "5": "ZN_120mmMG_Burst3_Common_Shoot_A"
   },
   "fixedSlots": {
-    "0": "Common_Cqb_A@MS_07H",
-    "1": "ZN_MS_07B_HandMG@MS_07H",
-    "2": "none@MS_07H"
+    "0": "Common_Cqb_A",
+    "1": "ZN_MS_07B_HandMG",
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -55,7 +55,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MS_07H"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "老虎飞行实验型",

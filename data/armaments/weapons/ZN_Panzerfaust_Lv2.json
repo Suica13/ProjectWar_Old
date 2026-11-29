@@ -704,5 +704,6 @@
     "upgradeOf": "ZN_Panzerfaust",
     "animation": "A动画",
     "nativeLevelOne": "ZN_Panzerfaust__lv1"
-  }
+  },
+  "compatibleUnits": []
 }

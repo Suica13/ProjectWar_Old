@@ -921,5 +921,6 @@
     "nativeLevelOne": "EF_HypeBazooka_Double__lv1",
     "animation": "双持动画",
     "upgradeOf": "EF_HypeBazooka_Double"
-  }
+  },
+  "compatibleUnits": []
 }

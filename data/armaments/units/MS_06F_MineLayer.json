@@ -2,18 +2,18 @@
   "unit": "MS_06F_MineLayer",
   "allowedWeapons": [
     "ZN_HeatHawk_A",
-    "ZN_120mmMG@MS_06F_MineLayer",
-    "ZN_270mmBazooka@MS_06F_MineLayer",
-    "ZN_120mmMG@MS_06F_MineLayer_Burst3"
+    "ZN_120mmMG",
+    "ZN_270mmBazooka",
+    "ZN_120mmMG_Burst3"
   ],
   "handheldSlots": {
     "0": "ZN_HeatHawk_A",
-    "1": "ZN_120mmMG@MS_06F_MineLayer",
-    "3": "ZN_270mmBazooka@MS_06F_MineLayer",
-    "4": "ZN_120mmMG@MS_06F_MineLayer_Burst3"
+    "1": "ZN_120mmMG",
+    "3": "ZN_270mmBazooka",
+    "4": "ZN_120mmMG_Burst3"
   },
   "fixedSlots": {
-    "2": "none@MS_06F_MineLayer"
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -54,7 +54,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MS_06F_MineLayer"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "扎古II[布雷者]",

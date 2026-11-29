@@ -131,7 +131,7 @@
         "hiddenAction_SetAttackingOff"
       ]
     },
-    "category": "other",
+    "category": "grenade",
     "rangeRole": "short_secondary",
     "level": 2,
     "levelSource": "Units/BattleUnits/Weapon/Shell/Common_Grenade_B_Lv2.gw",
@@ -1029,5 +1029,6 @@
     "damageComponents": {
       "shell": 4500
     }
-  }
+  },
+  "compatibleUnits": []
 }

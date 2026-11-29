@@ -18,6 +18,7 @@ export function weaponTemplateName(entry){
  if(w.category==='bazooka')return w.type==='beam'?'beam_bazooka':w.volley?.count>1?'bazooka_volley':'bazooka_single';
  if(w.category==='beam_gun')return 'beam_gun_single';
  if(w.category==='sniper')return w.chargeSeconds?'sniper_charge':'sniper_single';
+ if(w.category==='grenade')return 'grenade';
  if(w.category==='other')return /Flamethrower/.test(w.id)?'flamethrower':/Grenade/.test(w.id)?'grenade':w.template;
  if(['beam_shotgun','nuke'].includes(w.category))return w.category;
  return w.template;

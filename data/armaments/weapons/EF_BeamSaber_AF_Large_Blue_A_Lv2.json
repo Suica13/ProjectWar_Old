@@ -2092,5 +2092,6 @@
     "nativeLevelOne": "EF_BeamSaber_AF_Large_Blue_A__lv1",
     "animation": "A / F动画",
     "upgradeOf": "EF_BeamSaber_AF_Large_Blue_A"
-  }
+  },
+  "compatibleUnits": []
 }

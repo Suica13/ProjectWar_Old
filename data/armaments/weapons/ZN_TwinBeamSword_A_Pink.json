@@ -1100,5 +1100,6 @@
     "combo": "A",
     "level": 1,
     "color": "Pink"
-  }
+  },
+  "compatibleUnits": []
 }

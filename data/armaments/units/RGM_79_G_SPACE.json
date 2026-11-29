@@ -2,24 +2,24 @@
   "unit": "RGM_79_G_SPACE",
   "allowedWeapons": [
     "EF_BeamSaber_A",
-    "EF_GroundTypeBazooka@RGM_79_G_SPACE",
-    "EF_100mmMG@RGM_79_G_SPACE",
-    "EF_GroundTypeBeamRifle@RGM_79_G_SPACE",
-    "EF_180mmCannon@RGM_79_G_SPACE",
-    "EF_GroundTypeMissileLauncher@RGM_79_G_SPACE",
-    "EF_100mmMG@RGM_79_G_SPACE_Burst3"
+    "EF_GroundTypeBazooka",
+    "EF_100mmMG",
+    "EF_GroundTypeBeamRifle",
+    "EF_180mmCannon",
+    "EF_GroundTypeMissileLauncher",
+    "EF_100mmMG_Burst3"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_A",
-    "1": "EF_GroundTypeBazooka@RGM_79_G_SPACE",
-    "3": "EF_100mmMG@RGM_79_G_SPACE",
-    "4": "EF_GroundTypeBeamRifle@RGM_79_G_SPACE",
-    "5": "EF_180mmCannon@RGM_79_G_SPACE",
-    "6": "EF_GroundTypeMissileLauncher@RGM_79_G_SPACE",
-    "7": "EF_100mmMG@RGM_79_G_SPACE_Burst3"
+    "1": "EF_GroundTypeBazooka",
+    "3": "EF_100mmMG",
+    "4": "EF_GroundTypeBeamRifle",
+    "5": "EF_180mmCannon",
+    "6": "EF_GroundTypeMissileLauncher",
+    "7": "EF_100mmMG_Burst3"
   },
   "fixedSlots": {
-    "2": "none@RGM_79_G_SPACE"
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -101,7 +101,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@RGM_79_G_SPACE"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "先行量产型吉姆(宇宙式样)",

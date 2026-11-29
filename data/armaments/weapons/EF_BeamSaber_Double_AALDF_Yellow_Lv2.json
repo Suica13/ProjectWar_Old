@@ -3097,5 +3097,6 @@
     "upgradeOf": "EF_BeamSaber_Double_AALDF_Yellow",
     "animation": "双持动画",
     "nativeLevelOne": "EF_BeamSaber_Double_AALDF__lv1"
-  }
+  },
+  "compatibleUnits": []
 }

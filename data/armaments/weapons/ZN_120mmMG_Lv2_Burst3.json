@@ -711,5 +711,6 @@
     "upgradeOf": "ZN_120mmMG",
     "animation": "Two_Handed_A动画",
     "nativeLevelOne": "ZN_120mmMG__lv1"
-  }
+  },
+  "compatibleUnits": []
 }

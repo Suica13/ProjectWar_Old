@@ -2169,5 +2169,6 @@
   "libraryVariant": {
     "upgradeOf": "EF_BeamSaber_AF_Fast_A",
     "animation": "A_Fast / F_Fast动画"
-  }
+  },
+  "compatibleUnits": []
 }

@@ -149,10 +149,10 @@
           }
         },
         {
-          "bone": "Body",
-          "offset": {
-            "x": 3,
-            "y": 22
+          "layer": "ZN_MS_10_MS_MS",
+          "point": {
+            "x": 4,
+            "y": 2.6666666666666665
           }
         }
       ]
@@ -707,5 +707,6 @@
     "damageComponents": {
       "shell": 800
     }
-  }
+  },
+  "compatibleUnits": []
 }

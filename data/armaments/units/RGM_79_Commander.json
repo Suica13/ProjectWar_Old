@@ -3,20 +3,20 @@
   "allowedWeapons": [
     "EF_BeamSaber_A",
     "EF_BeamGun",
-    "EF_HypeBazooka@RGM_79_Commander",
-    "EF_90mmMG@RGM_79_Commander",
-    "EF_90mmMG@RGM_79_Commander_Burst3"
+    "EF_HypeBazooka",
+    "EF_90mmMG",
+    "EF_90mmMG_Burst3"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_A",
     "1": "EF_BeamGun",
-    "3": "EF_HypeBazooka@RGM_79_Commander",
-    "4": "EF_90mmMG@RGM_79_Commander",
-    "6": "EF_90mmMG@RGM_79_Commander_Burst3"
+    "3": "EF_HypeBazooka",
+    "4": "EF_90mmMG",
+    "6": "EF_90mmMG_Burst3"
   },
   "fixedSlots": {
-    "2": "none@RGM_79_Commander",
-    "5": "Common_DoubleVulcan_MS@RGM_79_Commander"
+    "2": "none",
+    "5": "Common_DoubleVulcan_MS"
   },
   "kitMelee": {},
   "kits": [
@@ -81,7 +81,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@RGM_79_Commander"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "吉姆[指挥官机]",

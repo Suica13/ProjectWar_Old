@@ -3061,5 +3061,6 @@
     "combo": "AFB",
     "level": 1,
     "color": "Yellow"
-  }
+  },
+  "compatibleUnits": []
 }

@@ -774,5 +774,6 @@
     "nativeLevelOne": "ZN_120mmMG_L__lv1",
     "animation": "左手动画",
     "upgradeOf": "ZN_120mmMG_L"
-  }
+  },
+  "compatibleUnits": []
 }

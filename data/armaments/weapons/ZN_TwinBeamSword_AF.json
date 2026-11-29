@@ -2076,5 +2076,6 @@
     "combo": "AF",
     "level": 1,
     "color": "Yellow"
-  }
+  },
+  "compatibleUnits": []
 }

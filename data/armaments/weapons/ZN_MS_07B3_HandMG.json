@@ -736,6 +736,7 @@
     }
   },
   "compatibleUnits": [
-    "MS_07B3"
+    "MS_07B3",
+    "MS_07H8"
   ]
 }

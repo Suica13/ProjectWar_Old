@@ -3227,5 +3227,6 @@
     "base": "EF_BeamSaber_A",
     "nativeLevelOne": "EF_BeamSaber_Double_BBLDF__lv1",
     "animation": "鍙屾寔鍔ㄧ敾"
-  }
+  },
+  "compatibleUnits": []
 }

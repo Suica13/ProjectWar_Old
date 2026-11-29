@@ -1178,5 +1178,6 @@
   "libraryVariant": {
     "upgradeOf": "ZN_TwinBeamSword_F_Pink",
     "animation": "F动画"
-  }
+  },
+  "compatibleUnits": []
 }

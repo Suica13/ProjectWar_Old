@@ -13,12 +13,12 @@
     "9": "EF_100mmMG_Blue_Burst3"
   },
   "fixedSlots": {
-    "2": "none@RX_79_BD_1",
+    "2": "none",
     "4": "EF_RX_79_BD_ChestMS_Line",
     "5": "EF_RX_79_BD_ChestMS_Line_R",
     "6": "EF_RX_79_BD_ChestMG",
     "7": "EF_RX_79_BD_ChestMG_L",
-    "8": "Common_DoubleVulcan_MS@RX_79_BD_1"
+    "8": "Common_DoubleVulcan_MS_Lv2"
   },
   "kitMelee": {},
   "kits": [
@@ -76,7 +76,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@RX_79_BD_1"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "苍蓝宿命一号机",

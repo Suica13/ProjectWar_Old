@@ -11,7 +11,7 @@
     "3": "ZN_270mmBazookaEarly"
   },
   "fixedSlots": {
-    "2": "none@MS_05"
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -52,7 +52,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MS_05"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "旧扎古",

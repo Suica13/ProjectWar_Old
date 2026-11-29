@@ -1203,5 +1203,6 @@
     "base": "EF_SHM",
     "nativeLevelOne": "EF_SHM_ACE__lv1",
     "animation": "B动画"
-  }
+  },
+  "compatibleUnits": []
 }

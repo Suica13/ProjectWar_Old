@@ -1,17 +1,17 @@
 {
   "unit": "MS_06K",
   "allowedWeapons": [
-    "ZN_120mmMG@MS_06K",
+    "ZN_120mmMG_Common_Shoot_A",
     "ZN_MS_06K_BigGun",
-    "ZN_120mmMG@MS_06K_Burst3"
+    "ZN_120mmMG_Burst3_Common_Shoot_A"
   ],
   "handheldSlots": {
-    "1": "ZN_120mmMG@MS_06K",
+    "1": "ZN_120mmMG_Common_Shoot_A",
     "3": "ZN_MS_06K_BigGun",
-    "4": "ZN_120mmMG@MS_06K_Burst3"
+    "4": "ZN_120mmMG_Burst3_Common_Shoot_A"
   },
   "fixedSlots": {
-    "0": "Common_Cqb_A@MS_06K",
+    "0": "Common_Cqb_A",
     "2": "Common_Cannon_AntiAir"
   },
   "kitMelee": {},
@@ -64,7 +64,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@MS_06K"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "扎古加农",

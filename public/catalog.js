@@ -132,6 +132,8 @@ export function formationLoadouts(root, profile) {
 
 export function mainSlots(data,kit){return data.kitMainSlots?.[kit] || [0,kitSlot(data,kit)];}
 
+export function weaponSlotNumber(data,kit,slot,secondary=false){const slots=secondary?secondarySlots(data,kit):mainSlots(data,kit),index=slots.indexOf(slot),spec=data.equipmentSpec?.defaults||data.weaponLoadouts?.[kit];return spec?.[secondary?'secondaryOrders':'mainOrders']?.[index]??index+1;}
+
 export function orderedInventory(root,profile){
  const ids=inventoryUnits(profile),sort=profile.unitSort||"stock";
  const kit=id=>id===profile.unit?profile.kit:profile.loadouts?.[id];

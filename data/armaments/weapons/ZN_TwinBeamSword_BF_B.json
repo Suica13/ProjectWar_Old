@@ -2160,5 +2160,6 @@
     "base": "ZN_TwinBeamSword_A",
     "nativeLevelOne": "ZN_TwinBeamSword_BF_B__lv1",
     "animation": "B / F动画"
-  }
+  },
+  "compatibleUnits": []
 }

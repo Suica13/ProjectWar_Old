@@ -2,27 +2,27 @@
   "unit": "RX_80PR_GroundType",
   "allowedWeapons": [
     "EF_BeamSaber_AF_Fast_A",
-    "EF_90mmMG@RX_80PR_GroundType",
-    "EF_GroundTypeBeamRifle@RX_80PR_GroundType",
-    "EF_GroundTypeBazooka@RX_80PR_GroundType",
+    "EF_90mmMG_Lv2",
+    "EF_GroundTypeBeamRifle",
+    "EF_GroundTypeBazooka_Lv2",
     "EF_180mmCannon_PR",
-    "EF_90mmMG@RX_80PR_GroundType_Burst3"
+    "EF_90mmMG_Lv2_Burst3"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_AF_Fast_A",
-    "1": "EF_90mmMG@RX_80PR_GroundType",
-    "3": "EF_GroundTypeBeamRifle@RX_80PR_GroundType",
-    "4": "EF_GroundTypeBazooka@RX_80PR_GroundType",
+    "1": "EF_90mmMG_Lv2",
+    "3": "EF_GroundTypeBeamRifle",
+    "4": "EF_GroundTypeBazooka_Lv2",
     "7": "EF_180mmCannon_PR",
-    "11": "EF_90mmMG@RX_80PR_GroundType_Burst3"
+    "11": "EF_90mmMG_Lv2_Burst3"
   },
   "fixedSlots": {
-    "2": "none@RX_80PR_GroundType",
-    "5": "Common_ArmBR_Pink@RX_80PR_GroundType",
-    "6": "Common_ArmBR_Pink_L@RX_80PR_GroundType",
-    "8": "EF_RX_80PR_LegMS@RX_80PR_GroundType",
-    "9": "EF_RX_80PR_LegMS_L@RX_80PR_GroundType",
-    "10": "Common_DoubleVulcan_MS@RX_80PR_GroundType"
+    "2": "none",
+    "5": "Common_ArmBR_Pink",
+    "6": "Common_ArmBR_Pink_L",
+    "8": "EF_RX_80PR_LegMS",
+    "9": "EF_RX_80PR_LegMS_L",
+    "10": "Common_DoubleVulcan_MS_Lv2"
   },
   "kitMelee": {},
   "kits": [
@@ -93,7 +93,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@RX_80PR_GroundType"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "苍白骑士[陆战重装备规格]",

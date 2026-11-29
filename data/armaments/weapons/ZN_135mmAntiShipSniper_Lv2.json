@@ -632,5 +632,6 @@
     "upgradeOf": "ZN_135mmAntiShipSniper",
     "animation": "Two_Handed_A动画",
     "nativeLevelOne": "ZN_135mmAntiShipSniper__lv1"
-  }
+  },
+  "compatibleUnits": []
 }
