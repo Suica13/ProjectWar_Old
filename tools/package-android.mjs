@@ -1,0 +1,10 @@
+import './package-app-content.mjs';
+import fs from 'node:fs';import path from 'node:path';import {spawnSync} from 'node:child_process';
+const local='apps/toolchain.local.json';const config=fs.existsSync(local)?JSON.parse(fs.readFileSync(local)):{};
+const sdk=process.env.ANDROID_HOME||config.androidSdk,java=process.env.JAVA_HOME||config.javaHome,gradle=process.env.GRADLE_HOME||config.gradleHome;
+if(!sdk||!java||!gradle)throw Error('Set ANDROID_HOME, JAVA_HOME and GRADLE_HOME, or apps/toolchain.local.json (see example).');
+const result=spawnSync(path.join(gradle,'bin',process.platform==='win32'?'gradle.bat':'gradle'),['-p','apps/android','assembleDebug','--console=plain'],{shell:process.platform==='win32',stdio:'inherit',env:{...process.env,ANDROID_HOME:sdk,JAVA_HOME:java}});
+if(result.status!==0)throw Error('Android build failed: '+result.status);
+const version=JSON.parse(fs.readFileSync('package.json')).version,out='build/v'+version+'/Android';fs.mkdirSync(out,{recursive:true});
+for(const abi of ['arm64-v8a','armeabi-v7a'])fs.copyFileSync('apps/android/app/build/outputs/apk/debug/app-'+abi+'-debug.apk',out+'/ProjectWar-'+version+'-'+abi+'.apk');
+console.log(out);

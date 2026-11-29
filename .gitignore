@@ -8,3 +8,12 @@ client.html
 !.env.example
 
 /client/
+
+/apps/android/.gradle/
+/apps/android/build/
+/apps/android/app/build/
+/apps/android/local.properties
+/apps/toolchain.local.json
+
+*.keystore
+*.jks

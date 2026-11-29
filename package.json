@@ -20,12 +20,17 @@
     "build:armaments": "node tools/build-armaments.mjs",
     "pretest": "node tools/build-armaments.mjs",
     "package:editor": "node tools/package-balance-editor.mjs",
-    "import:balance": "node tools/import-balance.mjs"
+    "import:balance": "node tools/import-balance.mjs",
+    "package:desktop": "node tools/package-desktop.mjs",
+    "package:app-content": "node tools/package-app-content.mjs",
+    "package:android": "node tools/package-android.mjs"
   },
   "dependencies": {
     "ws": "8.22.0"
   },
   "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.5.0",
     "playwright": "1.64.1"
   }
 }

@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {releaseCatalog} from '../public/editor-model.js';
+import {buildArmaments} from './build-armaments.mjs';
+buildArmaments();
+const root=path.resolve(import.meta.dirname,'..'),dest=path.join(root,'build/app-content');
+fs.mkdirSync(dest,{recursive:true});
+fs.cpSync(path.join(root,'public'),dest,{recursive:true});
+const version=JSON.parse(fs.readFileSync(path.join(root,'package.json'))).version;
+const data=releaseCatalog(JSON.parse(fs.readFileSync(path.join(dest,'assets/rgm79.json'))));
+fs.writeFileSync(path.join(dest,'assets/rgm79.json'),JSON.stringify(data));
+const ids=[data.unit.id,...Object.keys(data.roster)];
+const catalog=fs.readFileSync(path.join(dest,'catalog.js'),'utf8').replace(/export const UNIT_IDS = \[[\s\S]*?\];/,'export const UNIT_IDS = '+JSON.stringify(ids)+';');
+fs.writeFileSync(path.join(dest,'catalog.js'),catalog);
+fs.writeFileSync(path.join(dest,'unit-editor.js'),'export function mountUnitEditor(){};export const isDeveloperBuild=()=>false;');
+let html=fs.readFileSync(path.join(dest,'index.html'),'utf8').replace(/(<meta name="application-version" content=")[^"]*/,`$1${version}`).replace(/<title>.*?<\/title>/,`<title>ProjectWar ${version}</title>`);
+fs.writeFileSync(path.join(dest,'index.html'),html);
+console.log('App content '+version+': '+ids.length+' released units');
