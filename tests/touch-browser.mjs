@@ -110,6 +110,7 @@ try {
   for(const size of [{width:960,height:540},{width:740,height:360},{width:540,height:960}]){
     await page.setViewportSize(size);
     const boxes=await page.locator('#touchControls button:visible').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,text:e.textContent}}));
+    const hud=await page.locator('.weapons').boundingBox();const boost=await page.locator('#boostPad').boundingBox();assert.ok(boost.x+boost.width<=hud.x+1||hud.x+hud.width<=boost.x+1||boost.y+boost.height<=hud.y+1||hud.y+hud.height<=boost.y+1,'boost overlaps weapons');
     for(const b of boxes)assert.ok(b.x>=0&&b.y>=0&&b.x+b.w<=size.width+1&&b.y+b.h<=size.height+1,JSON.stringify(b));
     for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];assert.ok(a.x+a.w<=b.x+1||b.x+b.w<=a.x+1||a.y+a.h<=b.y+1||b.y+b.h<=a.y+1,'overlap '+a.text+' / '+b.text);}
   }

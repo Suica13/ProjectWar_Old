@@ -3083,10 +3083,10 @@ header .mission {
 
 /* Compact touch actions stay clear of the lower weapon HUD and aim stick. */
 @media (any-pointer:coarse) {
-  #touchControls { --touch-size:clamp(80px,8vw,112px); }
+  #touchControls { --touch-size:clamp(96px,10vw,112px); }
   #touchControls button { width:var(--touch-size);height:var(--touch-size);font-size:22px; }
   #touchControls .touch-actions { right:24px;bottom:260px;grid-template-columns:repeat(3,var(--touch-size));gap:10px; }
   #touchControls .touch-utilities { position:absolute;right:24px;top:150px;display:flex;gap:10px; }
-  #touchControls .touch-utilities button { height:64px;border-radius:12px; }
-  #touchControls #boostPad { right:calc(54px + 3 * var(--touch-size));bottom:90px; }
+  #touchControls .touch-utilities button { height:88px;border-radius:12px; }
+  #touchControls #boostPad { right:calc(200px + 4 * var(--touch-size));bottom:90px; }
 }
