@@ -627,11 +627,11 @@ export class World {
       this.event("hit", { ...point, angle: contact?.angle ?? owner.angle, owner: owner.id, unitId: owner.unitId, damage: Math.round(amount), effect: weapon.hitEffect || (weapon.type === "melee" ? "Cqb_Hit_1" : "MG_Hit_1") });
     }
     if(building.headquarters){
-      const removed=Math.min(this.match.gauge[building.owner],Math.max(0,amount/1000));
+      const removed=Math.min(this.match.gauge[building.owner],Math.max(0,amount/500));
       this.match.gauge[building.owner]-=removed;
       owner.hqGaugeRemainder=(owner.hqGaugeRemainder||0)+removed;
       const points=Math.floor((owner.hqGaugeRemainder+1e-8)/100)*100;
-      if(points>0){owner.hqGaugeRemainder=Math.max(0,owner.hqGaugeRemainder-points);owner.score=(owner.score||0)+points;this.event('hqScore',{actor:owner.id,points,x:owner.x,y:owner.y});}
+      if(points>0){owner.hqGaugeRemainder=Math.max(0,owner.hqGaugeRemainder-points);owner.score=(owner.score||0)+points*2;this.event('hqScore',{actor:owner.id,points:points*2,x:owner.x,y:owner.y});}
       return;
     }
     building.hp = Math.max(0, building.hp - Math.round(amount));

@@ -195,7 +195,7 @@
       "windup": 0,
       "speed": 1200,
       "range": 1500,
-      "switchTime": 0.1,
+      "switchTime": 0.5,
       "projectileSpeedMultiplier": 8,
       "lifetime": 1.125
     },
@@ -205,7 +205,7 @@
     "reloadEnergy": 30,
     "infiniteAmmo": false,
     "icon": "ui/weapon-icons/Ciws_1.png",
-    "switchAnimation": false,
+    "switchAnimation": true,
     "displayIndex": 0,
     "nativeProjectile": "Projectile_ShellShotGun",
     "weaponClass": "shell_shotgun",
@@ -226,7 +226,7 @@
       "spread": 2.5,
       "magazine": 5,
       "reload": 2,
-      "switchTime": 0.1,
+      "switchTime": 0.5,
       "reloadEN": 30,
       "shotEN": 0,
       "hold": 2,
@@ -265,7 +265,8 @@
     "editorOverrides": {
       "projectile.speedVariation": 0.25,
       "tuning.lifetime": 1.125,
-      "explicitLifetime": true
+      "explicitLifetime": true,
+      "tuning.switchTime": 0.5
     }
   },
   "presentation": {

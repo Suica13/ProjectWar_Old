@@ -1,6 +1,8 @@
+import {spawn} from 'node:child_process';import {once} from 'node:events';
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { startOffline } from "./browser-helpers.mjs";
+const server=spawn(process.execPath,['client.js'],{env:{...process.env,PORT:'0'}});const [log]=await once(server.stdout,'data'),port=String(log).match(/:(\d+)/)[1];
 const browser = await chromium.launch({
   executablePath:
     "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
@@ -14,10 +16,10 @@ const page = await browser.newPage({
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 try {
-  await page.goto("file:///F:/ProjectWar/client.html");
+  await page.goto('http://127.0.0.1:'+port);
   await page.waitForFunction(() => window.ProjectWar?.data);
   await page.evaluate(async () => {
-    const { World } = await import("projectwar/simulation.js"),
+    const { World } = await import("/simulation.js"),
       step = World.prototype.step;
     World.prototype.step = function (dt) {
       window.fixtureWorld = this;
@@ -93,7 +95,6 @@ try {
   assert.equal((await input()).guard, false);
   assert.equal((await input()).fire, false);
   for (const [id, action] of [
-    ["#skillPad", "skill"],
     ["#boostPad", "boost"],
     ["#secondaryPad", "secondary"],
     ["#reloadPad", "reload"],
@@ -103,6 +104,16 @@ try {
     await end(5);
     assert.equal((await input())[action], false);
   }
+  const beforeSlot=(await input()).slot;
+  await start(6,...(await button('#cycleMainPad')));await end(6);
+  assert.notEqual((await input()).slot,beforeSlot);
+  for(const size of [{width:960,height:540},{width:740,height:360},{width:540,height:960}]){
+    await page.setViewportSize(size);
+    const boxes=await page.locator('#touchControls button:visible').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,text:e.textContent}}));
+    for(const b of boxes)assert.ok(b.x>=0&&b.y>=0&&b.x+b.w<=size.width+1&&b.y+b.h<=size.height+1,JSON.stringify(b));
+    for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];assert.ok(a.x+a.w<=b.x+1||b.x+b.w<=a.x+1||a.y+a.h<=b.y+1||b.y+b.h<=a.y+1,'overlap '+a.text+' / '+b.text);}
+  }
+  await page.setViewportSize({width:960,height:540});
   await start(1, 330, 260);
   await move(1, 380, 260);
   await start(2, 610, 410);
@@ -118,5 +129,5 @@ try {
     "PASS dynamic origins, aim deadzone/no auto fire, simultaneous move/aim/fire/guard, independent actions and cancellation",
   );
 } finally {
-  await browser.close();
+  await browser.close();server.kill();await once(server,"exit");
 }

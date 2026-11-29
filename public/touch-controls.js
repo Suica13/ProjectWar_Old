@@ -4,6 +4,7 @@ export class TouchControls {
     y: 0,
     fire: false,
     boost: false,
+    boostSystem:false,
     guard: false,
     reload: false,
     secondary: false,
@@ -15,8 +16,8 @@ export class TouchControls {
   };
   sticks = new Map();
   buttons = new Map();
-  constructor({ canvas, layer, blocked, onChange, onAim, onLock }) {
-    Object.assign(this, { canvas, layer, blocked, onChange, onAim, onLock });
+  constructor({ canvas, layer, blocked, onChange, onAim, onLock, onAction }) {
+    Object.assign(this, { canvas, layer, blocked, onChange, onAim, onLock, onAction });
     canvas.addEventListener("pointerdown", (e) => this.start(e));
     canvas.addEventListener("pointermove", (e) => this.move(e));
     for (const type of ["pointerup", "pointercancel", "lostpointercapture"])
@@ -30,6 +31,7 @@ export class TouchControls {
         button.classList.add("held");
         const action = button.dataset.touchAction;
         if (action === "lock") this.onLock();
+        else if (["cycleMain","map","zoomIn","zoomOut","training"].includes(action)) this.onAction?.(action);
         else this.input[action] = true;
         this.onChange();
       });

@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="application-version" content="0.3.22" />
-    <title>ProjectWar 0.3.22</title>
+    <meta name="application-version" content="0.3.23" />
+    <title>ProjectWar 0.3.23</title>
     <style id="boot-style">
       html[data-boot] { background:#080f17; }
       html[data-boot] #viewport { visibility:hidden!important; pointer-events:none!important; }
@@ -68,15 +68,23 @@
       <section id="touchControls" aria-label="战斗操作" hidden>
         <div id="movePad" class="dynamic-stick" hidden><span></span></div>
         <div id="aimPad" class="dynamic-stick" hidden><span></span></div>
+        <div class="touch-utilities">
+          <button id="trainingPad" data-touch-action="training" hidden>训练</button>
+          <button data-touch-action="map">地图</button>
+          <button data-touch-action="zoomOut" aria-label="缩小视野">−</button>
+          <button data-touch-action="zoomIn" aria-label="放大视野">＋</button>
+        </div>
         <div class="touch-actions">
+          <button id="cycleMainPad" data-touch-action="cycleMain">切主武器</button>
           <button id="lockPad" data-touch-action="lock">锁定</button>
           <button id="secondaryPad" data-touch-action="secondary">
             副武器
           </button>
           <button id="reloadPad" data-touch-action="reload">换弹</button>
           <button id="guardPad" data-touch-action="guard">防御</button>
-          <button id="systemPad" data-touch-action="system" hidden>F 系统</button><button id="flightPad" data-touch-action="flight" hidden>G 飞行</button>
-          <button id="transformPad" data-touch-action="transform" hidden>T &#21464;&#24418;</button><button id="cycleSecondaryPad" data-touch-action="cycleSecondary" hidden>Tab</button>
+          <button id="systemPad" data-touch-action="system" hidden>系统</button><button id="flightPad" data-touch-action="flight" hidden>飞行</button>
+          <button id="transformPad" data-touch-action="transform" hidden>变形</button><button id="cycleSecondaryPad" data-touch-action="cycleSecondary" hidden>Tab</button>
+          <button id="boostSystemPad" data-touch-action="boostSystem" hidden>超限推进</button>
           <button id="skillPad" data-touch-action="skill">技能</button>
           <button id="firePad" data-touch-action="fire">开火</button>
         </div>

@@ -5,11 +5,15 @@ import { circleHitsMap, mapRayHit, mapRayContact, nearestBuildingPoint, mapMovem
 export function aiUnitCandidates(data){return [data,...Object.values(data.roster||{})].filter(m=>!m.unit.wip).map(m=>m.unit.id);}
 export function randomBot(data, serial, team = 1, random = Math.random) {
   const candidates=aiUnitCandidates(data);if(!candidates.length)throw Error('No non-WIP units available for AI');
+  const pick = () => {
   const unit=candidates[Math.min(candidates.length-1,Math.floor(random()*candidates.length))];
   const model = unit === data.unit.id ? data : data.roster[unit];
   const kits = model.unit.aiWeaponKits?.length?model.unit.aiWeaponKits.map(id=>({id})):model.unit.weaponKits,
     kit =
       kits[Math.min(kits.length - 1, Math.floor(random() * kits.length))].id;
+    return {unit,kit};
+  };
+  const formation=Array.from({length:4},pick);
   return {
     id: `ai-${serial}`,
     name: `AI-Normal[${String.fromCharCode(65+Math.floor(random()*26))}${Math.floor(random()*100).toString().padStart(2,"0")}]`,
@@ -17,7 +21,7 @@ export function randomBot(data, serial, team = 1, random = Math.random) {
     bot: true,
     team,
     ready: true,
-    loadout: { unit, kit },
+    loadout: { ...formation[0], formation:formation.map(c=>c.unit), formationKits:formation.map(c=>c.kit), inventory:Object.fromEntries(candidates.map(id=>[id,4])) },
   };
 }
 // One broad phase per simulation tick, shared by all bots. Include the entire

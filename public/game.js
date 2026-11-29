@@ -305,6 +305,13 @@ const touchControls = new TouchControls({
     pointerAim.y = anchor.y + 300 * Math.sin(aim);
   },
   onLock: () => toggleLock(),
+  onAction: action => {
+    const me=state?.actors.find(a=>a.id===id);if(!me)return;
+    if(action==='cycleMain'){const slots=mainSlots(unitData(data,me),me.kit);if(slots.length)slot=slots[(slots.indexOf(slot)+1)%slots.length];}
+    if(action==='training'&&localWorld?.training){resetInput();trainingPanel.toggle();}
+    if(action==='map'){resetInput();tacticalMap.show(null);tacticalMap.update(state,me);}
+    if(action==='zoomIn'||action==='zoomOut')cameraZoom=Math.max(MIN_ZOOM,Math.min(1.25,cameraZoom*(action==='zoomIn'?1.2:1/1.2)));
+  },
 });
 const touch = touchControls.input;
 function clearPads() {
@@ -324,7 +331,7 @@ function send() {
     type: "input",
     view:cameraAnchor?{x:cameraAnchor.x+cameraPan.x,y:cameraAnchor.y+cameraPan.y,width:W/cameraZoom,height:H/cameraZoom}:null,
     artillery:artilleryRequest,
-    boostSystem:active&&keys.has("KeyH"),
+    boostSystem:active&&(touch.boostSystem||keys.has("KeyH")),
     x: active
       ? touch.x || Number(keys.has("KeyD")) - Number(keys.has("KeyA"))
       : 0,
@@ -957,6 +964,13 @@ function updateHud(me) {
   const sub=me.secondarySlot??2;
   const hasSecondary=secondarySlots(model,me.kit).length>0&&!!model.weapons[sub];
   $('skillPad').hidden=true;
+  $('secondaryPad').hidden=!hasSecondary;
+  $('trainingPad').hidden=!localWorld?.training;
+  $('boostSystemPad').hidden=!model.unit.abilities?.some(s=>['fullboost','overboost'].includes(s.type));
+  $('lockPad').textContent=isSniper(model.weapons[me.slot])?'瞄准':'锁定';
+  $('cycleSecondaryPad').textContent='切副武器';
+  $('cycleMainPad').hidden=mainSlots(model,me.kit).length<2;
+
   $('transformPad').hidden=!transformAbility(model.unit);$('cycleSecondaryPad').hidden=secondarySlots(model,me.kit).length<2;
   $('systemPad').hidden=!systemAbility(model.unit);$('flightPad').hidden=!flightAbility(model.unit);
   const shownPrimary=me.slot>0?me.slot:me.primarySlot??1;

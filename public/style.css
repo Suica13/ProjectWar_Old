@@ -3080,3 +3080,13 @@ header .mission {
 .unit-inline-basics label{display:flex;align-items:center;justify-content:space-between;gap:8px;}
 .unit-inline-basics input:not([type=checkbox]),.unit-inline-basics select{width:65%;min-width:0;}
 .custom-performance .unit-inline-value input{box-sizing:border-box;width:100%;min-width:0;padding:2px 3px;text-align:right;font:inherit;color:#c4e1e6;background:#0b2734;border:1px solid #4e8899;}
+
+/* Compact touch actions stay clear of the lower weapon HUD and aim stick. */
+@media (any-pointer:coarse) {
+  #touchControls { --touch-size:clamp(80px,8vw,112px); }
+  #touchControls button { width:var(--touch-size);height:var(--touch-size);font-size:22px; }
+  #touchControls .touch-actions { right:24px;bottom:260px;grid-template-columns:repeat(3,var(--touch-size));gap:10px; }
+  #touchControls .touch-utilities { position:absolute;right:24px;top:150px;display:flex;gap:10px; }
+  #touchControls .touch-utilities button { height:64px;border-radius:12px; }
+  #touchControls #boostPad { right:calc(54px + 3 * var(--touch-size));bottom:90px; }
+}
