@@ -1,10 +1,13 @@
 import {elevationScale} from './elevation-presentation.js';
-import {drawActor} from './skeleton.js';
+import {drawActor,actorLocalPose} from './skeleton.js';
 import {isSubmerged} from './water-map.js';
 // Bounded reusable whole-unit surfaces: opacity and shadows never expose inner parts.
+const framePoses=new WeakMap();
+function framePose(data,a,time){let hit=framePoses.get(a);if(!hit||hit.time!==time||hit.data!==data){hit={data,time,pose:a.staticPose?{}:actorLocalPose(data,a,time)};framePoses.set(a,hit);}return hit.pose;}
 const cache=new Map(),SIZE=192;
 function surface(){const c=document.createElement('canvas');c.width=c.height=SIZE;return c;}
 export function drawEnvironmentActor(ctx,data,images,a,time,scale,crowded,viewer,shadows){
+ a={...a,renderPoseOverride:framePose(data,a,time)};
  const wet=isSubmerged(data.battleMap,a),cross=wet!==isSubmerged(data.battleMap,viewer);
  if(!wet&&!cross&&!shadows){drawActor(ctx,data,images,a,time,scale,crowded);return;}
  let r=cache.get(a.id);if(!r){r={body:surface(),mask:surface(),phase:(cache.size%4)/60};cache.set(a.id,r);if(cache.size>64)cache.delete(cache.keys().next().value);}
@@ -36,6 +39,6 @@ export function drawEnvironmentShadows(ctx,data,images,actors,time,scale,crowded
  const wet=isSubmerged(data.battleMap,viewer);
  const casters=actors.filter(a=>isSubmerged(data.battleMap,a)===wet);if(!casters.length||!ctx.beginShadowLayer())return false;
  for(const a of casters){const h=Math.max(0,a.elevation||0),distance=wet?6:12+h*.45;ctx.save();ctx.translate(a.x+(a.entryOffsetX||0)-Math.SQRT1_2*distance,a.y+(a.entryOffsetY||0)-Math.SQRT1_2*distance);ctx.scale(wet?1.08:1,wet?.8:.65);
- drawActor(ctx,data,images,{...a,x:0,y:0,elevation:0,heightScaleOverride:elevationScale(a),entryOffsetX:0,entryOffsetY:0,shadowPass:true},a.renderTime??time,scale,crowded);ctx.restore();}
+ drawActor(ctx,data,images,{...a,renderPoseOverride:framePose(data,a,a.renderTime??time),x:0,y:0,elevation:0,heightScaleOverride:elevationScale(a),entryOffsetX:0,entryOffsetY:0,shadowPass:true},a.renderTime??time,scale,crowded);ctx.restore();}
  ctx.endShadowLayer(wet?.17:.32);return true;
 }

@@ -1,6 +1,6 @@
 // Pixel-scale textures and terrain painted only into bounded cached chunks.
 const textures=new Map();
-function pattern(ctx,name){let c=textures.get(name);if(!c){c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),palette=name==='water'?['#263f48','#2b4650','#35515a','#425d63']:name==='soil'?['#68675a','#737061','#5c5e51','#7b7666']:['#4b5340','#505944','#555d46','#454f3d'];g.fillStyle=palette[0];g.fillRect(0,0,64,64);let seed=93;for(let i=0;i<420;i++){seed=Math.imul(seed,1664525)+1013904223>>>0;const x=seed%64,y=(seed>>>8)%64;g.fillStyle=palette[(seed>>>16)%4];g.fillRect(x,y,name==='water'?3:2,1);}textures.set(name,c);}return ctx.createPattern(c,'repeat');}
+function pattern(ctx,name){let c=textures.get(name);if(!c){c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),palette=name==='water'?['#263f48','#2b4650','#35515a','#425d63']:name==='soil'?['#68675a','#737061','#5c5e51','#7b7666']:['#4b5340','#505944','#555d46','#454f3d'];g.fillStyle=palette[0];g.fillRect(0,0,64,64);let seed=93;for(let i=0;i<420;i++){seed=Math.imul(seed,1664525)+1013904223>>>0;const x=seed%64,y=(seed>>>8)%64;g.fillStyle=palette[(seed>>>16)%4];g.fillRect(x,y,name==='water'?3:2,1);}const low=document.createElement('canvas');low.width=low.height=32;low.getContext('2d').drawImage(c,0,0,32,32);c=low;textures.set(name,c);}return ctx.createPattern(c,'repeat');}
 export function paintPvpTerrain(ctx,map,r){
  if(map.proceduralTheme==='orbital'){
  ctx.fillStyle='#0b111b';ctx.fillRect(r.x,r.y,r.w,r.h);const step=192;
@@ -19,7 +19,7 @@ export function paintPvpTerrain(ctx,map,r){
  // Broad winding dirt tracks connect the six bases through three combat lanes.
  ctx.lineCap='round';ctx.strokeStyle=pattern(ctx,'soil');ctx.lineWidth=360;
  for(const y of [2400,6400,10400]){ctx.beginPath();ctx.moveTo(700,y);ctx.bezierCurveTo(2400,y-240,4200,y,5600,y);ctx.lineTo(13600,y);ctx.bezierCurveTo(15000,y,16800,y+240,18500,y);ctx.stroke();}
- ctx.lineWidth=280;for(const x of [1500,9600,17700]){ctx.beginPath();ctx.moveTo(x,1100);ctx.lineTo(x,11600);ctx.stroke();}
+ ctx.lineWidth=280;for(const x of [1500,9600,17700]){ctx.beginPath();ctx.moveTo(x,1100);ctx.lineTo(x,x===9600?8500:11600);ctx.stroke();}
  const river=map.river;for(const [width,color]of [[river.width+110,'#747461'],[river.width+50,'#485344'],[river.width,'#2b424a']]){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();river.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();}
  for(const b of map.dryRegions){ctx.fillStyle='#6c6e65';ctx.fillRect(b.x,b.y,b.width,b.height);ctx.fillStyle='#424c4a';ctx.fillRect(b.x,b.y+24,b.width,b.height-48);ctx.strokeStyle='#9a9981';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(b.x,b.y+18);ctx.lineTo(b.x+b.width,b.y+18);ctx.moveTo(b.x,b.y+b.height-18);ctx.lineTo(b.x+b.width,b.y+b.height-18);ctx.stroke();ctx.fillStyle='#797c70';for(let x=b.x+24;x<b.x+b.width;x+=120){ctx.fillRect(x,b.y,16,32);ctx.fillRect(x,b.y+b.height-32,16,32);}}
  }

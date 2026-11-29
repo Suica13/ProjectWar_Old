@@ -78,8 +78,22 @@ function paintSprite(ctx,image,s){const x=-s.width*s.pivotX,y=-s.height*s.pivotY
 
 export function drawTreeCanopies(ctx,map,cache,bounds){
  if(!cache?.chunked)return;
- const r={x:bounds.x,y:bounds.y,w:bounds.width,h:bounds.height};
- for(const s of map.sprites){if(!s.canopy||cache.destroyedIds.has(s.buildingId)||!overlap(s,r))continue;
- ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.angle);paintSprite(ctx,cache.spriteImages[s.file],s);ctx.restore();}
+ // Reuse the bounded terrain LRU: canopy art changes only when a tree is destroyed.
+ // Full-resolution transparent layers preserve individual pixels and actor ordering.
+ cache.canopySprites??=map.sprites.filter(s=>s.canopy);
+ if(!cache.canopySprites.length)return;
+ const size=cache.chunkSize;
+ for(const chunk of cache.chunks.values()){
+ const x=chunk.x+2,y=chunk.y+2,w=Math.min(size,map.width-x),h=Math.min(size,map.height-y);
+ if(x>bounds.x+bounds.width||y>bounds.y+bounds.height||x+w<bounds.x||y+h<bounds.y)continue;
+ if(!chunk.canopy&&!chunk.canopyEmpty){
+ const sprites=cache.canopySprites.filter(s=>!cache.destroyedIds.has(s.buildingId)&&overlap(s,{x,y,w,h}));
+ if(!sprites.length){chunk.canopyEmpty=true;continue;}
+ const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.translate(-x,-y);
+ for(const s of sprites){g.save();g.translate(s.x,s.y);g.rotate(s.angle);paintSprite(g,cache.spriteImages[s.file],s);g.restore();}
+ chunk.canopy=c;
+ }
+ if(chunk.canopy)ctx.drawImage(chunk.canopy,x,y);
+ }
 }
 export const aboveTreeCanopy=a=>!!a.flying||(a.elevation||0)>5;

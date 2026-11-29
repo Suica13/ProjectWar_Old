@@ -28,8 +28,9 @@ function route(world, a, goal) {
     cols = Math.ceil(map.width / size),
     rows = Math.ceil(map.height / size);
   let grid = grids.get(map);
-  if (!grid || grid.version !== world.navigationVersion) {grid={version:world.navigationVersion,blocked:new Map()};grids.set(map,grid);}
+  if (!grid || grid.version !== world.navigationVersion) {grid={version:world.navigationVersion,blocked:new Map(),edges:new Map()};grids.set(map,grid);}
   const blocked=k=>{if(!grid.blocked.has(k))grid.blocked.set(k,circleHitsMap(map,(k%cols)*size+50,Math.floor(k/cols)*size+50,42));return grid.blocked.get(k);};
+  const blockedEdge=(a,b)=>{const key=Math.min(a,b)*cols*rows+Math.max(a,b);if(!grid.edges.has(key))grid.edges.set(key,mapMovementRayHit(map,(a%cols)*size+50,Math.floor(a/cols)*size+50,(b%cols)*size+50,Math.floor(b/cols)*size+50,36)!==Infinity);return grid.edges.get(key);};
   if(world.aiPathBudget!=null&&world.aiPathBudget--<=0)return null;
   const cell = (p) =>
     Math.max(0, Math.min(rows - 1, Math.floor(p.y / size))) * cols +
@@ -81,7 +82,7 @@ function route(world, a, goal) {
         y >= rows ||
         blocked(k) ||
         closed.has(k) ||
-        mapMovementRayHit(map,(n%cols)*size+50,Math.floor(n/cols)*size+50,x*size+50,y*size+50,36)!==Infinity
+        blockedEdge(n,k)
       )
         continue;
       const next = cost.get(n) + 1;

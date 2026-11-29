@@ -30,7 +30,7 @@ export function drawLockFrame(ctx, p, distance) {
   ctx.fillText(`${Math.round(distance)} u`, 0, 76);
   ctx.restore();
 }
-export function drawMotionFeedback(ctx, a, time, origin, ended) {
+export function drawMotionFeedback(ctx, a, time, origin, ended, width=1920, height=1080) {
   if (ended || a.hp <= 0) return;
   ctx.save();
   if (a.boosting) {
@@ -41,7 +41,7 @@ export function drawMotionFeedback(ctx, a, time, origin, ended) {
       const angle = i * 2.39996323;
       const phase = (time * 1.5 + i * .61803399) % 1;
       const dx = Math.cos(angle), dy = Math.sin(angle);
-      const edge = Math.min(1040 / Math.max(.01, Math.abs(dx)), 630 / Math.max(.01, Math.abs(dy)));
+      const edge = Math.min((width/2+80) / Math.max(.01, Math.abs(dx)), (height/2+90) / Math.max(.01, Math.abs(dy)));
       const r = edge * (.64 + phase * .35);
       ctx.strokeStyle = `rgba(195,233,249,${strength * Math.sin(phase * Math.PI)})`;
       ctx.beginPath();
@@ -55,12 +55,12 @@ export function drawMotionFeedback(ctx, a, time, origin, ended) {
     const down = a.stun === "down", lit = Math.sin(time * Math.PI * 3) > -.25;
     ctx.fillStyle = lit ? "#ffce24" : "#856b15";
     const thick = down ? 12 : 5, length = down ? 250 : 110;
-    for (const x of [0, 1920]) for (const y of [0, 1080]) {
+    for (const x of [0, width]) for (const y of [0, height]) {
       ctx.fillRect(x ? x-length : 0, y ? y-thick : 0, length, thick);
       ctx.fillRect(x ? x-thick : 0, y ? y-length : 0, thick, length);
     }
     if (down) {
-      for (const x of [22, 1888]) for (let y=420; y<660; y+=30) ctx.fillRect(x,y,10,18);
+      for (const x of [22, width-32]) for (let y=height/2-120; y<height/2+120; y+=30) ctx.fillRect(x,y,10,18);
     }
   }
   ctx.restore();

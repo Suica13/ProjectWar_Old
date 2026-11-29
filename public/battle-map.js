@@ -136,7 +136,10 @@ export async function loadBattleMap(map) {
       image.terrainTexture=!!map.terrainChunks?.some(t=>t.file===file);
       image.src = assetUrl(file);
       await image.decode();
-      images[file] = image;
+      if(map.proceduralTheme&&file==='maps/pvp/objects.png'){
+        const low=document.createElement('canvas');low.width=low.height=128;
+        low.getContext('2d').drawImage(image,0,0,128,128);images[file]=low;
+      }else images[file] = image;
     }),
   );
   return createChunkedMap(map,images);

@@ -1202,7 +1202,7 @@ function drawWorld(me, actors, time) {
     }
   }
   if(!me.entryActive&&(!state.match.phase||state.match.phase==="active")){
-  if(scopeSlot!==null)drawSniperScope(ctx,cursor,screen(muzzlePosition(data,me,me.slot,time),me));
+  if(scopeSlot!==null)drawSniperScope(ctx,cursor,screen(muzzlePosition(data,me,me.slot,time),me),W,H);
   ctx.strokeStyle = me.lock ? "#ffb77c" : "#9bd3d2";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
@@ -1324,7 +1324,7 @@ function drawWorld(me, actors, time) {
     ctx.stroke();
   }
   }
-  drawMotionFeedback(ctx, me, time, screen(me, me), state.match.ended);
+  drawMotionFeedback(ctx, me, time, screen(me, me), state.match.ended,W,H);
   // North-up radar follows the player, independent of camera zoom.
   const radar = { x: 44, y: 36, size: 250, range: 1000 };
   ctx.fillStyle = "#0a1722df";

@@ -15,12 +15,17 @@ import {
 import { assetUrl } from "./assets.js";
 const resolved = new WeakMap();
 const reloadRigs = new WeakMap();
+const compiledCurves=new WeakMap();
 export function sample(animation, time) {
   const result = {};
-  for (const [bone, fields] of Object.entries(animation?.curves || {})) {
+  const curves=animation?.curves;
+  if(!curves)return result;
+  let tracks=compiledCurves.get(curves);
+  if(!tracks){tracks=Object.entries(curves).map(([bone,fields])=>[bone,Object.entries(fields)]);compiledCurves.set(curves,tracks);}
+  for (const [bone, fields] of tracks) {
     result[bone] = {};
-    for (const [field, points] of Object.entries(fields)) {
-      let value = points.at(-1)[1];
+    for (const [field, points] of fields) {
+      let value = points[points.length-1][1];
       if (time <= points[0][0]) value = points[0][1];
       else
         for (let j = 0; j < points.length - 1; j++) {
@@ -564,7 +569,8 @@ export function visible(layer, a, data, time) {
     const shot=a.lastShot?.[slot],age=time-shot;
     if(tether&&shot!=null&&age>=0&&age<w.tuning.range/w.tuning.speed+tether.hold+tether.retract)return false;
   }
-  const onLand=!a.inSpace&&!a.entryActive&&(a.elevation||0)>=0&&(a.elevation||0)<=8&&!a.environmentSubmerged&&!waterAt(data?.battleMap,a)&&data?.battleMap?.environment!=="space";
+  if(!layer.visibleWhen||Object.keys(layer.visibleWhen).length===0)return true;
+  const onLand=a.unitId==="MS_09"&&!a.inSpace&&!a.entryActive&&(a.elevation||0)>=0&&(a.elevation||0)<=8&&!a.environmentSubmerged&&!waterAt(data?.battleMap,a)&&data?.battleMap?.environment!=="space";
   if(a.unitId==="MS_09"&&!onLand&&(layer.visibleWhen?.moving||layer.visibleWhen?.sustainedThrust))return false;
   const vars = {
     kit: a.transformed ? (data.unit.abilities?.find(s=>s.type==='transform')?.form.kitMap?.[data.equipmentSpec?.legacy||a.kit]||data.unit.abilities?.find(s=>s.type==='transform')?.form.defaultKit||a.kit) : a.kit || "beam_spray",
@@ -609,7 +615,7 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
   scale*=elevationScale(a);
   data = unitData(data, a);
   images = images.units?.[data.unit.id] || images;
-  const pose = a.staticPose ? {} : actorLocalPose(data, a, time);
+  const pose = a.staticPose ? {} : a.renderPoseOverride ?? actorLocalPose(data, a, time);
   ctx.save();
   ctx.translate(a.x+(a.entryOffsetX||0), a.y+(a.entryOffsetY||0) - (a.elevation || 0));
   ctx.scale(scale, scale);
