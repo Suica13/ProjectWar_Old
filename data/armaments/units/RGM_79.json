@@ -78,15 +78,15 @@
   "attributes": {
     "name": "吉姆",
     "stats": {
-      "hp": 21000,
+      "hp": 20000,
       "en": 750,
       "cost": 250,
       "adaptability": {
         "ground": 100,
         "space": 100,
-        "water": 50,
-        "air": 10,
-        "atmosphere": 0
+        "water": 75,
+        "air": 25,
+        "atmosphere": 25
       }
     },
     "attackBonuses": {
@@ -183,5 +183,35 @@
     "baseTurnSpeed": 1.75,
     "shieldSpeed": 0.95
   },
-  "wip": true
+  "wip": false,
+  "kitEquipment": {
+    "beam_spray": [
+      {
+        "key": "EF_BeamSaber_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_HypeBazooka",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "action",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "EF_BeamSaber_A",
+      "EF_BeamSaber_AF"
+    ]
+  }
 }

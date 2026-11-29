@@ -233,7 +233,8 @@
       ]
     },
     "balanceStatus": "placeholder",
-    "template": "intrinsic_melee"
+    "template": "intrinsic_melee",
+    "costIncrement": 0
   },
   "presentation": {
     "layers": [],

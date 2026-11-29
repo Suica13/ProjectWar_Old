@@ -191,7 +191,8 @@
     "fireMode": "semi",
     "presentationFamily": "bazooka",
     "balanceTemplate": "EF_GroundTypeBazooka",
-    "accuracyDefaultsVersion": 1
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 0
   },
   "presentation": {
     "layers": [],

@@ -118,7 +118,7 @@
     "hitEffect": "Explosion_Hit_1_S",
     "sound": {
       "file": "../../sounds/Bazooka_1.ogg",
-      "volume": 0.4
+      "volume": 0.35
     },
     "targetModifiers": {
       "air": 1,
@@ -194,7 +194,8 @@
     ],
     "presentationFamily": "cannon",
     "balanceTemplate": "EF_180mmCannon",
-    "accuracyDefaultsVersion": 1
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 0
   },
   "presentation": {
     "layers": [],

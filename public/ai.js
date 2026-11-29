@@ -1,13 +1,13 @@
 import {isMeleeSlot} from './weapon-state.js';
 import {mainSlots} from './catalog.js';
 import {MinHeap} from './spatial-grid.js';
-import { circleHitsMap, mapRayHit } from "./battle-map.js";
+import { circleHitsMap, mapRayHit, mapMovementRayHit } from "./battle-map.js";
 export const AI_UNITS = ["RGM_79", "MS_06F", "RGM_79_G", "MS_09"];
 export function randomBot(data, serial, team = 1, random = Math.random) {
   const candidates=AI_UNITS.filter(id=>id===data.unit.id||data.roster?.[id]);if(!candidates.length)candidates.push(data.unit.id);
   const unit=candidates[Math.min(candidates.length-1,Math.floor(random()*candidates.length))];
   const model = unit === data.unit.id ? data : data.roster[unit];
-  const kits = model.unit.weaponKits,
+  const kits = model.unit.aiWeaponKits?.length?model.unit.aiWeaponKits.map(id=>({id})):model.unit.weaponKits,
     kit =
       kits[Math.min(kits.length - 1, Math.floor(random() * kits.length))].id;
   return {
@@ -166,6 +166,7 @@ export function botInput(world, a, model) {
     (!!a.attack && isMeleeSlot(model,a.attack.slot)) ||
     (!!target && clear && world.time < (a.aiMeleeUntil || 0)));
   const slot = melee ? (a.attack&&!a.attack.skill?a.attack.slot:meleeSlot) : a.primarySlot;
+  const travelClear=mapMovementRayHit(world.map,a.x,a.y,goal.x,goal.y)===Infinity;
   const dx = (goal.x - a.x) / Math.max(1, dist),
     dy = (goal.y - a.y) / Math.max(1, dist);
   let x = 0,
@@ -176,14 +177,14 @@ export function botInput(world, a, model) {
     dist >
       (melee || pursuingMelee ? meleeRange * 0.7 : range * style.range * 1.08)
   ) {
-    if (!clear&&(!a.aiPath || world.time >= (a.aiPathAt || 0))) {
+    if (!travelClear&&(!a.aiPath || world.time >= (a.aiPathAt || 0))) {
       const path=route(world,a,goal);
       if(path){a.aiPath=path;a.aiPathAt=world.time+.65+style.strafe*.2;}
       else a.aiPathAt=world.time+.05;
     }
     a.aiPath||=[];
     while (a.aiPath.length && distance(a.aiPath[0]) < 35) a.aiPath.shift();
-    const next = clear ? goal : a.aiPath[0];
+    const next = travelClear ? goal : a.aiPath[0];
     if (next) {
       const d = Math.max(1, distance(next));
       x = (next.x - a.x) / d;

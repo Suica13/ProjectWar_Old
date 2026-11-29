@@ -215,8 +215,8 @@
     },
     "hitEffect": "MG_Hit_1",
     "sound": {
-      "file": "../../sounds/MachineGun_2.ogg",
-      "volume": 0.3
+      "file": "../../sounds/Vulcan_1.ogg",
+      "volume": 0.2
     },
     "targetModifiers": {
       "air": 1,
@@ -271,7 +271,8 @@
     "fireMode": "auto",
     "presentationFamily": "machine_gun",
     "balanceTemplate": "EF_100mmMG",
-    "accuracyDefaultsVersion": 1
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 0
   },
   "presentation": {
     "layers": [],

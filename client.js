@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {editorStore,handleEditorRequest} from './tools/editor-store.mjs';
 const editor=editorStore(import.meta.dirname);
 import http from "node:http";
@@ -11,6 +12,7 @@ const types = {
   ".css": "text/css; charset=utf-8",
   ".json": "application/json",
   ".png": "image/png",
+  ".webp": "image/webp",
   ".ogg": "audio/ogg",
   ".mp3": "audio/mpeg",
 };
@@ -24,6 +26,7 @@ export const server = http.createServer((req, res) => {
     res.writeHead(400).end();
     return;
   }
+  if(pathname==='/developer-status'&&req.method==='GET'){res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store',...(req.headers.origin==='null'?{'Access-Control-Allow-Origin':'null'}:{})});res.end(JSON.stringify({application:'ProjectWarDeveloper',projectId:createHash('sha256').update(import.meta.dirname.toLowerCase()).digest('hex').slice(0,16)}));return;}
   if(pathname==='/editor-save'){void handleEditorRequest(editor,req,res);return;}
   if(pathname==='/editor-data'){res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(editor.data()));return;}
   if (pathname === "/client-config") {

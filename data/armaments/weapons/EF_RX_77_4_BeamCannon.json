@@ -138,7 +138,7 @@
     },
     "hitEffect": "Beam_Hit_2_Pink",
     "sound": {
-      "file": "../../sounds/BeamRifle_1.ogg",
+      "file": "../../sounds/BeamCannon_2.ogg",
       "volume": 0.6
     },
     "targetModifiers": {
@@ -200,7 +200,8 @@
     "pellets": 1,
     "presentationFamily": "beam",
     "balanceTemplate": "EF_GroundTypeBeamRifle",
-    "accuracyDefaultsVersion": 1
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 0
   },
   "presentation": {
     "layers": [],

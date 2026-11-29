@@ -270,7 +270,8 @@
     "maxUsesPerTurn": 1,
     "balanceStatus": "placeholder",
     "template": "mortar_barrage",
-    "accuracyDefaultsVersion": 1
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 0
   },
   "presentation": {
     "layers": [],

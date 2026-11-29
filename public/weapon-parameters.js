@@ -1,3 +1,4 @@
+import {renderDamageControls} from './damage-profile.js';
 // Curated weapon controls shared by the in-game and standalone editors.
 export const PARAMETER_KINDS={
  mg_auto:'机枪 · 全自动',mg_burst:'机枪 · 连发',mg_semi:'机枪 · 半自动',
@@ -153,7 +154,9 @@ export function interceptionClass(w){
 }
 export function canIntercept(missile,weapon){return (missile.projectile?.interceptedBy??['melee','vulcan']).includes(interceptionClass(weapon));}
 export function renderWeaponParameters(entry,parent,onchange=()=>{}){
+ renderDamageControls(entry,parent,onchange);
  const kind=parameterKind(entry);if(!kind)return false;
+ const costLabel=document.createElement('label');costLabel.textContent='COST 增加量';const costInput=document.createElement('input');costInput.type='number';costInput.min='0';costInput.step='1';costInput.value=entry.weapon.costIncrement||0;costInput.dataset.path='weapon.costIncrement';costInput.oninput=()=>{if(costInput.checkValidity()&&Number.isFinite(costInput.valueAsNumber)){entry.weapon.costIncrement=costInput.valueAsNumber;onchange();}};costLabel.append(costInput);parent.append(costLabel);
  const section=document.createElement('div');section.className='weapon-parameter-form';parent.append(section);
  const render=()=>{
   section.replaceChildren();const current=weaponParameters(entry),mode=document.createElement('select');
@@ -161,7 +164,7 @@ export function renderWeaponParameters(entry,parent,onchange=()=>{}){
   for(const [id,name]of Object.entries(PARAMETER_KINDS)){const o=document.createElement('option');o.value=id;o.textContent=name;mode.append(o);}
   mode.value=current.kind;mode.onchange=()=>{entry.weapon.parameters={...current,kind:mode.value};applyWeaponParameters(entry);onchange();render();};
   section.append(mode);
-  for(const key of parameterFields(current.kind)){
+  for(const key of parameterFields(current.kind).filter(k=>!['damage','damage2','explosionDamage'].includes(k))){
    const label=document.createElement('label');label.textContent=key==='interval'&&['mg_auto','mg_semi','beam_rifle','beam_gun','shotgun','charge_beam','beam_shotgun'].includes(current.kind)?'连发间隔（秒）':PARAMETER_LABELS[key];
    if(current.kind==='charge_beam'&&['damage','speed','lifetime','spread','heat'].includes(key))label.textContent+=' \u00b7 \u4e00\u9636\u6bb5';
    if(key==='vulnerable'){

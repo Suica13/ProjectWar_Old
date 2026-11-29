@@ -186,11 +186,6 @@
     ],
     "icon": "ui/weapon-icons/MachineGun_1.png",
     "template": "machine_gun_auto",
-    "hit": 110,
-    "sourceHit": 110,
-    "hitMultiplier": 1,
-    "hitBonus": 0,
-    "actionCost": 3,
     "type": "shell",
     "min": 2,
     "max": 3,
@@ -222,7 +217,7 @@
     },
     "hitEffect": "MG_Hit_1",
     "sound": {
-      "file": "../../sounds/MachineGun_2.ogg",
+      "file": "../../sounds/MachineGun_1.ogg",
       "volume": 0.3
     },
     "targetModifiers": {
@@ -279,7 +274,8 @@
     "presentationFamily": "machine_gun",
     "balanceTemplate": "EF_100mmMG",
     "balanceStatus": "template",
-    "accuracyDefaultsVersion": 1
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 0
   },
   "presentation": {
     "layers": [

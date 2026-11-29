@@ -1,0 +1,2572 @@
+{
+  "checked": 284,
+  "changedSounds": 106,
+  "smallBeams": [
+    "EF_BeamGun",
+    "EF_BeamGun_Lv2",
+    "EF_BeamSprayGun",
+    "EF_BOWA_BeamGun",
+    "EF_BOWA_BeamGun_Lv2",
+    "ZN_MSM_04_BG"
+  ],
+  "fallbacks": [
+    {
+      "key": "ZN_MMP80MG_Kai_Lv2",
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MMP80MG_Kai.gw",
+      "reason": "Lv2 shares Lv1 presentation"
+    }
+  ],
+  "unresolved": [],
+  "weapons": {
+    "Common_ArmBR_Pink": {
+      "source": "Units/BattleUnits/Weapon/Beam/Common_ArmBR_Pink.gw",
+      "turret": "turret_Common_ArmBR_Pink",
+      "sound": {
+        "file": "../../sounds/BeamGun_1.ogg",
+        "volume": 0.5
+      },
+      "smallBeam": false
+    },
+    "Common_ArmBR_Pink@RX_80PR_GroundType": {
+      "source": "Units/BattleUnits/Weapon/Beam/Common_ArmBR_Pink.gw",
+      "turret": "turret_Common_ArmBR_Pink",
+      "sound": {
+        "file": "../../sounds/BeamGun_1.ogg",
+        "volume": 0.5
+      },
+      "smallBeam": false
+    },
+    "Common_ArmBR_Pink_L": {
+      "source": "Units/BattleUnits/Weapon/Beam/Common_ArmBR_Pink_L.gw",
+      "turret": "turret_Common_ArmBR_Pink_L",
+      "sound": {
+        "file": "../../sounds/BeamGun_1.ogg",
+        "volume": 0.5
+      },
+      "smallBeam": false
+    },
+    "Common_ArmBR_Pink_L@RX_80PR_GroundType": {
+      "source": "Units/BattleUnits/Weapon/Beam/Common_ArmBR_Pink_L.gw",
+      "turret": "turret_Common_ArmBR_Pink_L",
+      "sound": {
+        "file": "../../sounds/BeamGun_1.ogg",
+        "volume": 0.5
+      },
+      "smallBeam": false
+    },
+    "Common_ArmGL": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_ArmGL_Lv2.gw",
+      "turret": "turret_Common_ArmGL",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "Common_Cannon_AntiAir": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_Cannon_AntiAir.gw",
+      "turret": "turret_Common_Cannon_AntiAir",
+      "sound": {
+        "file": "../../sounds/ShellCannon_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "Common_Cannon_NoStop": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_Cannon_NoStop_Lv2.gw",
+      "turret": "turret_Common_Cannon_NoStop",
+      "sound": {
+        "file": "../../sounds/ShellCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "Common_DoubleCannon": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleCannon_Lv2.gw",
+      "turret": "turret_Common_DoubleCannon",
+      "sound": {
+        "file": "../../sounds/ShellCannon_1.ogg",
+        "volume": 0.45
+      },
+      "smallBeam": false
+    },
+    "Common_DoubleCannon@RX_77_3D": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleCannon_Lv2.gw",
+      "turret": "turret_Common_DoubleCannon",
+      "sound": {
+        "file": "../../sounds/ShellCannon_1.ogg",
+        "volume": 0.45
+      },
+      "smallBeam": false
+    },
+    "Common_DoubleCannon_B2": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleCannon_B2_Lv2.gw",
+      "turret": "turret_Common_DoubleCannon_B2",
+      "sound": {
+        "file": "../../sounds/ShellCannon_1.ogg",
+        "volume": 0.45
+      },
+      "smallBeam": false
+    },
+    "Common_DoubleCannon_B2_L": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleCannon_B2_Lv2.gw",
+      "turret": "turret_Common_DoubleCannon_B2",
+      "sound": {
+        "file": "../../sounds/ShellCannon_1.ogg",
+        "volume": 0.45
+      },
+      "smallBeam": false
+    },
+    "Common_DoubleCannon_L": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleCannon_Lv2.gw",
+      "turret": "turret_Common_DoubleCannon",
+      "sound": {
+        "file": "../../sounds/ShellCannon_1.ogg",
+        "volume": 0.45
+      },
+      "smallBeam": false
+    },
+    "Common_DoubleVulcan_MS": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MS.gw",
+      "turret": "turret_Common_DoubleVulcan_MS",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "Common_DoubleVulcan_MS@MSM_04": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MS.gw",
+      "turret": "turret_Common_DoubleVulcan_MS",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "Common_DoubleVulcan_MS@MS_06D": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MS.gw",
+      "turret": "turret_Common_DoubleVulcan_MS",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "Common_DoubleVulcan_MS@MS_08TX": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MS.gw",
+      "turret": "turret_Common_DoubleVulcan_MS",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "Common_DoubleVulcan_MS@RGM_79L": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MS.gw",
+      "turret": "turret_Common_DoubleVulcan_MS",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "Common_DoubleVulcan_MS@RGM_79_Commander": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MS.gw",
+      "turret": "turret_Common_DoubleVulcan_MS",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "Common_DoubleVulcan_MS@RGM_79_E": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MS.gw",
+      "turret": "turret_Common_DoubleVulcan_MS",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "Common_DoubleVulcan_MS@RX_77_2": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MS_Lv2.gw",
+      "turret": "turret_Common_DoubleVulcan_MS",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "Common_DoubleVulcan_MS@RX_77_3": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MS_Lv2.gw",
+      "turret": "turret_Common_DoubleVulcan_MS",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "Common_DoubleVulcan_MS@RX_77_3D": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MS_Lv2.gw",
+      "turret": "turret_Common_DoubleVulcan_MS",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "Common_DoubleVulcan_MS@RX_78XX": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MS_Lv2.gw",
+      "turret": "turret_Common_DoubleVulcan_MS",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "Common_DoubleVulcan_MS@RX_78_1": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MS_Lv2.gw",
+      "turret": "turret_Common_DoubleVulcan_MS",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "Common_DoubleVulcan_MS@RX_78_2": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MS_Lv2.gw",
+      "turret": "turret_Common_DoubleVulcan_MS",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "Common_DoubleVulcan_MS@RX_79_BD_1": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MS_Lv2.gw",
+      "turret": "turret_Common_DoubleVulcan_MS",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "Common_DoubleVulcan_MS@RX_79_BD_2": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MS_Lv2.gw",
+      "turret": "turret_Common_DoubleVulcan_MS",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "Common_DoubleVulcan_MS@RX_80PR": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MS_Lv2.gw",
+      "turret": "turret_Common_DoubleVulcan_MS",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "Common_DoubleVulcan_MS@RX_80PR_GroundType": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MS_Lv2.gw",
+      "turret": "turret_Common_DoubleVulcan_MS",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "Common_DoubleVulcan_MTank": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MTank.gw",
+      "turret": "turret_Common_DoubleVulcan_MTank",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "Common_Grenade_A": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_Grenade_A.gw",
+      "turret": "turret_Common_Grenade_A",
+      "sound": {
+        "file": "../../sounds/Throw_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "Common_Grenade_A@MS_06F2_Commander": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_Grenade_A.gw",
+      "turret": "turret_Common_Grenade_A",
+      "sound": {
+        "file": "../../sounds/Throw_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "Common_Grenade_B": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_Grenade_B_Lv2.gw",
+      "turret": "turret_Common_Grenade_B",
+      "sound": {
+        "file": "../../sounds/Throw_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "Common_Grenade_B@RX_77_3D": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_Grenade_B_Lv2.gw",
+      "turret": "turret_Common_Grenade_B",
+      "sound": {
+        "file": "../../sounds/Throw_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "Common_Grenade_B@RX_78XX": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_Grenade_B_Lv2.gw",
+      "turret": "turret_Common_Grenade_B",
+      "sound": {
+        "file": "../../sounds/Throw_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "Common_Mortar": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_Mortar.gw",
+      "turret": "turret_Common_Mortar",
+      "sound": {
+        "file": "../../sounds/ShellCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "Common_Mortar@MS_06V__native": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_Mortar.gw",
+      "turret": "turret_Common_Mortar",
+      "sound": {
+        "file": "../../sounds/ShellCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "Common_Mortar@MS_12__native": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_Mortar.gw",
+      "turret": "turret_Common_Mortar",
+      "sound": {
+        "file": "../../sounds/ShellCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "Common_MortarDouble": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_MortarDouble.gw",
+      "turret": "turret_Common_MortarDouble",
+      "sound": {
+        "file": "../../sounds/ShellCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "Common_MortarDouble@RMV_1__native": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_MortarDouble.gw",
+      "turret": "turret_Common_MortarDouble",
+      "sound": {
+        "file": "../../sounds/ShellCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "Common_MortarDouble@RX_77_2__native": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_MortarDouble_Lv2.gw",
+      "turret": "turret_Common_MortarDouble",
+      "sound": {
+        "file": "../../sounds/ShellCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "Common_MortarDouble@RX_77_3D__native": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_MortarDouble_Lv2.gw",
+      "turret": "turret_Common_MortarDouble",
+      "sound": {
+        "file": "../../sounds/ShellCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "Common_MortarDouble_B4@RX_77_3__native": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_MortarDouble_B4_Lv2.gw",
+      "turret": "turret_Common_MortarDouble_B4",
+      "sound": {
+        "file": "../../sounds/ShellCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "Common_MortarDouble_RX_75@RX_75__native": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_MortarDouble_RX_75.gw",
+      "turret": "turret_Common_MortarDouble_RX_75",
+      "sound": {
+        "file": "../../sounds/ShellCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "Common_MortarDouble_RX_75R@RX_75R__native": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_MortarDouble_RX_75R.gw",
+      "turret": "turret_Common_MortarDouble_RX_75R",
+      "sound": {
+        "file": "../../sounds/ShellCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "Common_Mortar_Bombing_MS@RTX_440__native": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_Mortar_Bombing_MS.gw",
+      "turret": "turret_Common_Mortar_Bombing_MS",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.25
+      },
+      "smallBeam": false
+    },
+    "Common_Mortar_Bombing_Shell_Napalm": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_Mortar_Bombing_Shell_Napalm.gw",
+      "turret": "turret_Common_Mortar_Bombing_Shell_Napalm",
+      "sound": {
+        "file": "../../sounds/ShellCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "Common_Mortar_Bombing_Shell_Napalm@YMT_05__native": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_Mortar_Bombing_Shell_Napalm.gw",
+      "turret": "turret_Common_Mortar_Bombing_Shell_Napalm",
+      "sound": {
+        "file": "../../sounds/ShellCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "Common_SingleVulcan_RX_79_G": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_SingleVulcan_RX_79_G.gw",
+      "turret": "turret_Common_SingleVulcan_RX_79_G",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "Common_SingleVulcan_RX_79_G@RX_79_G_WithBackpack": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_SingleVulcan_RX_79_G.gw",
+      "turret": "turret_Common_SingleVulcan_RX_79_G",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "EF_100mmMG": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_100mmMG.gw",
+      "turret": "turret_EF_100mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_100mmMG@RFF_06": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_100mmMG.gw",
+      "turret": "turret_EF_100mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_100mmMG@RGM_79_G_SP": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_100mmMG.gw",
+      "turret": "turret_EF_100mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_100mmMG@RGM_79_G_SPACE": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_100mmMG.gw",
+      "turret": "turret_EF_100mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_100mmMG@RGM_79_G_WithBackpack": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_100mmMG.gw",
+      "turret": "turret_EF_100mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_100mmMG@RX_78_1": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_100mmMG_Lv2.gw",
+      "turret": "turret_EF_100mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_100mmMG@RX_79_G": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_100mmMG_Lv2.gw",
+      "turret": "turret_EF_100mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_100mmMG@RX_79_G_WithBackpack": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_100mmMG_Lv2.gw",
+      "turret": "turret_EF_100mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_100mmMG_Blue": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_100mmMG_Blue.gw",
+      "turret": "turret_EF_100mmMG_Blue",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_100mmMG_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_100mmMG_Lv2.gw",
+      "turret": "turret_EF_100mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_180mmCannon": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_180mmCannon.gw",
+      "turret": "turret_EF_180mmCannon",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_180mmCannon@RGM_79_G_SPACE": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_180mmCannon.gw",
+      "turret": "turret_EF_180mmCannon",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_180mmCannon@RGM_79_G_WithBackpack": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_180mmCannon.gw",
+      "turret": "turret_EF_180mmCannon",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_180mmCannon@RX_79_G": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_180mmCannon_Lv2.gw",
+      "turret": "turret_EF_180mmCannon",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_180mmCannon@RX_79_G_WithBackpack": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_180mmCannon_Lv2.gw",
+      "turret": "turret_EF_180mmCannon",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_180mmCannon_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_180mmCannon_Lv2.gw",
+      "turret": "turret_EF_180mmCannon",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_180mmCannon_PR": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_180mmCannon_PR.gw",
+      "turret": "turret_EF_180mmCannon_PR",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_75mmMG_Double": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_75mmMG_Double_Lv2.gw",
+      "turret": "turret_EF_75mmMG_Double",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_75mmMG_Double_L": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_75mmMG_Double_Lv2.gw",
+      "turret": "turret_EF_75mmMG_Double",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_90mmMG": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_90mmMG.gw",
+      "turret": "turret_EF_90mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_1.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_90mmMG@RGM_79DO": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_90mmMG_Lv2.gw",
+      "turret": "turret_EF_90mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_1.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_90mmMG@RGM_79L": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_90mmMG.gw",
+      "turret": "turret_EF_90mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_1.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_90mmMG@RGM_79_Commander": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_90mmMG.gw",
+      "turret": "turret_EF_90mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_1.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_90mmMG@RGM_79_E": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_90mmMG.gw",
+      "turret": "turret_EF_90mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_1.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_90mmMG@RX_77_3D": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_90mmMG_Lv2.gw",
+      "turret": "turret_EF_90mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_1.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_90mmMG@RX_78XX": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_90mmMG_Lv2.gw",
+      "turret": "turret_EF_90mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_1.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_90mmMG@RX_80PR": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_90mmMG_Lv2.gw",
+      "turret": "turret_EF_90mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_1.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_90mmMG@RX_80PR_GroundType": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_90mmMG_Lv2.gw",
+      "turret": "turret_EF_90mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_1.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_90mmMG_L": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_90mmMG_L.gw",
+      "turret": "turret_EF_90mmMG_L",
+      "sound": {
+        "file": "../../sounds/MachineGun_1.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_90mmMG_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_90mmMG_Lv2.gw",
+      "turret": "turret_EF_90mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_1.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_90mmMG_L_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_90mmMG_L_Lv2.gw",
+      "turret": "turret_EF_90mmMG_L",
+      "sound": {
+        "file": "../../sounds/MachineGun_1.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_BalzacBazooka": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_BalzacBazooka.gw",
+      "turret": "turret_EF_BalzacBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_BeamGun": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_BeamGun.gw",
+      "turret": "turret_EF_BeamGun",
+      "sound": {
+        "file": "../../sounds/BeamGun_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": true
+    },
+    "EF_BeamGun_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_BeamGun_Lv2.gw",
+      "turret": "turret_EF_BeamGun",
+      "sound": {
+        "file": "../../sounds/BeamGun_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": true
+    },
+    "EF_BeamSprayGun": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_BeamSprayGun.gw",
+      "turret": "turret_EF_BeamSprayGun",
+      "sound": {
+        "file": "../../sounds/BeamSprayGun_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": true
+    },
+    "EF_BOWA_BeamGun": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_BOWA_BeamGun.gw",
+      "turret": "turret_EF_BOWA_BeamGun",
+      "sound": {
+        "file": "../../sounds/BeamSprayGun_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": true
+    },
+    "EF_BOWA_BeamGun_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_BOWA_BeamGun_Lv2.gw",
+      "turret": "turret_EF_BOWA_BeamGun",
+      "sound": {
+        "file": "../../sounds/BeamSprayGun_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": true
+    },
+    "EF_GroundTypeBazooka": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeBazooka.gw",
+      "turret": "turret_EF_GroundTypeBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_GroundTypeBazooka@RGM_79_G_SPACE": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeBazooka.gw",
+      "turret": "turret_EF_GroundTypeBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_GroundTypeBazooka@RGM_79_G_WithBackpack": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeBazooka.gw",
+      "turret": "turret_EF_GroundTypeBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_GroundTypeBazooka@RX_79_G": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeBazooka_Lv2.gw",
+      "turret": "turret_EF_GroundTypeBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_GroundTypeBazooka@RX_79_G_WithBackpack": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeBazooka_Lv2.gw",
+      "turret": "turret_EF_GroundTypeBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_GroundTypeBazooka@RX_80PR": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeBazooka_Lv2.gw",
+      "turret": "turret_EF_GroundTypeBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_GroundTypeBazooka@RX_80PR_GroundType": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeBazooka_Lv2.gw",
+      "turret": "turret_EF_GroundTypeBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_GroundTypeBazooka_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeBazooka_Lv2.gw",
+      "turret": "turret_EF_GroundTypeBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_GroundTypeBeamRifle": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_GroundTypeBeamRifle.gw",
+      "turret": "turret_EF_GroundTypeBeamRifle",
+      "sound": {
+        "file": "../../sounds/BeamRifle_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "EF_GroundTypeBeamRifle@RGM_79_G_SPACE": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_GroundTypeBeamRifle.gw",
+      "turret": "turret_EF_GroundTypeBeamRifle",
+      "sound": {
+        "file": "../../sounds/BeamRifle_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "EF_GroundTypeBeamRifle@RGM_79_G_WithBackpack": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_GroundTypeBeamRifle.gw",
+      "turret": "turret_EF_GroundTypeBeamRifle",
+      "sound": {
+        "file": "../../sounds/BeamRifle_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "EF_GroundTypeBeamRifle@RX_79_G": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_GroundTypeBeamRifle.gw",
+      "turret": "turret_EF_GroundTypeBeamRifle",
+      "sound": {
+        "file": "../../sounds/BeamRifle_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "EF_GroundTypeBeamRifle@RX_79_G_WithBackpack": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_GroundTypeBeamRifle.gw",
+      "turret": "turret_EF_GroundTypeBeamRifle",
+      "sound": {
+        "file": "../../sounds/BeamRifle_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "EF_GroundTypeBeamRifle@RX_80PR": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_GroundTypeBeamRifle.gw",
+      "turret": "turret_EF_GroundTypeBeamRifle",
+      "sound": {
+        "file": "../../sounds/BeamRifle_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "EF_GroundTypeBeamRifle@RX_80PR_GroundType": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_GroundTypeBeamRifle.gw",
+      "turret": "turret_EF_GroundTypeBeamRifle",
+      "sound": {
+        "file": "../../sounds/BeamRifle_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "EF_GroundTypeBeamRifle_Blue": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_GroundTypeBeamRifle_Blue.gw",
+      "turret": "turret_EF_GroundTypeBeamRifle_Blue",
+      "sound": {
+        "file": "../../sounds/BeamRifle_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "EF_GroundTypeBeamRifle_Blue@RX_79_BD_2": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_GroundTypeBeamRifle_Blue.gw",
+      "turret": "turret_EF_GroundTypeBeamRifle_Blue",
+      "sound": {
+        "file": "../../sounds/BeamRifle_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "EF_GroundTypeBeamRifle_LateType": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_GroundTypeBeamRifle_LateType.gw",
+      "turret": "turret_EF_GroundTypeBeamRifle_LateType",
+      "sound": {
+        "file": "../../sounds/BeamRifle_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "EF_GroundTypeMissileLauncher": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeMissileLauncher.gw",
+      "turret": "turret_EF_GroundTypeMissileLauncher",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_GroundTypeMissileLauncher@RGM_79_G_SPACE": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeMissileLauncher.gw",
+      "turret": "turret_EF_GroundTypeMissileLauncher",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_GroundTypeMissileLauncher@RGM_79_G_WithBackpack": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeMissileLauncher.gw",
+      "turret": "turret_EF_GroundTypeMissileLauncher",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_GroundTypeMissileLauncher@RX_79_G": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeMissileLauncher_Lv2.gw",
+      "turret": "turret_EF_GroundTypeMissileLauncher",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_GroundTypeMissileLauncher@RX_79_G_WithBackpack": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeMissileLauncher_Lv2.gw",
+      "turret": "turret_EF_GroundTypeMissileLauncher",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_GroundTypeMissileLauncher_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeMissileLauncher_Lv2.gw",
+      "turret": "turret_EF_GroundTypeMissileLauncher",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_HypeBazooka": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_HypeBazooka.gw",
+      "turret": "turret_EF_HypeBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_HypeBazooka@RGM_79DO": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_HypeBazooka_Lv2.gw",
+      "turret": "turret_EF_HypeBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_HypeBazooka@RGM_79_Commander": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_HypeBazooka.gw",
+      "turret": "turret_EF_HypeBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_HypeBazooka@RGM_79_E": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_HypeBazooka.gw",
+      "turret": "turret_EF_HypeBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_HypeBazooka@RX_78_1": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_HypeBazooka_Lv2.gw",
+      "turret": "turret_EF_HypeBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_HypeBazooka@RX_78_2": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_HypeBazooka_Lv2.gw",
+      "turret": "turret_EF_HypeBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_HypeBazooka_ACE": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_HypeBazooka_ACE.gw",
+      "turret": "turret_EF_HypeBazooka_ACE",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_HypeBazooka_Double": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_HypeBazooka_Double.gw",
+      "turret": "turret_EF_HypeBazooka_Double",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_HypeBazooka_Double_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_HypeBazooka_Double_Lv2.gw",
+      "turret": "turret_EF_HypeBazooka_Double",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_HypeBazooka_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_HypeBazooka_Lv2.gw",
+      "turret": "turret_EF_HypeBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_LongRangeBeamSniperRifle": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_LongRangeBeamSniperRifle.gw",
+      "turret": "turret_EF_LongRangeBeamSniperRifle",
+      "sound": {
+        "file": "../../sounds/BeamCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "EF_LongRangeBeamSniperRifle_Sniper_Aim@RGM_79_G_SP__native": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_LongRangeBeamSniperRifle_Sniper.gw",
+      "turret": "turret_EF_LongRangeBeamSniperRifle_Sniper",
+      "sound": {
+        "file": "../../sounds/BeamCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "EF_RFF_06_Cannon": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RFF_06_Cannon.gw",
+      "turret": "turret_EF_RFF_06_Cannon",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_RGM_79DO_BR": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_RGM_79DO_BR.gw",
+      "turret": "turret_EF_RGM_79DO_BR",
+      "sound": {
+        "file": "../../sounds/BeamRifle_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "EF_RGM_79DO_BR_R": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_RGM_79DO_BR.gw",
+      "turret": "turret_EF_RGM_79DO_BR",
+      "sound": {
+        "file": "../../sounds/BeamRifle_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "EF_RMV_1_Cannon": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RMV_1_Cannon.gw",
+      "turret": "turret_EF_RMV_1_Cannon",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.35
+      },
+      "smallBeam": false
+    },
+    "EF_RMV_1_DoubleMS": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RMV_1_DoubleMS.gw",
+      "turret": "turret_EF_RMV_1_DoubleMS",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "EF_RTX_440_Flamethrower": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RTX_440_Flamethrower.gw",
+      "turret": "turret_EF_RTX_440_Flamethrower",
+      "sound": {
+        "file": "../../sounds/Burned_1.ogg",
+        "volume": 0.5
+      },
+      "smallBeam": false
+    },
+    "EF_RTX_440_HandGun": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RTX_440_HandGun.gw",
+      "turret": "turret_EF_RTX_440_HandGun",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.25
+      },
+      "smallBeam": false
+    },
+    "EF_RTX_440_HandGun_L": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RTX_440_HandGun.gw",
+      "turret": "turret_EF_RTX_440_HandGun",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.25
+      },
+      "smallBeam": false
+    },
+    "EF_RTX_440_Rocket": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RTX_440_Rocket.gw",
+      "turret": "turret_EF_RTX_440_Rocket",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.25
+      },
+      "smallBeam": false
+    },
+    "EF_RTX_440_Rocket_L": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RTX_440_Rocket.gw",
+      "turret": "turret_EF_RTX_440_Rocket",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.25
+      },
+      "smallBeam": false
+    },
+    "EF_RX_75R_Cannon": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RX_75R_Cannon.gw",
+      "turret": "turret_EF_RX_75R_Cannon",
+      "sound": {
+        "file": "../../sounds/ShellCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "EF_RX_75R_Cannon_Fake": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RX_75R_Cannon.gw",
+      "turret": "turret_EF_RX_75R_Cannon_Fake",
+      "sound": {
+        "file": "../../sounds/ShellCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "EF_RX_75R_DoubleMG": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RX_75R_DoubleMG.gw",
+      "turret": "turret_EF_RX_75R_DoubleMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_RX_75_Cannon": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RX_75_Cannon.gw",
+      "turret": "turret_EF_RX_75_Cannon",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_RX_75_Cannon_R": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RX_75_Cannon.gw",
+      "turret": "turret_EF_RX_75_Cannon",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "EF_RX_75_MS": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RX_75_MS.gw",
+      "turret": "turret_EF_RX_75_MS",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.25
+      },
+      "smallBeam": false
+    },
+    "EF_RX_75_MS_L": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RX_75_MS.gw",
+      "turret": "turret_EF_RX_75_MS",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.25
+      },
+      "smallBeam": false
+    },
+    "EF_RX_77_2_BR": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_RX_77_2_BR.gw",
+      "turret": "turret_EF_RX_77_2_BR",
+      "sound": {
+        "file": "../../sounds/BeamCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "EF_RX_77_2_BR@RX_77_3": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_RX_77_2_BR.gw",
+      "turret": "turret_EF_RX_77_2_BR",
+      "sound": {
+        "file": "../../sounds/BeamCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "EF_RX_77_2_BR@RX_77_3D": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_RX_77_2_BR.gw",
+      "turret": "turret_EF_RX_77_2_BR",
+      "sound": {
+        "file": "../../sounds/BeamCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "EF_RX_77_2_MS": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RX_77_2_MS.gw",
+      "turret": "turret_EF_RX_77_2_MS",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.25
+      },
+      "smallBeam": false
+    },
+    "EF_RX_77_4_BeamCannon": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_RX_77_4_BeamCannon.gw",
+      "turret": "turret_EF_RX_77_4_BeamCannon",
+      "sound": {
+        "file": "../../sounds/BeamCannon_2.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "EF_RX_78_1_BR": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_RX_78_1_BR.gw",
+      "turret": "turret_EF_RX_78_1_BR",
+      "sound": {
+        "file": "../../sounds/BeamRifle_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "EF_RX_78_2_BR": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_RX_78_2_BR.gw",
+      "turret": "turret_EF_RX_78_2_BR",
+      "sound": {
+        "file": "../../sounds/BeamRifle_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "EF_RX_78_3_BR": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_RX_78_3_BR.gw",
+      "turret": "turret_EF_RX_78_3_BR",
+      "sound": {
+        "file": "../../sounds/BeamRifle_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "EF_RX_79_BD_ChestMG": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RX_79_BD_ChestMG.gw",
+      "turret": "turret_EF_RX_79_BD_ChestMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_RX_79_BD_ChestMG@RX_79_BD_2": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RX_79_BD_ChestMG.gw",
+      "turret": "turret_EF_RX_79_BD_ChestMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_RX_79_BD_ChestMG_L": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RX_79_BD_ChestMG.gw",
+      "turret": "turret_EF_RX_79_BD_ChestMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_RX_79_BD_ChestMG_L@RX_79_BD_2": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RX_79_BD_ChestMG.gw",
+      "turret": "turret_EF_RX_79_BD_ChestMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "EF_RX_79_BD_ChestMS_Line": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RX_79_BD_ChestMS_Line.gw",
+      "turret": "turret_EF_RX_79_BD_ChestMS_Line",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.25
+      },
+      "smallBeam": false
+    },
+    "EF_RX_79_BD_ChestMS_Line@RX_79_BD_2": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RX_79_BD_ChestMS_Line.gw",
+      "turret": "turret_EF_RX_79_BD_ChestMS_Line",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.25
+      },
+      "smallBeam": false
+    },
+    "EF_RX_79_BD_ChestMS_Line_R": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RX_79_BD_ChestMS_Line.gw",
+      "turret": "turret_EF_RX_79_BD_ChestMS_Line",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.25
+      },
+      "smallBeam": false
+    },
+    "EF_RX_79_BD_ChestMS_Line_R@RX_79_BD_2": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RX_79_BD_ChestMS_Line.gw",
+      "turret": "turret_EF_RX_79_BD_ChestMS_Line",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.25
+      },
+      "smallBeam": false
+    },
+    "EF_RX_80PR_LegMS": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RX_80PR_LegMS.gw",
+      "turret": "turret_EF_RX_80PR_LegMS",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.15
+      },
+      "smallBeam": false
+    },
+    "EF_RX_80PR_LegMS@RX_80PR_GroundType": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RX_80PR_LegMS.gw",
+      "turret": "turret_EF_RX_80PR_LegMS",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.15
+      },
+      "smallBeam": false
+    },
+    "EF_RX_80PR_LegMS_L": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RX_80PR_LegMS.gw",
+      "turret": "turret_EF_RX_80PR_LegMS",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.15
+      },
+      "smallBeam": false
+    },
+    "EF_RX_80PR_LegMS_L@RX_80PR_GroundType": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_RX_80PR_LegMS.gw",
+      "turret": "turret_EF_RX_80PR_LegMS",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.15
+      },
+      "smallBeam": false
+    },
+    "ZN_105mmMG": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_105mmMG.gw",
+      "turret": "turret_ZN_105mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_105mmMG@MS_05SP": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_105mmMG.gw",
+      "turret": "turret_ZN_105mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_105mmMG@MS_06E": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_105mmMG.gw",
+      "turret": "turret_ZN_105mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_105mmMG_L": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_105mmMG_L_Lv2.gw",
+      "turret": "turret_ZN_105mmMG_L",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_105mmMG_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_105mmMG_Lv2.gw",
+      "turret": "turret_ZN_105mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMG": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_TwoHand.gw",
+      "turret": "turret_ZN_120mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMG@EMS_10": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_Lv2.gw",
+      "turret": "turret_ZN_120mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMG@EMS_10_1": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_Lv2.gw",
+      "turret": "turret_ZN_120mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMG@MS_06F2": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_Lv2.gw",
+      "turret": "turret_ZN_120mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMG@MS_06F_MineLayer": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG.gw",
+      "turret": "turret_ZN_120mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMG@MS_06G": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG.gw",
+      "turret": "turret_ZN_120mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMG@MS_06J": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG.gw",
+      "turret": "turret_ZN_120mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMG@MS_06K": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG.gw",
+      "turret": "turret_ZN_120mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMG@MS_06R_1": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG.gw",
+      "turret": "turret_ZN_120mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMG@MS_06R_1A": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG.gw",
+      "turret": "turret_ZN_120mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMG@MS_06S": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG.gw",
+      "turret": "turret_ZN_120mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMG@MS_07A": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG.gw",
+      "turret": "turret_ZN_120mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMG@MS_07H": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG.gw",
+      "turret": "turret_ZN_120mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMG@MS_09": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG.gw",
+      "turret": "turret_ZN_120mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMG@MS_09R": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG.gw",
+      "turret": "turret_ZN_120mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMGShortVer": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMGShortVer.gw",
+      "turret": "turret_ZN_120mmMGShortVer",
+      "sound": {
+        "file": "../../sounds/MachineGun_1.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMG_AntiAir": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_AntiAir.gw",
+      "turret": "turret_ZN_120mmMG_AntiAir",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMG_AntiAir@MS_06F2": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_AntiAir.gw",
+      "turret": "turret_ZN_120mmMG_AntiAir",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMG_AntiAir@MS_06F2_Commander": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_AntiAir.gw",
+      "turret": "turret_ZN_120mmMG_AntiAir",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMG_AntiAir@MS_06JK": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_AntiAir.gw",
+      "turret": "turret_ZN_120mmMG_AntiAir",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMG_AntiAir_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_AntiAir_Lv2.gw",
+      "turret": "turret_ZN_120mmMG_AntiAir",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMG_L": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_L.gw",
+      "turret": "turret_ZN_120mmMG_L",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMG_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_Lv2.gw",
+      "turret": "turret_ZN_120mmMG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_120mmMG_L_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_L_Lv2.gw",
+      "turret": "turret_ZN_120mmMG_L",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_135mmAntiShipSniper": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_135mmAntiShipSniper.gw",
+      "turret": "turret_ZN_135mmAntiShipSniper",
+      "sound": {
+        "file": "../../sounds/ShellSniper.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "ZN_135mmAntiShipSniper_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_135mmAntiShipSniper_Lv2.gw",
+      "turret": "turret_ZN_135mmAntiShipSniper",
+      "sound": {
+        "file": "../../sounds/ShellSniper.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "ZN_135mmAntiShipSniper_Sniper_Aim@EMS_10_1__native": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_135mmAntiShipSniper_Sniper.gw",
+      "turret": "turret_ZN_135mmAntiShipSniper_Sniper",
+      "sound": {
+        "file": "../../sounds/ShellSniper.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "ZN_270mmBazooka": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_270mmBazooka.gw",
+      "turret": "turret_ZN_270mmBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_270mmBazooka@EMS_10": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_270mmBazooka.gw",
+      "turret": "turret_ZN_270mmBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_270mmBazooka@EMS_10_1": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_270mmBazooka.gw",
+      "turret": "turret_ZN_270mmBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_270mmBazooka@MS_06F_MineLayer": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_270mmBazooka.gw",
+      "turret": "turret_ZN_270mmBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_270mmBazooka@MS_06J": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_270mmBazooka.gw",
+      "turret": "turret_ZN_270mmBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_270mmBazooka@MS_06R_1": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_270mmBazooka.gw",
+      "turret": "turret_ZN_270mmBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_270mmBazooka@MS_06R_1A": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_270mmBazooka.gw",
+      "turret": "turret_ZN_270mmBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_270mmBazooka@MS_06S": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_270mmBazooka.gw",
+      "turret": "turret_ZN_270mmBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_270mmBazooka@MS_07A": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_270mmBazooka.gw",
+      "turret": "turret_ZN_270mmBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_270mmBazooka@MS_07H": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_270mmBazooka.gw",
+      "turret": "turret_ZN_270mmBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_270mmBazookaEarly": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_270mmBazookaEarly.gw",
+      "turret": "turret_ZN_270mmBazookaEarly",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_270mmBazooka_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_270mmBazooka_Lv2.gw",
+      "turret": "turret_ZN_270mmBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_360mmBazooka": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_360mmBazooka_Lv2.gw",
+      "turret": "turret_ZN_360mmBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_360mmBazooka@MS_06F2": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_360mmBazooka.gw",
+      "turret": "turret_ZN_360mmBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_360mmBazooka@MS_06F2_Commander": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_360mmBazooka.gw",
+      "turret": "turret_ZN_360mmBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_360mmBazooka@MS_06G": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_360mmBazooka.gw",
+      "turret": "turret_ZN_360mmBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_360mmBazooka@MS_08TX": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_360mmBazooka.gw",
+      "turret": "turret_ZN_360mmBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_360mmBazooka@MS_09D": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_360mmBazooka.gw",
+      "turret": "turret_ZN_360mmBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_360mmBazooka@MS_10": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_360mmBazooka.gw",
+      "turret": "turret_ZN_360mmBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_360mmBazooka_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_360mmBazooka_Lv2.gw",
+      "turret": "turret_ZN_360mmBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_380mmBazooka": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_360mmBazooka.gw",
+      "turret": "turret_ZN_360mmBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_380mmBazooka@MS_09R": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_360mmBazooka.gw",
+      "turret": "turret_ZN_360mmBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_380mmBazooka_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_360mmBazooka_Lv2.gw",
+      "turret": "turret_ZN_360mmBazooka",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_4XMSL": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_4XMSL.gw",
+      "turret": "turret_ZN_4XMSL",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_ACT_Zaku_BR": {
+      "source": "Units/BattleUnits/Weapon/Beam/ZN_ACT_Zaku_BR.gw",
+      "turret": "turret_ZN_ACT_Zaku_BR",
+      "sound": {
+        "file": "../../sounds/BeamRifle_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "ZN_ACT_Zaku_BR@MS_11S": {
+      "source": "Units/BattleUnits/Weapon/Beam/ZN_ACT_Zaku_BR.gw",
+      "turret": "turret_ZN_ACT_Zaku_BR",
+      "sound": {
+        "file": "../../sounds/BeamRifle_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "ZN_ACT_Zaku_MG": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_ACT_Zaku_MG.gw",
+      "turret": "turret_ZN_ACT_Zaku_MG",
+      "sound": {
+        "file": "../../sounds/MachineGun_1.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_ACT_Zaku_MG@MS_11S": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_ACT_Zaku_MG.gw",
+      "turret": "turret_ZN_ACT_Zaku_MG",
+      "sound": {
+        "file": "../../sounds/MachineGun_1.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_BeamBazooka": {
+      "source": "Units/BattleUnits/Weapon/Beam/ZN_BeamBazooka.gw",
+      "turret": "turret_ZN_BeamBazooka",
+      "sound": {
+        "file": "../../sounds/BeamCannon_2.ogg",
+        "volume": 0.5
+      },
+      "smallBeam": false
+    },
+    "ZN_BeamBazooka_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Beam/ZN_BeamBazooka_Lv2.gw",
+      "turret": "turret_ZN_BeamBazooka",
+      "sound": {
+        "file": "../../sounds/BeamCannon_2.ogg",
+        "volume": 0.5
+      },
+      "smallBeam": false
+    },
+    "ZN_LongRangeBeamSniperRifle": {
+      "source": "Units/BattleUnits/Weapon/Beam/ZN_LongRangeBeamSniperRifle.gw",
+      "turret": "turret_ZN_LongRangeBeamSniperRifle",
+      "sound": {
+        "file": "../../sounds/BeamCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "ZN_LongRangeBeamSniperRifle_Sniper_Aim@MS_05SP__native": {
+      "source": "Units/BattleUnits/Weapon/Beam/ZN_LongRangeBeamSniperRifle_Sniper.gw",
+      "turret": "turret_ZN_LongRangeBeamSniperRifle_Sniper",
+      "sound": {
+        "file": "../../sounds/BeamCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "ZN_MagellaCannon": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MagellaCannon.gw",
+      "turret": "turret_ZN_MagellaCannon",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_MMP80MG": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MMP80MG_Lv2.gw",
+      "turret": "turret_ZN_MMP80MG",
+      "sound": {
+        "file": "../../sounds/MachineGun_1.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_MMP80MG@MS_08TX": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MMP80MG.gw",
+      "turret": "turret_ZN_MMP80MG",
+      "sound": {
+        "file": "../../sounds/MachineGun_1.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_MMP80MG@MS_09D": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MMP80MG.gw",
+      "turret": "turret_ZN_MMP80MG",
+      "sound": {
+        "file": "../../sounds/MachineGun_1.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_MMP80MG_Kai": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MMP80MG_Kai.gw",
+      "turret": "turret_ZN_MMP80MG_Kai",
+      "sound": {
+        "file": "../../sounds/MachineGun_1.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_MMP80MG_Kai_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MMP80MG_Kai.gw",
+      "turret": "turret_ZN_MMP80MG_Kai",
+      "sound": {
+        "file": "../../sounds/MachineGun_1.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_MMP80MG_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MMP80MG_Lv2.gw",
+      "turret": "turret_ZN_MMP80MG",
+      "sound": {
+        "file": "../../sounds/MachineGun_1.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_MSM_03_ChestBeam": {
+      "source": "Units/BattleUnits/Weapon/Beam/ZN_MSM_03_ChestBeam.gw",
+      "turret": "turret_ZN_MSM_03_ChestBeam",
+      "sound": {
+        "file": "../../sounds/BeamSprayGun_2.ogg",
+        "volume": 0.75
+      },
+      "smallBeam": false
+    },
+    "ZN_MSM_03_ChestBeam_L": {
+      "source": "Units/BattleUnits/Weapon/Beam/ZN_MSM_03_ChestBeam.gw",
+      "turret": "turret_ZN_MSM_03_ChestBeam",
+      "sound": {
+        "file": "../../sounds/BeamSprayGun_2.ogg",
+        "volume": 0.75
+      },
+      "smallBeam": false
+    },
+    "ZN_MSM_03_SMS": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MSM_03_SMS.gw",
+      "turret": "turret_ZN_MSM_03_SMS",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.15
+      },
+      "smallBeam": false
+    },
+    "ZN_MSM_03_SMS_L": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MSM_03_SMS.gw",
+      "turret": "turret_ZN_MSM_03_SMS",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.15
+      },
+      "smallBeam": false
+    },
+    "ZN_MSM_04_BG": {
+      "source": "Units/BattleUnits/Weapon/Beam/ZN_MSM_04_BG.gw",
+      "turret": "turret_ZN_MSM_04_BG",
+      "sound": {
+        "file": "../../sounds/BeamSprayGun_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": true
+    },
+    "ZN_MSM_04_MS": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MSM_04_MS.gw",
+      "turret": "turret_ZN_MSM_04_MS",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_06C_Bombing_Nuke": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_06C_Bombing_Nuke.gw",
+      "turret": "turret_ZN_MS_06C_Bombing_Nuke",
+      "sound": {
+        "file": "../../sounds/BeamCannon_2.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_06D_HandMS": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_06D_HandMS.gw",
+      "turret": "turret_ZN_MS_06D_HandMS",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_06JK_Gatling": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_06JK_Gatling.gw",
+      "turret": "turret_ZN_MS_06JK_Gatling",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_06J_LegMS": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_06J_LegMS.gw",
+      "turret": "turret_ZN_MS_06J_LegMS",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.15
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_06K_BigGun": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_06K_BigGun.gw",
+      "turret": "turret_ZN_MS_06K_BigGun",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.15
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_06K_BigGun@MS_06D": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_06K_BigGun.gw",
+      "turret": "turret_ZN_MS_06K_BigGun",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.15
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_06K_BigGun@MS_06JK": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_06K_BigGun.gw",
+      "turret": "turret_ZN_MS_06K_BigGun",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.15
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_06K_BigGun_L": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_06K_BigGun.gw",
+      "turret": "turret_ZN_MS_06K_BigGun",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.15
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_06K_BigGun_L@MS_06JK": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_06K_BigGun.gw",
+      "turret": "turret_ZN_MS_06K_BigGun",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.15
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_06M_MSL": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_06M_MSL.gw",
+      "turret": "turret_ZN_MS_06M_MSL",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_06M_SMS": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_06M_SMS.gw",
+      "turret": "turret_ZN_MS_06M_SMS",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.15
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_06M_SMS_L": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_06M_SMS.gw",
+      "turret": "turret_ZN_MS_06M_SMS",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.15
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_06V_Cannon": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_06V_Cannon.gw",
+      "turret": "turret_ZN_MS_06V_Cannon",
+      "sound": {
+        "file": "../../sounds/ShellCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_06V_Cannon_Fake": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_06V_Cannon.gw",
+      "turret": "turret_ZN_MS_06V_Cannon_Fake",
+      "sound": {
+        "file": "../../sounds/ShellCannon_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_06V_MG": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_06V_MG.gw",
+      "turret": "turret_ZN_MS_06V_MG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_07B3_HandMG": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_07B3_HandMG.gw",
+      "turret": "turret_ZN_MS_07B3_HandMG",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_07B3_HandMG@MS_07H8": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_07B3_HandMG.gw",
+      "turret": "turret_ZN_MS_07B3_HandMG",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_07B3_Minigun": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_07B3_Minigun.gw",
+      "turret": "turret_ZN_MS_07B3_Minigun",
+      "sound": null,
+      "smallBeam": false
+    },
+    "ZN_MS_07B3_Minigun@MS_07H8": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_07B3_Minigun.gw",
+      "turret": "turret_ZN_MS_07B3_Minigun",
+      "sound": null,
+      "smallBeam": false
+    },
+    "ZN_MS_07B_HandMG": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_07B_HandMG.gw",
+      "turret": "turret_ZN_MS_07B_HandMG",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_07B_HandMG@MS_07H": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_07B_HandMG.gw",
+      "turret": "turret_ZN_MS_07B_HandMG",
+      "sound": {
+        "file": "../../sounds/Vulcan_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_08TX_Kai_LegMS": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_08TX_Kai_LegMS.gw",
+      "turret": "turret_ZN_MS_08TX_Kai_LegMS",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.15
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_08TX_Kai_LegMS_L": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_08TX_Kai_LegMS.gw",
+      "turret": "turret_ZN_MS_08TX_Kai_LegMS",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.15
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_09_ChestBeam": {
+      "source": "Units/BattleUnits/Weapon/Beam/ZN_MS_09_ChestBeam.gw",
+      "turret": "turret_ZN_MS_09_ChestBeam",
+      "sound": {
+        "file": "../../sounds/BeamSprayGun_2.ogg",
+        "volume": 0.75
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_09_ChestBeam@MS_09D": {
+      "source": "Units/BattleUnits/Weapon/Beam/ZN_MS_09_ChestBeam.gw",
+      "turret": "turret_ZN_MS_09_ChestBeam",
+      "sound": {
+        "file": "../../sounds/BeamSprayGun_2.ogg",
+        "volume": 0.75
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_09_ChestBeam@MS_09R": {
+      "source": "Units/BattleUnits/Weapon/Beam/ZN_MS_09_ChestBeam.gw",
+      "turret": "turret_ZN_MS_09_ChestBeam",
+      "sound": {
+        "file": "../../sounds/BeamSprayGun_2.ogg",
+        "volume": 0.75
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_09_ChestBeam@MS_10": {
+      "source": "Units/BattleUnits/Weapon/Beam/ZN_MS_09_ChestBeam.gw",
+      "turret": "turret_ZN_MS_09_ChestBeam",
+      "sound": {
+        "file": "../../sounds/BeamSprayGun_2.ogg",
+        "volume": 0.75
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_10_MS_AMS": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_10_MS_AMS.gw",
+      "turret": "turret_ZN_MS_10_MS_AMS",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_10_MS_AMS_R": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_10_MS_AMS.gw",
+      "turret": "turret_ZN_MS_10_MS_AMS",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_10_MS_MS": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_10_MS_MS.gw",
+      "turret": "turret_ZN_MS_10_MS_MS",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_10_MS_MS_R": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_10_MS_MS.gw",
+      "turret": "turret_ZN_MS_10_MS_MS",
+      "sound": {
+        "file": "../../sounds/Missile_1.ogg",
+        "volume": 0.2
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_12_Cannon": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_12_Cannon.gw",
+      "turret": "turret_ZN_MS_12_Cannon",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.35
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_12_MG": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_12_MG.gw",
+      "turret": "turret_ZN_MS_12_MG",
+      "sound": {
+        "file": "../../sounds/MachineGun_2.ogg",
+        "volume": 0.3
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_14_BR": {
+      "source": "Units/BattleUnits/Weapon/Beam/ZN_MS_14_BR.gw",
+      "turret": "turret_ZN_MS_14_BR",
+      "sound": {
+        "file": "../../sounds/BeamRifle_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "ZN_MS_14_BR_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Beam/ZN_MS_14_BR_Lv2.gw",
+      "turret": "turret_ZN_MS_14_BR",
+      "sound": {
+        "file": "../../sounds/BeamRifle_1.ogg",
+        "volume": 0.6
+      },
+      "smallBeam": false
+    },
+    "ZN_Panzerfaust": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_Panzerfaust.gw",
+      "turret": "turret_ZN_Panzerfaust",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_Panzerfaust@MS_06F2_Commander": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_Panzerfaust.gw",
+      "turret": "turret_ZN_Panzerfaust",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_Panzerfaust@MS_09D": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_Panzerfaust.gw",
+      "turret": "turret_ZN_Panzerfaust",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_Panzerfaust_Double": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_Panzerfaust_Double.gw",
+      "turret": "turret_ZN_Panzerfaust_Double",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_Panzerfaust_Double_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_Panzerfaust_Double_Lv2.gw",
+      "turret": "turret_ZN_Panzerfaust_Double",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_Panzerfaust_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_Panzerfaust_Lv2.gw",
+      "turret": "turret_ZN_Panzerfaust",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_Panzerfaust_Orange": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_Panzerfaust_Orange.gw",
+      "turret": "turret_ZN_Panzerfaust_Orange",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_Panzerfaust_Orange@EMS_10_1": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_Panzerfaust_Orange.gw",
+      "turret": "turret_ZN_Panzerfaust_Orange",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.4
+      },
+      "smallBeam": false
+    },
+    "ZN_Shotgun": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_Shotgun.gw",
+      "turret": "turret_ZN_Shotgun",
+      "sound": {
+        "file": "../../sounds/ShellShotGun_1.ogg",
+        "volume": 0.5
+      },
+      "smallBeam": false
+    },
+    "ZN_Shotgun@MS_08TX_Kai": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_Shotgun.gw",
+      "turret": "turret_ZN_Shotgun",
+      "sound": {
+        "file": "../../sounds/ShellShotGun_1.ogg",
+        "volume": 0.5
+      },
+      "smallBeam": false
+    },
+    "ZN_YMT_05_MainCannon_AP": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_YMT_05_MainCannon_AP.gw",
+      "turret": "turret_ZN_YMT_05_MainCannon_AP",
+      "sound": {
+        "file": "../../sounds/APFSDS_1.ogg",
+        "volume": 1
+      },
+      "smallBeam": false
+    },
+    "ZN_YMT_05_MainCannon_HE": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_YMT_05_MainCannon_HE.gw",
+      "turret": "turret_ZN_YMT_05_MainCannon_HE",
+      "sound": {
+        "file": "../../sounds/Bazooka_1.ogg",
+        "volume": 0.5
+      },
+      "smallBeam": false
+    }
+  }
+}

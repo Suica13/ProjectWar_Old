@@ -1,3 +1,4 @@
+import {applyDamageProfile} from '../public/damage-profile.js';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import {PARAMETER_KINDS,parameterFields,weaponParameters,applyWeaponParameters,canIntercept} from '../public/weapon-parameters.js';
 import {World} from '../public/simulation.js';import {unitData} from '../public/catalog.js';import {readArmory,compileArmaments} from '../tools/build-armaments.mjs';
@@ -46,4 +47,8 @@ test('mortar tuning keeps native firing sequence while applying range, fall time
 test('shoulder gatling halves actual movement only while firing',()=>{
  function speed(firing){const{world,a,m}=setup();configure(m.weapons[a.slot],'shoulder_gatling',{interval:1});if(firing)a.lastShot[a.slot]=world.time;world.input('a',{slot:a.slot,x:1,aim:0});step(world,1);return a.x-1000;}
  assert.ok(Math.abs(speed(true)/speed(false)-.5)<1e-6);
+});
+
+test('explosion delivers configured typed damage and DP to runtime targets',()=>{
+ const{world,a,m}=setup(),slot=m.weapons.findIndex(w=>w.category==='bazooka');const w=configure(m.weapons[slot],'bazooka',{damage:50,explosionDamage:900,explosionRadius:150,speed:500,lifetime:.1,spread:0,shotEN:0});w.damageProfile={area:{components:{shell:120,beam:340},dp:230}};applyDamageProfile(w);world.emit(a,slot);const p=world.projectiles[0],b=world.add('b',false,p.x+50,p.y+100,'RGM_79');b.team=1;const hits=[];world.damage=(b,o,w)=>hits.push({components:w.damageComponents,dp:w.nativePayload.DpDamage});step(world,10);assert.deepEqual(hits,[{components:{shell:120,beam:340},dp:230}]);
 });

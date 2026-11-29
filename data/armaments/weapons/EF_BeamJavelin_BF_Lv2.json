@@ -90,10 +90,7 @@
       "ProjectileSpeed": 0,
       "ProjectileSpread": 0,
       "ProjectileLife": 0.25,
-      "ProjectileAttackTimes": 2,
-      "WeaponAccuracy": 125,
-      "AntiSizeLargeAccuracy": 1.5,
-      "AntiSizeSmallAccuracy": 0.75
+      "ProjectileAttackTimes": 2
     },
     "antiSize": {
       "small": {
@@ -191,7 +188,8 @@
       [
         "Cqb_Fire_1_Pink_L"
       ]
-    ]
+    ],
+    "costIncrement": 0
   },
   "presentation": {
     "layers": [
@@ -2170,5 +2168,6 @@
   "libraryVariant": {
     "upgradeOf": "EF_BeamJavelin_BF",
     "animation": "B / F动画"
-  }
+  },
+  "libraryNumber": 189
 }

@@ -97,11 +97,6 @@
     "icon": "ui/weapon-icons/BeamRifle_1.png",
     "balanceStatus": "template",
     "template": "beam_rifle_single",
-    "hit": 90,
-    "sourceHit": 90,
-    "hitMultiplier": 1,
-    "hitBonus": 0,
-    "actionCost": 2,
     "type": "beam",
     "min": 2,
     "max": 3,
@@ -193,7 +188,8 @@
     "pellets": 1,
     "presentationFamily": "beam",
     "balanceTemplate": "EF_GroundTypeBeamRifle",
-    "accuracyDefaultsVersion": 1
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 0
   },
   "presentation": {
     "layers": [

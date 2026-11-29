@@ -14,8 +14,14 @@ export function initializeWeaponDefaults(entry,defaults){
  const w=entry.weapon;if(w.balanceTemplate||!defaults)return false;
  const key=importTemplateKey(w),base=defaults.weapons[key];if(!base)return false;
  const wireSeconds=w.projectile?.wireSeconds;
- for(const field of defaults.fields){delete w[field];if(base[field]!==undefined)w[field]=structuredClone(base[field]);}
+ const smallBeamTexture=w.category==='beam_gun'?w.projectile?.texture:null;
+ const smallBeamTrail=w.category==='beam_gun'?structuredClone(w.projectile?.trail):null;
+ const smallBeamHit=w.category==='beam_gun'?w.hitEffect:null;
+ for(const field of defaults.fields){if(field==='sound')continue;delete w[field];if(base[field]!==undefined)w[field]=structuredClone(base[field]);}
  if(wireSeconds)w.projectile.wireSeconds=wireSeconds;
+ if(smallBeamTexture&&w.projectile)w.projectile.texture=smallBeamTexture;
+ if(smallBeamTrail&&w.projectile)w.projectile.trail=smallBeamTrail;
+ if(smallBeamHit)w.hitEffect=smallBeamHit;
  // Gun geometry and native animation remain attached to this individual model.
  if(entry.mountType==='fixed')w.tuning.switchTime=.1;
  if(w.category==='cannon'&&w.type!=='beam'&&entry.mountType==='fixed')w.projectile.groundTarget=true;

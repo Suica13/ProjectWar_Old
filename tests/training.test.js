@@ -2,6 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import fs f
 const data=JSON.parse(fs.readFileSync('public/assets/rgm79.json'));
 test('training starts active with three stationary GM targets and no introduction',()=>{
  const w=new TrainingWorld(data,'pilot',{unit:'RGM_79_G'},'Pilot');assert.equal(w.match.phase,'active');assert.equal(w.match.introElapsed,undefined);
+ assert.equal(w.actors.get('pilot').awaitingSortie,true);w.deploy('pilot',{unit:'RGM_79_G'});
  const targets=[...w.actors.values()].filter(a=>a.team===1);assert.equal(targets.length,3);assert.ok(targets.every(a=>a.unitId==='RGM_79'&&!a.bot&&!a.trainingActive));
  const start=targets.map(a=>[a.x,a.y]);for(let i=0;i<120;i++)w.step(1/60);
  targets.forEach((a,i)=>{assert.deepEqual([a.x,a.y],start[i]);assert.equal(a.attack,null);});
@@ -15,6 +16,7 @@ test('switching replaces state in place without deployment and AI can be toggled
 
 test('applying edited configuration resets live resources and stale shots while keeping targets and teams',async()=>{
  const {clearUnitCache}=await import('../public/catalog.js');const copy=structuredClone(data),w=new TrainingWorld(copy,'pilot',{unit:'RGM_79'},'Pilot');
+ w.deploy('pilot',{unit:'RGM_79'});
  const before=[...w.actors.values()].map(a=>({id:a.id,x:a.x,y:a.y,team:a.team}));w.setActive(before[1].id,true);
  copy.unit.stats.hp=43210;copy.unit.stats.en=900;clearUnitCache(copy);w.projectiles.push({owner:'pilot',slot:99});w.events.push({id:1,type:'fire'});
  w.applyConfiguration();assert.equal(w.projectiles.length,0);assert.equal(w.events.length,0);

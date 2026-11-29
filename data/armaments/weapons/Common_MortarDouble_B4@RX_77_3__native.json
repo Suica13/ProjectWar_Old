@@ -161,7 +161,6 @@
       "offsetRandomXY": 120,
       "ShellDamage": 2500,
       "DpDamage": 125,
-      "WeaponAccuracy": 65,
       "PartBreakModifier": 0.5,
       "CockpitBreakModifier": 0.5,
       "PilotDamageModifier": 1,
@@ -180,12 +179,10 @@
     },
     "antiSize": {
       "small": {
-        "damage": 1,
-        "accuracy": 1
+        "damage": 1
       },
       "large": {
-        "damage": 1,
-        "accuracy": 1
+        "damage": 1
       }
     },
     "nativeTiming": {
@@ -298,15 +295,10 @@
     },
     "description": "迫击炮技能：攻击目标单元格，每回合一次，使用后本回合不能普通攻击。",
     "maxUsesPerTurn": 1,
-    "hit": 65,
-    "sourceHit": 65,
-    "hitMultiplier": 1,
-    "hitBonus": 0,
     "mergedPositions": [
       "Common_MortarDouble_B4",
       "Common_MortarDouble_B4_L"
     ],
-    "actionCost": 5,
     "disabled": false,
     "mortar": {
       "range": 3200,
@@ -317,7 +309,8 @@
       "interval": 0.3
     },
     "template": "mortar_barrage",
-    "accuracyDefaultsVersion": 1
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 0
   },
   "presentation": {
     "layers": [],

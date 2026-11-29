@@ -1,3 +1,4 @@
+import {isSubmerged} from './water-map.js';
 import {isMeleeSlot} from './weapon-state.js';
 import {BoostTrails} from './boost-trails.js';
 import {GroundParticles} from "./ground-particles.js";
@@ -166,14 +167,9 @@ export function drawProjectile(ctx, data, images, p, elapsed = 0, crowded = fals
   if(p.flame){const spec=data.weapons[p.slot].flame,e=data.effects[spec.effect];drawEffect(ctx,data,images,spec.effect,p.x,p.y-(p.elevation||0),Math.max(0,spec.duration-p.life+elapsed)%effectDuration(e),p.angle);return;}
   const config = data.weapons[p.slot].projectile,
     img = images[config.texture.replace("../../", "")];
-  const distance =
-    Math.min(elapsed, p.life) * p.speed +
-    (config.forwardOffset || 0) * TUNING.scale;
+  const distance = Math.min(elapsed, p.life) * p.speed + (config.forwardOffset || 0) * TUNING.scale;
   ctx.save();
-  ctx.translate(
-    p.x + Math.cos(p.angle) * distance,
-    p.y + Math.sin(p.angle) * distance-(p.artillery?Math.max(0,p.flightRemaining||0)*700:p.elevation||0),
-  );
+  ctx.translate(p.x + Math.cos(p.angle) * distance,p.y + Math.sin(p.angle) * distance-(p.artillery?Math.max(0,p.flightRemaining||0)*700:p.elevation||0));
   ctx.rotate(p.angle + Math.PI / 2 + ((config.rotation || 0) * Math.PI) / 180);
   if (config.trail?.kind === "beam") {
     ctx.shadowColor = config.trail.color + "66";
@@ -223,7 +219,7 @@ export class CombatEffects {
         if (
           enabled &&
           time - e.t < 0.5 &&
-          e.type === "kill" &&
+          (e.type === "kill" || e.type === "capture") &&
           e.actor === listener?.id
         )
           this.audio.play(this.data.audio.kill, listener, listener);
@@ -249,7 +245,7 @@ export class CombatEffects {
           this.audio.play(this.data.audio[e.type],e,listener);
         if(enabled&&time-e.t<.5&&['systemStart','flightToggle','transformToggle'].includes(e.type)){
           const spec=unitData(this.data,e).unit.abilities?.find(a=>e.type==='systemStart'?a.id===e.ability:a.type===(e.type==='transformToggle'?'transform':'flight'));
-          this.audio.play(spec?.sound,e,listener);
+          this.audio.play(spec?.sound,e,listener,1,false,'system');
         }
         if (enabled && time - e.t < 0.2 && e.type === "landing")
           this.audio.play(this.data.audio.landing, e, listener);
@@ -266,16 +262,16 @@ export class CombatEffects {
   updateMotion(actors,time,visible=()=>true){this.particles.update(actors,time,settings.particles,visible);}
   drawGround(ctx,actors,time,visible=()=>true){
     this.updateMotion(actors,time,visible);this.particles.draw(ctx,time);this.boostTrails.update(this.data,actors,time,settings.particles,visible);this.boostTrails.draw(ctx,time);
-    for(const a of actors)if(a.hp>0&&visible(a)){
+    for(const a of actors)if(a.hp>0&&visible(a)){ctx.save();ctx.globalAlpha*=isSubmerged(this.data.battleMap,a)?.64:1;
       if(a.systemId&&unitData(this.data,a).unit.abilities?.find(s=>s.id===a.systemId)?.type==='overdrive'){
         const e=this.data.effects.System_Red_Bot;drawEffect(ctx,this.data,this.images,'System_Red_Bot',a.x,a.y-(a.elevation||0),(time-a.systemStartedAt)%e.duration,a.angle);
       }
-      if(a.flying){const e=this.data.effects.Flight_Hover;drawEffect(ctx,this.data,this.images,'Flight_Hover',a.x,a.y,time%e.duration,a.angle);}
+      if(a.flying){const e=this.data.effects.Flight_Hover;drawEffect(ctx,this.data,this.images,'Flight_Hover',a.x,a.y,time%e.duration,a.angle);}ctx.restore();
     }
   }
   draw(ctx, actors, time, listener, enabled, visible = () => true, crowded = false) {
     for(const a of actors)if(a.hp>0&&a.systemId&&visible(a)&&unitData(this.data,a).unit.abilities?.find(s=>s.id===a.systemId)?.type==='overdrive'){
-      const e=this.data.effects.System_Red_Top;drawEffect(ctx,this.data,this.images,'System_Red_Top',a.x,a.y-(a.elevation||0),(time-a.systemStartedAt)%e.duration,a.angle);
+      ctx.save();ctx.globalAlpha*=isSubmerged(this.data.battleMap,a)?.64:1;const e=this.data.effects.System_Red_Top;drawEffect(ctx,this.data,this.images,'System_Red_Top',a.x,a.y-(a.elevation||0),(time-a.systemStartedAt)%e.duration,a.angle);ctx.restore();
     }
     this.smoke.update(this.data,actors.filter(visible),time);
     this.smoke.draw(ctx,time);
@@ -343,6 +339,7 @@ export class CombatEffects {
           point = fireMuzzle(actor,e);
           angle = actor.angle;
         }
+        ctx.save();ctx.globalAlpha*=isSubmerged(this.data.battleMap,actor||e)?.64:1;
         if (
           drawEffect(
             ctx,
@@ -356,11 +353,13 @@ export class CombatEffects {
           )
         )
           this.drawn++;
+        ctx.restore();
       }
       if (expired) this.events.delete(e.id);
     }
     for (const a of actors) {
       if (!visible(a)) continue;
+      ctx.save();ctx.globalAlpha*=isSubmerged(this.data.battleMap,a)?.64:1;
       const model=unitData(this.data,a),weapon=model.weapons[a.slot];
       if(a.charging&&a.hp>0&&!a.stun&&weapon.chargeEffect){
         const point=muzzlePosition(this.data,a,a.slot,a.renderTime??time);
@@ -393,6 +392,7 @@ export class CombatEffects {
         );
         this.drawn++;
       }
+      ctx.restore();
     }
   }
 }

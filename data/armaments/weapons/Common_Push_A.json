@@ -155,7 +155,8 @@
     "reloadEnergy": 0,
     "infiniteAmmo": true,
     "icon": "ui/weapon-icons/Cqb_1.png",
-    "template": "action_tackle"
+    "template": "action_tackle",
+    "costIncrement": 0
   },
   "presentation": {
     "layers": [],
@@ -168,5 +169,6 @@
       "melee": 2500,
       "meleeShell": 2500
     }
-  }
+  },
+  "libraryNumber": 65
 }

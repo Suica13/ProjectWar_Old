@@ -17,3 +17,4 @@ client.html
 
 *.keystore
 *.jks
+/ProjectWar-Developer.exe

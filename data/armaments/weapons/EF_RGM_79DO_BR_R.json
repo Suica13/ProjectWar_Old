@@ -219,7 +219,8 @@
     "pellets": 1,
     "presentationFamily": "beam",
     "balanceTemplate": "EF_GroundTypeBeamRifle",
-    "accuracyDefaultsVersion": 1
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 0
   },
   "presentation": {
     "layers": [

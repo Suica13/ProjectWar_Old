@@ -1,3 +1,5 @@
+import {validAvatar} from './public/player-avatar.js';
+import {NEWCITY_MAP} from './public/newcity-map.js';
 import {interestSnapshot,validView} from './public/interest.js';
 import { receivePilot } from "./public/pilot-sync.js";
 import { ROOM_CAPACITY, TEAM_CAPACITY } from "./public/room-limits.js";
@@ -91,12 +93,14 @@ function lobby(room) {
   const message = {
     type: "room",
     name: room.name,
+    mapId:room.mapId||NEWCITY_MAP.id,
     host: room.host,
     playing: !!room.world,
     players: [
       ...[...room.clients].map((ws) => ({
         id: ws.id,
         name: ws.name,
+        avatar:ws.avatar,
         ready: ws.ready,
         disconnected: ws.readyState !== WebSocket.OPEN,
         team: ws.team,
@@ -171,7 +175,7 @@ wss.on("connection", (ws, req) => {
   ws.ready = previous?.ready || false;
   if (previous) {
     clearTimeout(previous.expiry);
-    for (const key of ["name","team","loadout","room"]) ws[key] = previous[key];
+    for (const key of ["name","team","loadout","room","avatar"]) ws[key] = previous[key];
     if (ws.room) { ws.room.clients.delete(previous); ws.room.clients.add(ws); }
     previous.room = null;
     previous.terminate();
@@ -233,11 +237,11 @@ wss.on("connection", (ws, req) => {
           lobby(ws.room);
         }
       } else if (
-        m.type === "remove_bot" &&
+        ["remove_bot","remove_all_bots"].includes(m.type) &&
         ws.room?.host === ws.id &&
         !ws.room.world
       ) {
-        ws.room.bots = ws.room.bots.filter((b) => b.id !== m.id);
+        ws.room.bots = m.type === "remove_all_bots" ? [] : ws.room.bots.filter((b) => b.id !== m.id);
         for (const c of ws.room.clients) c.ready = false;
         lobby(ws.room);
       } else if(m.type === "join_team" && ws.room && !ws.room.world && [0,1].includes(m.team)) {
@@ -251,6 +255,9 @@ wss.on("connection", (ws, req) => {
         ws.loadout = loadout(m.loadout);
         ws.ready = false;
         lobby(ws.room);
+      } else if(m.type==='avatar') {ws.avatar=validAvatar(m.avatar);if(ws.room)lobby(ws.room);
+      } else if(m.type==='room_map'&&ws.room?.host===ws.id&&!ws.room.world){
+        if(m.mapId!==NEWCITY_MAP.id)return;ws.room.mapId=m.mapId;for(const c of ws.room.clients)c.ready=false;lobby(ws.room);
       } else if (m.type === "join") {
         if (ws.room) return;
         const name = String(m.room || "ROOM-01").slice(0, 32);
@@ -277,6 +284,7 @@ wss.on("connection", (ws, req) => {
           rooms.set(name, room);
         }
         ws.name = String(m.name || ws.id).slice(0, 24);
+        ws.avatar=validAvatar(m.avatar);
         ws.loadout = loadout(m.loadout);
         const counts = [0, 1].map(
           (team) =>
@@ -301,13 +309,14 @@ wss.on("connection", (ws, req) => {
           send(ws, { type: "error", message: "All pilots must be ready" });
           return;
         }
-        const world = new World(data, false, data.battleMap);
+        const battleMap=NEWCITY_MAP;
+        const world = new World(data, false, battleMap);
         room.world = world;
         world.muzzle = (a, slot) =>
           muzzlePosition(data, a, slot, world.time, TUNING.scale);
         let n = 0;
         for (const c of room.clients) {
-          const spawn = teamSpawn(data.battleMap, c.team, n++, [
+          const spawn = teamSpawn(battleMap, c.team, n++, [
             ...world.actors.values(),
           ]);
           const a = world.add(c.id, false, spawn.x, spawn.y);

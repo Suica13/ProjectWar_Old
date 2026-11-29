@@ -24,7 +24,7 @@ export class GroundParticles {
       const lateral=side*(10+random()*8),back=12+random()*10;
       this.dust.push(Object.assign(this.pool.acquire(),{x:actor.x-Math.cos(angle)*back-Math.sin(angle)*lateral,y:actor.y-Math.sin(angle)*back+Math.cos(angle)*lateral,
         vx:-Math.cos(angle)*(12+random()*12)-Math.sin(angle)*side*24,vy:-Math.sin(angle)*(12+random()*12)+Math.cos(angle)*side*24,
-        t:time,angle,life:.55+random()*.2,size:17+random()*8}));
+        t:time,angle,water:!!actor.overWater,life:.55+random()*.2,size:17+random()*8}));
     }
     trimParticles(this.dust,750,this.pool);
   }
@@ -33,12 +33,12 @@ export class GroundParticles {
     expireParticles(this.particles,time,enabled,this.pool);
     const ids=new Set();
     for(const a of actors){ids.add(a.id);const old=this.motion.get(a.id),airborne=!!a.entryActive||(a.elevation||0)>.01;
-      if(enabled&&old&&a.hp>0&&old.alive&&visible(a)){
+      if(enabled&&!a.submerged&&!a.overWater&&old&&a.hp>0&&old.alive&&visible(a)){
         if(!old.airborne&&airborne&&(a.elevation||0)<32)this.emit(a,time,false);
         if(old.airborne&&!airborne)this.emit(a,time,true);
       }
       let dustAt=old?.dustAt??-Infinity;
-      const dusty=enabled&&a.hp>0&&a.boosting&&!a.entryActive&&(a.elevation||0)<=8.01&&visible(a);
+      const dusty=enabled&&!a.submerged&&a.hp>0&&a.boosting&&!a.entryActive&&(a.elevation||0)<=8.01&&visible(a);
       let dustX=old?.dustX??a.x,dustY=old?.dustY??a.y;
       if(dusty){
         const distance=Math.hypot(a.x-dustX,a.y-dustY),elapsed=time-dustAt;
@@ -72,6 +72,15 @@ export class GroundParticles {
       for(const p of this.dust){
         const age=time-p.t;if(age<0||age>=p.life)continue;
         const t=age/p.life,size=p.size*(1+t*1.8),drift=(1-Math.exp(-age*2))/2;
+        if(p.water){
+          // Pale foam and droplets spread from both sides of the wake, staying in world space.
+          ctx.save();ctx.translate(p.x+p.vx*drift,p.y+p.vy*drift);ctx.rotate(p.angle);
+          ctx.globalAlpha=Math.min(1,age/.04)*Math.pow(1-t,1.25)*.55;
+          ctx.strokeStyle='#c4edf5';ctx.lineWidth=1.8;ctx.beginPath();ctx.ellipse(-size*.25,0,size*.7,size*.55,0,Math.PI*.55,Math.PI*1.45);ctx.stroke();
+          ctx.fillStyle='#e3f8ff';
+          for(let i=0;i<3;i++){const theta=Math.PI*.65+i*Math.PI*.35,r=size*(.6+t*.5);ctx.beginPath();ctx.arc(Math.cos(theta)*r,Math.sin(theta)*r,1.4*(1-t)+.4,0,Math.PI*2);ctx.fill();}
+          ctx.restore();continue;
+        }
         ctx.globalAlpha=Math.min(1,age/.04)*Math.pow(1-t,1.25)*.27;
         ctx.save();ctx.translate(p.x+p.vx*drift,p.y+p.vy*drift);ctx.rotate(p.angle);
         ctx.drawImage(this.dustSprite,-size*1.4,-size*.8,size*2.8,size*1.6);ctx.restore();

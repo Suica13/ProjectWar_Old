@@ -252,7 +252,8 @@
     "presentationFamily": "missile",
     "balanceTemplate": "EF_GroundTypeMissileLauncher",
     "balanceStatus": "template",
-    "accuracyDefaultsVersion": 1
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 50
   },
   "presentation": {
     "layers": [

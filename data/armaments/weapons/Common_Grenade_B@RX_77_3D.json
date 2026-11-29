@@ -202,7 +202,8 @@
     "displayIndex": 2,
     "balanceStatus": "placeholder",
     "template": "grenade",
-    "accuracyDefaultsVersion": 1
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 0
   },
   "presentation": {
     "layers": [],

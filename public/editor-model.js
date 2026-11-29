@@ -1,3 +1,4 @@
+import {encyclopediaEntries} from './encyclopedia.js';
 
 export function equipmentFor(a,id,kit){
  const c=a.units[id];if(c.kitEquipment?.[kit])return structuredClone(c.kitEquipment[kit]);
@@ -22,6 +23,18 @@ export function validateEquipment(a,id,rows){
  if(new Set(rows.map(r=>r.key)).size!==rows.length)throw Error('Duplicate equipped weapon');
 }
 export function prepareEquipment(a){
+ for(const[id,c]of Object.entries(a.units)){
+ const source=c.kits.find(k=>!k.id.startsWith('__preset_'));if(!source)throw Error('Missing base configuration');
+ const presets=[...(c.acquisitionPreset?[{id:'__preset_player',name:'玩家入手默认',rows:c.acquisitionPreset}]:[]),...(c.aiPresets||[]).map((p,i)=>({id:'__preset_ai_'+i,name:p.name||'AI '+(i+1),rows:p.rows}))];
+ for(const preset of presets){
+ validateEquipment(a,id,preset.rows);
+ if(!c.kits.some(k=>k.id===preset.id))c.kits.push({...source,id:preset.id,name:preset.name});
+ c.kitEquipment??={};c.kitEquipment[preset.id]=structuredClone(preset.rows);
+ c.kitSlots[preset.id]=c.kitSlots[source.id];c.kitMainSlots[preset.id]=[...(c.kitMainSlots[source.id]||[0,c.kitSlots[source.id]])];
+ c.kitSecondarySlots??={};c.kitSecondarySlots[preset.id]=[...(c.kitSecondarySlots[source.id]||[])];
+ }
+ }
+
  for(const[id,c]of Object.entries(a.units))for(const[kit,rows]of Object.entries(c.kitEquipment||{})){
  if(!c.kits.some(k=>k.id===kit))throw Error('Unknown kit: '+kit);validateEquipment(a,id,rows);
  const firstMelee=rows.filter(r=>r.role==='primary'&&a.weapons[r.key].weapon.type==='melee').sort((a,b)=>a.order-b.order)[0]?.key;
@@ -40,5 +53,5 @@ export function applyEquipment(output,a){
  }}
 }
 export function releaseCatalog(source){const all=[source,...Object.values(source.roster||{})],available=all.filter(m=>!m.unit.wip);if(!available.length)throw Error('Cannot package: all units are WIP');
- const root=structuredClone({...source,...available[0]});root.roster={};for(const m of available.slice(1)){const copy=structuredClone(m);delete copy.roster;root.roster[m.unit.id]=copy;}delete root.unit.wip;for(const m of Object.values(root.roster))delete m.unit.wip;return root;
+ const root=structuredClone({...source,...available[0]});root.roster={};for(const m of available.slice(1)){const copy=structuredClone(m);delete copy.roster;root.roster[m.unit.id]=copy;}root.encyclopedia=encyclopediaEntries(source);delete root.unit.wip;for(const m of Object.values(root.roster))delete m.unit.wip;return root;
 }

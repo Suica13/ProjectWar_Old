@@ -80,6 +80,8 @@ fs.writeFileSync(path.join(dest, "client.html"), production);
 const editor={armory:readArmory(),nativeConfigurations:JSON.parse(fs.readFileSync(path.join(root,'data/armaments/native-configurations.json'),'utf8'))};editor.revision=createHash('sha256').update(JSON.stringify(editor.armory)).digest('hex');
 html=html.replace(safeJson(pack),safeJson({...pack,editor}));
 fs.copyFileSync(path.join(root, "README.md"), path.join(dest, "README.md"));
+const projectId=createHash('sha256').update(root.toLowerCase()).digest('hex').slice(0,16);
+html=html.replace("import 'projectwar/game.js';",`let connected=false;if(location.protocol==='file:'&&!new URL(location.href).searchParams.has('standalone')){try{const response=await fetch('http://127.0.0.1:4174/developer-status',{signal:AbortSignal.timeout(900)});const status=await response.json();if(status.projectId==='${projectId}'){connected=true;const carry={};for(const key of ['projectwar-profile','projectwar-player-id','projectwar.settings']){const value=localStorage.getItem(key);if(value!==null)carry[key]=value;}location.replace('http://127.0.0.1:4174/#developer-profile='+encodeURIComponent(JSON.stringify(carry)));}}catch{}}if(!connected)await import('projectwar/game.js');`);
 fs.writeFileSync(path.join(root, "client.html"), html);
 console.log(
   `Standalone client.html: ${(Buffer.byteLength(html) / 1024 / 1024).toFixed(1)} MiB, ${Object.keys(assets).length} embedded assets`,

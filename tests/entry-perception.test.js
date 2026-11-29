@@ -7,10 +7,10 @@ test('missile lock reaches all four furthest viewport edges, excludes offscreen 
   b.x=4000+961/MIN_ZOOM;b.y=4000;w.updateMissileLock(a,gun,input,.1);assert.equal(a.missileLockTarget,null);
  }
 });
-test('slide entry lowers height 25 percent and finishes at the unchanged landing anchor with controls gated',()=>{
- const pose=entryPose({angle:0},0),mid=entryPose({angle:0},2/3),end=entryPose({angle:0},4/3);assert.equal(pose.elevation,450);assert.equal(pose.entryOffsetX,-240);assert.equal(mid.entryOffsetX,-60);assert.equal(end.entryOffsetX,0);assert.equal(end.elevation,0);
- const w=new World(data,false,data.battleMap),a=w.add('a');w.awaitDeployment(a);w.match.phase='active';assert.ok(w.deploy('a',{unit:'RGM_79',kit:'beam_spray'}));const anchor={x:a.x,y:a.y},en=a.en;w.input('a',{x:1,fire:true,boost:true});step(w,1);assert.equal(a.entryActive,true);assert.deepEqual({x:a.x,y:a.y},anchor);assert.equal(w.projectiles.length,0);assert.equal(a.en,en);assert.equal(w.hittable(a),false);step(w,.35);assert.equal(a.entryActive,false);assert.ok(a.spawnProtectedUntil>w.time+2.8);assert.equal(a.elevation,0);assert.equal(w.events.filter(e=>e.type==='landing').length,1);assert.deepEqual({x:a.x,y:a.y},anchor);
- w.awaitDeployment(a);assert.ok(w.deploy('a',{unit:'MS_06F',kit:'machine_gun'}));assert.equal(a.elevation,450);assert.equal(a.entryActive,true);
+test('slide entry starts at height 30 and finishes at the unchanged landing anchor with controls gated',()=>{
+ const pose=entryPose({angle:0},0),mid=entryPose({angle:0},2/3),end=entryPose({angle:0},4/3);assert.equal(pose.elevation,30);assert.equal(pose.entryOffsetX,-240);assert.equal(mid.entryOffsetX,-60);assert.equal(end.entryOffsetX,0);assert.equal(end.elevation,1);
+ const w=new World(data,false,data.battleMap),a=w.add('a');w.awaitDeployment(a);w.match.phase='active';assert.ok(w.deploy('a',{unit:'RGM_79',kit:'beam_spray'}));const anchor={x:a.x,y:a.y},en=a.en;w.input('a',{x:1,fire:true,boost:true});step(w,1);assert.equal(a.entryActive,true);assert.deepEqual({x:a.x,y:a.y},anchor);assert.equal(w.projectiles.length,0);assert.equal(a.en,en);assert.equal(w.hittable(a),false);step(w,.35);assert.equal(a.entryActive,false);assert.ok(a.spawnProtectedUntil>w.time+2.8);assert.equal(a.elevation,1);assert.equal(w.events.filter(e=>e.type==='landing').length,1);assert.deepEqual({x:a.x,y:a.y},anchor);
+ w.awaitDeployment(a);assert.ok(w.deploy('a',{unit:'MS_06F',kit:'machine_gun'}));assert.equal(a.elevation,30);assert.equal(a.entryActive,true);
 });
 test('AI captures instead of tracking unseen enemies and loses targets behind buildings',()=>{
  const w=new World(data,false),a=w.add('a',true,1000,1000),b=w.add('b',false,5000,1000);a.team=0;b.team=1;w.aiSeed=123;w.points=[{id:'near',x:1300,y:1000,radius:200,owner:null}];let input=botInput(w,a,data);assert.equal(a.aiTarget,undefined);assert.equal(a.aiObjective,'near');assert.ok(input.x>0);assert.equal(input.fire,false);
@@ -21,7 +21,7 @@ test('AI captures instead of tracking unseen enemies and loses targets behind bu
 
 test('airdrop maintains descent near touchdown and smoothly blends native poses across landing',async()=>{
  const {actorLocalPose}=await import('../public/skeleton.js');
- assert.ok(entryPose({angle:0},1.9/1.5).elevation>15);
+ assert.ok(entryPose({angle:0},1.9/1.5).elevation>1);
  for(const unit of [data,...Object.values(data.roster)]){
   const w=new World(data,false),a=w.add('entry',false,1000,1000,unit.unit.id);a.angle=0;a.entryAnimationStart=0;
   Object.assign(a,entryPose(a,4/3-.001));const before=actorLocalPose(data,a,4/3-.001);
@@ -41,4 +41,12 @@ test('airdrop brakes with native reverse thrust while Dom ground hover is hidden
  }
  const model=data.roster.MS_09,a={unitId:'MS_09',hp:100,moving:true,boosting:true,elevation:8};const layers=model.unit.layers.filter(l=>l.visibleWhen?.moving||l.visibleWhen?.sustainedThrust);assert.ok(layers.length);
  for(const layer of layers){assert.ok(visible(layer,a,model));assert.equal(visible(layer,{...a,elevation:40},model),false);assert.equal(visible(layer,{...a,entryActive:true,elevation:2},model),false);}
+});
+
+test('landing blend remains continuous when it hands control back to Idle',async()=>{
+ const {actorLocalPose}=await import('../public/skeleton.js'),{LANDING_SETTLE}=await import('../public/entry-animation.js');
+ for(const model of [data,...Object.values(data.roster)]){const w=new World(data,false),a=w.add('a',false,1000,1000,model.unit.id);a.entryAnimationStart=0;a.entryLandedAt=4/3;a.entryActive=false;a.moving=false;a.boosting=false;
+ const t=4/3+LANDING_SETTLE,p=actorLocalPose(data,a,t-.0001),q=actorLocalPose(data,a,t+.0001);
+ for(const bone of Object.keys(p)){if(bone==='$space')continue;for(const f of ['x','y','height','dir'])assert.ok(Math.abs((p[bone]?.[f]||0)-(q[bone]?.[f]||0))<.5,model.unit.id+' '+bone+'.'+f);}
+ }
 });

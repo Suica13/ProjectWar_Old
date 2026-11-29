@@ -1,3 +1,4 @@
+import {loadoutSpec,equippedModel,equipmentCost} from './weapon-loadout.js';
 const cache = new WeakMap();
 export const UNIT_IDS = [
   "RGM_79",
@@ -74,14 +75,15 @@ export function unitData(root, actor) {
     if(!map.has(id))map.set(id,{...root,...root.roster[id]});base=map.get(id);
   }
   const kit=typeof actor==="object"?actor?.kit:null;
+  if(kit&&base.weaponLoadouts){if(!cache.has(base))cache.set(base,new Map());const variants=cache.get(base),key='equipment:'+kit;if(!variants.has(key)){const model=equippedModel(base,kit);if(model)variants.set(key,model);}if(variants.has(key))return transformedData(variants.get(key),actor);}
   if(!kit||!base.kitMelee?.[kit]&&!base.kitActions?.[kit])return transformedData(base,actor);
   if(!cache.has(base))cache.set(base,new Map());const map=cache.get(base),key=`kit:${kit}`;
   if(!map.has(key))map.set(key,{...base,weapons:[base.kitMelee?.[kit]||base.weapons[0],...base.weapons.slice(1)],skills:base.kitActions?.[kit]??base.skills});
   return transformedData(map.get(key),actor);
 }
 export function loadoutCost(root,actor,kit){
-  const model=unitData(root,actor),chosen=kit??actor?.kit??model.unit.weaponKits[0]?.id;
-  return model.unit.stats.cost+(model.unit.weaponKits.find(k=>k.id===chosen)?.cost||0);
+  const model=unitData(root,actor),chosen=kit??actor?.kit??model.unit.defaultWeaponKit??model.unit.weaponKits[0]?.id;
+  return model.unit.stats.cost+(equipmentCost(model,chosen)??(model.unit.weaponKits.find(k=>k.id===chosen)?.cost||0));
 }
 export function respawnSeconds(root,actor,kit){return loadoutCost(root,actor,kit)/10;}
 export function costLabel(root,actor,kit){return `${loadoutCost(root,actor,kit)}C ${respawnSeconds(root,actor,kit)}S`;}
@@ -91,9 +93,9 @@ export function kitSlot(data, kit) {
 export function normalizeLoadout(root, value = {}) {
   const id = UNIT_IDS.includes(value.unit) ? value.unit : UNIT_IDS[0];
   const data = unitData(root, id);
-  const kit = Object.hasOwn(data.kitSlots, value.kit)
+  const kit = (loadoutSpec(data,value.kit)||Object.hasOwn(data.kitSlots, value.kit))
     ? value.kit
-    : data.unit.weaponKits[0].id;
+    : (data.unit.defaultWeaponKit||data.unit.weaponKits[0].id);
   return { unit: id, kit, main: 1, secondary: secondarySlots(data,kit).length>0 };
 }
 
@@ -152,7 +154,7 @@ function transformedData(base,actor){
  for(const key of ['moveSpeed','walkSpeed'])if(mobility[key]!=null)mobility[key]*=form.speedMultiplier;
  for(const key of ['boostSpeed','boostStartForceSpeed'])if(mobility[key]!=null)mobility[key]*=form.boostMultiplier;
  for(const key of ['moveRotateSpeed','boostRotateSpeed'])if(mobility[key]!=null)mobility[key]*=form.turnMultiplier;
- const formKit=form.kitMap?.[actor.kit]||form.defaultKit;
+ const formKit=form.kitMap?.[base.equipmentSpec?.legacy||actor.kit]||form.defaultKit;
  const allowed=form.kitWeapons?.[formKit]||form.weaponIds;
  const weapons=base.weapons.map(w=>allowed.includes(w.id)&&(!form.weaponOverrides||form.weaponOverrides[w.id])?{...w,...form.weaponOverrides?.[w.id],disabled:false}:{...w,disabled:true});
  const primary=Object.fromEntries(Object.entries(base.kitMainSlots||{}).map(([kit,slots])=>[kit,slots.filter(s=>!weapons[s].disabled)]));

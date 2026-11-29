@@ -113,25 +113,25 @@
     "hitsPerShot": 1,
     "partBreakModifier": 1,
     "projectile": {
-      "texture": "../../projectiles/Beam_2.png",
+      "texture": "../../projectiles/Beam_1.png",
       "scale": 1,
       "speed": 75,
       "forwardOffset": -7.5,
       "rotation": 0,
       "trail": {
         "kind": "beam",
-        "texture": "effects/trails/Beam_TrailLine_1_Pink.png",
+        "texture": "effects/trails/Beam_TrailLine_1_S_Pink.png",
         "color": "#ff78c7",
-        "lifetime": 0.16666666666666666,
+        "lifetime": 0.08333333333333333,
         "alpha": 0.35,
-        "width": 11,
-        "glow": 16
+        "width": 7,
+        "glow": 10
       },
       "spreadAngle": 5
     },
-    "hitEffect": "Beam_Hit_2_Pink",
+    "hitEffect": "Beam_Hit_1_S_Pink",
     "sound": {
-      "file": "../../sounds/BeamRifle_1.ogg",
+      "file": "../../sounds/BeamGun_1.ogg",
       "volume": 0.6
     },
     "targetModifiers": {
@@ -193,7 +193,8 @@
     "pellets": 1,
     "presentationFamily": "beam",
     "balanceTemplate": "EF_GroundTypeBeamRifle",
-    "accuracyDefaultsVersion": 1
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 0
   },
   "presentation": {
     "layers": [

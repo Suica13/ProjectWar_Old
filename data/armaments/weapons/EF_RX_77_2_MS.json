@@ -201,7 +201,7 @@
     "hitEffect": "Explosion_Hit_1_S",
     "sound": {
       "file": "../../sounds/Missile_1.ogg",
-      "volume": 0.4
+      "volume": 0.25
     },
     "targetModifiers": {
       "air": 1.5,
@@ -297,7 +297,8 @@
     "presentationFamily": "missile",
     "balanceTemplate": "EF_GroundTypeMissileLauncher",
     "balanceStatus": "template",
-    "accuracyDefaultsVersion": 1
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 0
   },
   "presentation": {
     "layers": [],

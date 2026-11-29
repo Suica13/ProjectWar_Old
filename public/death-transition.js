@@ -1,7 +1,7 @@
 // Cracks start on death; static and blackout retain the actual explosion timing.
 export function deathTransitionState(data,actor,time){
  const config=data.presentation?.deathTransition;
- if(!config||!actor||actor.hp>0)return null;
+ if(!config||!actor||actor.hp>0||(!actor.deathPending&&actor.explosionAt==null))return null;
  const deathStart=actor.clipStart??actor.explosionAt??time;
  if(time<deathStart)return null;
  const start=actor.explosionAt??deathStart+(data.presentation.deathDelay||0),age=time-start;

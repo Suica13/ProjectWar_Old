@@ -119,11 +119,6 @@
       "rightArm"
     ],
     "icon": "ui/weapon-icons/Bazooka_1.png",
-    "hit": 75,
-    "sourceHit": 75,
-    "hitMultiplier": 1,
-    "hitBonus": 0,
-    "actionCost": 3,
     "template": "bazooka_single",
     "type": "shell",
     "min": 2,
@@ -215,7 +210,8 @@
     "presentationFamily": "bazooka",
     "balanceTemplate": "EF_GroundTypeBazooka",
     "balanceStatus": "template",
-    "accuracyDefaultsVersion": 1
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 0
   },
   "presentation": {
     "layers": [

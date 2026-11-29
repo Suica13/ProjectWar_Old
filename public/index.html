@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="application-version" content="0.3.14" />
-    <title>ProjectWar 0.3.14</title>
+    <meta name="application-version" content="0.3.15" />
+    <title>ProjectWar 0.3.15</title>
     <style id="boot-style">
       html[data-boot] { background:#080f17; }
       html[data-boot] #viewport { visibility:hidden!important; pointer-events:none!important; }
@@ -125,12 +125,12 @@
         <div class="shell-primary">
           <button data-section="lobby" aria-pressed="true">大厅<small>LOBBY</small></button
           ><button data-section="base" aria-pressed="false">基地<small>BASE</small></button>
-        <button data-section="contact" disabled aria-pressed="false" title="&#26242;&#26410;&#24320;&#25918;">&#32852;&#32476;<small>CONTACT</small></button><button data-section="catalog" disabled aria-pressed="false" title="&#26242;&#26410;&#24320;&#25918;">&#22270;&#37492;<small>CATALOG</small></button>
+        <button data-section="contact" disabled aria-pressed="false" title="&#26242;&#26410;&#24320;&#25918;">&#32852;&#32476;<small>CONTACT</small></button><button data-section="catalog" aria-pressed="false">&#22270;&#37492;<small>CATALOG</small></button>
         </div>
         <nav id="baseNav">
           <button data-page="lobby" aria-pressed="true">作战大厅 <small>LOBBY</small></button>
           <button data-page="room" aria-pressed="false">当前房间 <small>ROOM</small></button>
-          <button data-page="facilities" hidden aria-pressed="false">设施 <small>FACILITIES</small></button>
+          <button data-page="catalog" hidden aria-pressed="false">单位图鉴</button><button data-page="facilities" hidden aria-pressed="false">设施 <small>FACILITIES</small></button>
           <button data-page="formation" hidden aria-pressed="false">编组 <small>FORMATION</small></button>
         <button data-page="dorm" hidden aria-pressed="false">&#23487;&#33293;</button><button data-page="warehouse" hidden aria-pressed="false">&#20179;&#24211;</button>
         </nav>
@@ -185,36 +185,18 @@
         <section data-base-page="room" hidden class="base-panel">
           <div id="roomEmpty">尚未加入房间，请前往大厅。</div>
           <div id="roomPanel" hidden>
-            <h2 id="currentRoomName"></h2>
-            <div class="room-main">
-              <div class="room-tabs">
-                <button id="roomSeatsTab" class="selected">队伍席位</button
-                ><button id="roomSettingsTab">房间设置</button>
-              </div>
-              <div id="roomSeats">
-                <div id="roster"></div>
-                <button id="addAllyAI">队伍 A + AI</button
-                ><button id="addEnemyAI">队伍 B + AI</button>
-              </div>
-              <div id="roomSettings" hidden>
-                <h3>城市对战 · PVP_HK_01</h3>
-                <canvas id="roomMapPreview" width="560" height="420"></canvas>
-                <dl>
-                  <dt>战斗时间</dt>
-                  <dd>10 分钟</dd>
-                  <dt>初始战力</dt>
-                  <dd>2000 × 参战人数</dd>
-                  <dt>地图尺寸</dt>
-                  <dd>4800 × 6000</dd>
-                </dl>
-              </div>
-            </div>
-            <div class="roomActions">
-              <button id="ready">准备</button
-              ><button id="sortie">开始作战</button
-              ><button id="roomFormation">编组</button
-              ><button id="leaveRoom">离开房间</button>
-            </div>
+            <header class="room-heading"><h2 id="currentRoomName"></h2><span id="roomPopulation"></span></header>
+            <div class="room-main"><div id="roomSeats"><div id="roster"></div><button id="addAllyAI">+ AI</button><button id="addEnemyAI">+ AI</button></div></div>
+            <aside id="roomSettings">
+              <h3>作战设置</h3><label class="room-rule">游戏模式<strong>战力战</strong></label>
+              <canvas id="roomMapPreview" width="560" height="360"></canvas>
+              <div class="room-map-caption"><strong id="roomMapName">城市对战</strong><span>地图</span></div>
+              <dl><dt>COST 上限</dt><dd>不限</dd><dt>战斗时间</dt><dd>10 分钟</dd><dt>初始战力</dt><dd id="roomStrength">2000 × 参战人数</dd><dt>复活倍率</dt><dd>100%</dd></dl>
+              <button id="roomDetails" type="button">⚙　详细设置</button>
+              <small class="room-rule-note">AI 普通 · 友军伤害 OFF</small>
+            </aside>
+            <div class="roomActions"><button id="leaveRoom">退出房间</button><span id="roomFooterSummary">战力战 / 城市对战</span><button id="removeAllAI">移除全部 AI</button><button id="roomFormation">确认编组</button><button id="ready">准备</button><button id="sortie">开始作战</button></div>
+            <dialog id="roomRulesDialog"><h2>作战规则</h2><dl><dt>队伍容量</dt><dd>30 人 / 队</dd><dt>战斗时间</dt><dd>10 分钟</dd><dt>初始战力</dt><dd>2000 × 参战人数</dd><dt>单位复活</dt><dd>按机体 COST 计算</dd><dt>阵亡等待</dt><dd>10 秒</dd><dt>AI 难度</dt><dd>普通</dd></dl><button data-close="roomRulesDialog">关闭</button></dialog>
           </div>
         </section>
         <dialog id="battleChoice">
@@ -252,7 +234,7 @@
             ><button data-close="roomCreate">取消</button>
           </div>
         </dialog>
-        <section data-base-page="formation" hidden class="base-panel"><header class="formation-header"><span>&#32534;&#32452;&#24635; COST</span><strong id="formationTotalCost">0C</strong><div class="formation-preset-controls"><button id="manageFormations" type="button">&#20999;&#25442;&#32534;&#32452;</button></div></header><div class="formation-layout"><div id="formationCards"></div><div id="formationInventory"></div></div></section>
+        <section data-base-page="catalog" hidden class="base-panel" id="encyclopediaPanel"></section><section data-base-page="formation" hidden class="base-panel"><header class="formation-header"><span>&#32534;&#32452;&#24635; COST</span><strong id="formationTotalCost">0C</strong><div class="formation-preset-controls"><button id="manageFormations" type="button">&#20999;&#25442;&#32534;&#32452;</button></div></header><div class="formation-layout"><div id="formationCards"></div><div id="formationInventory"></div></div></section>
         <section id="formationPicker" hidden class="base-panel" role="dialog" aria-label="切换单位"><div class="formation-picker-header"><h2>格纳库</h2><button id="closeFormationPicker" type="button">返回</button></div><div class="formation-picker-tools"><input id="formationSearch" type="search" placeholder="搜索单位名称 / ID" aria-label="搜索单位"><select id="formationFilter" aria-label="属性筛选"><option value="">全部属性</option><option value="raid">突击</option><option value="general">泛用</option><option value="support">支援</option><option value="normal">一般</option></select><select id="formationSort" aria-label="排序"><option value="stock">库存顺序</option><option value="cost-up">COST 低到高</option><option value="cost-down">COST 高到低</option><option value="name">名称排序</option></select></div><div id="formationPickerCards"></div></section>
         <section id="customizePanel" data-base-page="customize" hidden class="base-panel" aria-label="客制化">
           <button id="closeCustomize" type="button">← 返回</button>

@@ -198,7 +198,8 @@
     "readyDisplayIndex": 0,
     "presentationFamily": "beam",
     "balanceTemplate": "charge-preserved",
-    "accuracyDefaultsVersion": 1
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 75
   },
   "presentation": {
     "layers": [

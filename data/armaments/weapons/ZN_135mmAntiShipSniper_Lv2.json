@@ -95,10 +95,7 @@
       "HeightHitRange": 25,
       "ProjectileSpeed": 120,
       "ProjectileSpread": 1,
-      "ProjectileLife": 30,
-      "WeaponAccuracy": 150,
-      "AntiSizeLargeAccuracy": 1,
-      "AntiSizeSmallAccuracy": 0.75
+      "ProjectileLife": 30
     },
     "antiSize": {
       "small": {
@@ -199,7 +196,8 @@
     "displayIndex": 0,
     "balanceStatus": "placeholder",
     "template": "sniper_single",
-    "accuracyDefaultsVersion": 1
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 0
   },
   "presentation": {
     "layers": [

@@ -193,7 +193,8 @@
     "presentationFamily": "beam",
     "balanceTemplate": "EF_GroundTypeBeamRifle",
     "balanceStatus": "template",
-    "accuracyDefaultsVersion": 1
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 75
   },
   "presentation": {
     "layers": [

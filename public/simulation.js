@@ -1,3 +1,7 @@
+import {advanceHeight,waterAt} from './water-map.js';
+import {splashDamageWeapon} from './damage-profile.js';
+import {initialTeamStrength} from './room-limits.js';
+import {deploymentPoints,resolveDeployment} from './deployment-points.js';
 import {shotSpreadDegrees,seededUnit,mortarOffset} from './weapon-accuracy.js';
 import {isMeleeSlot,meleeAction} from './weapon-state.js';
 import {isSniper} from './sniper-scope.js';
@@ -226,16 +230,16 @@ export class World {
       weaponCooling: data.weapons[1].duel?.coolingCapacity ?? 100,
       weaponOverheated: false,
       boostAge: 0,
-      elevation: 32,
+      elevation: 1,
       moveVX: 0,
       moveVY: 0,
       comboIndex: -1,
       lastMeleeEnd: -10,
       lastShot: data.weapons.map(() => -10),
-      kit: data.unit.weaponKits[0].id,
+      kit: (data.unit.defaultWeaponKit||data.unit.weaponKits[0].id),
       primarySlot: 1,
-      secondaryEnabled: secondarySlots(data,data.unit.weaponKits[0].id).length>0,
-      secondarySlot:secondarySlots(data,data.unit.weaponKits[0].id)[0]??2,
+      secondaryEnabled: secondarySlots(data,(data.unit.defaultWeaponKit||data.unit.weaponKits[0].id)).length>0,
+      secondarySlot:secondarySlots(data,(data.unit.defaultWeaponKit||data.unit.weaponKits[0].id))[0]??2,
       secondarySwitchPending:false,transformed:false,transformReady:0,transformPending:false,
       cooldown: 0,
       weaponReady: data.weapons.map(() => 0),
@@ -286,13 +290,14 @@ export class World {
   deployOptions(a){
     return (a.deploymentRoster??[{unit:a.unitId,kit:a.kit}]).map((c,formationSlot)=>({...c,formationSlot})).filter(c=>(this.data.roster?.[c.unit]||c.unit===this.data.unit.id)&&(a.unitReadyAt?.[a.deploymentRoster?c.formationSlot:c.unit]||0)<=this.time);
   }
+  randomDeployment(a){const options=deploymentPoints(this.map,this.points,a.team);return options[Math.floor(Math.random()*options.length)]?.id||"base";}
   selectDeployment(id,loadout,spawnId="base"){
     const a=this.actors.get(id);if(!a||a.hp>0||this.match.ended)return false;
     const chosen=this.deployOptions(a).find(c=>c.unit===loadout?.unit&&c.kit===loadout?.kit&&(loadout.formationSlot==null||c.formationSlot===loadout.formationSlot));if(!chosen)return false;
-    if(spawnId!=="base"&&!this.points.some(p=>p.id===spawnId&&p.owner===a.team))return false;
+    if(!resolveDeployment(this.map,this.points,a.team,spawnId))return false;
     a.deploymentChoice={...chosen,spawnId};return true;
   }
-  deploy(id, loadout, spawnId = "base") {
+  deploy(id, loadout, spawnId = null) {
     const a = this.actors.get(id);
     if (!a || (a.hp > 0 && this.match.phase!=="selection") || a.dead > 0 || this.match.ended) return false;
     if(this.match.phase&&this.match.phase!=="active"&&this.match.phase!=="selection")return false;
@@ -302,8 +307,9 @@ export class World {
       loadout = chosen;
     }
     if(!a.deploymentRoster&&(a.unitReadyAt?.[loadout?.unit??a.unitId]||0)>this.time)return false;
-    const point = this.points.find((p) => p.id === spawnId);
-    if (spawnId !== "base" && (!point || point.owner !== a.team)) return false;
+    spawnId??=a.bot?this.randomDeployment(a):"base";
+    const point = resolveDeployment(this.map,this.points,a.team,spawnId);
+    if (!point) return false;
     const map = point
       ? {
           ...this.map,
@@ -345,11 +351,12 @@ export class World {
     const config = normalizeLoadout(this.data, value);
     const team = a.team;
     const fresh = this.add(a.id, a.bot, a.spawnX, a.spawnY, config.unit);
-    const data = unitData(this.data, config.unit);
+    const data = unitData(this.data, {unitId:config.unit,kit:config.kit});
     Object.assign(a, fresh, {
       team,
       deploymentRoster,unitReadyAt,deploymentSlot,
       kit: config.kit,
+      ammo:data.weapons.map((w,s)=>weaponTuning(data,s).magazine),weaponHeat:data.weapons.map(()=>0),weaponHeatLocked:data.weapons.map(()=>false),lastShot:data.weapons.map(()=>-10),
       primarySlot: kitSlot(data, config.kit),
       secondaryEnabled: config.secondary,
       secondarySlot:secondarySlots(data,config.kit)[0]??2,
@@ -403,7 +410,8 @@ export class World {
     }
   }
   event(type, extra) {
-    this.events.push({ id: ++this.serial, type, t: this.time, ...extra });
+    const actor=this.actors.get(extra.actor??extra.target);
+    this.events.push({ id: ++this.serial, type, t: this.time, elevation:actor?.elevation??(waterAt(this.map,extra)?-5:1), ...extra });
   }
   enemy(a, b) {
     return a.id !== b.id && a.team !== b.team;
@@ -701,7 +709,7 @@ export class World {
       primaryBarrel:a.shotBarrels?.[slot]??a.primaryBarrel,
     });
     if (isMeleeSlot(data,slot) || a.attack?.skill && !secondary) return;
-    if(w.flame){this.projectiles.push({id:++this.serial,owner:a.id,unitId:a.unitId,kit:a.kit,slot,team:a.team,x:muzzle.x,y:muzzle.y,angle:a.angle,speed:0,life:w.flame.duration,t:this.time,flame:true,pulses:0,hits:{}});return;}
+    if(w.flame){this.projectiles.push({id:++this.serial,owner:a.id,unitId:a.unitId,kit:a.kit,slot,team:a.team,x:muzzle.x,y:muzzle.y,angle:a.angle,speed:0,life:w.flame.duration,t:this.time,flame:true,elevation:a.elevation,pulses:0,hits:{}});return;}
     const full=!secondary&&a.attack?.chargeMultiplier>1;
     const shotSpeed=full?(w.fullCharge?.speed??t.speed*(w.chargeSeconds?1.25:1)):t.speed;
     const guidanceTarget=w.projectile?.homingTurnRate ? (secondary?(a.missileLockProgress>=1?a.missileLockTarget:null):followup?a.primaryGuidanceTarget:a.attack?.guidanceTarget)||null : null;
@@ -767,7 +775,7 @@ export class World {
     p.hp = Math.max(0,p.hp-damage);
     if(p.hp === 0) {
       p.life=0;p.intercepted=true;
-      this.event("hit",{x:p.x,y:p.y,angle:p.angle,unitId:p.unitId,effect:unitData(this.data,p).weapons[p.slot].hitEffect,damage:0});
+      this.event("hit",{x:p.x,y:p.y,elevation:p.elevation,angle:p.angle,unitId:p.unitId,effect:unitData(this.data,p).weapons[p.slot].hitEffect,damage:0});
     }
   }
   finishTackle(a) {
@@ -810,7 +818,7 @@ export class World {
     this.match.returnRemaining = 35;
   }
   beginIntro(){
-    this.match.maxGauge=[0,1].map(team=>2000*Math.max(1,[...this.actors.values()].filter(a=>a.team===team).length));
+    this.match.maxGauge=Array(2).fill(initialTeamStrength(this.actors.values()));
     this.match.gauge=[...this.match.maxGauge];
     this.match.phase="selection";this.match.introElapsed=0;
   }
@@ -906,6 +914,7 @@ export class World {
         }
         a.dead = Math.max(0, a.dead - dt);
         if(this.map&&!a.bot){
+          if(this.training&&a.awaitingSortie){a.deployRemaining=null;continue;}
           const options=this.deployOptions(a);
           if(a.dead>0||!options.length)a.deployRemaining=null;
           else {
@@ -913,7 +922,7 @@ export class World {
             if(a.deployRemaining<=0){
               const choice=options.find(c=>c.unit===a.deploymentChoice?.unit&&c.kit===a.deploymentChoice?.kit&&(a.deploymentChoice.formationSlot==null||c.formationSlot===a.deploymentChoice.formationSlot))||options[0];
               const point=a.deploymentChoice?.spawnId;
-              const spawn=point&&this.points.some(p=>p.id===point&&p.owner===a.team)?point:"base";
+              const spawn=point&&resolveDeployment(this.map,this.points,a.team,point)?point:"base";
               this.deploy(a.id,choice,spawn);
             }
           }
@@ -953,18 +962,15 @@ export class World {
       }
       updateBurn(this,a,data,dt);
       updateAbilities(this,a,data,dt,!a.clientControlled||!!this.localPilotId);
-      const previousElevation = a.elevation || 0;
-      const desiredElevation = a.flying&&!a.stun ? (flightAbility(data.unit)?.height||72) : a.boosting && !a.stun ? 8 : 0;
-      a.elevation =
-        previousElevation +
-        clamp(desiredElevation - previousElevation, -80 * dt, 45 * dt);
-      if (previousElevation > 0 && a.elevation === 0)
+      if (advanceHeight(this.map,a,dt,flightAbility(data.unit)?.height||72)) {
+        a.restPoseUntil=this.time+1.35;
         this.event("landing", {
           x: a.x,
           y: a.y,
           actor: a.id,
           unitId: a.unitId,
         });
+      }
       if (a.stun && this.time >= a.stunUntil) {
         if (a.stun === "down") {
           a.dp = 0;
@@ -1087,6 +1093,7 @@ export class World {
         ? a.attack.angle
         : wrap(a.angle + clamp(wrap(aim - a.angle), -turnStep, turnStep));
       const length = Math.hypot(i.x, i.y);
+      const wasBoosting = a.boosting;
       const wasWalking = a.moving && !a.boosting;
       a.moving = length > 0;
       const d = data.unit.duel;
@@ -1314,7 +1321,10 @@ export class World {
       a.vx = (a.x - oldX) / dt;
       a.vy = (a.y - oldY) / dt;
       a.walkSpeed = Math.hypot(a.x - oldX, a.y - oldY) / dt;
-      a.moving = a.walkSpeed > 0.01;
+      // Inertial sliding does not request the walking animation.
+      const movementInput=Math.hypot(i.x,i.y)>.01;
+      if(wasBoosting&&!a.boosting&&!movementInput)a.restPoseUntil=this.time+1.35;
+      a.moving = a.walkSpeed > 0.01 && (movementInput||a.boosting);
       if (a.moving) a.moveAngle = Math.atan2(a.y - oldY, a.x - oldX);
       if (a.moving && !a.boosting && !wasWalking) a.walkStart = this.time;
       const movement = locomotionKey(a);
@@ -1656,7 +1666,7 @@ export class World {
       const wire=data.weapons[p.slot].projectile?.trackingSeconds??data.weapons[p.slot].projectile?.wireSeconds;
       if(wire!=null&&this.time-p.t>=wire)p.target=null;
       const turnRate = (wire==null||this.time-p.t<wire)?data.weapons[p.slot].projectile?.homingTurnRate||0:0;
-      if(p.initialElevation)p.elevation=Math.max(0,p.initialElevation*(1-(this.time-p.t)/Math.max(.2,Math.min(1,data.weapons[p.slot].tuning.range/p.speed))));
+      if(p.initialElevation){const floor=waterAt(this.map,p)?-5:1,t=Math.min(1,(this.time-p.t)/Math.max(.2,Math.min(1,data.weapons[p.slot].tuning.range/p.speed)));p.elevation=p.initialElevation+(floor-p.initialElevation)*t;}
       if (target?.hp > 0 && turnRate) {
         const delta = wrap(
           Math.atan2(target.y - p.y, target.x - p.x) - p.angle,
@@ -1678,7 +1688,7 @@ export class World {
       p.life -= dt;
       const owner = this.actors.get(p.owner);
       if (!owner) {
-        this.event("hit",{x:p.x,y:p.y,angle:p.angle,unitId:p.unitId,effect:data.weapons[p.slot].hitEffect,damage:0});
+        this.event("hit",{x:p.x,y:p.y,elevation:p.elevation,angle:p.angle,unitId:p.unitId,effect:data.weapons[p.slot].hitEffect,damage:0});
         p.life = 0;
         continue;
       }
@@ -1737,23 +1747,25 @@ export class World {
         this.event("hit", {
           x: p.x,
           y: p.y,
+          elevation:p.elevation,
           angle: p.angle,
           unitId: p.unitId,
           effect: weapon.hitEffect || (weapon.type === "melee" ? "Cqb_Hit_1" : null),
         });
       }
       if(p.life<=0 && !hit && wall===Infinity && !weapon.nativePayload?.ProjectileExplosionRange)
-        this.event("hit",{x:p.x,y:p.y,angle:p.angle,unitId:p.unitId,effect:weapon.hitEffect,damage:0});
+        this.event("hit",{x:p.x,y:p.y,elevation:p.elevation,angle:p.angle,unitId:p.unitId,effect:weapon.hitEffect,damage:0});
       if (p.life <= 0 && weapon.nativePayload?.ProjectileExplosionRange) {
         this.event("hit", {
           x: p.x,
           y: p.y,
+          elevation:p.elevation,
           angle: p.angle,
           effect: weapon.hitEffect || (weapon.type === "melee" ? "Cqb_Hit_1" : null),
           owner: owner?.id,
           damage: 0,
         });
-        const splashWeapon=weapon.explosionDamage==null?weapon:{...weapon,damageComponents:{[weapon.type==='beam'?'beam':'shell']:weapon.explosionDamage}};
+        const splashWeapon=splashDamageWeapon(weapon);
         const payload = weapon.nativePayload;
         const {inner,outer}=splashRadii(weapon,TUNING.scale);
         for (const building of this.map?.obstacles || []) {
@@ -1788,6 +1800,7 @@ export class World {
             owner,
             {
               ...splashWeapon,
+              nativePayload:{...splashWeapon.nativePayload,DpDamage:(splashWeapon.nativePayload?.DpDamage||0)*factor},
               damageComponents: Object.fromEntries(
                 Object.entries(splashWeapon.damageComponents).map(([k, v]) => [
                   k,
@@ -1853,6 +1866,6 @@ export function lockAimPoint(data, actor, target, origin = actor) {
 
 function projectileWeapon(weapon,p){
  const factor=p.chargeMultiplier||1;
- if(factor>1&&weapon.fullCharge)return {...weapon,damagePerShot:weapon.fullCharge.damage,damageComponents:{beam:weapon.fullCharge.damage},nativePayload:{...weapon.nativePayload,DpDamage:(weapon.nativePayload?.DpDamage||0)*factor}};
+ if(factor>1&&weapon.fullCharge)return {...weapon,damagePerShot:weapon.fullCharge.damage,damageComponents:weapon.fullCharge.damageComponents??{beam:weapon.fullCharge.damage},nativePayload:{...weapon.nativePayload,DpDamage:weapon.fullCharge.dpDamage??(weapon.nativePayload?.DpDamage||0)*factor}};
  return factor===1?weapon:{...weapon,damageComponents:Object.fromEntries(Object.entries(weapon.damageComponents).map(([k,v])=>[k,v*factor])),nativePayload:{...weapon.nativePayload,DpDamage:(weapon.nativePayload?.DpDamage||0)*factor}};
 }

@@ -1,3 +1,4 @@
+import {applyDamageProfile} from './damage-profile.js';
 import {initializeAccuracy} from './weapon-accuracy.js';
 import {applyWeaponParameters} from './weapon-parameters.js';
 import {splashRadii} from './splash.js';
@@ -80,6 +81,6 @@ export function resolveWeaponTemplates(armory){
  for(const entry of Object.values(armory.weapons))entry.weapon.template=weaponTemplateName(entry);
  for(const entry of Object.values(armory.weapons))for(const[path,value]of Object.entries(entry.weapon.editorOverrides||{})){const keys=path.split('.');if(keys.some(k=>['__proto__','prototype','constructor'].includes(k)))throw Error('Invalid override');let obj=entry.weapon;for(const k of keys.slice(0,-1))obj=obj[k]??={};obj[keys.at(-1)]=structuredClone(value);}
  for(const entry of Object.values(armory.weapons))applyWeaponParameters(entry);
- for(const entry of Object.values(armory.weapons))initializeAccuracy(entry.weapon);
+ for(const entry of Object.values(armory.weapons)){initializeAccuracy(entry.weapon);applyDamageProfile(entry.weapon);}
  return armory;
 }

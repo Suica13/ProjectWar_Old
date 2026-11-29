@@ -1,3 +1,4 @@
+import {isSubmerged} from './water-map.js';
 import { unitData } from "./catalog.js";
 import { TUNING } from "./simulation.js";
 // Bake the blur once; per-segment Canvas shadows stall dense projectile scenes.
@@ -28,14 +29,8 @@ export class ProjectileTrails {
       if(p.artillery)continue;
       const config = unitData(this.data, p).weapons[p.slot]?.projectile;
       if (!config?.trail) continue;
-      const distance =
-        Math.min(typeof p.id==="string"?0:elapsed, p.life) * p.speed +
-        (config.forwardOffset || 0) * TUNING.scale;
-      const point = {
-        x: p.x + Math.cos(p.angle) * distance,
-        y: p.y + Math.sin(p.angle) * distance-(p.elevation||0),
-        t: time,
-      };
+      const distance = Math.min(typeof p.id==="string"?0:elapsed,p.life)*p.speed+(config.forwardOffset||0)*TUNING.scale;
+      const point={x:p.x+Math.cos(p.angle)*distance,y:p.y+Math.sin(p.angle)*distance-(p.elevation||0),submerged:isSubmerged(this.data.battleMap,p),t:time};
       let record = this.records.get(p.id);
       if (!record) {
         const age = Math.max(0, Math.min(0.02, time - (p.t ?? time)));
@@ -45,7 +40,7 @@ export class ProjectileTrails {
             {
               x: point.x - Math.cos(p.angle) * p.speed * age,
               y: point.y - Math.sin(p.angle) * p.speed * age,
-              t: time - age,
+              t: time - age,submerged:point.submerged,
             },
           ],
         };
@@ -80,7 +75,7 @@ export class ProjectileTrails {
         ctx.save();
         ctx.translate((a.x + b.x) / 2, (a.y + b.y) / 2);
         ctx.rotate(Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2);
-        ctx.globalAlpha *= trail.opaque ? 1 : trail.alpha * fade;
+        ctx.globalAlpha *= (trail.opaque ? 1 : trail.alpha * fade)*(a.submerged?.64:1);
         ctx.imageSmoothingEnabled = true;
         if (trail.glow) {
           ctx.globalCompositeOperation = "lighter";

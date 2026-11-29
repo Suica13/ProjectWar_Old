@@ -191,7 +191,8 @@
     "presentationFamily": "bazooka",
     "balanceTemplate": "EF_GroundTypeBazooka",
     "balanceStatus": "template",
-    "accuracyDefaultsVersion": 1
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 50
   },
   "presentation": {
     "layers": [

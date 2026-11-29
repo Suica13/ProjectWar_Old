@@ -3,15 +3,15 @@ import {recoverSystemHp,systemAbility} from "./unit-abilities.js";
 import { unitData } from "./catalog.js";
 
 // These fields belong to the pilot. Damage, deployment and match state do not.
-export const PILOT_FIELDS = (`x y angle vx vy moveVX moveVY moveAngle moving walkStart walkSpeed
-systemId systemStartedAt systemUntil systemReady systemCharge systemHeld flying flightHeld flightReady boosting boostHeld boostAge boostCooldown heat overheated elevation guarding
+export const PILOT_FIELDS = (`x y angle vx vy moveVX moveVY moveAngle moving walkStart walkSpeed restPoseUntil
+systemId systemStartedAt systemUntil systemReady systemCharge systemHeld flying flightHeld flightReady boosting boostHeld boostAge boostCooldown heat overheated elevation verticalSpeed guarding
 artillery artilleryNonce secondaryClip secondaryClipStart secondaryClipUntil secondarySlot transformed transformReady slot switchSlot switchStart switchUntil clip clipStart clipOnce animationEnd locomotion locomotionStart
 scoped secondaryReload secondaryReloadSlot secondaryReloadStart lastMeleeSlot attack comboIndex meleeTransition lastMeleeEnd lastMeleeCombo lastAttackSkill
 shotBarrels ammo en spareMagazines weaponHeat weaponHeatLocked weaponCooling weaponOverheated weaponReady lastShot firePoseStart
 cooldown reload reloadSlot reloadStart secondaryReady secondaryRemaining secondaryNext secondaryBarrel
 primaryRemaining primaryNext primaryBurstSlot primaryGuidanceTarget primaryBarrel
 lock missileLockTarget missileLockProgress charging chargeElapsed chargeFullAt lastEnergyUse skillReady`).split(/\s+/);
-const TIMES = new Set(`secondaryReloadStart secondaryClipStart secondaryClipUntil systemStartedAt systemUntil systemReady flightReady transformReady walkStart switchStart switchUntil clipStart animationEnd locomotionStart lastMeleeEnd reloadStart secondaryReady secondaryNext primaryNext chargeFullAt lastEnergyUse skillReady`.split(' '));
+const TIMES = new Set(`restPoseUntil secondaryReloadStart secondaryClipStart secondaryClipUntil systemStartedAt systemUntil systemReady flightReady transformReady walkStart switchStart switchUntil clipStart animationEnd locomotionStart lastMeleeEnd reloadStart secondaryReady secondaryNext primaryNext chargeFullAt lastEnergyUse skillReady`.split(' '));
 export const PILOT_EVENTS = new Set(['transformToggle','systemStart','systemEnd','flightToggle','fire','boostStart','landing','dryFire','reloadStart','reloadEnd','switchMelee','switchRanged','chargeStart','chargeReady','missileLockReady']);
 export function pilotState(actor, offset=0) {
  const out={};

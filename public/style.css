@@ -2659,9 +2659,9 @@ header .mission {
  #customizePanel #hangarContent{height:auto;min-height:100%;}
  #customizePanel .hangar-layout{flex:none;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:620px 420px;height:auto;}
  #customizePanel .custom-right-column{grid-column:1;grid-row:1;grid-template-rows:240px minmax(0,1fr);}
- #customizePanel .custom-armaments{grid-column:2;grid-row:1;}
- #customizePanel .custom-weapon-details{grid-column:1;grid-row:2;}
- #customizePanel .custom-parts{grid-column:2;grid-row:2;}
+ #customizePanel .hangar-layout>.custom-armaments{grid-column:2;grid-row:1;}
+ #customizePanel .hangar-layout>.custom-weapon-details{grid-column:1;grid-row:2;}
+ #customizePanel .hangar-layout>.custom-parts{grid-column:2;grid-row:2;}
  #roomPanel{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(280px,1fr) 180px auto;height:auto;min-height:100%;}
  #roomPanel .room-chat{grid-column:1;grid-row:3;}
  #roomPanel .roomActions{grid-row:4;}
@@ -2691,9 +2691,9 @@ header .mission {
  #start .lobby-page,#start .base-panel{top:178px;}
  #customizePanel .hangar-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:620px 500px 400px 200px;}
  #customizePanel .custom-right-column{grid-column:1;grid-row:1;}
- #customizePanel .custom-armaments{grid-column:1;grid-row:2;}
- #customizePanel .custom-weapon-details{grid-column:1;grid-row:3;}
- #customizePanel .custom-parts{grid-column:1;grid-row:4;}
+ #customizePanel .hangar-layout>.custom-armaments{grid-column:1;grid-row:2;}
+ #customizePanel .hangar-layout>.custom-weapon-details{grid-column:1;grid-row:3;}
+ #customizePanel .hangar-layout>.custom-parts{grid-column:1;grid-row:4;}
  #formationInventory #customUnitList{grid-template-columns:minmax(0,1fr);}
  .facility-dialog-body{grid-template-columns:minmax(0,1fr);}
 }
@@ -2732,16 +2732,16 @@ header .mission {
 @media (hover:hover) and (pointer:fine) and (max-width:1500px){
  #customizePanel .hangar-layout{grid-template-columns:repeat(2,minmax(0,1fr));}
  #customizePanel .custom-right-column{grid-column:1;grid-row:1;}
- #customizePanel .custom-armaments{grid-column:2;grid-row:1;}
- #customizePanel .custom-parts{grid-column:1;grid-row:2;}
- #customizePanel .custom-weapon-details{grid-column:2;grid-row:2;}
+ #customizePanel .hangar-layout>.custom-armaments{grid-column:2;grid-row:1;}
+ #customizePanel .hangar-layout>.custom-parts{grid-column:1;grid-row:2;}
+ #customizePanel .hangar-layout>.custom-weapon-details{grid-column:2;grid-row:2;}
 }
 @media (hover:hover) and (pointer:fine) and (max-width:750px){
  #customizePanel .hangar-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:620px 500px 400px 200px;}
  #customizePanel .custom-right-column{grid-column:1;grid-row:1;}
- #customizePanel .custom-armaments{grid-column:1;grid-row:2;}
- #customizePanel .custom-weapon-details{grid-column:1;grid-row:3;}
- #customizePanel .custom-parts{grid-column:1;grid-row:4;}
+ #customizePanel .hangar-layout>.custom-armaments{grid-column:1;grid-row:2;}
+ #customizePanel .hangar-layout>.custom-weapon-details{grid-column:1;grid-row:3;}
+ #customizePanel .hangar-layout>.custom-parts{grid-column:1;grid-row:4;}
 }
 
 #formationCards .formation-kit-name{overflow:hidden;text-align:left;white-space:nowrap;}
@@ -2915,3 +2915,159 @@ header .mission {
 /* World GPU canvas sits below the input/HUD canvas on desktop and mobile. */
 #battleGL{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
 #battleGL[hidden]{display:none;}
+
+#start #lobbyView #openTraining{position:absolute;right:24px;bottom:24px;width:180px;min-height:54px;margin:0;font-size:22px;}
+#trainingMapPicker{width:min(900px,90vw);max-height:85vh;overflow:auto;background:#142532;color:#dbeaf3;border:1px solid #5d8294;padding:24px;}
+#trainingMapPicker::backdrop{background:#000a}.training-map-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:20px 0}.training-map-options button{min-height:180px;display:flex;flex-direction:column;justify-content:center;gap:16px;background:#243b49;color:#e5f6ff;border:1px solid #6a95aa;padding:12px;font-size:22px}.training-map-options img{width:100%;height:auto;max-height:220px;object-fit:contain}
+/* Room reference layout: teams + communications, operation column, fixed footer. */
+#roomPanel{height:100%;min-height:0;display:grid;grid-template-columns:minmax(0,7fr) minmax(250px,3fr);grid-template-rows:auto minmax(210px,1fr) minmax(180px,1fr) auto;gap:12px;background:#15252e;overflow:hidden;}
+#roomPanel[hidden]{display:none}
+#roomPanel .room-heading{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0;}
+#roomPanel #currentRoomName{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#roomPopulation{font-size:13px;color:#92acb9;white-space:nowrap;}
+#roomPanel .room-main{grid-column:1;grid-row:2;overflow:hidden;min-height:0;}
+#roomSeats,#roomPanel #roster{height:100%;min-height:0;}
+#roomPanel #roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+#roomPanel #roster .team-slot{height:100%;min-height:0;min-width:0;padding:10px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;border:1px solid #28627b;background:#102e3c;overflow:hidden;}
+#roomPanel #roster .team-1{border-color:#75414f;background:#32212b;}
+#roomPanel .team-header{display:flex;flex-wrap:nowrap;gap:5px;min-width:0;}
+#roomPanel #roster .team-header h3{font-size:16px;margin:0;flex:1;min-width:0;}
+#start #roomPanel .team-header button{font-size:12px;padding:5px 7px;min-width:0;margin:0;white-space:nowrap;border-radius:0;}
+#roomPanel .team-members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:7px;overflow:hidden;scrollbar-gutter:auto;}
+#roomPanel #roster .room-player{min-width:0;min-height:0;margin:0;border:1px solid #2a5062;background:#173e50;padding:7px;gap:7px;position:relative;overflow:hidden;}
+#roomPanel #roster .team-1 .room-player{background:#4a303c;border-color:#704451;}
+#roomPanel #roster .room-player img{width:38px;height:38px;flex-shrink:0;object-fit:contain;background:#112a35;border:1px solid #496875;}
+#roomPanel #roster .room-player>div{min-width:0;flex:1;}
+#roomPanel #roster .room-player strong{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#roomPanel #roster .room-player small{font-size:11px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#roomPanel #roster .room-player button{min-width:18px;padding:0;align-self:flex-start;background:none;border:0;color:#a4b9c5;font-size:17px;margin-left:0;}
+#roomPanel #roster .empty-seat{justify-content:center;background:transparent;color:#8196a2;font-size:13px;border-style:dashed;}
+#roomPanel .team-pager{display:flex;justify-content:center;align-items:center;gap:10px;color:#a0bccb;font-size:12px;}
+#roomPanel .team-pager button{background:none;border:0;padding:0 5px;min-width:0;font-size:13px;}
+#roomPanel .room-chat{grid-column:1;grid-row:3;margin:0;padding:10px;border:1px solid #304d5d;background:#0c1e28;min-height:0;overflow:hidden;}
+#roomPanel .room-chat h3{font-size:15px;background:#1b3441;margin:-10px -10px 8px;padding:8px 10px;}
+#roomPanel #roomChatLog{font-size:13px;line-height:1.7;overflow:auto;flex:1;}
+#roomPanel #roomChatForm{margin-top:8px;gap:6px;flex-shrink:0;}
+#roomPanel #roomChatInput{font-size:13px;padding:9px;min-height:0;border-radius:0;}
+#roomPanel #roomChatForm button{font-size:13px;padding:7px 12px;min-width:0;}
+#roomPanel #roomSettings{grid-column:2;grid-row:2/4;min-width:0;min-height:0;border:1px solid #304d5d;background:#0d202a;padding:12px;display:flex;flex-direction:column;gap:9px;overflow:auto;}
+#roomSettings h3{font-size:17px;margin:0;}
+#roomSettings .room-rule{display:grid;gap:5px;font-size:12px;color:#9fb6c3;}
+#roomSettings .room-rule strong,#roomSettings dd{background:#203d4c;border:1px solid #345565;color:#d6e4ed;padding:6px 9px;font-size:13px;margin:0;}
+#roomPanel #roomMapPreview{width:100%;height:auto;min-height:80px;max-height:35%;flex:1;object-fit:contain;background:#12232b;border:1px solid #355260;}
+.room-map-caption{display:flex;justify-content:space-between;padding:7px 9px;background:#1d3847;border:1px solid #375665;font-size:13px;gap:8px;}
+.room-map-caption span{color:#81bbd4;}
+#roomSettings dl{display:grid;grid-template-columns:1fr 1.15fr;gap:6px;align-items:center;margin:3px 0;font-size:13px;color:#9fb6c3;}
+#roomDetails{font-size:14px;padding:9px;}
+.room-rule-note{color:#8ca7b6;font-size:11px;}
+#roomPanel .roomActions{grid-column:1/-1;grid-row:4;display:flex;align-items:center;gap:10px;padding-top:12px;border-top:1px solid #36505d;flex-wrap:nowrap;}
+#roomPanel .roomActions button{min-width:0;padding:12px 22px;font-size:15px;border-radius:0;}
+#roomPanel #leaveRoom{order:0;}
+#roomFooterSummary{flex:1;color:#88a7b7;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#roomPanel #sortie{background:#067d9b;border-color:#2fbed9;min-width:160px;font-weight:bold;}
+#roomPanel #sortie:disabled{opacity:.4;}
+#roomRulesDialog dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:1100px){
+ #roomPanel{grid-template-columns:minmax(0,7fr) minmax(210px,3fr);gap:8px;grid-template-rows:auto minmax(200px,1fr) minmax(130px,.8fr) auto;}
+ #roomPanel #roster{gap:7px;}#roomPanel #roster .team-slot{padding:7px;gap:6px;}
+ #roomPanel #roster .team-header h3{font-size:13px;}#start #roomPanel .team-header button{font-size:10px;padding:4px;}
+ #roomPanel #roster .room-player{padding:4px;gap:4px;}#roomPanel #roster .room-player img{width:28px;height:28px;}
+ #roomPanel #roster .room-player strong{font-size:12px;}#roomPanel #roster .room-player small{font-size:10px;}
+ #roomPanel .roomActions button{padding:8px 12px;font-size:13px;}#roomPanel #sortie{min-width:110px;}
+}
+@media(max-width:700px){
+ [data-base-page="room"]{overflow:auto!important;}#roomPanel{min-width:540px;min-height:520px;grid-template-columns:minmax(0,1fr) 185px;}
+ #roomPopulation{font-size:10px;}#roomPanel #currentRoomName{font-size:15px;}
+ #roomPanel .team-members{grid-template-columns:1fr;grid-template-rows:repeat(6,minmax(34px,1fr));overflow-y:auto;}
+ #roomPanel .team-header{flex-wrap:wrap;}#roomPanel #roster .team-header h3{flex-basis:100%;}
+ #roomPanel .roomActions{gap:5px;}#roomFooterSummary{font-size:10px;}
+}
+#roomPanel .room-heading{position:static;inset:auto;pointer-events:auto;min-height:28px;padding:0;background:none;border:0;}
+#roomPanel #roster{margin:0;max-height:none;line-height:1.25;}
+#roomPanel #roomSeats{overflow:hidden;}
+
+#playerAvatar{padding:2px;width:46px;height:46px;flex:0 0 46px;align-self:center;border:1px solid #6e9aaf;background:#142c39}#playerAvatar img{width:100%;height:100%;object-fit:cover}
+#avatarPicker{width:min(480px,90vw)}.avatar-options{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0}.avatar-options button{padding:3px;min-width:0}.avatar-options img{width:100%;aspect-ratio:1;object-fit:cover}
+#roomMapPreview{cursor:pointer}#roomMapPicker{width:min(850px,90vw)}#roomMapPicker .training-map-options{display:flex;gap:16px}#roomMapPicker .training-map-options button{flex:1;min-width:0}#roomMapPicker img{width:100%;max-height:260px;object-fit:contain}#roomMapPicker strong{display:block}
+
+#encyclopediaPanel{display:flex;flex-direction:column;gap:14px;overflow:hidden!important}#encyclopediaPanel[hidden]{display:none}.encyclopedia-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.encyclopedia-tools input{flex:1;min-width:160px}.encyclopedia-tools input,.encyclopedia-tools select{padding:10px;background:#101f2a;color:#e4f2f9;border:1px solid #587589}.encyclopedia-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);gap:16px;min-height:0;flex:1}.encyclopedia-list{overflow:auto;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:10px}.encyclopedia-card{display:flex;align-items:center;gap:12px;text-align:left;padding:10px;background:#213b4c;min-width:0;height:96px;border:1px solid #54778b}.encyclopedia-card[aria-pressed=true]{border-color:#64cfee;background:#164c65}.encyclopedia-card img{width:64px;height:64px;object-fit:contain;image-rendering:pixelated}.encyclopedia-card span{min-width:0}.encyclopedia-card strong,.encyclopedia-card small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.encyclopedia-card small{margin-top:8px;color:#a7becb}.encyclopedia-detail{overflow:auto;padding:18px;border:1px solid #54778b;background:#152a37}.encyclopedia-detail h2{font-size:22px}.encyclopedia-detail h3{padding-bottom:8px;border-bottom:1px solid #476575}.encyclopedia-detail dl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.encyclopedia-detail dd{text-align:right;margin:0;color:#78d9ed}.encyclopedia-portrait{width:128px;height:128px;object-fit:contain;image-rendering:pixelated}@media(max-width:1200px){.encyclopedia-list{grid-template-columns:1fr}}@media(max-width:650px){.encyclopedia-layout{grid-template-columns:minmax(0,1fr) minmax(160px,1fr);gap:7px}.encyclopedia-card{height:82px;padding:5px;gap:5px}.encyclopedia-card img{width:40px;height:48px}.encyclopedia-detail{padding:8px}.encyclopedia-tools{gap:5px}.encyclopedia-tools input{min-width:100px}}
+
+.custom-kit[hidden]{display:none!important}#weaponDetailsBody{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;padding:10px}.weapon-effect-panel,.weapon-replacement-panel{border:1px solid #49788c;background:linear-gradient(120deg,#12303d,#0c202b);padding:14px;min-width:0}.weapon-effect-panel{flex:0 0 auto}.weapon-effect-panel h3{font-size:22px;border-left:4px solid #6ce0e4;padding-left:12px;margin:14px 0}.weapon-effect-panel p,.weapon-effect-panel small{display:block;padding:9px 0;margin:0;border-bottom:1px solid #315464;font-size:14px}.weapon-detail-art{height:125px;display:flex;align-items:center;justify-content:center;border:1px solid #5cb0bd;background:repeating-linear-gradient(0deg,transparent,transparent 23px,#50879a18 24px),repeating-linear-gradient(90deg,#173a46,#173a46 23px,#50879a28 24px)}.weapon-detail-art img{width:75%!important;height:90%!important;max-width:200px;object-fit:contain;image-rendering:pixelated}.weapon-replacement-panel{flex:1 0 230px;display:flex;flex-direction:column;min-height:230px;max-height:420px}.weapon-replacement-panel h3{margin:0 0 12px;font-size:18px;color:#aeefe0}.weapon-replacement-list{overflow:auto;min-height:0;display:flex;flex-direction:column;gap:8px}.replacement-weapon{display:flex;align-items:center;gap:10px;padding:9px;border:1px solid #527a8b;background:#153442;text-align:left;flex-shrink:0;min-width:0}.replacement-weapon img{width:52px;height:48px;object-fit:contain;image-rendering:pixelated}.replacement-weapon span{flex:1;min-width:0}.replacement-weapon strong{display:block;overflow-wrap:anywhere}.replacement-weapon small{display:block;color:#ade7b9;margin-top:6px}.replacement-weapon b{font-size:12px;white-space:nowrap}.replacement-weapon:disabled{opacity:.8;border-color:#66c9c9}
+
+/* Unified equipment browser: tabs and selection share one contextual detail panel. */
+#customizePanel .hangar-layout{grid-template-columns:minmax(290px,1fr) minmax(620px,3fr)}
+#customizePanel .hangar-layout>.custom-equipment{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-width:0;min-height:0;border:1px solid #516d7e;background:#16232e}
+.custom-equipment>.custom-panel-title,.custom-equipment>.armament-tabs{flex-shrink:0}
+.custom-equipment .armament-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.custom-equipment .equipment-content{display:grid;grid-template-columns:minmax(230px,1fr) minmax(350px,1.6fr);flex:1;min-height:0;overflow:hidden}
+.custom-equipment .custom-armaments{min-width:0;min-height:0;overflow:hidden;border:0;border-right:1px solid #516d7e}
+.custom-equipment #armamentList{height:100%;box-sizing:border-box;overflow:auto;min-height:0}
+.custom-equipment .custom-weapon-details{min-width:0;min-height:0;display:flex;overflow:hidden}
+.custom-equipment #weaponDetailsBody{flex:1}
+.custom-equipment .armament-card[hidden]{display:none!important}
+.custom-equipment .armament-card.selected{border-color:#70cfdf;background:#194255}
+.custom-equipment .part-slot-card{padding-left:14px}
+.equipment-placeholder{font-size:48px;color:#779eae}
+
+/* Keep nested equipment columns independent from legacy workspace breakpoints. */
+#customizePanel .custom-equipment .equipment-content{grid-template-columns:minmax(210px,1fr) minmax(290px,1.6fr);grid-template-rows:minmax(0,1fr)}
+#customizePanel .custom-equipment .custom-armaments{grid-column:1;grid-row:1}
+#customizePanel .custom-equipment .custom-weapon-details{grid-column:2;grid-row:1}
+@media(max-width:1500px){
+ #customizePanel .hangar-layout{grid-template-columns:minmax(240px,.85fr) minmax(520px,2.15fr)}
+ #customizePanel .custom-equipment #armamentList{padding:8px}
+ #customizePanel .custom-equipment #weaponDetailsBody{padding:8px;gap:8px}
+ #customizePanel .weapon-effect-panel,#customizePanel .weapon-replacement-panel{padding:10px}
+ #customizePanel .weapon-effect-panel h3{font-size:19px}
+ #customizePanel .weapon-effect-panel .armament-detail{margin:6px 0}
+ #customizePanel .weapon-detail-art{height:100px}
+}
+
+/* Fixed detail split; scrolling belongs to each panel, never the outer column. */
+#customizePanel .custom-equipment #weaponDetailsBody{display:grid;grid-template-rows:minmax(0,3fr) minmax(0,2fr);overflow:hidden;min-width:0}
+#customizePanel #weaponDetailsBody>.weapon-effect-panel{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#customizePanel #weaponDetailsBody>.weapon-effect-panel:only-child{grid-row:1 / -1}
+#customizePanel #weaponDetailsBody>.weapon-replacement-panel{min-height:0;max-height:none;overflow:hidden}
+#customizePanel .weapon-replacement-panel>h3{flex-shrink:0}
+#customizePanel .weapon-replacement-list{flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+
+#customizePanel .weapon-replacement-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:8px}
+#customizePanel .replacement-weapon{display:grid;grid-template-columns:42px minmax(0,1fr);gap:6px;padding:8px}
+#customizePanel .replacement-weapon img{width:42px;height:38px}
+#customizePanel .replacement-weapon strong{font-size:13px}
+#customizePanel .replacement-weapon b{grid-column:1/-1;text-align:right}
+#customizePanel .weapon-replacement-list>p{grid-column:1/-1}
+.weapon-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.weapon-stat-grid>div{border:1px solid #3a6276;background:#102632;padding:9px;min-width:0;border-left:3px solid #559cb5}
+.weapon-stat-grid dt{font-size:12px;color:#9cbac8;margin-bottom:5px}
+.weapon-stat-grid dd{margin:0;font-size:16px;font-weight:600;color:#effaff;overflow-wrap:anywhere}
+#customizePanel #weaponDetailsBody.equipment-editing{display:block}
+.editor-detail-panels{display:grid;grid-template-rows:minmax(0,3fr) minmax(0,2fr);gap:8px;height:100%;min-height:0}
+.editor-detail-panels[hidden]{display:none}
+.editor-detail-panels>.weapon-effect-panel{overflow:auto;min-height:0}
+.editor-detail-panels>.weapon-replacement-panel{min-height:0;max-height:none;overflow:hidden}
+.editor-detail-panels .weapon-replacement-list{display:block!important}
+.editor-detail-panels .weapon-replacement-list label{display:flex;align-items:center;gap:8px;padding:8px;border-bottom:1px solid #365364}
+.editor-detail-panels .weapon-parameter-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+.editor-detail-panels .weapon-parameter-form>label{background:#102632;border:1px solid #3a6276;padding:8px}
+.editor-detail-panels input,.editor-detail-panels select{max-width:100%;box-sizing:border-box}
+.edit-weapon-parameters{width:100%;padding:8px}
+.editor-weapon-card.selected{border-color:#70cfdf}
+
+#customizePanel .editor-detail-panels .weapon-replacement-list{display:grid!important}
+#customizePanel .editor-detail-panels .replacement-weapon>button{grid-column:1/-1;justify-self:end;padding:4px 10px}
+#customizePanel .add-replacement{min-height:80px;border:1px dashed #598ca0;background:#12313f;color:#bceaf4}
+#customizePanel .editor-weapon-card.edit-weapon-parameters{width:auto;text-align:left;cursor:pointer}
+#customizePanel .editor-detail-panels .editor-fields>summary{display:none}
+#customizePanel .editor-detail-panels .editor-fields>label{display:flex;flex-direction:column;gap:6px;padding:9px;background:#102632;border:1px solid #3a6276;margin:8px 0}
+#customizePanel .editor-detail-panels .editor-fields input:not([type=checkbox]),#customizePanel .editor-detail-panels .editor-fields select{width:100%;background:#142f3d;border:1px solid #4c7d90;color:#effaff;padding:7px;font-weight:600}
+#customizePanel .editor-equipment-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+#customizePanel .editor-equipment-controls>*{min-width:0}
+
+.editor-detail-panels .replacement-weapon[role=button]{cursor:pointer}.editor-detail-panels .replacement-weapon[aria-pressed=true]{border-color:#70cfdf;background:#194255}.editor-detail-panels .replacement-weapon[aria-disabled=true]{opacity:.5}.editor-detail-panels .replacement-weapon:focus-visible{outline:2px solid #70cfdf;outline-offset:-2px}
+
+.editable-weapon-icon{cursor:pointer;position:relative}.editable-weapon-icon::after{content:'更换图标';position:absolute;right:8px;bottom:5px;font-size:12px;color:#a5deed}.editable-weapon-icon:focus-visible{outline:2px solid #70cfdf}
+.weapon-icon-picker{width:min(760px,90vw)}.weapon-icon-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-height:55vh;overflow:auto;margin:12px 0}.weapon-icon-options button{min-width:0;background:#163443;color:#d9eff7;border:1px solid #50798c;padding:8px}.weapon-icon-options img{width:100%;height:55px;object-fit:contain;image-rendering:pixelated}.weapon-icon-options span{display:block;font-size:12px;overflow-wrap:anywhere}.default-equipment-card{border:1px solid #50798c;padding:10px;margin:10px 0;background:#102a37}
+
+.damage-editor fieldset{border:1px solid #4f7a8d;margin:12px 0;padding:10px;min-width:0}.damage-editor legend{color:#80d5e8;font-weight:bold}.damage-editor output{display:block;text-align:right;margin-bottom:8px;color:#c8e4ec}.damage-editor label{background:#102632;border:1px solid #3a6276;padding:9px;font-size:12px;color:#9cbac8;min-width:0}.damage-editor input{display:block;margin-top:6px;width:100%;box-sizing:border-box}
+.preset-editor{width:min(900px,94vw);max-height:90vh;overflow:auto}.preset-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.preset-heading{display:flex;gap:8px;align-items:center}.preset-heading input{min-width:0;flex:1}.preset-groups label{display:flex;flex-direction:column;gap:6px;margin-top:10px}.preset-groups select{width:100%;min-width:0}.preset-error{color:#ff9d9d}@media(max-width:650px){.preset-groups{grid-template-columns:1fr}}

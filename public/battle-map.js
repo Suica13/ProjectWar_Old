@@ -1,3 +1,5 @@
+import {createWaterTerrain} from './water-map.js';
+import {mapBases} from './deployment-points.js';
 import {createChunkedMap,drawChunkedMap} from './map-chunks.js';
 import {mapCandidates} from './spatial-grid.js';
 ﻿import { assetUrl } from "./assets.js";
@@ -48,11 +50,12 @@ export function resolveMapCollision(map, actor, radius = 32) {
 export function mapRayHit(map, x, y, endX, endY) {
   return mapRayContact(map, x, y, endX, endY).t;
 }
-export function mapRayContact(map, x, y, endX, endY) {
+export function mapMovementRayHit(map,x,y,endX,endY){return mapRayContact(map,x,y,endX,endY,true).t;}
+export function mapRayContact(map, x, y, endX, endY, movement = false) {
   let nearest = Infinity;
   let obstacle = null;
   for (const o of mapCandidates(map,Math.min(x,endX),Math.min(y,endY),Math.max(x,endX),Math.max(y,endY))) {
-    if (o.hp === 0) continue;
+    if (o.hp === 0 || (o.movementOnly && !movement)) continue;
     const c = Math.cos(o.angle),
       s = Math.sin(o.angle),
       dx = x - o.x,
@@ -116,14 +119,17 @@ export function teamSpawn(map, team, index = 0, occupied = []) {
   throw Error("No clear team spawn " + team);
 }
 export async function loadBattleMap(map) {
+  if(map.id==='WATER_TEST')return createWaterTerrain(map);
   const files = new Set([
       ...map.tilesets.map((t) => t.file),
-      ...map.sprites.map((s) => s.file),
+      ...(map.terrainChunks||[]).map(t=>t.file),
+      ...map.sprites.flatMap((s) => [s.file,s.destroyedFile].filter(Boolean)),
     ]),
     images = {};
   await Promise.all(
     [...files].map(async (file) => {
       const image = new Image();
+      image.terrainTexture=!!map.terrainChunks?.some(t=>t.file===file);
       image.src = assetUrl(file);
       await image.decode();
       images[file] = image;
@@ -232,7 +238,8 @@ function drawMapMarkers(ctx,map){
   ctx.lineWidth = 4;
   ctx.strokeStyle = "#bd585b";
   ctx.strokeRect(2, 2, map.width - 4, map.height - 4);
-  map.spawns.forEach((spawn, team) => {
+  mapBases(map).forEach((spawn) => {
+    const team=spawn.owner;
     ctx.strokeStyle = team ? "#eb686e" : "#62c8ff";
     ctx.fillStyle = team ? "#eb686e" : "#62c8ff";
     ctx.beginPath();
@@ -240,6 +247,13 @@ function drawMapMarkers(ctx,map){
     ctx.stroke();
     ctx.font = "bold 18px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(team ? "B" : "A", spawn.x, spawn.y - 125);
+    ctx.fillText(String(spawn.number), spawn.x, spawn.y - 125);
   });
+}
+
+// Upload terrain before entering battle, spread across frames to keep the map picker responsive.
+export async function warmBattleMap(renderer,map,cache){
+ if(!renderer||renderer.lost||!cache.baked)return;
+ const files=[...new Set([...map.terrainChunks.map(t=>t.file),...map.sprites.flatMap(s=>[s.file,s.destroyedFile].filter(Boolean))])];
+ for(let i=0;i<files.length;i++){if(renderer.lost)return;const image=cache.spriteImages[files[i]];renderer.texture(image,0,0,image.width,image.height);if(i%3===2)await new Promise(resolve=>requestAnimationFrame(resolve));}
 }

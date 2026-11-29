@@ -1,3 +1,11 @@
+import {drawEnvironmentActor} from './actor-composite.js';
+import {isSubmerged,waterAt} from './water-map.js';
+import {WaterEnvironment} from './water-environment.js';
+const waterEnvironment=new WaterEnvironment();
+import {mountAvatar,savedAvatar} from './player-avatar.js';
+import {NEWCITY_MAP} from './newcity-map.js';
+import './developer-handoff.js';
+import {trainingMapPicker} from './training-map-picker.js';
 import {BattleGL} from './battle-gl.js';
 import {TrainingEditor} from './training-editor.js';
 import {TrainingWorld,TrainingPanel} from './training.js';
@@ -23,9 +31,9 @@ import { ProjectileTrails } from "./projectile-trails.js";
 import { TouchControls } from "./touch-controls.js";
 import { drawRoleBadge } from "./unit-badge.js";
 import { Spectator } from "./spectator.js";
-import { loadBattleMap, drawBattleMap, scaledMap } from "./battle-map.js";
+import { loadBattleMap, drawBattleMap, scaledMap, warmBattleMap } from "./battle-map.js";
 import { settings, volume, saveSettings } from "./settings.js";
-import { unitData, mainSlots } from "./catalog.js";
+import { unitData, mainSlots, formationLoadouts } from "./catalog.js";
 import {
   World,
   weaponTuning,
@@ -76,7 +84,15 @@ let sampleStart = 0, sampleFrames = 0, slowFrames = 0;
 let W = 1920, H = 1080;
 const anchor = { x: 960, y: 640 };
 let scale = 1;
-let mapCanvas;
+let mapCanvas,defaultBattleMap,defaultMapCanvas;
+const roomMapCache=new Map();
+async function applyRoomMap(mapId){const map=NEWCITY_MAP;if(!map)return;
+ if(data.battleMap===map&&$('roomMapPreview').dataset.mapId===map.id)return;
+ let canvas=map===defaultBattleMap?defaultMapCanvas:roomMapCache.get(map.id);if(!canvas){canvas=await loadBattleMap(map);roomMapCache.set(map.id,canvas);}setBattleMap(map,canvas);
+ const preview=$('roomMapPreview');preview.dataset.mapId=map.id;const ctx=preview.getContext('2d'),ratio=Math.min(preview.width/canvas.width,preview.height/canvas.height);ctx.fillStyle='#0b1c25';ctx.fillRect(0,0,preview.width,preview.height);ctx.drawImage(canvas,(preview.width-canvas.width*ratio)/2,(preview.height-canvas.height*ratio)/2,canvas.width*ratio,canvas.height*ratio);$('roomMapName').textContent=map.name||'默认城市';$('roomFooterSummary').textContent='战力战 / '+(map.name||'默认城市');
+}
+
+function setBattleMap(map,canvas){waterEnvironment.clear();audio?.setUnderwater(false);data.battleMap=map;mapCanvas=canvas;radarTerrain=null;if(tacticalMap){tacticalMap.terrain=canvas;tacticalMap.close();}if(sortieUI)sortieUI.mapCanvas=canvas;}
 let cameraZoom = 0.5;
 const cameraPan = { x: 0, y: 0 };
 const pointerAim = { x: 960, y: 380 };
@@ -346,6 +362,7 @@ function send() {
   }
 }
 function resetBattlePresentation() {
+  waterEnvironment.clear();audio?.setUnderwater(false);
   tacticalMap?.close();artilleryRequest=null;abilityPresentation.clear();
   view.classList.remove("battle-hud-ready");
   useRasterSurface(false);battleGL?.clear();
@@ -473,7 +490,8 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
   };
   let wireState = null;
   const connection = ws;
-  ws.onmessage = (e) => {
+  let packetQueue=Promise.resolve();
+  ws.onmessage = (e) => {packetQueue=packetQueue.then(async()=>{
     if (connection !== ws) return;
     lastPacket=performance.now();
     const m = JSON.parse(e.data);
@@ -501,6 +519,7 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
     if (m.type === "room") {
       const enteringRoom = !room || room.name !== m.name;
       room = m;
+      await applyRoomMap(m.mapId);
       if (enteringRoom) base.go("room");
       $("menuNotice").textContent = m.name;
       renderRoom(m);
@@ -542,13 +561,15 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
     if (m.type === "returned") { wireState = null; returnToRoom(m.destination || "room"); }
     if (m.type === "chat") chat(m.name, m.text);
     if (m.type === "error") $("menuNotice").textContent = m.message;
-  };
+  }).catch(error=>{console.error(error);$("menuNotice").textContent=error.message;});};
   ws.onclose = () => retryConnection(endpoint,presetName);
   ws.onerror = () =>
     ($("serverStatus").textContent = "连接失败，请检查服务器地址");
 }
 function leave(close = true) {
+  if(lobbyUI){lobbyUI.members=null;lobbyUI.memberRoom=null;}
   trainingEditor?.close();trainingPanel?.close();
+  if(defaultBattleMap&&mapCanvas!==defaultMapCanvas)setBattleMap(defaultBattleMap,defaultMapCanvas);
   resetBattlePresentation();
   clearTimeout(reconnectTimer);reconnecting=false;resumeToken=null;reconnectPanel.hidden=true;
   if(close)transmit({type:"leave"});
@@ -610,6 +631,7 @@ function joinRoom(name, create = false) {
     type: "join",
     room: name,
     name: $("pilotName").value,
+    avatar:savedAvatar(),
     create,
     loadout: battleProfile(base.profile),
   });
@@ -658,11 +680,12 @@ function updateServerMetrics() {
   $("serverMetrics").textContent =
     `在线玩家 ${onlinePlayers}　PING ${serverPing == null ? "—" : serverPing + " ms"}`;
 }
-function createOfflineRoom(name, botCount = 0) {
+async function createOfflineRoom(name, botCount = 0) {
   leave();
   id = "local-pilot";
   room = {
     local: true,
+    mapId: NEWCITY_MAP.id,
     name,
     host: id,
     playing: false,
@@ -670,6 +693,7 @@ function createOfflineRoom(name, botCount = 0) {
       {
         id,
         name: $("pilotName").value || id,
+        avatar:savedAvatar(),
         team: 0,
         ready: false,
         loadout: { ...base.profile },
@@ -678,6 +702,7 @@ function createOfflineRoom(name, botCount = 0) {
   };
   for (let i = 0; i < botCount; i++)
     room.players.push(randomBot(data, ++botSerial));
+  await applyRoomMap(NEWCITY_MAP.id);
   renderRoom(room);
   base.go("room");
 }
@@ -702,10 +727,13 @@ function startLocal() {
   begin();
   acceptState(localWorld.snapshot());
 }
-function startTraining(){
+async function startTraining(map=defaultBattleMap){
  if(!isDeveloperBuild())return;
- leave();id='training-pilot';
+ const canvas=map===defaultBattleMap?defaultMapCanvas:await loadBattleMap(map);
+ await warmBattleMap(battleGL,map,canvas);
+ leave();setBattleMap(map,canvas);id='training-pilot';
  localWorld=new TrainingWorld(data,id,{unit:base.profile.unit,kit:base.profile.kit},$('pilotName').value||'Pilot');
+ localWorld.actors.get(id).deploymentRoster=formationLoadouts(data,base.profile);
  localWorld.muzzle=(a,s)=>muzzlePosition(data,a,s,localWorld.time,TUNING.scale);
  localAccumulator=0;slot=localWorld.actors.get(id).slot;cameraZoom=.5;
  begin();acceptState(localWorld.snapshot());
@@ -1058,6 +1086,9 @@ function updateHud(me) {
 }
 let radarTerrain;
 function drawWorld(me, actors, time) {
+  const underwater=isSubmerged(data.battleMap,me);
+  audio.setUnderwater(underwater);
+  waterEnvironment.update(data.battleMap,actors,time,audio,me);
   const hudContext=ctx,gpu=battleGL&&!battleGL.lost;
   if(gpu){if(rasterCanvas&&!rasterCanvas.hidden)useRasterSurface(false);ctx=displayContext;ctx.clearRect(0,0,W,H);battleGL.beginFrame();battleGL.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);ctx=battleGL;}
 
@@ -1103,20 +1134,14 @@ function drawWorld(me, actors, time) {
   }
   for(const p of mapMarkers(data.battleMap,state.points))drawMapMarker(ctx,p.x,p.y,30,p.base,p.number,p.owner==null?"#bbb":p.owner===me.team?"#65cfff":"#ff707b");
   drawArtilleryWarnings(ctx,[...state.projectiles,...(!localWorld?localMotion?.world?.projectiles||[]:[])],data,me.team,time);
-  effects.drawGround(ctx,actors,time,visible);
+  effects.drawGround(ctx,actors.map(a=>({...a,submerged:isSubmerged(data.battleMap,a),overWater:waterAt(data.battleMap,a)})),time,visible);
   for (const a of actors) {
     const viewportPoint = screen(a, me);
     if (viewportPoint.x < -220 || viewportPoint.x > W + 220 || viewportPoint.y < -220 || viewportPoint.y > H + 220) continue;
     if (a.hp <= 0 && (a.exploded || time - a.clipStart >= data.presentation.deathDelay))
       continue;
-    if (settings.shadows) {
-      ctx.fillStyle = "#0005";
-      ctx.beginPath();
-      ctx.ellipse(a.x + (a.entryOffsetX||0) + 6, a.y + (a.entryOffsetY||0) + 12, 35, 27, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    drawActor(ctx, data, images, a, a.renderTime ?? time, TUNING.scale, crowded);
-    drawSpawnProtection(ctx, data, effectImages, a, a.renderTime ?? time);
+    drawEnvironmentActor(ctx,data,images,a,a.renderTime??time,TUNING.scale,crowded,me,settings.shadows);
+    ctx.save();ctx.globalAlpha=isSubmerged(data.battleMap,a)?.64:1;drawSpawnProtection(ctx, data, effectImages, a, a.renderTime ?? time);ctx.restore();
   }
   const visibleProjectiles = [...state.projectiles,...(!localWorld?localMotion?.world?.projectiles||[]:[])].filter(visible);
   projectileTrails.draw(
@@ -1128,11 +1153,13 @@ function drawWorld(me, actors, time) {
   for (const p of visibleProjectiles) {
     const wire=unitData(data,p).weapons[p.slot]?.projectile?.wireSeconds;
     if(wire&&time-p.t<wire){const owner=actors.find(a=>a.id===p.owner);if(owner){const start=muzzlePosition(data,owner,p.slot,time);ctx.save();ctx.strokeStyle='#aab6c3aa';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(start.x,start.y-(owner.elevation||0));ctx.lineTo(p.x,p.y-(p.elevation||0));ctx.stroke();ctx.restore();}}
-    drawProjectile(ctx, data, effectImages, p, typeof p.id==="string"?0:Math.max(0, time - state.time), crowded);
+    ctx.save();ctx.globalAlpha=isSubmerged(data.battleMap,p)?.64:1;drawProjectile(ctx, data, effectImages, p, typeof p.id==="string"?0:Math.max(0, time - state.time), crowded);ctx.restore();
   }
+  waterEnvironment.draw(ctx,time);
   effects.draw(ctx, actors, time, me, started && !document.hidden, visible, crowded);
   ctx.restore();
-  if(gpu){battleGL.endFrame();ctx=displayContext;}else ctx=hudContext;
+  waterEnvironment.overlay(ctx,time,W,H,underwater);
+  if(gpu){battleGL.endFrame(underwater?time:null);ctx=displayContext;}else {if(underwater)waterEnvironment.distortCanvas(ctx,time);ctx=hudContext;}
   for (const a of actors.filter((a) => a.id !== id && a.hp > 0 && !a.entryActive)) {
     const p = screen(a, me);
     if (p.x < 30 || p.x > W - 30 || p.y < 100 || p.y > H - 80) continue;
@@ -1491,10 +1518,10 @@ function frame(now) {
 }
 try {
   data = await loadUnitData();
-  mapCanvas = await loadBattleMap(data.battleMap);
+  mapCanvas = await loadBattleMap(data.battleMap);defaultBattleMap=data.battleMap;defaultMapCanvas=mapCanvas;
   tacticalMap=new TacticalMap(view,data,mapCanvas,request=>{artilleryRequest=request;mouseDown=false;send();});
   images = await loadImages(data);
-  effectImages = await loadEffects(data);
+  effectImages = await loadEffects(data);await waterEnvironment.load();
   audio = new BattleAudio(data);
   effects = new CombatEffects(data, effectImages, audio);
   projectileTrails = new ProjectileTrails(data, effectImages);
@@ -1519,7 +1546,13 @@ try {
       }
     },
   });
+  mountAvatar(avatar=>{base.save();if(room?.local){room.players.find(p=>p.id===id).avatar=avatar;renderRoom(room);}else transmit({type:'avatar',avatar});});
+  const roomMapPicker=trainingMapPicker(view,defaultBattleMap,async map=>{if(!room||room.host!==id||room.playing)return;if(room.local){await applyRoomMap(map.id);room.mapId=map.id;renderRoom(room);}else transmit({type:'room_map',mapId:map.id});},{id:'roomMapPicker',title:'更换地图',roomOnly:true});
+  const defaultPreview=document.createElement('canvas');defaultPreview.width=400;defaultPreview.height=240;defaultPreview.style.width='100%';defaultPreview.getContext('2d').drawImage(defaultMapCanvas,0,0,400,240);roomMapPicker.querySelector('[data-map]').prepend(defaultPreview);
+  $('roomMapPreview').tabIndex=0;$('roomMapPreview').setAttribute('role','button');$('roomMapPreview').setAttribute('aria-label','更换地图');
+  const openRoomMap=()=>{if(room?.host===id&&!room.playing)roomMapPicker.showModal();};$('roomMapPreview').onclick=openRoomMap;$('roomMapPreview').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openRoomMap();}};
   lobbyUI = new LobbyUI(data, mapCanvas, {
+    roomNotice:text=>{chat('系统',text);if(!started)audio?.notifyChat();},
     connect,
     disconnect: () => leave(),
     create: (name, offline) =>
@@ -1545,6 +1578,11 @@ try {
       } else transmit({ type: fill ? "fill_bots" : "add_bot", team });
     },
     kickPlayer: playerId => transmit({type:"kick_player",id:playerId}),
+    removeAllBots:()=>{
+      if(!room||room.host!==id||room.playing)return;
+      if(room.local){room.players=room.players.filter(p=>!p.bot);room.players.forEach(p=>p.ready=false);lobbyUI.teamPages=[0,0];renderRoom(room);}
+      else transmit({type:'remove_all_bots'});
+    },
     removeBot: (botId) => {
       if (room?.local) {
         room.players = room.players.filter((p) => p.id !== botId || !p.bot);
@@ -1596,7 +1634,7 @@ try {
     },
   );
   if(isDeveloperBuild()){
-   const button=document.createElement('button');button.id='openTraining';button.className='primary';button.textContent='训练场';button.onclick=startTraining;$('openBattle').after(button);
+   const button=document.createElement('button');button.id='openTraining';button.className='primary';button.textContent='训练场';const picker=trainingMapPicker(view,defaultBattleMap,startTraining);button.onclick=()=>picker.showModal();$('lobbyView').append(button);
    const refreshTraining=()=>{resetInput();localAccumulator=0;lock=null;slot=localWorld.actors.get(id).slot;resetBattlePresentation();acceptState(localWorld.snapshot());};
    trainingEditor=new TrainingEditor(view,base,()=>localWorld?.training?localWorld:null,refreshTraining,()=>{resetInput();localAccumulator=0;send();});
    trainingPanel=new TrainingPanel(view,()=>localWorld?.training?localWorld:null,refreshTraining,()=>{resetInput();send();},actorId=>{trainingPanel.close();resetInput();localAccumulator=0;trainingEditor.show(actorId);});
@@ -1654,6 +1692,7 @@ window.ProjectWar = {
   get presentation() {
     return {
       effects: effects?.drawn,
+      underwater:audio?.underwater,waterSplashes:waterEnvironment.splashes.length,waterFilterHz:audio?.worldFilter?.frequency.value,
       audio: audio?.counts,
       audioErrors: audio?.errors,
       buffers: audio?.buffers.size,

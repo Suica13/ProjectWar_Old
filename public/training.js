@@ -1,15 +1,22 @@
+import {loadoutSpec,replacementKeys,replaceMainWeapon} from './weapon-loadout.js';
 import {World,cleanInput} from './simulation.js';
 import {unitData,UNIT_IDS} from './catalog.js';
 import {circleHitsMap} from './battle-map.js';
 export class TrainingWorld extends World{
  constructor(data,playerId,loadout,name){
   super(data,false,data.battleMap);this.training=true;this.serial=0;this.playerId=playerId;
-  this.match.phase='active';this.match.training=true;this.points=[];
+  this.match.phase='active';this.match.training=true;
   const a=this.add(playerId,false,null,null,loadout.unit);this.equip(a,loadout);a.name=name;a.team=0;a.elevation=0;
   a.angle=0;this.home={x:a.x,y:a.y};
-  for(let n=0;n<3;n++)this.spawnEnemy('RGM_79',false);
+  this.initialTargets=false;this.awaitDeployment(a);
  }
- finishMatch(){} // Training has no countdown, victory, deployment or result sequence.
+ finishMatch(){} // No intro or result sequence; first sortie is explicitly confirmed.
+ deploy(id,loadout,spawnId){
+  if(!super.deploy(id,loadout,spawnId))return false;
+  const a=this.actors.get(id);Object.assign(a,{elevation:0,entryActive:false,entryStartedAt:null,entryAnimationStart:null,entryLandedAt:null,entryOffsetX:0,entryOffsetY:0,boosting:false,moving:false});
+  if(id===this.playerId){this.home={x:a.x,y:a.y};if(!this.initialTargets){this.initialTargets=true;for(let n=0;n<3;n++)this.spawnEnemy('RGM_79',false);}}
+  return true;
+ }
  position(){
   const a=this.actors.get(this.playerId)||this.home;
   for(let n=0;n<240;n++){const angle=(n%24)*Math.PI/12,dist=280+Math.floor(n/24)*90,x=a.x+Math.cos(angle)*dist,y=a.y+Math.sin(angle)*dist;
@@ -32,14 +39,14 @@ export class TrainingWorld extends World{
   if(!UNIT_IDS.includes(unit))throw Error('Unknown training unit');
   if(this.actors.size>=31)return null;
   const p=this.position(),id='training-enemy-'+(++this.serial),a=this.add(id,active,p.x,p.y,unit);
-  this.equip(a,{unit});Object.assign(a,{team:1,name:unitData(this.data,unit).unit.name+' '+this.serial,trainingActive:active,bot:active,elevation:0,angle:Math.PI});
+  const groups=unitData(this.data,unit).unit.aiWeaponKits;const kit=groups?.length?groups[Math.floor(Math.random()*groups.length)]:undefined;this.equip(a,{unit,kit});Object.assign(a,{team:1,name:unitData(this.data,unit).unit.name+' '+this.serial,trainingActive:active,bot:active,elevation:0,angle:Math.PI});
   a.input=cleanInput({slot:a.slot,aim:a.angle});
   return a;
  }
  setActive(id,active){const a=this.actors.get(id);if(!a||id===this.playerId)return;a.trainingActive=!!active;a.bot=!!active;a.input=cleanInput({slot:a.slot,aim:a.angle});a.lock=null;a.vx=a.vy=a.moveVX=a.moveVY=0;a.attack=null;a.secondaryRemaining=0;a.primaryRemaining=0;a.firePressPending=false;}
  step(dt){
   this.match.remaining=600;super.step(dt);
-  for(const a of [...this.actors.values()])if(a.hp<=0&&a.exploded&&this.time>=(a.explosionAt??this.time)+1)this.replace(a.id,{unit:a.unitId,kit:a.kit});
+  for(const a of [...this.actors.values()])if(!a.awaitingSortie&&a.hp<=0&&a.exploded&&this.time>=(a.explosionAt??this.time)+1)this.replace(a.id,{unit:a.unitId,kit:a.kit});
  }
 }
 const el=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
@@ -56,10 +63,11 @@ export class TrainingPanel{
   const title=el('div'),close=el('button','关闭 · O');title.className='training-title';title.append(el('h2','训练场'),close);close.onclick=()=>this.close();d.append(title);
   const models=UNIT_IDS.map(id=>unitData(world.data,id).unit).sort((a,b)=>Number(!!a.wip)-Number(!!b.wip)||a.name.localeCompare(b.name,'zh-CN'));
   const selector=(id)=>{const select=el('select');select.id=id;for(const u of models)select.add(new Option(u.name+' · '+u.id+(u.wip?' [WIP]':''),u.id));return select;};
-  const player=el('section'),unit=selector('trainingPlayerUnit'),kit=el('select'),apply=el('button','切换自机 / 补满状态');kit.id='trainingPlayerKit';
+  const player=el('section'),unit=selector('trainingPlayerUnit'),kit=el('div'),apply=el('button','切换自机 / 补满状态');kit.id='trainingPlayerKit';
   const me=world.actors.get(world.playerId);unit.value=me.unitId;
-  const kits=()=>{kit.replaceChildren();for(const k of unitData(world.data,unit.value).unit.weaponKits)kit.add(new Option(k.name,k.id));};unit.onchange=kits;kits();kit.value=me.kit;
-  apply.id='trainingSwitch';apply.onclick=()=>{world.switchPlayer(unit.value,kit.value);this.onSwitch();this.close();};player.append(el('h3','自机'),unit,kit,apply);d.append(player);if(this.onEdit){const edit=el('button','\u7f16\u8f91\u5355\u4f4d\u914d\u7f6e');edit.id='trainingEditPlayer';edit.onclick=()=>this.onEdit(me.id);player.append(edit);}
+  let selectedKit=me.kit;
+  const kits=()=>{kit.replaceChildren();const model=unitData(world.data,unit.value),spec=loadoutSpec(model,selectedKit);if(!spec)return;spec.keys.forEach((key,index)=>{const label=el('label',`主武器 ${index+1}`),select=el('select');for(const option of replacementKeys(model,spec.defaults.main[index],index)){const entry=model.loadoutLibrary[option];const o=new Option(`${entry.weapon.name} · COST +${entry.weapon.costIncrement||0}`,option);o.disabled=spec.keys.includes(option)&&key!==option;select.add(o);}select.value=key;select.onchange=()=>{selectedKit=replaceMainWeapon(model,selectedKit,index,select.value);kits();};label.append(select);kit.append(label);});};unit.onchange=()=>{selectedKit=(unitData(world.data,unit.value).unit.defaultWeaponKit||unitData(world.data,unit.value).unit.weaponKits[0].id);kits();};kits();
+  apply.id='trainingSwitch';apply.onclick=()=>{world.switchPlayer(unit.value,selectedKit);this.onSwitch();this.close();};player.append(el('h3','自机'),unit,kit,apply);d.append(player);if(this.onEdit){const edit=el('button','\u7f16\u8f91\u5355\u4f4d\u914d\u7f6e');edit.id='trainingEditPlayer';edit.onclick=()=>this.onEdit(me.id);player.append(edit);}
   const enemies=el('section'),enemy=selector('trainingEnemyUnit'),active=el('input'),label=el('label'),spawn=el('button','生成敌方 AI');active.type='checkbox';active.id='trainingSpawnActive';label.append(active,document.createTextNode('生成后活动'));enemy.value='RGM_79';spawn.id='trainingSpawn';
   spawn.onclick=()=>{world.spawnEnemy(enemy.value,active.checked);renderRows();};enemies.append(el('h3','敌方单位'),enemy,label,spawn);
   const all=el('button','全部活动'),stop=el('button','全部停止');all.id='trainingActivateAll';stop.id='trainingStopAll';

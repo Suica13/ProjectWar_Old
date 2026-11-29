@@ -177,8 +177,8 @@
     },
     "hitEffect": "Explosion_Hit_1_S",
     "sound": {
-      "file": "../../sounds/Bazooka_1.ogg",
-      "volume": 0.4
+      "file": "../../sounds/ShellCannon_1.ogg",
+      "volume": 0.45
     },
     "targetModifiers": {
       "air": 1,
@@ -261,7 +261,8 @@
       }
     ],
     "presentationFamily": "cannon",
-    "accuracyDefaultsVersion": 1
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 0
   },
   "presentation": {
     "layers": [],

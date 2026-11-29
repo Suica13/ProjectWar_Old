@@ -25,7 +25,8 @@
       "speed": 1,
       "range": 1
     },
-    "template": "disabled"
+    "template": "disabled",
+    "costIncrement": 0
   },
   "presentation": {
     "layers": [],

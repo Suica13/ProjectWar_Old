@@ -1,5 +1,6 @@
+import {mapBases} from './deployment-points.js';
 export function mapMarkers(map, points=[]) {
-  return [...map.spawns.map((p,i)=>({...p,owner:i,base:true,number:i+1})),...points.map((p,i)=>({...p,base:false,number:i+1}))];
+  return [...mapBases(map).map(p=>({...p,base:true})),...points.map((p,i)=>({...p,base:false,number:i+1}))];
 }
 export function drawMapMarker(ctx,x,y,r,base,number,color,selected=false){
   ctx.save();ctx.translate(x,y);ctx.lineWidth=Math.max(2,r*.16);ctx.strokeStyle=color;ctx.fillStyle=base?color:"#102330ee";ctx.beginPath();

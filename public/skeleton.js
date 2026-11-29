@@ -1,3 +1,4 @@
+import {isSubmerged} from './water-map.js';
 import {isMeleeSlot,meleeAction,primaryPoseActive} from './weapon-state.js';
 import { ENTRY_STYLES, LANDING_SETTLE } from "./entry-animation.js";
 import { unitData } from "./catalog.js";
@@ -145,15 +146,22 @@ export function actorLocalPose(data, a, time) {
     const start=a.entryAnimationStart??a.clipStart,age=Math.max(0,time-start);
     const base={...a,entryPoseSample:true,clipStart:start,locomotionStart:start,attack:null,boosting:true,moving:true};
     const brakeAt=(ENTRY_STYLES[a.entryStyle]||ENTRY_STYLES.slide).duration*.75;
-    const forward=actorLocalPose(data,{...base,moveAngle:a.angle},time);
-    const reverse=actorLocalPose(data,{...base,moveAngle:a.angle+Math.PI,clipStart:start+brakeAt,locomotionStart:start+brakeAt},time);
+    const poseTime=a.entryActive?time:start+(ENTRY_STYLES[a.entryStyle]||ENTRY_STYLES.slide).duration;
+    const forward=actorLocalPose(data,{...base,moveAngle:a.angle},poseTime);
+    const reverse=actorLocalPose(data,{...base,moveAngle:a.angle+Math.PI,clipStart:start+brakeAt,locomotionStart:start+brakeAt},poseTime);
     const braking=blendPose(forward,reverse,(age-brakeAt)/(.08/1.5));
     if(a.entryActive)return braking;
     const grounded=actorLocalPose(data,{...a,entryPoseSample:true},time);
     // Keep braking through touchdown. New player actions can interrupt immediately.
     const acting=a.moving||a.attack||a.guarding||a.charging||a.scoped||a.reload>0||a.switchUntil>time;
-    const progress=acting?landingAge/.08:Math.max(0,(landingAge-.18)/(LANDING_SETTLE-.18));
+    const progress=acting?landingAge/.08:Math.max(0,(landingAge-1)/(LANDING_SETTLE-1));
     return blendPose(braking,grounded,progress);
+  }
+  if(!a.restPoseSample&&!a.entryActive&&a.hp>0&&!a.stun&&!a.moving&&!a.boosting&&!a.flying&&!a.guarding&&!primaryPoseActive(data,a,time)&&time<(a.restPoseUntil||0)){
+    const start=a.restPoseUntil-1.35,holdTime=start;
+    const from=actorLocalPose(data,{...a,restPoseSample:true,boosting:true,moving:true,locomotionStart:start-.2},holdTime);
+    const to=actorLocalPose(data,{...a,restPoseSample:true},time);
+    return blendPose(from,to,(time-start-1)/.35);
   }
   const systemAge=time-(a.systemStartedAt??-100),systemClip=data.animations.Common_System_A;
   if(a.systemId&&a.hp>0&&!a.stun&&systemClip&&systemAge>=0&&systemAge<systemClip.duration&&!a.attack&&!a.guarding){
@@ -533,7 +541,7 @@ export function visible(layer, a, data, time) {
   const onLand=!a.entryActive&&(a.elevation||0)<=8;
   if(a.unitId==="MS_09"&&!onLand&&(layer.visibleWhen?.moving||layer.visibleWhen?.sustainedThrust))return false;
   const vars = {
-    kit: a.transformed ? (data.unit.abilities?.find(s=>s.type==='transform')?.form.kitMap?.[a.kit]||data.unit.abilities?.find(s=>s.type==='transform')?.form.defaultKit||a.kit) : a.kit || "beam_spray",
+    kit: a.transformed ? (data.unit.abilities?.find(s=>s.type==='transform')?.form.kitMap?.[data.equipmentSpec?.legacy||a.kit]||data.unit.abilities?.find(s=>s.type==='transform')?.form.defaultKit||a.kit) : a.kit || "beam_spray",
     heldAttacking:!!a.attack||!!a.charging||!!a.scoped||timeSinceShot(a,time)<(data.weapons[a.slot]?.shotHold??2)||displayedWeaponSlot(a,data,time)===a.secondarySlot&&time<(a.secondaryClipUntil||0),
     heldWeapon:
       data?.weapons[displayedWeaponSlot(a,data,time)]?.id,
@@ -614,7 +622,7 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
         ? 0.9
         : 1;
     ctx.scale(t.scaleX * hoverScale, t.scaleY * hoverScale);
-    ctx.globalAlpha = layer.alpha ?? 1;
+    ctx.globalAlpha = (layer.alpha ?? 1);
     if(layer.hueRotate)ctx.filter = `hue-rotate(${layer.hueRotate}deg)`;
     ctx.drawImage(img, frame * fw, 0, fw, fh, -fw / 2, -fh / 2, fw, fh);
     ctx.restore();
@@ -687,7 +695,7 @@ export class OverheatSmoke {
           x:a.x+(mount.x-7*c-side*s)*scale,
           y:a.y-(a.elevation||0)+(mount.y-7*s+side*c)*scale,
           vx:-Math.cos(angle+spread)*speed,vy:-Math.sin(angle+spread)*speed,
-          birth:time,life:.75,radius:4+Math.sin(n*1.3)*.7,
+          submerged:isSubmerged(data.battleMap,a),birth:time,life:.75,radius:4+Math.sin(n*1.3)*.7,
         });
       }
     }
@@ -698,7 +706,7 @@ export class OverheatSmoke {
     for(const p of this.particles){
       const age=Math.max(0,time-p.birth),phase=age/p.life;
       const x=p.x+p.vx*age,y=p.y+p.vy*age,r=p.radius+phase*8;
-      const opacity=Math.min(1,phase*12)*(1-phase)*.48;
+      const opacity=Math.min(1,phase*12)*(1-phase)*.48*(p.submerged?.64:1);
       const puff=ctx.createRadialGradient(x-r*.25,y-r*.3,r*.1,x,y,r);
       puff.addColorStop(0,`rgba(205,210,214,${opacity})`);
       puff.addColorStop(.65,`rgba(150,158,166,${opacity*.85})`);

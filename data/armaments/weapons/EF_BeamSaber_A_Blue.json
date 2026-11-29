@@ -170,7 +170,8 @@
       [
         "Cqb_Fire_1_Blue_R"
       ]
-    ]
+    ],
+    "costIncrement": 0
   },
   "presentation": {
     "layers": [

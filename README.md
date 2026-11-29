@@ -4,6 +4,9 @@ JavaScript + WebSocket 俯视角对战游戏。1920×1080 基准，固定摄像�
 
 ## 启动与构建
 
+开发版编辑保存：双击根目录 `ProjectWar-Developer.exe`，隐藏启动本机 4174 编辑服务并打开浏览器。保存直接覆盖 `data/armaments` 与运行数据，不弹出文件夹选择器。服务运行时，根目录 `client.html` 会自动接入；服务未运行时独立 HTML 可游玩，但不能直接写入项目。启动器需已安装 Node.js，使用 `node tools/build-developer-launcher.mjs` 重建。
+
+
 已打包客户端为根目录 `client.html`，或 `build/ProjectWar-Client/client.html`，双击即可用 Edge / Chrome 打开，无需 CMD。首次进入须填写玩家 ID，之后保存在本机浏览器。
 
 服务端为 `build/ProjectWar-Server-13450/ProjectWar-Server.exe`，通过窗口启动、停止和修改端口。复制服务端时保留完整目录。默认端口 **13450**，配置为 `cfg.json`；客户端预设服务器配置在 `public/config.json`，界面只显示预设名称及状态。

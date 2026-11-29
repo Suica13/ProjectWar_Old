@@ -251,7 +251,8 @@
     "role": "guided_missile",
     "presentationFamily": "missile",
     "balanceTemplate": "EF_GroundTypeMissileLauncher",
-    "accuracyDefaultsVersion": 1
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 0
   },
   "presentation": {
     "layers": [

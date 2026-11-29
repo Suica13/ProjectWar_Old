@@ -204,7 +204,8 @@
       [
         "Cqb_Fire_2_Green_R"
       ]
-    ]
+    ],
+    "costIncrement": 0
   },
   "presentation": {
     "layers": [

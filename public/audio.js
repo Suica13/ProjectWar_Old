@@ -1,3 +1,4 @@
+import {WATER_SOUND} from './water-environment.js';
 import { volume } from "./settings.js";
 import { unitData } from "./catalog.js";
 import { locomotionKey } from "./animation-state.js";
@@ -29,8 +30,9 @@ export class BattleAudio {
       return;
     }
     this.context = new AudioContext();
+    this.worldFilter=this.context.createBiquadFilter();this.worldFilter.type='lowpass';this.worldFilter.frequency.value=this.underwater?850:22000;this.worldFilter.Q.value=.6;this.worldFilter.connect(this.context.destination);
     await this.context.resume();
-    const sounds = [
+    const sounds = [WATER_SOUND,
       ...Object.values(this.data.audio),
       ...[this.data, ...Object.values(this.data.roster || {})]
         .flatMap((d) => [...d.weapons, ...(d.skills || []),...(d.unit.abilities||[])])
@@ -70,7 +72,8 @@ export class BattleAudio {
     }
     this.counts.chat = (this.counts.chat || 0) + 1;
   }
-  play(sound, point, listener, multiplier = 1, loop = false) {
+  setUnderwater(wet){wet=!!wet;if(this.underwater===wet)return;this.underwater=wet;if(this.worldFilter)this.worldFilter.frequency.setTargetAtTime(wet?850:22000,this.context.currentTime,.12);}
+  play(sound, point, listener, multiplier = 1, loop = false, channel = 'world') {
     if (!this.context || this.context.state !== "running" || !sound)
       return null;
     const buffer = this.buffers.get(audioPath(sound.file));
@@ -100,7 +103,9 @@ export class BattleAudio {
     pan.pan.value = listener
       ? Math.max(-0.85, Math.min(0.85, (point.x - listener.x) / 900))
       : 0;
-    source.connect(gain).connect(pan).connect(this.context.destination);
+    const systemSound=['warning','kill','empty','chargeReady','missileLockReady'].some(key=>sound===this.data.audio[key]);
+    const bypass=systemSound||['system','voice','cv','music'].includes(sound.channel||channel);
+    source.connect(gain).connect(pan).connect(bypass?this.context.destination:this.worldFilter||this.context.destination);
     source.start();
     if (sound === this.data.audio.reloadStart) this.counts.reloadStart++;
     else if (sound === this.data.audio.reloadEnd) this.counts.reloadEnd++;

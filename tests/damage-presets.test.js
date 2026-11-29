@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {readArmory,compileArmaments} from '../tools/build-armaments.mjs';
+import {equipmentFor} from '../public/editor-model.js';
+import {normalizeLoadout,unitData} from '../public/catalog.js';
+import {randomBot} from '../public/ai.js';
+import {damageGroup,splashDamageWeapon,applyDamageProfile} from '../public/damage-profile.js';
+const source=JSON.parse(fs.readFileSync('public/assets/rgm79.json','utf8'));
+test('typed direct, area and charged damage and DP survive template compilation',()=>{
+ const a=readArmory(),w=a.weapons.EF_HypeBazooka.weapon;
+ w.damageProfile={direct:{components:{shell:1234,beam:321},dp:450},area:{components:{shell:222,beam:333},dp:150},charged:{components:{beam:2000,shell:50},dp:850}};
+ const out=compileArmaments(source,a),compiled=out.loadoutLibrary.EF_HypeBazooka.weapon;
+ assert.equal(compiled.damagePerShot,1555);assert.equal(compiled.nativePayload.DpDamage,450);
+ assert.deepEqual(compiled.damageComponents,{shell:1234,beam:321});
+ const splash=splashDamageWeapon(compiled);assert.deepEqual(splash.damageComponents,{shell:222,beam:333});assert.equal(splash.nativePayload.DpDamage,150);
+ assert.equal(compiled.fullCharge.damage,2050);assert.equal(compiled.fullCharge.dpDamage,850);
+ assert.equal(damageGroup(compiled,'area').dp,150);
+ assert.throws(()=>applyDamageProfile({damageProfile:{direct:{components:{beam:-1},dp:0}}}));
+});
+test('player acquisition defaults and AI groups are independent and preserve saved legacy equipment',()=>{
+ const a=readArmory(),c=a.units.RGM_79,old=c.kits[0].id,rows=equipmentFor(a,'RGM_79',old);
+ const defaults=structuredClone(rows);defaults.find(r=>r.role==='primary'&&r.order===2).key='EF_HypeBazooka';
+ c.acquisitionPreset=defaults;c.aiPresets=[{name:'光束',rows},{name:'火箭筒',rows:defaults}];
+ const out=compileArmaments(source,a);
+ assert.equal(normalizeLoadout(out,{unit:'RGM_79'}).kit,'__preset_player');
+ assert.equal(normalizeLoadout(out,{unit:'RGM_79',kit:old}).kit,old);
+ assert.ok(out.weaponLoadouts.__preset_player.main.includes('EF_HypeBazooka'));
+ const isolated={...out,roster:{}};
+ assert.equal(randomBot(isolated,1,0,()=>0).loadout.kit,'__preset_ai_0');
+ assert.equal(randomBot(isolated,1,0,()=>.99).loadout.kit,'__preset_ai_1');
+ assert.ok(unitData(out,{unitId:'RGM_79',kit:'__preset_ai_1'}).equipmentSpec.keys.includes('EF_HypeBazooka'));
+ c.aiPresets=[];const empty=compileArmaments(source,a);assert.equal(randomBot({...empty,roster:{}},1,0,()=>0).loadout.kit,'__preset_player');
+});

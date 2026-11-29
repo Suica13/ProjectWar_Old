@@ -1,17 +1,18 @@
+import {startTraining} from './browser-helpers.mjs';
 import {spawn} from 'node:child_process';import {once} from 'node:events';import {chromium} from 'playwright';import assert from 'node:assert/strict';import fs from 'node:fs';import {identify} from './browser-helpers.mjs';
 const child=spawn(process.execPath,['client.js'],{env:{...process.env,PORT:'0'}});const [log]=await once(child.stdout,'data'),port=String(log).match(/:(\d+)/)[1],url='http://127.0.0.1:'+port;
 const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});fs.mkdirSync('tmp/verification',{recursive:true});
 try{
  for(const mobile of [false,true]){
   const page=await browser.newPage({viewport:mobile?{width:844,height:390}:{width:1920,height:1080},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:mobile?2:1}),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(url);await identify(page);await page.click('#openTraining');await page.waitForFunction(()=>ProjectWar.graphics.quads>10);assert.equal(await page.evaluate(()=>ProjectWar.graphics.backend),'webgl');
+  await page.goto(url);await identify(page);await startTraining(page);await page.waitForFunction(()=>ProjectWar.graphics.quads>10);assert.equal(await page.evaluate(()=>ProjectWar.graphics.backend),'webgl');
   await page.mouse.move(mobile?500:1200,mobile?220:600);if(!mobile){await page.keyboard.down('KeyD');await page.keyboard.down('Shift');await page.mouse.down();await page.waitForTimeout(500);await page.mouse.up();await page.keyboard.up('Shift');await page.keyboard.up('KeyD');}else{await page.locator('#boostPad').dispatchEvent('pointerdown',{pointerId:1,pointerType:'touch',clientX:500,clientY:300,bubbles:true});await page.waitForTimeout(300);await page.locator('#boostPad').dispatchEvent('pointerup',{pointerId:1,pointerType:'touch',bubbles:true});}
   await page.screenshot({path:`tmp/verification/webgl-${mobile?'mobile':'desktop'}.png`});
   console.log(mobile?'mobile':'desktop',await page.evaluate(()=>ProjectWar.graphics));
   await page.evaluate(()=>{window.testGL=document.getElementById('battleGL').getContext('webgl');window.testGLExt=testGL.getExtension('WEBGL_lose_context');testGLExt.loseContext();});await page.waitForFunction(()=>ProjectWar.graphics.backend==='canvas2d');await page.waitForTimeout(200);await page.evaluate(()=>testGLExt.restoreContext());await page.waitForFunction(()=>ProjectWar.graphics.backend==='webgl'&&ProjectWar.graphics.quads>10);
   await page.setViewportSize(mobile?{width:390,height:844}:{width:1280,height:720});await page.waitForTimeout(100);assert.equal(await page.evaluate(()=>document.getElementById('game').width===document.getElementById('battleGL').width),true);assert.deepEqual(errors,[]);await page.close();
  }
- const page=await browser.newPage({viewport:{width:1280,height:720}});await page.goto(url+'/?renderer=canvas');await identify(page);await page.click('#openTraining');assert.equal(await page.evaluate(()=>ProjectWar.graphics.backend),'canvas2d');
+ const page=await browser.newPage({viewport:{width:1280,height:720}});await page.goto(url+'/?renderer=canvas');await identify(page);await startTraining(page);assert.equal(await page.evaluate(()=>ProjectWar.graphics.backend),'canvas2d');
  const result=await page.evaluate(async()=>{
   const{BattleGL}=await import('/battle-gl.js'),{drawActor,loadImages}=await import('/skeleton.js');const data=ProjectWar.data,images=await loadImages(data),surface=document.createElement('canvas');surface.width=960;surface.height=540;const r=new BattleGL(surface,{mobile:true}),base=ProjectWar.state.actors[0];
   const render=()=>{r.beginFrame();for(let i=0;i<100;i++)drawActor(r,data,images,{...base,x:40+(i%10)*90,y:35+Math.floor(i/10)*50,angle:i*.1,staticPose:true},10,1,false);r.endFrame();};render();render();const steady={...r.stats};

@@ -1,3 +1,5 @@
+import {equipmentName} from './weapon-loadout.js';
+import {mapBases} from './deployment-points.js';
 import {drawMapMarker} from "./map-markers.js";
 import { costLabel, unitData, formationLoadouts } from "./catalog.js";
 import { assetUrl } from "./assets.js";
@@ -155,7 +157,7 @@ export class SortieUI {
       const text = document.createElement("span");
       text.textContent = `${u.name}  ${costLabel(this.data,id,this.kit(id,index))}`;
       const detail = document.createElement("small");
-      detail.textContent = `${{ raid: "突击", general: "泛用", support: "支援", normal: "一般" }[u.combatRole]} · ${u.weaponKits.find((k) => k.id === this.kit(id,index))?.name || this.kit(id,index)}`;
+      detail.textContent = `${{ raid: "突击", general: "泛用", support: "支援", normal: "一般" }[u.combatRole]} · ${equipmentName(unitData(this.data,id),this.kit(id,index))}`;
       const cooldown=document.createElement("small");cooldown.className="unit-ready-countdown";
       text.append(detail,cooldown);
       card.append(icon, text);
@@ -211,6 +213,7 @@ export class SortieUI {
   update(state, me) {
     this.me = me;
     this.phase=state.match.phase;this.time=state.time;
+    if(state.match.training&&me.awaitingSortie&&this.panel.hidden)this.open();
     if (!this.panel.hidden && me.deploymentRoster && this.rosterKey !== JSON.stringify(me.deploymentRoster.map(c => [c.unit,c.kit]))) this.open();
     const intro=state.match.introElapsed||0,selection=this.phase==="selection",preparing=!!this.phase&&this.phase!=="active";
     const fade=document.getElementById("battleFade"),start=document.getElementById("battleStartCutin"),count=document.getElementById("selectionCountdown");
@@ -225,7 +228,7 @@ export class SortieUI {
     }
     if(!selection&&me.hp<=0&&me.dead<=0&&available&&this.readyDeath!==me.clipStart){this.readyDeath=me.clipStart;this.syncChoice();}
     confirm.disabled=selection||!available||me.dead>0;confirm.classList.toggle("opening",selection&&available);
-    confirm.textContent=selection?`\u5f00\u59cb\u524d${Math.max(0,Math.ceil(10-intro))}\u79d2`:`\u786e\u8ba4\u51fa\u51fb${available&&me.hp<=0&&me.dead<=0?"-"+Math.ceil(me.deployRemaining??30):""}`;
+    confirm.textContent=selection?`\u5f00\u59cb\u524d${Math.max(0,Math.ceil(10-intro))}\u79d2`:`\u786e\u8ba4\u51fa\u51fb${available&&me.hp<=0&&me.dead<=0&&!state.match.training?"-"+Math.ceil(me.deployRemaining??30):""}`;
 
     const ended = state.match.ended;
     const elapsed = state.match.endElapsed || 0;
@@ -354,18 +357,13 @@ export class SortieUI {
         map.height * scale,
       );
       this.markers = [
-        ...map.spawns.map((p, i) => ({
-          ...p,
-          id: i === me.team ? "base" : `enemy-base`,
-          owner: i,base:true,number:i+1,
-          name: i === me.team ? "基地" : "敌方基地",
-        })),
+        ...mapBases(map).map((p) => ({...p,base:true})),
         ...(state.points || []).map((p,i)=>({...p,number:i+1})),
       ].map((p) => ({ ...p, px: ox + p.x * scale, py: oy + p.y * scale }));
       if (
         !this.markers.some((p) => p.id === this.spawnId && p.owner === me.team)
       )
-        this.spawnId = "base";
+        this.spawnId = this.markers.find(p=>p.base&&p.owner===me.team)?.id||"base";
       for (const p of this.markers) {
         ctx.fillStyle =
           p.owner == null

@@ -124,15 +124,10 @@
     ],
     "icon": "ui/weapon-icons/Bazooka_1.png",
     "balanceStatus": "template",
-    "hit": 75,
-    "sourceHit": 75,
-    "hitMultiplier": 1,
-    "hitBonus": 0,
     "mergedPositions": [
       "ZN_Panzerfaust_Double",
       "ZN_Panzerfaust_Double_L"
     ],
-    "actionCost": 3,
     "shotClips": [
       "Common_DoubleShoot_A_R",
       "Common_DoubleShoot_A_L"
@@ -227,7 +222,8 @@
     "fireMode": "semi",
     "presentationFamily": "bazooka",
     "balanceTemplate": "EF_GroundTypeBazooka",
-    "accuracyDefaultsVersion": 1
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 0
   },
   "presentation": {
     "layers": [

@@ -21,6 +21,7 @@ function rewrite(value,names){
 export function compileArmaments(source,armory){
  armory=prepareEquipment(clone(armory));
  armory=resolveWeaponTemplates(armory);
+ for(const [key,e]of Object.entries(armory.weapons))if(!Number.isFinite(e.weapon.costIncrement??0)||(e.weapon.costIncrement??0)<0)throw Error(`${key}: invalid weapon COST increment`);
  const output=clone(source);output.roster={...clone(armory.roster||{}),...output.roster};if(armory.music){output.music=clone(armory.music.battle);output.menuMusic=clone(armory.music.menu);}const models=[output,...Object.values(output.roster||{})];
  for(const model of models){
   const id=model.unit.id,c=armory.units[id],profile=armory.profiles[id];
@@ -29,6 +30,8 @@ export function compileArmaments(source,armory){
   if(c.attributes)Object.assign(model.unit,projectWarAttributes(c.attributes),{id});
   if(c.mobility)model.unit.mobility=clone(c.mobility);
   model.unit.wip=!!c.wip;
+  model.unit.defaultWeaponKit=c.acquisitionPreset?'__preset_player':c.kits[0].id;
+  model.unit.aiWeaponKits=c.aiPresets?(c.aiPresets.length?c.aiPresets.map((_,i)=>'__preset_ai_'+i):[model.unit.defaultWeaponKit]):c.kits.map(k=>k.id);
   stripTurnBasedStats(model.unit.stats);
   const fixedWeapon=key=>{
    const e=armory.weapons[key];
@@ -122,6 +125,18 @@ export function compileArmaments(source,armory){
   }
  }
  applyEquipment(output,armory);
+ for(const m of [output,...Object.values(output.roster)]){
+  const c=armory.units[m.unit.id],profile=armory.profiles[m.unit.id],native=new Set([...Object.values(profile.originalSlots),...Object.values(profile.originalKitMelee)]),bindings={...c.fixedSlots,...c.handheldSlots};
+  m.loadoutLibrary={};m.weaponLoadouts={};m.weaponReplacements=clone(c.mainWeaponSlots||{});
+  const add=(key,w,slot=null)=>{const e=armory.weapons[key];if(!e||!w)return;const prefix=`Armory_${key.replace(/[^a-zA-Z0-9_]/g,'_')}`;m.loadoutLibrary[key]={weapon:clone(w),slot,portable:e.mountType==='handheld',layers:e.presentation.layers.map(l=>native.has(key)?l.name:`${prefix}_${l.name}`)};};
+  for(const[slot,key]of Object.entries(bindings))add(key,m.weapons[Number(slot)],Number(slot));
+  for(const[kit,key]of Object.entries(c.kitMelee))add(key,m.kitMelee?.[kit]||m.weapons[0],m.weapons[0]?.id===m.kitMelee?.[kit]?.id?0:null);
+  for(const key of c.actions||[])add(key,armory.weapons[key].weapon);
+  for(const kit of c.kits){const rows=c.kitEquipment?.[kit.id];const keys=(role,slots)=>rows?rows.filter(r=>r.role===role).sort((a,b)=>a.order-b.order).map(r=>r.key):slots.map(slot=>slot===0?(c.kitMelee[kit.id]||bindings[slot]):bindings[slot]);
+   m.weaponLoadouts[kit.id]={main:keys('primary',m.kitMainSlots[kit.id]),secondary:keys('secondary',m.kitSecondarySlots[kit.id]),actions:rows?rows.filter(r=>r.role==='action').map(r=>r.key):(c.actions||[])};
+  }
+ }
+
  // Dedicated subdued mortar effects: shared bazooka/cannon assets stay unchanged.
  for(const model of [output,...Object.values(output.roster)])for(const w of model.weapons){if(!w.mortar)continue;
   const quiet=id=>{if(!id||!output.effects[id])return id;const key='Mortar_Subdued_'+id;output.effects[key]={...structuredClone(output.effects[id]),alpha:(output.effects[id].alpha??1)*.5,noGlow:true,scaleFrom:output.effects[id].scaleFrom*.85,scaleTo:output.effects[id].scaleTo*.85};return key;};
