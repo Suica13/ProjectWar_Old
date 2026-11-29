@@ -4,14 +4,20 @@
     "EF_BeamSaber_A",
     "EF_LongRangeBeamSniperRifle",
     "EF_100mmMG",
-    "EF_100mmMG_Burst3"
+    "EF_100mmMG_Burst3",
+    "EF_BeamSaber_AF",
+    "Reserved_primary_3",
+    "Common_Grenade_A"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_A",
     "1": "EF_LongRangeBeamSniperRifle",
     "3": "EF_100mmMG",
     "4": "EF_LongRangeBeamSniperRifle",
-    "5": "EF_100mmMG_Burst3"
+    "5": "EF_100mmMG_Burst3",
+    "6": "EF_BeamSaber_AF",
+    "7": "Reserved_primary_3",
+    "8": "Common_Grenade_A"
   },
   "fixedSlots": {
     "2": "none"
@@ -50,9 +56,9 @@
   "attributes": {
     "name": "吉姆狙击型",
     "stats": {
-      "hp": 25000,
-      "en": 500,
-      "cost": 250,
+      "hp": 22500,
+      "en": 600,
+      "cost": 350,
       "adaptability": {
         "ground": 100,
         "space": 50,
@@ -86,7 +92,7 @@
       }
     },
     "shield": {
-      "hp": 10000,
+      "hp": 7500,
       "defenses": {
         "shell": {
           "percent": 10,
@@ -106,8 +112,8 @@
         }
       }
     },
-    "boostCapacity": 115,
-    "combatRole": "general"
+    "boostCapacity": 110,
+    "combatRole": "support"
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79_G_SP/RGM_79_G_SP.ini",
@@ -117,10 +123,10 @@
     "kit_2": []
   },
   "mobility": {
-    "moveSpeed": 0.65,
-    "boostSpeed": 1.2,
-    "moveRotateSpeed": 71.6197243913529,
-    "boostRotateSpeed": 71.6197243913529,
+    "moveSpeed": 0.6041666666666666,
+    "boostSpeed": 1.0416666666666667,
+    "moveRotateSpeed": 70,
+    "boostRotateSpeed": 70,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -147,5 +153,133 @@
     "baseTurnSpeed": 1.25,
     "shieldSpeed": 0.98
   },
-  "wip": true
+  "wip": false,
+  "kitEquipment": {
+    "kit_2": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_LongRangeBeamSniperRifle",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Reserved_primary_3",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_player": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_LongRangeBeamSniperRifle",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Reserved_primary_3",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_ai_0": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_LongRangeBeamSniperRifle",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Reserved_primary_3",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "EF_BeamSaber_A",
+      "EF_BeamSaber_AF"
+    ],
+    "2": [
+      "Reserved_primary_3",
+      "Common_Grenade_A",
+      "EF_100mmMG_Burst3"
+    ]
+  },
+  "acquisitionPreset": [
+    {
+      "key": "EF_BeamSaber_A",
+      "role": "primary",
+      "order": 1
+    },
+    {
+      "key": "EF_LongRangeBeamSniperRifle",
+      "role": "primary",
+      "order": 2
+    },
+    {
+      "key": "Reserved_primary_3",
+      "role": "primary",
+      "order": 3
+    },
+    {
+      "key": "Common_Push_A",
+      "role": "secondary",
+      "order": 1
+    }
+  ],
+  "aiPresets": [
+    {
+      "name": "AI 武器组 1",
+      "rows": [
+        {
+          "key": "EF_BeamSaber_A",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "EF_LongRangeBeamSniperRifle",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "Reserved_primary_3",
+          "role": "primary",
+          "order": 3
+        },
+        {
+          "key": "Common_Push_A",
+          "role": "secondary",
+          "order": 1
+        }
+      ]
+    }
+  ]
 }

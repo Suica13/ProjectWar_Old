@@ -191,9 +191,9 @@
     "min": 2,
     "max": 3,
     "en": 20,
-    "damagePerShot": 900,
+    "damagePerShot": 350,
     "damageComponents": {
-      "shell": 900
+      "shell": 350
     },
     "hitsPerShot": 1,
     "partBreakModifier": 1,
@@ -215,7 +215,8 @@
       },
       "alpha": 1,
       "lengthScale": 0.5,
-      "spreadAngle": 5
+      "spreadAngle": 5,
+      "groundTarget": false
     },
     "hitEffect": "MG_Hit_1",
     "sound": {
@@ -233,7 +234,7 @@
     ],
     "nativePayload": {
       "ShellDamage": 900,
-      "DpDamage": 75,
+      "DpDamage": 35,
       "PartBreakModifier": 1,
       "CockpitBreakModifier": 1,
       "PilotDamageModifier": 1,
@@ -262,24 +263,213 @@
     "tuning": {
       "magazine": 0,
       "reload": 0,
-      "interval": 0.13,
+      "interval": 0.125,
       "windup": 0.15,
-      "speed": 1248,
+      "speed": 1250,
       "range": 936,
       "switchTime": 0.1,
-      "projectileSpeedMultiplier": 8
+      "projectileSpeedMultiplier": 8,
+      "lifetime": 1
     },
-    "energyMode": "free",
+    "energyMode": "magazine",
     "energyCost": 0,
     "reloadEnergy": 0,
     "infiniteAmmo": true,
-    "fireMode": "auto",
+    "fireMode": "semi",
     "burst": {
       "count": 16,
       "interval": 0.1,
-      "cooldown": 4
+      "cooldown": 0.125
     },
-    "presentationFamily": "machine_gun"
+    "presentationFamily": "machine_gun",
+    "movementPenaltyPercent": 0,
+    "parameters": {
+      "kind": "head_vulcan",
+      "interval": 0.125,
+      "burstInterval": 0.1,
+      "count": 16,
+      "damage": 350,
+      "speed": 1250,
+      "lifetime": 1,
+      "spread": 5,
+      "magazine": 0,
+      "reload": 0,
+      "switchTime": 0.1,
+      "reloadEN": 0,
+      "shotEN": 0,
+      "hold": 2,
+      "explosionRadius": 0,
+      "explosionDamage": 900,
+      "lock": 3,
+      "turn": 160.42818263663048,
+      "tracking": 0.9375,
+      "vulnerable": [
+        "melee",
+        "vulcan"
+      ],
+      "pellets": 8,
+      "pelletSpread": 24,
+      "charge": 2,
+      "damage2": 1350,
+      "speed2": 1560,
+      "lifetime2": 0.9375,
+      "spread2": 5,
+      "heat": 30,
+      "heat2": 90,
+      "recovery": 7.5,
+      "overheatedRecovery": 10,
+      "scope": 45.7142857143,
+      "artilleryRange": 3200,
+      "fallTime": 3,
+      "fuse": 64
+    },
+    "shotHold": 2,
+    "explicitLifetime": true,
+    "pellets": 1,
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0.1,
+        "barrel": 0
+      },
+      {
+        "time": 0.2,
+        "barrel": 0
+      },
+      {
+        "time": 0.30000000000000004,
+        "barrel": 0
+      },
+      {
+        "time": 0.4,
+        "barrel": 0
+      },
+      {
+        "time": 0.5,
+        "barrel": 0
+      },
+      {
+        "time": 0.6000000000000001,
+        "barrel": 0
+      },
+      {
+        "time": 0.7000000000000001,
+        "barrel": 0
+      },
+      {
+        "time": 0.8,
+        "barrel": 0
+      },
+      {
+        "time": 0.9,
+        "barrel": 0
+      },
+      {
+        "time": 1,
+        "barrel": 0
+      },
+      {
+        "time": 1.1,
+        "barrel": 0
+      },
+      {
+        "time": 1.2000000000000002,
+        "barrel": 0
+      },
+      {
+        "time": 1.3,
+        "barrel": 0
+      },
+      {
+        "time": 1.4000000000000001,
+        "barrel": 0
+      },
+      {
+        "time": 1.5,
+        "barrel": 0
+      }
+    ],
+    "volley": {
+      "count": 16,
+      "interval": 0.1,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        },
+        {
+          "time": 0.1,
+          "barrel": 0
+        },
+        {
+          "time": 0.2,
+          "barrel": 0
+        },
+        {
+          "time": 0.30000000000000004,
+          "barrel": 0
+        },
+        {
+          "time": 0.4,
+          "barrel": 0
+        },
+        {
+          "time": 0.5,
+          "barrel": 0
+        },
+        {
+          "time": 0.6000000000000001,
+          "barrel": 0
+        },
+        {
+          "time": 0.7000000000000001,
+          "barrel": 0
+        },
+        {
+          "time": 0.8,
+          "barrel": 0
+        },
+        {
+          "time": 0.9,
+          "barrel": 0
+        },
+        {
+          "time": 1,
+          "barrel": 0
+        },
+        {
+          "time": 1.1,
+          "barrel": 0
+        },
+        {
+          "time": 1.2000000000000002,
+          "barrel": 0
+        },
+        {
+          "time": 1.3,
+          "barrel": 0
+        },
+        {
+          "time": 1.4000000000000001,
+          "barrel": 0
+        },
+        {
+          "time": 1.5,
+          "barrel": 0
+        }
+      ]
+    },
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "shell": 350
+        },
+        "dp": 35
+      }
+    }
   },
   "presentation": {
     "layers": [],
@@ -292,5 +482,6 @@
       "shell": 225,
       "shellAP": 22
     }
-  }
+  },
+  "libraryNumber": 23
 }

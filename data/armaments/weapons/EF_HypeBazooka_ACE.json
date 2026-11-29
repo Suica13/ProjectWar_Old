@@ -211,7 +211,8 @@
     "balanceTemplate": "EF_GroundTypeBazooka",
     "balanceStatus": "template",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0
+    "costIncrement": 0,
+    "movementPenaltyPercent": 0
   },
   "presentation": {
     "layers": [

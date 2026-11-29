@@ -4,13 +4,15 @@
     "ZN_HeatSaber_A",
     "ZN_380mmBazooka",
     "ZN_120mmMG_Common_Shoot_A",
-    "ZN_120mmMG_Burst3_Common_Shoot_A"
+    "ZN_120mmMG_Burst3_Common_Shoot_A",
+    "ZN_HeatSaber_AF"
   ],
   "handheldSlots": {
     "0": "ZN_HeatSaber_A",
     "1": "ZN_380mmBazooka",
     "3": "ZN_120mmMG_Common_Shoot_A",
-    "4": "ZN_120mmMG_Burst3_Common_Shoot_A"
+    "4": "ZN_120mmMG_Burst3_Common_Shoot_A",
+    "5": "ZN_HeatSaber_AF"
   },
   "fixedSlots": {
     "2": "ZN_MS_09_ChestBeam"
@@ -63,11 +65,11 @@
     "stats": {
       "hp": 25000,
       "en": 750,
-      "cost": 325,
+      "cost": 375,
       "adaptability": {
         "ground": 100,
         "space": 50,
-        "water": 25,
+        "water": 50,
         "air": 10,
         "atmosphere": 0
       }
@@ -117,7 +119,7 @@
         }
       }
     },
-    "boostCapacity": 150,
+    "boostCapacity": 145,
     "combatRole": "support"
   },
   "nativeBalanceSource": {
@@ -133,10 +135,10 @@
     ]
   },
   "mobility": {
-    "moveSpeed": 0.65,
-    "boostSpeed": 1.8,
-    "moveRotateSpeed": 100.26761414789407,
-    "boostRotateSpeed": 100.26761414789407,
+    "moveSpeed": 0.6458333333333334,
+    "boostSpeed": 1.7708333333333333,
+    "moveRotateSpeed": 85,
+    "boostRotateSpeed": 85,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -163,5 +165,40 @@
     "baseTurnSpeed": 1.75,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": false,
+  "kitEquipment": {
+    "bazooka": [
+      {
+        "key": "ZN_HeatSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_380mmBazooka",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_09_ChestBeam",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "ZN_HeatSaber_AF",
+      "ZN_HeatSaber_A"
+    ],
+    "1": [
+      "ZN_380mmBazooka",
+      "ZN_120mmMG_Common_Shoot_A",
+      "ZN_120mmMG_Burst3_Common_Shoot_A"
+    ]
+  }
 }

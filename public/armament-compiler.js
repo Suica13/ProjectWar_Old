@@ -8,9 +8,10 @@ const pick=(value,keys)=>Object.fromEntries(keys.filter(k=>value?.[k]!==undefine
 export function projectWarAttributes(a){
  const out=pick(a,['name','stats','attackBonuses','defenses','shield','boostCapacity','combatRole']);
  if(out.stats){out.stats=pick(out.stats,['hp','en','cost','adaptability']);if(out.stats.adaptability)out.stats.adaptability=pick(out.stats.adaptability,['ground','space','water','air','atmosphere']);}
+ if(a.duel)out.duel=pick(a.duel,['dpMax','boostFuelUsePerSecond','boostRecoverSpeed','boostOverHeatRecoverSpeed']);
  if(out.attackBonuses)out.attackBonuses=pick(out.attackBonuses,['shooting','melee','shell','beam']);
- if(out.defenses)out.defenses=pick(out.defenses,['shell','beam','melee','dp']);
- if(out.shield){out.shield=pick(out.shield,['hp','defenses']);if(out.shield.defenses)out.shield.defenses=pick(out.shield.defenses,['shell','beam','melee','dp']);}
+ if(out.defenses)out.defenses=pick(out.defenses,['shell','beam','melee','dp','sp']);
+ if(out.shield){out.shield=pick(out.shield,['hp','defenses']);if(out.shield.defenses)out.shield.defenses=pick(out.shield.defenses,['shell','beam','melee','dp','sp']);}
  return out;
 }
 function rewrite(value,names){
@@ -23,12 +24,13 @@ export function compileArmaments(source,armory){
  armory=prepareEquipment(clone(armory));
  armory=resolveWeaponTemplates(armory);
  for(const [key,e]of Object.entries(armory.weapons))if(!Number.isFinite(e.weapon.costIncrement??0)||(e.weapon.costIncrement??0)<0)throw Error(`${key}: invalid weapon COST increment`);
+ for(const[key,e]of Object.entries(armory.weapons))if(!Number.isFinite(e.weapon.movementPenaltyPercent??0)||(e.weapon.movementPenaltyPercent??0)<0||(e.weapon.movementPenaltyPercent??0)>100)throw Error(`${key}: invalid carrying slowdown percent`);
  const output=clone(source);output.roster={...clone(armory.roster||{}),...output.roster};if(armory.music){output.music=clone(armory.music.battle);output.menuMusic=clone(armory.music.menu);}const models=[output,...Object.values(output.roster||{})];
  for(const model of models){
   const id=model.unit.id,c=armory.units[id],profile=armory.profiles[id];
   if(!c||!profile)throw Error(`Missing unit armament configuration: ${id}`);
   model.unit.layers=clone(profile.layers);model.unit.materials.textures=clone(profile.materials);model.animations=clone(profile.animations);
-  if(c.attributes)Object.assign(model.unit,projectWarAttributes(c.attributes),{id});
+  if(c.attributes){const attributes=projectWarAttributes(c.attributes);if(attributes.duel)attributes.duel={...model.unit.duel,...attributes.duel};Object.assign(model.unit,attributes,{id});}
   if(c.mobility)model.unit.mobility=clone(c.mobility);
   model.unit.wip=!!c.wip;
   model.unit.defaultWeaponKit=c.acquisitionPreset?'__preset_player':c.kits[0].id;

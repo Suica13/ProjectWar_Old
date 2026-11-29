@@ -192,7 +192,8 @@
         "Cqb_Fire_1_White_L"
       ]
     ],
-    "costIncrement": 0
+    "costIncrement": 0,
+    "movementPenaltyPercent": 0
   },
   "presentation": {
     "layers": [

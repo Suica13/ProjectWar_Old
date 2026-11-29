@@ -17,9 +17,9 @@
     "sourceName": "Common_MortarDouble",
     "slot": "skill",
     "clip": "Common_Cannon_Shoot_A",
-    "damagePerShot": 3500,
+    "damagePerShot": 0,
     "damageComponents": {
-      "shell": 3500
+      "shell": 0
     },
     "hitsPerShot": 1,
     "attack": {
@@ -119,7 +119,7 @@
         "glow": 0
       },
       "groundTarget": true,
-      "spreadAngle": 4.021990177020111
+      "spreadAngle": 5
     },
     "hitEffect": "Explosion_Hit_1_XL",
     "sound": {
@@ -139,7 +139,7 @@
     "nativePayload": {
       "offsetRandomXY": 120,
       "ShellDamage": 3500,
-      "DpDamage": 275,
+      "DpDamage": 0,
       "PartBreakModifier": 0.5,
       "CockpitBreakModifier": 0.5,
       "PilotDamageModifier": 1,
@@ -151,10 +151,10 @@
       "AntiSpace": 1,
       "ProjectileSpeed": 25,
       "ProjectileSpread": 25,
-      "ProjectileExplosionRange": 35,
+      "ProjectileExplosionRange": 67.3076923076923,
       "ProjectileLife": 200,
-      "ProjectileBlastRange": 60,
-      "ProjectileBlastDamageModifier": 0.65
+      "ProjectileBlastRange": 67.3076923076923,
+      "ProjectileBlastDamageModifier": 1
     },
     "antiSize": {
       "small": {
@@ -258,12 +258,13 @@
       "speed": 1000,
       "range": 3200,
       "switchTime": 0.1,
-      "projectileSpeedMultiplier": 8
+      "projectileSpeedMultiplier": 8,
+      "lifetime": 4
     },
     "energyMode": "magazine",
     "pellets": 1,
     "energyCost": 0,
-    "reloadEnergy": 600,
+    "reloadEnergy": 350,
     "infiniteAmmo": false,
     "icon": "ui/weapon-icons/Mortar_1.png",
     "switchAnimation": false,
@@ -280,16 +281,94 @@
     ],
     "disabled": false,
     "mortar": {
-      "range": 3200,
-      "radius": 225,
+      "range": 3500,
+      "radius": 306.210322340734,
       "delay": 3,
       "channel": 3,
-      "count": 6,
-      "interval": 0.3
+      "count": 3,
+      "interval": 0.3,
+      "blastRadius": 175,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        },
+        {
+          "time": 1.25,
+          "barrel": 1
+        },
+        {
+          "time": 2.5,
+          "barrel": 0
+        }
+      ]
     },
     "template": "mortar_barrage",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0
+    "costIncrement": 100,
+    "movementPenaltyPercent": 0,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "shell": 0
+        },
+        "dp": 0
+      },
+      "area": {
+        "components": {
+          "shell": 5000
+        },
+        "dp": 500
+      }
+    },
+    "explosionDamage": 5000,
+    "explosionDamageComponents": {
+      "shell": 5000
+    },
+    "explosionDp": 500,
+    "parameters": {
+      "kind": "mortar",
+      "interval": 8,
+      "burstInterval": 0.1,
+      "count": 6,
+      "damage": 0,
+      "speed": 1000,
+      "lifetime": 4,
+      "spread": 5,
+      "magazine": 18,
+      "reload": 3,
+      "switchTime": 0.1,
+      "reloadEN": 350,
+      "shotEN": 0,
+      "hold": 2,
+      "explosionRadius": 175,
+      "explosionDamage": 5000,
+      "lock": 3,
+      "turn": 160.42818263663048,
+      "tracking": 4,
+      "vulnerable": [
+        "melee",
+        "vulcan"
+      ],
+      "pellets": 1,
+      "pelletSpread": 24,
+      "charge": 2,
+      "damage2": 0,
+      "speed2": 1250,
+      "lifetime2": 4,
+      "spread2": 4.021990177020111,
+      "heat": 30,
+      "heat2": 90,
+      "recovery": 7.5,
+      "overheatedRecovery": 10,
+      "scope": 45.7142857143,
+      "artilleryRange": 3500,
+      "fallTime": 3,
+      "fuse": 64
+    },
+    "shotHold": 2,
+    "explicitLifetime": true,
+    "fireMode": "semi"
   },
   "presentation": {
     "layers": [],
@@ -10441,5 +10520,6 @@
     "damageComponents": {
       "shell": 3500
     }
-  }
+  },
+  "libraryNumber": 31
 }

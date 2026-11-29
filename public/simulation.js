@@ -144,6 +144,7 @@ export function movementVelocity(unit, actor, input) {
       TUNING.speedScale *
       (actor.guarding && !actor.boosting ? 0.65 : 1);
   if(actor.boosting&&(actor.boostAge??0)<.5-1e-9)speed*=1.5;
+  speed*=unit.equipmentSpeedMultiplier??1;
   return { x: (input.x / length) * speed, y: (input.y / length) * speed };
 }
 export class World {

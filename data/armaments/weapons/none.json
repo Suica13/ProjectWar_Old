@@ -74,7 +74,8 @@
       "range": 1
     },
     "template": "disabled",
-    "costIncrement": 0
+    "costIncrement": 0,
+    "movementPenaltyPercent": 0
   },
   "presentation": {
     "layers": [],

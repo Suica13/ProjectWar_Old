@@ -164,7 +164,9 @@
       "ProjectileSpeed": 70,
       "ProjectileSpread": 0,
       "ProjectileExplosionRange": 35,
-      "ProjectileLife": 30
+      "ProjectileLife": 30,
+      "ProjectileBlastRange": 35,
+      "ProjectileBlastDamageModifier": 1
     },
     "antiSize": {
       "small": {
@@ -181,38 +183,69 @@
       "windup": 0.35,
       "speed": 1680,
       "range": 1500,
-      "switchTime": 0.5
+      "switchTime": 0.5,
+      "lifetime": 1.3950892857142858
     },
     "energyMode": "magazine",
     "energyCost": 0,
     "reloadEnergy": 105,
     "infiniteAmmo": false,
-    "volley": {
-      "count": 1,
-      "interval": 0,
-      "schedule": [
-        {
-          "time": 0,
-          "barrel": 0
-        }
-      ]
-    },
     "burst": {
       "count": 1,
-      "interval": 0.1,
+      "interval": 0,
       "cooldown": 1
     },
-    "fireCycle": [
-      {
-        "time": 0,
-        "barrel": 0
-      }
-    ],
     "presentationFamily": "cannon",
     "balanceTemplate": "EF_180mmCannon",
     "balanceStatus": "template",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 75
+    "costIncrement": 100,
+    "parameters": {
+      "kind": "hand_cannon",
+      "interval": 1,
+      "burstInterval": 0.1,
+      "count": 1,
+      "damage": 8000,
+      "speed": 1680,
+      "lifetime": 1.3950892857142858,
+      "spread": 10,
+      "magazine": 3,
+      "reload": 3.5,
+      "switchTime": 0.5,
+      "reloadEN": 105,
+      "shotEN": 0,
+      "hold": 2,
+      "explosionRadius": 91,
+      "explosionDamage": 8000,
+      "lock": 3,
+      "turn": 160.42818263663048,
+      "tracking": 1.3950892857142858,
+      "vulnerable": [
+        "melee",
+        "vulcan"
+      ],
+      "pellets": 8,
+      "pelletSpread": 24,
+      "charge": 2,
+      "damage2": 12000,
+      "speed2": 2100,
+      "lifetime2": 1.3950892857142858,
+      "spread2": 10,
+      "heat": 30,
+      "heat2": 90,
+      "recovery": 7.5,
+      "overheatedRecovery": 10,
+      "scope": 45.7142857143,
+      "artilleryRange": 3200,
+      "fallTime": 3,
+      "fuse": 64
+    },
+    "shotHold": 2,
+    "explicitLifetime": true,
+    "pellets": 1,
+    "fireMode": "semi",
+    "explosionDamage": 8000,
+    "movementPenaltyPercent": 10
   },
   "presentation": {
     "layers": [
@@ -601,5 +634,6 @@
       "shell": 8000
     }
   },
-  "compatibleUnits": []
+  "compatibleUnits": [],
+  "libraryNumber": 46
 }

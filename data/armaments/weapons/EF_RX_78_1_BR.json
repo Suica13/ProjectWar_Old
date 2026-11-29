@@ -193,7 +193,8 @@
     "balanceTemplate": "EF_GroundTypeBeamRifle",
     "balanceStatus": "template",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 75
+    "costIncrement": 75,
+    "movementPenaltyPercent": 0
   },
   "presentation": {
     "layers": [

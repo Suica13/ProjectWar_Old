@@ -71,7 +71,7 @@
     "name": "钢加农",
     "stats": {
       "hp": 35000,
-      "en": 750,
+      "en": 800,
       "cost": 500,
       "adaptability": {
         "ground": 100,
@@ -145,10 +145,10 @@
     ]
   },
   "mobility": {
-    "moveSpeed": 0.65,
-    "boostSpeed": 1.35,
-    "moveRotateSpeed": 94.53803619658584,
-    "boostRotateSpeed": 94.53803619658584,
+    "moveSpeed": 0.6458333333333334,
+    "boostSpeed": 1.3541666666666667,
+    "moveRotateSpeed": 90,
+    "boostRotateSpeed": 90,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -175,5 +175,39 @@
     "baseTurnSpeed": 1.65,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": false,
+  "kitEquipment": {
+    "kit_2": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_RX_77_2_BR",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_MortarDouble_Lv2",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_DoubleCannon",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 3
+      }
+    ]
+  }
 }

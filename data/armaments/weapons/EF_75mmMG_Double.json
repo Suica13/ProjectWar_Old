@@ -359,7 +359,8 @@
     "presentationFamily": "machine_gun",
     "balanceTemplate": "EF_100mmMG",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0
+    "costIncrement": 0,
+    "movementPenaltyPercent": 0
   },
   "presentation": {
     "layers": [

@@ -155,7 +155,11 @@ export function interceptionClass(w){
  if(w.category==='missile')return 'missile';if(w.type==='beam')return 'beam';if(w.category==='machine_gun')return 'machine_gun';return 'shell';
 }
 export function canIntercept(missile,weapon){return (missile.projectile?.interceptedBy??['melee','vulcan']).includes(interceptionClass(weapon));}
+export function renderCarryPenalty(entry,parent,onchange=()=>{}){
+ const label=document.createElement('label');label.textContent='携带减速（%）';const input=document.createElement('input');input.type='number';input.min='0';input.max='100';input.step='any';input.value=entry.weapon.movementPenaltyPercent??0;input.dataset.path='weapon.movementPenaltyPercent';input.title='携带即生效；所有已装备武器相加，1 表示最终移动速度降低 1%';input.oninput=()=>{if(input.checkValidity()&&Number.isFinite(input.valueAsNumber)){entry.weapon.movementPenaltyPercent=input.valueAsNumber;onchange();}};label.append(input);parent.append(label);
+}
 export function renderWeaponParameters(entry,parent,onchange=()=>{}){
+ renderCarryPenalty(entry,parent,onchange);
  renderDamageControls(entry,parent,onchange);
  const kind=parameterKind(entry);if(!kind)return false;
  const costLabel=document.createElement('label');costLabel.textContent='COST 增加量';const costInput=document.createElement('input');costInput.type='number';costInput.min='0';costInput.step='1';costInput.value=entry.weapon.costIncrement||0;costInput.dataset.path='weapon.costIncrement';costInput.oninput=()=>{if(costInput.checkValidity()&&Number.isFinite(costInput.valueAsNumber)){entry.weapon.costIncrement=costInput.valueAsNumber;onchange();}};costLabel.append(costInput);parent.append(costLabel);

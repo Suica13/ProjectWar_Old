@@ -59,11 +59,12 @@
         "glow": 16
       },
       "scopedSpreadAngle": 2,
-      "spreadAngle": 15
+      "spreadAngle": 15,
+      "groundTarget": false
     },
     "damageComponents": {
-      "beam": 6000,
-      "beamAP": 4000
+      "beam": 7500,
+      "beamAP": 2500
     },
     "partBreakModifier": 1,
     "muzzleEffects": [
@@ -73,7 +74,7 @@
     "nativePayload": {
       "BeamDamage": 6000,
       "BeamAPDamage": 4000,
-      "DpDamage": 300,
+      "DpDamage": 375,
       "PartBreakModifier": 1,
       "CockpitBreakModifier": 1,
       "PilotDamageModifier": 1,
@@ -182,17 +183,18 @@
       "reload": 0,
       "interval": 1,
       "windup": 0,
-      "speed": 2400,
+      "speed": 2500,
       "range": 1500,
       "switchTime": 0.5,
-      "projectileSpeedMultiplier": 8
+      "projectileSpeedMultiplier": 8,
+      "lifetime": 1
     },
     "energyMode": "heat",
-    "energyCost": 10,
+    "energyCost": 75,
     "reloadEnergy": 0,
     "infiniteAmmo": true,
     "heat": {
-      "perShot": 30,
+      "perShot": 75,
       "recovery": 7.5,
       "overheatRecovery": 10
     },
@@ -200,7 +202,67 @@
     "balanceStatus": "placeholder",
     "template": "sniper_single",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0
+    "costIncrement": 125,
+    "parameters": {
+      "kind": "beam_sniper",
+      "interval": 1,
+      "burstInterval": 0.1,
+      "count": 1,
+      "damage": 10000,
+      "speed": 2500,
+      "lifetime": 1,
+      "spread": 15,
+      "magazine": 0,
+      "reload": 0,
+      "switchTime": 0.5,
+      "reloadEN": 0,
+      "shotEN": 75,
+      "hold": 2,
+      "explosionRadius": 0,
+      "explosionDamage": 10000,
+      "lock": 3,
+      "turn": 160.42818263663048,
+      "tracking": 0.78125,
+      "vulnerable": [
+        "melee",
+        "vulcan"
+      ],
+      "pellets": 8,
+      "pelletSpread": 24,
+      "charge": 2,
+      "damage2": 15000,
+      "speed2": 3000,
+      "lifetime2": 0.78125,
+      "spread2": 15,
+      "heat": 75,
+      "heat2": 90,
+      "recovery": 7.5,
+      "overheatedRecovery": 10,
+      "scope": 50,
+      "artilleryRange": 3200,
+      "fallTime": 3,
+      "fuse": 64
+    },
+    "shotHold": 2,
+    "explicitLifetime": true,
+    "pellets": 1,
+    "fireMode": "semi",
+    "burst": {
+      "count": 1,
+      "interval": 0,
+      "cooldown": 1
+    },
+    "scopeExtraPercent": 50,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "beam": 7500,
+          "beamAP": 2500
+        },
+        "dp": 375
+      }
+    },
+    "movementPenaltyPercent": 10
   },
   "presentation": {
     "layers": [
@@ -632,5 +694,6 @@
       "beamAP": 4000
     }
   },
-  "compatibleUnits": []
+  "compatibleUnits": [],
+  "libraryNumber": 193
 }

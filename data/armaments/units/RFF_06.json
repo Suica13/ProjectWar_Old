@@ -3,12 +3,18 @@
   "allowedWeapons": [
     "EF_100mmMG",
     "EF_RFF_06_Cannon",
-    "EF_100mmMG_Burst3"
+    "EF_100mmMG_Burst3",
+    "EF_180mmCannon",
+    "Reserved_primary_3",
+    "Reserved_primary_2"
   ],
   "handheldSlots": {
     "1": "EF_100mmMG",
     "3": "EF_RFF_06_Cannon",
-    "4": "EF_100mmMG_Burst3"
+    "4": "EF_100mmMG_Burst3",
+    "5": "EF_180mmCannon",
+    "6": "Reserved_primary_3",
+    "7": "Reserved_primary_2"
   },
   "fixedSlots": {
     "0": "Common_Cqb_A",
@@ -58,9 +64,9 @@
   "attributes": {
     "name": "扎尼",
     "stats": {
-      "hp": 13500,
-      "en": 500,
-      "cost": 250,
+      "hp": 12500,
+      "en": 450,
+      "cost": 200,
       "adaptability": {
         "ground": 100,
         "space": 100,
@@ -70,8 +76,8 @@
       }
     },
     "attackBonuses": {
-      "shooting": -5,
-      "melee": -5,
+      "shooting": 0,
+      "melee": 0,
       "shell": 0,
       "beam": 0
     },
@@ -94,7 +100,7 @@
       }
     },
     "shield": {
-      "hp": 10000,
+      "hp": 0,
       "defenses": {
         "shell": {
           "percent": 1,
@@ -114,8 +120,8 @@
         }
       }
     },
-    "boostCapacity": 115,
-    "combatRole": "general"
+    "boostCapacity": 105,
+    "combatRole": "support"
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RFF_06/RFF_06.ini",
@@ -123,10 +129,10 @@
   },
   "kitSecondarySlots": {},
   "mobility": {
-    "moveSpeed": 0.45,
-    "boostSpeed": 0.9,
-    "moveRotateSpeed": 71.6197243913529,
-    "boostRotateSpeed": 71.6197243913529,
+    "moveSpeed": 0.5,
+    "boostSpeed": 0.9375,
+    "moveRotateSpeed": 70,
+    "boostRotateSpeed": 70,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -153,5 +159,145 @@
     "baseTurnSpeed": 1.25,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": false,
+  "kitEquipment": {
+    "kit_0": [
+      {
+        "key": "Common_Cqb_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_100mmMG",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_player": [
+      {
+        "key": "Common_Cqb_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_100mmMG",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_ai_0": [
+      {
+        "key": "Common_Cqb_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_100mmMG",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_ai_1": [
+      {
+        "key": "Common_Cqb_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_180mmCannon",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "1": [
+      "EF_100mmMG",
+      "EF_100mmMG_Burst3",
+      "EF_180mmCannon"
+    ],
+    "2": [
+      "EF_180mmCannon",
+      "Reserved_primary_3"
+    ]
+  },
+  "acquisitionPreset": [
+    {
+      "key": "Common_Cqb_A",
+      "role": "primary",
+      "order": 1
+    },
+    {
+      "key": "EF_100mmMG",
+      "role": "primary",
+      "order": 2
+    },
+    {
+      "key": "Common_Push_A",
+      "role": "secondary",
+      "order": 1
+    }
+  ],
+  "aiPresets": [
+    {
+      "name": "100mm机枪套件",
+      "rows": [
+        {
+          "key": "Common_Cqb_A",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "EF_100mmMG",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "Common_Push_A",
+          "role": "secondary",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "加农炮套件",
+      "rows": [
+        {
+          "key": "Common_Cqb_A",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "EF_180mmCannon",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "Common_Push_A",
+          "role": "secondary",
+          "order": 1
+        }
+      ]
+    }
+  ]
 }

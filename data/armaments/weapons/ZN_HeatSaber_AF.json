@@ -191,7 +191,8 @@
         "Cqb_Fire_1_Yellow_L"
       ]
     ],
-    "costIncrement": 0
+    "costIncrement": 75,
+    "movementPenaltyPercent": 5
   },
   "presentation": {
     "layers": [
@@ -2086,5 +2087,6 @@
     "level": 1,
     "color": null
   },
-  "compatibleUnits": []
+  "compatibleUnits": [],
+  "libraryNumber": 288
 }

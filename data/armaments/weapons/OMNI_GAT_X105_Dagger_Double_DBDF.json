@@ -232,7 +232,8 @@
     "sourceHit": 125,
     "hitMultiplier": 1,
     "hitBonus": 0,
-    "actionCost": 2
+    "actionCost": 2,
+    "movementPenaltyPercent": 0
   },
   "presentation": {
     "layers": [

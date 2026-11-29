@@ -259,7 +259,8 @@
       [
         "Cqb_Fire_1_White_L_S"
       ]
-    ]
+    ],
+    "movementPenaltyPercent": 0
   },
   "presentation": {
     "layers": [],
@@ -2204,5 +2205,6 @@
       "meleeShell": 2000
     }
   },
-  "sharedMelee": true
+  "sharedMelee": true,
+  "libraryNumber": 15
 }

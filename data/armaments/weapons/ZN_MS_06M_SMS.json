@@ -286,7 +286,8 @@
     "balanceTemplate": "EF_GroundTypeMissileLauncher",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
-    "nativeMissileCycle": true
+    "nativeMissileCycle": true,
+    "movementPenaltyPercent": 0
   },
   "presentation": {
     "layers": [],
@@ -964,5 +965,6 @@
     "damageComponents": {
       "shell": 850
     }
-  }
+  },
+  "libraryNumber": 331
 }

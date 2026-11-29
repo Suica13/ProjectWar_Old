@@ -345,11 +345,11 @@ export class BaseUI {
     });
     selectInfo(Math.min(this.infoTab || 0, panels.length - 1));
     const chosen = [
-      ...mainSlots(data,this.profile.kit).map((slot,index)=>[`MAIN ${weaponSlotNumber(data,this.profile.kit,slot)}`,data.weapons[slot]]),
-      ...secondarySlots(data,this.profile.kit).map((slot,i)=>[`SUB ${weaponSlotNumber(data,this.profile.kit,slot,true)} / Q / Tab`,data.weapons[slot]]),
+      ...(data.kitMainSlots?.[this.profile.kit]||mainSlots(data,this.profile.kit)).map((slot,index)=>[`MAIN ${weaponSlotNumber(data,this.profile.kit,slot)}`,data.weapons[slot]]),
+      ...(data.kitSecondarySlots?.[this.profile.kit]||secondarySlots(data,this.profile.kit)).map((slot,i)=>[`SUB ${weaponSlotNumber(data,this.profile.kit,slot,true)} / Q / Tab`,data.weapons[slot]]),
     ];
     for (const [slot, w] of chosen) {
-      if (w.disabled) continue;
+      if (w.disabled&&!w.placeholder) continue;
       const card = document.createElement("article");
       card.className = "armament-card";
       card.dataset.kind = "weapons";card.dataset.slotLabel=slot;
@@ -422,7 +422,7 @@ export class BaseUI {
         const stats=document.createElement('dl');stats.className='weapon-stat-grid';
         const stat=(label,value)=>{const item=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;item.append(dt,dd);stats.append(item);};
         stat('伤害',w.damagePerShot||0);stat('DP',w.nativePayload?.DpDamage||0);
-        stat('装备槽位',tag.textContent);stat('COST 增加量','+'+(w.costIncrement||0));
+        stat('携带减速',(w.movementPenaltyPercent||0)+'%');stat('装备槽位',tag.textContent);stat('COST 增加量','+'+(w.costIncrement||0));
         if(w.type==='melee')stat('格斗段数',(w.combos?.length||1)+' 段');
         if(w.tuning){stat('射击间隔',w.tuning.interval+' 秒');stat('射程',w.tuning.range??'—');stat('弹速',w.tuning.speed??0);}
         if(w.energyMode==='heat'){stat('单发过热',w.heat.perShot+'%');stat('过热恢复',w.heat.recovery+'% / 秒');if(w.heat.fullCharge)stat('满蓄力过热',w.heat.fullCharge+'%');}
@@ -436,8 +436,8 @@ export class BaseUI {
         if(w.lockSeconds)stat('锁定时间',w.lockSeconds+' 秒');
         stat('部位破坏', (w.partBreakModifier??1)+'×');effect.append(stats);
         const replacements=document.createElement('section');replacements.className='weapon-replacement-panel';const heading=document.createElement('h3');heading.textContent='可替换武器';const list=document.createElement('div');list.className='weapon-replacement-list';replacements.append(heading,list);host.append(effect,replacements);
-        const raw=unitData(this.data,u.id),spec=loadoutSpec(raw,this.profile.kit),index=slot.startsWith('MAIN ')?Number(slot.slice(5))-1:-1;
-        const options=index>=0&&spec?replacementKeys(raw,spec.defaults.main[index],index):[];
+        const raw=unitData(this.data,u.id),spec=loadoutSpec(raw,this.profile.kit),index=slot.startsWith('MAIN ')&&spec?(spec.defaults.mainOrders||spec.defaults.main.map((_,i)=>i+1)).indexOf(Number(slot.slice(5))):-1;
+        const options=index>=0&&spec?replacementKeys(raw,spec.defaults.main[index],index,spec.defaults.mainOrders?.[index]):[];
         for(const key of options){const entry=raw.loadoutLibrary[key],button=document.createElement('button');button.className='replacement-weapon';button.dataset.weaponKey=key;const img=new Image();if(entry.weapon.icon)img.src=assetUrl(entry.weapon.icon);img.alt='';const body=document.createElement('span'),name=document.createElement('strong'),cost=document.createElement('small'),state=document.createElement('b');name.textContent=entry.weapon.name;cost.textContent=`COST +${entry.weapon.costIncrement||0}`;state.textContent=spec.keys[index]===key?'装备中':'选择';body.append(name,cost);button.append(img,body,state);button.disabled=spec.keys[index]===key||spec.keys.includes(key);button.onclick=()=>{const token=replaceMainWeapon(raw,this.profile.kit,index,key);this.setUnitKit(u.id,token,this.customizeSlot);this.customize();this.storage();};list.append(button);}
         if(options.length<=1){const note=document.createElement('p');note.textContent=index<0?'固定武装，不可替换':'此槽位暂无其他兼容武器';list.append(note);}
         document.querySelectorAll('#armamentList .armament-card').forEach(c=>c.classList.toggle('selected',c===card));

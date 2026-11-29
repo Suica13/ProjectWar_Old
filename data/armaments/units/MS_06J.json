@@ -129,7 +129,7 @@
       }
     },
     "shield": {
-      "hp": 10000,
+      "hp": 0,
       "defenses": {
         "shell": {
           "percent": 1,
@@ -149,8 +149,8 @@
         }
       }
     },
-    "boostCapacity": 115,
-    "combatRole": "general"
+    "boostCapacity": 110,
+    "combatRole": "support"
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06J/MS_06J.ini",
@@ -168,10 +168,10 @@
     ]
   },
   "mobility": {
-    "moveSpeed": 0.55,
-    "boostSpeed": 1.1,
-    "moveRotateSpeed": 85.94366926962348,
-    "boostRotateSpeed": 85.94366926962348,
+    "moveSpeed": 0.5625,
+    "boostSpeed": 1.1041666666666667,
+    "moveRotateSpeed": 85,
+    "boostRotateSpeed": 85,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -198,5 +198,224 @@
     "baseTurnSpeed": 1.5,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": false,
+  "kitEquipment": {
+    "machine_gun": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_Burst3_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_06J_LegMS",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 2
+      }
+    ],
+    "__preset_player": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_Burst3_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_06J_LegMS",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 2
+      }
+    ],
+    "__preset_ai_0": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_Burst3_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_06J_LegMS",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 2
+      }
+    ],
+    "__preset_ai_1": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_270mmBazooka",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_06J_LegMS",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 2
+      }
+    ],
+    "__preset_ai_2": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MagellaCannon",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_06J_LegMS",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "1": [
+      "ZN_120mmMG_Common_Shoot_A",
+      "ZN_120mmMG_Burst3_Common_Shoot_A",
+      "ZN_270mmBazooka",
+      "ZN_MagellaCannon"
+    ]
+  },
+  "acquisitionPreset": [
+    {
+      "key": "ZN_HeatHawk_A",
+      "role": "primary",
+      "order": 1
+    },
+    {
+      "key": "ZN_120mmMG_Burst3_Common_Shoot_A",
+      "role": "primary",
+      "order": 2
+    },
+    {
+      "key": "ZN_MS_06J_LegMS",
+      "role": "secondary",
+      "order": 1
+    },
+    {
+      "key": "Common_Push_A",
+      "role": "secondary",
+      "order": 2
+    }
+  ],
+  "aiPresets": [
+    {
+      "name": "120mm机枪套件",
+      "rows": [
+        {
+          "key": "ZN_HeatHawk_A",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "ZN_120mmMG_Burst3_Common_Shoot_A",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "ZN_MS_06J_LegMS",
+          "role": "secondary",
+          "order": 1
+        },
+        {
+          "key": "Common_Push_A",
+          "role": "secondary",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "name": "270mm火箭筒套件",
+      "rows": [
+        {
+          "key": "ZN_HeatHawk_A",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "ZN_270mmBazooka",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "ZN_MS_06J_LegMS",
+          "role": "secondary",
+          "order": 1
+        },
+        {
+          "key": "Common_Push_A",
+          "role": "secondary",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "name": "马哲拉顶炮套件",
+      "rows": [
+        {
+          "key": "ZN_HeatHawk_A",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "ZN_MagellaCannon",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "ZN_MS_06J_LegMS",
+          "role": "secondary",
+          "order": 1
+        },
+        {
+          "key": "Common_Push_A",
+          "role": "secondary",
+          "order": 2
+        }
+      ]
+    }
+  ]
 }

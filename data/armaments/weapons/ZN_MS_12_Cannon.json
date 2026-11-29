@@ -195,7 +195,8 @@
     "presentationFamily": "cannon",
     "balanceTemplate": "EF_180mmCannon",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0
+    "costIncrement": 0,
+    "movementPenaltyPercent": 0
   },
   "presentation": {
     "layers": [],

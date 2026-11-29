@@ -2,9 +2,9 @@
 import {mainSlots} from './catalog.js';
 import {MinHeap,SpatialGrid} from './spatial-grid.js';
 import { circleHitsMap, mapRayHit, mapRayContact, nearestBuildingPoint, mapMovementRayHit } from "./battle-map.js";
-export const AI_UNITS = ["RGM_79", "MS_06F", "RGM_79_G", "MS_09"];
+export function aiUnitCandidates(data){return [data,...Object.values(data.roster||{})].filter(m=>!m.unit.wip).map(m=>m.unit.id);}
 export function randomBot(data, serial, team = 1, random = Math.random) {
-  const candidates=AI_UNITS.filter(id=>id===data.unit.id||data.roster?.[id]);if(!candidates.length)candidates.push(data.unit.id);
+  const candidates=aiUnitCandidates(data);if(!candidates.length)throw Error('No non-WIP units available for AI');
   const unit=candidates[Math.min(candidates.length-1,Math.floor(random()*candidates.length))];
   const model = unit === data.unit.id ? data : data.roster[unit];
   const kits = model.unit.aiWeaponKits?.length?model.unit.aiWeaponKits.map(id=>({id})):model.unit.weaponKits,

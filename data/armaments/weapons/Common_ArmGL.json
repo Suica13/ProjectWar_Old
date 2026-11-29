@@ -238,7 +238,8 @@
       "count": 2,
       "interval": 0.2,
       "cooldown": 0.13
-    }
+    },
+    "movementPenaltyPercent": 0
   },
   "presentation": {
     "layers": [],

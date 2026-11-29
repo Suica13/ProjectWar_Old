@@ -7,7 +7,8 @@
     "EF_GroundTypeBeamRifle",
     "EF_180mmCannon",
     "EF_GroundTypeMissileLauncher",
-    "EF_100mmMG_Burst3"
+    "EF_100mmMG_Burst3",
+    "Reserved_primary_2"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_A",
@@ -16,7 +17,8 @@
     "4": "EF_GroundTypeBeamRifle",
     "5": "EF_180mmCannon",
     "6": "EF_GroundTypeMissileLauncher",
-    "7": "EF_100mmMG_Burst3"
+    "7": "EF_100mmMG_Burst3",
+    "8": "Reserved_primary_2"
   },
   "fixedSlots": {
     "2": "none"
@@ -106,9 +108,9 @@
   "attributes": {
     "name": "陆战型吉姆[武器货柜]",
     "stats": {
-      "hp": 25000,
-      "en": 500,
-      "cost": 250,
+      "hp": 22500,
+      "en": 750,
+      "cost": 375,
       "adaptability": {
         "ground": 100,
         "space": 50,
@@ -142,7 +144,7 @@
       }
     },
     "shield": {
-      "hp": 10000,
+      "hp": 7500,
       "defenses": {
         "shell": {
           "percent": 10,
@@ -162,8 +164,8 @@
         }
       }
     },
-    "boostCapacity": 115,
-    "combatRole": "general"
+    "boostCapacity": 110,
+    "combatRole": "support"
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79_G/RGM_79_G_WithBackpack.ini",
@@ -171,10 +173,10 @@
   },
   "kitSecondarySlots": {},
   "mobility": {
-    "moveSpeed": 0.6,
-    "boostSpeed": 1.2,
-    "moveRotateSpeed": 85.94366926962348,
-    "boostRotateSpeed": 85.94366926962348,
+    "moveSpeed": 0.6041666666666666,
+    "boostSpeed": 1.1458333333333333,
+    "moveRotateSpeed": 75,
+    "boostRotateSpeed": 75,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -201,5 +203,229 @@
     "baseTurnSpeed": 1.5,
     "shieldSpeed": 0.98
   },
-  "wip": true
+  "wip": false,
+  "kitEquipment": {
+    "kit_1": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_100mmMG_Burst3",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "EF_GroundTypeMissileLauncher",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_player": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_100mmMG",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "EF_GroundTypeBazooka",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_ai_0": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_100mmMG",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "EF_GroundTypeBazooka",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_ai_1": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_GroundTypeBeamRifle",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "EF_GroundTypeMissileLauncher",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_ai_2": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_100mmMG_Burst3",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "EF_180mmCannon",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "1": [
+      "EF_100mmMG",
+      "Reserved_primary_2",
+      "EF_100mmMG_Burst3",
+      "EF_GroundTypeBeamRifle"
+    ],
+    "2": [
+      "EF_GroundTypeBazooka",
+      "EF_GroundTypeMissileLauncher",
+      "EF_180mmCannon"
+    ]
+  },
+  "acquisitionPreset": [
+    {
+      "key": "EF_BeamSaber_A",
+      "role": "primary",
+      "order": 1
+    },
+    {
+      "key": "EF_100mmMG",
+      "role": "primary",
+      "order": 2
+    },
+    {
+      "key": "EF_GroundTypeBazooka",
+      "role": "primary",
+      "order": 3
+    },
+    {
+      "key": "Common_Push_A",
+      "role": "secondary",
+      "order": 1
+    }
+  ],
+  "aiPresets": [
+    {
+      "name": "AI 武器组 1",
+      "rows": [
+        {
+          "key": "EF_BeamSaber_A",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "EF_100mmMG",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "EF_GroundTypeBazooka",
+          "role": "primary",
+          "order": 3
+        },
+        {
+          "key": "Common_Push_A",
+          "role": "secondary",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "AI 武器组 2",
+      "rows": [
+        {
+          "key": "EF_BeamSaber_A",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "EF_GroundTypeBeamRifle",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "EF_GroundTypeMissileLauncher",
+          "role": "primary",
+          "order": 3
+        },
+        {
+          "key": "Common_Push_A",
+          "role": "secondary",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "AI 武器组 3",
+      "rows": [
+        {
+          "key": "EF_BeamSaber_A",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "EF_100mmMG_Burst3",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "EF_180mmCannon",
+          "role": "primary",
+          "order": 3
+        },
+        {
+          "key": "Common_Push_A",
+          "role": "secondary",
+          "order": 1
+        }
+      ]
+    }
+  ]
 }

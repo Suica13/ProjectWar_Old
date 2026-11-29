@@ -1,8 +1,9 @@
+import {mountUnitInfoEditor} from './unit-info-editor.js';
 import {openWeaponPicker} from './editor-weapon-picker.js';
 import {openPresetEditor} from './preset-editor.js';
 import {loadoutSpec} from './weapon-loadout.js';
 import {unitData} from './catalog.js';
-import {renderWeaponParameters} from './weapon-parameters.js';
+import {renderWeaponParameters,renderCarryPenalty} from './weapon-parameters.js';
 
 import {compileArmaments} from './armament-compiler.js';
 import {equipmentFor,weaponUsers} from './editor-model.js';
@@ -86,13 +87,7 @@ export function mountUnitEditor(base){
  if(!editing)return;
  const cancel=el('button','\u53d6\u6d88');cancel.id='unitEditorCancel';cancel.onclick=()=>{editing=false;draft=null;base.customize();};banner.append(cancel);
  const c=draft.units[base.profile.unit],kit=loadoutSpec(unitData(base.data,base.profile.unit),base.profile.kit)?.legacy||c.kits[0].id;c.kitEquipment??={};c.kitEquipment[kit]??=equipmentFor(draft,base.profile.unit,kit);const rows=c.kitEquipment[kit];
- const info=document.querySelector('.unit-info-body');info.replaceChildren();info.classList.add('editor-fields');document.querySelector('.unit-info-tabs').hidden=true;
- const flag=el('label','WIP'),check=el('input');check.id='unitWip';check.type='checkbox';check.checked=!!c.wip;check.onchange=()=>c.wip=check.checked;flag.append(check);info.append(flag);
- const labels={stats:'\u57fa\u7840\u6570\u636e',attackBonuses:'\u4f24\u5bb3\u52a0\u6210',defenses:'\u6297\u6027',shield:'\u76fe\u724c'};
- const general=el('details');general.append(el('summary','\u5355\u4f4d\u6807\u8bc6\u4e0e\u63a8\u8fdb'));const basics={};
- for(const key of Object.keys(c.attributes))if(c.attributes[key]===null||typeof c.attributes[key]!=='object')Object.defineProperty(basics,key,{enumerable:true,get:()=>c.attributes[key],set:v=>c.attributes[key]=v});
- editFields(basics,general,'attributes.');info.append(general);
- for(const[key,value]of Object.entries(c.attributes))if(value&&typeof value==='object'){const module=el('details');module.className='unit-editor-module';module.append(el('summary',labels[key]||key));editFields(value,module,'attributes.'+key+'.');info.append(module);}
+ mountUnitInfoEditor(c,unitData(base.data,base.profile.unit).unit);
 
  const list=document.getElementById('armamentList');list.replaceChildren();document.querySelectorAll('[data-armament]').forEach(b=>{b.disabled=b.dataset.armament!=='weapons';b.setAttribute('aria-pressed',String(!b.disabled));b.onclick=null;});
  const host=document.getElementById('weaponDetailsBody');host.replaceChildren();host.classList.add('equipment-editing');
@@ -121,9 +116,9 @@ export function mountUnitEditor(base){
  const role=el('select');role.dataset.field='role';for(const[k,n]of [['primary','\u4e3b\u6b66\u5668'],['secondary','\u526f\u6b66\u5668']])role.add(new Option(n,k));role.value=row.role;role.onchange=()=>{row.role=role.value;row.order=Math.max(0,...rows.filter(r=>r!==row&&r.role===row.role).map(r=>r.order))+1;base.customize();};
  const users=el('button','\u4f7f\u7528\u5355\u4f4d');users.onclick=()=>showUsers(row.key);const remove=el('button','\u79fb\u9664');remove.onclick=()=>{rows.splice(rows.indexOf(row),1);base.customize();};controls.append(label,role,users,remove);effect.append(controls);
  if(row.role==='primary'&&entry.mountType==='handheld'){
- const index=rows.filter(r=>r.role==='primary').sort((a,b)=>a.order-b.order).indexOf(row),model=unitData(base.data,base.profile.unit);
+ const index=row.order-1,model=unitData(base.data,base.profile.unit);
  const candidates=Object.entries(draft.weapons).filter(([key,e])=>e.mountType==='handheld'&&e.weapon.tuning&&(!e.weapon.disabled||e.weapon.placeholder)&&!e.weapon.availability?.mergedInto&&!/_Fake$/.test(e.weapon.id)&&(e.weapon.placeholder?e.reservedRole===row.role&&e.reservedOrder===row.order:entry.weapon.placeholder||(e.weapon.type==='melee')===(entry.weapon.type==='melee')));
- let allowed=[...new Set([row.key,...(c.mainWeaponSlots?.[index]??candidates.filter(([key])=>model.loadoutLibrary?.[key]).map(([key])=>key))])];
+ let allowed=[...new Set([row.key,...(c.mainWeaponSlots?.[index]??[])])];
  const persist=()=>{c.mainWeaponSlots??={};c.mainWeaponSlots[index]=[...allowed];for(const key of allowed){if(!c.allowedWeapons.includes(key))c.allowedWeapons.push(key);if(!Object.values(c.handheldSlots).includes(key)&&!Object.values(c.kitMelee).includes(key)){const slot=Math.max(2,...Object.keys({...c.handheldSlots,...c.fixedSlots}).map(Number))+1;c.handheldSlots[slot]=key;}}};
  const renderAllowed=()=>{
  replacementList.replaceChildren();
@@ -147,13 +142,15 @@ export function mountUnitEditor(base){
  };renderAllowed();
  }
 
+ const refreshWeapon=()=>{const w=entry.weapon;title.textContent=w.name;brief.textContent='伤害 '+(w.damagePerShot||0)+' · DP '+(w.nativePayload?.DpDamage||0)+' · COST +'+(w.costIncrement||0);effect.querySelector('h3').textContent=w.name;for(const tile of host.querySelectorAll('.replacement-weapon'))if(tile.dataset.weaponKey===row.key){tile.querySelector('strong').textContent=w.name;tile.querySelector('small').textContent='COST +'+(w.costIncrement||0);}};
  const detail=el('details'),summary=el('summary','\u6b66\u5668\u5c5e\u6027');detail.append(summary);detail.className='editor-fields';entry.libraryNumber??=Object.keys(draft.weapons).indexOf(row.key)+1;
  editFields({get libraryNumber(){return entry.libraryNumber;},set libraryNumber(v){entry.libraryNumber=v;}},detail,'');
- if(entry.weapon.placeholder)detail.append(el('p','预留空武器：不攻击、不增加 COST。可在下方配置以后允许替换的武器；解锁条件尚未启用。'));else if(!renderWeaponParameters(entry,detail))editFields(entry.weapon,detail,'weapon.',(path,value)=>{
+ if(entry.weapon.placeholder)renderCarryPenalty(entry,detail,refreshWeapon);
+ if(entry.weapon.placeholder)detail.append(el('p','预留空武器：不攻击、不增加 COST。可在下方配置以后允许替换的武器；解锁条件尚未启用。'));else if(!renderWeaponParameters(entry,detail,refreshWeapon))editFields(entry.weapon,detail,'weapon.',(path,value)=>{
  const w=entry.weapon,key=path.slice(7);if(key==='damagePerShot'){const total=Object.values(w.damageComponents||{}).reduce((s,v)=>s+v,0);for(const k of Object.keys(w.damageComponents||{}))w.damageComponents[k]=total?w.damageComponents[k]/total*value:0;}
  if(key.startsWith('damageComponents.'))w.damagePerShot=Object.values(w.damageComponents).reduce((s,v)=>s+v,0);
  if(key.startsWith('tuning.')||key.startsWith('heat.')||key.startsWith('projectile.')){w.editorOverrides??={};w.editorOverrides[key]=structuredClone(value);}
- const animation=entry.libraryVariant?.animation||entry.name.match(/_\[([^\]]+)\]/)?.[1];entry.name=animation?w.name.replace(/ Lv\d+$/,'')+'_['+animation+'] Lv'+w.level:w.name;title.textContent=entry.name;
+ const animation=entry.libraryVariant?.animation||entry.name.match(/_\[([^\]]+)\]/)?.[1];entry.name=animation?w.name.replace(/ Lv\d+$/,'')+'_['+animation+'] Lv'+w.level:w.name;title.textContent=entry.name;refreshWeapon();
  });detail.open=true;effect.append(detail);list.append(card);
  if(!replacementList.children.length)replacementList.append(el('p','此武装没有可编辑的替换范围'));
  card.classList.add('edit-weapon-parameters');card.tabIndex=0;card.setAttribute('role','button');card.onclick=()=>activate(card,panel);card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate(card,panel);}};

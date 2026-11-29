@@ -192,9 +192,9 @@
     "min": 2,
     "max": 3,
     "en": 20,
-    "damagePerShot": 900,
+    "damagePerShot": 850,
     "damageComponents": {
-      "shell": 900
+      "shell": 850
     },
     "hitsPerShot": 1,
     "partBreakModifier": 1,
@@ -215,7 +215,8 @@
         "opaque": true
       },
       "alpha": 1,
-      "spreadAngle": 5
+      "spreadAngle": 5,
+      "groundTarget": false
     },
     "hitEffect": "MG_Hit_1",
     "sound": {
@@ -262,11 +263,12 @@
     "tuning": {
       "magazine": 25,
       "reload": 2.5,
-      "interval": 0.13,
+      "interval": 0.1,
       "windup": 0,
       "speed": 1800,
       "range": 1500,
-      "switchTime": 0.5
+      "switchTime": 0.5,
+      "lifetime": 1
     },
     "energyMode": "magazine",
     "energyCost": 0,
@@ -276,7 +278,64 @@
     "presentationFamily": "machine_gun",
     "balanceTemplate": "EF_100mmMG",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0
+    "costIncrement": 25,
+    "movementPenaltyPercent": 5,
+    "parameters": {
+      "kind": "mg_auto",
+      "interval": 0.1,
+      "burstInterval": 0.1,
+      "count": 1,
+      "damage": 850,
+      "speed": 1800,
+      "lifetime": 1,
+      "spread": 5,
+      "magazine": 25,
+      "reload": 2.5,
+      "switchTime": 0.5,
+      "reloadEN": 60,
+      "shotEN": 0,
+      "hold": 2,
+      "explosionRadius": 0,
+      "explosionDamage": 900,
+      "lock": 3,
+      "turn": 160.42818263663048,
+      "tracking": 1.0416666666666667,
+      "vulnerable": [
+        "melee",
+        "vulcan"
+      ],
+      "pellets": 8,
+      "pelletSpread": 24,
+      "charge": 2,
+      "damage2": 1350,
+      "speed2": 2250,
+      "lifetime2": 1.0416666666666667,
+      "spread2": 5,
+      "heat": 30,
+      "heat2": 90,
+      "recovery": 7.5,
+      "overheatedRecovery": 10,
+      "scope": 45.7142857143,
+      "artilleryRange": 3200,
+      "fallTime": 3,
+      "fuse": 64
+    },
+    "shotHold": 2,
+    "explicitLifetime": true,
+    "pellets": 1,
+    "burst": {
+      "count": 1,
+      "interval": 0,
+      "cooldown": 0.1
+    },
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "shell": 850
+        },
+        "dp": 75
+      }
+    }
   },
   "presentation": {
     "layers": [
@@ -803,5 +862,6 @@
       "shell": 375
     }
   },
-  "compatibleUnits": []
+  "compatibleUnits": [],
+  "libraryNumber": 240
 }

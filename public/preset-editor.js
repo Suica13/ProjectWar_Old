@@ -1,7 +1,6 @@
 
 import {equipmentFor,validateEquipment,migrateEquipment} from './editor-model.js';
 import {unitData} from './catalog.js';
-import {replacementKeys} from './weapon-loadout.js';
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
 export function openPresetEditor(base,armory,apply){
  const unit=armory.units[base.profile.unit],legacy=unit.kits.filter(k=>!k.id.startsWith('__preset_')),model=unitData(base.data,base.profile.unit);
@@ -14,10 +13,10 @@ export function openPresetEditor(base,armory,apply){
  const group=(name,rows,index)=>{
  const panel=el('section',null,'default-equipment-card'),head=el('div',null,'preset-heading');
  if(index<0)head.append(el('h3',name));else{const input=el('input');input.value=name;input.setAttribute('aria-label','AI 预设名称');input.oninput=()=>ai[index].name=input.value;const remove=el('button','删除组');remove.onclick=()=>{ai.splice(index,1);render();};head.append(input,remove);}panel.append(head);
- let mainIndex=0;
+
  for(const row of rows){const label=el('label',row.role==='primary'?'主武器 '+row.order:row.role==='secondary'?'副武器 '+row.order:'行动');
  if(row.role==='primary'){const select=el('select');select.dataset.preset=index<0?'player':'ai-'+index;select.dataset.order=row.order;
- const keys=replacementKeys(model,row.key,mainIndex++);for(const key of [...new Set([row.key,...keys])]){const w=armory.weapons[key]?.weapon;if(!w)continue;const option=new Option(w.name+' · COST +'+(w.costIncrement||0),key);option.disabled=rows.some(r=>r!==row&&r.key===key);select.add(option);}select.value=row.key;select.onchange=()=>{row.key=select.value;render();};label.append(select);
+ const keys=[row.key,...(unit.mainWeaponSlots?.[row.order-1]||[])];for(const key of [...new Set([row.key,...keys])]){const w=armory.weapons[key]?.weapon;if(!w)continue;const option=new Option(w.name+' · COST +'+(w.costIncrement||0),key);option.disabled=rows.some(r=>r!==row&&r.key===key);select.add(option);}select.value=row.key;select.onchange=()=>{row.key=select.value;render();};label.append(select);
  }else label.append(el('span',armory.weapons[row.key]?.weapon.name||row.key));panel.append(label);
  }
  return panel;

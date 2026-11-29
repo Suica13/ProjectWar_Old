@@ -23,7 +23,8 @@
     },
     "template": "disabled",
     "costIncrement": 0,
-    "placeholder": true
+    "placeholder": true,
+    "movementPenaltyPercent": 0
   },
   "presentation": {
     "layers": [],
@@ -31,5 +32,6 @@
     "textures": {}
   },
   "reservedRole": "primary",
-  "reservedOrder": 2
+  "reservedOrder": 2,
+  "libraryNumber": 233
 }

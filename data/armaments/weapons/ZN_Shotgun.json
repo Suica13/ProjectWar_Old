@@ -66,7 +66,8 @@
         "opaque": true
       },
       "alpha": 1,
-      "spreadAngle": 5
+      "spreadAngle": 5,
+      "groundTarget": false
     },
     "hitEffect": "MG_Hit_1_S",
     "sound": {
@@ -194,7 +195,8 @@
       "speed": 1200,
       "range": 1500,
       "switchTime": 0.1,
-      "projectileSpeedMultiplier": 8
+      "projectileSpeedMultiplier": 8,
+      "lifetime": 1.5
     },
     "energyMode": "magazine",
     "pellets": 8,
@@ -210,7 +212,55 @@
     "template": "shell_shotgun",
     "fireMode": "semi",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0
+    "costIncrement": 25,
+    "movementPenaltyPercent": 5,
+    "parameters": {
+      "kind": "shotgun",
+      "interval": 1,
+      "burstInterval": 0.1,
+      "count": 1,
+      "damage": 1200,
+      "speed": 1200,
+      "lifetime": 1.5,
+      "spread": 5,
+      "magazine": 5,
+      "reload": 2,
+      "switchTime": 0.1,
+      "reloadEN": 30,
+      "shotEN": 0,
+      "hold": 2,
+      "explosionRadius": 0,
+      "explosionDamage": 1200,
+      "lock": 3,
+      "turn": 160.42818263663048,
+      "tracking": 1.5625,
+      "vulnerable": [
+        "melee",
+        "vulcan"
+      ],
+      "pellets": 8,
+      "pelletSpread": 18,
+      "charge": 2,
+      "damage2": 1800,
+      "speed2": 1500,
+      "lifetime2": 1.5625,
+      "spread2": 5,
+      "heat": 30,
+      "heat2": 90,
+      "recovery": 7.5,
+      "overheatedRecovery": 10,
+      "scope": 45.7142857143,
+      "artilleryRange": 3200,
+      "fallTime": 3,
+      "fuse": 64
+    },
+    "shotHold": 2,
+    "explicitLifetime": true,
+    "burst": {
+      "count": 1,
+      "interval": 0,
+      "cooldown": 1
+    }
   },
   "presentation": {
     "layers": [
@@ -1460,5 +1510,6 @@
       "shellAP": 600
     }
   },
-  "compatibleUnits": []
+  "compatibleUnits": [],
+  "libraryNumber": 358
 }

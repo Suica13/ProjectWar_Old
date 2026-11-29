@@ -198,7 +198,8 @@
       [
         "Cqb_Fire_1_White_R"
       ]
-    ]
+    ],
+    "movementPenaltyPercent": 0
   },
   "presentation": {
     "layers": [],

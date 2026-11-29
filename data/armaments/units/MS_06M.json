@@ -135,5 +135,29 @@
     "baseTurnSpeed": 1.45,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": true,
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MS_06M_MSL",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_06M_SMS",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 2
+      }
+    ]
+  }
 }

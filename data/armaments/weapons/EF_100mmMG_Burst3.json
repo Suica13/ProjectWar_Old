@@ -177,9 +177,9 @@
     "min": 2,
     "max": 3,
     "en": 20,
-    "damagePerShot": 1250,
+    "damagePerShot": 1500,
     "damageComponents": {
-      "shell": 1250
+      "shell": 1500
     },
     "hitsPerShot": 1,
     "partBreakModifier": 1,
@@ -219,7 +219,7 @@
     ],
     "nativePayload": {
       "ShellDamage": 900,
-      "DpDamage": 100,
+      "DpDamage": 125,
       "PartBreakModifier": 1,
       "CockpitBreakModifier": 1,
       "PilotDamageModifier": 1,
@@ -264,13 +264,13 @@
     "balanceTemplate": "EF_100mmMG",
     "balanceStatus": "template",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0,
+    "costIncrement": 25,
     "parameters": {
       "kind": "mg_burst",
       "interval": 0.5,
       "burstInterval": 0.125,
       "count": 3,
-      "damage": 1250,
+      "damage": 1500,
       "speed": 1800,
       "lifetime": 1,
       "spread": 3,
@@ -349,11 +349,12 @@
     "damageProfile": {
       "direct": {
         "components": {
-          "shell": 1250
+          "shell": 1500
         },
-        "dp": 100
+        "dp": 125
       }
-    }
+    },
+    "movementPenaltyPercent": 5
   },
   "presentation": {
     "layers": [

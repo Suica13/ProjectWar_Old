@@ -355,7 +355,8 @@
     "balanceStatus": "template",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
-    "nativeMissileCycle": true
+    "nativeMissileCycle": true,
+    "movementPenaltyPercent": 0
   },
   "presentation": {
     "layers": [],

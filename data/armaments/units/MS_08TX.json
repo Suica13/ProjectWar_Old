@@ -5,14 +5,20 @@
     "ZN_Shotgun",
     "ZN_MMP80MG_Common_Shoot_A",
     "ZN_360mmBazooka_Common_Shoot_A",
-    "ZN_MMP80MG_Burst3_Common_Shoot_A"
+    "ZN_MMP80MG_Burst3_Common_Shoot_A",
+    "ZN_MMP80MG_Burst3",
+    "Common_Grenade_A",
+    "Reserved_primary_3"
   ],
   "handheldSlots": {
     "0": "ZN_HeatSword_AF",
     "1": "ZN_Shotgun",
     "3": "ZN_MMP80MG_Common_Shoot_A",
     "4": "ZN_360mmBazooka_Common_Shoot_A",
-    "6": "ZN_MMP80MG_Burst3_Common_Shoot_A"
+    "6": "ZN_MMP80MG_Burst3_Common_Shoot_A",
+    "7": "ZN_MMP80MG_Burst3",
+    "8": "Common_Grenade_A",
+    "9": "Reserved_primary_3"
   },
   "fixedSlots": {
     "2": "none",
@@ -76,8 +82,8 @@
     "name": "伊芙利特",
     "stats": {
       "hp": 28500,
-      "en": 500,
-      "cost": 250,
+      "en": 550,
+      "cost": 400,
       "adaptability": {
         "ground": 100,
         "space": 50,
@@ -111,7 +117,7 @@
       }
     },
     "shield": {
-      "hp": 10000,
+      "hp": 0,
       "defenses": {
         "shell": {
           "percent": 1,
@@ -131,8 +137,8 @@
         }
       }
     },
-    "boostCapacity": 115,
-    "combatRole": "general"
+    "boostCapacity": 130,
+    "combatRole": "raid"
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_08TX/MS_08TX.ini",
@@ -150,10 +156,10 @@
     ]
   },
   "mobility": {
-    "moveSpeed": 0.65,
-    "boostSpeed": 1.45,
-    "moveRotateSpeed": 100.26761414789407,
-    "boostRotateSpeed": 100.26761414789407,
+    "moveSpeed": 0.6666666666666666,
+    "boostSpeed": 1.4583333333333333,
+    "moveRotateSpeed": 100,
+    "boostRotateSpeed": 100,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -180,5 +186,46 @@
     "baseTurnSpeed": 1.75,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": false,
+  "kitEquipment": {
+    "kit_0": [
+      {
+        "key": "ZN_HeatSword_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MMP80MG_Burst3_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Grenade_A",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_DoubleVulcan_MS",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "1": [
+      "ZN_MMP80MG_Common_Shoot_A",
+      "ZN_MMP80MG_Burst3_Common_Shoot_A",
+      "ZN_Shotgun",
+      "ZN_360mmBazooka_Common_Shoot_A"
+    ],
+    "2": [
+      "Common_Grenade_A",
+      "Reserved_primary_3"
+    ]
+  }
 }

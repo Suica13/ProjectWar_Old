@@ -216,7 +216,8 @@
     "infiniteAmmo": true,
     "icon": "ui/weapon-icons/Cqb_1.png",
     "template": "action_tackle",
-    "costIncrement": 0
+    "costIncrement": 0,
+    "movementPenaltyPercent": 0
   },
   "presentation": {
     "layers": [],

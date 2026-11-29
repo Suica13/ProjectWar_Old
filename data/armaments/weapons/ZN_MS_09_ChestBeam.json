@@ -200,7 +200,8 @@
     "switchAnimation": false,
     "template": "beam_shotgun",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0
+    "costIncrement": 0,
+    "movementPenaltyPercent": 0
   },
   "presentation": {
     "layers": [],
@@ -212,5 +213,6 @@
     "damageComponents": {
       "beam": 400
     }
-  }
+  },
+  "libraryNumber": 343
 }

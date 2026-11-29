@@ -107,9 +107,9 @@
     "min": 2,
     "max": 4,
     "en": 55,
-    "damagePerShot": 7500,
+    "damagePerShot": 9000,
     "damageComponents": {
-      "shell": 7500
+      "shell": 9000
     },
     "hitsPerShot": 1,
     "partBreakModifier": 1.25,
@@ -128,7 +128,8 @@
         "width": 15.2,
         "glow": 0
       },
-      "spreadAngle": 5
+      "spreadAngle": 5,
+      "groundTarget": false
     },
     "hitEffect": "Explosion_Hit_1",
     "sound": {
@@ -146,7 +147,7 @@
     ],
     "nativePayload": {
       "ShellDamage": 7500,
-      "DpDamage": 437.5,
+      "DpDamage": 475,
       "PartBreakModifier": 1.25,
       "CockpitBreakModifier": 0.75,
       "PilotDamageModifier": 1,
@@ -162,10 +163,10 @@
       "HeightHitRange": 20,
       "ProjectileSpeed": 55,
       "ProjectileSpread": 1,
-      "ProjectileExplosionRange": 30,
+      "ProjectileExplosionRange": 59.61538461538461,
       "ProjectileLife": 35,
-      "ProjectileBlastRange": 60,
-      "ProjectileBlastDamageModifier": 0.2,
+      "ProjectileBlastRange": 59.61538461538461,
+      "ProjectileBlastDamageModifier": 1,
       "ProjectileBlastDpModifier": 1
     },
     "antiSize": {
@@ -181,9 +182,10 @@
       "reload": 3.5,
       "interval": 1,
       "windup": 0.35,
-      "speed": 1320,
+      "speed": 1350,
       "range": 1500,
-      "switchTime": 0.5
+      "switchTime": 0.5,
+      "lifetime": 1.5
     },
     "energyMode": "magazine",
     "energyCost": 0,
@@ -193,7 +195,75 @@
     "presentationFamily": "bazooka",
     "balanceTemplate": "EF_GroundTypeBazooka",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0
+    "costIncrement": 50,
+    "movementPenaltyPercent": 10,
+    "parameters": {
+      "kind": "bazooka",
+      "interval": 1,
+      "burstInterval": 0.1,
+      "count": 1,
+      "damage": 9000,
+      "speed": 1350,
+      "lifetime": 1.5,
+      "spread": 5,
+      "magazine": 5,
+      "reload": 3.5,
+      "switchTime": 0.5,
+      "reloadEN": 165,
+      "shotEN": 0,
+      "hold": 2,
+      "explosionRadius": 155,
+      "explosionDamage": 9000,
+      "lock": 3,
+      "turn": 160.42818263663048,
+      "tracking": 1.4204545454545456,
+      "vulnerable": [
+        "melee",
+        "vulcan"
+      ],
+      "pellets": 8,
+      "pelletSpread": 24,
+      "charge": 2,
+      "damage2": 11250,
+      "speed2": 1650,
+      "lifetime2": 1.4204545454545456,
+      "spread2": 5,
+      "heat": 30,
+      "heat2": 90,
+      "recovery": 7.5,
+      "overheatedRecovery": 10,
+      "scope": 45.7142857143,
+      "artilleryRange": 3200,
+      "fallTime": 3,
+      "fuse": 64
+    },
+    "shotHold": 2,
+    "explicitLifetime": true,
+    "pellets": 1,
+    "burst": {
+      "count": 1,
+      "interval": 0,
+      "cooldown": 1
+    },
+    "explosionDamage": 9000,
+    "damageProfile": {
+      "area": {
+        "components": {
+          "shell": 9000
+        },
+        "dp": 475
+      },
+      "direct": {
+        "components": {
+          "shell": 9000
+        },
+        "dp": 475
+      }
+    },
+    "explosionDamageComponents": {
+      "shell": 9000
+    },
+    "explosionDp": 475
   },
   "presentation": {
     "layers": [
@@ -701,5 +771,6 @@
       "shell": 9000
     }
   },
-  "compatibleUnits": []
+  "compatibleUnits": [],
+  "libraryNumber": 267
 }

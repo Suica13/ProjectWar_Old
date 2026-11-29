@@ -191,7 +191,8 @@
         "Cqb_Fire_1_Pink_L"
       ]
     ],
-    "costIncrement": 50
+    "costIncrement": 75,
+    "movementPenaltyPercent": 5
   },
   "presentation": {
     "layers": [

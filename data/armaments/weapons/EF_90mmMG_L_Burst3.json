@@ -328,7 +328,8 @@
         }
       ]
     },
-    "burstRecovery": 0.5
+    "burstRecovery": 0.5,
+    "movementPenaltyPercent": 0
   },
   "presentation": {
     "layers": [

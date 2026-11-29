@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { World } from "../public/simulation.js";
 import { circleHitsMap, mapRayHit } from "../public/battle-map.js";
-import { randomBot, AI_UNITS, botInput } from "../public/ai.js";
+import { randomBot, aiUnitCandidates, botInput } from "../public/ai.js";
 import { serverEndpoint } from "../public/assets.js";
 const data = JSON.parse(
   fs.readFileSync(new URL("../public/assets/rgm79.json", import.meta.url)),
@@ -95,9 +95,9 @@ test("projectile and melee damage destroy buildings, remove collision, replicate
   assert.equal(w.snapshot().buildings[0].hp, 0);
   assert.ok(w.events.some((e) => e.type === "buildingDestroyed"));
 });
-test("AI roster excludes Gundams and Gelgoog and live AI approaches, fires and reloads", () => {
+test("AI roster excludes WIP and live AI approaches, fires and reloads", () => {
   for (let i = 0; i < 100; i++)
-    assert.ok(AI_UNITS.includes(randomBot(data, i).loadout.unit));
+    assert.ok(aiUnitCandidates(data).includes(randomBot(data, i).loadout.unit));
   const w = new World(data, false),
     a = w.add("bot", true, 1000, 1600, "MS_06F"),
     target = w.add("target", false, 2100, 1600);

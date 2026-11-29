@@ -5,14 +5,22 @@
     "ZN_120mmMG_Common_Shoot_A",
     "ZN_360mmBazooka_Common_Shoot_A",
     "ZN_4XMSL",
-    "ZN_120mmMG_Burst3_Common_Shoot_A"
+    "ZN_120mmMG_Burst3_Common_Shoot_A",
+    "ZN_HeatHawk_AF",
+    "Common_Grenade_A",
+    "Reserved_primary_3",
+    "ZN_270mmBazooka"
   ],
   "handheldSlots": {
     "0": "ZN_HeatHawk_A",
     "1": "ZN_120mmMG_Common_Shoot_A",
     "3": "ZN_360mmBazooka_Common_Shoot_A",
     "4": "ZN_4XMSL",
-    "5": "ZN_120mmMG_Burst3_Common_Shoot_A"
+    "5": "ZN_120mmMG_Burst3_Common_Shoot_A",
+    "6": "ZN_HeatHawk_AF",
+    "7": "Common_Grenade_A",
+    "8": "Reserved_primary_3",
+    "9": "ZN_270mmBazooka"
   },
   "fixedSlots": {
     "2": "none"
@@ -72,8 +80,8 @@
     "name": "扎古II陆战高机动型",
     "stats": {
       "hp": 18500,
-      "en": 500,
-      "cost": 250,
+      "en": 550,
+      "cost": 350,
       "adaptability": {
         "ground": 100,
         "space": 50,
@@ -84,14 +92,14 @@
     },
     "attackBonuses": {
       "shooting": 25,
-      "melee": 0,
+      "melee": 5,
       "shell": 0,
       "beam": 0
     },
     "defenses": {
       "shell": {
         "percent": 10,
-        "flat": 60
+        "flat": 75
       },
       "beam": {
         "percent": 5,
@@ -107,7 +115,7 @@
       }
     },
     "shield": {
-      "hp": 10000,
+      "hp": 0,
       "defenses": {
         "shell": {
           "percent": 1,
@@ -127,7 +135,7 @@
         }
       }
     },
-    "boostCapacity": 115,
+    "boostCapacity": 120,
     "combatRole": "general"
   },
   "nativeBalanceSource": {
@@ -136,10 +144,10 @@
   },
   "kitSecondarySlots": {},
   "mobility": {
-    "moveSpeed": 0.65,
-    "boostSpeed": 1.35,
-    "moveRotateSpeed": 85.94366926962348,
-    "boostRotateSpeed": 85.94366926962348,
+    "moveSpeed": 0.6458333333333334,
+    "boostSpeed": 1.3541666666666667,
+    "moveRotateSpeed": 85,
+    "boostRotateSpeed": 85,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -166,5 +174,232 @@
     "baseTurnSpeed": 1.5,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": false,
+  "kitEquipment": {
+    "kit_0": [
+      {
+        "key": "ZN_HeatHawk_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_Burst3_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Grenade_A",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_player": [
+      {
+        "key": "ZN_HeatHawk_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_Burst3_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Grenade_A",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_ai_0": [
+      {
+        "key": "ZN_HeatHawk_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_Burst3_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Grenade_A",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_ai_1": [
+      {
+        "key": "ZN_HeatHawk_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_270mmBazooka",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Grenade_A",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_ai_2": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_4XMSL",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Grenade_A",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "ZN_HeatHawk_A",
+      "ZN_HeatHawk_AF"
+    ],
+    "1": [
+      "ZN_4XMSL",
+      "ZN_120mmMG_Common_Shoot_A",
+      "ZN_120mmMG_Burst3_Common_Shoot_A",
+      "ZN_270mmBazooka"
+    ],
+    "2": [
+      "Common_Grenade_A",
+      "Reserved_primary_3"
+    ]
+  },
+  "acquisitionPreset": [
+    {
+      "key": "ZN_HeatHawk_AF",
+      "role": "primary",
+      "order": 1
+    },
+    {
+      "key": "ZN_120mmMG_Burst3_Common_Shoot_A",
+      "role": "primary",
+      "order": 2
+    },
+    {
+      "key": "Common_Grenade_A",
+      "role": "primary",
+      "order": 3
+    },
+    {
+      "key": "Common_Push_A",
+      "role": "secondary",
+      "order": 1
+    }
+  ],
+  "aiPresets": [
+    {
+      "name": "AI 武器组 1",
+      "rows": [
+        {
+          "key": "ZN_HeatHawk_AF",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "ZN_120mmMG_Burst3_Common_Shoot_A",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "Common_Grenade_A",
+          "role": "primary",
+          "order": 3
+        },
+        {
+          "key": "Common_Push_A",
+          "role": "secondary",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "AI 武器组 2",
+      "rows": [
+        {
+          "key": "ZN_HeatHawk_AF",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "ZN_270mmBazooka",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "Common_Grenade_A",
+          "role": "primary",
+          "order": 3
+        },
+        {
+          "key": "Common_Push_A",
+          "role": "secondary",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "AI 武器组 3",
+      "rows": [
+        {
+          "key": "ZN_HeatHawk_A",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "ZN_4XMSL",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "Common_Grenade_A",
+          "role": "primary",
+          "order": 3
+        },
+        {
+          "key": "Common_Push_A",
+          "role": "secondary",
+          "order": 1
+        }
+      ]
+    }
+  ]
 }

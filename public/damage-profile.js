@@ -1,5 +1,5 @@
 
-export const DAMAGE_TYPES={shell:'实弹伤害',beam:'光束伤害',melee:'格斗伤害',meleeShell:'格斗实弹伤害',meleeBeam:'格斗光束伤害',explosion:'爆炸伤害'};
+export const DAMAGE_TYPES={shell:'实弹伤害',beam:'光束伤害',melee:'格斗伤害',meleeShell:'格斗实弹伤害',meleeBeam:'格斗光束伤害',explosion:'爆炸伤害',shellAP:'实弹穿甲伤害',beamAP:'光束穿甲伤害',meleeAP:'格斗穿甲伤害'};
 const total=parts=>Object.values(parts||{}).reduce((a,b)=>a+b,0);
 export function damageGroup(w,kind='direct'){
  const saved=w.damageProfile?.[kind];if(saved)return structuredClone(saved);

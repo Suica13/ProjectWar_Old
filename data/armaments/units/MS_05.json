@@ -3,12 +3,14 @@
   "allowedWeapons": [
     "ZN_HeatHawk_A",
     "ZN_105mmMG",
-    "ZN_270mmBazookaEarly"
+    "ZN_270mmBazookaEarly",
+    "ZN_HeatHawk_AF"
   ],
   "handheldSlots": {
     "0": "ZN_HeatHawk_A",
     "1": "ZN_105mmMG",
-    "3": "ZN_270mmBazookaEarly"
+    "3": "ZN_270mmBazookaEarly",
+    "4": "ZN_HeatHawk_AF"
   },
   "fixedSlots": {
     "2": "none"
@@ -57,9 +59,9 @@
   "attributes": {
     "name": "旧扎古",
     "stats": {
-      "hp": 10000,
-      "en": 500,
-      "cost": 250,
+      "hp": 12000,
+      "en": 400,
+      "cost": 175,
       "adaptability": {
         "ground": 100,
         "space": 100,
@@ -93,7 +95,7 @@
       }
     },
     "shield": {
-      "hp": 10000,
+      "hp": 0,
       "defenses": {
         "shell": {
           "percent": 1,
@@ -122,7 +124,7 @@
   },
   "kitSecondarySlots": {},
   "mobility": {
-    "moveSpeed": 0.55,
+    "moveSpeed": 0.5625,
     "boostSpeed": 1,
     "moveRotateSpeed": 77.34930234266115,
     "boostRotateSpeed": 77.34930234266115,
@@ -152,5 +154,144 @@
     "baseTurnSpeed": 1.35,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": false,
+  "kitEquipment": {
+    "kit_0": [
+      {
+        "key": "ZN_HeatHawk_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_105mmMG",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_player": [
+      {
+        "key": "ZN_HeatHawk_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_105mmMG",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_ai_0": [
+      {
+        "key": "ZN_HeatHawk_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_105mmMG",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_ai_1": [
+      {
+        "key": "ZN_HeatHawk_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_270mmBazookaEarly",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "ZN_HeatHawk_A",
+      "ZN_HeatHawk_AF"
+    ],
+    "1": [
+      "ZN_105mmMG",
+      "ZN_270mmBazookaEarly"
+    ]
+  },
+  "acquisitionPreset": [
+    {
+      "key": "ZN_HeatHawk_AF",
+      "role": "primary",
+      "order": 1
+    },
+    {
+      "key": "ZN_105mmMG",
+      "role": "primary",
+      "order": 2
+    },
+    {
+      "key": "Common_Push_A",
+      "role": "secondary",
+      "order": 1
+    }
+  ],
+  "aiPresets": [
+    {
+      "name": "105mm机枪套件",
+      "rows": [
+        {
+          "key": "ZN_HeatHawk_AF",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "ZN_105mmMG",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "Common_Push_A",
+          "role": "secondary",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "270mm火箭筒套件",
+      "rows": [
+        {
+          "key": "ZN_HeatHawk_AF",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "ZN_270mmBazookaEarly",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "Common_Push_A",
+          "role": "secondary",
+          "order": 1
+        }
+      ]
+    }
+  ]
 }
