@@ -212,7 +212,22 @@
     "balanceTemplate": "EF_180mmCannon",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "parameters": {
+      "kind": "hand_cannon",
+      "spread": 1,
+      "lifetime": 2.092633928571429,
+      "explosionDamage": 2000
+    },
+    "damageProfile": {
+      "area": {
+        "components": {
+          "shell": 2000
+        },
+        "dp": 625
+      }
+    },
+    "explosionDamage": 2000
   },
   "presentation": {
     "layers": [

@@ -187,7 +187,19 @@
     "balanceStatus": "template",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "damageProfile": {
+      "area": {
+        "components": {
+          "shell": 1875
+        },
+        "dp": 437.5
+      }
+    },
+    "parameters": {
+      "kind": "bazooka",
+      "explosionDamage": 1875
+    }
   },
   "presentation": {
     "layers": [

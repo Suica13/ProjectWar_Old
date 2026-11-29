@@ -12,10 +12,10 @@
     "sourceName": "GBO2_EF_BeamSaber_Double_DBDF",
     "slot": "secondary",
     "clip": "Common_Melee_Double_B",
-    "damagePerShot": 2000,
+    "damagePerShot": 5000,
     "damageComponents": {
-      "melee": 1000,
-      "meleeBeam": 1000
+      "melee": 2500,
+      "meleeBeam": 2500
     },
     "hitsPerShot": 1,
     "attack": {
@@ -197,7 +197,18 @@
       "Cqb_Fire_1_Pink_L"
     ],
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "melee": 2500,
+          "meleeBeam": 2500
+        },
+        "dp": 1000
+      }
+    },
+    "boostLungeSpeedPercent": 50,
+    "boostLungeHeat": 10
   },
   "presentation": {
     "layers": [

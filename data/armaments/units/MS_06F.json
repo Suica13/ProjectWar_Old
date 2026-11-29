@@ -65,8 +65,8 @@
   "attributes": {
     "name": "扎古II F型",
     "stats": {
-      "hp": 15000,
-      "en": 450,
+      "hp": 23500,
+      "en": 675,
       "cost": 200,
       "adaptability": {
         "ground": 100,
@@ -84,19 +84,19 @@
     },
     "defenses": {
       "shell": {
-        "percent": 10,
-        "flat": 35
+        "percent": 5,
+        "flat": 17.5
       },
       "beam": {
-        "percent": 5,
+        "percent": 2.5,
         "flat": 0
       },
       "melee": {
-        "percent": 5,
+        "percent": 2.5,
         "flat": 0
       },
       "dp": {
-        "percent": 5,
+        "percent": 2.5,
         "flat": 0
       }
     },
@@ -104,25 +104,28 @@
       "hp": 0,
       "defenses": {
         "shell": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "beam": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "melee": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "dp": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         }
       }
     },
     "boostCapacity": 100,
-    "combatRole": "general"
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06F/MS_06F.ini",

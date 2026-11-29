@@ -6,12 +6,25 @@ const unsupportedStats=new Set(['accuracy','actionPoints','actionCost','hit','hi
 export function stripTurnBasedStats(value){if(Array.isArray(value)){for(const x of value)stripTurnBasedStats(x);}else if(value&&typeof value==='object'){for(const key of Object.keys(value)){if(unsupportedStats.has(key))delete value[key];else stripTurnBasedStats(value[key]);}}return value;}
 const pick=(value,keys)=>Object.fromEntries(keys.filter(k=>value?.[k]!==undefined).map(k=>[k,clone(value[k])]));
 export function projectWarAttributes(a){
- const out=pick(a,['name','stats','attackBonuses','defenses','shield','boostCapacity','combatRole']);
+ const out=pick(a,['name','stats','attackBonuses','defenses','shield','boostCapacity','combatRole','resistanceImportVersion','durabilityImportVersion','energyImportVersion']);
  if(out.stats){out.stats=pick(out.stats,['hp','en','cost','adaptability']);if(out.stats.adaptability)out.stats.adaptability=pick(out.stats.adaptability,['ground','space','water','air','atmosphere']);}
  if(a.duel)out.duel=pick(a.duel,['dpMax','boostFuelUsePerSecond','boostRecoverSpeed','boostOverHeatRecoverSpeed']);
  if(out.attackBonuses)out.attackBonuses=pick(out.attackBonuses,['shooting','melee','shell','beam']);
  if(out.defenses)out.defenses=pick(out.defenses,['shell','beam','melee','dp','sp']);
  if(out.shield){out.shield=pick(out.shield,['hp','defenses']);if(out.shield.defenses)out.shield.defenses=pick(out.shield.defenses,['shell','beam','melee','dp','sp']);}
+ // Unversioned imports use native defenses; normalize once, preserving later editor values.
+ if(out.resistanceImportVersion!==1){
+  for(const defenses of [out.defenses,out.shield?.defenses])for(const kind of ['shell','beam','melee','dp'])for(const field of ['percent','flat'])if(Number.isFinite(defenses?.[kind]?.[field]))defenses[kind][field]*=.5;
+  out.resistanceImportVersion=1;
+ }
+ if(out.stats&&out.durabilityImportVersion!==1){
+  if(Number.isFinite(out.stats.hp))out.stats.hp=Math.round(out.stats.hp*1.5/100)*100+1000;
+  out.durabilityImportVersion=1;
+ }
+ if(out.stats&&out.energyImportVersion!==1){
+  if(Number.isFinite(out.stats.en))out.stats.en*=1.5;
+  out.energyImportVersion=1;
+ }
  return out;
 }
 function rewrite(value,names){
@@ -25,6 +38,7 @@ export function compileArmaments(source,armory){
  armory=resolveWeaponTemplates(armory);
  for(const [key,e]of Object.entries(armory.weapons))if(!Number.isFinite(e.weapon.costIncrement??0)||(e.weapon.costIncrement??0)<0)throw Error(`${key}: invalid weapon COST increment`);
  for(const[key,e]of Object.entries(armory.weapons))if(!Number.isFinite(e.weapon.movementPenaltyPercent??0)||(e.weapon.movementPenaltyPercent??0)<0||(e.weapon.movementPenaltyPercent??0)>100)throw Error(`${key}: invalid carrying slowdown percent`);
+ for(const [id,e]of Object.entries(armory.weapons))for(const key of ['boostLungeSpeedPercent','boostLungeHeat'])if(e.weapon[key]!=null&&(!Number.isFinite(e.weapon[key])||e.weapon[key]<0))throw Error(`${id}: invalid ${key}`);
  const output=clone(source);output.roster={...clone(armory.roster||{}),...output.roster};if(armory.music){output.music=clone(armory.music.battle);output.menuMusic=clone(armory.music.menu);}const models=[output,...Object.values(output.roster||{})];
  for(const model of models){
   const id=model.unit.id,c=armory.units[id],profile=armory.profiles[id];

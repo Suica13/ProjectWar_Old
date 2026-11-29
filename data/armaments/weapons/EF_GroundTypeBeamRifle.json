@@ -175,9 +175,10 @@
       "reload": 0,
       "interval": 0.75,
       "windup": 0.25,
-      "speed": 1800,
+      "speed": 2250,
       "range": 1500,
-      "switchTime": 0.5
+      "switchTime": 0.5,
+      "lifetime": 1.0416666666666665
     },
     "energyMode": "heat",
     "energyCost": 40,
@@ -195,7 +196,13 @@
     "balanceStatus": "template",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 75,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "editorOverrides": {
+      "tuning.speed": 2250,
+      "tuning.lifetime": 1.0416666666666665,
+      "explicitLifetime": true
+    },
+    "explicitLifetime": true
   },
   "presentation": {
     "layers": [

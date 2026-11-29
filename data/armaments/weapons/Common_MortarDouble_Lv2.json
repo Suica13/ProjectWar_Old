@@ -251,7 +251,7 @@
       "en": 0
     },
     "tuning": {
-      "magazine": 18,
+      "magazine": 6,
       "reload": 3,
       "interval": 8,
       "windup": 0,
@@ -316,7 +316,7 @@
       },
       "area": {
         "components": {
-          "shell": 5000
+          "shell": 7500
         },
         "dp": 500
       }
@@ -335,14 +335,14 @@
       "speed": 1000,
       "lifetime": 4,
       "spread": 5,
-      "magazine": 18,
+      "magazine": 6,
       "reload": 3,
       "switchTime": 0.1,
       "reloadEN": 350,
       "shotEN": 0,
       "hold": 2,
       "explosionRadius": 175,
-      "explosionDamage": 5000,
+      "explosionDamage": 7500,
       "lock": 3,
       "turn": 160.42818263663048,
       "tracking": 4,
@@ -368,7 +368,11 @@
     },
     "shotHold": 2,
     "explicitLifetime": true,
-    "fireMode": "semi"
+    "fireMode": "semi",
+    "editorOverrides": {
+      "tuning.magazine": 6,
+      "infiniteAmmo": false
+    }
   },
   "presentation": {
     "layers": [],

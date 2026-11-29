@@ -178,7 +178,8 @@
       "windup": 0.25,
       "speed": 1800,
       "range": 1500,
-      "switchTime": 0.5
+      "switchTime": 0.5,
+      "lifetime": 1.3020833333333335
     },
     "energyMode": "heat",
     "energyCost": 40,
@@ -195,7 +196,12 @@
     "balanceTemplate": "EF_GroundTypeBeamRifle",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "explicitLifetime": true,
+    "editorOverrides": {
+      "tuning.lifetime": 1.3020833333333335,
+      "explicitLifetime": true
+    }
   },
   "presentation": {
     "layers": [

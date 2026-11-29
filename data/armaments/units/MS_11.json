@@ -57,8 +57,8 @@
   "attributes": {
     "name": "机动扎古",
     "stats": {
-      "hp": 23500,
-      "en": 500,
+      "hp": 36300,
+      "en": 750,
       "cost": 250,
       "adaptability": {
         "ground": 100,
@@ -76,45 +76,48 @@
     },
     "defenses": {
       "shell": {
-        "percent": 10,
-        "flat": 75
+        "percent": 5,
+        "flat": 37.5
       },
       "beam": {
-        "percent": 10,
+        "percent": 5,
         "flat": 0
       },
       "melee": {
-        "percent": 10,
-        "flat": 75
+        "percent": 5,
+        "flat": 37.5
       },
       "dp": {
-        "percent": 10,
-        "flat": 15
+        "percent": 5,
+        "flat": 7.5
       }
     },
     "shield": {
       "hp": 10000,
       "defenses": {
         "shell": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "beam": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "melee": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "dp": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         }
       }
     },
     "boostCapacity": 115,
-    "combatRole": "general"
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_11/MS_11.ini",

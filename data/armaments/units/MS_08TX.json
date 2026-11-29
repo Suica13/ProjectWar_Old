@@ -81,8 +81,8 @@
   "attributes": {
     "name": "伊芙利特",
     "stats": {
-      "hp": 28500,
-      "en": 550,
+      "hp": 43800,
+      "en": 825,
       "cost": 400,
       "adaptability": {
         "ground": 100,
@@ -100,45 +100,48 @@
     },
     "defenses": {
       "shell": {
-        "percent": 15,
-        "flat": 125
+        "percent": 7.5,
+        "flat": 62.5
       },
       "beam": {
-        "percent": 5,
+        "percent": 2.5,
         "flat": 0
       },
       "melee": {
-        "percent": 15,
-        "flat": 350
+        "percent": 7.5,
+        "flat": 175
       },
       "dp": {
-        "percent": 15,
-        "flat": 20
+        "percent": 7.5,
+        "flat": 10
       }
     },
     "shield": {
       "hp": 0,
       "defenses": {
         "shell": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "beam": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "melee": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "dp": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         }
       }
     },
     "boostCapacity": 130,
-    "combatRole": "raid"
+    "combatRole": "raid",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_08TX/MS_08TX.ini",

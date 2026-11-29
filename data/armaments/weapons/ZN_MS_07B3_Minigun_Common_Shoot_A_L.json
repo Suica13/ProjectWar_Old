@@ -350,7 +350,11 @@
     "balanceTemplate": "EF_100mmMG",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "parameters": {
+      "kind": "mg_auto",
+      "spread": 3
+    }
   },
   "presentation": {
     "layers": [

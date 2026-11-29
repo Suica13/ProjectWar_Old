@@ -70,8 +70,8 @@
   "attributes": {
     "name": "力克大魔",
     "stats": {
-      "hp": 25000,
-      "en": 500,
+      "hp": 38500,
+      "en": 750,
       "cost": 250,
       "adaptability": {
         "ground": 50,
@@ -89,19 +89,19 @@
     },
     "defenses": {
       "shell": {
-        "percent": 15,
-        "flat": 125
+        "percent": 7.5,
+        "flat": 62.5
       },
       "beam": {
-        "percent": 5,
+        "percent": 2.5,
         "flat": 0
       },
       "melee": {
-        "percent": 10,
-        "flat": 50
+        "percent": 5,
+        "flat": 25
       },
       "dp": {
-        "percent": 10,
+        "percent": 5,
         "flat": 0
       }
     },
@@ -109,25 +109,28 @@
       "hp": 10000,
       "defenses": {
         "shell": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "beam": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "melee": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "dp": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         }
       }
     },
     "boostCapacity": 115,
-    "combatRole": "general"
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_09/MS_09R.ini",

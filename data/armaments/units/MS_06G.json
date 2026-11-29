@@ -79,8 +79,8 @@
   "attributes": {
     "name": "扎古II陆战高机动型",
     "stats": {
-      "hp": 18500,
-      "en": 550,
+      "hp": 28800,
+      "en": 825,
       "cost": 350,
       "adaptability": {
         "ground": 100,
@@ -98,19 +98,19 @@
     },
     "defenses": {
       "shell": {
-        "percent": 10,
-        "flat": 75
+        "percent": 5,
+        "flat": 37.5
       },
       "beam": {
-        "percent": 5,
+        "percent": 2.5,
         "flat": 0
       },
       "melee": {
-        "percent": 5,
+        "percent": 2.5,
         "flat": 0
       },
       "dp": {
-        "percent": 7.5,
+        "percent": 3.75,
         "flat": 0
       }
     },
@@ -118,25 +118,28 @@
       "hp": 0,
       "defenses": {
         "shell": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "beam": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "melee": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "dp": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         }
       }
     },
     "boostCapacity": 120,
-    "combatRole": "general"
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06G/MS_06G.ini",

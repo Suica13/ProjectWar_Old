@@ -13,10 +13,10 @@
     "sourceName": "EF_SHM_ACE",
     "slot": "secondary",
     "clip": "Common_Melee_B",
-    "damagePerShot": 20000,
+    "damagePerShot": 50000,
     "damageComponents": {
-      "melee": 10000,
-      "meleeShell": 10000
+      "melee": 25000,
+      "meleeShell": 25000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -175,7 +175,18 @@
       "Cqb_Fire_1_Pink_L"
     ],
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "melee": 25000,
+          "meleeShell": 25000
+        },
+        "dp": 1500
+      }
+    },
+    "boostLungeSpeedPercent": 50,
+    "boostLungeHeat": 10
   },
   "presentation": {
     "layers": [

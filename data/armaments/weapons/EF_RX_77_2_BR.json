@@ -177,7 +177,7 @@
       "speed": 2000,
       "range": 1500,
       "switchTime": 0.5,
-      "lifetime": 1
+      "lifetime": 1.25
     },
     "energyMode": "heat",
     "energyCost": 40,
@@ -220,7 +220,7 @@
     "fullCharge": {
       "damage": 12000,
       "speed": 2500,
-      "lifetime": 1,
+      "lifetime": 1.25,
       "spread": 3
     },
     "parameters": {
@@ -230,7 +230,7 @@
       "count": 1,
       "damage": 8000,
       "speed": 2000,
-      "lifetime": 1,
+      "lifetime": 1.25,
       "spread": 3,
       "magazine": 0,
       "reload": 0,
@@ -252,7 +252,7 @@
       "charge": 2,
       "damage2": 12000,
       "speed2": 2500,
-      "lifetime2": 1,
+      "lifetime2": 1.25,
       "spread2": 3,
       "heat": 50,
       "heat2": 90,
@@ -269,6 +269,11 @@
       "count": 1,
       "interval": 0,
       "cooldown": 1.25
+    },
+    "editorOverrides": {
+      "tuning.lifetime": 1.25,
+      "explicitLifetime": true,
+      "fullCharge.lifetime": 1.25
     }
   },
   "presentation": {

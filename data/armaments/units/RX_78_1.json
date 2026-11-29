@@ -85,8 +85,8 @@
   "attributes": {
     "name": "试作型高达",
     "stats": {
-      "hp": 35000,
-      "en": 900,
+      "hp": 53500,
+      "en": 1350,
       "cost": 600,
       "adaptability": {
         "ground": 100,
@@ -104,45 +104,48 @@
     },
     "defenses": {
       "shell": {
-        "percent": 20,
-        "flat": 300
+        "percent": 10,
+        "flat": 150
       },
       "beam": {
-        "percent": 5,
-        "flat": 100
+        "percent": 2.5,
+        "flat": 50
       },
       "melee": {
-        "percent": 15,
-        "flat": 350
+        "percent": 7.5,
+        "flat": 175
       },
       "dp": {
-        "percent": 15,
-        "flat": 25
+        "percent": 7.5,
+        "flat": 12.5
       }
     },
     "shield": {
       "hp": 12000,
       "defenses": {
         "shell": {
-          "percent": 10,
-          "flat": 25
+          "percent": 5,
+          "flat": 12.5
         },
         "beam": {
-          "percent": 5,
-          "flat": 25
+          "percent": 2.5,
+          "flat": 12.5
         },
         "melee": {
-          "percent": 5,
-          "flat": 150
+          "percent": 2.5,
+          "flat": 75
         },
         "dp": {
-          "percent": 10,
-          "flat": 25
+          "percent": 5,
+          "flat": 12.5
         }
       }
     },
     "boostCapacity": 145,
-    "combatRole": "raid"
+    "combatRole": "raid",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_78_1/RX_78_1.ini",

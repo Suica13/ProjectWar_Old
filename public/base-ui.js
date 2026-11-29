@@ -424,6 +424,7 @@ export class BaseUI {
         stat('伤害',w.damagePerShot||0);stat('DP',w.nativePayload?.DpDamage||0);
         stat('携带减速',(w.movementPenaltyPercent||0)+'%');stat('装备槽位',tag.textContent);stat('COST 增加量','+'+(w.costIncrement||0));
         if(w.type==='melee')stat('格斗段数',(w.combos?.length||1)+' 段');
+        if(w.type==='melee'&&!w.actionWeapon&&!w.id?.startsWith('Common_Push')&&!w.projectile?.tether){stat('首段推进格斗提速','+'+(w.boostLungeSpeedPercent??50)+'%');stat('首段推进格斗额外热量',(w.boostLungeHeat??10)+' 点');}
         if(w.tuning){stat('射击间隔',w.tuning.interval+' 秒');stat('射程',w.tuning.range??'—');stat('弹速',w.tuning.speed??0);}
         if(w.energyMode==='heat'){stat('单发过热',w.heat.perShot+'%');stat('过热恢复',w.heat.recovery+'% / 秒');if(w.heat.fullCharge)stat('满蓄力过热',w.heat.fullCharge+'%');}
         else if(w.energyMode==='magazine'){stat('弹匣容量',w.tuning.magazine);stat('换弹 EN',w.reloadEnergy||0);}

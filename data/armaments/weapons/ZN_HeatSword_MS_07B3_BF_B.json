@@ -13,10 +13,10 @@
     "clip": "Common_Melee_B",
     "slot": "secondary",
     "sourceName": "ZN_HeatSword_MS_07B3_BF_B",
-    "damagePerShot": 6000,
+    "damagePerShot": 15000,
     "damageComponents": {
-      "melee": 3000,
-      "meleeShell": 3000
+      "melee": 7500,
+      "meleeShell": 7500
     },
     "hitsPerShot": 1,
     "attack": {
@@ -193,7 +193,18 @@
       ]
     ],
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "melee": 7500,
+          "meleeShell": 7500
+        },
+        "dp": 750
+      }
+    },
+    "boostLungeSpeedPercent": 50,
+    "boostLungeHeat": 10
   },
   "presentation": {
     "layers": [

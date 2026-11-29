@@ -280,7 +280,7 @@
       "damage": 1250,
       "speed": 2000,
       "lifetime": 1,
-      "spread": 3,
+      "spread": 1,
       "magazine": 25,
       "reload": 2.5,
       "switchTime": 0.5,

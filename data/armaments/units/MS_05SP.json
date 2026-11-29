@@ -48,8 +48,8 @@
   "attributes": {
     "name": "扎古狙击型",
     "stats": {
-      "hp": 16500,
-      "en": 500,
+      "hp": 25800,
+      "en": 750,
       "cost": 250,
       "adaptability": {
         "ground": 100,
@@ -67,19 +67,19 @@
     },
     "defenses": {
       "shell": {
-        "percent": 5,
-        "flat": 25
+        "percent": 2.5,
+        "flat": 12.5
       },
       "beam": {
-        "percent": 5,
+        "percent": 2.5,
         "flat": 0
       },
       "melee": {
-        "percent": 5,
+        "percent": 2.5,
         "flat": 0
       },
       "dp": {
-        "percent": 5,
+        "percent": 2.5,
         "flat": 0
       }
     },
@@ -87,25 +87,28 @@
       "hp": 10000,
       "defenses": {
         "shell": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "beam": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "melee": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "dp": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         }
       }
     },
     "boostCapacity": 115,
-    "combatRole": "general"
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_05SP/MS_05SP.ini",

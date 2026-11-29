@@ -74,7 +74,7 @@ export class LocalMotion {
   const a=state.actors.find(a=>a.id===id);if(!a)return;
   this.seq=Math.max(this.seq,a.pilotSeq||0);
   const old=this.world?.actors.get(id);
-  const reset=!old||a.deployedAt!==this.author?.deployedAt||a.unitId!==old.unitId||a.hp<=0||a.awaitingSortie||(a.entryActive&&a.entryAnimationStart!==old?.entryAnimationStart)||state.match.ended||state.match.phase&&state.match.phase!=='active'||now-this.received>1000;
+  const reset=!old||a.deployedAt!==this.author?.deployedAt||a.unitId!==old.unitId||a.hp<=0||a.awaitingSortie||(a.entryActive&&a.entryAnimationStart!==old?.entryAnimationStart)||state.match.ended||state.match.phase&&state.match.phase!=='active';
   if(!this.world){
    this.world=new World(this.data,false,this.data.battleMap);this.world.localPilotId=id;
    this.world.muzzle=(actor,slot)=>muzzlePosition(this.data,actor,slot,this.world.time,2.6);
@@ -139,7 +139,7 @@ export class LocalMotion {
  render(author,now,presentationTime){
   const a=this.settleEntry(author.id,now,presentationTime)||this.world?.actors.get(author.id);
   if(a?.entryActive)return presentEntry(a,presentationTime??this.authorTime+Math.max(0,now-this.received)/1000);
-  if(!a||author.hp<=0||author.stun||author.awaitingSortie||now-this.received>1000)return author;
+  if(!a||author.hp<=0||author.stun||author.awaitingSortie)return author;
   return {...author,...pilotState(a),entryActive:a.entryActive,entryStartedAt:a.entryStartedAt,entryLandedAt:a.entryLandedAt,entryOffsetX:a.entryOffsetX,entryOffsetY:a.entryOffsetY,spawnProtectedUntil:a.spawnProtectedUntil,renderTime:this.world.time};
  }
 }

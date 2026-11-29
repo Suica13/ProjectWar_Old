@@ -81,20 +81,22 @@ test("reload emits one start/end event and animates upper body without replacing
   }
 });
 
-test("empty magazines automatically reload without another press and charge EN once", () => {
+test("empty magazines wait for another press and charge reload EN once", () => {
   for (const hold of [true,false]) for (const kit of ["machine_gun", "bazooka"]) {
     const w = new World(data, false), a = w.add("a");
     w.equip(a, {unit:"RGM_79", kit});
     const slot=a.primarySlot, weapon=unitData(data,a).weapons[slot],energy=a.en;
     a.ammo[slot]=1;
-    w.input(a.id,{slot:1,fire:true});
+    w.input(a.id,{slot,fire:true});
     for(let i=0;i<120&&a.ammo[slot];i++)w.step(1/60);
     assert.equal(a.ammo[slot],0);
-    w.input(a.id,{slot:1,fire:hold});step(w,2);
+    w.input(a.id,{slot,fire:hold});step(w,2);
+    assert.equal(a.reload,0);
+    w.input(a.id,{slot,fire:false});step(w,1);w.input(a.id,{slot,fire:true});step(w,1);
     assert.ok(a.reload>0);assert.equal(a.en,energy-weapon.reloadEnergy);
     const start=a.reloadStart;step(w,10);
     assert.equal(a.reloadStart,start);assert.equal(a.en,energy-weapon.reloadEnergy);
-    w.input(a.id,{slot:1,fire:false});step(w,240);
+    w.input(a.id,{slot,fire:false});step(w,240);
     assert.equal(a.ammo[slot],weapon.tuning.magazine);
   }
 });

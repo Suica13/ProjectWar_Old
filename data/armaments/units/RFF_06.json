@@ -64,8 +64,8 @@
   "attributes": {
     "name": "扎尼",
     "stats": {
-      "hp": 12500,
-      "en": 450,
+      "hp": 19800,
+      "en": 675,
       "cost": 200,
       "adaptability": {
         "ground": 100,
@@ -83,19 +83,19 @@
     },
     "defenses": {
       "shell": {
-        "percent": 15,
-        "flat": 100
+        "percent": 7.5,
+        "flat": 50
       },
       "beam": {
-        "percent": 5,
+        "percent": 2.5,
         "flat": 0
       },
       "melee": {
-        "percent": 5,
+        "percent": 2.5,
         "flat": 0
       },
       "dp": {
-        "percent": 7.5,
+        "percent": 3.75,
         "flat": 0
       }
     },
@@ -103,25 +103,28 @@
       "hp": 0,
       "defenses": {
         "shell": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "beam": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "melee": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "dp": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         }
       }
     },
     "boostCapacity": 105,
-    "combatRole": "support"
+    "combatRole": "support",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RFF_06/RFF_06.ini",

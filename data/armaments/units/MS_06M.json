@@ -36,8 +36,8 @@
   "attributes": {
     "name": "水中型扎古",
     "stats": {
-      "hp": 14500,
-      "en": 500,
+      "hp": 22800,
+      "en": 750,
       "cost": 250,
       "adaptability": {
         "ground": 100,
@@ -55,19 +55,19 @@
     },
     "defenses": {
       "shell": {
-        "percent": 10,
-        "flat": 50
+        "percent": 5,
+        "flat": 25
       },
       "beam": {
-        "percent": 5,
+        "percent": 2.5,
         "flat": 0
       },
       "melee": {
-        "percent": 5,
+        "percent": 2.5,
         "flat": 0
       },
       "dp": {
-        "percent": 7.5,
+        "percent": 3.75,
         "flat": 0
       }
     },
@@ -75,25 +75,28 @@
       "hp": 10000,
       "defenses": {
         "shell": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "beam": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "melee": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "dp": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         }
       }
     },
     "boostCapacity": 115,
-    "combatRole": "general"
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06M/MS_06M.ini",

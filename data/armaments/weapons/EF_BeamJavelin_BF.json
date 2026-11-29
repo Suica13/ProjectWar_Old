@@ -12,10 +12,10 @@
     "sourceName": "EF_BeamJavelin_BF_B",
     "slot": "secondary",
     "clip": "Common_Melee_B",
-    "damagePerShot": 6000,
+    "damagePerShot": 15000,
     "damageComponents": {
-      "melee": 3000,
-      "meleeBeam": 3000
+      "melee": 7500,
+      "meleeBeam": 7500
     },
     "hitsPerShot": 1,
     "attack": {
@@ -190,7 +190,18 @@
       ]
     ],
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "melee": 7500,
+          "meleeBeam": 7500
+        },
+        "dp": 850
+      }
+    },
+    "boostLungeSpeedPercent": 50,
+    "boostLungeHeat": 10
   },
   "presentation": {
     "layers": [

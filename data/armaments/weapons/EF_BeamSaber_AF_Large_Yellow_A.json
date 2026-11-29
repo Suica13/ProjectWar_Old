@@ -12,10 +12,10 @@
     "sourceName": "EF_BeamSaber_AF_Large_Yellow_A",
     "slot": "secondary",
     "clip": "Common_Melee_A",
-    "damagePerShot": 6500,
+    "damagePerShot": 16250,
     "damageComponents": {
-      "melee": 3250,
-      "meleeBeam": 3250
+      "melee": 8125,
+      "meleeBeam": 8125
     },
     "hitsPerShot": 1,
     "attack": {
@@ -196,7 +196,18 @@
       ]
     },
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "melee": 8125,
+          "meleeBeam": 8125
+        },
+        "dp": 850
+      }
+    },
+    "boostLungeSpeedPercent": 50,
+    "boostLungeHeat": 10
   },
   "presentation": {
     "layers": [

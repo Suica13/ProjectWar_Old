@@ -317,7 +317,8 @@ let lastEdge = "", lastInputAt = -Infinity;
 function send() {
   const author=state?.actors.find(a=>a.id===id);
   const self=author&&!localWorld?localMotion?.render(author,performance.now())||author:author;
-  if(touch.secondary&&!blocked()&&!tacticalMap?.open){const model=unitData(data,self),weapon=model.weapons[self?.secondarySlot];if(weapon?.mortar){touch.secondary=false;tacticalMap.show({slot:self.secondarySlot,...weapon.mortar});tacticalMap.update(state,self);}}
+  if(touch.secondary&&!blocked()&&!tacticalMap?.open){const model=unitData(data,self),weapon=model.weapons[self?.secondarySlot];if(weapon?.mortar&&self.ammo[self.secondarySlot]>0){touch.secondary=false;tacticalMap.show({slot:self.secondarySlot,...weapon.mortar});tacticalMap.update(state,self);}}
+  if((mouseDown||touch.fire)&&self&&!blocked()&&!tacticalMap?.open){const weapon=unitData(data,self).weapons[slot];if(weapon?.mortar&&self.ammo[slot]>0){mouseDown=false;touch.fire=false;tacticalMap.show({slot,...weapon.mortar});tacticalMap.update(state,self);}}
   const active = !blocked()&&!tacticalMap?.open;
   const input = {
     type: "input",
@@ -844,7 +845,7 @@ addEventListener("keydown", (e) => {
   if(started&&document.activeElement?.tagName!=='INPUT'&&['KeyM','Escape'].includes(e.code)&&tacticalMap?.open){e.preventDefault();tacticalMap.close();resetInput();send();return;}
   if(!blocked()&&!e.repeat&&['KeyM','KeyB','KeyQ'].includes(e.code)){
    const me=state.actors.find(a=>a.id===id),model=unitData(data,me),s=e.code==='KeyQ'?me.secondarySlot:secondarySlots(model,me.kit).find(s=>model.weapons[s].mortar),w=model.weapons[s];
-   if(e.code==='KeyM'||w?.mortar){e.preventDefault();resetInput();tacticalMap.show(e.code==='KeyM'?null:{slot:s,...w.mortar});tacticalMap.update(state,me);send();return;}
+   if(e.code==='KeyM'||w?.mortar&&me.ammo[s]>0){e.preventDefault();resetInput();tacticalMap.show(e.code==='KeyM'?null:{slot:s,...w.mortar});tacticalMap.update(state,me);send();return;}
   }
   if (
     e.code === "Enter" &&
@@ -926,7 +927,7 @@ function toggleLock() {
 }
 $("secondaryButton").onclick = () => {
   if(blocked())return;const me=state.actors.find(a=>a.id===id),weapon=unitData(data,me).weapons[me.secondarySlot];
-  if(weapon?.mortar){resetInput();tacticalMap.show({slot:me.secondarySlot,...weapon.mortar});tacticalMap.update(state,me);send();return;}
+  if(weapon?.mortar&&me.ammo[me.secondarySlot]>0){resetInput();tacticalMap.show({slot:me.secondarySlot,...weapon.mortar});tacticalMap.update(state,me);send();return;}
   keys.add("KeyQ");
   send();
   keys.delete("KeyQ");
@@ -991,7 +992,7 @@ function updateHud(me) {
       ["A", 0],
       ["B", 1],
     ]) {
-      $(`team${key}Value`).textContent = `${match.gauge[team]} / ${match.maxGauge?.[team]??5000}`;
+      $(`team${key}Value`).textContent = `${Math.round(match.gauge[team])} / ${Math.round(match.maxGauge?.[team]??5000)}`;
       $(`team${key}Bar`).style.width =
         `${Math.max(0, Math.min(100, match.gauge[team] / (match.maxGauge?.[team]??5000)*100))}%`;
     }

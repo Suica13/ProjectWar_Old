@@ -67,7 +67,8 @@
       },
       "alpha": 1,
       "spreadAngle": 5,
-      "groundTarget": false
+      "groundTarget": false,
+      "speedVariation": 0.25
     },
     "hitEffect": "MG_Hit_1_S",
     "sound": {
@@ -196,7 +197,7 @@
       "range": 1500,
       "switchTime": 0.1,
       "projectileSpeedMultiplier": 8,
-      "lifetime": 1.5
+      "lifetime": 1.125
     },
     "energyMode": "magazine",
     "pellets": 8,
@@ -221,8 +222,8 @@
       "count": 1,
       "damage": 1200,
       "speed": 1200,
-      "lifetime": 1.5,
-      "spread": 5,
+      "lifetime": 1.125,
+      "spread": 2.5,
       "magazine": 5,
       "reload": 2,
       "switchTime": 0.1,
@@ -239,7 +240,7 @@
         "vulcan"
       ],
       "pellets": 8,
-      "pelletSpread": 18,
+      "pelletSpread": 9,
       "charge": 2,
       "damage2": 1800,
       "speed2": 1500,
@@ -260,6 +261,11 @@
       "count": 1,
       "interval": 0,
       "cooldown": 1
+    },
+    "editorOverrides": {
+      "projectile.speedVariation": 0.25,
+      "tuning.lifetime": 1.125,
+      "explicitLifetime": true
     }
   },
   "presentation": {

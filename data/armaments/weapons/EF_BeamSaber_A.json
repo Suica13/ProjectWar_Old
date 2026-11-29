@@ -12,10 +12,10 @@
     "sourceName": "EF_BeamSaber_A",
     "slot": "secondary",
     "clip": "Common_Melee_A",
-    "damagePerShot": 5000,
+    "damagePerShot": 12500,
     "damageComponents": {
-      "melee": 2500,
-      "meleeBeam": 2500
+      "melee": 6250,
+      "meleeBeam": 6250
     },
     "hitsPerShot": 1,
     "attack": {
@@ -172,7 +172,18 @@
       ]
     ],
     "costIncrement": 25,
-    "movementPenaltyPercent": 5
+    "movementPenaltyPercent": 5,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "melee": 6250,
+          "meleeBeam": 6250
+        },
+        "dp": 750
+      }
+    },
+    "boostLungeSpeedPercent": 50,
+    "boostLungeHeat": 10
   },
   "presentation": {
     "layers": [

@@ -236,36 +236,36 @@
     ],
     "presentationFamily": "cannon",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0,
+    "costIncrement": 100,
     "movementPenaltyPercent": 0,
     "damageProfile": {
       "direct": {
         "components": {
-          "shell": 6000
+          "shell": 0
         },
-        "dp": 400
+        "dp": 0
       },
       "area": {
         "components": {
-          "shell": 6000
+          "shell": 7500
         },
-        "dp": 400
+        "dp": 350
       }
     },
-    "explosionDamage": 6000,
+    "explosionDamage": 1500,
     "explosionDamageComponents": {
       "shell": 6000
     },
     "explosionDp": 400,
     "parameters": {
       "kind": "shoulder_cannon",
-      "interval": 1,
+      "interval": 2,
       "burstInterval": 0.1,
       "count": 1,
-      "damage": 6000,
+      "damage": 0,
       "speed": 1700,
-      "lifetime": 1.5,
-      "spread": 7.5,
+      "lifetime": 2.25,
+      "spread": 5,
       "magazine": 6,
       "reload": 3.5,
       "switchTime": 0.1,
@@ -273,7 +273,7 @@
       "shotEN": 0,
       "hold": 2,
       "explosionRadius": 90,
-      "explosionDamage": 6000,
+      "explosionDamage": 7500,
       "lock": 3,
       "turn": 160.42818263663048,
       "tracking": 1.3950892857142858,

@@ -1,3 +1,4 @@
+import {projectWarAttributes} from '../public/armament-compiler.js';
 ﻿import fs from 'node:fs';
 import path from 'node:path';
 const root='data/armaments',greed='F:/ProjectGreed/assets',mod='E:/RustedWarfare_Reunion/mods/units';
@@ -11,7 +12,7 @@ for(const file of fs.readdirSync(root+'/units')){
  const direct=native.match(/^maxHp\s*:\s*(\d+(?:\.\d+)?)/m);
  const hp=direct?Number(direct[1]):u.sourceStats?.hp;
  if(!(hp>0))throw Error('Missing native HP '+c.unit);
- c.attributes.stats.hp=hp;c.nativeBalanceSource={file:u.source,hp};write(p,c);units++;
+ c.attributes.stats.hp=hp;delete c.attributes.durabilityImportVersion;c.attributes=projectWarAttributes(c.attributes);c.nativeBalanceSource={file:u.source,hp};write(p,c);units++;
 }
 for(const file of fs.readdirSync(root+'/weapons')){
  const p=root+'/weapons/'+file,e=read(p),w=e.weapon;if(e.mountType==='empty')continue;

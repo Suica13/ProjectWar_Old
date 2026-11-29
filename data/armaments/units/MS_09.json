@@ -63,8 +63,8 @@
   "attributes": {
     "name": "大魔",
     "stats": {
-      "hp": 25000,
-      "en": 750,
+      "hp": 38500,
+      "en": 1125,
       "cost": 375,
       "adaptability": {
         "ground": 100,
@@ -82,19 +82,19 @@
     },
     "defenses": {
       "shell": {
-        "percent": 15,
-        "flat": 125
+        "percent": 7.5,
+        "flat": 62.5
       },
       "beam": {
-        "percent": 5,
+        "percent": 2.5,
         "flat": 0
       },
       "melee": {
-        "percent": 10,
-        "flat": 50
+        "percent": 5,
+        "flat": 25
       },
       "dp": {
-        "percent": 10,
+        "percent": 5,
         "flat": 0
       }
     },
@@ -102,25 +102,28 @@
       "hp": 0,
       "defenses": {
         "shell": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "beam": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "melee": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "dp": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         }
       }
     },
     "boostCapacity": 145,
-    "combatRole": "support"
+    "combatRole": "support",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_09/MS_09.ini",

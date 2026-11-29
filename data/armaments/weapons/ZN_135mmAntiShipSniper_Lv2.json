@@ -60,7 +60,7 @@
         "opaque": true
       },
       "alpha": 1,
-      "scopedSpreadAngle": 2,
+      "scopedSpreadAngle": 1,
       "spreadAngle": 15
     },
     "hitEffect": "Explosion_Hit_2_XS",
@@ -198,7 +198,14 @@
     "template": "sniper_single",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "editorOverrides": {
+      "projectile.scopedSpreadAngle": 1
+    },
+    "parameters": {
+      "kind": "shell_sniper",
+      "lifetime": 0.9765625000000001
+    }
   },
   "presentation": {
     "layers": [

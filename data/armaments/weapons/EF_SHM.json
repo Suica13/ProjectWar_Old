@@ -13,10 +13,10 @@
     "sourceName": "EF_SHM",
     "slot": "primary",
     "clip": "Common_Melee_B",
-    "damagePerShot": 12000,
+    "damagePerShot": 30000,
     "damageComponents": {
-      "melee": 6000,
-      "meleeShell": 6000
+      "melee": 15000,
+      "meleeShell": 15000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -189,7 +189,16 @@
       }
     },
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "melee": 15000,
+          "meleeShell": 15000
+        },
+        "dp": 1000
+      }
+    }
   },
   "presentation": {
     "layers": [

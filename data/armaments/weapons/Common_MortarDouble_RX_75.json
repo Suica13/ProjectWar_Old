@@ -256,7 +256,7 @@
       "en": 0
     },
     "tuning": {
-      "magazine": 24,
+      "magazine": 8,
       "reload": 3,
       "interval": 8,
       "windup": 0,
@@ -295,7 +295,25 @@
     "template": "mortar_barrage",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "shell": 4500
+        },
+        "dp": 300
+      },
+      "area": {
+        "components": {
+          "shell": 4500
+        },
+        "dp": 300
+      }
+    },
+    "editorOverrides": {
+      "tuning.magazine": 8,
+      "infiniteAmmo": false
+    }
   },
   "presentation": {
     "layers": [],

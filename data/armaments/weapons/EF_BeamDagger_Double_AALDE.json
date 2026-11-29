@@ -13,10 +13,10 @@
     "sourceName": "EF_BeamDagger_Double_AALDE",
     "slot": "secondary",
     "clip": "Common_Melee_A",
-    "damagePerShot": 3500,
+    "damagePerShot": 8750,
     "damageComponents": {
-      "melee": 1750,
-      "meleeBeam": 1750
+      "melee": 4375,
+      "meleeBeam": 4375
     },
     "hitsPerShot": 1,
     "attack": {
@@ -297,7 +297,18 @@
       ]
     },
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "melee": 4375,
+          "meleeBeam": 4375
+        },
+        "dp": 750
+      }
+    },
+    "boostLungeSpeedPercent": 50,
+    "boostLungeHeat": 10
   },
   "presentation": {
     "layers": [

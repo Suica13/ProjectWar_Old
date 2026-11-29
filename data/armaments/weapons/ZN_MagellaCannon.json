@@ -208,8 +208,8 @@
       "count": 1,
       "damage": 8000,
       "speed": 1680,
-      "lifetime": 1.5,
-      "spread": 10,
+      "lifetime": 2.25,
+      "spread": 1,
       "magazine": 3,
       "reload": 3.5,
       "switchTime": 0.5,
@@ -217,7 +217,7 @@
       "shotEN": 0,
       "hold": 2,
       "explosionRadius": 90,
-      "explosionDamage": 8000,
+      "explosionDamage": 2000,
       "lock": 3,
       "turn": 160.42818263663048,
       "tracking": 1.3950892857142858,
@@ -245,7 +245,15 @@
     "explicitLifetime": true,
     "pellets": 1,
     "fireMode": "semi",
-    "explosionDamage": 8000
+    "explosionDamage": 2000,
+    "damageProfile": {
+      "area": {
+        "components": {
+          "shell": 2000
+        },
+        "dp": 625
+      }
+    }
   },
   "presentation": {
     "layers": [

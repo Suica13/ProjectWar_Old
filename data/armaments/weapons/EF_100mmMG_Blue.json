@@ -296,7 +296,7 @@
       "damage": 900,
       "speed": 1800,
       "lifetime": 1.0416666666666667,
-      "spread": 5,
+      "spread": 3,
       "magazine": 25,
       "reload": 2.5,
       "reloadEN": 60,

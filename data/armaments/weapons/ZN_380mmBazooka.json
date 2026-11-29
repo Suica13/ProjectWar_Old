@@ -205,7 +205,7 @@
       },
       "area": {
         "components": {
-          "shell": 9000
+          "shell": 2250
         },
         "dp": 475
       }
@@ -231,7 +231,7 @@
       "shotEN": 0,
       "hold": 2,
       "explosionRadius": 155,
-      "explosionDamage": 9000,
+      "explosionDamage": 2250,
       "lock": 3,
       "turn": 160.42818263663048,
       "tracking": 1.4204545454545456,

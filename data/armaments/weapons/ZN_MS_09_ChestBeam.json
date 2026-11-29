@@ -60,7 +60,8 @@
         "width": 7,
         "glow": 16
       },
-      "spreadAngle": 5
+      "spreadAngle": 5,
+      "speedVariation": 0.25
     },
     "changeHeldWeapon": false,
     "partBreakModifier": 1,
@@ -179,7 +180,7 @@
       "speed": 1320,
       "range": 660,
       "switchTime": 0.1,
-      "lifetime": 0.5
+      "lifetime": 0.46875
     },
     "burst": {
       "count": 1,
@@ -201,7 +202,19 @@
     "template": "beam_shotgun",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "parameters": {
+      "kind": "beam_shotgun",
+      "pelletSpread": 12,
+      "spread": 2.5,
+      "lifetime": 0.46875
+    },
+    "editorOverrides": {
+      "projectile.speedVariation": 0.25,
+      "tuning.lifetime": 0.46875,
+      "explicitLifetime": true
+    },
+    "explicitLifetime": true
   },
   "presentation": {
     "layers": [],

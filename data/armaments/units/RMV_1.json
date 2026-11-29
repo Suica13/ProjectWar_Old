@@ -33,8 +33,8 @@
   "attributes": {
     "name": "钢坦克II",
     "stats": {
-      "hp": 10000,
-      "en": 500,
+      "hp": 16000,
+      "en": 750,
       "cost": 250,
       "adaptability": {
         "ground": 100,
@@ -52,19 +52,19 @@
     },
     "defenses": {
       "shell": {
-        "percent": 10,
-        "flat": 50
+        "percent": 5,
+        "flat": 25
       },
       "beam": {
-        "percent": 5,
+        "percent": 2.5,
         "flat": 0
       },
       "melee": {
-        "percent": 5,
+        "percent": 2.5,
         "flat": 0
       },
       "dp": {
-        "percent": 5,
+        "percent": 2.5,
         "flat": 0
       }
     },
@@ -72,25 +72,28 @@
       "hp": 10000,
       "defenses": {
         "shell": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "beam": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "melee": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "dp": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         }
       }
     },
     "boostCapacity": 115,
-    "combatRole": "general"
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RMV_1/RMV_1.ini",

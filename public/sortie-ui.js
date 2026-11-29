@@ -306,7 +306,7 @@ export class SortieUI {
         row.className = "result-team";
         fill.style.width = `${Math.max(0, Math.min(100, state.match.gauge[team] / (state.match.maxGauge?.[team]??5000)*100))}%`;
         label.textContent = `${team ? "B" : "A"}  ${winner == null ? "\u5e73\u5c40" : winner === team ? "\u80dc\u5229" : "\u5931\u8d25"}`;
-        value.textContent = `${state.match.gauge[team]} / ${state.match.maxGauge?.[team]??5000}`;
+        value.textContent = `${Math.round(state.match.gauge[team])} / ${Math.round(state.match.maxGauge?.[team]??5000)}`;
         row.append(fill, label, value);
         teams.append(row);
       }
@@ -344,14 +344,14 @@ export class SortieUI {
     const toast = document.getElementById("killToast");
     for (const event of state.events || [])
       if (
-        ["kill", "capture", "assist"].includes(event.type) &&
+        ["kill", "capture", "assist", "hqScore"].includes(event.type) &&
         event.actor === me.id &&
         !this.killSeen.has(event.id)
       ) {
         this.killSeen.add(event.id);
         if (state.time - event.t > 1) continue;
         this.killToastUntil = state.time + 2.5;
-        toast.textContent = `${event.type === "capture" ? "占领" : event.type === "assist" ? "助攻" : "击破"} +${event.points}`;
+        toast.textContent = `${event.type === "hqScore" ? "攻击主基地" : event.type === "capture" ? "占领" : event.type === "assist" ? "助攻" : "击破"} +${event.points}`;
         toast.style.animation = "none";
         void toast.offsetWidth;
         toast.style.animation = "killReveal 2.5s ease-out both";

@@ -13,9 +13,9 @@
     "sourceName": "ZN_MS_07B_HeatRod",
     "slot": "secondary",
     "clip": "Common_Melee_B",
-    "damagePerShot": 3500,
+    "damagePerShot": 8750,
     "damageComponents": {
-      "melee": 3500
+      "melee": 8750
     },
     "hitsPerShot": 1,
     "attack": {
@@ -204,7 +204,15 @@
     },
     "secondaryWindup": 0.5,
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "melee": 8750
+        },
+        "dp": 750
+      }
+    }
   },
   "presentation": {
     "layers": [],

@@ -53,8 +53,8 @@
   "attributes": {
     "name": "大魔热带式样",
     "stats": {
-      "hp": 26500,
-      "en": 500,
+      "hp": 40800,
+      "en": 750,
       "cost": 250,
       "adaptability": {
         "ground": 100,
@@ -72,45 +72,48 @@
     },
     "defenses": {
       "shell": {
-        "percent": 15,
-        "flat": 150
+        "percent": 7.5,
+        "flat": 75
       },
       "beam": {
-        "percent": 5,
+        "percent": 2.5,
         "flat": 0
       },
       "melee": {
-        "percent": 10,
-        "flat": 50
+        "percent": 5,
+        "flat": 25
       },
       "dp": {
-        "percent": 10,
-        "flat": 10
+        "percent": 5,
+        "flat": 5
       }
     },
     "shield": {
       "hp": 10000,
       "defenses": {
         "shell": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "beam": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "melee": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "dp": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         }
       }
     },
     "boostCapacity": 115,
-    "combatRole": "general"
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_09D/MS_09D.ini",

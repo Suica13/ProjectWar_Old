@@ -12,10 +12,10 @@
     "sourceName": "EF_BeamSaber_Double_DE",
     "slot": "secondary",
     "clip": "Common_Melee_Double_G",
-    "damagePerShot": 3100,
+    "damagePerShot": 7750,
     "damageComponents": {
-      "melee": 1550,
-      "meleeBeam": 1550
+      "melee": 3875,
+      "meleeBeam": 3875
     },
     "hitsPerShot": 1,
     "attack": {
@@ -241,7 +241,18 @@
       ]
     },
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "melee": 3875,
+          "meleeBeam": 3875
+        },
+        "dp": 350
+      }
+    },
+    "boostLungeSpeedPercent": 50,
+    "boostLungeHeat": 10
   },
   "presentation": {
     "layers": [

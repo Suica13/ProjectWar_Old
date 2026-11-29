@@ -10089,6 +10089,10 @@
         "textures": {
           "EF_100mmMG.png": "weapons/EF_100mmMG@RGM_79_G_SP/EF_100mmMG.png"
         }
+      },
+      "weapon": {
+        "displayIndex": 2,
+        "readyDisplayIndex": 2
       }
     },
     "EF_100mmMG_Burst3": {
@@ -10610,6 +10614,10 @@
         "textures": {
           "EF_100mmMG.png": "weapons/EF_100mmMG@RGM_79_G_SP/EF_100mmMG.png"
         }
+      },
+      "weapon": {
+        "displayIndex": 2,
+        "readyDisplayIndex": 2
       }
     },
     "none": {

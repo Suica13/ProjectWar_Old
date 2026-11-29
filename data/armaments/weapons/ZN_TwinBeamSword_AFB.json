@@ -12,10 +12,10 @@
     "clip": "Common_Melee_A",
     "slot": "secondary",
     "sourceName": "ZN_TwinBeamSword_A",
-    "damagePerShot": 6000,
+    "damagePerShot": 15000,
     "damageComponents": {
-      "melee": 3000,
-      "meleeBeam": 3000
+      "melee": 7500,
+      "meleeBeam": 7500
     },
     "hitsPerShot": 1,
     "attack": {
@@ -200,7 +200,18 @@
       ]
     ],
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "melee": 7500,
+          "meleeBeam": 7500
+        },
+        "dp": 750
+      }
+    },
+    "boostLungeSpeedPercent": 50,
+    "boostLungeHeat": 10
   },
   "presentation": {
     "layers": [

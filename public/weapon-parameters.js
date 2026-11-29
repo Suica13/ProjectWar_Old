@@ -158,7 +158,15 @@ export function canIntercept(missile,weapon){return (missile.projectile?.interce
 export function renderCarryPenalty(entry,parent,onchange=()=>{}){
  const label=document.createElement('label');label.textContent='携带减速（%）';const input=document.createElement('input');input.type='number';input.min='0';input.max='100';input.step='any';input.value=entry.weapon.movementPenaltyPercent??0;input.dataset.path='weapon.movementPenaltyPercent';input.title='携带即生效；所有已装备武器相加，1 表示最终移动速度降低 1%';input.oninput=()=>{if(input.checkValidity()&&Number.isFinite(input.valueAsNumber)){entry.weapon.movementPenaltyPercent=input.valueAsNumber;onchange();}};label.append(input);parent.append(label);
 }
+export function renderMeleeLunge(entry,parent,onchange=()=>{}){
+ const w=entry.weapon;if(w.type!=='melee'||w.actionWeapon||w.id?.startsWith('Common_Push')||w.projectile?.tether)return;
+ for(const [key,labelText,value]of [['boostLungeSpeedPercent','首段推进格斗提速（%）',50],['boostLungeHeat','首段推进格斗额外热量（点）',10]]){
+  const label=document.createElement('label'),input=document.createElement('input');label.textContent=labelText;input.type='number';input.min='0';input.step='any';input.value=w[key]??value;input.dataset.path='weapon.'+key;
+  input.oninput=()=>{if(input.checkValidity()&&Number.isFinite(input.valueAsNumber)){w[key]=input.valueAsNumber;onchange();}};label.append(input);parent.append(label);
+ }
+}
 export function renderWeaponParameters(entry,parent,onchange=()=>{}){
+ renderMeleeLunge(entry,parent,onchange);
  renderCarryPenalty(entry,parent,onchange);
  renderDamageControls(entry,parent,onchange);
  const kind=parameterKind(entry);if(!kind)return false;

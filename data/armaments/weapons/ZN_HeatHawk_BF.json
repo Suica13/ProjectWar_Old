@@ -12,10 +12,10 @@
     "sourceName": "ZN_HeatHawk_A",
     "slot": "secondary",
     "clip": "Common_Melee_B",
-    "damagePerShot": 4500,
+    "damagePerShot": 11250,
     "damageComponents": {
-      "melee": 2250,
-      "meleeShell": 2250
+      "melee": 5625,
+      "meleeShell": 5625
     },
     "hitsPerShot": 1,
     "attack": {
@@ -183,7 +183,18 @@
       ]
     ],
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "melee": 5625,
+          "meleeShell": 5625
+        },
+        "dp": 750
+      }
+    },
+    "boostLungeSpeedPercent": 50,
+    "boostLungeHeat": 10
   },
   "presentation": {
     "layers": [

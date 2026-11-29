@@ -17,10 +17,10 @@
     "sourceName": "Common_Cqb_BF_B",
     "slot": "secondary",
     "clip": "Common_Melee_B",
-    "damagePerShot": 4000,
+    "damagePerShot": 10000,
     "damageComponents": {
-      "melee": 2000,
-      "meleeShell": 2000
+      "melee": 5000,
+      "meleeShell": 5000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -260,7 +260,18 @@
         "Cqb_Fire_1_White_L_S"
       ]
     ],
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "melee": 5000,
+          "meleeShell": 5000
+        },
+        "dp": 750
+      }
+    },
+    "boostLungeSpeedPercent": 50,
+    "boostLungeHeat": 10
   },
   "presentation": {
     "layers": [],

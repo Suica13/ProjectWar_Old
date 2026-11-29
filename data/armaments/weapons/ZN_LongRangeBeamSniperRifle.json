@@ -58,7 +58,7 @@
         "width": 7,
         "glow": 16
       },
-      "scopedSpreadAngle": 2,
+      "scopedSpreadAngle": 1,
       "spreadAngle": 15
     },
     "damageComponents": {
@@ -182,10 +182,11 @@
       "reload": 0,
       "interval": 1,
       "windup": 0,
-      "speed": 2400,
+      "speed": 2640,
       "range": 1500,
       "switchTime": 0.5,
-      "projectileSpeedMultiplier": 8
+      "projectileSpeedMultiplier": 8,
+      "lifetime": 1.46484375
     },
     "energyMode": "heat",
     "energyCost": 10,
@@ -201,7 +202,29 @@
     "template": "sniper_single",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "editorOverrides": {
+      "projectile.scopedSpreadAngle": 1,
+      "tuning.lifetime": 1.46484375,
+      "explicitLifetime": true,
+      "tuning.speed": 2640
+    },
+    "parameters": {
+      "kind": "beam_sniper",
+      "lifetime": 1.46484375,
+      "damage": 15000,
+      "speed": 2640
+    },
+    "explicitLifetime": true,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "beam": 9000,
+          "beamAP": 6000
+        },
+        "dp": 300
+      }
+    }
   },
   "presentation": {
     "layers": [

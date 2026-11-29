@@ -35,8 +35,8 @@
   "attributes": {
     "name": "钢坦克",
     "stats": {
-      "hp": 30000,
-      "en": 500,
+      "hp": 46000,
+      "en": 750,
       "cost": 250,
       "adaptability": {
         "ground": 100,
@@ -54,45 +54,48 @@
     },
     "defenses": {
       "shell": {
-        "percent": 15,
-        "flat": 150
+        "percent": 7.5,
+        "flat": 75
       },
       "beam": {
-        "percent": 5,
+        "percent": 2.5,
         "flat": 0
       },
       "melee": {
-        "percent": 5,
-        "flat": 150
+        "percent": 2.5,
+        "flat": 75
       },
       "dp": {
-        "percent": 10,
-        "flat": 20
+        "percent": 5,
+        "flat": 10
       }
     },
     "shield": {
       "hp": 10000,
       "defenses": {
         "shell": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "beam": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "melee": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "dp": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         }
       }
     },
     "boostCapacity": 115,
-    "combatRole": "general"
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_75/RX_75.ini",

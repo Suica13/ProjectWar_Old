@@ -70,8 +70,8 @@
   "attributes": {
     "name": "钢加农",
     "stats": {
-      "hp": 35000,
-      "en": 800,
+      "hp": 53500,
+      "en": 1200,
       "cost": 500,
       "adaptability": {
         "ground": 100,
@@ -89,45 +89,48 @@
     },
     "defenses": {
       "shell": {
-        "percent": 20,
-        "flat": 300
+        "percent": 10,
+        "flat": 150
       },
       "beam": {
-        "percent": 5,
+        "percent": 2.5,
         "flat": 0
       },
       "melee": {
-        "percent": 15,
-        "flat": 150
+        "percent": 7.5,
+        "flat": 75
       },
       "dp": {
-        "percent": 15,
-        "flat": 25
+        "percent": 7.5,
+        "flat": 12.5
       }
     },
     "shield": {
       "hp": 0,
       "defenses": {
         "shell": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "beam": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "melee": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         },
         "dp": {
-          "percent": 1,
+          "percent": 0.5,
           "flat": 0
         }
       }
     },
     "boostCapacity": 115,
-    "combatRole": "support"
+    "combatRole": "support",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_77_2/RX_77_2.ini",
@@ -146,7 +149,7 @@
   },
   "mobility": {
     "moveSpeed": 0.6458333333333334,
-    "boostSpeed": 1.3541666666666667,
+    "boostSpeed": 1.1458333333333333,
     "moveRotateSpeed": 90,
     "boostRotateSpeed": 90,
     "moveAccelerationTime": 0.1,

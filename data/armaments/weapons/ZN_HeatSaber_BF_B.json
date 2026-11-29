@@ -12,10 +12,10 @@
     "clip": "Common_Melee_B",
     "slot": "secondary",
     "sourceName": "ZN_HeatSaber_BF_B",
-    "damagePerShot": 5000,
+    "damagePerShot": 12500,
     "damageComponents": {
-      "melee": 2500,
-      "meleeShell": 2500
+      "melee": 6250,
+      "meleeShell": 6250
     },
     "hitsPerShot": 1,
     "attack": {
@@ -185,7 +185,18 @@
       "Cqb_Fire_1_Pink_L"
     ],
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "melee": 6250,
+          "meleeShell": 6250
+        },
+        "dp": 750
+      }
+    },
+    "boostLungeSpeedPercent": 50,
+    "boostLungeHeat": 10
   },
   "presentation": {
     "layers": [

@@ -1,3 +1,4 @@
+import {projectWarAttributes} from '../public/armament-compiler.js';
 import {initializeWeaponDefaults} from '../public/weapon-import-defaults.js';
 import fs from 'node:fs';import path from 'node:path';
 const root=path.resolve(import.meta.dirname,'..'),directory=path.join(root,'data/armaments');
@@ -22,7 +23,8 @@ export function registerModel(model){
  for(const [slot,w] of model.weapons.entries()){const {key,kind}=register(w);if(kind==='handheld'){c.handheldSlots[slot]=key;c.allowedWeapons.push(key);profile.originalSlots[slot]=key;}else c.fixedSlots[slot]=key;}
  c.actions=model.skills.map(w=>register(w).key);
  for(const kit of c.kits)delete kit.weapons;profile.originalKits=c.kits;
- for(const key of ['name','stats','attackBonuses','defenses','shield','boostCapacity','mobility','combatRole'])if(model.unit[key]!=null)c.attributes[key]=model.unit[key];
+ for(const key of ['name','stats','attackBonuses','defenses','shield','boostCapacity','mobility','combatRole','resistanceImportVersion','durabilityImportVersion','energyImportVersion'])if(model.unit[key]!=null)c.attributes[key]=model.unit[key];
+ c.attributes={...c.attributes,...projectWarAttributes(c.attributes)};
  save(file,c);save(path.join(directory,'profiles',id+'.json'),profile);
  const blueprint=structuredClone(model);blueprint.weapons=[];blueprint.skills=[];blueprint.animations={};save(path.join(directory,'roster',id+'.json'),blueprint);
 }

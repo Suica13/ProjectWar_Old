@@ -13,10 +13,10 @@
     "sourceName": "ZN_HeatSword_Double_DE",
     "slot": "secondary",
     "clip": "Common_Melee_Double_G",
-    "damagePerShot": 2500,
+    "damagePerShot": 6250,
     "damageComponents": {
-      "melee": 1250,
-      "meleeShell": 1250
+      "melee": 3125,
+      "meleeShell": 3125
     },
     "hitsPerShot": 1,
     "attack": {
@@ -230,7 +230,18 @@
       "Cqb_Fire_1_Pink_L"
     ],
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "melee": 3125,
+          "meleeShell": 3125
+        },
+        "dp": 350
+      }
+    },
+    "boostLungeSpeedPercent": 50,
+    "boostLungeHeat": 10
   },
   "presentation": {
     "layers": [

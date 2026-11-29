@@ -85,7 +85,7 @@ export function loadoutCost(root,actor,kit){
   const model=unitData(root,actor),chosen=kit??actor?.kit??model.unit.defaultWeaponKit??model.unit.weaponKits[0]?.id;
   return model.unit.stats.cost+(equipmentCost(model,chosen)??(model.unit.weaponKits.find(k=>k.id===chosen)?.cost||0));
 }
-export function respawnSeconds(root,actor,kit){return loadoutCost(root,actor,kit)/10;}
+export function respawnSeconds(root,actor,kit){return loadoutCost(root,actor,kit)*2;}
 export function costLabel(root,actor,kit){return `${loadoutCost(root,actor,kit)}C ${respawnSeconds(root,actor,kit)}S`;}
 export function kitSlot(data, kit) {
   return data.kitSlots?.[kit] ?? 1;
@@ -96,7 +96,7 @@ export function normalizeLoadout(root, value = {}) {
   const kit = (loadoutSpec(data,value.kit)||Object.hasOwn(data.kitSlots, value.kit))
     ? value.kit
     : (data.unit.defaultWeaponKit||data.unit.weaponKits[0].id);
-  return { unit: id, kit, main: 1, secondary: secondarySlots(data,kit).length>0 };
+  return { unit: id, kit, main: 1, secondary: secondarySlots(unitData(root,{unitId:id,kit}),kit).length>0 };
 }
 
 export function normalizeInventory(value) {

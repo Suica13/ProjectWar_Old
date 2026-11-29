@@ -108,8 +108,8 @@
   "attributes": {
     "name": "陆战型吉姆[武器货柜]",
     "stats": {
-      "hp": 22500,
-      "en": 750,
+      "hp": 34800,
+      "en": 1125,
       "cost": 375,
       "adaptability": {
         "ground": 100,
@@ -127,45 +127,48 @@
     },
     "defenses": {
       "shell": {
-        "percent": 15,
-        "flat": 150
+        "percent": 7.5,
+        "flat": 75
       },
       "beam": {
-        "percent": 5,
+        "percent": 2.5,
         "flat": 0
       },
       "melee": {
-        "percent": 10,
-        "flat": 125
+        "percent": 5,
+        "flat": 62.5
       },
       "dp": {
-        "percent": 10,
-        "flat": 15
+        "percent": 5,
+        "flat": 7.5
       }
     },
     "shield": {
       "hp": 7500,
       "defenses": {
         "shell": {
-          "percent": 10,
-          "flat": 25
+          "percent": 5,
+          "flat": 12.5
         },
         "beam": {
           "percent": 0,
           "flat": 0
         },
         "melee": {
-          "percent": 5,
-          "flat": 150
+          "percent": 2.5,
+          "flat": 75
         },
         "dp": {
-          "percent": 10,
-          "flat": 25
+          "percent": 5,
+          "flat": 12.5
         }
       }
     },
     "boostCapacity": 110,
-    "combatRole": "support"
+    "combatRole": "support",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79_G/RGM_79_G_WithBackpack.ini",

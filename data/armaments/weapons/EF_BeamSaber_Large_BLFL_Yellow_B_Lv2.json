@@ -12,10 +12,10 @@
     "sourceName": "EF_BeamSaber_Large_BLFL_Yellow_B",
     "slot": "secondary",
     "clip": "Common_Melee_B_L",
-    "damagePerShot": 8500,
+    "damagePerShot": 21250,
     "damageComponents": {
-      "melee": 4250,
-      "meleeBeam": 4250
+      "melee": 10625,
+      "meleeBeam": 10625
     },
     "hitsPerShot": 1,
     "attack": {
@@ -187,7 +187,18 @@
       "Cqb_Fire_1_Pink_L"
     ],
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "melee": 10625,
+          "meleeBeam": 10625
+        },
+        "dp": 950
+      }
+    },
+    "boostLungeSpeedPercent": 50,
+    "boostLungeHeat": 10
   },
   "presentation": {
     "layers": [

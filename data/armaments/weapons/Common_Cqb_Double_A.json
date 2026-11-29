@@ -16,10 +16,10 @@
     "sourceName": "Common_Cqb_Double_A",
     "slot": "secondary",
     "clip": "Common_Melee_Double_A",
-    "damagePerShot": 4000,
+    "damagePerShot": 10000,
     "damageComponents": {
-      "melee": 2000,
-      "meleeShell": 2000
+      "melee": 5000,
+      "meleeShell": 5000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -234,7 +234,18 @@
         "Cqb_Fire_1_White_L"
       ]
     ],
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "melee": 5000,
+          "meleeShell": 5000
+        },
+        "dp": 500
+      }
+    },
+    "boostLungeSpeedPercent": 50,
+    "boostLungeHeat": 10
   },
   "presentation": {
     "layers": [],
