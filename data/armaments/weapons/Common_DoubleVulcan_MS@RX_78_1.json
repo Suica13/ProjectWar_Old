@@ -247,7 +247,8 @@
         "opaque": true
       },
       "alpha": 1,
-      "lengthScale": 0.5
+      "lengthScale": 0.5,
+      "spreadAngle": 5
     },
     "hitEffect": "MG_Hit_1",
     "sound": {
@@ -311,7 +312,8 @@
       "interval": 0.1,
       "cooldown": 4
     },
-    "presentationFamily": "machine_gun"
+    "presentationFamily": "machine_gun",
+    "accuracyDefaultsVersion": 1
   },
   "presentation": {
     "layers": [],

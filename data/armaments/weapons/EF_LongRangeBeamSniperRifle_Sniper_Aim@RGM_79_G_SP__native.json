@@ -57,7 +57,9 @@
         "alpha": 0.35,
         "width": 11,
         "glow": 16
-      }
+      },
+      "scopedSpreadAngle": 2,
+      "spreadAngle": 15
     },
     "damageComponents": {
       "beam": 20000,
@@ -187,7 +189,7 @@
       "reload": 0,
       "interval": 1,
       "windup": 0,
-      "speed": 1200,
+      "speed": 2400,
       "range": 1500,
       "switchTime": 0.1,
       "projectileSpeedMultiplier": 8
@@ -225,7 +227,8 @@
     "continuousFirePose": false,
     "readyDisplayIndex": 0,
     "presentationFamily": "beam",
-    "balanceTemplate": "charge-preserved"
+    "balanceTemplate": "charge-preserved",
+    "accuracyDefaultsVersion": 1
   },
   "presentation": {
     "layers": [

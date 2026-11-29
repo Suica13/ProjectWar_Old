@@ -57,7 +57,8 @@
         "alpha": 0.35,
         "width": 11,
         "glow": 16
-      }
+      },
+      "spreadAngle": 3
     },
     "hitEffect": "Beam_Hit_2_Pink",
     "sound": {
@@ -198,7 +199,8 @@
     "chargeEffect": "Beam_Charge_1_Pink",
     "chargeFullEffect": "Beam_Charge_4_Pink",
     "presentationFamily": "beam",
-    "balanceTemplate": "charge-preserved"
+    "balanceTemplate": "charge-preserved",
+    "accuracyDefaultsVersion": 1
   },
   "presentation": {
     "layers": [

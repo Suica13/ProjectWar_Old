@@ -499,7 +499,8 @@
         "reloadEnergy": 60,
         "infiniteAmmo": false,
         "fireMode": "auto",
-        "presentationFamily": "machine_gun"
+        "presentationFamily": "machine_gun",
+        "accuracyDefaultsVersion": 1
       },
       "EF_GroundTypeBeamRifle": {
         "type": "beam",
@@ -590,7 +591,8 @@
         },
         "fireMode": "semi",
         "pellets": 1,
-        "presentationFamily": "beam"
+        "presentationFamily": "beam",
+        "accuracyDefaultsVersion": 1
       },
       "EF_GroundTypeMissileLauncher": {
         "type": "shell",
@@ -716,7 +718,8 @@
         ],
         "lockSeconds": 1,
         "role": "guided_missile",
-        "presentationFamily": "missile"
+        "presentationFamily": "missile",
+        "accuracyDefaultsVersion": 1
       },
       "EF_GroundTypeBazooka": {
         "type": "shell",
@@ -805,7 +808,8 @@
         "reloadEnergy": 165,
         "infiniteAmmo": false,
         "fireMode": "semi",
-        "presentationFamily": "bazooka"
+        "presentationFamily": "bazooka",
+        "accuracyDefaultsVersion": 1
       },
       "EF_180mmCannon": {
         "type": "shell",
@@ -914,7 +918,8 @@
             "barrel": 0
           }
         ],
-        "presentationFamily": "cannon"
+        "presentationFamily": "cannon",
+        "accuracyDefaultsVersion": 1
       },
       "head_vulcan_burst": {
         "type": "shell",
@@ -1008,7 +1013,8 @@
           "count": 16,
           "interval": 0.1,
           "cooldown": 4
-        }
+        },
+        "accuracyDefaultsVersion": 1
       },
       "cannon_shoulder_pair": {
         "type": "shell",
@@ -1125,7 +1131,8 @@
             "barrel": 1
           }
         ],
-        "presentationFamily": "cannon"
+        "presentationFamily": "cannon",
+        "accuracyDefaultsVersion": 1
       }
     }
   }

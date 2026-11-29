@@ -157,7 +157,8 @@
         "width": 5,
         "glow": 2
       },
-      "alpha": 0.85
+      "alpha": 0.85,
+      "spreadAngle": 10
     },
     "hitEffect": "Explosion_Hit_1_S",
     "sound": {
@@ -244,7 +245,8 @@
         "barrel": 1
       }
     ],
-    "presentationFamily": "cannon"
+    "presentationFamily": "cannon",
+    "accuracyDefaultsVersion": 1
   },
   "presentation": {
     "layers": [],

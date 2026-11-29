@@ -39,9 +39,9 @@ export function drawArtilleryWarnings(ctx,projectiles,data,team,time,scale=2.6){
   const model=unitData(data,p),w=model.weapons[p.slot];
   const radius=splashRadii(w,scale).outer;
   const progress=Math.max(0,Math.min(1,1-p.flightRemaining/(w.mortar.delay||3)));
-  ctx.save();ctx.translate(p.groundTarget.x,p.groundTarget.y);ctx.strokeStyle=p.team===team?'#ffce65':'#ff4a52';ctx.fillStyle=ctx.strokeStyle;
-  ctx.globalAlpha=.08+.05*Math.sin(time*9)**2;ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);ctx.fill();
-  ctx.globalAlpha=.85;ctx.lineWidth=3;ctx.stroke();ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,0,radius*.88,-Math.PI/2,-Math.PI/2+progress*Math.PI*2);ctx.stroke();
+  ctx.save();ctx.translate(p.groundTarget.x,p.groundTarget.y);ctx.strokeStyle=p.team===team?'#c9b780':'#d97875';ctx.fillStyle=ctx.strokeStyle;
+  ctx.globalAlpha=.035+.015*Math.sin(time*3)**2;ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);ctx.fill();
+  ctx.globalAlpha=.5;ctx.lineWidth=2;ctx.stroke();ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,radius*.88,-Math.PI/2,-Math.PI/2+progress*Math.PI*2);ctx.stroke();
   ctx.beginPath();ctx.moveTo(-12,0);ctx.lineTo(12,0);ctx.moveTo(0,-12);ctx.lineTo(0,12);ctx.stroke();ctx.restore();
  }
 }

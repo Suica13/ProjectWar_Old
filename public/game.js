@@ -935,8 +935,8 @@ function updateHud(me) {
     ["hp", model.unit.stats.hp, "hp"],
   ]) {
     $(`${label}Text`).textContent =
-      `${Math.ceil(me[key]).toLocaleString()} / ${max.toLocaleString()}`;
-    $(`${label}Bar`).style.width = `${max ? (100 * me[key]) / max : 0}%`;
+      `${Math.max(0,Math.ceil(me[key])).toLocaleString()} / ${max.toLocaleString()}`;
+    $(`${label}Bar`).style.width = `${max ? Math.max(0,Math.min(100,(100 * me[key]) / max)) : 0}%`;
   }
   $("hpText").closest(".meter").classList.toggle("low", me.hp / model.unit.stats.hp < 0.25);
   document.querySelector(".unit-energy").classList.toggle("low", me.en / model.unit.stats.en < 0.25);
@@ -1142,7 +1142,7 @@ function drawWorld(me, actors, time) {
     ctx.fillRect(
       p.x - 43,
       p.y - 66,
-      (86 * a.hp) / unitData(data, a).unit.stats.hp,
+      86 * Math.max(0,Math.min(1,a.hp / unitData(data, a).unit.stats.hp)),
       5,
     );
     text(

@@ -65,7 +65,8 @@
         "glow": 4,
         "opaque": true
       },
-      "alpha": 1
+      "alpha": 1,
+      "spreadAngle": 5
     },
     "hitEffect": "MG_Hit_1_S",
     "sound": {
@@ -207,7 +208,8 @@
     "weaponClass": "shell_shotgun",
     "balanceStatus": "placeholder",
     "template": "shell_shotgun",
-    "fireMode": "semi"
+    "fireMode": "semi",
+    "accuracyDefaultsVersion": 1
   },
   "presentation": {
     "layers": [

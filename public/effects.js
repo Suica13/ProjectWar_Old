@@ -124,7 +124,7 @@ export function drawEffect(
   ctx.scale(effect.mirrorX ? -size : size, size);
   ctx.globalAlpha *= effect.alpha;
   if(effect.hueRotate)ctx.filter = `hue-rotate(${effect.hueRotate}deg)`;
-  if (/Cqb_(Fire|Hit)|Beam_Fire|MG_Fire|BZ_Fire/.test(id)) {
+  if (!effect.noGlow && /Cqb_(Fire|Hit)|Beam_Fire|MG_Fire|BZ_Fire/.test(id)) {
     ctx.shadowColor = /Pink/.test(id) ? "#ff83cf66" : /Yellow/.test(id) ? "#ffe57966" : /Cqb_Hit/.test(id) ? "#fff1b740" : "#ffd38a66";
     const blur = /Cqb_Hit/.test(id) ? 4 : 6;
     if (typeof document !== "undefined" && ctx.getTransform) {

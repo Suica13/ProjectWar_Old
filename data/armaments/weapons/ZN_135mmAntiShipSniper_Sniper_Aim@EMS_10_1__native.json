@@ -57,7 +57,9 @@
         "alpha": 0.35,
         "width": 7,
         "glow": 16
-      }
+      },
+      "scopedSpreadAngle": 2,
+      "spreadAngle": 15
     },
     "damageComponents": {
       "shell": 20000
@@ -190,7 +192,7 @@
       "reload": 0,
       "interval": 1,
       "windup": 0,
-      "speed": 1200,
+      "speed": 2400,
       "range": 1500,
       "switchTime": 0.1,
       "projectileSpeedMultiplier": 8
@@ -226,7 +228,8 @@
     },
     "disabled": false,
     "switchAnimation": false,
-    "template": "sniper_single"
+    "template": "sniper_single",
+    "accuracyDefaultsVersion": 1
   },
   "presentation": {
     "layers": [],

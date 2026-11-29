@@ -139,7 +139,8 @@
         "width": 3,
         "glow": 0
       },
-      "groundTarget": true
+      "groundTarget": true,
+      "spreadAngle": 4.021990177020111
     },
     "hitEffect": "Explosion_Hit_1_XL",
     "sound": {
@@ -309,13 +310,14 @@
     "disabled": false,
     "mortar": {
       "range": 3200,
-      "radius": 150,
+      "radius": 225,
       "delay": 3,
       "channel": 3,
       "count": 8,
       "interval": 0.3
     },
-    "template": "mortar_barrage"
+    "template": "mortar_barrage",
+    "accuracyDefaultsVersion": 1
   },
   "presentation": {
     "layers": [],

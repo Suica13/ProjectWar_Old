@@ -51,7 +51,8 @@
         "glow": 4,
         "opaque": true
       },
-      "alpha": 1
+      "alpha": 1,
+      "spreadAngle": 5
     },
     "hitEffect": "Explosion_Hit_1",
     "sound": {
@@ -189,7 +190,8 @@
       "hpPercent": 5
     },
     "balanceStatus": "placeholder",
-    "template": "flamethrower"
+    "template": "flamethrower",
+    "accuracyDefaultsVersion": 1
   },
   "presentation": {
     "layers": [],

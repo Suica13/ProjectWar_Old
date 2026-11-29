@@ -122,5 +122,11 @@ export function compileArmaments(source,armory){
   }
  }
  applyEquipment(output,armory);
+ // Dedicated subdued mortar effects: shared bazooka/cannon assets stay unchanged.
+ for(const model of [output,...Object.values(output.roster)])for(const w of model.weapons){if(!w.mortar)continue;
+  const quiet=id=>{if(!id||!output.effects[id])return id;const key='Mortar_Subdued_'+id;output.effects[key]={...structuredClone(output.effects[id]),alpha:(output.effects[id].alpha??1)*.5,noGlow:true,scaleFrom:output.effects[id].scaleFrom*.85,scaleTo:output.effects[id].scaleTo*.85};return key;};
+  w.hitEffect=quiet(w.hitEffect);w.muzzleEffects=(w.muzzleEffects||[]).map(quiet);
+  w.projectile.alpha=Math.min(w.projectile.alpha??1,.5);w.projectile.tracer=false;delete w.projectile.trail;
+ }
  return output;
 }

@@ -227,7 +227,8 @@
     },
     "description": "指定目标格为圆心，半径3格圆形范围造成30000基础实弹伤害；每条命限用1次。",
     "balanceStatus": "placeholder",
-    "template": "nuke"
+    "template": "nuke",
+    "accuracyDefaultsVersion": 1
   },
   "presentation": {
     "layers": [

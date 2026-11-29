@@ -32183,7 +32183,8 @@
           "alpha": 0.35,
           "width": 11,
           "glow": 16
-        }
+        },
+        "spreadAngle": 5
       },
       "hitEffect": "Beam_Hit_2_Pink",
       "sound": {
@@ -32250,6 +32251,7 @@
       "presentationFamily": "beam",
       "balanceTemplate": "EF_GroundTypeBeamRifle",
       "balanceStatus": "template",
+      "accuracyDefaultsVersion": 1,
       "continuousFirePose": false,
       "readyDisplayIndex": 0
     },
@@ -32470,7 +32472,8 @@
           "opaque": true
         },
         "alpha": 1,
-        "lengthScale": 0.5
+        "lengthScale": 0.5,
+        "spreadAngle": 5
       },
       "hitEffect": "MG_Hit_1",
       "sound": {
@@ -32535,6 +32538,7 @@
         "cooldown": 4
       },
       "presentationFamily": "machine_gun",
+      "accuracyDefaultsVersion": 1,
       "continuousFirePose": true,
       "readyDisplayIndex": 0
     },
@@ -32748,7 +32752,8 @@
           "glow": 4,
           "opaque": true
         },
-        "alpha": 1
+        "alpha": 1,
+        "spreadAngle": 5
       },
       "hitEffect": "MG_Hit_1",
       "sound": {
@@ -32809,6 +32814,7 @@
       "presentationFamily": "machine_gun",
       "balanceTemplate": "EF_100mmMG",
       "balanceStatus": "template",
+      "accuracyDefaultsVersion": 1,
       "continuousFirePose": false,
       "readyDisplayIndex": 0
     },
@@ -32931,7 +32937,8 @@
           "alpha": 0.45,
           "width": 15.2,
           "glow": 0
-        }
+        },
+        "spreadAngle": 5
       },
       "hitEffect": "Explosion_Hit_1",
       "sound": {
@@ -32996,6 +33003,7 @@
       "presentationFamily": "bazooka",
       "balanceTemplate": "EF_GroundTypeBazooka",
       "balanceStatus": "template",
+      "accuracyDefaultsVersion": 1,
       "continuousFirePose": false,
       "readyDisplayIndex": 0
     }
@@ -34480,6 +34488,98 @@
       "drift": 0,
       "sounds": [],
       "crossFade": true
+    },
+    "Mortar_Subdued_Explosion_Hit_1_XL": {
+      "texture": "textures/Explosion_Hit_1.png",
+      "frames": 5,
+      "startFrame": 0,
+      "endFrame": 4,
+      "fps": 9,
+      "scaleFrom": 2.3375,
+      "scaleTo": 2.3375,
+      "alpha": 0.425,
+      "rotation": -90,
+      "offset": {
+        "x": -1,
+        "y": 0
+      },
+      "drift": 0,
+      "sounds": [
+        {
+          "file": "../sounds/Explosion_Hit_1.ogg",
+          "volume": 0.35
+        }
+      ],
+      "source": "MOD native Explosion_Hit_1_XL",
+      "duration": 0.5555555555555556,
+      "noGlow": true
+    },
+    "Mortar_Subdued_BZ_Fire_1": {
+      "texture": "textures/BZ_Fire_1.png",
+      "frames": 5,
+      "startFrame": 0,
+      "endFrame": 4,
+      "fps": 6,
+      "scaleFrom": 1.0625,
+      "scaleTo": 1.0625,
+      "alpha": 0.425,
+      "rotation": -90,
+      "offset": {
+        "x": -2.5,
+        "y": 20
+      },
+      "drift": 0,
+      "attached": false,
+      "sounds": [],
+      "source": "MOD native turret shoot_flame: BZ_Fire_1",
+      "duration": 0.8333333333333334,
+      "noGlow": true
+    },
+    "Mortar_Subdued_Explosion_Hit_1": {
+      "texture": "textures/Explosion_Hit_1.png",
+      "frames": 5,
+      "startFrame": 0,
+      "endFrame": 4,
+      "fps": 9,
+      "scaleFrom": 1.1475,
+      "scaleTo": 1.1475,
+      "alpha": 0.425,
+      "rotation": -90,
+      "offset": {
+        "x": -1,
+        "y": 10
+      },
+      "drift": 0,
+      "sounds": [
+        {
+          "file": "../sounds/Explosion_Hit_1.ogg",
+          "volume": 0.35
+        }
+      ],
+      "source": "Resource/Image/Fx/Weapon/Shell/Common/Explosion_Hit_1.gw",
+      "duration": 0.5555555555555556,
+      "noGlow": true
+    },
+    "Mortar_Subdued_BZ_Fire_1_S": {
+      "texture": "textures/BZ_Fire_1.png",
+      "frames": 5,
+      "startFrame": 0,
+      "endFrame": 4,
+      "fps": 6,
+      "scaleFrom": 0.6375,
+      "scaleTo": 0.6375,
+      "alpha": 0.425,
+      "rotation": -90,
+      "offset": {
+        "x": -2.5,
+        "y": 15
+      },
+      "drift": 0,
+      "attached": false,
+      "sounds": [],
+      "source": "MOD native turret shoot_flame: BZ_Fire_1_S",
+      "duration": 0.8333333333333334,
+      "noGlow": true
     }
   },
   "audio": {
@@ -45790,7 +45890,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -45850,6 +45951,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -45996,7 +46098,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -46060,6 +46163,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -46183,7 +46287,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -46247,6 +46352,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         }
@@ -58879,7 +58985,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -58939,6 +59046,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -59085,7 +59193,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -59149,6 +59258,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -59208,7 +59318,9 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "scopedSpreadAngle": 2,
+            "spreadAngle": 15
           },
           "hitEffect": "Explosion_Hit_2_XS",
           "sound": {
@@ -59329,7 +59441,7 @@
             "reload": 2,
             "interval": 1,
             "windup": 0,
-            "speed": 1200,
+            "speed": 2400,
             "range": 1500,
             "switchTime": 0.1,
             "projectileSpeedMultiplier": 8
@@ -59349,6 +59461,7 @@
           "displayIndex": 0,
           "balanceStatus": "placeholder",
           "template": "sniper_single",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "sniper"
@@ -59473,7 +59586,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -59537,6 +59651,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -59593,6 +59708,8 @@
               "glow": 4,
               "opaque": true
             },
+            "scopedSpreadAngle": 2,
+            "spreadAngle": 15,
             "alpha": 1
           },
           "damageComponents": {
@@ -59721,7 +59838,7 @@
             "reload": 0,
             "interval": 1,
             "windup": 0,
-            "speed": 1200,
+            "speed": 2400,
             "range": 1500,
             "switchTime": 0.1,
             "projectileSpeedMultiplier": 8
@@ -59753,6 +59870,7 @@
           "disabled": false,
           "switchAnimation": false,
           "template": "sniper_single",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "sniper"
@@ -70272,7 +70390,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 5
           },
           "changeHeldWeapon": true,
           "partBreakModifier": 1,
@@ -70429,6 +70548,7 @@
           "displayIndex": 0,
           "balanceStatus": "placeholder",
           "template": "beam_shotgun",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "beam"
@@ -70518,7 +70638,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 5
           },
           "changeHeldWeapon": true,
           "partBreakModifier": 1,
@@ -70678,6 +70799,7 @@
           },
           "balanceStatus": "placeholder",
           "template": "beam_shotgun",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "beam",
@@ -70859,7 +70981,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -70959,6 +71083,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -71141,7 +71266,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -71241,6 +71368,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0,
           "disabled": true
@@ -82118,7 +82246,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -82178,6 +82307,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -82332,7 +82462,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -82398,6 +82529,7 @@
           "pellets": 1,
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -82548,7 +82680,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -82648,6 +82782,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         }
@@ -93275,7 +93410,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -93335,6 +93471,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -93481,7 +93618,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -93545,6 +93683,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         }
@@ -104370,7 +104509,9 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "scopedSpreadAngle": 2,
+            "spreadAngle": 15
           },
           "damageComponents": {
             "beam": 6000,
@@ -104493,7 +104634,7 @@
             "reload": 0,
             "interval": 1,
             "windup": 0,
-            "speed": 1200,
+            "speed": 2400,
             "range": 1500,
             "switchTime": 0.5,
             "projectileSpeedMultiplier": 8
@@ -104510,6 +104651,7 @@
           "icon": "ui/weapon-icons/BeamRifle_1.png",
           "balanceStatus": "placeholder",
           "template": "sniper_single",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "beam"
@@ -104746,7 +104888,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -104806,6 +104949,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 2
         },
@@ -104860,7 +105004,9 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "scopedSpreadAngle": 2,
+            "spreadAngle": 15
           },
           "damageComponents": {
             "beam": 20000,
@@ -104990,7 +105136,7 @@
             "reload": 0,
             "interval": 1,
             "windup": 0,
-            "speed": 1200,
+            "speed": 2400,
             "range": 1500,
             "switchTime": 0.1,
             "projectileSpeedMultiplier": 8
@@ -105028,7 +105174,8 @@
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "beam",
-          "balanceTemplate": "charge-preserved"
+          "balanceTemplate": "charge-preserved",
+          "accuracyDefaultsVersion": 1
         }
       ],
       "skills": [
@@ -116467,6 +116614,7 @@
           "description": "指定目标格为圆心，半径3格圆形范围造成30000基础实弹伤害；每条命限用1次。",
           "balanceStatus": "placeholder",
           "template": "nuke",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -128136,7 +128284,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -128196,6 +128345,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -128401,7 +128551,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -128461,6 +128612,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -128648,7 +128800,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -128708,6 +128861,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "disabled": true
@@ -128855,7 +129009,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -128955,6 +129111,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -129175,7 +129332,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -129235,6 +129393,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         }
@@ -139885,7 +140044,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -139945,6 +140105,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -150592,7 +150753,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -150652,6 +150814,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -150784,7 +150947,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -150848,6 +151012,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 3
         },
@@ -150975,7 +151140,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -151039,6 +151205,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -151233,7 +151400,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -151293,6 +151461,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         }
@@ -162858,6 +163027,7 @@
             "forwardOffset": -5,
             "rotation": 0,
             "alpha": 1,
+            "spreadAngle": 5,
             "groundTarget": true
           },
           "hitEffect": "Explosion_Hit_1",
@@ -163004,6 +163174,7 @@
           "balanceStatus": "placeholder",
           "displayIndex": 2,
           "template": "grenade",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 2,
           "secondaryWindup": 0.35,
@@ -163157,7 +163328,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -163221,6 +163393,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 3
         },
@@ -163461,7 +163634,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -163521,6 +163695,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -163646,7 +163821,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -163710,6 +163886,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -163902,7 +164079,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -163962,6 +164140,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         }
@@ -175721,7 +175900,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -175781,6 +175961,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -175927,7 +176108,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -175991,6 +176173,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         }
@@ -186710,7 +186893,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -186770,6 +186954,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -186916,7 +187101,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -186980,6 +187166,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -187114,7 +187301,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -187214,6 +187403,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         }
@@ -198734,7 +198924,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -198794,6 +198985,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -198949,7 +199141,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -199049,6 +199243,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0,
           "fireMode": "burst"
@@ -199177,7 +199372,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -199241,6 +199437,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -199370,7 +199567,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -199451,6 +199649,7 @@
           ],
           "presentationFamily": "cannon",
           "balanceTemplate": "EF_180mmCannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         }
@@ -211266,7 +211465,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -211326,6 +211526,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -211531,7 +211732,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -211591,6 +211793,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -211778,7 +211981,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -211838,6 +212042,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "disabled": true
@@ -212069,7 +212274,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -212129,6 +212335,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0,
           "firingMoveMultiplier": 0.5
@@ -223526,7 +223733,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -223586,6 +223794,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -223719,7 +223928,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -223800,6 +224010,7 @@
           ],
           "presentationFamily": "cannon",
           "balanceTemplate": "EF_180mmCannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -223986,7 +224197,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -224046,6 +224258,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         }
@@ -235370,7 +235583,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -235470,6 +235685,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -235662,7 +235878,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -235762,6 +235980,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -235936,7 +236155,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -236036,6 +236257,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0,
           "disabled": true
@@ -246691,7 +246913,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -246751,6 +246974,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -246897,7 +247121,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -246961,6 +247186,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         }
@@ -257593,7 +257819,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -257653,6 +257880,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -257799,7 +258027,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -257863,6 +258092,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         }
@@ -269700,6 +269930,7 @@
             "forwardOffset": -5,
             "rotation": 0,
             "alpha": 1,
+            "spreadAngle": 5,
             "groundTarget": true
           },
           "hitEffect": "Explosion_Hit_1",
@@ -269846,6 +270077,7 @@
           "balanceStatus": "placeholder",
           "displayIndex": 2,
           "template": "grenade",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 2,
           "secondaryWindup": 0.35,
@@ -270083,7 +270315,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -270143,6 +270376,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -270268,7 +270502,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -270332,6 +270567,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         }
@@ -280524,7 +280760,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -280612,6 +280849,7 @@
             }
           ],
           "presentationFamily": "cannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -280761,7 +280999,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -280849,6 +281088,7 @@
             }
           ],
           "presentationFamily": "cannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "disabled": true
@@ -281042,7 +281282,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -281102,6 +281343,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -281293,7 +281535,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -281353,6 +281596,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -281425,20 +281669,12 @@
             "forwardOffset": -5,
             "rotation": 0,
             "motion": "mortar",
-            "trail": {
-              "kind": "shell",
-              "texture": "projectiles/Cannon_1.png",
-              "color": "#ffe4a0",
-              "lifetime": 0.14,
-              "alpha": 0.55,
-              "width": 5,
-              "glow": 2
-            },
             "groundTarget": true,
-            "alpha": 0.85,
-            "tracer": true
+            "spreadAngle": 4.021990177020111,
+            "alpha": 0.5,
+            "tracer": false
           },
-          "hitEffect": "Explosion_Hit_1_XL",
+          "hitEffect": "Mortar_Subdued_Explosion_Hit_1_XL",
           "sound": {
             "file": "../../sounds/ShellCannon_1.ogg",
             "volume": 0.6
@@ -281450,7 +281686,7 @@
             "space": 1
           },
           "muzzleEffects": [
-            "BZ_Fire_1"
+            "Mortar_Subdued_BZ_Fire_1"
           ],
           "nativePayload": {
             "offsetRandomXY": 100,
@@ -281580,7 +281816,7 @@
           "disabled": true,
           "mortar": {
             "range": 3200,
-            "radius": 150,
+            "radius": 225,
             "delay": 3,
             "channel": 6.75,
             "count": 3,
@@ -281620,6 +281856,7 @@
             ]
           },
           "template": "mortar_barrage",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "mortar"
@@ -292371,7 +292608,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -292431,6 +292669,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -292577,7 +292816,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -292641,6 +292881,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -292833,7 +293074,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -292893,6 +293135,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         }
@@ -304044,7 +304287,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -304104,6 +304348,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -315631,7 +315876,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -315691,6 +315937,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -316003,7 +316250,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -316063,6 +316311,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -327445,7 +327694,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -327505,6 +327755,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -327740,7 +327991,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -327800,6 +328052,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -327925,7 +328178,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -327989,6 +328243,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         }
@@ -338211,7 +338466,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -338271,6 +338527,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -338583,7 +338840,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -338643,6 +338901,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         }
@@ -352118,7 +352377,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1_S",
           "sound": {
@@ -352261,6 +352521,7 @@
           "balanceStatus": "placeholder",
           "template": "shell_shotgun",
           "fireMode": "semi",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "shell_shotgun"
@@ -352508,7 +352769,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -352568,6 +352830,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -352693,7 +352956,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -352757,6 +353021,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -352977,7 +353242,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -353037,6 +353303,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         }
@@ -367523,7 +367790,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1_S",
           "sound": {
@@ -367666,6 +367934,7 @@
           "balanceStatus": "placeholder",
           "template": "shell_shotgun",
           "fireMode": "semi",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "shell_shotgun"
@@ -367831,7 +368100,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -367891,6 +368161,7 @@
           "fireMode": "burst",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0,
           "fireCycle": [
@@ -368107,7 +368378,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -368231,6 +368504,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0,
           "fireMode": "burst"
@@ -368422,7 +368696,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -368546,6 +368822,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0,
           "fireMode": "burst",
@@ -380791,7 +381068,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -380851,6 +381129,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -380997,7 +381276,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -381061,6 +381341,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -381113,7 +381394,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 5
           },
           "changeHeldWeapon": false,
           "partBreakModifier": 1,
@@ -381251,6 +381533,7 @@
           "switchAnimation": false,
           "balanceStatus": "placeholder",
           "template": "beam_shotgun",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "beam"
@@ -381375,7 +381658,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -381439,6 +381723,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         }
@@ -391886,7 +392171,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -391946,6 +392232,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -391999,7 +392286,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 5
           },
           "changeHeldWeapon": false,
           "partBreakModifier": 1,
@@ -392139,6 +392427,7 @@
           "switchAnimation": false,
           "balanceStatus": "placeholder",
           "template": "beam_shotgun",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "beam"
@@ -392267,7 +392556,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -392331,6 +392621,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         }
@@ -403053,7 +403344,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -403117,6 +403409,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -403274,7 +403567,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -403340,6 +403634,7 @@
           "pellets": 1,
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -403490,7 +403785,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -403590,6 +403887,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -403743,7 +404041,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -403843,6 +404143,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0,
           "disabled": true
@@ -404036,7 +404337,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -404136,6 +404439,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -404331,7 +404635,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -404431,6 +404737,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0,
           "disabled": true
@@ -404484,7 +404791,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 5
           },
           "changeHeldWeapon": false,
           "partBreakModifier": 1,
@@ -404622,6 +404930,7 @@
           "switchAnimation": false,
           "balanceStatus": "placeholder",
           "template": "beam_shotgun",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "beam"
@@ -415415,7 +415724,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -415475,6 +415785,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -415625,7 +415936,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 3
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -415691,6 +416003,7 @@
           "pellets": 1,
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         }
@@ -427523,7 +427836,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -427583,6 +427897,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -427733,7 +428048,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 3
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -427799,6 +428115,7 @@
           "pellets": 1,
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         }
@@ -434119,7 +434436,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -434200,6 +434518,7 @@
           ],
           "presentationFamily": "cannon",
           "balanceTemplate": "EF_180mmCannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -434412,7 +434731,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -434472,6 +434792,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -434544,20 +434865,12 @@
             "forwardOffset": -5,
             "rotation": 0,
             "motion": "mortar",
-            "trail": {
-              "kind": "shell",
-              "texture": "projectiles/Cannon_1.png",
-              "color": "#ffe4a0",
-              "lifetime": 0.14,
-              "alpha": 0.55,
-              "width": 5,
-              "glow": 2
-            },
             "groundTarget": true,
-            "alpha": 0.85,
-            "tracer": true
+            "spreadAngle": 4.021990177020111,
+            "alpha": 0.5,
+            "tracer": false
           },
-          "hitEffect": "Explosion_Hit_1_XL",
+          "hitEffect": "Mortar_Subdued_Explosion_Hit_1_XL",
           "sound": {
             "file": "../../sounds/ShellCannon_1.ogg",
             "volume": 0.6
@@ -434569,7 +434882,7 @@
             "space": 1
           },
           "muzzleEffects": [
-            "BZ_Fire_1"
+            "Mortar_Subdued_BZ_Fire_1"
           ],
           "nativePayload": {
             "offsetRandomXY": 100,
@@ -434699,7 +435012,7 @@
           "disabled": false,
           "mortar": {
             "range": 3200,
-            "radius": 150,
+            "radius": 225,
             "delay": 3,
             "channel": 6.75,
             "count": 3,
@@ -434739,6 +435052,7 @@
             ]
           },
           "template": "mortar_barrage",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "mortar"
@@ -445659,7 +445973,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -445719,6 +446034,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -445868,7 +446184,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -445949,6 +446266,7 @@
           ],
           "presentationFamily": "cannon",
           "balanceTemplate": "EF_180mmCannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         }
@@ -457848,7 +458166,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 3
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -457914,6 +458233,7 @@
           "pellets": 1,
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -458087,7 +458407,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 3
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -458153,6 +458474,7 @@
           "pellets": 1,
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "disabled": true
@@ -458279,7 +458601,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -458343,6 +458666,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -458568,7 +458892,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -458628,6 +458953,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 2
         }
@@ -470111,7 +470437,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -470171,6 +470498,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -470391,7 +470719,8 @@
               "opaque": true
             },
             "alpha": 1,
-            "lengthScale": 0.5
+            "lengthScale": 0.5,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -470456,6 +470785,7 @@
             "cooldown": 4
           },
           "presentationFamily": "machine_gun",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -470586,7 +470916,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -470652,6 +470983,7 @@
           "pellets": 1,
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         }
@@ -483368,7 +483700,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -483434,6 +483767,7 @@
           "pellets": 1,
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -483580,7 +483914,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -483644,6 +483979,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -483869,7 +484205,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -483929,6 +484266,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -484149,7 +484487,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -484209,6 +484548,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         }
@@ -494848,7 +495188,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -494908,6 +495249,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -495054,7 +495396,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -495118,6 +495461,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -495338,7 +495682,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -495398,6 +495743,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         }
@@ -506195,7 +506541,9 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "scopedSpreadAngle": 2,
+            "spreadAngle": 15
           },
           "damageComponents": {
             "beam": 6000,
@@ -506318,7 +506666,7 @@
             "reload": 0,
             "interval": 1,
             "windup": 0,
-            "speed": 1200,
+            "speed": 2400,
             "range": 1500,
             "switchTime": 0.5,
             "projectileSpeedMultiplier": 8
@@ -506335,6 +506683,7 @@
           "icon": "ui/weapon-icons/BeamRifle_1.png",
           "balanceStatus": "placeholder",
           "template": "sniper_single",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "beam"
@@ -506571,7 +506920,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -506631,6 +506981,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 2
         },
@@ -506685,7 +507036,9 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "scopedSpreadAngle": 2,
+            "spreadAngle": 15
           },
           "damageComponents": {
             "beam": 20000,
@@ -506815,7 +507168,7 @@
             "reload": 0,
             "interval": 1,
             "windup": 0,
-            "speed": 1200,
+            "speed": 2400,
             "range": 1500,
             "switchTime": 0.1,
             "projectileSpeedMultiplier": 8
@@ -506853,7 +507206,8 @@
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "beam",
-          "balanceTemplate": "charge-preserved"
+          "balanceTemplate": "charge-preserved",
+          "accuracyDefaultsVersion": 1
         }
       ],
       "skills": [
@@ -517960,7 +518314,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -518024,6 +518379,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -518259,7 +518615,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -518319,6 +518676,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -518444,7 +518802,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 3
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -518510,6 +518869,7 @@
           "pellets": 1,
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -518638,7 +518998,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -518719,6 +519080,7 @@
           ],
           "presentationFamily": "cannon",
           "balanceTemplate": "EF_180mmCannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -518868,7 +519230,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -518968,6 +519332,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         }
@@ -530089,7 +530454,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -530153,6 +530519,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -530388,7 +530755,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -530448,6 +530816,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -530573,7 +530942,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 3
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -530639,6 +531009,7 @@
           "pellets": 1,
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -530767,7 +531138,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -530848,6 +531220,7 @@
           ],
           "presentationFamily": "cannon",
           "balanceTemplate": "EF_180mmCannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -530997,7 +531370,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -531097,6 +531472,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         }
@@ -537557,7 +537933,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -537638,6 +538015,7 @@
           ],
           "presentationFamily": "cannon",
           "balanceTemplate": "EF_180mmCannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -537815,7 +538193,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -537915,6 +538295,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -538008,20 +538389,12 @@
             "forwardOffset": -5,
             "rotation": 0,
             "motion": "mortar",
-            "trail": {
-              "kind": "shell",
-              "texture": "projectiles/Cannon_1.png",
-              "color": "#ffe4a0",
-              "lifetime": 0.14,
-              "alpha": 0.55,
-              "width": 5,
-              "glow": 2
-            },
             "groundTarget": true,
-            "alpha": 0.85,
-            "tracer": true
+            "spreadAngle": 4.021990177020111,
+            "alpha": 0.5,
+            "tracer": false
           },
-          "hitEffect": "Explosion_Hit_1_XL",
+          "hitEffect": "Mortar_Subdued_Explosion_Hit_1_XL",
           "sound": {
             "file": "../../sounds/ShellCannon_1.ogg",
             "volume": 0.6
@@ -538033,8 +538406,8 @@
             "space": 1
           },
           "muzzleEffects": [
-            "BZ_Fire_1",
-            "BZ_Fire_1"
+            "Mortar_Subdued_BZ_Fire_1",
+            "Mortar_Subdued_BZ_Fire_1"
           ],
           "nativePayload": {
             "offsetRandomXY": 120,
@@ -538181,7 +538554,7 @@
           "disabled": false,
           "mortar": {
             "range": 3200,
-            "radius": 150,
+            "radius": 225,
             "delay": 3,
             "channel": 6.75,
             "count": 6,
@@ -538233,6 +538606,7 @@
             ]
           },
           "template": "mortar_barrage",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "mortar"
@@ -558047,7 +558421,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -558147,6 +558523,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -558375,7 +558752,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -558475,6 +558854,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0,
           "disabled": true
@@ -558602,7 +558982,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -558683,6 +559064,7 @@
           ],
           "presentationFamily": "cannon",
           "balanceTemplate": "EF_180mmCannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -558917,7 +559299,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -558977,6 +559360,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -559214,7 +559598,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -559274,6 +559659,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0,
           "disabled": true
@@ -559313,7 +559699,8 @@
             "speed": 45,
             "forwardOffset": 20,
             "rotation": 0,
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "Burned_1",
           "sound": {
@@ -559450,6 +559837,7 @@
           },
           "balanceStatus": "placeholder",
           "template": "flamethrower",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "statusBurn": 3,
@@ -559540,20 +559928,12 @@
             "forwardOffset": -5,
             "rotation": 0,
             "motion": "mortar",
-            "trail": {
-              "kind": "shell",
-              "texture": "projectiles/Cannon_1.png",
-              "color": "#ffe4a0",
-              "lifetime": 0.14,
-              "alpha": 0.55,
-              "width": 5,
-              "glow": 2
-            },
             "groundTarget": true,
-            "alpha": 0.85,
-            "tracer": true
+            "spreadAngle": 4.021990177020111,
+            "alpha": 0.5,
+            "tracer": false
           },
-          "hitEffect": "Explosion_Hit_1",
+          "hitEffect": "Mortar_Subdued_Explosion_Hit_1",
           "sound": {
             "file": "../../sounds/Missile_1.ogg",
             "volume": 0.25
@@ -559565,7 +559945,7 @@
             "space": 1
           },
           "muzzleEffects": [
-            "BZ_Fire_1_S"
+            "Mortar_Subdued_BZ_Fire_1_S"
           ],
           "nativePayload": {
             "ShellDamage": 2500,
@@ -559703,7 +560083,7 @@
           "disabled": false,
           "mortar": {
             "range": 3200,
-            "radius": 150,
+            "radius": 225,
             "delay": 3,
             "channel": 7,
             "count": 6,
@@ -559743,6 +560123,7 @@
             ]
           },
           "template": "mortar_barrage",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "mortar"
@@ -569675,7 +570056,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -569763,6 +570145,7 @@
             }
           ],
           "presentationFamily": "cannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -569937,7 +570320,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -570025,6 +570409,7 @@
             }
           ],
           "presentationFamily": "cannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "disabled": true
@@ -570230,7 +570615,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -570330,6 +570717,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -570537,7 +570925,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -570637,6 +571027,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0,
           "disabled": true
@@ -570749,20 +571140,12 @@
             "forwardOffset": -5,
             "rotation": 0,
             "motion": "mortar",
-            "trail": {
-              "kind": "shell",
-              "texture": "projectiles/Cannon_1.png",
-              "color": "#ffe4a0",
-              "lifetime": 0.14,
-              "alpha": 0.55,
-              "width": 5,
-              "glow": 2
-            },
             "groundTarget": true,
-            "alpha": 0.85,
-            "tracer": true
+            "spreadAngle": 4.021990177020111,
+            "alpha": 0.5,
+            "tracer": false
           },
-          "hitEffect": "Explosion_Hit_1_XL",
+          "hitEffect": "Mortar_Subdued_Explosion_Hit_1_XL",
           "sound": {
             "file": "../../sounds/ShellCannon_1.ogg",
             "volume": 0.6
@@ -570774,8 +571157,8 @@
             "space": 1
           },
           "muzzleEffects": [
-            "BZ_Fire_1",
-            "BZ_Fire_1"
+            "Mortar_Subdued_BZ_Fire_1",
+            "Mortar_Subdued_BZ_Fire_1"
           ],
           "nativePayload": {
             "offsetRandomXY": 100,
@@ -570922,7 +571305,7 @@
           "disabled": false,
           "mortar": {
             "range": 3200,
-            "radius": 150,
+            "radius": 225,
             "delay": 3,
             "channel": 8.04,
             "count": 8,
@@ -570986,6 +571369,7 @@
             ]
           },
           "template": "mortar_barrage",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "mortar"
@@ -580538,7 +580922,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -580626,6 +581011,7 @@
             }
           ],
           "presentationFamily": "cannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -580784,7 +581170,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -580872,6 +581259,7 @@
             }
           ],
           "presentationFamily": "cannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "disabled": true
@@ -581065,7 +581453,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -581125,6 +581514,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -581216,20 +581606,12 @@
             "forwardOffset": -5,
             "rotation": 0,
             "motion": "mortar",
-            "trail": {
-              "kind": "shell",
-              "texture": "projectiles/Cannon_1.png",
-              "color": "#ffe4a0",
-              "lifetime": 0.14,
-              "alpha": 0.55,
-              "width": 5,
-              "glow": 2
-            },
             "groundTarget": true,
-            "alpha": 0.85,
-            "tracer": true
+            "spreadAngle": 4.021990177020111,
+            "alpha": 0.5,
+            "tracer": false
           },
-          "hitEffect": "Explosion_Hit_1_XL",
+          "hitEffect": "Mortar_Subdued_Explosion_Hit_1_XL",
           "sound": {
             "file": "../../sounds/ShellCannon_1.ogg",
             "volume": 0.6
@@ -581241,8 +581623,8 @@
             "space": 1
           },
           "muzzleEffects": [
-            "BZ_Fire_1",
-            "BZ_Fire_1"
+            "Mortar_Subdued_BZ_Fire_1",
+            "Mortar_Subdued_BZ_Fire_1"
           ],
           "nativePayload": {
             "offsetRandomXY": 100,
@@ -581387,7 +581769,7 @@
           "disabled": false,
           "mortar": {
             "range": 3200,
-            "radius": 150,
+            "radius": 225,
             "delay": 3,
             "channel": 8.04,
             "count": 8,
@@ -581430,6 +581812,7 @@
             "animations": []
           },
           "template": "mortar_barrage",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "mortar"
@@ -593305,7 +593688,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -593393,6 +593777,7 @@
             }
           ],
           "presentationFamily": "cannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -593586,7 +593971,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -593674,6 +594060,7 @@
             }
           ],
           "presentationFamily": "cannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "disabled": true
@@ -593805,7 +594192,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 10
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -593871,6 +594259,7 @@
           "pellets": 1,
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -593928,7 +594317,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 3
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -594069,7 +594459,8 @@
           "chargeEffect": "Beam_Charge_1_Pink",
           "chargeFullEffect": "Beam_Charge_4_Pink",
           "presentationFamily": "beam",
-          "balanceTemplate": "charge-preserved"
+          "balanceTemplate": "charge-preserved",
+          "accuracyDefaultsVersion": 1
         },
         {
           "id": "Common_Grenade_B",
@@ -594118,6 +594509,7 @@
             "forwardOffset": -5,
             "rotation": 0,
             "alpha": 1,
+            "spreadAngle": 5,
             "groundTarget": true
           },
           "hitEffect": "Explosion_Hit_1",
@@ -594260,6 +594652,7 @@
           "displayIndex": 2,
           "balanceStatus": "placeholder",
           "template": "grenade",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 2,
           "secondaryWindup": 0.35,
@@ -594482,7 +594875,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -594542,6 +594936,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -594669,20 +595064,12 @@
             "forwardOffset": -5,
             "rotation": 0,
             "motion": "mortar",
-            "trail": {
-              "kind": "shell",
-              "texture": "projectiles/Cannon_1.png",
-              "color": "#ffe4a0",
-              "lifetime": 0.14,
-              "alpha": 0.55,
-              "width": 5,
-              "glow": 2
-            },
             "groundTarget": true,
-            "alpha": 0.85,
-            "tracer": true
+            "spreadAngle": 4.021990177020111,
+            "alpha": 0.5,
+            "tracer": false
           },
-          "hitEffect": "Explosion_Hit_1_XL",
+          "hitEffect": "Mortar_Subdued_Explosion_Hit_1_XL",
           "sound": {
             "file": "../../sounds/ShellCannon_1.ogg",
             "volume": 0.6
@@ -594694,8 +595081,8 @@
             "space": 1
           },
           "muzzleEffects": [
-            "BZ_Fire_1",
-            "BZ_Fire_1"
+            "Mortar_Subdued_BZ_Fire_1",
+            "Mortar_Subdued_BZ_Fire_1"
           ],
           "nativePayload": {
             "offsetRandomXY": 120,
@@ -594842,7 +595229,7 @@
           "disabled": false,
           "mortar": {
             "range": 3200,
-            "radius": 150,
+            "radius": 225,
             "delay": 3,
             "channel": 8,
             "count": 8,
@@ -594906,6 +595293,7 @@
             ]
           },
           "template": "mortar_barrage",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "mortar"
@@ -608882,7 +609270,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -608970,6 +609359,7 @@
             }
           ],
           "presentationFamily": "cannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -609145,7 +609535,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -609233,6 +609624,7 @@
             }
           ],
           "presentationFamily": "cannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "disabled": true
@@ -609291,7 +609683,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 3
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -609432,7 +609825,8 @@
           "chargeEffect": "Beam_Charge_1_Pink",
           "chargeFullEffect": "Beam_Charge_4_Pink",
           "presentationFamily": "beam",
-          "balanceTemplate": "charge-preserved"
+          "balanceTemplate": "charge-preserved",
+          "accuracyDefaultsVersion": 1
         },
         {
           "id": "EF_BalzacBazooka",
@@ -609556,7 +609950,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -609620,6 +610015,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -609845,7 +610241,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -609905,6 +610302,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -609955,6 +610353,7 @@
             "forwardOffset": -5,
             "rotation": 0,
             "alpha": 1,
+            "spreadAngle": 5,
             "groundTarget": true
           },
           "hitEffect": "Explosion_Hit_1",
@@ -610097,6 +610496,7 @@
           "displayIndex": 2,
           "balanceStatus": "placeholder",
           "template": "grenade",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 2,
           "secondaryWindup": 0.35,
@@ -610319,7 +610719,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -610379,6 +610780,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -610484,20 +610886,12 @@
             "forwardOffset": -5,
             "rotation": 0,
             "motion": "mortar",
-            "trail": {
-              "kind": "shell",
-              "texture": "projectiles/Cannon_1.png",
-              "color": "#ffe4a0",
-              "lifetime": 0.14,
-              "alpha": 0.55,
-              "width": 5,
-              "glow": 2
-            },
             "groundTarget": true,
-            "alpha": 0.85,
-            "tracer": true
+            "spreadAngle": 4.021990177020111,
+            "alpha": 0.5,
+            "tracer": false
           },
-          "hitEffect": "Explosion_Hit_1_XL",
+          "hitEffect": "Mortar_Subdued_Explosion_Hit_1_XL",
           "sound": {
             "file": "../../sounds/ShellCannon_1.ogg",
             "volume": 0.6
@@ -610509,8 +610903,8 @@
             "space": 1
           },
           "muzzleEffects": [
-            "BZ_Fire_1",
-            "BZ_Fire_1"
+            "Mortar_Subdued_BZ_Fire_1",
+            "Mortar_Subdued_BZ_Fire_1"
           ],
           "nativePayload": {
             "offsetRandomXY": 120,
@@ -610657,7 +611051,7 @@
           "disabled": false,
           "mortar": {
             "range": 3200,
-            "radius": 150,
+            "radius": 225,
             "delay": 3,
             "channel": 6.75,
             "count": 6,
@@ -610709,6 +611103,7 @@
             ]
           },
           "template": "mortar_barrage",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "mortar"
@@ -626295,7 +626690,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -626355,6 +626751,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -626673,7 +627070,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -626733,6 +627131,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -627033,7 +627432,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -627093,6 +627493,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "disabled": true
@@ -627144,6 +627545,7 @@
             "forwardOffset": -5,
             "rotation": 0,
             "alpha": 1,
+            "spreadAngle": 5,
             "groundTarget": true
           },
           "hitEffect": "Explosion_Hit_1",
@@ -627286,6 +627688,7 @@
           "displayIndex": 2,
           "balanceStatus": "placeholder",
           "template": "grenade",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 2,
           "secondaryWindup": 0.35,
@@ -627508,7 +627911,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -627568,6 +627972,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         }
@@ -646381,7 +646786,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -646445,6 +646851,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -646591,7 +646998,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 3
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -646657,6 +647065,7 @@
           "pellets": 1,
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -646877,7 +647286,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -646937,6 +647347,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -660868,7 +661279,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -660928,6 +661340,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -661074,7 +661487,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 3
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -661140,6 +661554,7 @@
           "pellets": 1,
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -661288,7 +661703,9 @@
               "width": 15.2,
               "glow": 0
             },
-            "wireSeconds": 1
+            "wireSeconds": 1,
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -661388,6 +661805,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -661538,7 +661956,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -661638,6 +662058,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0,
           "disabled": true
@@ -661875,7 +662296,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -661935,6 +662357,7 @@
           "fireMode": "semi",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0,
           "fireCycle": [
@@ -662299,7 +662722,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -662359,6 +662783,7 @@
           "fireMode": "semi",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0,
           "fireCycle": [
@@ -662705,7 +663130,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -662765,6 +663191,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         }
@@ -676330,7 +676757,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 3
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -676396,6 +676824,7 @@
           "pellets": 1,
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -676565,7 +676994,9 @@
               "width": 15.2,
               "glow": 0
             },
-            "wireSeconds": 1
+            "wireSeconds": 1,
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -676665,6 +677096,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -676815,7 +677247,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -676915,6 +677349,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0,
           "disabled": true
@@ -677152,7 +677587,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -677212,6 +677648,7 @@
           "fireMode": "semi",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0,
           "fireCycle": [
@@ -677576,7 +678013,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -677636,6 +678074,7 @@
           "fireMode": "semi",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0,
           "fireCycle": [
@@ -677982,7 +678421,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -678042,6 +678482,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         }
@@ -690872,7 +691313,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -690936,6 +691378,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -691141,7 +691584,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -691201,6 +691645,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -691417,7 +691862,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -691477,6 +691923,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -691604,7 +692051,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 3
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -691670,6 +692118,7 @@
           "pellets": 1,
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -691800,7 +692249,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -691881,6 +692331,7 @@
           ],
           "presentationFamily": "cannon",
           "balanceTemplate": "EF_180mmCannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -692032,7 +692483,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -692132,6 +692585,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         }
@@ -703390,7 +703844,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -703454,6 +703909,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -703689,7 +704145,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -703749,6 +704206,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -703874,7 +704332,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 3
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -703940,6 +704399,7 @@
           "pellets": 1,
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -704068,7 +704528,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -704149,6 +704610,7 @@
           ],
           "presentationFamily": "cannon",
           "balanceTemplate": "EF_180mmCannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -704298,7 +704760,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -704398,6 +704862,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -704601,7 +705066,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -704661,6 +705127,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         }
@@ -720039,7 +720506,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -720099,6 +720567,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -720245,7 +720714,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 3
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -720311,6 +720781,7 @@
           "pellets": 1,
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -720436,7 +720907,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -720500,6 +720972,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -720646,7 +721119,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 3
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -720712,6 +721186,7 @@
           "pellets": 1,
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "fireCycle": [
@@ -720902,7 +721377,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 3
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -720968,6 +721444,7 @@
           "pellets": 1,
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "fireCycle": [
@@ -721193,7 +721670,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -721317,6 +721796,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0,
           "fireMode": "burst"
@@ -721508,7 +721988,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -721632,6 +722114,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0,
           "fireMode": "burst",
@@ -721854,7 +722337,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -721914,6 +722398,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         }
@@ -736364,7 +736849,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -736424,6 +736910,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -736570,7 +737057,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 3
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -736636,6 +737124,7 @@
           "pellets": 1,
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -736761,7 +737250,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -736825,6 +737315,7 @@
           "fireMode": "semi",
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -736971,7 +737462,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 3
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -737037,6 +737529,7 @@
           "pellets": 1,
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "fireCycle": [
@@ -737227,7 +737720,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 3
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -737293,6 +737787,7 @@
           "pellets": 1,
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "fireCycle": [
@@ -737459,7 +737954,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -737540,6 +738036,7 @@
           ],
           "presentationFamily": "cannon",
           "balanceTemplate": "EF_180mmCannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 2
         },
@@ -737727,7 +738224,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -737851,6 +738350,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0,
           "fireMode": "burst"
@@ -738042,7 +738542,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -738166,6 +738668,7 @@
           "role": "guided_missile",
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0,
           "fireMode": "burst",
@@ -738388,7 +738891,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -738448,6 +738952,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         }
@@ -758997,7 +759502,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -759078,6 +759584,7 @@
           ],
           "presentationFamily": "cannon",
           "balanceTemplate": "EF_180mmCannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -759224,7 +759731,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -759305,6 +759813,7 @@
           ],
           "presentationFamily": "cannon",
           "balanceTemplate": "EF_180mmCannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -759519,7 +760028,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -759579,6 +760089,7 @@
           "fireMode": "auto",
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -759651,20 +760162,12 @@
             "forwardOffset": 0,
             "rotation": 0,
             "motion": "mortar",
-            "trail": {
-              "kind": "shell",
-              "texture": "projectiles/Cannon_1.png",
-              "color": "#ffe4a0",
-              "lifetime": 0.14,
-              "alpha": 0.55,
-              "width": 5,
-              "glow": 2
-            },
             "groundTarget": true,
-            "alpha": 0.85,
-            "tracer": true
+            "spreadAngle": 4.021990177020111,
+            "alpha": 0.5,
+            "tracer": false
           },
-          "hitEffect": "Explosion_Hit_1",
+          "hitEffect": "Mortar_Subdued_Explosion_Hit_1",
           "sound": {
             "file": "../../sounds/ShellCannon_1.ogg",
             "volume": 0.6
@@ -759676,7 +760179,7 @@
             "space": 1
           },
           "muzzleEffects": [
-            "BZ_Fire_1"
+            "Mortar_Subdued_BZ_Fire_1"
           ],
           "nativePayload": {
             "ShellDamage": 2000,
@@ -759815,7 +760318,7 @@
           "disabled": false,
           "mortar": {
             "range": 3200,
-            "radius": 150,
+            "radius": 225,
             "delay": 3,
             "channel": 7,
             "count": 3,
@@ -759855,6 +760358,7 @@
             ]
           },
           "template": "mortar_barrage",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "mortar"
@@ -770534,7 +771038,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -770595,6 +771100,7 @@
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
           "balanceStatus": "template",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -770742,7 +771248,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -770807,6 +771314,7 @@
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
           "balanceStatus": "template",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         }
@@ -782469,7 +782977,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -782530,6 +783039,7 @@
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
           "balanceStatus": "template",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -782677,7 +783187,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -782742,6 +783253,7 @@
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
           "balanceStatus": "template",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -782868,7 +783380,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 3
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -782935,6 +783448,7 @@
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
           "balanceStatus": "template",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -783064,7 +783578,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -783146,6 +783661,7 @@
           "presentationFamily": "cannon",
           "balanceTemplate": "EF_180mmCannon",
           "balanceStatus": "template",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -783296,7 +783812,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -783397,6 +783915,7 @@
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
           "balanceStatus": "template",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         }
@@ -793550,7 +794069,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -793615,6 +794135,7 @@
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
           "balanceStatus": "template",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -793668,7 +794189,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 5
           },
           "changeHeldWeapon": false,
           "partBreakModifier": 1,
@@ -793807,6 +794329,7 @@
           "icon": "ui/weapon-icons/BeamRifle_1.png",
           "switchAnimation": false,
           "template": "beam_shotgun",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "beam"
@@ -794014,7 +794537,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -794075,6 +794599,7 @@
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
           "balanceStatus": "template",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         }
@@ -811512,7 +812037,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -811573,6 +812099,7 @@
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
           "balanceStatus": "template",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -811817,7 +812344,8 @@
               "opaque": true
             },
             "alpha": 1,
-            "lengthScale": 0.5
+            "lengthScale": 0.5,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -811882,6 +812410,7 @@
             "cooldown": 4
           },
           "presentationFamily": "machine_gun",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -812007,7 +812536,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -812072,6 +812602,7 @@
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
           "balanceStatus": "template",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -812197,7 +812728,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 3
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -812264,6 +812796,7 @@
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
           "balanceStatus": "template",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         }
@@ -822512,7 +823045,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 3
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -822579,6 +823113,7 @@
           "presentationFamily": "beam",
           "balanceTemplate": "EF_GroundTypeBeamRifle",
           "balanceStatus": "template",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -822726,7 +823261,8 @@
               "alpha": 0.45,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "spreadAngle": 5
           },
           "hitEffect": "Explosion_Hit_1",
           "sound": {
@@ -822791,6 +823327,7 @@
           "presentationFamily": "bazooka",
           "balanceTemplate": "EF_GroundTypeBazooka",
           "balanceStatus": "template",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -823008,7 +823545,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -823069,6 +823607,7 @@
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
           "balanceStatus": "template",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         }
@@ -834835,7 +835374,8 @@
               "alpha": 0.35,
               "width": 11,
               "glow": 16
-            }
+            },
+            "spreadAngle": 3
           },
           "hitEffect": "Beam_Hit_2_Pink",
           "sound": {
@@ -834975,7 +835515,8 @@
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "beam",
-          "balanceTemplate": "charge-preserved"
+          "balanceTemplate": "charge-preserved",
+          "accuracyDefaultsVersion": 1
         },
         {
           "id": "Common_DoubleVulcan_MS",
@@ -835175,7 +835716,8 @@
               "glow": 4,
               "opaque": true
             },
-            "alpha": 1
+            "alpha": 1,
+            "spreadAngle": 5
           },
           "hitEffect": "MG_Hit_1",
           "sound": {
@@ -835236,6 +835778,7 @@
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
           "balanceStatus": "template",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -835375,7 +835918,8 @@
               "width": 5,
               "glow": 2
             },
-            "alpha": 0.85
+            "alpha": 0.85,
+            "spreadAngle": 10
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -835463,6 +836007,7 @@
             }
           ],
           "presentationFamily": "cannon",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -835654,7 +836199,9 @@
               "alpha": 0.35,
               "width": 15.2,
               "glow": 0
-            }
+            },
+            "lockedSpreadAngle": 3,
+            "spreadAngle": 6
           },
           "hitEffect": "Explosion_Hit_1_S",
           "sound": {
@@ -835755,6 +836302,7 @@
           "presentationFamily": "missile",
           "balanceTemplate": "EF_GroundTypeMissileLauncher",
           "balanceStatus": "template",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": true,
           "readyDisplayIndex": 0
         },
@@ -835860,20 +836408,12 @@
             "forwardOffset": -5,
             "rotation": 0,
             "motion": "mortar",
-            "trail": {
-              "kind": "shell",
-              "texture": "projectiles/Cannon_1.png",
-              "color": "#ffe4a0",
-              "lifetime": 0.14,
-              "alpha": 0.55,
-              "width": 5,
-              "glow": 2
-            },
             "groundTarget": true,
-            "alpha": 0.85,
-            "tracer": true
+            "spreadAngle": 4.021990177020111,
+            "alpha": 0.5,
+            "tracer": false
           },
-          "hitEffect": "Explosion_Hit_1_XL",
+          "hitEffect": "Mortar_Subdued_Explosion_Hit_1_XL",
           "sound": {
             "file": "../../sounds/ShellCannon_1.ogg",
             "volume": 0.6
@@ -835885,8 +836425,8 @@
             "space": 1
           },
           "muzzleEffects": [
-            "BZ_Fire_1",
-            "BZ_Fire_1"
+            "Mortar_Subdued_BZ_Fire_1",
+            "Mortar_Subdued_BZ_Fire_1"
           ],
           "nativePayload": {
             "offsetRandomXY": 120,
@@ -836033,7 +836573,7 @@
           "disabled": false,
           "mortar": {
             "range": 3200,
-            "radius": 150,
+            "radius": 225,
             "delay": 3,
             "channel": 6.75,
             "count": 6,
@@ -836085,6 +836625,7 @@
             ]
           },
           "template": "mortar_barrage",
+          "accuracyDefaultsVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "mortar"

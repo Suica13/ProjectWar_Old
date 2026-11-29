@@ -128,7 +128,8 @@
         "alpha": 0.35,
         "width": 11,
         "glow": 16
-      }
+      },
+      "spreadAngle": 5
     },
     "hitEffect": "Beam_Hit_2_Pink",
     "sound": {
@@ -194,7 +195,8 @@
     "pellets": 1,
     "presentationFamily": "beam",
     "balanceTemplate": "EF_GroundTypeBeamRifle",
-    "balanceStatus": "template"
+    "balanceStatus": "template",
+    "accuracyDefaultsVersion": 1
   },
   "presentation": {
     "layers": [

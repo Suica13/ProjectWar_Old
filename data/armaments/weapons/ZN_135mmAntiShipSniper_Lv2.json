@@ -59,7 +59,9 @@
         "glow": 4,
         "opaque": true
       },
-      "alpha": 1
+      "alpha": 1,
+      "scopedSpreadAngle": 2,
+      "spreadAngle": 15
     },
     "hitEffect": "Explosion_Hit_2_XS",
     "sound": {
@@ -177,7 +179,7 @@
       "reload": 2,
       "interval": 1,
       "windup": 0,
-      "speed": 1440,
+      "speed": 2880,
       "range": 1500,
       "switchTime": 0.1,
       "projectileSpeedMultiplier": 8
@@ -196,7 +198,8 @@
     "switchAnimation": false,
     "displayIndex": 0,
     "balanceStatus": "placeholder",
-    "template": "sniper_single"
+    "template": "sniper_single",
+    "accuracyDefaultsVersion": 1
   },
   "presentation": {
     "layers": [

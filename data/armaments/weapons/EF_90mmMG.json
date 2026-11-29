@@ -212,7 +212,8 @@
         "glow": 4,
         "opaque": true
       },
-      "alpha": 1
+      "alpha": 1,
+      "spreadAngle": 5
     },
     "hitEffect": "MG_Hit_1",
     "sound": {
@@ -272,7 +273,8 @@
     "fireMode": "auto",
     "presentationFamily": "machine_gun",
     "balanceTemplate": "EF_100mmMG",
-    "balanceStatus": "template"
+    "balanceStatus": "template",
+    "accuracyDefaultsVersion": 1
   },
   "presentation": {
     "layers": [

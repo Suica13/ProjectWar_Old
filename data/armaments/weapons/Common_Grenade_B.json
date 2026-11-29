@@ -59,7 +59,8 @@
         "glow": 4,
         "opaque": true
       },
-      "alpha": 1
+      "alpha": 1,
+      "spreadAngle": 5
     },
     "hitEffect": "Explosion_Hit_1",
     "sound": {
@@ -200,7 +201,8 @@
     "switchAnimation": false,
     "displayIndex": 2,
     "balanceStatus": "placeholder",
-    "template": "grenade"
+    "template": "grenade",
+    "accuracyDefaultsVersion": 1
   },
   "presentation": {
     "layers": [],

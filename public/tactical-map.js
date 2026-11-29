@@ -5,7 +5,7 @@ export class TacticalMap {
  show(target=null){this.target=target;this.cursor=null;this.panel.hidden=false;this.panel.querySelector('span').textContent=target?'\u5de6\u952e\u9009\u62e9\u70ae\u51fb\u5730\u70b9 / \u53f3\u952e\u53d6\u6d88':' ';}
  close(){this.panel.hidden=true;this.target=null;}
  update(state,me){if(!this.open)return;if(!me||me.hp<=0||state.match?.ended||state.match?.phase!=='active'){this.close();return;}this.me=me;const ctx=this.canvas.getContext('2d'),map=this.data.battleMap,s=Math.min(1180/map.width,740/map.height);this.scale=s;const ox=this.ox=(1200-map.width*s)/2,oy=this.oy=(760-map.height*s)/2;ctx.clearRect(0,0,1200,760);if(this.cachedTerrain!==this.terrain||this.cachedMap!==map){this.terrainCache=document.createElement('canvas');this.terrainCache.width=1200;this.terrainCache.height=760;this.terrainCache.getContext('2d').drawImage(this.terrain,ox,oy,map.width*s,map.height*s);this.cachedTerrain=this.terrain;this.cachedMap=map;}ctx.drawImage(this.terrainCache,0,0);ctx.save();ctx.beginPath();ctx.rect(ox,oy,map.width*s,map.height*s);ctx.clip();
- if(this.target){ctx.fillStyle='#ffca3822';ctx.strokeStyle='#ffe08e';ctx.lineWidth=2;ctx.beginPath();ctx.arc(ox+me.x*s,oy+me.y*s,this.target.range*s,0,Math.PI*2);ctx.fill();ctx.stroke();}
+ if(this.target){ctx.fillStyle='#bba46a0d';ctx.strokeStyle='#bfb28a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(ox+me.x*s,oy+me.y*s,this.target.range*s,0,Math.PI*2);ctx.fill();ctx.stroke();}
  for(const p of mapMarkers(map,state.points))drawMapMarker(ctx,ox+p.x*s,oy+p.y*s,14,p.base,p.number,p.owner==null?'#aaa':p.owner===me.team?'#60c8ff':'#ff626e');
  for(const a of state.actors){if(a.hp<=0)continue;ctx.fillStyle=a.id===me.id?'#6dff95':a.team===me.team?'#60c8ff':'#ff626e';ctx.beginPath();ctx.arc(ox+a.x*s,oy+a.y*s,a.id===me.id?6:4,0,Math.PI*2);ctx.fill();}
  ctx.restore();}
@@ -13,7 +13,7 @@ export class TacticalMap {
  if(!this.open)return;const ctx=this.cursorCanvas.getContext('2d'),map=this.data.battleMap,s=this.scale,ox=this.ox,oy=this.oy,me=this.me;ctx.clearRect(0,0,1200,760);if(!me||!s)return;
  ctx.save();ctx.beginPath();ctx.rect(ox,oy,map.width*s,map.height*s);ctx.clip();
  if(this.target&&this.cursor){const p=this.cursor,valid=p.x>=0&&p.y>=0&&p.x<=map.width&&p.y<=map.height&&Math.hypot(p.x-me.x,p.y-me.y)<=this.target.range;
- ctx.save();ctx.translate(ox+p.x*s,oy+p.y*s);ctx.strokeStyle=valid?'#fff5ab':'#ff5858';ctx.fillStyle=valid?'#ffd35822':'#ff333322';ctx.lineWidth=2;
+ ctx.save();ctx.translate(ox+p.x*s,oy+p.y*s);ctx.strokeStyle=valid?'#c9c1a3':'#d97875';ctx.fillStyle=valid?'#c9b7800d':'#d9787510';ctx.lineWidth=2;
  const radius=(this.target.radius||150)*s;ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);ctx.fill();ctx.stroke();
  ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(0,0,((this.target.radius||150)+(this.target.blastRadius||91))*s,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
  for(let n=0;n<(this.target.count||3);n++){const a=n*2.399963,r=radius*Math.sqrt((n+.5)/(this.target.count||3));ctx.beginPath();ctx.arc(Math.cos(a)*r,Math.sin(a)*r,2,0,Math.PI*2);ctx.fillStyle=ctx.strokeStyle;ctx.fill();}

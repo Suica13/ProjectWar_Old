@@ -67,7 +67,8 @@
         "alpha": 0.35,
         "width": 7,
         "glow": 16
-      }
+      },
+      "spreadAngle": 5
     },
     "changeHeldWeapon": true,
     "partBreakModifier": 1,
@@ -226,7 +227,8 @@
       "mergedInto": "ZN_MSM_03_ChestBeam"
     },
     "balanceStatus": "placeholder",
-    "template": "beam_shotgun"
+    "template": "beam_shotgun",
+    "accuracyDefaultsVersion": 1
   },
   "presentation": {
     "layers": [],

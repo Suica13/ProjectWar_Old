@@ -193,7 +193,9 @@
         "alpha": 0.35,
         "width": 15.2,
         "glow": 0
-      }
+      },
+      "lockedSpreadAngle": 3,
+      "spreadAngle": 6
     },
     "hitEffect": "Explosion_Hit_1_S",
     "sound": {
@@ -292,7 +294,8 @@
     "lockSeconds": 1,
     "role": "guided_missile",
     "presentationFamily": "missile",
-    "balanceTemplate": "EF_GroundTypeMissileLauncher"
+    "balanceTemplate": "EF_GroundTypeMissileLauncher",
+    "accuracyDefaultsVersion": 1
   },
   "presentation": {
     "layers": [],

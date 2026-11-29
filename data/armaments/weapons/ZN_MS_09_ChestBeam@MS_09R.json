@@ -56,7 +56,8 @@
         "alpha": 0.35,
         "width": 7,
         "glow": 16
-      }
+      },
+      "spreadAngle": 5
     },
     "changeHeldWeapon": false,
     "partBreakModifier": 1,
@@ -195,7 +196,8 @@
     "icon": "ui/weapon-icons/BeamRifle_1.png",
     "switchAnimation": false,
     "balanceStatus": "placeholder",
-    "template": "beam_shotgun"
+    "template": "beam_shotgun",
+    "accuracyDefaultsVersion": 1
   },
   "presentation": {
     "layers": [],

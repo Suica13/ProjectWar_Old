@@ -136,7 +136,8 @@
         "width": 5,
         "glow": 2
       },
-      "alpha": 0.85
+      "alpha": 0.85,
+      "spreadAngle": 10
     },
     "hitEffect": "Explosion_Hit_1_S",
     "sound": {
@@ -216,7 +217,8 @@
       }
     ],
     "presentationFamily": "cannon",
-    "balanceTemplate": "EF_180mmCannon"
+    "balanceTemplate": "EF_180mmCannon",
+    "accuracyDefaultsVersion": 1
   },
   "presentation": {
     "layers": [],

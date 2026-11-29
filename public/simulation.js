@@ -1,3 +1,4 @@
+import {shotSpreadDegrees,seededUnit,mortarOffset} from './weapon-accuracy.js';
 import {isMeleeSlot,meleeAction} from './weapon-state.js';
 import {isSniper} from './sniper-scope.js';
 import {SpatialGrid} from './spatial-grid.js';
@@ -703,10 +704,9 @@ export class World {
     if(w.flame){this.projectiles.push({id:++this.serial,owner:a.id,unitId:a.unitId,kit:a.kit,slot,team:a.team,x:muzzle.x,y:muzzle.y,angle:a.angle,speed:0,life:w.flame.duration,t:this.time,flame:true,pulses:0,hits:{}});return;}
     const full=!secondary&&a.attack?.chargeMultiplier>1;
     const shotSpeed=full?(w.fullCharge?.speed??t.speed*(w.chargeSeconds?1.25:1)):t.speed;
-    const spread = ((full?w.fullCharge?.spread??w.projectile?.spreadAngle??w.duel?.spreadAngle:w.projectile?.spreadAngle??w.duel?.spreadAngle)||0)*Math.PI/180;
-    let shotAngle =
-      a.angle +
-      ((Math.sin((this.serial + 1) * 127.1) * 43758.5453) % 1) * spread;
+    const guidanceTarget=w.projectile?.homingTurnRate ? (secondary?(a.missileLockProgress>=1?a.missileLockTarget:null):followup?a.primaryGuidanceTarget:a.attack?.guidanceTarget)||null : null;
+    const spread=shotSpreadDegrees(w,{full,scoped:!!a.input.scoped&&slot===a.slot,guided:!!guidanceTarget})*Math.PI/180;
+    let shotAngle=a.angle+(seededUnit(this.serial+1)*2-1)*spread;
     let groundTarget=null,flightTime=null;
     if(w.projectile?.groundTarget){
       const input=a.input, target=this.actors.get(a.lock);
@@ -724,7 +724,7 @@ export class World {
       this.projectiles.push({
         id: ++this.serial,
         owner: a.id,team:a.team,
-        target: w.projectile?.homingTurnRate ? (secondary?(a.missileLockProgress>=1?a.missileLockTarget:null):followup?a.primaryGuidanceTarget:a.attack?.guidanceTarget) || null : null,
+        target: guidanceTarget,
         unitId: a.unitId,
         transformed:!!a.transformed,kit:a.kit,elevation:a.elevation||0,initialElevation:a.elevation||0,
         chargeMultiplier:secondary?1:a.attack?.chargeMultiplier||1,
@@ -749,8 +749,8 @@ export class World {
     if(w.mine)for(const p of this.projectiles.filter(p=>p.owner===a.id&&p.t===this.time&&p.slot===slot))Object.assign(p,{mine:true,x:a.x,y:a.y,speed:0,elevation:0,initialElevation:0,groundTarget:null});
     if(w.mortar&&a.artillery){const job=a.artillery,spec=w.mortar;
       for(const p of this.projectiles.filter(p=>p.owner===a.id&&p.t===this.time&&p.slot===slot&&!p.artillery)){
-       const angle=job.index*2.399963+this.serial*.17,radius=spec.radius*Math.sqrt((job.index+.5)/spec.count);
-       const x=Math.max(0,Math.min(this.map?.width??10000,job.x+Math.cos(angle)*radius)),y=Math.max(0,Math.min(this.map?.height??10000,job.y+Math.sin(angle)*radius));
+       const offset=mortarOffset(p.id,spec.radius);
+       const x=Math.max(0,Math.min(this.map?.width??10000,job.x+offset.x)),y=Math.max(0,Math.min(this.map?.height??10000,job.y+offset.y));
        Object.assign(p,{artillery:true,x,y,groundTarget:{x,y},flightRemaining:spec.delay,life:spec.delay+.1,speed:0,angle:Math.PI/2,elevation:0,initialElevation:0});
       }
     }

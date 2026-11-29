@@ -155,7 +155,8 @@
         "alpha": 0.45,
         "width": 15.2,
         "glow": 0
-      }
+      },
+      "spreadAngle": 5
     },
     "hitEffect": "Explosion_Hit_1",
     "sound": {
@@ -219,7 +220,8 @@
     "fireMode": "semi",
     "presentationFamily": "bazooka",
     "balanceTemplate": "EF_GroundTypeBazooka",
-    "balanceStatus": "template"
+    "balanceStatus": "template",
+    "accuracyDefaultsVersion": 1
   },
   "presentation": {
     "layers": [
