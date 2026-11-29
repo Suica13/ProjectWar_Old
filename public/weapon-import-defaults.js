@@ -1,8 +1,9 @@
 // Import-time defaults only: once initialized, each weapon remains independently editable.
 export function importTemplateKey(w){
  if(w.disabled||w.type==='melee'||w.chargeSeconds||w.projectile?.tether||w.mortar)return null;
- if(w.category==='machine_gun'&&w.muzzle?.bone==='Head')return 'head_vulcan_burst';
+ if(w.category==='machine_gun'&&(w.muzzle?.bone==='Head'||w.muzzle?.mounts?.some(m=>m.bone==='Head')))return 'head_vulcan_burst';
  if(w.category==='cannon'&&w.type!=='beam'&&w.muzzle?.mounts?.length===2&&w.muzzle.mounts.every(m=>m.bone))return 'cannon_shoulder_pair';
+ if(/ArmGL/.test(w.id))return 'arm_grenade';
  if(w.category==='machine_gun')return 'EF_100mmMG';
  if(w.type==='beam'&&['beam_rifle','beam_gun','bazooka','cannon'].includes(w.category))return 'EF_GroundTypeBeamRifle';
  if(w.category==='missile')return 'EF_GroundTypeMissileLauncher';
@@ -25,6 +26,18 @@ export function initializeWeaponDefaults(entry,defaults){
  // Gun geometry and native animation remain attached to this individual model.
  if(entry.mountType==='fixed')w.tuning.switchTime=.1;
  if(w.category==='cannon'&&w.type!=='beam'&&entry.mountType==='fixed')w.projectile.groundTarget=true;
+ if(w.category==='missile')restoreNativeMissileCycle(entry);
  w.balanceTemplate=key;w.balanceStatus='template';
  return true;
+}
+
+export function restoreNativeMissileCycle(entry){
+ const w=entry.weapon;let time=0;const shots=[];
+ for(const s of w.attack?.steps||[]){time+=s.delay||0;for(let i=0;i<(s.shots||0);i++)shots.push({time,barrel:s.muzzleIndex||0});}
+ if(!shots.length)return;
+ const start=shots[0].time;w.fireCycle=shots.map(s=>({...s,time:s.time-start}));
+ const count=shots.length,interval=count>1?(shots.at(-1).time-start)/(count-1):.1;
+ w.volley={count,interval,schedule:structuredClone(w.fireCycle)};
+ w.burst={count,interval,cooldown:Math.max(w.tuning.interval,shots.at(-1).time-start+interval)};
+ w.tuning.magazine=count*(entry.mountType==='handheld'?1:3);w.nativeMissileCycle=true;
 }

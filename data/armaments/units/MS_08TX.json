@@ -4,13 +4,15 @@
     "ZN_HeatSword_AF",
     "ZN_Shotgun",
     "ZN_MMP80MG@MS_08TX",
-    "ZN_360mmBazooka@MS_08TX"
+    "ZN_360mmBazooka@MS_08TX",
+    "ZN_MMP80MG@MS_08TX_Burst3"
   ],
   "handheldSlots": {
     "0": "ZN_HeatSword_AF",
     "1": "ZN_Shotgun",
     "3": "ZN_MMP80MG@MS_08TX",
-    "4": "ZN_360mmBazooka@MS_08TX"
+    "4": "ZN_360mmBazooka@MS_08TX",
+    "6": "ZN_MMP80MG@MS_08TX_Burst3"
   },
   "fixedSlots": {
     "2": "none@MS_08TX",

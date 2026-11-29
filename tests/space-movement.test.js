@@ -1,0 +1,30 @@
+﻿import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {World} from '../public/simulation.js';import {advanceHeight} from '../public/water-map.js';import {locomotionKey} from '../public/animation-state.js';import {eventEffects} from '../public/effects.js';import {BattleAudio} from '../public/audio.js';import {isTankUnit,isZeonWalker,TANK_SOUND} from '../public/movement-profile.js';
+const data=JSON.parse(fs.readFileSync('public/assets/rgm79.json'));function world(environment){const d=structuredClone(data);d.unit.stats.adaptability={space:100,ground:100};const w=new World(d,false,{environment,width:10000,height:10000,obstacles:[],points:[],spawns:[{x:1000,y:1000},{x:9000,y:9000}]});return {w,a:w.add('pilot',false,1000,1000)};}
+test('space preserves height and preserves boost start and suppresses landing effects',()=>{for(const elevation of [1,5,30]){const a={elevation,verticalSpeed:-10,boosting:true};advanceHeight({environment:'space'},a,1);assert.equal(a.elevation,elevation);assert.equal(a.verticalSpeed,0);}assert.deepEqual(eventEffects({...data,battleMap:{environment:'space'}},{type:'landing'}),[]);assert.deepEqual(eventEffects({...data,battleMap:{environment:'space'}},{type:'boostStart'}),['Boost_Start']);assert.equal(locomotionKey({inSpace:true,moving:true,angle:0,moveAngle:0}),'BoostFront');});
+test('space maximum movement speed increases 25 percent and disabled inertia lasts 2 times',()=>{const velocities=[];for(const env of ['ground','space']){const {w,a}=world(env);w.input(a.id,{slot:a.slot,x:1});for(let i=0;i<180;i++)w.step(1/60);velocities.push(a.vx);a.disabledMotion={x:100,y:0};w.moveDisabled(a,env==='space'?.9:.45);assert.ok(Math.abs(a.vx-100/Math.E)<1e-6);}assert.ok(Math.abs(velocities[1]/velocities[0]-1.25)<.001);});
+test('tank and Zeon audio groups exclude tanks and hover units from footsteps',()=>{for(const id of ['RX_75','RX_75R','RMV_1','RTX_440','MS_06V'])assert.ok(isTankUnit({id}));for(const id of ['MS_06F','MS_07B','MS_14A'])assert.ok(isZeonWalker({id,tags:['ZEON']}));for(const id of ['MS_06V','MS_09','MS_09R'])assert.equal(isZeonWalker({id,tags:['ZEON']}),false);const a={tankMovement:true,elevation:1,boosting:true};advanceHeight(null,a,1);assert.equal(a.elevation,1);});
+test('tank moving sound follows fixed cadence and fades on stopping; space uses boost loop',()=>{const d=structuredClone(data),audio=new BattleAudio(d),calls=[];let stopped=0;audio.play=(s,p,l,m,loop)=>{calls.push({file:s.file,loop});return {stop(){stopped++;}};};const {a}=world('ground');a.unitId='RX_75';a.moving=true;a.walkStart=0;for(const t of [0,.61,1.22])audio.update([a],a,t,true);assert.equal(calls.filter(c=>c.file===TANK_SOUND.file).length,2);a.moving=false;audio.update([a],a,1.3,true);assert.ok(stopped);calls.length=0;a.inSpace=true;audio.update([a],a,2,true);assert.equal(calls.length,0);a.moving=true;a.flying=true;audio.update([a],a,2.1,true);assert.equal(calls.length,0);a.boosting=true;audio.update([a],a,2.2,true);assert.ok(calls.some(c=>c.file===d.audio.boost.file&&c.loop));assert.ok(!calls.some(c=>/Foot/.test(c.file)));const beforeStop=stopped;a.moving=false;audio.update([a],a,2.3,true);assert.equal(stopped,beforeStop+1);assert.equal(audio.loops.size,0);});
+
+ test('space exhaust connects world positions and preserves emitted system color',async()=>{
+ const {BoostTrails}=await import('../public/boost-trails.js'),d=structuredClone(data),{a}=world('space');d.unit.abilities=[{id:'EXAM',type:'overdrive'},{id:'HADES',type:'overdrive'},{id:'OVERBOOST',type:'overboost'}];a.inSpace=true;a.moving=true;
+ const trails=new BoostTrails();trails.update(d,[a],1,true,()=>true);const first={...trails.points[0]};assert.equal(first.red,false);assert.equal(first.life,.35);
+ a.x+=30;a.boosting=true;a.systemId='EXAM';trails.update(d,[a],1.05,true,()=>true);assert.equal(trails.points[2].endX,first.x);assert.equal(trails.points[0].x,first.x);assert.equal(trails.points[2].red,true);assert.equal(trails.points[2].life,.65);
+ for(const id of ['HADES','OVERBOOST']){a.systemId=id;trails.update(d,[a],trails.time+.05,true,()=>true);assert.equal(trails.points.at(-1).red,true);}
+ a.moving=false;a.boosting=true;trails.update(d,[a],2,true,()=>true);assert.equal(trails.points.length,0);assert.equal(trails.mounts.size,0);
+ });
+
+test('space turning is 25 percent faster and all hover textures stay hidden',async()=>{
+ const angles=[];for(const environment of ['ground','space']){const {w,a}=world(environment);a.angle=0;w.input(a.id,{slot:a.slot,aim:1.5});w.step(.05);angles.push(a.angle);}assert.ok(Math.abs(angles[1]/angles[0]-1.25)<1e-6);
+ const {visible}=await import('../public/skeleton.js');for(const unitId of ['MS_09','MS_09R','MS_09D'])assert.equal(visible({texture:'HoverMove_1.png'},{unitId,inSpace:true,moving:true,hp:100},data,0),false);
+});
+test('faster ground landings increase particle size, count and spray; space never emits them',async()=>{
+ const {GroundParticles}=await import('../public/ground-particles.js'),samples=[];
+ for(const speed of [10,120]){const p=new GroundParticles(),a={id:'a',hp:100,x:0,y:0,angle:0,elevation:8,verticalSpeed:-speed};p.update([a],0);a.elevation=1;a.verticalSpeed=0;p.update([a],.05);samples.push({count:p.particles.length,width:p.particles[0].width,speed:Math.hypot(p.particles[0].vx,p.particles[0].vy)});}
+ for(const key of ['count','width','speed'])assert.ok(samples[1][key]>samples[0][key]);
+ const p=new GroundParticles(),a={id:'a',hp:100,inSpace:true,elevation:20};p.update([a],0);a.elevation=1;p.update([a],.1);assert.equal(p.particles.length,0);
+});
+
+test('space boost ignition and continuous heat are reduced 25 percent',()=>{
+ const values=[];for(const environment of ['ground','space']){const {w,a}=world(environment);w.input(a.id,{slot:a.slot,boost:true,x:1});w.step(1/60);const ignition=a.heat;for(let i=0;i<30;i++)w.step(1/60);values.push({ignition,continued:a.heat-ignition});assert.ok(a.boosting);}
+ assert.ok(Math.abs(values[1].ignition/values[0].ignition-.75)<1e-8);assert.ok(Math.abs(values[1].continued/values[0].continued-.75)<1e-8);
+});

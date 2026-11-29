@@ -209,8 +209,13 @@
     "infiniteAmmo": true,
     "icon": "ui/weapon-icons/Cqb_1.png",
     "balanceStatus": "placeholder",
-    "template": "intrinsic_melee",
-    "costIncrement": 0
+    "template": "melee_B",
+    "costIncrement": 0,
+    "meleeEffects": [
+      [
+        "Cqb_Fire_2_White_R_S"
+      ]
+    ]
   },
   "presentation": {
     "layers": [],
@@ -1189,5 +1194,6 @@
       "melee": 2000,
       "meleeShell": 2000
     }
-  }
+  },
+  "sharedMelee": true
 }

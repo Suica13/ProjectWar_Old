@@ -206,7 +206,7 @@
     "infiniteAmmo": false,
     "volley": {
       "count": 3,
-      "interval": 0.3,
+      "interval": 0.29999999999999993,
       "schedule": [
         {
           "time": 0,
@@ -247,7 +247,8 @@
     "balanceTemplate": "EF_GroundTypeMissileLauncher",
     "balanceStatus": "template",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0
+    "costIncrement": 0,
+    "nativeMissileCycle": true
   },
   "presentation": {
     "layers": [

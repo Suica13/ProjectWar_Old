@@ -3,12 +3,14 @@
   "allowedWeapons": [
     "ZN_HeatHawk_A",
     "ZN_120mmMG@MS_06F_MineLayer",
-    "ZN_270mmBazooka@MS_06F_MineLayer"
+    "ZN_270mmBazooka@MS_06F_MineLayer",
+    "ZN_120mmMG@MS_06F_MineLayer_Burst3"
   ],
   "handheldSlots": {
     "0": "ZN_HeatHawk_A",
     "1": "ZN_120mmMG@MS_06F_MineLayer",
-    "3": "ZN_270mmBazooka@MS_06F_MineLayer"
+    "3": "ZN_270mmBazooka@MS_06F_MineLayer",
+    "4": "ZN_120mmMG@MS_06F_MineLayer_Burst3"
   },
   "fixedSlots": {
     "2": "none@MS_06F_MineLayer"

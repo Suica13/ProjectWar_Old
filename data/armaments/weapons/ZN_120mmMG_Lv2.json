@@ -200,7 +200,8 @@
         "opaque": true
       },
       "alpha": 1,
-      "spreadAngle": 5
+      "spreadAngle": 5,
+      "groundTarget": false
     },
     "hitEffect": "MG_Hit_1",
     "sound": {
@@ -218,7 +219,7 @@
     ],
     "nativePayload": {
       "ShellDamage": 900,
-      "DpDamage": 52.5,
+      "DpDamage": 75,
       "PartBreakModifier": 1,
       "CockpitBreakModifier": 1,
       "PilotDamageModifier": 1,
@@ -251,7 +252,8 @@
       "windup": 0,
       "speed": 1800,
       "range": 1500,
-      "switchTime": 0.5
+      "switchTime": 0.5,
+      "lifetime": 1.0416666666666667
     },
     "energyMode": "magazine",
     "energyCost": 0,
@@ -262,7 +264,29 @@
     "balanceTemplate": "EF_100mmMG",
     "balanceStatus": "template",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0
+    "costIncrement": 0,
+    "parameters": {
+      "interval": 0.13,
+      "damage": 900,
+      "speed": 1800,
+      "lifetime": 1.0416666666666667,
+      "spread": 5,
+      "magazine": 25,
+      "reload": 2.5,
+      "reloadEN": 60,
+      "switchTime": 0.5,
+      "shotEN": 0,
+      "hold": 2,
+      "kind": "mg_auto"
+    },
+    "shotHold": 2,
+    "explicitLifetime": true,
+    "pellets": 1,
+    "burst": {
+      "count": 1,
+      "interval": 0,
+      "cooldown": 0.13
+    }
   },
   "presentation": {
     "layers": [

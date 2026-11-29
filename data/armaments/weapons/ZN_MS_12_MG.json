@@ -213,7 +213,7 @@
     ],
     "nativePayload": {
       "ShellDamage": 900,
-      "DpDamage": 52.5,
+      "DpDamage": 75,
       "PartBreakModifier": 1,
       "CockpitBreakModifier": 1,
       "PilotDamageModifier": 1,

@@ -32,3 +32,9 @@ test('surface boost creates persistent water wakes; banks and bridges retain dus
  a.submerged=true;a.elevation=-5;particles.update([a],2,true);assert.equal(particles.dust.length,0);
  a.overWater=false;a.submerged=false;a.elevation=5;particles.update([a],3,true);assert.ok(particles.dust.length>0);assert.ok(particles.dust.every(p=>!p.water));
 });
+
+test('underwater boost leaves bounded bubble wakes and no dust; disabling particles clears them',()=>{
+ const p=new GroundParticles(),a={id:'diver',x:1000,y:600,hp:100,elevation:-5,submerged:true,overWater:true,boosting:true,vx:200};
+ p.update([a],1,true);assert.ok(p.bubbles.length);assert.equal(p.dust.length,0);const first=p.bubbles[0],x=first.x;a.x+=60;p.update([a],1.12,true);assert.equal(first.x,x);assert.ok(p.bubbles.every(b=>b.underwater));
+ for(let i=0;i<600;i++){a.x+=10;p.update([a],1.13+i/60,true);}assert.ok(p.bubbles.length<=240);p.update([a],12,false);assert.equal(p.bubbles.length,0);
+});

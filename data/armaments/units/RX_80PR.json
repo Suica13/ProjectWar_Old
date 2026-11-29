@@ -4,13 +4,15 @@
     "EF_BeamSaber_AF_Fast_A",
     "EF_90mmMG@RX_80PR",
     "EF_GroundTypeBeamRifle@RX_80PR",
-    "EF_GroundTypeBazooka@RX_80PR"
+    "EF_GroundTypeBazooka@RX_80PR",
+    "EF_90mmMG@RX_80PR_Burst3"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_AF_Fast_A",
     "1": "EF_90mmMG@RX_80PR",
     "3": "EF_GroundTypeBeamRifle@RX_80PR",
-    "4": "EF_GroundTypeBazooka@RX_80PR"
+    "4": "EF_GroundTypeBazooka@RX_80PR",
+    "10": "EF_90mmMG@RX_80PR_Burst3"
   },
   "fixedSlots": {
     "2": "none@RX_80PR",

@@ -2,11 +2,13 @@
   "unit": "MS_06K",
   "allowedWeapons": [
     "ZN_120mmMG@MS_06K",
-    "ZN_MS_06K_BigGun"
+    "ZN_MS_06K_BigGun",
+    "ZN_120mmMG@MS_06K_Burst3"
   ],
   "handheldSlots": {
     "1": "ZN_120mmMG@MS_06K",
-    "3": "ZN_MS_06K_BigGun"
+    "3": "ZN_MS_06K_BigGun",
+    "4": "ZN_120mmMG@MS_06K_Burst3"
   },
   "fixedSlots": {
     "0": "Common_Cqb_A@MS_06K",

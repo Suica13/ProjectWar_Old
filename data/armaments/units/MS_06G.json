@@ -4,13 +4,15 @@
     "ZN_HeatHawk_A",
     "ZN_120mmMG@MS_06G",
     "ZN_360mmBazooka@MS_06G",
-    "ZN_4XMSL"
+    "ZN_4XMSL",
+    "ZN_120mmMG@MS_06G_Burst3"
   ],
   "handheldSlots": {
     "0": "ZN_HeatHawk_A",
     "1": "ZN_120mmMG@MS_06G",
     "3": "ZN_360mmBazooka@MS_06G",
-    "4": "ZN_4XMSL"
+    "4": "ZN_4XMSL",
+    "5": "ZN_120mmMG@MS_06G_Burst3"
   },
   "fixedSlots": {
     "2": "none@MS_06G"

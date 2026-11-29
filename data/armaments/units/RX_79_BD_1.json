@@ -3,12 +3,14 @@
   "allowedWeapons": [
     "EF_BeamSaber_AF",
     "EF_100mmMG_Blue",
-    "EF_GroundTypeBeamRifle_Blue"
+    "EF_GroundTypeBeamRifle_Blue",
+    "EF_100mmMG_Blue_Burst3"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_AF",
     "1": "EF_100mmMG_Blue",
-    "3": "EF_GroundTypeBeamRifle_Blue"
+    "3": "EF_GroundTypeBeamRifle_Blue",
+    "9": "EF_100mmMG_Blue_Burst3"
   },
   "fixedSlots": {
     "2": "none@RX_79_BD_1",

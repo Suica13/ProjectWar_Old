@@ -5,14 +5,16 @@
     "EF_90mmMG@RX_78XX",
     "EF_75mmMG_Double",
     "EF_75mmMG_Double_L",
-    "Common_Grenade_B@RX_78XX"
+    "Common_Grenade_B@RX_78XX",
+    "EF_90mmMG@RX_78XX_Burst3"
   ],
   "handheldSlots": {
     "0": "EF_BeamDagger_Double_AALDF",
     "1": "EF_90mmMG@RX_78XX",
     "3": "EF_75mmMG_Double",
     "4": "EF_75mmMG_Double_L",
-    "5": "Common_Grenade_B@RX_78XX"
+    "5": "Common_Grenade_B@RX_78XX",
+    "7": "EF_90mmMG@RX_78XX_Burst3"
   },
   "fixedSlots": {
     "2": "none@RX_78XX",

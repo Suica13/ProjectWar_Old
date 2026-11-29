@@ -69,12 +69,10 @@
     },
     "antiSize": {
       "small": {
-        "damage": 1,
-        "accuracy": 1
+        "damage": 1
       },
       "large": {
-        "damage": 1,
-        "accuracy": 1
+        "damage": 1
       }
     },
     "nativeTiming": {
@@ -172,15 +170,10 @@
         "Cqb_Fire_1_Pink_L"
       ]
     ],
-    "hit": 100,
-    "sourceHit": 100,
-    "hitMultiplier": 1,
-    "hitBonus": 0,
     "swingEffects": [
       "Cqb_Fire_1_Pink_R",
       "Cqb_Fire_1_Pink_L"
     ],
-    "actionCost": 1,
     "costIncrement": 0
   },
   "presentation": {

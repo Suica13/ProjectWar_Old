@@ -1,0 +1,4 @@
+{
+  "mode": "built-in imagegen",
+  "prompt": "Remove only the exterior white background; preserve the complete supplied HQ building and its pixel art; transparent alpha."
+}

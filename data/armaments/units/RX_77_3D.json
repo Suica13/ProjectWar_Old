@@ -4,13 +4,15 @@
     "EF_RX_77_2_BR@RX_77_3D",
     "EF_BalzacBazooka",
     "EF_90mmMG@RX_77_3D",
-    "Common_Grenade_B@RX_77_3D"
+    "Common_Grenade_B@RX_77_3D",
+    "EF_90mmMG@RX_77_3D_Burst3"
   ],
   "handheldSlots": {
     "4": "EF_RX_77_2_BR@RX_77_3D",
     "5": "EF_BalzacBazooka",
     "6": "EF_90mmMG@RX_77_3D",
-    "7": "Common_Grenade_B@RX_77_3D"
+    "7": "Common_Grenade_B@RX_77_3D",
+    "10": "EF_90mmMG@RX_77_3D_Burst3"
   },
   "fixedSlots": {
     "0": "Common_Cqb_BF_B@RX_77_3D",

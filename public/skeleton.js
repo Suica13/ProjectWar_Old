@@ -1,3 +1,5 @@
+import {waterAt} from './water-map.js';
+import {elevationScale} from './elevation-presentation.js';
 import {isSubmerged} from './water-map.js';
 import {isMeleeSlot,meleeAction,primaryPoseActive} from './weapon-state.js';
 import { ENTRY_STYLES, LANDING_SETTLE } from "./entry-animation.js";
@@ -114,7 +116,7 @@ export function actorPose(data, a, time) {
   );
   // Native MOD keys at 1x. No extra lower-body steering.
   if (a.moving && !a.boosting && !a.stun && a.hp > 0) {
-    const walk = data.animations[a.unitId === "MS_09" ? "OnMoving" : "OnMovingWalk"];
+    const walk = data.animations[(a.unitId === "MS_09"||a.inSpace||a.hoverMovement) ? "OnMoving" : "OnMovingWalk"];
     const legs = sample(walk, Math.max(0, time - a.walkStart) % walk.duration);
     for (const bone of ["LeftFoot", "RightFoot", "LeftLeg", "RightLeg"])
       pose[bone] = legs[bone] || {};
@@ -133,6 +135,11 @@ export function runtimePose(data, key, elapsed, loop = false) {
 }
 export function actorLocalPose(data, a, time) {
   data = unitData(data, a);
+  if(a.attack?.skill&&a.hp>0){
+    const clip=data.animations[data.skills[0].clip],age=Math.max(0,time-a.clipStart);
+    const pose=sample(clip,Math.min(clip.duration,Math.min(age,.24)*1.25));
+    return data.unit.rig?.version===1?pose:localizePose(data.unit,pose);
+  }
   if(!a.secondaryPoseSample&&!a.entryActive&&!primaryPoseActive(data,a,time)&&!a.guarding&&!a.stun&&a.hp>0&&time<(a.secondaryClipUntil||0)){
     const base=actorLocalPose(data,{...a,secondaryPoseSample:true},time),clip=data.animations[a.secondaryClip];
     if(clip){const age=Math.max(0,time-a.secondaryClipStart),raw=sample(clip,age),shot=data.unit.rig?.version===1?raw:localizePose(data.unit,raw),pose={...base};
@@ -167,7 +174,7 @@ export function actorLocalPose(data, a, time) {
   if(a.systemId&&a.hp>0&&!a.stun&&systemClip&&systemAge>=0&&systemAge<systemClip.duration&&!a.attack&&!a.guarding){
     const pose=sample(systemClip,systemAge);return data.unit.rig?.version===1?pose:localizePose(data.unit,pose);
   }
-  if (data.unit.rig?.version === 1) return originalPose(data, a, time);
+  if (data.unit.rig?.version === 1) return legacySideBoostPose(data,a,time,originalPose(data, a, time));
   if (!data.runtimeAnimations)
     return localizePose(data.unit, actorPose(data, a, time));
   const elapsed = Math.max(0, time - a.clipStart);
@@ -280,6 +287,23 @@ export function actorLocalPose(data, a, time) {
   }
   return pose;
 }
+// Reuse Duel's authored side clips through a parent-local rig, then return
+// model-space transforms for legacy sprites (including their weapon mounts).
+function legacySideBoostPose(data,a,time,base){
+  if(a.preview||a.hp<=0||a.stun||!a.moving||!(a.boosting||a.inSpace||a.hoverMovement))return base;
+  const key=locomotionKey(a);
+  if(key!=="BoostLeft"&&key!=="BoostRight")return base;
+  const clip=data.runtimeAnimations?.[key];if(!clip)return base;
+  if(!reloadRigs.has(data.unit)){const rig=structuredClone(data.unit);migrateRig(rig);reloadRigs.set(data.unit,rig);}
+  const rig=reloadRigs.get(data.unit),local=localizePose(rig,base),side=retargetPose(rig,clip,sample(clip,clip.duration));
+  const upperBusy=primaryPoseActive(data,a,time)||a.guarding||time<(a.secondaryClipUntil||0)||a.reload>0||a.switchUntil>time;
+  const age=Math.max(0,time-(a.locomotionStart??a.clipStart??time)),weight=Math.min(1,age/.12);
+  const target={...local};
+  for(const [bone,value]of Object.entries(side))if(bone!=="$space"&&(!upperBusy||LOWER_BONES.includes(bone)))target[bone]=value;
+  const worlds=resolveRig(rig,blendPose(local,target,weight)),pose={...base};
+  for(const [old,name]of Object.entries(BONE_NAMES)){const b=data.unit.skeleton[old],w=worlds[name];if(!b||!w)continue;pose[old]={x:w.x-b.x,y:w.y-b.y,dir:w.dir-(b.endDirOffset||0)-(b.drawDirOffset||0),height:w.height};}
+  return pose;
+}
 export function originalPose(data, a, time) {
   let key = a.preview
     ? a.clip
@@ -291,7 +315,7 @@ export function originalPose(data, a, time) {
           : "Common_Daze"
         : a.guarding
           ? "Guard"
-          : (a.boosting || a.flying || (a.unitId === "MS_09" && a.moving))
+          : (a.boosting || a.flying || ((a.unitId === "MS_09"||a.inSpace||a.hoverMovement) && a.moving))
             ? Math.cos((a.moveAngle || 0) - a.angle) < 0
               ? "OnMovingReversing"
               : "OnMoving"
@@ -386,7 +410,7 @@ export function originalPose(data, a, time) {
     !meleeAction(data,a) &&
     (a.guarding || a.scoped || key.startsWith("Common_Shoot"))
   ) {
-    const legClip = data.animations[a.boosting || a.flying || a.unitId === "MS_09" ? "OnMoving" : "OnMovingWalk"];
+    const legClip = data.animations[a.boosting || a.flying || a.inSpace || a.hoverMovement || a.unitId === "MS_09" ? "OnMoving" : "OnMovingWalk"];
     const legs = sample(
       legClip,
       Math.max(0, time - a.walkStart) % legClip.duration,
@@ -497,6 +521,7 @@ export function blendPose(from, to, weight) {
   return result;
 }
 export function muzzlePosition(data, a, slot, time, scale = 2.6) {
+  scale*=elevationScale(a);
   data = unitData(data, a);
   const rawMuzzle = data.weapons[slot].muzzle||{bone:"Body",offset:{x:0,y:0}},
     m = rawMuzzle.mounts?.[(a.shotBarrels?.[slot]??a.primaryBarrel??0)%rawMuzzle.mounts.length] || rawMuzzle,
@@ -533,12 +558,13 @@ export function weaponDisplayIndex(a,data,time){
 }
 export function visible(layer, a, data, time) {
   if(layer.hidden)return false;
+  if((a.inSpace||data?.battleMap?.environment==="space")&&/HoverMove/i.test(layer.texture||""))return false;
   if(layer.tetherWeapon&&data){
     const slot=data.weapons.findIndex(w=>w.id===layer.tetherWeapon),w=data.weapons[slot],tether=w?.projectile?.tether;
     const shot=a.lastShot?.[slot],age=time-shot;
     if(tether&&shot!=null&&age>=0&&age<w.tuning.range/w.tuning.speed+tether.hold+tether.retract)return false;
   }
-  const onLand=!a.entryActive&&(a.elevation||0)<=8;
+  const onLand=!a.inSpace&&!a.entryActive&&(a.elevation||0)>=0&&(a.elevation||0)<=8&&!a.environmentSubmerged&&!waterAt(data?.battleMap,a)&&data?.battleMap?.environment!=="space";
   if(a.unitId==="MS_09"&&!onLand&&(layer.visibleWhen?.moving||layer.visibleWhen?.sustainedThrust))return false;
   const vars = {
     kit: a.transformed ? (data.unit.abilities?.find(s=>s.type==='transform')?.form.kitMap?.[data.equipmentSpec?.legacy||a.kit]||data.unit.abilities?.find(s=>s.type==='transform')?.form.defaultKit||a.kit) : a.kit || "beam_spray",
@@ -580,6 +606,7 @@ export async function loadImages(data) {
 }
 const sortedLayers = new WeakMap();
 export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = false) {
+  scale*=elevationScale(a);
   data = unitData(data, a);
   images = images.units?.[data.unit.id] || images;
   const pose = a.staticPose ? {} : actorLocalPose(data, a, time);
@@ -602,9 +629,9 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
         (data.unit.layers.find((l) => l.name === "Body")?.order ?? 5)
     ) {
       thrustDrawn = true;
-      if ((a.boosting||a.flying) && (!a.overheated || a.attack?.skill || a.systemId&&data.unit.abilities?.find(s=>s.id===a.systemId)?.type==="overboost") && a.hp > 0) drawThrusters(ctx, data, pose, a, time, crowded);
+      if (!a.shadowPass && ((a.inSpace||data.battleMap?.environment==="space") ? a.moving : (a.boosting||a.flying)) && (a.inSpace||data.battleMap?.environment==="space"||!a.overheated || a.attack?.skill || a.systemId&&data.unit.abilities?.find(s=>s.id===a.systemId)?.type==="overboost") && a.hp > 0) drawThrusters(ctx, data, pose, a, time, crowded);
     }
-    if (!visible(layer, a, data, time)) continue;
+    if (!visible(layer, a, data, time)||a.shadowPass&&(layer.shadowCaster===false||layer.visibleWhen?.sustainedThrust||layer.visibleWhen?.moving||layer.frameFps)) continue;
     const img = images[layer.texture],
       t = transform(data.unit, layer, a.angle, pose),
       frames = layer.frames || 1,
@@ -638,12 +665,12 @@ function drawThrusters(ctx, data, pose, a, time, crowded) {
   ctx.translate(mount.x, mount.y);
   ctx.rotate(mount.rotation - Math.PI / 2);
   if (!crowded) ctx.globalCompositeOperation = "lighter";
-  ctx.globalAlpha *= 0.62;
+  ctx.globalAlpha *= (a.inSpace||data.battleMap?.environment==="space")?.4:.62;
   ctx.scale(1.12,1.10);
   const pulse = 1 + 0.05 * Math.sin(time * 39) + 0.03 * Math.sin(time * 67);
   for (const side of [-5, 5]) {
     const reversing = Math.cos((a.moveAngle ?? a.angle) - a.angle) < -0.25;
-    const length = 17 * pulse * (reversing ? 0.5 : 1);
+    const length = 17 * pulse * (reversing ? 0.5 : 1) * ((a.inSpace||data.battleMap?.environment==="space")&&!a.boosting ? .6 : 1);
     ctx.save();
     ctx.translate(-7, side);
     if (crowded) {
@@ -688,7 +715,7 @@ export class OverheatSmoke {
       this.emitters.set(a.id,time+.07);
       const model=unitData(data,a),pose=actorLocalPose(model,a,a.renderTime??time);
       const mount=transform(model.unit,{bone:"Body"},a.angle,pose);
-      const angle=mount.rotation-Math.PI/2,c=Math.cos(angle),s=Math.sin(angle),scale=2.6;
+      const angle=mount.rotation-Math.PI/2,c=Math.cos(angle),s=Math.sin(angle),scale=2.6*elevationScale(a);
       for(const side of [-5,5]){
         const n=this.sequence++,spread=Math.sin(n*2.399)*.35,speed=48+Math.sin(n*1.7)*8;
         this.particles.push({

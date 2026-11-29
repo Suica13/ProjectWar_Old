@@ -105,7 +105,7 @@
       "damagePerShot": 5000,
       "en": 25
     },
-    "icon": "ui/weapon-icons/BeamRifle_1.png",
+    "icon": "ui/weapon-icons/BeamGun_1.png",
     "balanceStatus": "template",
     "switchAnimation": false,
     "template": "beam_gun_single",

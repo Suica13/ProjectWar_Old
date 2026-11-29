@@ -1,3 +1,4 @@
+import {openWeaponPicker} from './editor-weapon-picker.js';
 import {openPresetEditor} from './preset-editor.js';
 import {loadoutSpec} from './weapon-loadout.js';
 import {unitData} from './catalog.js';
@@ -57,17 +58,15 @@ Object.assign(base.images,newImages);await base.actions.editorRefresh?.();base.r
 }
 function showUsers(key){const d=el('dialog',null,'editor-dialog');d.append(el('h2','\u4f7f\u7528\u6b64\u6b66\u5668\u7684\u5355\u4f4d'));for(const u of weaponUsers(draft,key))d.append(el('p',u.name+' / '+u.id));const close=el('button','\u5173\u95ed');close.onclick=()=>d.close();d.append(close);d.onclose=()=>d.remove();document.body.append(d);d.showModal();}
 function addWeapon(base,rows){
- const d=el('dialog',null,'editor-dialog'),search=el('input'),list=el('div',null,'editor-library');search.placeholder='\u641c\u7d22\u6b66\u5668\u540d\u79f0 / ID';d.append(search,list);
- const render=()=>{list.replaceChildren();for(const[key,e]of Object.entries(draft.weapons)){
- if(e.mountType==='empty'||e.weapon.disabled||e.weapon.availability?.mergedInto||/_Fake$/.test(e.weapon.id)||e.mountType==='fixed'&&!e.compatibleUnits?.includes(base.profile.unit)||rows.some(r=>r.key===key)||!(e.name+' '+key).toLowerCase().includes(search.value.toLowerCase()))continue;
- const b=el('button',e.name+' / '+key);b.onclick=()=>{const role=e.mountType==='action'?'action':e.mountType==='fixed'?'secondary':'primary';rows.push({key,role,order:Math.max(0,...rows.filter(r=>r.role===role).map(r=>r.order))+1});d.close();base.customize();};list.append(b);
- }};search.oninput=render;render();const close=el('button','\u53d6\u6d88');close.onclick=()=>d.close();d.append(close);d.onclose=()=>d.remove();document.body.append(d);d.showModal();
+ const entries=Object.entries(draft.weapons).filter(([key,e])=>e.mountType!=='empty'&&!e.weapon.disabled&&!e.weapon.availability?.mergedInto&&!/_Fake$/.test(e.weapon.id)&&(e.mountType!=='fixed'||e.compatibleUnits?.includes(base.profile.unit))&&!rows.some(r=>r.key===key));
+ openWeaponPicker(entries,(key,e)=>{const role=e.mountType==='action'?'action':e.mountType==='fixed'?'secondary':'primary';rows.push({key,role,order:Math.max(0,...rows.filter(r=>r.role===role).map(r=>r.order))+1});base.customize();});
 }
 function chooseWeaponIcon(entry,onchange){
  const dialog=el('dialog',null,'editor-dialog weapon-icon-picker'),search=el('input'),list=el('div',null,'weapon-icon-options');
  search.placeholder='搜索武器名称 / 图标路径';
- const render=()=>{list.replaceChildren();const seen=new Set();for(const source of Object.values(draft.weapons)){const icon=source.weapon.icon;if(!icon||seen.has(icon)||!(source.name+' '+icon).toLowerCase().includes(search.value.toLowerCase()))continue;seen.add(icon);
- const button=el('button'),img=el('img');img.src=assetUrl(icon);img.alt=source.name;button.title=source.name+' / '+icon;button.dataset.icon=icon;button.setAttribute('aria-pressed',String(icon===entry.weapon.icon));button.append(img,el('span',source.name));
+ const labels={BeamRifle_1:'光束步枪',BeamGun_1:'光束枪／光束喷枪',ArmGun_1:'腕部实弹武器',ArmGun_2:'腕部光束武器'};
+ const render=()=>{list.replaceChildren();const seen=new Set();for(const source of Object.values(draft.weapons)){const icon=source.weapon.icon,label=labels[icon?.split('/').at(-1)?.replace('.png','')]||source.name;if(!icon||seen.has(icon)||!(label+' '+icon).toLowerCase().includes(search.value.toLowerCase()))continue;seen.add(icon);
+ const button=el('button'),img=el('img');img.src=assetUrl(icon);img.alt=source.name;button.title=source.name+' / '+icon;button.dataset.icon=icon;button.setAttribute('aria-pressed',String(icon===entry.weapon.icon));button.append(img,el('span',label));
  button.onclick=()=>{entry.weapon.icon=icon;onchange();dialog.close();};list.append(button);}};
  const close=el('button','取消');close.onclick=()=>dialog.close();dialog.append(el('h3','更换武器图标'),el('p','同一武器库条目的所有使用单位共享此图标。'),search,list,close);search.oninput=render;dialog.onclose=()=>dialog.remove();document.body.append(dialog);render();dialog.showModal();
 }
@@ -121,9 +120,9 @@ export function mountUnitEditor(base){
  const users=el('button','\u4f7f\u7528\u5355\u4f4d');users.onclick=()=>showUsers(row.key);const remove=el('button','\u79fb\u9664');remove.onclick=()=>{rows.splice(rows.indexOf(row),1);base.customize();};controls.append(label,role,users,remove);effect.append(controls);
  if(row.role==='primary'&&entry.mountType==='handheld'){
  const index=rows.filter(r=>r.role==='primary').sort((a,b)=>a.order-b.order).indexOf(row),model=unitData(base.data,base.profile.unit);
- const candidates=Object.entries(model.loadoutLibrary||{}).filter(([key,e])=>e.portable&&e.weapon.tuning&&!e.weapon.disabled&&(e.weapon.type==='melee')===(entry.weapon.type==='melee'));
- let allowed=[...new Set([row.key,...(c.mainWeaponSlots?.[index]??candidates.map(([key])=>key))])];
- const persist=()=>{c.mainWeaponSlots??={};c.mainWeaponSlots[index]=[...allowed];};
+ const candidates=Object.entries(draft.weapons).filter(([key,e])=>e.mountType==='handheld'&&e.weapon.tuning&&!e.weapon.disabled&&!e.weapon.availability?.mergedInto&&!/_Fake$/.test(e.weapon.id)&&(e.weapon.type==='melee')===(entry.weapon.type==='melee'));
+ let allowed=[...new Set([row.key,...(c.mainWeaponSlots?.[index]??candidates.filter(([key])=>model.loadoutLibrary?.[key]).map(([key])=>key))])];
+ const persist=()=>{c.mainWeaponSlots??={};c.mainWeaponSlots[index]=[...allowed];for(const key of allowed){if(!c.allowedWeapons.includes(key))c.allowedWeapons.push(key);if(!Object.values(c.handheldSlots).includes(key)&&!Object.values(c.kitMelee).includes(key)){const slot=Math.max(2,...Object.keys({...c.handheldSlots,...c.fixedSlots}).map(Number))+1;c.handheldSlots[slot]=key;}}};
  const renderAllowed=()=>{
  replacementList.replaceChildren();
  for(const key of allowed){const weapon=draft.weapons[key]?.weapon||model.loadoutLibrary[key]?.weapon;if(!weapon)continue;
@@ -141,9 +140,7 @@ export function mountUnitEditor(base){
  tile.append(img,body,remove);replacementList.append(tile);
  }
  const add=el('button','+ 添加可替换武器','add-replacement');add.onclick=()=>{
- const dialog=el('dialog',null,'editor-dialog'),search=el('input'),items=el('div',null,'weapon-replacement-list');search.placeholder='搜索兼容武器';
- const render=()=>{items.replaceChildren();for(const[key,e]of candidates){if(allowed.includes(key)||!e.weapon.name.toLowerCase().includes(search.value.toLowerCase()))continue;const button=el('button',e.weapon.name+' · COST +'+(draft.weapons[key]?.weapon.costIncrement||0));button.dataset.weaponKey=key;button.onclick=()=>{allowed.push(key);persist();renderAllowed();dialog.close();};items.append(button);}};
- search.oninput=render;const close=el('button','取消');close.onclick=()=>dialog.close();dialog.append(el('h3','添加可替换武器'),search,items,close);dialog.onclose=()=>dialog.remove();document.body.append(dialog);render();dialog.showModal();
+ openWeaponPicker(candidates.filter(([key])=>!allowed.includes(key)),key=>{allowed.push(key);persist();renderAllowed();},'添加可替换武器');
  };replacementList.append(add);
  };renderAllowed();
  }

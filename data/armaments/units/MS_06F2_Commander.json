@@ -6,7 +6,9 @@
     "ZN_Panzerfaust@MS_06F2_Commander",
     "ZN_MMP80MG_Kai",
     "ZN_360mmBazooka@MS_06F2_Commander",
-    "ZN_120mmMG_AntiAir@MS_06F2_Commander"
+    "ZN_120mmMG_AntiAir@MS_06F2_Commander",
+    "ZN_MMP80MG_Kai_Burst3",
+    "ZN_120mmMG_AntiAir@MS_06F2_Commander_Burst3"
   ],
   "handheldSlots": {
     "0": "ZN_HeatHawk_F",
@@ -14,7 +16,9 @@
     "3": "ZN_Panzerfaust@MS_06F2_Commander",
     "4": "ZN_MMP80MG_Kai",
     "5": "ZN_360mmBazooka@MS_06F2_Commander",
-    "6": "ZN_120mmMG_AntiAir@MS_06F2_Commander"
+    "6": "ZN_120mmMG_AntiAir@MS_06F2_Commander",
+    "7": "ZN_MMP80MG_Kai_Burst3",
+    "8": "ZN_120mmMG_AntiAir@MS_06F2_Commander_Burst3"
   },
   "fixedSlots": {
     "2": "none@MS_06F2_Commander"

@@ -3,12 +3,14 @@
   "allowedWeapons": [
     "EF_BeamSaber_BF",
     "EF_90mmMG@RGM_79L",
-    "EF_BOWA_BeamGun"
+    "EF_BOWA_BeamGun",
+    "EF_90mmMG@RGM_79L_Burst3"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_BF",
     "1": "EF_90mmMG@RGM_79L",
-    "3": "EF_BOWA_BeamGun"
+    "3": "EF_BOWA_BeamGun",
+    "4": "EF_90mmMG@RGM_79L_Burst3"
   },
   "fixedSlots": {
     "2": "Common_DoubleVulcan_MS@RGM_79L"

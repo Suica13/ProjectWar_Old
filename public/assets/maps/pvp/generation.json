@@ -1,0 +1,17 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Create a production game sprite atlas, transparent background, square 1024x1024 image. EXACT uniform 4 columns by 4 rows, 256x256 cell each, no lines, no labels, no text. Each isolated object centered in its cell and fits inside central 220x220 with transparent padding. Consistent almost directly overhead orthographic view (85 degrees), subdued desaturated 1990s military RTS pixel art with coarse readable pixel clusters, not smooth high resolution painting. Top row cells: 1 dense irregular clump of olive pine trees; 2 dense clump of dark deciduous forest trees; 3 low grey fractured mountain ridge running vertically; 4 wider jagged rocky hill with weathered crags. Second row: 1 single pine tree; 2 rugged mossy boulder cluster; 3 ruined concrete military bunker overhead; 4 grounded military supply depot overhead. Third row: 1 large irregular dark grey asteroid; 2 elongated cratered asteroid; 3 broken grey spaceship hull section overhead; 4 small metallic space station depot overhead. Fourth row: 1 tiny scattered metallic space wreckage cluster; 2 asteroid rubble debris; 3 broken forest logs and rocks; 4 square concrete landing pad with hazard striped edges no symbols. Trees dark olive, rocks cool grey, spacecraft muted gunmetal. All object shadows very short and directly underneath. Assets designed for a top-down Gundam-sized mechanized battle game. No scenery or backgrounds behind objects, only transparent alpha.",
+  "file": "objects.png",
+  "atlas": {
+    "columns": 4,
+    "rows": 4,
+    "coordinates": "normalized cells; read image dimensions at runtime"
+  },
+  "maps": [
+    "FOREST_HIGHLANDS_3BASE",
+    "ORBITAL_FRONT_3BASE"
+  ],
+  "cellSize": 32,
+  "columns": 600,
+  "rows": 400
+}

@@ -5,13 +5,15 @@
     "EF_100mmMG@RX_78_1",
     "EF_HypeBazooka@RX_78_1",
     "EF_RX_78_1_BR",
-    "EF_BeamSaber_Double_AALDF"
+    "EF_BeamSaber_Double_AALDF",
+    "EF_100mmMG@RX_78_1_Burst3"
   ],
   "handheldSlots": {
     "0": "EF_BeamJavelin_BF",
     "1": "EF_100mmMG@RX_78_1",
     "3": "EF_HypeBazooka@RX_78_1",
-    "4": "EF_RX_78_1_BR"
+    "4": "EF_RX_78_1_BR",
+    "5": "EF_100mmMG@RX_78_1_Burst3"
   },
   "fixedSlots": {
     "2": "Common_DoubleVulcan_MS@RX_78_1"

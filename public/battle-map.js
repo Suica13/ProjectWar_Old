@@ -1,3 +1,5 @@
+import {prepareHeadquarters} from './headquarters.js';
+import {createSpaceTerrain} from './space-map.js';
 import {createWaterTerrain} from './water-map.js';
 import {mapBases} from './deployment-points.js';
 import {createChunkedMap,drawChunkedMap} from './map-chunks.js';
@@ -5,7 +7,7 @@ import {mapCandidates} from './spatial-grid.js';
 ﻿import { assetUrl } from "./assets.js";
 export function circleHitsMap(map, x, y, radius = 32) {
   return !!mapCandidates(map,x-radius,y-radius,x+radius,y+radius).some((o) => {
-    if (o.hp === 0) return false;
+    if (o.hp === 0 || o.nonBlocking) return false;
     const c = Math.cos(o.angle),
       s = Math.sin(o.angle),
       dx = x - o.x,
@@ -22,7 +24,7 @@ export function resolveMapCollision(map, actor, radius = 32) {
   if (!map) return;
   for (let pass = 0; pass < 3; pass++)
     for (const o of mapCandidates(map,actor.x-radius,actor.y-radius,actor.x+radius,actor.y+radius)) {
-      if (o.hp === 0) continue;
+      if (o.hp === 0 || o.nonBlocking) continue;
       const c = Math.cos(o.angle),
         s = Math.sin(o.angle),
         dx = actor.x - o.x,
@@ -50,12 +52,12 @@ export function resolveMapCollision(map, actor, radius = 32) {
 export function mapRayHit(map, x, y, endX, endY) {
   return mapRayContact(map, x, y, endX, endY).t;
 }
-export function mapMovementRayHit(map,x,y,endX,endY){return mapRayContact(map,x,y,endX,endY,true).t;}
-export function mapRayContact(map, x, y, endX, endY, movement = false) {
+export function mapMovementRayHit(map,x,y,endX,endY,radius=0){return mapRayContact(map,x,y,endX,endY,true,radius).t;}
+export function mapRayContact(map, x, y, endX, endY, movement = false, radius = 0, accepts = null) {
   let nearest = Infinity;
   let obstacle = null;
-  for (const o of mapCandidates(map,Math.min(x,endX),Math.min(y,endY),Math.max(x,endX),Math.max(y,endY))) {
-    if (o.hp === 0 || (o.movementOnly && !movement)) continue;
+  for (const o of mapCandidates(map,Math.min(x,endX)-radius,Math.min(y,endY)-radius,Math.max(x,endX)+radius,Math.max(y,endY)+radius)) {
+    if (o.hp === 0 || (movement&&o.nonBlocking) || (accepts&&!accepts(o)) || (o.movementOnly && !movement)) continue;
     const c = Math.cos(o.angle),
       s = Math.sin(o.angle),
       dx = x - o.x,
@@ -67,8 +69,8 @@ export function mapRayContact(map, x, y, endX, endY, movement = false) {
     let low = 0,
       high = 1;
     for (const [p, v, h] of [
-      [px, vx, o.width / 2],
-      [py, vy, o.height / 2],
+      [px, vx, o.width / 2 + radius],
+      [py, vy, o.height / 2 + radius],
     ]) {
       if (Math.abs(v) < 1e-9) {
         if (Math.abs(p) > h) {
@@ -119,6 +121,8 @@ export function teamSpawn(map, team, index = 0, occupied = []) {
   throw Error("No clear team spawn " + team);
 }
 export async function loadBattleMap(map) {
+  prepareHeadquarters(map);
+  if(map.environment==='space'&&!map.proceduralTheme)return createSpaceTerrain(map);
   if(map.id==='WATER_TEST')return createWaterTerrain(map);
   const files = new Set([
       ...map.tilesets.map((t) => t.file),
@@ -176,6 +180,11 @@ export function drawBattleMap(ctx, map, canvas, buildings = [], bounds) {
   if(canvas.chunked){drawChunkedMap(ctx,map,canvas,buildings,bounds);drawMapMarkers(ctx,map);return;}
   const destroyed = buildings.filter((b) => b.hp === 0).map((b) => b.id),
     key = destroyed.join(",");
+  if(map.environment==='space'&&canvas.destroyedKey!==key){
+    const updated=createSpaceTerrain(map,new Set(destroyed)),paint=canvas.getContext('2d');
+    paint.save();paint.setTransform(1,0,0,1,0,0);paint.clearRect(0,0,canvas.width,canvas.height);paint.drawImage(updated,0,0);paint.restore();
+    canvas.destroyedKey=key;canvas.renderVersion=(canvas.renderVersion||0)+1;
+  }
   if (canvas.terrain && canvas.destroyedKey !== key) {
     const paint = canvas.getContext("2d");
     const old = canvas.destroyedIds || new Set(), next = new Set(destroyed);

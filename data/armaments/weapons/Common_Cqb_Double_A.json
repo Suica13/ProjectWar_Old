@@ -226,8 +226,14 @@
       "rightArm"
     ],
     "balanceStatus": "placeholder",
-    "template": "intrinsic_melee",
-    "costIncrement": 0
+    "template": "melee_Double_A",
+    "costIncrement": 0,
+    "meleeEffects": [
+      [
+        "Cqb_Fire_1_White_R",
+        "Cqb_Fire_1_White_L"
+      ]
+    ]
   },
   "presentation": {
     "layers": [],
@@ -1230,5 +1236,6 @@
       "melee": 2000,
       "meleeShell": 2000
     }
-  }
+  },
+  "sharedMelee": true
 }

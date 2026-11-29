@@ -4,13 +4,15 @@
     "ZN_TwinBeamSword_A",
     "ZN_MS_14_BR",
     "ZN_360mmBazooka",
-    "ZN_MMP80MG"
+    "ZN_MMP80MG",
+    "ZN_MMP80MG_Burst3"
   ],
   "handheldSlots": {
     "0": "ZN_TwinBeamSword_A",
     "1": "ZN_MS_14_BR",
     "3": "ZN_360mmBazooka",
-    "4": "ZN_MMP80MG"
+    "4": "ZN_MMP80MG",
+    "5": "ZN_MMP80MG_Burst3"
   },
   "fixedSlots": {
     "2": "Empty"

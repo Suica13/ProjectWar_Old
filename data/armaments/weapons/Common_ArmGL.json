@@ -70,7 +70,7 @@
         "hiddenAction_SetAttackingOff"
       ]
     },
-    "category": "machine_gun",
+    "category": "other",
     "rangeRole": "short_secondary",
     "level": 2,
     "levelSource": "Units/BattleUnits/Weapon/Shell/Common_ArmGL_Lv2.gw",
@@ -116,7 +116,7 @@
       "damagePerShot": 150,
       "en": 0
     },
-    "icon": "ui/weapon-icons/Ciws_1.png",
+    "icon": "ui/weapon-icons/ArmGun_1.png",
     "switchAnimation": false,
     "balanceStatus": "template",
     "template": "machine_gun_auto",
@@ -131,25 +131,24 @@
     "hitsPerShot": 1,
     "partBreakModifier": 1,
     "projectile": {
-      "texture": "../../projectiles/MG_1.png",
-      "scale": 0.5,
+      "texture": "../../projectiles/Bazooka_1.png",
+      "scale": 0.75,
       "speed": 75,
-      "forwardOffset": -10,
+      "forwardOffset": -5,
       "rotation": 0,
       "trail": {
-        "kind": "tracer",
-        "texture": "projectiles/MG_1.png",
-        "color": "#ffe4a0",
-        "lifetime": 0.065,
-        "alpha": 1,
-        "width": 3,
-        "glow": 4,
-        "opaque": true
+        "kind": "smoke",
+        "texture": "effects/trails/RocketTrailLine_1.png",
+        "color": "#dddddd",
+        "lifetime": 0.357,
+        "alpha": 0.45,
+        "width": 15.2,
+        "glow": 0
       },
       "alpha": 1,
       "spreadAngle": 5
     },
-    "hitEffect": "MG_Hit_1",
+    "hitEffect": "Explosion_Hit_1_S",
     "sound": {
       "file": "../../sounds/Missile_1.ogg",
       "volume": 0.4
@@ -161,11 +160,11 @@
       "space": 1
     },
     "muzzleEffects": [
-      "MG_Fire_1"
+      "BZ_Fire_1_S"
     ],
     "nativePayload": {
       "ShellDamage": 900,
-      "DpDamage": 52.5,
+      "DpDamage": 75,
       "PartBreakModifier": 1,
       "CockpitBreakModifier": 1,
       "PilotDamageModifier": 1,
@@ -181,7 +180,9 @@
       "HeightHitRange": 20,
       "ProjectileSpeed": 75,
       "ProjectileSpread": 5,
-      "ProjectileLife": 25
+      "ProjectileLife": 25,
+      "ProjectileExplosionRange": 35,
+      "ProjectileBlastRange": 35
     },
     "antiSize": {
       "small": {
@@ -204,11 +205,40 @@
     "energyCost": 0,
     "reloadEnergy": 60,
     "infiniteAmmo": false,
-    "fireMode": "auto",
-    "presentationFamily": "machine_gun",
-    "balanceTemplate": "EF_100mmMG",
+    "fireMode": "burst",
+    "presentationFamily": "bazooka",
+    "balanceTemplate": "arm_grenade",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0
+    "costIncrement": 0,
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0.2,
+        "barrel": 0
+      }
+    ],
+    "volley": {
+      "count": 2,
+      "interval": 0.2,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        },
+        {
+          "time": 0.2,
+          "barrel": 0
+        }
+      ]
+    },
+    "burst": {
+      "count": 2,
+      "interval": 0.2,
+      "cooldown": 0.13
+    }
   },
   "presentation": {
     "layers": [],

@@ -1,3 +1,4 @@
+import {isTankUnit,isHoverUnit,isZeonWalker,TANK_SOUND} from './movement-profile.js';
 import {WATER_SOUND} from './water-environment.js';
 import { volume } from "./settings.js";
 import { unitData } from "./catalog.js";
@@ -8,7 +9,7 @@ export function audioPath(file) {
 }
 export class BattleAudio {
   constructor(data) {
-    this.data = data;
+    this.data = data;this.data.audio.tankMovement=TANK_SOUND;
     this.context = null;
     this.buffers = new Map();
     this.steps = new Map();
@@ -74,6 +75,7 @@ export class BattleAudio {
   }
   setUnderwater(wet){wet=!!wet;if(this.underwater===wet)return;this.underwater=wet;if(this.worldFilter)this.worldFilter.frequency.setTargetAtTime(wet?850:22000,this.context.currentTime,.12);}
   play(sound, point, listener, multiplier = 1, loop = false, channel = 'world') {
+    if(this.data.battleMap?.environment==='space'&&sound===this.data.audio.landing)return null;
     if (!this.context || this.context.state !== "running" || !sound)
       return null;
     const buffer = this.buffers.get(audioPath(sound.file));
@@ -151,7 +153,8 @@ export class BattleAudio {
     const active = new Set();
     for (const a of actors) {
       active.add(a.id);
-      const walking = !a.flying && enabled && a.hp > 0 && a.moving && !a.boosting && a.unitId !== "MS_09";
+      const model=unitData(this.data,a),space=a.inSpace||this.data.battleMap?.environment==='space',tank=isTankUnit(model.unit),hover=isHoverUnit(model.unit);
+      const walking = !space&&!hover&&!a.flying && enabled && a.hp > 0 && a.moving && !a.boosting && a.unitId !== "MS_09";
       const previous = this.steps.get(a.id);
       if (walking) {
         const clip =
@@ -159,10 +162,10 @@ export class BattleAudio {
             ? null
             : this.data.runtimeAnimations?.[locomotionKey(a)];
         const cycle =
-            clip?.duration ||
+            (tank?.6:clip?.duration) ||
             unitData(this.data, a).animations.OnMovingWalk.duration,
           elapsed = Math.max(0, (a.renderTime ?? time) - a.walkStart);
-        const contacts = clip?.events?.length
+        const contacts = tank?[0]:clip?.events?.length
           ? clip.events
               .filter((e) => e.name === "PlayFootstep")
               .map((e) => (clip.reverse ? (cycle - e.time) % cycle : e.time))
@@ -179,9 +182,7 @@ export class BattleAudio {
         ) {
           previous.voice?.stop();
           const voice = this.play(
-            ["MS_06F", "MS_09"].includes(a.unitId)
-              ? this.data.audio.zakuFootstep
-              : this.data.audio.footstep,
+            tank?TANK_SOUND:isZeonWalker(model.unit)?this.data.audio.zakuFootstep:this.data.audio.footstep,
             a,
             listener,
             a.id === listener?.id
@@ -200,7 +201,7 @@ export class BattleAudio {
         previous.voice?.stop();
         this.steps.delete(a.id);
       }
-      if (enabled && a.hp > 0 && (a.flying || (a.boosting || a.unitId === "MS_09") && a.moving)) {
+      if (enabled && a.hp > 0 && a.moving && (space ? a.boosting : a.flying || (a.boosting || hover) && a.moving)) {
         if (!this.loops.has(a.id)) {
           const voice = this.play(
             this.data.audio.boost,
@@ -215,7 +216,7 @@ export class BattleAudio {
         if (voice && listener && this.context) {
           const distance = Math.hypot(a.x - listener.x, a.y - listener.y);
           voice.gain.gain.setTargetAtTime(
-            (this.data.audio.boost.volume * 0.35 * volume("propulsion")) /
+            (this.data.audio.boost.volume * (space?.23:.35) * volume("propulsion")) /
               (1 + (distance / 650) ** 2),
             this.context.currentTime,
             0.03,

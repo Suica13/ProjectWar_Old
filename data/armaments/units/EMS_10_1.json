@@ -4,13 +4,15 @@
     "ZN_HeatHawk_F",
     "ZN_120mmMG@EMS_10_1",
     "ZN_270mmBazooka@EMS_10_1",
-    "ZN_135mmAntiShipSniper"
+    "ZN_135mmAntiShipSniper",
+    "ZN_120mmMG@EMS_10_1_Burst3"
   ],
   "handheldSlots": {
     "0": "ZN_HeatHawk_F",
     "1": "ZN_120mmMG@EMS_10_1",
     "3": "ZN_270mmBazooka@EMS_10_1",
-    "4": "ZN_135mmAntiShipSniper"
+    "4": "ZN_135mmAntiShipSniper",
+    "7": "ZN_120mmMG@EMS_10_1_Burst3"
   },
   "fixedSlots": {
     "2": "none@EMS_10_1",

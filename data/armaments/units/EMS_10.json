@@ -3,12 +3,14 @@
   "allowedWeapons": [
     "ZN_HeatHawk_F",
     "ZN_120mmMG@EMS_10",
-    "ZN_270mmBazooka@EMS_10"
+    "ZN_270mmBazooka@EMS_10",
+    "ZN_120mmMG@EMS_10_Burst3"
   ],
   "handheldSlots": {
     "0": "ZN_HeatHawk_F",
     "1": "ZN_120mmMG@EMS_10",
-    "3": "ZN_270mmBazooka@EMS_10"
+    "3": "ZN_270mmBazooka@EMS_10",
+    "5": "ZN_120mmMG@EMS_10_Burst3"
   },
   "fixedSlots": {
     "2": "none@EMS_10",

@@ -10,7 +10,7 @@ const data = JSON.parse(
 const step = (w, n) => {
   for (let i = 0; i < n; i++) w.step(1 / 60);
 };
-test("stagger stops immediately and ignores new movement, aim and attacks until recovery", () => {
+test("stagger preserves velocity and decelerates and ignores new movement, aim and attacks until recovery", () => {
   const w = new World(data, false),
     a = w.add("a", false, 1000, 1000);
   a.angle = 0;
@@ -31,10 +31,10 @@ test("stagger stops immediately and ignores new movement, aim and attacks until 
   );
   assert.equal(a.stun, "daze");
   assert.equal(a.boosting, false);
-  assert.equal(a.vx, 0);
+  assert.equal(a.vx, vx);
   w.input(a.id, { x: -1, y: 1, aim: 2, fire: true, skill: true });
   step(w, 12);
-  assert.equal(a.x, x);
+  assert.ok(a.x>x);assert.ok(a.vx>=0&&a.vx<vx);
   assert.equal(a.angle, angle);
   assert.equal(a.attack, null);
   step(w, 75);
@@ -43,18 +43,18 @@ test("stagger stops immediately and ignores new movement, aim and attacks until 
   step(w, 30);
   assert.ok(a.vx < 0);
 });
-test("destroyed unit stops through ten-second respawn wait and cannot receive input", () => {
+test("destroyed unit coasts through ten-second respawn wait and cannot receive input", () => {
   const w = new World(data, false, data.battleMap),
     a = w.add("a", false, 2600, 3000);
   a.vx = a.moveVX = 100;
   a.vy = a.moveVY = 0;
   a.hp = 1;
-  w.damage(a, null, data.weapons[1], 0);
+  w.damage(a, null, {...data.weapons[1],trueDamage:10}, 0);
   assert.equal(a.dead, 10);
   const x = a.x;
   w.input(a.id, { x: -1, fire: true });
   step(w, 12);
-  assert.equal(a.x, x);
+  assert.ok(a.x>x);assert.ok(a.vx>0&&a.vx<100);
   assert.ok(a.hp <= 0);
   assert.equal(a.input.fire, false);
   assert.equal(w.deploy(a.id, { unit: "RGM_79" }), false);

@@ -164,20 +164,20 @@
       ]
     },
     "muzzle": {
-      "mounts": [
-        {
-          "bone": "Head",
-          "offset": {
-            "x": 3,
-            "y": 0
-          },
-          "alternatingOffsetX": -6
-        }
-      ]
+      "bone": "Head",
+      "offset": {
+        "x": 3,
+        "y": 0
+      },
+      "alternatingOffsetX": -6
     },
     "icon": "ui/weapon-icons/Ciws_1.png",
     "switchAnimation": false,
     "template": "machine_gun_auto",
+    "balanceTemplate": "head_vulcan_burst",
+    "balanceStatus": "template",
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 0,
     "type": "shell",
     "min": 2,
     "max": 3,
@@ -190,21 +190,22 @@
     "partBreakModifier": 1,
     "projectile": {
       "texture": "../../projectiles/MG_1.png",
-      "scale": 0.5,
-      "speed": 75,
+      "scale": 0.25,
+      "speed": 90,
       "forwardOffset": -10,
       "rotation": 0,
       "trail": {
         "kind": "tracer",
         "texture": "projectiles/MG_1.png",
         "color": "#ffe4a0",
-        "lifetime": 0.065,
+        "lifetime": 0.0325,
         "alpha": 1,
-        "width": 3,
+        "width": 2,
         "glow": 4,
         "opaque": true
       },
       "alpha": 1,
+      "lengthScale": 0.5,
       "spreadAngle": 5
     },
     "hitEffect": "MG_Hit_1",
@@ -223,7 +224,7 @@
     ],
     "nativePayload": {
       "ShellDamage": 900,
-      "DpDamage": 52.5,
+      "DpDamage": 75,
       "PartBreakModifier": 1,
       "CockpitBreakModifier": 1,
       "PilotDamageModifier": 1,
@@ -250,24 +251,26 @@
       }
     },
     "tuning": {
-      "magazine": 25,
-      "reload": 2.5,
+      "magazine": 0,
+      "reload": 0,
       "interval": 0.13,
-      "windup": 0,
-      "speed": 1800,
-      "range": 1500,
-      "switchTime": 0.1
+      "windup": 0.15,
+      "speed": 1248,
+      "range": 936,
+      "switchTime": 0.1,
+      "projectileSpeedMultiplier": 8
     },
-    "energyMode": "magazine",
+    "energyMode": "free",
     "energyCost": 0,
-    "reloadEnergy": 60,
-    "infiniteAmmo": false,
+    "reloadEnergy": 0,
+    "infiniteAmmo": true,
     "fireMode": "auto",
-    "presentationFamily": "machine_gun",
-    "balanceTemplate": "EF_100mmMG",
-    "balanceStatus": "template",
-    "accuracyDefaultsVersion": 1,
-    "costIncrement": 0
+    "burst": {
+      "count": 16,
+      "interval": 0.1,
+      "cooldown": 4
+    },
+    "presentationFamily": "machine_gun"
   },
   "presentation": {
     "layers": [],

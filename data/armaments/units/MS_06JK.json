@@ -4,13 +4,15 @@
     "ZN_HeatHawk_A",
     "ZN_120mmMG_AntiAir@MS_06JK",
     "ZN_MS_06K_BigGun@MS_06JK",
-    "ZN_MS_06K_BigGun_L@MS_06JK"
+    "ZN_MS_06K_BigGun_L@MS_06JK",
+    "ZN_120mmMG_AntiAir@MS_06JK_Burst3"
   ],
   "handheldSlots": {
     "0": "ZN_HeatHawk_A",
     "1": "ZN_120mmMG_AntiAir@MS_06JK",
     "3": "ZN_MS_06K_BigGun@MS_06JK",
-    "4": "ZN_MS_06K_BigGun_L@MS_06JK"
+    "4": "ZN_MS_06K_BigGun_L@MS_06JK",
+    "6": "ZN_120mmMG_AntiAir@MS_06JK_Burst3"
   },
   "fixedSlots": {
     "2": "none@MS_06JK",

@@ -1,16 +1,18 @@
+import {paintPvpTerrain,waterFrames} from './pvp-terrain.js';
 ﻿// Bounded full-resolution terrain cache; the returned canvas is a small overview.
 export function createChunkedMap(map,images,{chunkSize=1000,maxChunks=32,overviewSize=2048}={}){
  const overview=document.createElement('canvas'),ratio=Math.min(1,overviewSize/Math.max(map.width,map.height));
  overview.width=Math.ceil(map.width*ratio);overview.height=Math.ceil(map.height*ratio);
  Object.assign(overview,{chunked:true,worldWidth:map.width,worldHeight:map.height,chunkSize,maxChunks,chunks:new Map(),spriteImages:images,destroyedIds:new Set(),destroyedKey:'',tilesets:[...map.tilesets].reverse()});
  overview.baked=!!map.terrainChunks?.length;
- const ctx=overview.getContext('2d');ctx.scale(overview.width/map.width,overview.height/map.height);paintRegion(ctx,map,overview,{x:0,y:0,w:map.width,h:map.height});
+ const ctx=overview.getContext('2d');ctx.scale(overview.width/map.width,overview.height/map.height);paintRegion(ctx,map,overview,{x:0,y:0,w:map.width,h:map.height},true);
  return overview;
 }
-function paintRegion(ctx,map,cache,r){
+function paintRegion(ctx,map,cache,r,overview=false){
  ctx.save();ctx.beginPath();ctx.rect(r.x,r.y,r.w,r.h);ctx.clip();ctx.imageSmoothingEnabled=false;ctx.fillStyle='#36383b';ctx.fillRect(r.x,r.y,r.w,r.h);
  const x0=Math.max(0,Math.floor(r.x/map.tileWidth)),x1=Math.min(map.columns-1,Math.floor((r.x+r.w)/map.tileWidth)),y0=Math.max(0,Math.floor(r.y/map.tileHeight)),y1=Math.min(Math.ceil(map.layers[0].tiles.length/map.columns)-1,Math.floor((r.y+r.h)/map.tileHeight));
- if(cache.baked){for(const t of map.terrainChunks){if(t.x>r.x+r.w||t.y>r.y+r.h||t.x+t.width<r.x||t.y+t.height<r.y)continue;const im=cache.spriteImages[t.file],p=t.padding||0;ctx.drawImage(im,p,p,im.width-p*2,im.height-p*2,t.x,t.y,t.width+.05,t.height+.05);}}
+ if(map.proceduralTheme)paintPvpTerrain(ctx,map,r);
+ else if(cache.baked){for(const t of map.terrainChunks){if(t.x>r.x+r.w||t.y>r.y+r.h||t.x+t.width<r.x||t.y+t.height<r.y)continue;const im=cache.spriteImages[t.file],p=t.padding||0;ctx.drawImage(im,p,p,im.width-p*2,im.height-p*2,t.x,t.y,t.width+.05,t.height+.05);}}
  else for(const layer of map.layers)for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
   const raw=layer.tiles[y*map.columns+x]>>>0,gid=raw&0x1fffffff;if(!gid)continue;
   const ts=cache.tilesets.find(t=>t.firstgid<=gid),n=gid-ts.firstgid;
@@ -18,7 +20,7 @@ function paintRegion(ctx,map,cache,r){
   if(raw&0x20000000)ctx.transform(0,1,1,0,0,0);ctx.scale(raw&0x80000000?-1:1,raw&0x40000000?-1:1);
   ctx.drawImage(cache.spriteImages[ts.file],n%ts.columns*ts.tileWidth,Math.floor(n/ts.columns)*ts.tileHeight,ts.tileWidth,ts.tileHeight,-map.tileWidth/2,-map.tileHeight/2,map.tileWidth,map.tileHeight);ctx.restore();
  }
- for(const s of map.sprites){const dead=cache.destroyedIds.has(s.buildingId);if((dead&&!s.destroyedFile)||!overlap(s,r))continue;ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.angle);ctx.drawImage(cache.spriteImages[dead?s.destroyedFile:s.file],-s.width*s.pivotX,-s.height*s.pivotY,s.width,s.height);ctx.restore();}
+ for(const s of map.sprites){const dead=cache.destroyedIds.has(s.buildingId);if((s.canopy&&!overview)||(dead&&!s.destroyedFile)||!overlap(s,r))continue;ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.angle);paintSprite(ctx,cache.spriteImages[dead?s.destroyedFile:s.file],s);ctx.restore();}
  for(const o of map.obstacles)if(cache.destroyedIds.has(o.id)&&!map.sprites.some(s=>s.buildingId===o.id&&s.destroyedFile)&&overlap(o,r))paintRubble(ctx,o);
  ctx.restore();
 }
@@ -31,7 +33,7 @@ export function drawChunkedMap(ctx,map,cache,buildings,bounds){
   for(const o of [...map.sprites,...map.obstacles])if(changed.has(o.buildingId||o.id)){const d=radius(o);regions.push({x:o.x-d,y:o.y-d,w:d*2,h:d*2});}
   cache.destroyedIds=next;cache.destroyedKey=key;cache.renderVersion=(cache.renderVersion||0)+1;
   for(const [id,chunk]of cache.chunks)if(regions.some(r=>r.x<chunk.x+chunk.canvas.width&&r.x+r.w>chunk.x&&r.y<chunk.y+chunk.canvas.height&&r.y+r.h>chunk.y)){chunk.canvas.width=chunk.canvas.height=1;cache.chunks.delete(id);}
-  const overview=cache.getContext('2d');for(const r of regions)paintRegion(overview,map,cache,r);
+  const overview=cache.getContext('2d');for(const r of regions)paintRegion(overview,map,cache,r,true);
  }
  if(!bounds){ctx.drawImage(cache,0,0,map.width,map.height);return;}
  if(cache.baked){drawBakedRegion(ctx,map,cache,bounds);return;}
@@ -43,10 +45,10 @@ export function drawChunkedMap(ctx,map,cache,buildings,bounds){
   if(chunk){cache.chunks.delete(id);cache.chunks.set(id,chunk);}else{
    let recycled;
    if(cache.chunks.size>=cache.maxChunks){const oldest=cache.chunks.keys().next().value,old=cache.chunks.get(oldest);recycled=old.canvas;cache.chunks.delete(oldest);}
-   const canvas=recycled||document.createElement('canvas'),width=Math.min(size,map.width-x*size),height=Math.min(size,map.height-y*size);if(canvas.width!==width)canvas.width=width;if(canvas.height!==height)canvas.height=height;
-   chunk={canvas,x:x*size,y:y*size};const paint=canvas.getContext('2d');paint.setTransform(1,0,0,1,0,0);paint.translate(-chunk.x,-chunk.y);paintRegion(paint,map,cache,{x:chunk.x,y:chunk.y,w:canvas.width,h:canvas.height});canvas.renderVersion=(canvas.renderVersion||0)+1;cache.chunks.set(id,chunk);
+   const canvas=recycled||document.createElement('canvas'),width=Math.min(size,map.width-x*size)+4,height=Math.min(size,map.height-y*size)+4;if(canvas.width!==width)canvas.width=width;if(canvas.height!==height)canvas.height=height;
+   chunk={canvas,x:x*size-2,y:y*size-2};chunk.water=waterFrames(map,{x:chunk.x,y:chunk.y,w:width,h:height});const paint=canvas.getContext('2d');paint.setTransform(1,0,0,1,0,0);paint.translate(-chunk.x,-chunk.y);paintRegion(paint,map,cache,{x:chunk.x,y:chunk.y,w:canvas.width,h:canvas.height});canvas.renderVersion=(canvas.renderVersion||0)+1;cache.chunks.set(id,chunk);
   }
-  ctx.drawImage(chunk.canvas,chunk.x,chunk.y);
+  const smoothing=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=false;ctx.drawImage(chunk.canvas,chunk.x,chunk.y);if(chunk.water)ctx.drawImage(chunk.water[Math.floor(performance.now()/350)%3],chunk.x,chunk.y,chunk.canvas.width,chunk.canvas.height);ctx.imageSmoothingEnabled=smoothing;
  }
 }
 
@@ -54,7 +56,7 @@ function drawBakedRegion(ctx,map,cache,b){
  ctx.save();ctx.imageSmoothingEnabled=false;
  for(const t of map.terrainChunks){if(t.x>b.x+b.width||t.y>b.y+b.height||t.x+t.width<b.x||t.y+t.height<b.y)continue;const im=cache.spriteImages[t.file],p=t.padding||0;ctx.drawImage(im,p,p,im.width-p*2,im.height-p*2,t.x,t.y,t.width+.05,t.height+.05);}
  const r={x:b.x,y:b.y,w:b.width,h:b.height};
- for(const s of map.sprites){const dead=cache.destroyedIds.has(s.buildingId);if((dead&&!s.destroyedFile)||!overlap(s,r))continue;ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.angle);ctx.drawImage(cache.spriteImages[dead?s.destroyedFile:s.file],-s.width*s.pivotX,-s.height*s.pivotY,s.width,s.height);ctx.restore();}
+ for(const s of map.sprites){const dead=cache.destroyedIds.has(s.buildingId);if((dead&&!s.destroyedFile)||!overlap(s,r))continue;ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.angle);paintSprite(ctx,cache.spriteImages[dead?s.destroyedFile:s.file],s);ctx.restore();}
  for(const o of map.obstacles)if(cache.destroyedIds.has(o.id)&&!map.sprites.some(s=>s.buildingId===o.id&&s.destroyedFile)&&overlap(o,r))paintRubble(ctx,o);
  ctx.restore();
 }
@@ -62,6 +64,7 @@ function drawBakedRegion(ctx,map,cache,b){
 // Sparse, deterministic debris leaves the original pavement visible between fragments.
 function paintRubble(ctx,o){
  ctx.save();ctx.translate(o.x,o.y);ctx.rotate(o.angle||0);
+ if(o.material==='tree'){ctx.fillStyle='#665744';ctx.fillRect(-o.width*.3,-8,o.width*.6,16);ctx.restore();return;}
  for(let i=0;i<24;i++){
   const a=i*2.39996323,r=Math.sqrt((i+.5)/24),x=Math.cos(a)*r*o.width*.44,y=Math.sin(a)*r*o.height*.44;
   const size=Math.min(o.width,o.height)*(.025+(i%4)*.008);
@@ -70,3 +73,13 @@ function paintRubble(ctx,o){
  }
  ctx.restore();
 }
+
+function paintSprite(ctx,image,s){const x=-s.width*s.pivotX,y=-s.height*s.pivotY;if(s.atlasCell==null){ctx.drawImage(image,x,y,s.width,s.height);return;}const w=image.width/4,h=image.height/4;ctx.drawImage(image,(s.atlasCell%4)*w,Math.floor(s.atlasCell/4)*h,w,h,x,y,s.width,s.height);}
+
+export function drawTreeCanopies(ctx,map,cache,bounds){
+ if(!cache?.chunked)return;
+ const r={x:bounds.x,y:bounds.y,w:bounds.width,h:bounds.height};
+ for(const s of map.sprites){if(!s.canopy||cache.destroyedIds.has(s.buildingId)||!overlap(s,r))continue;
+ ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.angle);paintSprite(ctx,cache.spriteImages[s.file],s);ctx.restore();}
+}
+export const aboveTreeCanopy=a=>!!a.flying||(a.elevation||0)>5;

@@ -5,14 +5,18 @@
     "ZN_120mmMG@MS_06F2",
     "ZN_Panzerfaust",
     "ZN_360mmBazooka@MS_06F2",
-    "ZN_120mmMG_AntiAir@MS_06F2"
+    "ZN_120mmMG_AntiAir@MS_06F2",
+    "ZN_120mmMG@MS_06F2_Burst3",
+    "ZN_120mmMG_AntiAir@MS_06F2_Burst3"
   ],
   "handheldSlots": {
     "0": "ZN_HeatHawk_A",
     "1": "ZN_120mmMG@MS_06F2",
     "2": "ZN_Panzerfaust",
     "3": "ZN_360mmBazooka@MS_06F2",
-    "4": "ZN_120mmMG_AntiAir@MS_06F2"
+    "4": "ZN_120mmMG_AntiAir@MS_06F2",
+    "5": "ZN_120mmMG@MS_06F2_Burst3",
+    "6": "ZN_120mmMG_AntiAir@MS_06F2_Burst3"
   },
   "fixedSlots": {},
   "kitMelee": {},

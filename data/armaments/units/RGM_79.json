@@ -4,13 +4,21 @@
     "EF_BeamSaber_A",
     "EF_BeamSprayGun",
     "EF_90mmMG",
-    "EF_HypeBazooka"
+    "EF_HypeBazooka",
+    "EF_90mmMG_Burst3",
+    "EF_BeamSaber_AF",
+    "GBO2_EF_BeamSaber_Double_DBDF",
+    "EF_BeamSaber_Double_DBDF"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_A",
     "1": "EF_BeamSprayGun",
     "3": "EF_90mmMG",
-    "4": "EF_HypeBazooka"
+    "4": "EF_HypeBazooka",
+    "5": "EF_90mmMG_Burst3",
+    "6": "EF_BeamSaber_AF",
+    "7": "GBO2_EF_BeamSaber_Double_DBDF",
+    "8": "EF_BeamSaber_Double_DBDF"
   },
   "fixedSlots": {
     "2": "Common_DoubleVulcan_MS"
@@ -187,12 +195,12 @@
   "kitEquipment": {
     "beam_spray": [
       {
-        "key": "EF_BeamSaber_AF",
+        "key": "EF_BeamSaber_A",
         "role": "primary",
         "order": 1
       },
       {
-        "key": "EF_HypeBazooka",
+        "key": "EF_90mmMG_Burst3",
         "role": "primary",
         "order": 2
       },

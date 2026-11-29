@@ -3,12 +3,14 @@
   "allowedWeapons": [
     "EF_BeamSaber_A",
     "EF_90mmMG@RGM_79_E",
-    "EF_HypeBazooka@RGM_79_E"
+    "EF_HypeBazooka@RGM_79_E",
+    "EF_90mmMG@RGM_79_E_Burst3"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_A",
     "1": "EF_90mmMG@RGM_79_E",
-    "3": "EF_HypeBazooka@RGM_79_E"
+    "3": "EF_HypeBazooka@RGM_79_E",
+    "5": "EF_90mmMG@RGM_79_E_Burst3"
   },
   "fixedSlots": {
     "2": "none@RGM_79_E",

@@ -2,11 +2,13 @@
   "unit": "RFF_06",
   "allowedWeapons": [
     "EF_100mmMG@RFF_06",
-    "EF_RFF_06_Cannon"
+    "EF_RFF_06_Cannon",
+    "EF_100mmMG@RFF_06_Burst3"
   ],
   "handheldSlots": {
     "1": "EF_100mmMG@RFF_06",
-    "3": "EF_RFF_06_Cannon"
+    "3": "EF_RFF_06_Cannon",
+    "4": "EF_100mmMG@RFF_06_Burst3"
   },
   "fixedSlots": {
     "0": "Common_Cqb_A",

@@ -6,7 +6,8 @@
     "EF_GroundTypeBazooka",
     "EF_GroundTypeBeamRifle",
     "EF_180mmCannon",
-    "EF_GroundTypeMissileLauncher"
+    "EF_GroundTypeMissileLauncher",
+    "EF_100mmMG_Burst3"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_A",
@@ -14,7 +15,8 @@
     "3": "EF_GroundTypeBazooka",
     "4": "EF_GroundTypeBeamRifle",
     "5": "EF_180mmCannon",
-    "6": "EF_GroundTypeMissileLauncher"
+    "6": "EF_GroundTypeMissileLauncher",
+    "7": "EF_100mmMG_Burst3"
   },
   "fixedSlots": {
     "2": "Empty"

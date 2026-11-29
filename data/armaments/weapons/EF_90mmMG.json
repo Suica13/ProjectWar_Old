@@ -232,7 +232,7 @@
     ],
     "nativePayload": {
       "ShellDamage": 900,
-      "DpDamage": 52.5,
+      "DpDamage": 75,
       "PartBreakModifier": 1,
       "CockpitBreakModifier": 1,
       "PilotDamageModifier": 1,
@@ -259,14 +259,14 @@
       }
     },
     "tuning": {
-      "magazine": 30,
+      "magazine": 25,
       "reload": 2.5,
-      "interval": 0.125,
+      "interval": 0.13,
       "windup": 0,
       "speed": 1800,
       "range": 1500,
       "switchTime": 0.5,
-      "lifetime": 1
+      "lifetime": 1.0416666666666667
     },
     "energyMode": "magazine",
     "energyCost": 0,
@@ -279,44 +279,18 @@
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
     "parameters": {
-      "kind": "mg_auto",
-      "interval": 0.125,
-      "burstInterval": 0.1,
-      "count": 1,
+      "interval": 0.13,
       "damage": 900,
       "speed": 1800,
-      "lifetime": 1,
+      "lifetime": 1.0416666666666667,
       "spread": 5,
-      "magazine": 30,
+      "magazine": 25,
       "reload": 2.5,
-      "switchTime": 0.5,
       "reloadEN": 60,
+      "switchTime": 0.5,
       "shotEN": 0,
       "hold": 2,
-      "explosionRadius": 0,
-      "explosionDamage": 900,
-      "lock": 3,
-      "turn": 160.42818263663048,
-      "tracking": 1.0416666666666667,
-      "vulnerable": [
-        "melee",
-        "vulcan"
-      ],
-      "pellets": 8,
-      "pelletSpread": 24,
-      "charge": 2,
-      "damage2": 1350,
-      "speed2": 2250,
-      "lifetime2": 1.0416666666666667,
-      "spread2": 5,
-      "heat": 30,
-      "heat2": 90,
-      "recovery": 7.5,
-      "overheatedRecovery": 10,
-      "scope": 45.7142857143,
-      "artilleryRange": 3200,
-      "fallTime": 3,
-      "fuse": 64
+      "kind": "mg_auto"
     },
     "shotHold": 2,
     "explicitLifetime": true,
@@ -324,7 +298,7 @@
     "burst": {
       "count": 1,
       "interval": 0,
-      "cooldown": 0.125
+      "cooldown": 0.13
     }
   },
   "presentation": {

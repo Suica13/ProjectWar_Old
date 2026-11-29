@@ -120,7 +120,7 @@
     "requiredParts": [
       "leftArm"
     ],
-    "icon": "ui/weapon-icons/BeamRifle_1.png",
+    "icon": "ui/weapon-icons/ArmGun_2.png",
     "rangeRole": "short_secondary",
     "availability": {
       "hidden": true,

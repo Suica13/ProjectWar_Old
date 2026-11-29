@@ -59,7 +59,9 @@ function route(world, a, goal) {
         });
         v = parent.get(v);
       }
-      return result.reverse();
+      result.reverse();
+      if(result.length&&mapMovementRayHit(map,a.x,a.y,result[0].x,result[0].y,36)!==Infinity)result.unshift({x:(start%cols)*size+50,y:Math.floor(start/cols)*size+50});
+      return result;
     }
     if (closed.has(n)) continue;
     closed.add(n);
@@ -78,7 +80,8 @@ function route(world, a, goal) {
         x >= cols ||
         y >= rows ||
         blocked(k) ||
-        closed.has(k)
+        closed.has(k) ||
+        mapMovementRayHit(map,(n%cols)*size+50,Math.floor(n/cols)*size+50,x*size+50,y*size+50,36)!==Infinity
       )
         continue;
       const next = cost.get(n) + 1;
@@ -166,7 +169,11 @@ export function botInput(world, a, model) {
     (!!a.attack && isMeleeSlot(model,a.attack.slot)) ||
     (!!target && clear && world.time < (a.aiMeleeUntil || 0)));
   const slot = melee ? (a.attack&&!a.attack.skill?a.attack.slot:meleeSlot) : a.primarySlot;
-  const travelClear=mapMovementRayHit(world.map,a.x,a.y,goal.x,goal.y)===Infinity;
+  if(world.time>=(a.aiProgressAt||0)){
+    if(a.aiProgress&&a.aiWasMoving&&Math.hypot(a.x-a.aiProgress.x,a.y-a.aiProgress.y)<12){a.aiPath=null;a.aiPathAt=0;}
+    a.aiProgress={x:a.x,y:a.y};a.aiProgressAt=world.time+.8;
+  }
+  const travelClear=mapMovementRayHit(world.map,a.x,a.y,goal.x,goal.y,36)===Infinity;
   const dx = (goal.x - a.x) / Math.max(1, dist),
     dy = (goal.y - a.y) / Math.max(1, dist);
   let x = 0,
@@ -183,7 +190,7 @@ export function botInput(world, a, model) {
       else a.aiPathAt=world.time+.05;
     }
     a.aiPath||=[];
-    while (a.aiPath.length && distance(a.aiPath[0]) < 35) a.aiPath.shift();
+    while (a.aiPath.length && distance(a.aiPath[0]) < 12) a.aiPath.shift();
     const next = travelClear ? goal : a.aiPath[0];
     if (next) {
       const d = Math.max(1, distance(next));
@@ -252,14 +259,14 @@ export function botInput(world, a, model) {
   const length = Math.max(1, Math.hypot(x, y));
   x /= length;
   y /= length;
-  if (circleHitsMap(world.map, a.x + x * 90, a.y + y * 90, 34)) {
+  if (mapMovementRayHit(world.map,a.x,a.y,a.x+x*90,a.y+y*90,34)!==Infinity) {
     const alternatives = [
       [-y, x],
       [y, -x],
       [-x, -y],
     ];
     const next = alternatives.find(
-      ([vx, vy]) => !circleHitsMap(world.map, a.x + vx * 90, a.y + vy * 90, 34),
+      ([vx, vy]) => mapMovementRayHit(world.map,a.x,a.y,a.x+vx*90,a.y+vy*90,34)===Infinity,
     );
     [x, y] = next || [0, 0];
   }
@@ -278,6 +285,7 @@ export function botInput(world, a, model) {
     };
     a.aiObserveAt = world.time + (style.aimDelay || 0.35);
   }
+  a.aiWasMoving=Math.hypot(x,y)>.1;
   const observed = a.aiObservation || goal;
   const flight =
     (dist / Math.max(1, gun.tuning.speed)) * (style.prediction || 0.65);

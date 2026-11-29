@@ -6,7 +6,8 @@
     "EF_100mmMG@RX_79_G",
     "EF_GroundTypeBeamRifle@RX_79_G",
     "EF_180mmCannon@RX_79_G",
-    "EF_GroundTypeMissileLauncher@RX_79_G"
+    "EF_GroundTypeMissileLauncher@RX_79_G",
+    "EF_100mmMG@RX_79_G_Burst3"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_A",
@@ -14,7 +15,8 @@
     "3": "EF_100mmMG@RX_79_G",
     "4": "EF_GroundTypeBeamRifle@RX_79_G",
     "5": "EF_180mmCannon@RX_79_G",
-    "6": "EF_GroundTypeMissileLauncher@RX_79_G"
+    "6": "EF_GroundTypeMissileLauncher@RX_79_G",
+    "7": "EF_100mmMG@RX_79_G_Burst3"
   },
   "fixedSlots": {
     "2": "Common_SingleVulcan_RX_79_G"

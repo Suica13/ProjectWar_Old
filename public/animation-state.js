@@ -13,7 +13,7 @@ export function movementDirection(actor) {
 }
 export function locomotionKey(actor) {
   return actor.moving
-    ? (actor.boosting ? "Boost" : "Walk") + movementDirection(actor)
+    ? ((actor.boosting||actor.inSpace||actor.hoverMovement) ? "Boost" : "Walk") + movementDirection(actor)
     : "Common_Idle";
 }
 export function clipTime(clip, elapsed, loop = false) {

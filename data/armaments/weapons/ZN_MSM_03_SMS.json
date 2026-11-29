@@ -228,7 +228,7 @@
       }
     },
     "tuning": {
-      "magazine": 3,
+      "magazine": 18,
       "reload": 3.5,
       "interval": 5,
       "windup": 0.3,
@@ -241,26 +241,38 @@
     "reloadEnergy": 135,
     "infiniteAmmo": false,
     "volley": {
-      "count": 3,
-      "interval": 0.3,
+      "count": 6,
+      "interval": 0.09999999999999998,
       "schedule": [
         {
           "time": 0,
           "barrel": 0
         },
         {
-          "time": 0.3,
+          "time": 0.09999999999999998,
+          "barrel": 1
+        },
+        {
+          "time": 0.19999999999999996,
           "barrel": 0
         },
         {
-          "time": 0.5999999999999999,
+          "time": 0.29999999999999993,
+          "barrel": 1
+        },
+        {
+          "time": 0.3999999999999999,
           "barrel": 0
+        },
+        {
+          "time": 0.4999999999999999,
+          "barrel": 1
         }
       ]
     },
     "burst": {
-      "count": 3,
-      "interval": 0.29999999999999993,
+      "count": 6,
+      "interval": 0.09999999999999998,
       "cooldown": 5
     },
     "fireCycle": [
@@ -269,12 +281,24 @@
         "barrel": 0
       },
       {
-        "time": 0.3,
+        "time": 0.09999999999999998,
+        "barrel": 1
+      },
+      {
+        "time": 0.19999999999999996,
         "barrel": 0
       },
       {
-        "time": 0.5999999999999999,
+        "time": 0.29999999999999993,
+        "barrel": 1
+      },
+      {
+        "time": 0.3999999999999999,
         "barrel": 0
+      },
+      {
+        "time": 0.4999999999999999,
+        "barrel": 1
       }
     ],
     "lockSeconds": 1,
@@ -282,7 +306,8 @@
     "presentationFamily": "missile",
     "balanceTemplate": "EF_GroundTypeMissileLauncher",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0
+    "costIncrement": 0,
+    "nativeMissileCycle": true
   },
   "presentation": {
     "layers": [],

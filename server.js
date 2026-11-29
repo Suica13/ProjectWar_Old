@@ -1,3 +1,4 @@
+import {pvpMapById} from './public/pvp-map-catalog.js';
 import {validAvatar} from './public/player-avatar.js';
 import {NEWCITY_MAP} from './public/newcity-map.js';
 import {interestSnapshot,validView} from './public/interest.js';
@@ -257,7 +258,7 @@ wss.on("connection", (ws, req) => {
         lobby(ws.room);
       } else if(m.type==='avatar') {ws.avatar=validAvatar(m.avatar);if(ws.room)lobby(ws.room);
       } else if(m.type==='room_map'&&ws.room?.host===ws.id&&!ws.room.world){
-        if(m.mapId!==NEWCITY_MAP.id)return;ws.room.mapId=m.mapId;for(const c of ws.room.clients)c.ready=false;lobby(ws.room);
+        if(!pvpMapById(m.mapId))return;ws.room.mapId=m.mapId;for(const c of ws.room.clients)c.ready=false;lobby(ws.room);
       } else if (m.type === "join") {
         if (ws.room) return;
         const name = String(m.room || "ROOM-01").slice(0, 32);
@@ -309,7 +310,7 @@ wss.on("connection", (ws, req) => {
           send(ws, { type: "error", message: "All pilots must be ready" });
           return;
         }
-        const battleMap=NEWCITY_MAP;
+        const battleMap=pvpMapById(room.mapId)||NEWCITY_MAP;
         const world = new World(data, false, battleMap);
         room.world = world;
         world.muzzle = (a, slot) =>

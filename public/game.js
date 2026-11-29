@@ -1,4 +1,6 @@
-import {drawEnvironmentActor} from './actor-composite.js';
+import {drawTreeCanopies,aboveTreeCanopy} from './map-chunks.js';
+import {pvpMapById} from './pvp-map-catalog.js';
+import {drawEnvironmentActor,drawEnvironmentShadows} from './actor-composite.js';
 import {isSubmerged,waterAt} from './water-map.js';
 import {WaterEnvironment} from './water-environment.js';
 const waterEnvironment=new WaterEnvironment();
@@ -12,7 +14,7 @@ import {TrainingWorld,TrainingPanel} from './training.js';
 import {isDeveloperBuild} from './unit-editor.js';
 let trainingPanel,trainingEditor;
 import {installRotationLock} from './rotation-lock.js';
-import {isSniper,drawSniperScope,SCOPE_FOLLOW} from './sniper-scope.js';
+import {isSniper,drawSniperScope,SCOPE_FOLLOW,scopePanTarget} from './sniper-scope.js';
 let scopeSlot=null;
 import {drawArtilleryWarnings} from './artillery.js';
 import {TacticalMap} from './tactical-map.js';
@@ -24,7 +26,7 @@ import { ENTRY_STYLES, LANDING_SETTLE, presentEntry } from "./entry-animation.js
 import { weaponEnergyBlocked,secondarySlots } from "./catalog.js";
 import { ROOM_CAPACITY, TEAM_CAPACITY } from "./room-limits.js";
 import { restoreState, restoreFlightState } from "./state-stream.js";
-import {drawMapMarker,mapMarkers} from "./map-markers.js";
+import {drawMapMarker,mapMarkers,drawBaseZone,baseZoneRadius} from "./map-markers.js";
 import { inLockView, MIN_ZOOM, boundedViewAim, drawLockFrame, drawMotionFeedback } from "./combat-view.js";
 import { SnapshotTimeline, LocalMotion } from "./network-motion.js";
 import { ProjectileTrails } from "./projectile-trails.js";
@@ -86,7 +88,7 @@ const anchor = { x: 960, y: 640 };
 let scale = 1;
 let mapCanvas,defaultBattleMap,defaultMapCanvas;
 const roomMapCache=new Map();
-async function applyRoomMap(mapId){const map=NEWCITY_MAP;if(!map)return;
+async function applyRoomMap(mapId){const map=pvpMapById(mapId)||NEWCITY_MAP;if(!map)return;
  if(data.battleMap===map&&$('roomMapPreview').dataset.mapId===map.id)return;
  let canvas=map===defaultBattleMap?defaultMapCanvas:roomMapCache.get(map.id);if(!canvas){canvas=await loadBattleMap(map);roomMapCache.set(map.id,canvas);}setBattleMap(map,canvas);
  const preview=$('roomMapPreview');preview.dataset.mapId=map.id;const ctx=preview.getContext('2d'),ratio=Math.min(preview.width/canvas.width,preview.height/canvas.height);ctx.fillStyle='#0b1c25';ctx.fillRect(0,0,preview.width,preview.height);ctx.drawImage(canvas,(preview.width-canvas.width*ratio)/2,(preview.height-canvas.height*ratio)/2,canvas.width*ratio,canvas.height*ratio);$('roomMapName').textContent=map.name||'默认城市';$('roomFooterSummary').textContent='战力战 / '+(map.name||'默认城市');
@@ -950,15 +952,18 @@ function screen(a, me) {
 function updateHud(me) {
   const model = unitData(data, me);
   const sub=me.secondarySlot??2;
+  const hasSecondary=secondarySlots(model,me.kit).length>0&&!!model.weapons[sub];
   $('transformPad').hidden=!transformAbility(model.unit);$('cycleSecondaryPad').hidden=secondarySlots(model,me.kit).length<2;
   $('systemPad').hidden=!systemAbility(model.unit);$('flightPad').hidden=!flightAbility(model.unit);
   const shownPrimary=me.slot>0?me.slot:me.primarySlot??1;
   const keyIndex=mainSlots(model,me.kit).indexOf(shownPrimary)+1;
   document.querySelector('[data-slot="1"] kbd').textContent=String(keyIndex);
   $("meleeWeaponName").textContent = model.weapons[0].name;
-  $("secondaryButton").hidden=!secondarySlots(model,me.kit).length;
+  $("secondaryButton").hidden=false;
+  $("secondaryButton").disabled=!hasSecondary;
+  $("secondaryButton").classList.toggle("empty-slot",!hasSecondary);
   $("secondaryButton").querySelector('kbd').textContent=secondarySlots(model,me.kit).length>1?'Q / Tab':'Q';
-  $("secondaryWeaponName").textContent = model.weapons[sub].name;
+  $("secondaryWeaponName").textContent = hasSecondary?model.weapons[sub].name:"未装备副武器";
   for (const [key, max, label] of [
     ["hp", model.unit.stats.hp, "hp"],
   ]) {
@@ -1002,12 +1007,13 @@ function updateHud(me) {
   document.querySelector('[data-slot="1"]').hidden = me.slot === 0;
   $("ammoBeam").textContent = weaponPercent(shownPrimary);
   $("ammoVulcan").textContent =
-    me.secondaryEnabled === false ? "--" : weaponPercent(sub);
+    !hasSecondary || me.secondaryEnabled === false ? "--" : weaponPercent(sub);
   $("meleeEnergy").textContent = weaponPercent(0);
   for (const [el, slot] of [
     ["ammoBeam", shownPrimary],
     ["ammoVulcan", sub],
   ]) {
+    if(el==="ammoVulcan"&&!hasSecondary){$(el).classList.remove("overheat");$(el).dataset.mode="";$(el).title="空槽位";continue;}
     $(el).classList.toggle("overheat", !!me.weaponHeatLocked?.[slot]);
     $(el).dataset.mode =
       model.weapons[slot].energyMode === "heat"
@@ -1030,7 +1036,7 @@ function updateHud(me) {
     ["primaryIcon", shownPrimary],
     ["secondaryIcon", sub],
   ]) {
-    const icon = model.weapons[slotId].icon;
+    const icon = iconId==="secondaryIcon"&&!hasSecondary?null:model.weapons[slotId]?.icon;
     const img = $(iconId);
     img.hidden = !icon;
     if (icon && img.dataset.asset !== icon) {
@@ -1052,6 +1058,7 @@ function updateHud(me) {
     [document.querySelector('[data-slot="1"]'), shownPrimary],
     [$("secondaryButton"), sub],
   ]) {
+    if(button.id==="secondaryButton"&&!hasSecondary){button.style.setProperty("--action-fill","0%");button.classList.remove("reloading","cooling");button.dataset.actionProgress="0";continue;}
     const weapon = model.weapons[slotId];
     const reloadRemaining=me.reloadSlot===slotId?me.reload:me.secondaryReloadSlot===slotId?me.secondaryReload:0;
     const reloading = reloadRemaining>0;
@@ -1132,16 +1139,26 @@ function drawWorld(me, actors, time) {
     ctx.textAlign = "center";
 
   }
-  for(const p of mapMarkers(data.battleMap,state.points))drawMapMarker(ctx,p.x,p.y,30,p.base,p.number,p.owner==null?"#bbb":p.owner===me.team?"#65cfff":"#ff707b");
+  for(const p of mapMarkers(data.battleMap,state.points)){
+    const color=p.owner==null?"#bbb":p.owner===me.team?"#65cfff":"#ff707b";
+    if(p.base)drawBaseZone(ctx,p.x,p.y,baseZoneRadius(data.battleMap,p),color);
+    drawMapMarker(ctx,p.x,p.y,30,p.base,p.number,color);
+  }
   drawArtilleryWarnings(ctx,[...state.projectiles,...(!localWorld?localMotion?.world?.projectiles||[]:[])],data,me.team,time);
-  effects.drawGround(ctx,actors.map(a=>({...a,submerged:isSubmerged(data.battleMap,a),overWater:waterAt(data.battleMap,a)})),time,visible);
-  for (const a of actors) {
+  effects.drawGround(ctx,actors.map(a=>({...a,inSpace:data.battleMap?.environment==="space",submerged:isSubmerged(data.battleMap,a),overWater:waterAt(data.battleMap,a)})),time,visible);
+  const visibleActors=actors.filter(a=>visible(a)&&!(a.hp<=0&&(a.exploded||time-a.clipStart>=data.presentation.deathDelay)));
+  const gpuShadows=settings.shadows&&drawEnvironmentShadows(ctx,data,images,visibleActors,time,TUNING.scale,crowded,me);
+  for(const airborne of [false,true]) {
+  if(airborne)drawTreeCanopies(ctx,data.battleMap,mapCanvas,bounds);
+  for (const a of visibleActors) {
+    if(aboveTreeCanopy(a)!==airborne)continue;
     const viewportPoint = screen(a, me);
     if (viewportPoint.x < -220 || viewportPoint.x > W + 220 || viewportPoint.y < -220 || viewportPoint.y > H + 220) continue;
     if (a.hp <= 0 && (a.exploded || time - a.clipStart >= data.presentation.deathDelay))
       continue;
-    drawEnvironmentActor(ctx,data,images,a,a.renderTime??time,TUNING.scale,crowded,me,settings.shadows);
+    drawEnvironmentActor(ctx,data,images,a,a.renderTime??time,TUNING.scale,crowded,me,settings.shadows&&!gpuShadows);
     ctx.save();ctx.globalAlpha=isSubmerged(data.battleMap,a)?.64:1;drawSpawnProtection(ctx, data, effectImages, a, a.renderTime ?? time);ctx.restore();
+  }
   }
   const visibleProjectiles = [...state.projectiles,...(!localWorld?localMotion?.world?.projectiles||[]:[])].filter(visible);
   projectileTrails.draw(
@@ -1461,8 +1478,9 @@ function frame(now) {
           lead ? lead.y-me.y : touchAimAngle!==null?Math.sin(touchAimAngle)*300/cameraZoom:(pointerAim.y-anchor.y)/cameraZoom+cameraPan.y, cameraPan);
         const follow = me.hp > 0 && sortieUI?.panel.hidden ? (scopeSlot!==null?1-(1-.32)/(1+(unitData(data,me).weapons[me.slot].scopeExtraPercent??45.7142857143)/100):.32) : 0;
         const blend = 1-Math.exp(-Math.min(dt,.1)/.14);
-        cameraPan.x += (offset.x*follow-cameraPan.x)*blend;
-        cameraPan.y += (offset.y*follow-cameraPan.y)*blend;
+        const panTarget=scopeSlot!==null&&follow>0?scopePanTarget(offset,cameraPan,cameraZoom,unitData(data,me).weapons[me.slot].scopeExtraPercent):{x:offset.x*follow,y:offset.y*follow};
+        cameraPan.x += (panTarget.x-cameraPan.x)*blend;
+        cameraPan.y += (panTarget.y-cameraPan.y)*blend;
         // Reproject with the updated camera, so camera smoothing never drags the cursor inward.
         offset = boundedViewAim(
           lead ? lead.x-me.x : touchAimAngle!==null?Math.cos(touchAimAngle)*300/cameraZoom:(pointerAim.x-anchor.x)/cameraZoom+cameraPan.x,
@@ -1619,6 +1637,7 @@ try {
     },
     resetInput,
     {
+      sendChat:text=>localWorld?chat($("pilotName").value,text):transmit({type:"chat",text}),
       selectDeployment:(loadout,spawnId)=>localWorld?localWorld.selectDeployment(id,loadout,spawnId):transmit({type:"select_deployment",loadout,spawnId}),
       isHost: () => room?.host === id,
       returnLobby: () => {

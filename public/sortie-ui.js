@@ -1,7 +1,7 @@
 import {equipmentName} from './weapon-loadout.js';
 import {mapBases} from './deployment-points.js';
-import {drawMapMarker} from "./map-markers.js";
-import { costLabel, unitData, formationLoadouts } from "./catalog.js";
+import {drawMapMarker,drawBaseZone,baseZoneRadius} from "./map-markers.js";
+import { loadoutCost, respawnSeconds, unitData, formationLoadouts } from "./catalog.js";
 import { assetUrl } from "./assets.js";
 
 export class SortieUI {
@@ -67,15 +67,37 @@ export class SortieUI {
       @keyframes killReveal{0%{opacity:0;translate:0 18px}12%,75%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -10px}}
       #death{top:auto;bottom:160px;left:0;width:100%;text-align:center;transform:none}
     `;
+    style.textContent += `
+      #sortieOverlay{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+      #sortieOverlay h2{flex:none}.sortie-layout{flex:1;min-height:0;height:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+      .sortie-map-panel,.sortie-units,.sortie-chat{border:1px solid #377783;background:#08212cbb;min-height:0;min-width:0;padding:12px;display:flex;flex-direction:column}
+      #sortieOverlay h3{margin:0 0 12px;padding:8px 12px;border-bottom:1px solid #4d9ca8;background:linear-gradient(90deg,#245567,transparent);font-size:23px}
+      .deployment-map-scroll{flex:1;min-height:0;min-width:0;overflow:auto;touch-action:none;border:1px solid #3c6270;cursor:grab;scrollbar-color:#527e88 #10232e}.deployment-map-scroll.dragging{cursor:grabbing}.sortie-map-panel #deploymentMap{max-width:none;flex:none;display:block;margin:0;border:0;box-shadow:none;cursor:inherit}
+      .sortie-map-panel footer{display:block;position:static;width:auto;flex:none;padding:12px 0;font-size:17px;color:#b8d5df}
+      .sortie-right{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,.8fr);gap:22px;min-width:0;min-height:0}
+      #sortieCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:12px;min-height:0;padding:2px;overflow:auto}
+      #sortieCards button{width:100%;min-width:0;min-height:145px;height:auto;gap:12px;font-size:21px;padding:12px}
+      #sortieCards img{width:88px;height:88px;flex:none}#sortieCards button>span{min-width:0;flex:1}
+      .sortie-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sortie-tags{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}
+      .sortie-tags b{border:1px solid #6e9ead;border-radius:3px;padding:3px 7px;font-size:18px;color:#f8dc9d}.sortie-tags b+ b{color:#a5e8f5}
+      #sortieCards .sortie-equipment{white-space:nowrap;overflow-x:auto;display:block;max-width:100%;font-size:16px;cursor:help;scrollbar-width:thin}
+      #sortieChatLog{flex:1;min-height:0;overflow:auto;padding:10px;font-size:19px;line-height:1.7;background:#051721;border:1px solid #325565}
+      #sortieChatForm{display:flex;gap:12px;margin-top:12px}#sortieChatForm input{min-width:0;flex:1;padding:12px;background:#0b2431;color:white;border:1px solid #527a88;font-size:19px}#sortieChatForm button{width:100px;background:#075f78;color:white;border:1px solid #55c6d7;font-size:21px}
+      #confirmDeployment{flex:none;width:49%;min-height:64px;margin-top:18px;font-weight:bold}
+      #sortieUnitInfo{position:absolute;z-index:35;inset:18% 25%;background:#092630;border:2px solid #5ed8df;padding:25px;color:#e2f8ff;overflow:auto;font-size:22px}#sortieUnitInfo[hidden]{display:none}#sortieUnitInfo button{float:right;padding:10px 24px;background:#185769;color:white;border:1px solid #71c8d4}
+      @media(max-width:850px){#sortieOverlay{inset:8px;padding:12px}.sortie-layout{gap:10px}#sortieCards{grid-template-columns:1fr}#sortieCards button{min-height:100px;font-size:16px}#sortieCards img{width:60px;height:60px}.sortie-tags b{font-size:14px}#sortieOverlay h3{font-size:18px;padding:5px}.sortie-map-panel footer{font-size:12px}#sortieUnitInfo{inset:12% 8%}}
+`;
     document.head.append(style);
     document.getElementById("viewport").insertAdjacentHTML(
       "beforeend",
       `
-      <section id="sortieOverlay" hidden><h2>选择出击地点</h2><div class="sortie-layout"><canvas id="deploymentMap" width="1100" height="820"></canvas><div id="sortieCards"></div></div><button id="confirmDeployment">确认出击</button></section>
+      <section id="sortieOverlay" hidden><h2>选择出击地点</h2><div class="sortie-layout"><section class="sortie-map-panel"><h3>战场地图</h3><div class="deployment-map-scroll"><canvas id="deploymentMap" width="1100" height="820"></canvas></div><footer>⌖ 绿色准星：当前出击位置　 ▣ 主基地　 ○ 据点</footer></section><div class="sortie-right"><section class="sortie-units"><h3>可选单位（4）</h3><div id="sortieCards"></div></section><section class="sortie-chat"><h3>房间通讯</h3><div id="sortieChatLog"></div><form id="sortieChatForm"><input maxlength="180" placeholder="输入房间消息…"><button>发送</button></form></section></div></div><button id="confirmDeployment">确认出击</button></section>
       <button id="redeploy" hidden>打开重新出击面板</button><div id="killFeed"></div>
       <div id="battleFade" hidden></div><div id="battleStartCutin" hidden>BATTLE START</div><div id="selectionCountdown" hidden></div><div id="resultCutin" hidden><strong></strong></div><div id="killToast" hidden></div>
-      <section id="resultsOverlay" hidden><h1>战斗结束</h1><div id="resultTeams"></div><table><thead><tr><th>队伍</th><th>玩家</th><th>击杀</th><th>死亡</th><th>伤害</th><th>得分</th></tr></thead><tbody></tbody></table><p id="returnCountdown"></p><button id="returnLobby" hidden>返回房间</button></section>`,
+      <section id="resultsOverlay" hidden><h1>战斗结束</h1><div id="resultTeams"></div><table><thead><tr><th>队伍</th><th>玩家</th><th>击杀</th><th>死亡</th><th>助攻</th><th>积分</th></tr></thead><tbody></tbody></table><p id="returnCountdown"></p><button id="returnLobby" hidden>返回房间</button></section>`,
     );
+    this.panelInfo=document.createElement('section');this.panelInfo.id='sortieUnitInfo';this.panelInfo.hidden=true;document.getElementById('viewport').append(this.panelInfo);
+    document.getElementById('sortieChatForm').onsubmit=e=>{e.preventDefault();const input=e.currentTarget.querySelector('input'),text=input.value.trim();if(text)this.actions.sendChat?.(text);input.value='';};
     this.cutin = document.getElementById("resultCutin");
     document.getElementById("returnLobby").onclick = () =>
       this.actions.returnLobby?.();
@@ -90,10 +112,16 @@ export class SortieUI {
         this.spawnId,
       );
     };
+    const scroll=this.panel.querySelector('.deployment-map-scroll');
+    scroll.addEventListener('pointerdown',e=>{if(e.button!==0)return;this.mapDrag={x:e.clientX,y:e.clientY,left:scroll.scrollLeft,top:scroll.scrollTop};this.mapDragged=false;});
+    scroll.addEventListener('pointermove',e=>{if(!this.mapDrag)return;const dx=e.clientX-this.mapDrag.x,dy=e.clientY-this.mapDrag.y;if(Math.hypot(dx,dy)>5){this.mapDragged=true;scroll.setPointerCapture(e.pointerId);scroll.classList.add('dragging');}if(this.mapDragged){const rect=scroll.getBoundingClientRect();scroll.scrollLeft=this.mapDrag.left-dx*scroll.offsetWidth/rect.width;scroll.scrollTop=this.mapDrag.top-dy*scroll.offsetHeight/rect.height;}});
+    const endDrag=()=>{this.mapDrag=null;scroll.classList.remove('dragging');};scroll.addEventListener('pointerup',endDrag);scroll.addEventListener('pointercancel',endDrag);scroll.addEventListener('lostpointercapture',endDrag);
+    this.mapResizeObserver=new ResizeObserver(()=>{if(this.lastState&&this.me&&!this.panel.hidden)this.update(this.lastState,this.me);});this.mapResizeObserver.observe(scroll);
     document.getElementById("deploymentMap").onclick = (e) => {
+      if(this.mapDragged){this.mapDragged=false;return;}
       const rect = e.target.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 1100,
-        y = ((e.clientY - rect.top) / rect.height) * 820;
+      const x = ((e.clientX - rect.left) / rect.width) * e.target.width,
+        y = ((e.clientY - rect.top) / rect.height) * e.target.height;
       const marker = this.markers?.find(
         (p) => Math.hypot(p.px - x, p.py - y) < 30 && p.owner === this.me.team,
       );
@@ -155,9 +183,13 @@ export class SortieUI {
         `units/${id}/${u.materials.textures[u.materials.icon]}`,
       );
       const text = document.createElement("span");
-      text.textContent = `${u.name}  ${costLabel(this.data,id,this.kit(id,index))}`;
+      const title=document.createElement('strong');title.className='sortie-name';title.textContent=u.name;
+      const tags=document.createElement('span');tags.className='sortie-tags';tags.innerHTML=`<b title="COST">⬡ ${loadoutCost(this.data,id,this.kit(id,index))}C</b><b title="单位重新部署 CD">◷ ${respawnSeconds(this.data,id,this.kit(id,index))}S</b>`;
+      text.append(title,tags);
       const detail = document.createElement("small");
       detail.textContent = `${{ raid: "突击", general: "泛用", support: "支援", normal: "一般" }[u.combatRole]} · ${equipmentName(unitData(this.data,id),this.kit(id,index))}`;
+      detail.className='sortie-equipment';detail.title='点击查看单位信息；横向滚动查看完整武装';
+      detail.onclick=e=>{e.stopPropagation();this.showUnitInfo(model,this.kit(id,index));};
       const cooldown=document.createElement("small");cooldown.className="unit-ready-countdown";
       text.append(detail,cooldown);
       card.append(icon, text);
@@ -171,7 +203,13 @@ export class SortieUI {
       };
     }
   }
+  showUnitInfo(model,kit){
+    const box=this.panelInfo;box.replaceChildren();const close=document.createElement('button');close.textContent='关闭';close.onclick=()=>box.hidden=true;box.append(close);
+    const title=document.createElement('h2');title.textContent=model.unit.name;box.append(title);
+    for(const line of [`COST ${loadoutCost(this.data,model.unit.id,kit)} · CD ${respawnSeconds(this.data,model.unit.id,kit)}S`,`耐久 ${model.unit.stats.hp} · EN ${model.unit.stats.en??model.unit.en??'—'}`,equipmentName(model,kit)]){const p=document.createElement('p');p.textContent=line;box.append(p);}box.hidden=false;
+  }
   close() {
+    this.panelInfo.hidden=true;
     this.startAnimation?.cancel(); this.startAnimation = null;
     this.time = 0;
     this.spawnId = "base";
@@ -211,6 +249,7 @@ export class SortieUI {
     fade.style.opacity=String(state.match.ended?Math.min(1,((state.match.endElapsed||0)+Math.max(0,time-state.time))/3):intro<11?1:Math.max(0,1-(intro-11)/2));
   }
   update(state, me) {
+    this.lastState=state;
     this.me = me;
     this.phase=state.match.phase;this.time=state.time;
     if(state.match.training&&me.awaitingSortie&&this.panel.hidden)this.open();
@@ -275,7 +314,7 @@ export class SortieUI {
       body.replaceChildren();
       for (const a of [...state.actors].sort(
         (a, b) =>
-          a.team - b.team || b.kills - a.kills || b.damageDealt - a.damageDealt,
+          a.team - b.team || (b.score||0) - (a.score||0) || b.kills - a.kills,
       )) {
         const row = document.createElement("tr");
         row.style.color = a.team ? "#ff8c93" : "#82cfff";
@@ -284,7 +323,7 @@ export class SortieUI {
           a.name || a.id,
           a.kills,
           a.deaths || 0,
-          Math.round(a.damageDealt || 0),
+          a.assists || 0,
           a.score || 0,
         ]) {
           const td = document.createElement("td");
@@ -305,14 +344,14 @@ export class SortieUI {
     const toast = document.getElementById("killToast");
     for (const event of state.events || [])
       if (
-        ["kill", "capture"].includes(event.type) &&
+        ["kill", "capture", "assist"].includes(event.type) &&
         event.actor === me.id &&
         !this.killSeen.has(event.id)
       ) {
         this.killSeen.add(event.id);
         if (state.time - event.t > 1) continue;
         this.killToastUntil = state.time + 2.5;
-        toast.textContent = `${event.type === "capture" ? "\u5360\u9886" : "\u51fb\u7834"} +${event.points}`;
+        toast.textContent = `${event.type === "capture" ? "占领" : event.type === "assist" ? "助攻" : "击破"} +${event.points}`;
         toast.style.animation = "none";
         void toast.offsetWidth;
         toast.style.animation = "killReveal 2.5s ease-out both";
@@ -341,14 +380,19 @@ export class SortieUI {
       feed.append(row);
       }
     }
+    if(this.panel.hidden)this.panelInfo.hidden=true;
     if (!this.panel.hidden) {
+      const source=document.getElementById('chatLog'),log=document.getElementById('sortieChatLog');
+      if(source&&this.chatKey!==source.textContent){this.chatKey=source.textContent;log.replaceChildren(...[...source.children].map(c=>c.cloneNode(true)));log.scrollTop=log.scrollHeight;}
+      this.panel.querySelector('.sortie-units h3').textContent=`可选单位（${document.getElementById('sortieCards').children.length}）`;
       const c = document.getElementById("deploymentMap"),
         ctx = c.getContext("2d"),
         map = this.data.battleMap;
-      const scale = Math.min(1080 / map.width, 800 / map.height),
-        ox = (1100 - map.width * scale) / 2,
-        oy = 10;
-      ctx.clearRect(0, 0, 1100, 820);
+      const scroll=c.parentElement;
+      const scale = Math.max(Math.max(1,scroll.clientWidth)/map.width,Math.max(1,scroll.clientHeight)/map.height),ox=0,oy=0;
+      const width=Math.ceil(map.width*scale),height=Math.ceil(map.height*scale);
+      if(c.width!==width||c.height!==height){c.width=width;c.height=height;c.style.width=width+'px';c.style.height=height+'px';}
+      ctx.clearRect(0, 0, c.width, c.height);
       ctx.drawImage(
         this.mapCanvas,
         ox,
@@ -371,6 +415,7 @@ export class SortieUI {
             : p.owner === me.team
               ? "#51cfff"
               : "#ff6a79";
+        if(p.base)drawBaseZone(ctx,p.px,p.py,baseZoneRadius(map,p)*scale,ctx.fillStyle);
         drawMapMarker(ctx,p.px,p.py,17,p.base,p.number,ctx.fillStyle,p.id===this.spawnId);
       }
     }

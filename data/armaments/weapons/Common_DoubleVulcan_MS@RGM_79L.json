@@ -196,6 +196,8 @@
     "balanceStatus": "template",
     "template": "machine_gun_auto",
     "balanceTemplate": "head_vulcan_burst",
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 0,
     "type": "shell",
     "min": 2,
     "max": 3,
@@ -242,7 +244,7 @@
     ],
     "nativePayload": {
       "ShellDamage": 900,
-      "DpDamage": 52.5,
+      "DpDamage": 75,
       "PartBreakModifier": 1,
       "CockpitBreakModifier": 1,
       "PilotDamageModifier": 1,
@@ -288,9 +290,7 @@
       "interval": 0.1,
       "cooldown": 4
     },
-    "presentationFamily": "machine_gun",
-    "accuracyDefaultsVersion": 1,
-    "costIncrement": 0
+    "presentationFamily": "machine_gun"
   },
   "presentation": {
     "layers": [],

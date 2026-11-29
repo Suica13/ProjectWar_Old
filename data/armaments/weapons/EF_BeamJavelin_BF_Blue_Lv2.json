@@ -90,10 +90,7 @@
       "ProjectileSpeed": 0,
       "ProjectileSpread": 0,
       "ProjectileLife": 0.25,
-      "ProjectileAttackTimes": 2,
-      "WeaponAccuracy": 125,
-      "AntiSizeLargeAccuracy": 1.5,
-      "AntiSizeSmallAccuracy": 0.75
+      "ProjectileAttackTimes": 2
     },
     "antiSize": {
       "small": {

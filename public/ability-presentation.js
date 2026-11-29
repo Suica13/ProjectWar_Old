@@ -6,11 +6,13 @@ export class AbilityPresentation{
   this.label=document.createElement('span');this.bar=document.createElement('div');this.fill=document.createElement('i');this.bar.append(this.fill);this.panel.append(this.label,this.bar);view.append(this.panel);
   this.clear();
  }
- clear(){this.canvas.hidden=true;this.panel.hidden=true;this.ctx.clearRect(0,0,1920,1080);}
+ clear(){this.canvas.hidden=true;this.panel.hidden=true;this.ctx.clearRect(0,0,this.canvas.width,this.canvas.height);}
  draw(data,images,a,time,enabled){
   if(!enabled||!a||a.hp<=0||a.entryActive){this.clear();return;}
   const spec=systemAbility(data.unit,a),ctx=this.ctx;
-  ctx.clearRect(0,0,1920,1080);
+  const width=Math.max(1,this.canvas.parentElement.clientWidth),height=Math.max(1,this.canvas.parentElement.clientHeight);
+  if(this.canvas.width!==width||this.canvas.height!==height){this.canvas.width=width;this.canvas.height=height;}
+  ctx.clearRect(0,0,width,height);
   const active=!!a.systemId&&time<a.systemUntil,charging=(a.systemCharge||0)>0;
   this.panel.hidden=!active&&!charging;
   this.panel.classList.toggle('active',active);
@@ -20,8 +22,8 @@ export class AbilityPresentation{
   if(!red)return;
   const age=Math.max(0,time-a.systemStartedAt),alpha=.12+.12*(.5+.5*Math.sin(age*Math.PI*2/1.8));
   ctx.save();ctx.globalAlpha=alpha;
-  const g=ctx.createRadialGradient(960,540,380,960,540,1050);g.addColorStop(0,'rgba(200,0,0,0)');g.addColorStop(.65,'rgba(225,12,18,.12)');g.addColorStop(1,'rgba(255,24,34,1)');ctx.fillStyle=g;ctx.fillRect(0,0,1920,1080);ctx.restore();
+  const g=ctx.createRadialGradient(width/2,height/2,Math.min(width,height)*.35,width/2,height/2,Math.hypot(width,height)/2);g.addColorStop(0,'rgba(200,0,0,0)');g.addColorStop(.65,'rgba(225,12,18,.12)');g.addColorStop(1,'rgba(255,24,34,1)');ctx.fillStyle=g;ctx.fillRect(0,0,width,height);ctx.restore();
   const effect=data.effects[spec.effect],image=effect&&images['effects/'+effect.texture];
-  if(image&&age<effect.duration){const frame=Math.min(effect.endFrame,Math.floor(age*effect.fps)),fw=image.width/effect.frames,ratio=Math.min(900/fw,560/image.height);ctx.save();ctx.globalAlpha=Math.min(1,age/.12,(effect.duration-age)/.2);ctx.drawImage(image,frame*fw,0,fw,image.height,960-fw*ratio/2,540-image.height*ratio/2,fw*ratio,image.height*ratio);ctx.restore();}
+  if(image&&age<effect.duration){const frame=Math.min(effect.endFrame,Math.floor(age*effect.fps)),fw=image.width/effect.frames,ratio=Math.min(width*.47/fw,height*.52/image.height);ctx.save();ctx.globalAlpha=Math.min(1,age/.12,(effect.duration-age)/.2);ctx.drawImage(image,frame*fw,0,fw,image.height,width/2-fw*ratio/2,height/2-image.height*ratio/2,fw*ratio,image.height*ratio);ctx.restore();}
  }
 }

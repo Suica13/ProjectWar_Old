@@ -16,7 +16,10 @@ export function effectFrame(e, age) {
     : Math.min(e.endFrame, e.startFrame + Math.floor(age * e.fps));
 }
 export function eventEffects(data, event) {
+  if(data.battleMap?.environment==='space'&&event.type==='landing')return [];
+  const submerged=isSubmerged(data.battleMap,event);
   data = unitData(data, event);
+  if(submerged&&(event.type==='destroy'||event.type==='buildingDestroyed'||event.type==='hit'&&/Explosion/i.test(event.effect||'')))return ['Explosion_Water_1'];
   if(event.type==='systemStart'){const spec=data.unit.abilities?.find(a=>a.id===event.ability);return spec&&spec.type!=='overdrive'?[spec.effect]:[];}
   if(event.type==='transformToggle')return data.unit.abilities?.filter(a=>a.type==='transform').map(a=>a.effect)||[];
   if(event.type==='flightToggle')return data.unit.abilities?.filter(a=>a.type==='flight').map(a=>a.effect)||[];
@@ -369,7 +372,7 @@ export class CombatEffects {
         drawEffect(ctx,this.data,this.images,effect,point.x,point.y-(a.elevation||0),age,a.angle);
       }
       const overboost=a.systemId&&model.unit.abilities?.find(s=>s.id===a.systemId)?.type==='overboost';
-      if(a.hp>0&&(a.burnUntil>time||overboost))drawEffect(ctx,this.data,this.images,'Burned_1',a.x,a.y-(a.elevation||0),time%effectDuration(this.data.effects.Burned_1));
+      if(a.hp>0&&(a.burnUntil>time||overboost))drawEffect(ctx,this.data,this.images,'Burned_1',a.x,a.y-(a.elevation||0),(time*.5)%effectDuration(this.data.effects.Burned_1));
       if(a.hp>0&&a.stun==='stun')drawEffect(ctx,this.data,this.images,'Stun_1',a.x,a.y-(a.elevation||0),time%effectDuration(this.data.effects.Stun_1));
       const low = this.data.presentation.lowHp;
       const deadAge = time - a.clipStart;

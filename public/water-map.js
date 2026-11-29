@@ -1,3 +1,4 @@
+import {riverDistance} from './pvp-maps.js';
 
 export const WATER_TEST_MAP={
  id:'WATER_TEST',name:'水面测试场',width:3200,height:2200,tileWidth:32,tileHeight:32,columns:100,
@@ -10,14 +11,15 @@ export const WATER_TEST_MAP={
 export function waterAt(map,actor){
  if(!actor)return false;
  const contains=r=>actor.x>=r.x&&actor.x<r.x+r.width&&actor.y>=r.y&&actor.y<r.y+r.height;
- return !!map?.waterRegions?.some(contains)&&!map.dryRegions?.some(contains);
+ return (!!map?.waterRegions?.some(contains)||(map?.river&&riverDistance(map,actor.x,actor.y)<=map.river.width/2))&&!map?.dryRegions?.some(contains);
 }
 export function isSubmerged(map,actor){return waterAt(map,actor)&&(actor.elevation??1)<=-5;}
 export function advanceHeight(map,a,dt,flightHeight=72){
+ if(map?.environment==='space'&&!a.entryActive){a.verticalSpeed=0;a.elevation??=1;return false;}
  const previous=a.elevation??1,water=waterAt(map,a),floor=water?-5:1;
  if(a.flying&&!a.stun){a.verticalSpeed=0;a.elevation=previous+Math.min(45*dt,Math.max(-80*dt,flightHeight-previous));}
  else if(water){a.verticalSpeed=Math.max(-35,(a.verticalSpeed||0)-30*dt);a.elevation=Math.max(floor,previous+a.verticalSpeed*dt);if(a.elevation===floor)a.verticalSpeed=0;}
- else {a.verticalSpeed=0;const target=a.boosting&&!a.stun?5:1;a.elevation=previous+Math.min(45*dt,Math.max(-80*dt,target-previous));}
+ else {a.verticalSpeed=0;const target=a.boosting&&!a.stun&&!a.tankMovement?5:1;a.elevation=previous+Math.min(45*dt,Math.max(-80*dt,target-previous));}
  return previous>floor&&a.elevation===floor;
 }
 export function createWaterTerrain(map=WATER_TEST_MAP){

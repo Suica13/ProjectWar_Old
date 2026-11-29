@@ -120,7 +120,7 @@
     "requiredParts": [
       "rightArm"
     ],
-    "icon": "ui/weapon-icons/BeamRifle_1.png",
+    "icon": "ui/weapon-icons/ArmGun_2.png",
     "rangeRole": "short_secondary",
     "balanceStatus": "template",
     "switchAnimation": false,

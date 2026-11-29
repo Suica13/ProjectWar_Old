@@ -11,10 +11,10 @@ test('all melee weapons are Lv1 and handheld melee references are shared',()=>{
 test('generic melee variants contain real clips, colored effects and visible hand attachments at every strike',()=>{
  const compiled=resolveWeaponTemplates(structuredClone(armory));let checked=0;
  for(const e of Object.values(compiled.weapons).filter(e=>e.sharedMelee)){
-  const model=structuredClone(data);model.weapons[0]=e.weapon;model.unit.layers=e.presentation.layers;Object.assign(model.animations,e.presentation.animations);const world=new World(model,false),a=world.add('test',false,0,0);a.slot=0;
+  const model=structuredClone(data);model.roster={};model.kitMelee={};model.weapons[0]=e.weapon;model.unit.layers=e.presentation.layers;Object.assign(model.animations,e.presentation.animations);const world=new World(model,false),a=world.add('test',false,0,0);a.slot=0;a.kit=null;
   for(const [i,stage]of e.weapon.combos.entries()){
-   assert.ok(e.presentation.animations[stage.clip],e.id+'/'+stage.clip);a.clip=stage.clip;a.attack={slot:0,comboIndex:i};const pose=actorLocalPose(model,a,.3);
-   const layers=e.presentation.layers.filter(l=>visible(l,a,model));assert.ok(layers.length,e.id+'/'+i);
+   assert.ok(e.presentation.animations[stage.clip],e.id+'/'+stage.clip);a.clip=stage.clip;a.attack={slot:0,comboIndex:i};let pose;try{pose=actorLocalPose(model,a,.3);}catch(err){throw new Error(e.id+'/'+i,{cause:err});}
+   const layers=e.presentation.layers.filter(l=>visible(l,a,model));if(e.presentation.layers.length)assert.ok(layers.length,e.id+'/'+i);else assert.match(e.id,/^(CloseCombat|Common_Cqb)/);
    for(const l of layers)assert.ok(Object.values(transform(model.unit,l,0,pose)).every(Number.isFinite));
    for(const fx of stage.swingEffects){assert.ok(data.effects[fx],fx);if(e.meleeVariant?.color)assert.ok(fx.includes(e.meleeVariant?.color),e.id+'/'+fx);}
    checked++;

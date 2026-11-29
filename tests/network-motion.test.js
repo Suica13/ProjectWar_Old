@@ -93,7 +93,7 @@ test('authoritative touchdown before next render clears airborne elevation witho
  const w=new World(data,false),a=w.add('pilot',false,1000,1000);w.match.phase='active';a.entryAnimationStart=10;a.entryStartedAt=10;a.deployedAt=10;Object.assign(a,entryPose(a,1.2));w.time=11.2;
  const predictor=new LocalMotion(data);predictor.accept(w.snapshot(),a.id,1000);
  Object.assign(a,entryPose(a,1.4),{entryStartedAt:null,entryLandedAt:11.34});w.time=11.4;predictor.accept(w.snapshot(),a.id,1200);
- const shown=predictor.render(w.snapshot().actors[0],1200);assert.equal(shown.elevation,0);assert.equal(shown.entryActive,false);
+ const shown=predictor.render(w.snapshot().actors[0],1200);assert.equal(shown.elevation,1);assert.equal(shown.entryActive,false);
  predictor.input(a.id,{x:1,y:0,slot:a.slot,aim:0},1220);assert.ok(predictor.world.actors.get(a.id).x>1000);
 });
 

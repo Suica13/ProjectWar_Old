@@ -17,7 +17,7 @@ export function parameterKind(entry){
  if(/Mine|Landmine/i.test(id))return 'mine';
  if(c==='sniper')return w.type==='beam'?'beam_sniper':'shell_sniper';
  if(w.chargeSeconds)return 'charge_beam';
- if(/Vulcan/.test(id)&&w.muzzle?.bone==='Head')return 'head_vulcan';
+ if(/Vulcan/.test(id)&&(w.muzzle?.bone==='Head'||w.muzzle?.mounts?.some(m=>m.bone==='Head')))return 'head_vulcan';
  if(/ChestMG/.test(id))return 'chest_mg';
  if(/ArmBR/.test(id))return 'arm_beam';
  if(/ArmGL/.test(id))return 'arm_grenade';
@@ -93,7 +93,7 @@ export function applyWeaponParameters(entry){
  if(!w.parameters){
   const kind=parameterKind(entry);
   if(kind==='shoulder_gatling')w.firingMoveMultiplier=.5;
-  if(['chest_mg','arm_beam','arm_grenade','leg_missile'].includes(kind)&&!/^Common_Grenade_/.test(w.id)){
+  if(!w.nativeMissileCycle&&['chest_mg','arm_beam','arm_grenade','leg_missile'].includes(kind)&&!/^Common_Grenade_/.test(w.id)){
    const s=weaponParameters(entry),mounts=Math.max(1,w.muzzle?.mounts?.length||1);
    w.fireCycle=Array.from({length:s.count},(_,i)=>({time:i*s.burstInterval,barrel:i%mounts}));
    w.volley={count:s.count,interval:s.burstInterval,schedule:w.fireCycle};w.burst={count:s.count,interval:s.burstInterval,cooldown:s.interval};
@@ -130,7 +130,7 @@ export function applyWeaponParameters(entry){
   w.fireCycle=Array.from({length:s.count},(_,i)=>({time:i*s.burstInterval,barrel:i%mounts}));
   w.volley={count:s.count,interval:s.burstInterval,schedule:w.fireCycle};
   w.burst={count:s.count,interval:s.burstInterval,cooldown:s.interval};
- }else if(s.kind!=='shoulder_cannon'&&s.kind!=='mortar'){delete w.volley;delete w.fireCycle;w.burst={count:1,interval:0,cooldown:s.interval};}
+ }else if(s.kind!=='shoulder_cannon'&&s.kind!=='mortar'&&!(s.kind==='missile'&&w.nativeMissileCycle)){delete w.volley;delete w.fireCycle;w.burst={count:1,interval:0,cooldown:s.interval};}
  if(explosiveKinds.has(s.kind)){
   w.explosionDamage=s.explosionDamage;w.nativePayload??={};
   w.nativePayload.ProjectileExplosionRange=s.explosionRadius/2.6;w.nativePayload.ProjectileBlastRange=s.explosionRadius/2.6;w.nativePayload.ProjectileBlastDamageModifier=1;

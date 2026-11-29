@@ -3,12 +3,14 @@
   "allowedWeapons": [
     "ZN_HeatSaber_AF",
     "ZN_MMP80MG@MS_09D",
-    "ZN_360mmBazooka@MS_09D"
+    "ZN_360mmBazooka@MS_09D",
+    "ZN_MMP80MG@MS_09D_Burst3"
   ],
   "handheldSlots": {
     "0": "ZN_HeatSaber_AF",
     "1": "ZN_MMP80MG@MS_09D",
-    "3": "ZN_360mmBazooka@MS_09D"
+    "3": "ZN_360mmBazooka@MS_09D",
+    "6": "ZN_MMP80MG@MS_09D_Burst3"
   },
   "fixedSlots": {
     "2": "none@MS_09D",

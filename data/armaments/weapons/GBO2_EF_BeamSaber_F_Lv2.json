@@ -66,15 +66,12 @@
       "ProjectileSpread": 0,
       "ProjectileLife": 0.25,
       "ProjectileAttackTimes": 2,
-      "WeaponAccuracy": 125,
       "PartBreakModifier": 1.25,
       "CockpitBreakModifier": 0.75,
       "PilotDamageModifier": 1,
       "PilotTrueDamage": 0,
       "AntiSizeLargeDamage": 1.25,
       "AntiSizeSmallDamage": 0.75,
-      "AntiSizeLargeAccuracy": 1.25,
-      "AntiSizeSmallAccuracy": 0.75,
       "AntiBuilding": 1,
       "AntiAqua": 0.75,
       "AntiAir": 0.75,
@@ -84,12 +81,10 @@
     },
     "antiSize": {
       "small": {
-        "damage": 1,
-        "accuracy": 1
+        "damage": 1
       },
       "large": {
-        "damage": 1,
-        "accuracy": 1
+        "damage": 1
       }
     },
     "nativeTiming": {
@@ -181,15 +176,10 @@
         "Cqb_Fire_1_Pink_L"
       ]
     ],
-    "hit": 100,
-    "sourceHit": 100,
-    "hitMultiplier": 1,
-    "hitBonus": 0,
     "swingEffects": [
       "Cqb_Fire_1_Pink_R",
       "Cqb_Fire_1_Pink_L"
     ],
-    "actionCost": 1,
     "costIncrement": 0
   },
   "presentation": {
