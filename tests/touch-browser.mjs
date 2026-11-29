@@ -25,7 +25,7 @@ try {
     };
   });
   await startOffline(page, 0);
-  await page.click("#confirmDeployment");
+  await page.waitForFunction(()=>ProjectWar.state?.match.phase==="active",null,{timeout:45000});
   await page.waitForSelector("#touchControls:not([hidden])");
   const cdp = await page.context().newCDPSession(page);
   const points = new Map();

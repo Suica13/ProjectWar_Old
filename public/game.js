@@ -1,3 +1,4 @@
+import {BattleGL} from './battle-gl.js';
 import {TrainingEditor} from './training-editor.js';
 import {TrainingWorld,TrainingPanel} from './training.js';
 import {isDeveloperBuild} from './unit-editor.js';
@@ -60,11 +61,17 @@ function softwareGraphics() {
 const softwareRenderer = softwareGraphics();
 const $ = (id) => document.getElementById(id),
   canvas = $("game"),
-  displayContext = canvas.getContext("2d",{alpha:false,willReadFrequently:softwareRenderer}),
+  displayContext = canvas.getContext("2d",{alpha:true,willReadFrequently:softwareRenderer}),
   view = $("viewport");
 const deathCanvas=document.createElement('canvas');deathCanvas.width=1920;deathCanvas.height=1080;deathCanvas.className='death-transition';deathCanvas.hidden=true;view.append(deathCanvas);const deathContext=deathCanvas.getContext('2d');
 const abilityPresentation=new AbilityPresentation(view);
 let ctx = displayContext, rasterCanvas, rasterTried = false, rasterBaseline = 0;
+const gpuCanvas=document.createElement('canvas');gpuCanvas.id='battleGL';gpuCanvas.setAttribute('aria-hidden','true');canvas.before(gpuCanvas);
+let battleGL=null,graphicsError=null;
+const forceCanvas=new URLSearchParams(location.search).get('renderer')==='canvas';
+if(!forceCanvas){try{battleGL=new BattleGL(gpuCanvas,{mobile:matchMedia('(pointer:coarse)').matches,onLost:()=>{gpuCanvas.hidden=true;},onRestored:()=>{gpuCanvas.hidden=false;}});}catch(error){graphicsError=error.message;gpuCanvas.hidden=true;}}
+else gpuCanvas.hidden=true;
+
 let sampleStart = 0, sampleFrames = 0, slowFrames = 0;
 let W = 1920, H = 1080;
 const anchor = { x: 960, y: 640 };
@@ -73,7 +80,7 @@ let mapCanvas;
 let cameraZoom = 0.5;
 const cameraPan = { x: 0, y: 0 };
 const pointerAim = { x: 960, y: 380 };
-let mousePointer=null;
+let mousePointer=null,touchAimAngle=null;
 function syncMousePointer(){
   if(!mousePointer)return;
   const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;
@@ -95,6 +102,7 @@ function resizeSurface() {
     rasterCanvas.width = width;
     rasterCanvas.height = height;
   }
+  if(gpuCanvas.width!==width||gpuCanvas.height!==height){gpuCanvas.width=width;gpuCanvas.height=height;}
   ctx.setTransform(width / W, 0, 0, height / H, 0, 0);
 }
 function useRasterSurface(enable) {
@@ -272,7 +280,7 @@ const touchControls = new TouchControls({
   blocked,
   onChange: () => send(),
   onAim: (angle) => {
-    mousePointer=null;
+    mousePointer=null;touchAimAngle=angle;
     aim = angle;
     pointerAim.x = anchor.x + 300 * Math.cos(aim);
     pointerAim.y = anchor.y + 300 * Math.sin(aim);
@@ -340,7 +348,7 @@ function send() {
 function resetBattlePresentation() {
   tacticalMap?.close();artilleryRequest=null;abilityPresentation.clear();
   view.classList.remove("battle-hud-ready");
-  useRasterSurface(false);
+  useRasterSurface(false);battleGL?.clear();
   for (const surface of [canvas, rasterCanvas].filter(Boolean)) {
     const brush = surface.getContext("2d");
     brush.save(); brush.setTransform(1,0,0,1,0,0);
@@ -790,7 +798,7 @@ addEventListener(
   "pointermove",
   (e) => {
     if(e.pointerType!=='mouse')return;
-    mousePointer={x:e.clientX,y:e.clientY};syncMousePointer();
+    touchAimAngle=null;mousePointer={x:e.clientX,y:e.clientY};syncMousePointer();
     if(blocked())return;
     if(Math.hypot(pointerAim.x-anchor.x,pointerAim.y-anchor.y)>5)
       aim=Math.atan2(pointerAim.y-anchor.y+cameraPan.y*cameraZoom,pointerAim.x-anchor.x+cameraPan.x*cameraZoom);
@@ -1050,6 +1058,9 @@ function updateHud(me) {
 }
 let radarTerrain;
 function drawWorld(me, actors, time) {
+  const hudContext=ctx,gpu=battleGL&&!battleGL.lost;
+  if(gpu){if(rasterCanvas&&!rasterCanvas.hidden)useRasterSurface(false);ctx=displayContext;ctx.clearRect(0,0,W,H);battleGL.beginFrame();battleGL.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);ctx=battleGL;}
+
   ctx.fillStyle = "#14222c";
   ctx.fillRect(0, 0, W, H);
   ctx.save();
@@ -1121,6 +1132,7 @@ function drawWorld(me, actors, time) {
   }
   effects.draw(ctx, actors, time, me, started && !document.hidden, visible, crowded);
   ctx.restore();
+  if(gpu){battleGL.endFrame();ctx=displayContext;}else ctx=hudContext;
   for (const a of actors.filter((a) => a.id !== id && a.hp > 0 && !a.entryActive)) {
     const p = screen(a, me);
     if (p.x < 30 || p.x > W - 30 || p.y < 100 || p.y > H - 80) continue;
@@ -1361,7 +1373,7 @@ function frame(now) {
   }
   // Average frame durations before converting to FPS so long stalls count.
   fps = 1 / (.90 / fps + .10 * Math.max(.001, Math.min(1, dt)));
-  if (started && !document.hidden && state?.match.phase === "active" && state.actors.length >= 16) {
+  if ((!battleGL||battleGL.lost) && started && !document.hidden && state?.match.phase === "active" && state.actors.length >= 16) {
     if (!sampleStart) { sampleStart=now; sampleFrames=0; slowFrames=0; }
     sampleFrames++;
     if (dt > .08) slowFrames++;
@@ -1418,16 +1430,16 @@ function frame(now) {
         const target = actors.find(a => a.id === me.lock && a.hp > 0);
         const lead = target ? lockAimPoint(unitData(data, me), me, target, me) : null;
         let offset = boundedViewAim(
-          lead ? lead.x-me.x : (pointerAim.x-anchor.x)/cameraZoom+cameraPan.x,
-          lead ? lead.y-me.y : (pointerAim.y-anchor.y)/cameraZoom+cameraPan.y, cameraPan);
+          lead ? lead.x-me.x : touchAimAngle!==null?Math.cos(touchAimAngle)*300/cameraZoom:(pointerAim.x-anchor.x)/cameraZoom+cameraPan.x,
+          lead ? lead.y-me.y : touchAimAngle!==null?Math.sin(touchAimAngle)*300/cameraZoom:(pointerAim.y-anchor.y)/cameraZoom+cameraPan.y, cameraPan);
         const follow = me.hp > 0 && sortieUI?.panel.hidden ? (scopeSlot!==null?1-(1-.32)/(1+(unitData(data,me).weapons[me.slot].scopeExtraPercent??45.7142857143)/100):.32) : 0;
         const blend = 1-Math.exp(-Math.min(dt,.1)/.14);
         cameraPan.x += (offset.x*follow-cameraPan.x)*blend;
         cameraPan.y += (offset.y*follow-cameraPan.y)*blend;
         // Reproject with the updated camera, so camera smoothing never drags the cursor inward.
         offset = boundedViewAim(
-          lead ? lead.x-me.x : (pointerAim.x-anchor.x)/cameraZoom+cameraPan.x,
-          lead ? lead.y-me.y : (pointerAim.y-anchor.y)/cameraZoom+cameraPan.y, cameraPan);
+          lead ? lead.x-me.x : touchAimAngle!==null?Math.cos(touchAimAngle)*300/cameraZoom:(pointerAim.x-anchor.x)/cameraZoom+cameraPan.x,
+          lead ? lead.y-me.y : touchAimAngle!==null?Math.sin(touchAimAngle)*300/cameraZoom:(pointerAim.y-anchor.y)/cameraZoom+cameraPan.y, cameraPan);
         cursor.x = anchor.x+(offset.x-cameraPan.x)*cameraZoom;
         cursor.y = anchor.y+(offset.y-cameraPan.y)*cameraZoom;
         if (Math.hypot(offset.x,offset.y)>10 && !target) aim=Math.atan2(offset.y,offset.x);
@@ -1629,6 +1641,7 @@ try {
 }
 // Read-only diagnostics for browser verification and future development.
 window.ProjectWar = {
+  get graphics(){return {backend:battleGL&&!battleGL.lost?"webgl":"canvas2d",error:graphicsError,contextLost:!!battleGL?.lost,...battleGL?.stats};},
   get state() {
     return state;
   },

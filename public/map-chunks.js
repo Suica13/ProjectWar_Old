@@ -1,5 +1,5 @@
 ﻿// Bounded full-resolution terrain cache; the returned canvas is a small overview.
-export function createChunkedMap(map,images,{chunkSize=1024,maxChunks=32,overviewSize=2048}={}){
+export function createChunkedMap(map,images,{chunkSize=1000,maxChunks=32,overviewSize=2048}={}){
  const overview=document.createElement('canvas'),ratio=Math.min(1,overviewSize/Math.max(map.width,map.height));
  overview.width=Math.ceil(map.width*ratio);overview.height=Math.ceil(map.height*ratio);
  Object.assign(overview,{chunked:true,worldWidth:map.width,worldHeight:map.height,chunkSize,maxChunks,chunks:new Map(),spriteImages:images,destroyedIds:new Set(),destroyedKey:'',tilesets:[...map.tilesets].reverse()});
@@ -41,7 +41,7 @@ export function drawChunkedMap(ctx,map,cache,buildings,bounds){
    let recycled;
    if(cache.chunks.size>=cache.maxChunks){const oldest=cache.chunks.keys().next().value,old=cache.chunks.get(oldest);recycled=old.canvas;cache.chunks.delete(oldest);}
    const canvas=recycled||document.createElement('canvas'),width=Math.min(size,map.width-x*size),height=Math.min(size,map.height-y*size);if(canvas.width!==width)canvas.width=width;if(canvas.height!==height)canvas.height=height;
-   chunk={canvas,x:x*size,y:y*size};const paint=canvas.getContext('2d');paint.setTransform(1,0,0,1,0,0);paint.translate(-chunk.x,-chunk.y);paintRegion(paint,map,cache,{x:chunk.x,y:chunk.y,w:canvas.width,h:canvas.height});cache.chunks.set(id,chunk);
+   chunk={canvas,x:x*size,y:y*size};const paint=canvas.getContext('2d');paint.setTransform(1,0,0,1,0,0);paint.translate(-chunk.x,-chunk.y);paintRegion(paint,map,cache,{x:chunk.x,y:chunk.y,w:canvas.width,h:canvas.height});canvas.renderVersion=(canvas.renderVersion||0)+1;cache.chunks.set(id,chunk);
   }
   ctx.drawImage(chunk.canvas,chunk.x,chunk.y);
  }
