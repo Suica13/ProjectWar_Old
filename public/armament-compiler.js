@@ -44,7 +44,7 @@ export function compileArmaments(source,armory){
   for(const [slot,key] of Object.entries(c.handheldSlots)){
    if(slots.has(Number(slot))&&!(Number(slot)===0&&slots.get(0).id.startsWith('Common_Cqb')))throw Error(`${id}: slot ${slot} is occupied by a fixed weapon`);
    if(!allowed.has(key)||!armory.weapons[key])throw Error(`${id}: weapon not allowed: ${key}`);
-   if((Number(slot)===0)!==(armory.weapons[key].weapon.type==='melee')&&!armory.weapons[key].weapon.projectile?.tether)throw Error(`${id}: slot 0 is melee; other slots are ranged`);
+   if(Number(slot)===0&&armory.weapons[key].weapon.type!=='melee'&&!armory.weapons[key].weapon.projectile?.tether)throw Error(`${id}: slot 0 is melee; other slots are ranged`);
    slots.set(Number(slot),clone(armory.weapons[key].weapon));keys.set(Number(slot),key);used.add(key);
   }
   for(const key of Object.values(c.kitMelee)){

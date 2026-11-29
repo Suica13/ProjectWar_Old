@@ -1,0 +1,32 @@
+﻿import fs from 'node:fs';import path from 'node:path';import {createHash,randomBytes} from 'node:crypto';
+import {readArmory,compileArmaments} from './build-armaments.mjs';
+const revision=a=>createHash('sha256').update(JSON.stringify(a)).digest('hex');
+export function editorStore(root){
+ const directory=path.join(root,'data/armaments'),runtimeFile=path.join(root,'public/assets/rgm79.json'),token=randomBytes(32).toString('hex');
+ return {
+  data(){const armory=readArmory(directory);return{armory,revision:revision(armory),saveToken:token,saveEndpoint:'/editor-save',nativeConfigurations:JSON.parse(fs.readFileSync(path.join(directory,'native-configurations.json'),'utf8'))};},
+  save(body){
+   if(body.token!==token)throw Object.assign(Error('Invalid editor token'),{status:403});
+   const old=readArmory(directory);if(body.revision!==revision(old))throw Object.assign(Error('Project changed; reload the editor before saving.'),{status:409});
+   const next=structuredClone(old),pending=[];
+   for(const section of ['units','weapons'])for(const[id,value]of Object.entries(body.patch?.[section]||{})){
+    if(!Object.hasOwn(old[section],id)||!/^[-\w@.]+$/.test(id))throw Error('Invalid configuration ID');
+    next[section][id]=value;pending.push({file:path.join(directory,section,id+'.json'),value:JSON.stringify(value,null,2)+'\n'});
+   }
+   for(const c of Object.values(next.units))for(const key of ['hp','en','cost'])if(!Number.isFinite(c.attributes.stats[key])||c.attributes.stats[key]<0)throw Error('Invalid '+key);
+   const runtime=compileArmaments(JSON.parse(fs.readFileSync(runtimeFile,'utf8')),next);
+   pending.push({file:runtimeFile,value:JSON.stringify(runtime,null,2)+'\n'});
+   const written=[];try{for(const entry of pending){entry.previous=fs.readFileSync(entry.file);fs.writeFileSync(entry.file+'.editor-tmp',entry.value);fs.renameSync(entry.file+'.editor-tmp',entry.file);written.push(entry);}}
+   catch(error){for(const entry of written.reverse())fs.writeFileSync(entry.file,entry.previous);throw error;}
+   finally{for(const entry of pending)fs.rmSync(entry.file+'.editor-tmp',{force:true});}
+   return {revision:revision(readArmory(directory)),files:pending.length};
+  }
+ };
+}
+export async function handleEditorRequest(store,req,res){
+ const respond=(code,data)=>{res.writeHead(code,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data));};
+ if(req.method!=='POST'){respond(405,{error:'POST required'});return;}
+ if(req.headers.origin&&req.headers.origin!==`http://${req.headers.host}`){respond(403,{error:'Local editor origin required'});return;}
+ try{let bytes=0,parts=[];for await(const part of req){bytes+=part.length;if(bytes>16*1024*1024)throw Error('Configuration too large');parts.push(part);}respond(200,store.save(JSON.parse(Buffer.concat(parts).toString('utf8'))));}
+ catch(error){respond(error.status||400,{error:error.message});}
+}

@@ -19,22 +19,22 @@ export function validateEquipment(a,id,rows){
  if((e.mountType==='action')!==(r.role==='action'))throw Error('Action weapons must use the action slot');
  if(r.role==='secondary'&&!e.weapon.projectile)throw Error('This melee weapon requires a primary slot');}
  if(!counts.primary||counts.primary>5||counts.action>1)throw Error('Use 1-5 primary weapons and at most one action');
- if(rows.filter(r=>r.role==='primary'&&a.weapons[r.key].weapon.type==='melee').length>1)throw Error('Only one primary melee weapon per kit');
  if(new Set(rows.map(r=>r.key)).size!==rows.length)throw Error('Duplicate equipped weapon');
 }
 export function prepareEquipment(a){
  for(const[id,c]of Object.entries(a.units))for(const[kit,rows]of Object.entries(c.kitEquipment||{})){
  if(!c.kits.some(k=>k.id===kit))throw Error('Unknown kit: '+kit);validateEquipment(a,id,rows);
+ const firstMelee=rows.filter(r=>r.role==='primary'&&a.weapons[r.key].weapon.type==='melee').sort((a,b)=>a.order-b.order)[0]?.key;
  for(const r of rows){const e=a.weapons[r.key];if(r.role==='action')continue;
- if(e.mountType==='handheld'){if(!c.allowedWeapons.includes(r.key))c.allowedWeapons.push(r.key);if(e.weapon.type==='melee'){c.kitMelee[kit]=r.key;continue;}}
- const bindings={...c.fixedSlots,...c.handheldSlots};if(Object.values(bindings).includes(r.key))continue;
+ if(e.mountType==='handheld'){if(!c.allowedWeapons.includes(r.key))c.allowedWeapons.push(r.key);if(r.key===firstMelee){c.kitMelee[kit]=r.key;continue;}}
+ const bindings={...c.fixedSlots,...c.handheldSlots};if(Object.entries(bindings).some(([slot,key])=>Number(slot)>0&&key===r.key))continue;
  const slot=Math.max(2,...Object.keys(bindings).map(Number))+1;(e.mountType==='handheld'?c.handheldSlots:c.fixedSlots)[slot]=r.key;
  }}return a;
 }
 export function applyEquipment(output,a){
  for(const m of [output,...Object.values(output.roster||{})]){const c=a.units[m.unit.id],bindings={...c.fixedSlots,...c.handheldSlots};m.kitActions={};
  for(const[kit,rows]of Object.entries(c.kitEquipment||{})){const ordered=role=>rows.filter(r=>r.role===role).sort((a,b)=>a.order-b.order);
- const slot=r=>a.weapons[r.key].weapon.type==='melee'&&r.role==='primary'?0:Number(Object.entries(bindings).find(([,k])=>k===r.key)?.[0]);
+ const slot=r=>r.key===c.kitMelee[kit]&&r.role==='primary'?0:Number(Object.entries(bindings).find(([s,k])=>Number(s)>0&&k===r.key)?.[0]);
  m.kitMainSlots[kit]=ordered('primary').map(slot);m.kitSecondarySlots[kit]=ordered('secondary').map(slot);m.kitSlots[kit]=m.kitMainSlots[kit].find(s=>s>0)??0;
  m.kitActions[kit]=ordered('action').map(r=>structuredClone(a.weapons[r.key].weapon));m.unit.weaponKits.find(k=>k.id===kit).weapons=rows.map(r=>a.weapons[r.key].weapon.id);
  }}

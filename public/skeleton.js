@@ -1,3 +1,4 @@
+import {isMeleeSlot,meleeAction,primaryPoseActive} from './weapon-state.js';
 import { ENTRY_STYLES, LANDING_SETTLE } from "./entry-animation.js";
 import { unitData } from "./catalog.js";
 import { LOWER_BONES, locomotionKey, clipTime } from "./animation-state.js";
@@ -100,7 +101,7 @@ export function transform(unit, layer, angle, pose) {
   };
 }
 export function actorPose(data, a, time) {
-  const clip = data.animations[a.attack?.slot === 0 ? "Common_Idle" : a.clip],
+  const clip = data.animations[meleeAction(data,a) ? "Common_Idle" : a.clip],
     elapsed = Math.max(0, time - a.clipStart);
   const pose = sample(
     clip,
@@ -131,7 +132,7 @@ export function runtimePose(data, key, elapsed, loop = false) {
 }
 export function actorLocalPose(data, a, time) {
   data = unitData(data, a);
-  if(!a.secondaryPoseSample&&!a.entryActive&&!a.attack&&!a.guarding&&!a.stun&&a.hp>0&&time<(a.secondaryClipUntil||0)){
+  if(!a.secondaryPoseSample&&!a.entryActive&&!primaryPoseActive(data,a,time)&&!a.guarding&&!a.stun&&a.hp>0&&time<(a.secondaryClipUntil||0)){
     const base=actorLocalPose(data,{...a,secondaryPoseSample:true},time),clip=data.animations[a.secondaryClip];
     if(clip){const age=Math.max(0,time-a.secondaryClipStart),raw=sample(clip,age),shot=data.unit.rig?.version===1?raw:localizePose(data.unit,raw),pose={...base};
       for(const [bone,value]of Object.entries(shot))if(!a.moving||![...LOWER_BONES,"Pelvis","LeftLeg","RightLeg","LeftFoot","RightFoot"].includes(bone))pose[bone]=value;
@@ -150,7 +151,7 @@ export function actorLocalPose(data, a, time) {
     if(a.entryActive)return braking;
     const grounded=actorLocalPose(data,{...a,entryPoseSample:true},time);
     // Keep braking through touchdown. New player actions can interrupt immediately.
-    const acting=a.moving||a.attack||a.guarding||a.charging||a.reload>0||a.switchUntil>time;
+    const acting=a.moving||a.attack||a.guarding||a.charging||a.scoped||a.reload>0||a.switchUntil>time;
     const progress=acting?landingAge/.08:Math.max(0,(landingAge-.18)/(LANDING_SETTLE-.18));
     return blendPose(braking,grounded,progress);
   }
@@ -207,12 +208,14 @@ export function actorLocalPose(data, a, time) {
     actionElapsed =
       (data.runtimeAnimations.Reload.duration * age) /
       Math.max(0.001, age + a.reload);
-  } else if (a.attack?.slot === 0) {
+  } else if (meleeAction(data,a)) {
     action =
-      data.weapons[0].combos?.[a.attack.comboIndex]?.clip || "Common_Melee_A";
+      data.weapons[a.attack?.slot??a.lastMeleeSlot??0].combos?.[a.attack.comboIndex]?.clip || "Common_Melee_A";
     actionElapsed =
       (elapsed * data.runtimeAnimations[action].duration) /
       (a.attack.duration || data.melee.duration);
+  } else if(a.scoped&&!a.guarding&&!a.stun){
+    action="Common_Shoot_A2";actionElapsed=data.runtimeAnimations.Common_Shoot_A2.duration;
   } else if (a.attack?.slot === 1 && !a.attack.emitted) {
     action = "ShootStart";
     actionElapsed =
@@ -239,8 +242,8 @@ export function actorLocalPose(data, a, time) {
 
   if (action) {
     let upper = runtimePose(data, action, actionElapsed);
-    if (a.attack?.slot === 0 && elapsed < 0.08) {
-      const previousCombo = data.weapons[0].combos?.[a.lastMeleeCombo];
+    if (meleeAction(data,a) && elapsed < 0.08) {
+      const previousCombo = data.weapons[a.attack?.slot??a.lastMeleeSlot??0].combos?.[a.lastMeleeCombo];
       const from =
         previousCombo && time - a.lastMeleeEnd < 0.2
           ? runtimePose(
@@ -254,7 +257,7 @@ export function actorLocalPose(data, a, time) {
     for (const [bone, values] of Object.entries(upper))
       if (bone !== "$space" && !LOWER_BONES.includes(bone)) pose[bone] = values;
   } else if (!a.guarding && time - a.lastMeleeEnd < 0.14) {
-    const combo = data.weapons[0].combos?.[a.lastMeleeCombo];
+    const combo = data.weapons[a.attack?.slot??a.lastMeleeSlot??0].combos?.[a.lastMeleeCombo];
     if (combo) {
       const end = runtimePose(
         data,
@@ -297,8 +300,8 @@ export function originalPose(data, a, time) {
   let shotAge = null;
 
   const shotHold = data.weapons[a.slot]?.shotHold??2;
-  if (!a.preview && a.attack?.slot === 0) {
-    const combo = data.weapons[0].combos[a.attack.comboIndex || 0];
+  if (!a.preview && meleeAction(data,a)) {
+    const combo = data.weapons[a.attack?.slot??a.lastMeleeSlot??0].combos[a.attack.comboIndex || 0];
     key = a.attack.skill ? data.skills[0].clip : combo.clip;
     const age = Math.max(0, time - a.clipStart);
     elapsed = combo.sourceWindup
@@ -313,7 +316,7 @@ export function originalPose(data, a, time) {
     once = true;
   } else if(a.attack?.slot>0 && data.weapons[a.slot].throwRelease){
     key=data.weapons[a.slot].clip;elapsed=Math.max(0,time-a.clipStart);once=true;
-  } else if(a.charging && a.chargeSlot===a.slot && a.hp>0 && !a.stun && !a.guarding){
+  } else if((a.scoped || a.charging && a.chargeSlot===a.slot) && a.hp>0 && !a.stun && !a.guarding){
     key=data.weapons[a.slot].clip;elapsed=.3;once=true;
   } else if (
     !a.preview &&
@@ -343,7 +346,7 @@ export function originalPose(data, a, time) {
   if (shotAge !== null && shotAge > shotHold)
     pose = blendPose(pose, restingPose, (shotAge - shotHold) / 0.12);
   if (
-    a.attack?.slot === 0 &&
+    meleeAction(data,a) &&
     a.meleeTransition &&
     time - a.meleeTransition.start < 0.1
   ) {
@@ -359,7 +362,7 @@ export function originalPose(data, a, time) {
       data.animations[
         a.lastAttackSkill
           ? data.skills[0].clip
-          : data.weapons[0].combos[a.lastMeleeCombo || 0].clip
+          : data.weapons[a.attack?.slot??a.lastMeleeSlot??0].combos[a.lastMeleeCombo || 0].clip
       ];
     pose = blendPose(
       sample(endClip, endClip.duration),
@@ -372,8 +375,8 @@ export function originalPose(data, a, time) {
     a.moving &&
     !a.stun &&
     a.hp > 0 &&
-    a.attack?.slot !== 0 &&
-    (a.guarding || key.startsWith("Common_Shoot"))
+    !meleeAction(data,a) &&
+    (a.guarding || a.scoped || key.startsWith("Common_Shoot"))
   ) {
     const legClip = data.animations[a.boosting || a.flying || a.unitId === "MS_09" ? "OnMoving" : "OnMovingWalk"];
     const legs = sample(
@@ -488,7 +491,7 @@ export function blendPose(from, to, weight) {
 export function muzzlePosition(data, a, slot, time, scale = 2.6) {
   data = unitData(data, a);
   const rawMuzzle = data.weapons[slot].muzzle||{bone:"Body",offset:{x:0,y:0}},
-    m = rawMuzzle.mounts?.[(a.primaryBarrel||0)%rawMuzzle.mounts.length] || rawMuzzle,
+    m = rawMuzzle.mounts?.[(a.shotBarrels?.[slot]??a.primaryBarrel??0)%rawMuzzle.mounts.length] || rawMuzzle,
     pose = actorLocalPose(data, a, time);
   if (m.layer) {
     const l = data.unit.layers.find((l) => l.name === m.layer)||{bone:"Body",offset:{x:0,y:0}},
@@ -505,7 +508,7 @@ export function muzzlePosition(data, a, slot, time, scale = 2.6) {
     };
   }
   const offset = { ...m.offset };
-  if (m.alternatingOffsetX && (a.secondaryBarrel ?? a.primaryBarrel ?? a.ammo?.[slot] ?? 0) % 2)
+  if (m.alternatingOffsetX && (a.shotBarrels?.[slot]??a.secondaryBarrel??a.primaryBarrel??0) % 2)
     offset.x += m.alternatingOffsetX || 0;
   const t = transform(data.unit, { bone: m.bone, offset }, a.angle, pose);
   return { x: a.x + t.x * scale, y: a.y + t.y * scale };
@@ -513,12 +516,12 @@ export function muzzlePosition(data, a, slot, time, scale = 2.6) {
 function timeSinceShot(a,time){return (time??a.renderTime??a.poseTime??Infinity)-(a.lastShot?.[a.slot]??-Infinity);}
 function displayedWeaponSlot(a,data,time){
  const secondary=data?.weapons[a.secondarySlot];
- return !a.attack&&(secondary?.projectile?.tether||secondary?.changeHeldWeapon)&&time<(a.secondaryClipUntil||0)?a.secondarySlot:a.slot??data?.kitSlots?.[a.kit]??1;
+ return !primaryPoseActive(data,a,time)&&(secondary?.projectile?.tether||secondary?.changeHeldWeapon)&&time<(a.secondaryClipUntil||0)?a.secondarySlot:a.slot??data?.kitSlots?.[a.kit]??1;
 }
 export function weaponDisplayIndex(a,data,time){
  const slot=displayedWeaponSlot(a,data,time),w=data?.weapons[slot];
- if(a.attack?.slot===0&&!a.attack.skill&&slot===0)return w?.combos?.[Math.max(0,a.attack.comboIndex??a.comboIndex??0)]?.displayIndex??w?.displayIndex??1;
- return w?.readyDisplayIndex??w?.displayIndex??(slot===0?1:0);
+ if(meleeAction(data,a)&&!a.attack.skill&&slot===a.attack.slot)return w?.combos?.[Math.max(0,a.attack.comboIndex??a.comboIndex??0)]?.displayIndex??w?.displayIndex??1;
+ return w?.readyDisplayIndex??w?.displayIndex??(isMeleeSlot(data,slot)?1:0);
 }
 export function visible(layer, a, data, time) {
   if(layer.hidden)return false;
@@ -531,7 +534,7 @@ export function visible(layer, a, data, time) {
   if(a.unitId==="MS_09"&&!onLand&&(layer.visibleWhen?.moving||layer.visibleWhen?.sustainedThrust))return false;
   const vars = {
     kit: a.transformed ? (data.unit.abilities?.find(s=>s.type==='transform')?.form.kitMap?.[a.kit]||data.unit.abilities?.find(s=>s.type==='transform')?.form.defaultKit||a.kit) : a.kit || "beam_spray",
-    heldAttacking:!!a.attack||!!a.charging||timeSinceShot(a,time)<(data.weapons[a.slot]?.shotHold??2)||displayedWeaponSlot(a,data,time)===a.secondarySlot&&time<(a.secondaryClipUntil||0),
+    heldAttacking:!!a.attack||!!a.charging||!!a.scoped||timeSinceShot(a,time)<(data.weapons[a.slot]?.shotHold??2)||displayedWeaponSlot(a,data,time)===a.secondarySlot&&time<(a.secondaryClipUntil||0),
     heldWeapon:
       data?.weapons[displayedWeaponSlot(a,data,time)]?.id,
     weaponDisplayIndex:weaponDisplayIndex(a,data,time),

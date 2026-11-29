@@ -2883,3 +2883,31 @@ header .mission {
 #openTraining{margin-left:14px;}
 
 .weapon-parameter-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:8px;width:100%;min-width:0}.weapon-parameter-form>select{grid-column:1/-1;width:100%}.weapon-parameter-form>label{display:flex;flex-direction:column;gap:4px;min-width:0}.weapon-parameter-form input[type=number]{width:100%;min-width:0}.weapon-parameter-form label label{display:flex;align-items:center;gap:6px}.weapon-parameter-form input[type=checkbox]{width:auto}
+
+.training-enemies>div{grid-template-columns:1fr auto auto auto;}
+.training-unit-editor{width:calc(100% - 32px);height:calc(100% - 32px);max-width:none;max-height:none;box-sizing:border-box;padding:12px;background:#14232d;color:#dfedf5;border:1px solid #638698;overflow:hidden;}
+.training-unit-editor::backdrop{background:#000b;}
+.training-unit-editor #customizePanel{height:100%;width:100%;min-height:0;margin:0;box-sizing:border-box;}
+
+/* A single four-column workspace; narrow screens pan horizontally instead of stacking. */
+#start #customizePanel{overflow:hidden;}
+#customizePanel #hangarContent{height:100%;min-height:0;min-width:0;overflow:hidden;}
+#customizePanel .custom-banner{flex-wrap:nowrap;min-height:40px;height:40px!important;margin-bottom:10px;gap:8px;padding-right:0;}
+#customizePanel .custom-banner #customTarget{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;}
+#customizePanel .custom-banner button{flex-shrink:0;}
+#customizePanel .hangar-layout{display:grid;grid-template-columns:repeat(4,minmax(290px,1fr));grid-template-rows:minmax(0,1fr);gap:12px;flex:1 1 0;height:0;min-height:0;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;}
+#customizePanel .hangar-layout>.custom-right-column{grid-column:1;grid-row:1;grid-template-rows:minmax(100px,34%) minmax(0,1fr);gap:10px;}
+#customizePanel .hangar-layout>.custom-armaments{grid-column:2;grid-row:1;}
+#customizePanel .hangar-layout>.custom-weapon-details{grid-column:3;grid-row:1;}
+#customizePanel .hangar-layout>.custom-parts{grid-column:4;grid-row:1;}
+#customizePanel .hangar-layout>*{min-height:0;min-width:0;}
+#customizePanel .unit-config{overflow:hidden;}
+#viewport #trainingUnitEditor{position:fixed;inset:0;margin:auto;transform:none;width:calc(100vw - 24px);height:calc(100dvh - 24px);max-width:1900px;max-height:1060px;padding:10px;overflow:hidden;}
+#trainingUnitEditor #customizePanel{position:relative;inset:auto;margin:0;width:100%;height:100%;min-height:0;padding:10px;overflow:hidden;}
+@media(max-width:700px){
+ #customizePanel .custom-banner{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;}
+ #customizePanel .custom-banner strong{display:none;}
+ #customizePanel .custom-banner #customTarget{min-width:80px;}
+ #trainingUnitEditor #customizePanel{padding:6px;}
+ #viewport #trainingUnitEditor{width:calc(100vw - 12px);height:calc(100dvh - 12px);padding:5px;}
+}

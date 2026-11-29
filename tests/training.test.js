@@ -12,3 +12,12 @@ test('switching replaces state in place without deployment and AI can be toggled
  const a=w.switchPlayer('RX_78_2');assert.equal(a.unitId,'RX_78_2');assert.deepEqual([a.x,a.y],pos);assert.ok(a.hp>0&&a.en>0);assert.equal(a.stun,null);assert.equal(a.reload,0);assert.equal(a.entryActive,false);assert.equal(a.elevation,0);
  const enemy=w.spawnEnemy('MS_09',true);assert.equal(enemy.bot,true);w.setActive(enemy.id,false);assert.equal(enemy.bot,false);assert.equal(enemy.input.fire,false);w.setActive(enemy.id,true);assert.equal(enemy.bot,true);
 });
+
+test('applying edited configuration resets live resources and stale shots while keeping targets and teams',async()=>{
+ const {clearUnitCache}=await import('../public/catalog.js');const copy=structuredClone(data),w=new TrainingWorld(copy,'pilot',{unit:'RGM_79'},'Pilot');
+ const before=[...w.actors.values()].map(a=>({id:a.id,x:a.x,y:a.y,team:a.team}));w.setActive(before[1].id,true);
+ copy.unit.stats.hp=43210;copy.unit.stats.en=900;clearUnitCache(copy);w.projectiles.push({owner:'pilot',slot:99});w.events.push({id:1,type:'fire'});
+ w.applyConfiguration();assert.equal(w.projectiles.length,0);assert.equal(w.events.length,0);
+ for(const row of before){const a=w.actors.get(row.id);assert.equal(a.hp,43210);assert.equal(a.en,900);assert.deepEqual({id:a.id,x:a.x,y:a.y,team:a.team},row);assert.equal(a.entryActive,false);assert.equal(a.input.fire,false);}
+ assert.equal(w.actors.get(before[1].id).bot,true);assert.equal(w.actors.get(before[2].id).bot,false);
+});

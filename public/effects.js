@@ -1,3 +1,4 @@
+import {isMeleeSlot} from './weapon-state.js';
 import {BoostTrails} from './boost-trails.js';
 import {GroundParticles} from "./ground-particles.js";
 import {settings} from "./settings.js";
@@ -21,7 +22,7 @@ export function eventEffects(data, event) {
   if (event.type === "boostStart") return ["Boost_Start"];
   if (event.type === "fire") {
     const w = event.skill ? data.skills[0] : data.weapons[event.slot];
-    return event.slot === 0
+    return event.skill || isMeleeSlot(data,event.slot)
       ? w.combos?.[event.comboIndex || 0]?.swingEffects ||
           (w.attack?.steps || []).flatMap((s) => s.swingEffects || [])
       : w.muzzleEffects || [];
@@ -286,7 +287,7 @@ export class CombatEffects {
       const key=`${actor.id}:${e.slot}:${(e.primaryBarrel||0)%mounts}:${(e.barrel||0)%2}`;
       if(!muzzles.has(key)){
         const ammo=[...actor.ammo];ammo[2]=e.barrel;
-        const point=muzzlePosition(this.data,{...actor,ammo,secondaryBarrel:e.barrel,primaryBarrel:e.primaryBarrel},e.slot,actor.renderTime??time);
+        const point=muzzlePosition(this.data,{...actor,ammo,shotBarrels:{...actor.shotBarrels,[e.slot]:e.primaryBarrel},secondaryBarrel:e.barrel,primaryBarrel:e.primaryBarrel},e.slot,actor.renderTime??time);
         point.y-=actor.elevation||0;muzzles.set(key,point);
       }
       return muzzles.get(key);
@@ -333,11 +334,11 @@ export class CombatEffects {
           angle = e.angle || 0;
 
         if (e.type === "stun" && actor) point = actor;
-        if (e.type === "fire" && e.slot === 0 && actor?.hp > 0) {
+        if (e.type === "fire" && (e.skill || isMeleeSlot(unitData(this.data,e),e.slot)) && actor?.hp > 0) {
           point = actor;
           angle = actor.angle;
         }
-        if (e.type === "fire" && e.slot > 0 && actor?.hp > 0) {
+        if (e.type === "fire" && !e.skill && !isMeleeSlot(unitData(this.data,e),e.slot) && actor?.hp > 0) {
           if (!e.secondary && e.slot !== 2 && actor.slot !== e.slot) continue;
           point = fireMuzzle(actor,e);
           angle = actor.angle;

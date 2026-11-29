@@ -27,17 +27,35 @@ export async function saveEditorFiles(root,next,old,runtime){
  const written=[];try{for(const p of pending){const stream=await p.handle.createWritable();try{await stream.write(p.value);await stream.close();written.push(p);}catch(e){await stream.abort().catch(()=>{});throw e;}}}catch(error){for(const p of written.reverse())if(p.previous!==null){const stream=await p.handle.createWritable();await stream.write(p.previous);await stream.close();}throw error;}
  return pending.length;
 }
+async function rememberedDirectory(value){
+ if(!globalThis.indexedDB)return null;
+ return new Promise(resolve=>{const request=indexedDB.open('projectwar-editor-directory',1);request.onupgradeneeded=()=>request.result.createObjectStore('handles');request.onerror=()=>resolve(null);request.onsuccess=()=>{const db=request.result,tx=db.transaction('handles',value?'readwrite':'readonly'),store=tx.objectStore('handles'),op=value?store.put(value,'source'):store.get('source');let result=null;op.onsuccess=()=>result=op.result;tx.oncomplete=()=>{db.close();resolve(result);};tx.onerror=()=>{db.close();resolve(null);};};});
+}
+if(config&&!config.saveEndpoint)directory=await rememberedDirectory();
+async function projectDirectory(){
+ if(directory){const options={mode:'readwrite'};if(await directory.queryPermission(options)==='granted'||await directory.requestPermission(options)==='granted')return directory;directory=null;}
+ if(!globalThis.showDirectoryPicker)throw Error('Open the developer client through its local service to save directly.');
+ directory=await showDirectoryPicker({mode:'readwrite',id:'projectwar-source'});return directory;
+}
 async function save(base,button){
  try{
   for(const input of document.querySelectorAll('#hangarContent input,#hangarContent textarea'))if(!input.checkValidity()){input.reportValidity();return;}
   checkValues(draft);for(const c of Object.values(draft.units))for(const key of ['hp','en','cost'])if(c.attributes.stats[key]<0)throw Error('Invalid '+key);
   const compiled=compileArmaments(base.data,draft);
-  if(!directory){if(!globalThis.showDirectoryPicker)throw Error('\u8bf7\u4f7f\u7528 Edge / Chrome \u6253\u5f00\u5f00\u53d1\u7248\u5e76\u9009\u62e9\u9879\u76ee\u76ee\u5f55');directory=await showDirectoryPicker({mode:'readwrite',id:'projectwar-source'});}
-  button.disabled=true;const newImages=await loadImages(compiled);await saveEditorFiles(directory,draft,saved,compiled);
+  base.editorSaving=true;
+  button.disabled=true;
+  // Request file permission while the click still has user activation.
+  if(!config.saveEndpoint)await projectDirectory();
+  const newImages=await loadImages(compiled);
+  if(config.saveEndpoint){
+   const patch={};for(const section of ['units','weapons'])patch[section]=Object.fromEntries(Object.entries(draft[section]).filter(([id,value])=>changed(value,saved[section][id])));
+   const response=await fetch(config.saveEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:config.saveToken,revision:config.revision,patch})});const result=await response.json();if(!response.ok)throw Error(result.error||'Save failed');
+   config.revision=result.revision;config.armory=structuredClone(draft);
+  }else{await saveEditorFiles(directory,draft,saved,compiled);await rememberedDirectory(directory);}
   const patch={revision:config.revision};for(const s of ['units','weapons'])patch[s]=Object.fromEntries(Object.entries(draft[s]).filter(([id,v])=>changed(v,config.armory[s][id])));
   try{localStorage.setItem(storage,JSON.stringify(patch));}catch{}
   saved=structuredClone(draft);editing=false;Object.assign(base.data,compiled);clearUnitCache(base.data);Object.assign(base.images,newImages);await base.actions.editorRefresh?.();base.render();status('\u5df2\u4fdd\u5b58\u5230\u9879\u76ee');
- }catch(e){directory=null;status(e.name==='AbortError'?'\u5df2\u53d6\u6d88\u4fdd\u5b58':e.message);}finally{button.disabled=false;}
+ }catch(e){directory=null;status(e.name==='AbortError'?'\u5df2\u53d6\u6d88\u4fdd\u5b58':e.message);}finally{base.editorSaving=false;button.disabled=false;}
 }
 function showUsers(key){const d=el('dialog',null,'editor-dialog');d.append(el('h2','\u4f7f\u7528\u6b64\u6b66\u5668\u7684\u5355\u4f4d'));for(const u of weaponUsers(draft,key))d.append(el('p',u.name+' / '+u.id));const close=el('button','\u5173\u95ed');close.onclick=()=>d.close();d.append(close);d.onclose=()=>d.remove();document.body.append(d);d.showModal();}
 function addWeapon(base,rows){

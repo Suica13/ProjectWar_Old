@@ -1,5 +1,5 @@
-import {readArmory} from './tools/build-armaments.mjs';
-import {createHash} from 'node:crypto';
+import {editorStore,handleEditorRequest} from './tools/editor-store.mjs';
+const editor=editorStore(import.meta.dirname);
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -24,7 +24,8 @@ export const server = http.createServer((req, res) => {
     res.writeHead(400).end();
     return;
   }
-  if(pathname==='/editor-data'){const armory=readArmory(),revision=createHash('sha256').update(JSON.stringify(armory)).digest('hex');res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({armory,revision,nativeConfigurations:JSON.parse(fs.readFileSync(new URL('./data/armaments/native-configurations.json',import.meta.url),'utf8'))}));return;}
+  if(pathname==='/editor-save'){void handleEditorRequest(editor,req,res);return;}
+  if(pathname==='/editor-data'){res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(editor.data()));return;}
   if (pathname === "/client-config") {
     res.writeHead(200, { "Content-Type": "application/json" });
     res.end(

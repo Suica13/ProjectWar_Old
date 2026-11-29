@@ -1,3 +1,5 @@
+import {isMeleeSlot} from './weapon-state.js';
+import {mainSlots} from './catalog.js';
 import {MinHeap} from './spatial-grid.js';
 import { circleHitsMap, mapRayHit } from "./battle-map.js";
 export const AI_UNITS = ["RGM_79", "MS_06F", "RGM_79_G", "MS_09"];
@@ -145,7 +147,9 @@ export function botInput(world, a, model) {
     clear = mapRayHit(world.map, a.x, a.y, goal.x, goal.y) === Infinity;
   const gun = model.weapons[a.primarySlot>0?a.primarySlot:a.secondarySlot??2],
     range = gun.tuning.range;
-  const meleeRange = model.weapons[0].tuning.range * 1.35;
+  const meleeSlots=mainSlots(model,a.kit).filter(slot=>isMeleeSlot(model,slot));
+  const meleeSlot=meleeSlots.find(slot=>(a.weaponReady[slot]||0)<=world.time)??meleeSlots[0];
+  const meleeRange = (model.weapons[meleeSlot]?.tuning.range||0) * 1.35;
   const pursuingMelee =
     !!target && (a.en <= 0 || style.personality === "brawler");
   if (
@@ -157,11 +161,11 @@ export function botInput(world, a, model) {
     a.aiMeleeUntil = world.time + 1.4;
     a.aiMeleeReady = world.time + 2.8;
   }
-  const melee =
+  const melee = meleeSlot!==undefined && (
     (pursuingMelee && (a.en <= 0 || dist < meleeRange + 120)) ||
-    (!!a.attack && a.attack.slot === 0) ||
-    (!!target && clear && world.time < (a.aiMeleeUntil || 0));
-  const slot = melee ? 0 : a.primarySlot;
+    (!!a.attack && isMeleeSlot(model,a.attack.slot)) ||
+    (!!target && clear && world.time < (a.aiMeleeUntil || 0)));
+  const slot = melee ? (a.attack&&!a.attack.skill?a.attack.slot:meleeSlot) : a.primarySlot;
   const dx = (goal.x - a.x) / Math.max(1, dist),
     dy = (goal.y - a.y) / Math.max(1, dist);
   let x = 0,
@@ -304,7 +308,7 @@ export function botInput(world, a, model) {
     fire:
       !!target &&
       clear &&
-      dist < (melee || slot===0 ? meleeRange + 25 : range * 0.95) &&
+      dist < (melee || isMeleeSlot(model,slot) ? meleeRange + 25 : range * 0.95) &&
       (gun.fireMode!=="semi" || (!a.input.fire && a.cooldown<=0 && !a.switchUntil && !a.reload && !a.weaponHeatLocked[a.slot])) &&
       (melee || (gun.chargeSeconds ? (a.chargeElapsed||0)<gun.chargeSeconds : (!gun.lockSeconds || a.missileLockProgress>=1) && clock % style.volley < style.volley * 0.35)),
     reload: !gun.infiniteAmmo && a.ammo[a.primarySlot] === 0,

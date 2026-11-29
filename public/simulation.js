@@ -1,3 +1,5 @@
+import {isMeleeSlot,meleeAction} from './weapon-state.js';
+import {isSniper} from './sniper-scope.js';
 import {SpatialGrid} from './spatial-grid.js';
 import {canIntercept} from './weapon-parameters.js';
 import {splashRadii} from './splash.js';
@@ -59,6 +61,7 @@ export function cleanInput(v = {}) {
     aim: Number.isFinite(v.aim) ? wrap(v.aim) : -Math.PI / 2,
     artillery:v.artillery&&Number.isSafeInteger(v.artillery.nonce)&&[v.artillery.x,v.artillery.y].every(Number.isFinite)?{slot:Math.floor(v.artillery.slot),x:v.artillery.x,y:v.artillery.y,nonce:v.artillery.nonce}:null,
     fire: v.fire === true,
+    scoped:v.scoped===true,
     boost: v.boost === true,
     guard: v.guard === true,
     reload: v.reload === true,
@@ -69,7 +72,7 @@ export function cleanInput(v = {}) {
     system: v.system === true,boostSystem:v.boostSystem===true,
     flight: v.flight === true,
     slot: Number.isInteger(v.slot)
-      ? [0, 1, 3, 4, 5, 6, 7, 8].includes(v.slot)
+      ? v.slot>=0 && v.slot!==2 && v.slot<=255
         ? v.slot
         : 1
       : 1,
@@ -235,6 +238,7 @@ export class World {
       secondarySwitchPending:false,transformed:false,transformReady:0,transformPending:false,
       cooldown: 0,
       weaponReady: data.weapons.map(() => 0),
+      scoped:false,shotBarrels:[],secondaryReload:0,secondaryReloadSlot:null,secondaryReloadStart:0,
       reload: 0,
       reloadPending: false,
       reloadSlot: null,
@@ -382,14 +386,14 @@ export class World {
       if(next.cycleSecondary&&!a.input.cycleSecondary)a.secondarySwitchPending=true;
       if (next.skill && !a.input.skill) a.skillPending = true;
       if (next.secondary && !a.input.secondary) a.secondaryPending = true;
-      if (next.slot !== 0 || next.guard) a.meleeBuffered = false;
+      if (!isMeleeSlot(data,next.slot) || next.slot!==a.attack?.slot || next.guard) a.meleeBuffered = false;
       if (
         next.fire &&
         !a.input.fire &&
-        data.weapons[0].combos.length > 1 &&
-        a.attack?.slot === 0 &&
-        !a.attack.skill &&
-        a.attack.comboIndex < data.weapons[0].combos.length - 1 &&
+        (data.weapons[next.slot]?.combos?.length||0) > 1 &&
+        meleeAction(data,a) &&
+        !a.attack.skill && next.slot===a.attack.slot &&
+        a.attack.comboIndex < data.weapons[a.attack.slot].combos.length - 1 &&
         this.time - a.clipStart >= (a.attack.hitStart ?? 0.2)
       )
         a.meleeBuffered = true;
@@ -532,6 +536,7 @@ export class World {
         target.attack = null;
         target.meleeBuffered = false;
         target.reload = 0;
+        target.secondaryReload=0;target.secondaryReloadSlot=null;
         target.switchUntil = 0;
         target.guarding = false;
         this.clip(
@@ -568,6 +573,7 @@ export class World {
       target.meleeBuffered = false;
       target.lock = null;
       target.reload = 0;
+        target.secondaryReload=0;target.secondaryReloadSlot=null;
       target.guarding = false;
       this.clip(target, "Common_Dead");
       if (owner) {
@@ -635,21 +641,21 @@ export class World {
     a.spawnProtectedUntil = 0;
     const data = unitData(this.data, a);
     const w =
-        a.attack?.skill && slot === 0 ? data.skills[0] : data.weapons[slot],
+        !secondary && a.attack?.skill && slot === 0 ? data.skills[0] : data.weapons[slot],
       t = weaponTuning(data, slot);
-    if (slot > 0) {
+    if (!isMeleeSlot(data,slot) && !(a.attack?.skill && !secondary)) {
       if(!w.infiniteAmmo&&a.ammo[slot]<=0)return;
       const cycleIndex=secondary?(w.burst?.count||1)-a.secondaryRemaining:followup?(w.volley?.count||1)-a.primaryRemaining:0;
-      a.primaryBarrel=w.mortar?.schedule?.[a.artillery?.index]?.barrel??w.fireCycle?.[cycleIndex]?.barrel??((a.primaryBarrel||0)+1);
+      a[secondary?'secondaryBarrel':'primaryBarrel']=w.mortar?.schedule?.[a.artillery?.index]?.barrel??w.fireCycle?.[cycleIndex]?.barrel??((a[secondary?'secondaryBarrel':'primaryBarrel']||0)+1);
+      (a.shotBarrels??=[])[slot]=a[secondary?'secondaryBarrel':'primaryBarrel'];
       if (w.energyMode === "heat" || w.energyCost>0) {
         if (a.weaponHeatLocked[slot] || a.en < w.energyCost) return;
         a.en -= w.energyCost;
         a.lastEnergyUse = this.time;
       }
       if (!w.infiniteAmmo) a.ammo[slot]--;
-      else if (secondary) a.secondaryBarrel = (a.secondaryBarrel || 0) + 1;
       if (w.heat) {
-        a.weaponHeat[slot] = Math.min(100, a.weaponHeat[slot] + (a.attack?.chargeMultiplier>1?(w.heat.fullCharge??w.heat.perShot):w.heat.perShot));
+        a.weaponHeat[slot] = Math.min(100, a.weaponHeat[slot] + (!secondary&&a.attack?.chargeMultiplier>1?(w.heat.fullCharge??w.heat.perShot):w.heat.perShot));
         a.weaponHeatLocked[slot] = a.weaponHeat[slot] >= 100;
       }
       a.firePoseStart??=[];
@@ -673,7 +679,7 @@ export class World {
       }
     }
     if(secondary&&w.type!=="melee"&&!w.projectile?.tether&&!w.mortar&&w.clip&&data.animations[w.clip]){
-      a.secondaryClip=(w.continuousFirePose?w.clip:w.shotClips?.[a.primaryBarrel])||w.clip;a.secondaryClipStart=(w.continuousFirePose?a.firePoseStart[slot]:this.time)-(w.throwRelease||0);a.secondaryClipUntil=this.time+(w.shotHold??2)+.12;
+      a.secondaryClip=(w.continuousFirePose?w.clip:w.shotClips?.[a.secondaryBarrel])||w.clip;a.secondaryClipStart=(w.continuousFirePose?a.firePoseStart[slot]:this.time)-(w.throwRelease||0);a.secondaryClipUntil=this.time+(w.shotHold??2)+.12;
     }
     const muzzle = this.muzzle?.(a, slot) || {
       x: a.x + Math.cos(a.angle) * 38,
@@ -682,18 +688,18 @@ export class World {
     this.event("fire", {
       actor: a.id,
       unitId: a.unitId,
-      skill: !!a.attack?.skill,
+      skill: !secondary && !!a.attack?.skill,
       comboIndex: a.attack?.comboIndex,
       kit:a.kit,
       slot,
-      x: slot === 0 ? a.x : muzzle.x,
-      y: slot === 0 ? a.y : muzzle.y,
+      x: isMeleeSlot(data,slot) || a.attack?.skill && !secondary ? a.x : muzzle.x,
+      y: isMeleeSlot(data,slot) || a.attack?.skill && !secondary ? a.y : muzzle.y,
       angle: a.angle,
       secondary,
       barrel: a.secondaryBarrel ?? a.ammo[slot],
-      primaryBarrel:a.primaryBarrel,
+      primaryBarrel:a.shotBarrels?.[slot]??a.primaryBarrel,
     });
-    if (slot === 0) return;
+    if (isMeleeSlot(data,slot) || a.attack?.skill && !secondary) return;
     if(w.flame){this.projectiles.push({id:++this.serial,owner:a.id,unitId:a.unitId,kit:a.kit,slot,team:a.team,x:muzzle.x,y:muzzle.y,angle:a.angle,speed:0,life:w.flame.duration,t:this.time,flame:true,pulses:0,hits:{}});return;}
     const full=!secondary&&a.attack?.chargeMultiplier>1;
     const shotSpeed=full?(w.fullCharge?.speed??t.speed*(w.chargeSeconds?1.25:1)):t.speed;
@@ -992,6 +998,7 @@ export class World {
         this.input(a.id, botInput(this, a, data));
       }
       const i = a.input;
+      a.scoped=!!i.scoped&&isSniper(data.weapons[a.slot])&&!a.stun&&a.hp>0;
       if(updateArtillery(this,a,data,dt))continue;
       a.cooldown = Math.max(0, a.cooldown - dt);
       for (let slot = 0; slot < data.weapons.length; slot++) {
@@ -1004,6 +1011,10 @@ export class World {
               dt,
         );
         if (a.weaponHeat[slot] === 0) a.weaponHeatLocked[slot] = false;
+      }
+      if(a.secondaryReload>0){
+        a.secondaryReload=Math.max(0,a.secondaryReload-dt);
+        if(!a.secondaryReload){const slot=a.secondaryReloadSlot;a.ammo[slot]=weaponTuning(data,slot).magazine;a.secondaryReloadSlot=null;this.event('reloadEnd',{actor:a.id,unitId:a.unitId,x:a.x,y:a.y,slot});}
       }
       if (a.reload > 0) {
         a.reload = Math.max(0, a.reload - dt);
@@ -1026,7 +1037,7 @@ export class World {
       if (!a.attack && !a.switchUntil && a.slot !== i.slot) {
         a.lastShot[a.slot] = -10;
         a.switchStart = this.time;
-        if(data.weapons[i.slot].switchAnimation!==false)this.event(i.slot === 0 ? "switchMelee" : "switchRanged", {
+        if(data.weapons[i.slot].switchAnimation!==false)this.event(isMeleeSlot(data,i.slot) ? "switchMelee" : "switchRanged", {
           actor: a.id,
           x: a.x,
           y: a.y,
@@ -1071,7 +1082,7 @@ export class World {
               ? data.unit.duel?.boostRotateSpeed
               : data.unit.duel?.moveRotateSpeed) ?? 110;
       const turnStep =
-        ((turn * (a.attack?.slot === 0 ? 0.5 : 1) * Math.PI) / 180) * dt;
+        ((turn * (meleeAction(data,a) ? 0.5 : 1) * Math.PI) / 180) * dt;
       a.angle = a.attack?.skill
         ? a.attack.angle
         : wrap(a.angle + clamp(wrap(aim - a.angle), -turnStep, turnStep));
@@ -1198,7 +1209,7 @@ export class World {
           !a.guarding &&
           !a.weaponHeatLocked[sub] &&
           a.en >= (data.weapons[sub].energyCost || 0) &&
-          a.reloadSlot !== sub
+          a.reloadSlot !== sub && a.secondaryReloadSlot !== sub
         ) {
           a.secondaryRemaining = burst.count;
           a.secondaryNext = this.time+(data.weapons[sub].secondaryWindup||0);
@@ -1222,16 +1233,16 @@ export class World {
           a.ammo[sub] === 0) &&
         !data.weapons[sub].infiniteAmmo &&
         !a.secondaryRemaining &&
-        !a.reload &&
+        !a.secondaryReload &&
         a.ammo[sub] < weaponTuning(data, sub).magazine &&
 
         a.en >= (data.weapons[sub].reloadEnergy || 0)
       ) {
         a.en -= data.weapons[sub].reloadEnergy || 0;
         a.lastEnergyUse = this.time;
-        a.reload = weaponTuning(data, sub).reload;
-        a.reloadStart = this.time;
-        a.reloadSlot = sub;
+        a.secondaryReload = weaponTuning(data, sub).reload;
+        a.secondaryReloadStart = this.time;
+        a.secondaryReloadSlot = sub;
         this.event("reloadStart", {
           actor: a.id,
           unitId: a.unitId,
@@ -1255,7 +1266,7 @@ export class World {
 
       const movementFactor=data.weapons.reduce((factor,w,slot)=>w.firingMoveMultiplier!=null&&((slot===a.slot&&(i.fire||a.attack?.slot===slot||a.primaryRemaining))||(slot===a.secondarySlot&&a.secondaryRemaining)||this.time-(a.lastShot[slot]??-Infinity)<w.tuning.interval)?Math.min(factor,w.firingMoveMultiplier):factor,1);
       const velocity = { x: a.moveVX*movementFactor, y: a.moveVY*movementFactor };
-      if (a.attack?.slot === 0 && !a.attack.skill) {
+      if (meleeAction(data,a) && !a.attack.skill) {
         const elapsed = this.time - a.clipStart,
           m = {
             ...data.melee,
@@ -1316,14 +1327,14 @@ export class World {
           this.emit(a, a.attack.slot);
           a.attack.emitted = true;
         }
-        const combo = data.weapons[0].combos[a.attack.comboIndex];
+        const combo = data.weapons[a.attack.slot]?.combos?.[a.attack.comboIndex];
         const chain =
-          a.attack.slot === 0 &&
+          meleeAction(data,a) &&
           !a.attack.skill &&
-          a.attack.comboIndex < data.weapons[0].combos.length - 1 &&
+          a.attack.comboIndex < data.weapons[a.attack.slot].combos.length - 1 &&
           (a.meleeBuffered || i.fire) &&
           !i.guard &&
-          i.slot === 0 &&
+          i.slot === a.attack.slot &&
           this.time - a.clipStart >= combo.hitEnd + 0.08;
         if (chain) {
           const age = this.time - a.clipStart;
@@ -1338,18 +1349,19 @@ export class World {
         if (chain || this.time >= a.attack.endAt) {
           if (a.attack.skill) this.finishTackle(a);
           if (!chain) a.meleeBuffered = false;
-          if (a.attack.slot === 0) {
+          if (meleeAction(data,a)) {
             a.lastAttackSkill = !!a.attack.skill;
             a.lastMeleeEnd = this.time;
             a.lastMeleeCombo = a.attack.comboIndex;
-            if (!a.attack.skill && a.attack.comboIndex === data.weapons[0].combos.length - 1)
+            a.lastMeleeSlot=a.attack.slot;
+            if (!a.attack.skill && a.attack.comboIndex === data.weapons[a.attack.slot].combos.length - 1)
               a.cooldown = Math.max(
                 a.cooldown,
-                data.weapons[0].duel?.postFireActionInterval ??
-                  data.weapons[0].recovery ??
+                data.weapons[a.attack.slot].duel?.postFireActionInterval ??
+                  data.weapons[a.attack.slot].recovery ??
                   1,
               );
-            if (!a.attack.skill) a.weaponReady[0] = this.time + a.cooldown;
+            if (!a.attack.skill) a.weaponReady[a.attack.slot] = this.time + a.cooldown;
           }
           a.attack = null;
         }
@@ -1401,7 +1413,7 @@ export class World {
       }else{a.charging=false;a.chargeElapsed=0;}
       a.chargeReleasePending=false;
       if (
-        (wantsFire || (a.meleeBuffered && a.slot === 0)) &&
+        (wantsFire || (a.meleeBuffered && isMeleeSlot(data,a.slot))) &&
         !a.primaryRemaining &&
         !a.switchUntil &&
         !a.guarding &&
@@ -1412,13 +1424,13 @@ export class World {
         (!t.magazine || a.ammo[a.slot] > 0) &&
         a.en >= (data.weapons[a.slot].energyCost || 0)
       ) {
-        if (a.slot === 0)
+        if (isMeleeSlot(data,a.slot))
           a.comboIndex =
-            this.time - a.lastMeleeEnd < 0.5
-              ? (a.comboIndex + 1) % data.weapons[0].combos.length
+            a.lastMeleeSlot===a.slot && this.time - a.lastMeleeEnd < 0.5
+              ? (a.comboIndex + 1) % data.weapons[a.slot].combos.length
               : 0;
         const combo =
-          a.slot === 0 ? data.weapons[0].combos?.[a.comboIndex] : null;
+          isMeleeSlot(data,a.slot) ? data.weapons[a.slot].combos?.[a.comboIndex] : null;
         a.meleeBuffered = false;
         const last = a.lastShot[a.slot];
         const skip =
@@ -1428,9 +1440,9 @@ export class World {
                 data.weapons[1].duel.fireInterval
             : a.slot === 2 && this.time - last < 0.2;
         const windup =
-          a.slot === 0 ? (combo?.hitStart ?? 0.6) : skip ? 0 : t.windup;
+          isMeleeSlot(data,a.slot) ? (combo?.hitStart ?? 0.6) : skip ? 0 : t.windup;
         const duration =
-          a.slot === 0
+          isMeleeSlot(data,a.slot)
             ? (combo?.animationDuration ?? data.melee.duration)
             : t.interval;
         a.cooldown = duration;
@@ -1442,7 +1454,7 @@ export class World {
           a.clipOnce = true;
           a.animationEnd =
             this.time +
-            (a.slot === 0
+            (isMeleeSlot(data,a.slot)
               ? duration
               : a.slot === 1
                 ? 0.45
@@ -1459,7 +1471,7 @@ export class World {
             this.time +
             (a.slot === 2
               ? windup + 0.001
-              : a.slot > 0
+              : !isMeleeSlot(data,a.slot)
                 ? windup + 0.001
                 : duration),
           duration,
@@ -1530,7 +1542,7 @@ export class World {
     // Continuous active window; each target can be damaged only once per swing.
     for (const a of live) {
       const data = unitData(this.data, a);
-      if (a.attack?.slot !== 0 || a.attack.skill) continue;
+      if (!meleeAction(data,a) || a.attack.skill) continue;
       const elapsed = this.time - a.clipStart,
         m = data.melee;
       if (
@@ -1541,7 +1553,7 @@ export class World {
       for(const p of this.projectiles) {
         const owner=this.actors.get(p.owner);
         if(p.hp>0 && p.life>0 && owner && this.enemy(a,owner) &&
-          canIntercept(unitData(this.data,p).weapons[p.slot],data.weapons[0]) && distance(a,p)<(weaponTuning(data,0).range*1.35+TUNING.radius)*0.9 &&
+          canIntercept(unitData(this.data,p).weapons[p.slot],data.weapons[a.attack.slot]) && distance(a,p)<(weaponTuning(data,a.attack.slot).range*1.35+TUNING.radius)*0.9 &&
           (distance(a,p)<(TUNING.radius*2+30)*0.9 || Math.abs(wrap(Math.atan2(p.y-a.y,p.x-a.x)-a.angle))<1.2) &&
           mapRayHit(this.map,a.x,a.y,p.x,p.y)===Infinity) this.interceptProjectile(p,100);
       }
@@ -1553,7 +1565,7 @@ export class World {
           a.attack.hitIds.includes(b.id) ||
           mapRayHit(this.map, a.x, a.y, b.x, b.y) !== Infinity ||
           distance(a, b) >=
-            (weaponTuning(data, 0).range * 1.35 + TUNING.radius) * 0.9
+            (weaponTuning(data,a.attack.slot).range * 1.35 + TUNING.radius) * 0.9
         )
           continue;
         if (
@@ -1563,16 +1575,16 @@ export class World {
         )
           continue;
         a.attack.hitIds.push(b.id);
-        const c = data.weapons[0].combos?.[a.attack.comboIndex];
+        const c = data.weapons[a.attack.slot].combos?.[a.attack.comboIndex];
         const weapon = a.attack.skill
           ? data.skills[0]
           : c
             ? {
-                ...data.weapons[0],
-                damageComponents: Object.fromEntries(Object.entries(data.weapons[0].damageComponents).map(([k,v])=>[k,v*(c.strikes||1)])),
+                ...data.weapons[a.attack.slot],
+                damageComponents: Object.fromEntries(Object.entries(data.weapons[a.attack.slot].damageComponents).map(([k,v])=>[k,v*(c.strikes||1)])),
                 nativePayload: { DpDamage: c.dpDamage*(c.strikes||1) },
               }
-            : data.weapons[0];
+            : data.weapons[a.attack.slot];
         this.damage(b, a, weapon, a.angle);
       }
       for (const building of this.map?.obstacles || []) {
@@ -1584,7 +1596,7 @@ export class World {
           continue;
         const point = nearestBuildingPoint(building, a.x, a.y);
         if (
-          distance(a, point) >= (weaponTuning(data, 0).range * 1.35 + TUNING.radius) * 0.9 ||
+          distance(a, point) >= (weaponTuning(data,a.attack.slot).range * 1.35 + TUNING.radius) * 0.9 ||
           (distance(a, point) > (TUNING.radius * 2 + 30) * 0.9 && Math.abs(wrap(Math.atan2(point.y - a.y, point.x - a.x) - a.angle)) >=
             1.2)
         )
@@ -1601,7 +1613,7 @@ export class World {
         this.damageBuilding(
           building,
           a,
-          a.attack.skill ? data.skills[0] : data.weapons[0],
+          a.attack.skill ? data.skills[0] : data.weapons[a.attack.slot],
           1, point,
         );
       }
@@ -1832,7 +1844,7 @@ export function intercept(origin, target, speed) {
 }
 
 export function lockAimPoint(data, actor, target, origin = actor) {
-  if (actor.slot === 0 || data.weapons[actor.slot]?.lockSeconds) return target;
+  if (isMeleeSlot(data,actor.slot) || data.weapons[actor.slot]?.lockSeconds) return target;
   const tune = weaponTuning(data, actor.slot);
   const speed=tune.speed*(data.weapons[actor.slot]?.chargeSeconds&&actor.chargeElapsed>=data.weapons[actor.slot].chargeSeconds?1.25:1);
   const point = intercept(origin, target, speed);

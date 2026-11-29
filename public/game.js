@@ -1,6 +1,7 @@
+import {TrainingEditor} from './training-editor.js';
 import {TrainingWorld,TrainingPanel} from './training.js';
 import {isDeveloperBuild} from './unit-editor.js';
-let trainingPanel;
+let trainingPanel,trainingEditor;
 import {installRotationLock} from './rotation-lock.js';
 import {isSniper,drawSniperScope,SCOPE_FOLLOW} from './sniper-scope.js';
 let scopeSlot=null;
@@ -255,7 +256,7 @@ $("dynamicShadows").onchange = (e) => {
 const blocked = () =>
   (localWorld ? state?.actors.find(a=>a.id===id)?.entryActive : localMotion?.settleEntry(id,performance.now(),timeline.presentationTime(performance.now()))?.entryActive) ||
   (state?.match.phase && state.match.phase!=="active") ||
-  trainingPanel?.dialog.open ||
+  trainingPanel?.dialog.open || trainingEditor?.open ||
   reconnecting ||
   !started ||
   !sortieUI?.panel.hidden ||
@@ -308,6 +309,7 @@ function send() {
     aimZoom:cameraZoom,
     slot,
     fire: active && (mouseDown || touch.fire),
+    scoped:active&&scopeSlot===slot,
     boost:
       active &&
       (touch.boost || keys.has("ShiftLeft") || keys.has("ShiftRight")),
@@ -326,7 +328,7 @@ function send() {
   else if (started) {
     if (ws?.readyState !== WebSocket.OPEN) return;
     const now = performance.now();
-    const edge = [input.artillery?.nonce,input.boostSystem,input.x,input.y,input.slot,input.fire,input.boost,input.guard,input.reload,input.secondary,input.cycleSecondary,input.transform,input.skill,input.system,input.flight,input.lock].join("|");
+    const edge = [input.artillery?.nonce,input.boostSystem,input.x,input.y,input.slot,input.fire,input.scoped,input.boost,input.guard,input.reload,input.secondary,input.cycleSecondary,input.transform,input.skill,input.system,input.flight,input.lock].join("|");
     input.seq = localMotion?.input(id, input, now);
     if (edge === lastEdge && (now - lastInputAt < 32 || ws.bufferedAmount > 4096)) return;
     lastEdge = edge;
@@ -538,7 +540,7 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
     ($("serverStatus").textContent = "连接失败，请检查服务器地址");
 }
 function leave(close = true) {
-  trainingPanel?.close();
+  trainingEditor?.close();trainingPanel?.close();
   resetBattlePresentation();
   clearTimeout(reconnectTimer);reconnecting=false;resumeToken=null;reconnectPanel.hidden=true;
   if(close)transmit({type:"leave"});
@@ -797,7 +799,7 @@ addEventListener(
 );
 addEventListener("keydown", (e) => {
   if(started&&localWorld?.training&&e.code==='KeyO'&&!e.repeat&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){
-   e.preventDefault();resetInput();trainingPanel.toggle();send();return;
+   e.preventDefault();resetInput();if(trainingEditor?.open)trainingEditor.close();else trainingPanel.toggle();send();return;
   }
 
   if(started&&document.activeElement?.tagName!=='INPUT'&&['KeyM','Escape'].includes(e.code)&&tacticalMap?.open){e.preventDefault();tacticalMap.close();resetInput();send();return;}
@@ -1015,7 +1017,8 @@ function updateHud(me) {
     [$("secondaryButton"), sub],
   ]) {
     const weapon = model.weapons[slotId];
-    const reloading = me.reload > 0 && me.reloadSlot === slotId;
+    const reloadRemaining=me.reloadSlot===slotId?me.reload:me.secondaryReloadSlot===slotId?me.secondaryReload:0;
+    const reloading = reloadRemaining>0;
     const remaining =
       slotId === sub
         ? Math.max(0, (me.secondaryReady || 0) - (me.renderTime??state.time))
@@ -1032,7 +1035,7 @@ function updateHud(me) {
     const noEnergy = weaponEnergyBlocked(me,weapon,slotId);
     const redFill = noEnergy || heatLocked;
     const progress = redFill ? 1
-      : reloading ? 1 - me.reload / weapon.tuning.reload
+      : reloading ? 1 - reloadRemaining / weapon.tuning.reload
       : remaining / duration;
     button.style.setProperty(
       "--action-fill",
@@ -1346,7 +1349,7 @@ function frame(now) {
   lastFrame = now;
   if (!started) base?.frame(now / 1000);
   if (started && !localWorld) send();
-  if (localWorld) {
+  if (localWorld && !trainingEditor?.open) {
     localAccumulator += Math.min(0.15, dt);
     while (localAccumulator >= 1 / 60) {
       send();
@@ -1582,7 +1585,9 @@ try {
   );
   if(isDeveloperBuild()){
    const button=document.createElement('button');button.id='openTraining';button.className='primary';button.textContent='训练场';button.onclick=startTraining;$('openBattle').after(button);
-   trainingPanel=new TrainingPanel(view,()=>localWorld?.training?localWorld:null,()=>{resetInput();lock=null;slot=localWorld.actors.get(id).slot;resetBattlePresentation();acceptState(localWorld.snapshot());},()=>{resetInput();send();});
+   const refreshTraining=()=>{resetInput();localAccumulator=0;lock=null;slot=localWorld.actors.get(id).slot;resetBattlePresentation();acceptState(localWorld.snapshot());};
+   trainingEditor=new TrainingEditor(view,base,()=>localWorld?.training?localWorld:null,refreshTraining,()=>{resetInput();localAccumulator=0;send();});
+   trainingPanel=new TrainingPanel(view,()=>localWorld?.training?localWorld:null,refreshTraining,()=>{resetInput();send();},actorId=>{trainingPanel.close();resetInput();localAccumulator=0;trainingEditor.show(actorId);});
   }
   // Online input prediction runs on requestAnimationFrame; sending is rate limited in send().
   const identity = $("playerIdentity");

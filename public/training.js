@@ -23,6 +23,10 @@ export class TrainingWorld extends World{
   this.equip(old,loadout);Object.assign(old,{x,y,spawnX:x,spawnY:y,angle,team,name,elevation:0,entryActive:false,entryStartedAt:null,entryLandedAt:null,trainingActive:active,bot:id!==this.playerId&&active});
   return old;
  }
+ applyConfiguration(){
+  this.projectiles=[];this.events=[];
+  for(const a of [...this.actors.values()]){this.replace(a.id,{unit:a.unitId,kit:a.kit});a.input=cleanInput({slot:a.slot,aim:a.angle});a.lock=null;a.aiPath=[];a.aiPathAt=0;}
+ }
  switchPlayer(unit,kit){return this.replace(this.playerId,{unit,kit});}
  spawnEnemy(unit,active=false){
   if(!UNIT_IDS.includes(unit))throw Error('Unknown training unit');
@@ -40,8 +44,8 @@ export class TrainingWorld extends World{
 }
 const el=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
 export class TrainingPanel{
- constructor(host,getWorld,onSwitch,onClose){
-  this.world=getWorld;this.onSwitch=onSwitch;
+ constructor(host,getWorld,onSwitch,onClose,onEdit){
+  this.world=getWorld;this.onSwitch=onSwitch;this.onEdit=onEdit;
   this.dialog=el('dialog');this.dialog.id='trainingPanel';this.dialog.className='training-panel';host.append(this.dialog);
   this.dialog.addEventListener('close',onClose);
  }
@@ -55,12 +59,12 @@ export class TrainingPanel{
   const player=el('section'),unit=selector('trainingPlayerUnit'),kit=el('select'),apply=el('button','切换自机 / 补满状态');kit.id='trainingPlayerKit';
   const me=world.actors.get(world.playerId);unit.value=me.unitId;
   const kits=()=>{kit.replaceChildren();for(const k of unitData(world.data,unit.value).unit.weaponKits)kit.add(new Option(k.name,k.id));};unit.onchange=kits;kits();kit.value=me.kit;
-  apply.id='trainingSwitch';apply.onclick=()=>{world.switchPlayer(unit.value,kit.value);this.onSwitch();this.close();};player.append(el('h3','自机'),unit,kit,apply);d.append(player);
+  apply.id='trainingSwitch';apply.onclick=()=>{world.switchPlayer(unit.value,kit.value);this.onSwitch();this.close();};player.append(el('h3','自机'),unit,kit,apply);d.append(player);if(this.onEdit){const edit=el('button','\u7f16\u8f91\u5355\u4f4d\u914d\u7f6e');edit.id='trainingEditPlayer';edit.onclick=()=>this.onEdit(me.id);player.append(edit);}
   const enemies=el('section'),enemy=selector('trainingEnemyUnit'),active=el('input'),label=el('label'),spawn=el('button','生成敌方 AI');active.type='checkbox';active.id='trainingSpawnActive';label.append(active,document.createTextNode('生成后活动'));enemy.value='RGM_79';spawn.id='trainingSpawn';
   spawn.onclick=()=>{world.spawnEnemy(enemy.value,active.checked);renderRows();};enemies.append(el('h3','敌方单位'),enemy,label,spawn);
   const all=el('button','全部活动'),stop=el('button','全部停止');all.id='trainingActivateAll';stop.id='trainingStopAll';
   const toggleAll=value=>{for(const a of world.actors.values())world.setActive(a.id,value);renderRows();};all.onclick=()=>toggleAll(true);stop.onclick=()=>toggleAll(false);enemies.append(all,stop);d.append(enemies);
   const rows=el('div');rows.className='training-enemies';d.append(rows);
-  const renderRows=()=>{rows.replaceChildren();for(const a of world.actors.values())if(a.id!==world.playerId){const row=el('div'),check=el('input'),label=el('label'),remove=el('button','移除');row.dataset.actor=a.id;check.type='checkbox';check.checked=a.trainingActive;label.append(check,document.createTextNode('活动'));check.onchange=()=>world.setActive(a.id,check.checked);remove.onclick=()=>{world.actors.delete(a.id);world.projectiles=world.projectiles.filter(p=>p.owner!==a.id);renderRows();};row.append(el('span',a.name),label,remove);rows.append(row);}};renderRows();
+  const renderRows=()=>{rows.replaceChildren();for(const a of world.actors.values())if(a.id!==world.playerId){const row=el('div'),check=el('input'),label=el('label'),remove=el('button','移除');row.dataset.actor=a.id;check.type='checkbox';check.checked=a.trainingActive;label.append(check,document.createTextNode('活动'));check.onchange=()=>world.setActive(a.id,check.checked);remove.onclick=()=>{world.actors.delete(a.id);world.projectiles=world.projectiles.filter(p=>p.owner!==a.id);renderRows();};const edit=el('button','\u914d\u7f6e');edit.className='training-edit-enemy';edit.onclick=()=>this.onEdit?.(a.id);row.append(el('span',a.name),label,edit,remove);rows.append(row);}};renderRows();
  }
 }
