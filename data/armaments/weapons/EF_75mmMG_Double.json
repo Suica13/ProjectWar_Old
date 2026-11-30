@@ -360,7 +360,6 @@
     "balanceTemplate": "EF_100mmMG",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
-    "movementPenaltyPercent": 0,
     "parameters": {
       "kind": "mg_auto",
       "spread": 3,
@@ -369,7 +368,9 @@
     "editorOverrides": {
       "switchAnimation": true,
       "tuning.switchTime": 0.5
-    }
+    },
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0
   },
   "presentation": {
     "layers": [

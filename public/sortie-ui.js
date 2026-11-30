@@ -1,3 +1,4 @@
+import {installMapRadar,refreshMapRadar,DeploymentMapZoom} from './map-radar.js';
 import {equipmentName} from './weapon-loadout.js';
 import {mapBases,resolveDeployment} from './deployment-points.js';
 import {drawMapMarker,drawBaseZone,baseZoneRadius} from "./map-markers.js";
@@ -72,9 +73,10 @@ export class SortieUI {
       #sortieOverlay h2{flex:none}.sortie-layout{flex:1;min-height:0;height:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
       .sortie-map-panel,.sortie-units,.sortie-chat{border:1px solid #377783;background:#08212cbb;min-height:0;min-width:0;padding:12px;display:flex;flex-direction:column}
       #sortieOverlay h3{margin:0 0 12px;padding:8px 12px;border-bottom:1px solid #4d9ca8;background:linear-gradient(90deg,#245567,transparent);font-size:23px}
-      .deployment-map-scroll{flex:1;min-height:0;min-width:0;overflow:scroll;contain:size;touch-action:none;border:1px solid #3c6270;cursor:grab;scrollbar-color:#527e88 #10232e}.deployment-map-scroll.dragging{cursor:grabbing}.sortie-map-panel #deploymentMap{max-width:none;flex:none;display:block;margin:0;border:0;box-shadow:none;cursor:inherit}
+      .deployment-map-shell{position:relative;display:flex;flex:1;min-height:0;min-width:0;background:#081820}.deployment-map-scroll{flex:1;min-height:0;min-width:0;overflow:auto;scrollbar-gutter:stable;contain:size;touch-action:none;border:1px solid #3c6270;cursor:grab;scrollbar-color:#527e88 #10232e}.deployment-map-scroll.dragging{cursor:grabbing}.sortie-map-panel #deploymentMap{max-width:none;flex:none;display:block;margin:auto;border:0;box-shadow:none;cursor:inherit}
       .sortie-map-panel footer{display:block;position:static;width:auto;flex:none;padding:12px 0;font-size:17px;color:#b8d5df}
-      .sortie-right{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,.8fr);gap:22px;min-width:0;min-height:0}
+      .sortie-left,.sortie-right{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,.8fr);gap:22px;min-width:0;min-height:0}
+      .sortie-wip{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;border:1px solid #294650;background:#071820;color:#6d8993;letter-spacing:6px;font-size:24px}
       #sortieCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:12px;min-height:0;padding:2px;overflow:auto}
       #sortieCards button{width:100%;min-width:0;min-height:145px;height:auto;gap:12px;font-size:21px;padding:12px}
       #sortieCards img{width:88px;height:88px;flex:none}#sortieCards button>span{min-width:0;flex:1}
@@ -91,7 +93,7 @@ export class SortieUI {
     document.getElementById("viewport").insertAdjacentHTML(
       "beforeend",
       `
-      <section id="sortieOverlay" hidden><h2>选择出击地点</h2><div class="sortie-layout"><section class="sortie-map-panel"><h3>战场地图</h3><div class="deployment-map-scroll"><canvas id="deploymentMap" width="1100" height="820"></canvas></div><footer>⌖ 绿色准星：当前出击位置　 ▣ 主基地　 ○ 据点</footer></section><div class="sortie-right"><section class="sortie-units"><h3>可选单位（4）</h3><div id="sortieCards"></div></section><section class="sortie-chat"><h3>房间通讯</h3><div id="sortieChatLog"></div><form id="sortieChatForm"><input maxlength="180" placeholder="输入房间消息…"><button>发送</button></form></section></div></div><button id="confirmDeployment">确认出击</button></section>
+      <section id="sortieOverlay" hidden><h2>选择出击地点</h2><div class="sortie-layout"><div class="sortie-left"><section class="sortie-map-panel"><h3>战场地图</h3><div class="deployment-map-shell"><div class="deployment-map-scroll"><canvas id="deploymentMap" width="1100" height="820"></canvas></div></div><footer>⌖ 绿色准星：当前出击位置　 ▣ 主基地　 ○ 据点</footer></section><section class="sortie-wip" aria-label="待开发区域">WIP</section></div><div class="sortie-right"><section class="sortie-units"><h3>可选单位（4）</h3><div id="sortieCards"></div></section><section class="sortie-chat"><h3>房间通讯</h3><div id="sortieChatLog"></div><form id="sortieChatForm"><input maxlength="180" placeholder="输入房间消息…"><button>发送</button></form></section></div></div><button id="confirmDeployment">确认出击</button></section>
       <button id="redeploy" hidden>打开重新出击面板</button><div id="killFeed"></div>
       <div id="battleFade" hidden></div><div id="battleStartCutin" hidden>BATTLE START</div><div id="selectionCountdown" hidden></div><div id="resultCutin" hidden><strong></strong></div><div id="killToast" hidden></div>
       <section id="resultsOverlay" hidden><h1>战斗结束</h1><div id="resultTeams"></div><table><thead><tr><th>队伍</th><th>玩家</th><th>击杀</th><th>死亡</th><th>助攻</th><th>积分</th></tr></thead><tbody></tbody></table><p id="returnCountdown"></p><button id="returnLobby" hidden>返回房间</button></section>`,
@@ -113,15 +115,14 @@ export class SortieUI {
       );
     };
     const scroll=this.panel.querySelector('.deployment-map-scroll');
-    scroll.addEventListener('pointerdown',e=>{if(e.button!==0)return;this.mapDrag={x:e.clientX,y:e.clientY,left:scroll.scrollLeft,top:scroll.scrollTop};this.mapDragged=false;});
-    scroll.addEventListener('pointermove',e=>{if(!this.mapDrag)return;const dx=e.clientX-this.mapDrag.x,dy=e.clientY-this.mapDrag.y;if(Math.hypot(dx,dy)>5){this.mapDragged=true;scroll.setPointerCapture(e.pointerId);scroll.classList.add('dragging');}if(this.mapDragged){const rect=scroll.getBoundingClientRect();scroll.scrollLeft=this.mapDrag.left-dx*scroll.offsetWidth/rect.width;scroll.scrollTop=this.mapDrag.top-dy*scroll.offsetHeight/rect.height;}});
-    const endDrag=()=>{this.mapDrag=null;scroll.classList.remove('dragging');};scroll.addEventListener('pointerup',endDrag);scroll.addEventListener('pointercancel',endDrag);scroll.addEventListener('lostpointercapture',endDrag);
+    this.mapZoom=new DeploymentMapZoom(scroll,document.getElementById('deploymentMap'),()=>{this.mapPaintKey=null;if(this.lastState&&this.me)this.update(this.lastState,this.me);});
+    installMapRadar(scroll.parentElement);
     this.mapResizeObserver=new ResizeObserver(()=>{if(this.lastState&&this.me&&!this.panel.hidden)this.update(this.lastState,this.me);});this.mapResizeObserver.observe(scroll);
-    document.getElementById("deploymentMap").onclick = (e) => {
-      if(this.mapDragged){this.mapDragged=false;return;}
-      const rect = e.target.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * e.target.width,
-        y = ((e.clientY - rect.top) / rect.height) * e.target.height;
+    scroll.onclick = (e) => {
+      if(this.mapZoom.dragged){this.mapZoom.dragged=false;return;}
+      const canvas=document.getElementById("deploymentMap"),rect = canvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * canvas.width,
+        y = ((e.clientY - rect.top) / rect.height) * canvas.height;
       const marker = this.markers?.find(
         (p) => Math.hypot(p.px - x, p.py - y) < 30 && p.owner === this.me.team,
       );
@@ -155,6 +156,7 @@ export class SortieUI {
   }
   open(restoring = false) {
     this.reset();
+    this.mapZoom.zoom=1;this.mapZoom.scroll.scrollLeft=0;this.mapZoom.scroll.scrollTop=0;this.mapSnapshotAt=-Infinity;this.mapPaintKey=null;this.centerDeploymentMap=true;
     this.spawnId = restoring ? this.me?.deploymentChoice?.spawnId || "base" : "base";
     this.panel.hidden = false;
     const cards = document.getElementById("sortieCards");
@@ -389,9 +391,14 @@ export class SortieUI {
         ctx = c.getContext("2d"),
         map = this.data.battleMap;
       const scroll=c.parentElement;
-      const scale = Math.max(Math.max(1,scroll.clientWidth)/map.width,Math.max(1,scroll.clientHeight)/map.height),ox=0,oy=0;
+      const now=performance.now();
+      if(!this.mapSnapshot||now-(this.mapSnapshotAt??-Infinity)>=1000||this.mapSnapshotMap!==map){this.mapSnapshot={actors:(state.actors||[]).map(a=>({...a})),points:(state.points||[]).map(p=>({...p}))};this.mapSnapshotAt=now;this.mapSnapshotMap=map;}
+      const snapshot=this.mapSnapshot;
+      const scale = Math.min(Math.min(Math.max(1,scroll.clientWidth)/map.width,Math.max(1,scroll.clientHeight)/map.height)*this.mapZoom.zoom,4096/Math.max(map.width,map.height)),ox=0,oy=0;
       const width=Math.floor(map.width*scale),height=Math.floor(map.height*scale);
       if(c.width!==width||c.height!==height){c.width=width;c.height=height;c.style.width=width+'px';c.style.height=height+'px';}
+      const paintKey=[width,height,this.mapSnapshotAt,this.spawnId,me.team].join(':');
+      if(this.mapPaintKey===paintKey)return;this.mapPaintKey=paintKey;
       ctx.clearRect(0, 0, c.width, c.height);
       ctx.drawImage(
         this.mapCanvas,
@@ -400,7 +407,7 @@ export class SortieUI {
         map.width * scale,
         map.height * scale,
       );
-      for(const a of state.actors||[]){
+      for(const a of snapshot.actors){
         if(a.hp<=0||a.awaitingSortie)continue;
         ctx.fillStyle=a.id===me.id?'#6dff95':a.team===me.team?'#60c8ff':'#ff626e';
         ctx.strokeStyle='#071820';ctx.lineWidth=1.5;ctx.beginPath();
@@ -408,12 +415,13 @@ export class SortieUI {
       }
       this.markers = [
         ...mapBases(map).map((p) => ({...p,base:true})),
-        ...(state.points || []).map((p,i)=>({...p,number:i+1})),
+        ...(snapshot.points || []).map((p,i)=>({...p,number:i+1})),
       ].map((p) => ({ ...p, px: ox + p.x * scale, py: oy + p.y * scale }));
       if (
         !this.markers.some((p) => p.id === this.spawnId && p.owner === me.team)
       )
         this.spawnId = resolveDeployment(map,state.points||[],me.team)?.id||"base";
+      if(this.centerDeploymentMap){const focus=this.markers.find(p=>p.id===this.spawnId)||this.markers.find(p=>p.owner===me.team);if(focus){scroll.scrollLeft=focus.px-scroll.clientWidth/2;scroll.scrollTop=focus.py-scroll.clientHeight/2;}this.centerDeploymentMap=false;}
       for (const p of this.markers) {
         ctx.fillStyle =
           p.owner == null
@@ -424,6 +432,7 @@ export class SortieUI {
         if(p.base)drawBaseZone(ctx,p.px,p.py,baseZoneRadius(map,p)*scale,ctx.fillStyle);
         drawMapMarker(ctx,p.px,p.py,17,p.base,p.number,ctx.fillStyle,p.id===this.spawnId);
       }
+      refreshMapRadar(scroll.parentElement);
     }
   }
 }

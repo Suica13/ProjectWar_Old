@@ -6,14 +6,20 @@
     "EF_HypeBazooka_Lv2",
     "EF_RX_78_1_BR",
     "EF_BeamSaber_Double_AALDF",
-    "EF_100mmMG_Lv2_Burst3"
+    "EF_100mmMG_Lv2_Burst3",
+    "EF_BeamSaber_Dash_A",
+    "EF_BeamSaber_Thrust_A",
+    "MeleeCounter_dual_Lv1"
   ],
   "handheldSlots": {
     "0": "EF_BeamJavelin_BF",
     "1": "EF_100mmMG_Lv2",
     "3": "EF_HypeBazooka_Lv2",
     "4": "EF_RX_78_1_BR",
-    "5": "EF_100mmMG_Lv2_Burst3"
+    "5": "EF_100mmMG_Lv2_Burst3",
+    "6": "EF_BeamSaber_Dash_A",
+    "7": "EF_BeamSaber_Thrust_A",
+    "8": "MeleeCounter_dual_Lv1"
   },
   "fixedSlots": {
     "2": "Common_DoubleVulcan_MS_Lv2"
@@ -176,5 +182,37 @@
   "shieldId": "EF_EarlyStandardTypeShield_Black_B",
   "shieldBindings": {
     "EF_EarlyStandardTypeShield_Black_B.png": "EF_EarlyStandardTypeShield_Black_B"
+  },
+  "kitEquipment": {
+    "machine_gun": [
+      {
+        "key": "EF_BeamJavelin_BF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_100mmMG_Lv2",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "EF_BeamJavelin_BF",
+      "EF_BeamSaber_Dash_A",
+      "EF_BeamSaber_Thrust_A",
+      "MeleeCounter_dual_Lv1"
+    ]
   }
 }

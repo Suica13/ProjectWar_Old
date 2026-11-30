@@ -1,11 +1,11 @@
 {
   "id": "ZN_MMP80MG_Lv2",
-  "name": "MMP-80机枪_[A动画] Lv2",
+  "name": "MMP-80机枪前期型_[A动画] Lv2",
   "sourceUnit": "MS_08TX",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_MMP80MG_Lv2",
-    "name": "MMP-80机枪 Lv2",
+    "name": "MMP-80机枪前期型 Lv2",
     "sourceName": "ZN_MMP80MG",
     "slot": "primary",
     "clip": "Common_Shoot_A",
@@ -175,7 +175,7 @@
     },
     "localization": {
       "zh": {
-        "name": "MMP-80机枪 Lv2"
+        "name": "MMP-80机枪前期型 Lv2"
       }
     },
     "requiredParts": [
@@ -266,7 +266,7 @@
       }
     },
     "tuning": {
-      "magazine": 25,
+      "magazine": 30,
       "reload": 2.5,
       "interval": 0.13,
       "windup": 0,
@@ -290,7 +290,7 @@
       "speed": 1800,
       "lifetime": 1.0416666666666667,
       "spread": 3,
-      "magazine": 25,
+      "magazine": 30,
       "reload": 2.5,
       "reloadEN": 60,
       "switchTime": 0.5,
@@ -306,7 +306,6 @@
       "interval": 0,
       "cooldown": 0.13
     },
-    "movementPenaltyPercent": 0,
     "editorOverrides": {
       "switchAnimation": true,
       "tuning.switchTime": 0.5
@@ -318,7 +317,9 @@
           "shell": 1000
         }
       }
-    }
+    },
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0
   },
   "presentation": {
     "layers": [

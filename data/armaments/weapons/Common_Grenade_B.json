@@ -204,14 +204,15 @@
     "template": "grenade",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
-    "movementPenaltyPercent": 0,
     "editorOverrides": {
       "switchAnimation": true,
       "tuning.switchTime": 0.5
     },
     "parameters": {
       "switchTime": 0.5
-    }
+    },
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0
   },
   "presentation": {
     "layers": [],

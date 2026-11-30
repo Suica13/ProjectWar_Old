@@ -198,7 +198,6 @@
     "template": "sniper_single",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
-    "movementPenaltyPercent": 0,
     "editorOverrides": {
       "projectile.scopedSpreadAngle": 1,
       "tuning.speed": 3600,
@@ -212,7 +211,9 @@
       "speed": 3600,
       "interval": 2.5,
       "switchTime": 0.5
-    }
+    },
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0
   },
   "presentation": {
     "layers": [

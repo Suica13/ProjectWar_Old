@@ -346,7 +346,6 @@
       ]
     },
     "burstRecovery": 0.5,
-    "movementPenaltyPercent": 5,
     "damageProfile": {
       "direct": {
         "components": {
@@ -354,7 +353,9 @@
         },
         "dp": 95
       }
-    }
+    },
+    "boostSpeedPenalty": 15,
+    "turnSpeedPenalty": 5
   },
   "presentation": {
     "layers": [

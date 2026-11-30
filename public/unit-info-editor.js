@@ -10,12 +10,6 @@ export function mountUnitInfoEditor(config,unit,shields={}){
  const role=document.createElement('select');role.dataset.unitField='attributes.combatRole';role.setAttribute('aria-label','单位属性');for(const[k,v]of [['raid','突击'],['support','支援'],['general','泛用'],['normal','一般']])role.add(new Option(v,k));role.value=config.attributes.combatRole||unit.combatRole||'normal';role.onchange=()=>config.attributes.combatRole=role.value;
  const roleLabel=document.createElement('label');roleLabel.textContent='属性';roleLabel.append(role);basics.append(roleLabel);
  const wip=document.createElement('input');wip.type='checkbox';wip.id='unitWip';wip.checked=!!config.wip;wip.onchange=()=>config.wip=wip.checked;const flag=document.createElement('label');flag.textContent='WIP';flag.append(wip);basics.append(flag);radar.prepend(basics);
- if(shared){const section=document.createElement('details');section.className='shared-shield-editor';section.append(Object.assign(document.createElement('summary'),{textContent:'共享盾牌：'+shared.name}));
- const add=(label,obj,key)=>{const row=document.createElement('label'),input=document.createElement('input');row.textContent=label;input.type='number';input.min=key==='width'||key==='length'?'0.01':'0';input.step='any';input.value=obj[key];input.dataset.shieldField=label;input.oninput=()=>{if(input.checkValidity())obj[key]=input.valueAsNumber;};row.append(input);section.append(row);};
- add('判定框宽度',shared.hitbox,'width');add('判定框长度',shared.hitbox,'length');
- for(const [kind,label]of Object.entries({shell:'实弹',beam:'光束',melee:'格斗',dp:'DP'})){if(!shared.defenses[kind])continue;add(label+'抗性 %',shared.defenses[kind],'percent');add(label+'固定减伤',shared.defenses[kind],'flat');}
- basics.append(section);
- }
  const fields={耐久:'attributes.stats.hp',盾牌:'attributes.shield.hp',EN:'attributes.stats.en','DP 上限':'attributes.duel.dpMax',步行速度:'mobility.moveSpeed',推进速度:'mobility.boostSpeed',COST:'attributes.stats.cost',步行转向:'mobility.moveRotateSpeed',推进转向:'mobility.boostRotateSpeed',推进器容量:'attributes.boostCapacity',推进消耗:'attributes.duel.boostFuelUsePerSecond',推进恢复:'attributes.duel.boostRecoverSpeed',过热恢复:'attributes.duel.boostOverHeatRecoverSpeed'};
  for(const[k,label]of Object.entries({shooting:'射击',melee:'格斗',beam:'光束',shell:'实弹'}))fields[label+'加成']='attributes.attackBonuses.'+k;
  for(const[k,label]of Object.entries({shell:'实弹',beam:'光束',melee:'格斗',dp:'DP',sp:'SP'})){fields[label+'抗性']='attributes.defenses.'+k+'.percent';fields[label+'固定减伤']='attributes.defenses.'+k+'.flat';}

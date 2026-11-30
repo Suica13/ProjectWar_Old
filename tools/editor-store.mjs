@@ -1,3 +1,4 @@
+import {createEquipmentVariant,assertVariantDeletion} from '../public/equipment-variants.js';
 ﻿import fs from 'node:fs';import path from 'node:path';import {createHash,randomBytes} from 'node:crypto';
 import {Worker} from 'node:worker_threads';
 import {readArmory,compileArmaments} from './build-armaments.mjs';
@@ -23,14 +24,17 @@ export function editorStore(root,saveToken=randomBytes(32).toString('hex')){
    const old=readArmory(directory);if(body.revision!==revision(old))throw Object.assign(Error('Project changed; reload the editor before saving.'),{status:409});
    const next=structuredClone(old),pending=[];
    for(const section of ['units','weapons','shields'])for(const[id,value]of Object.entries(body.patch?.[section]||{})){
-    if(!Object.hasOwn(old[section],id)||!/^[-\w@.]+$/.test(id))throw Error('Invalid configuration ID');
+    if(!/^[-\w@.]+$/.test(id)||id==='__proto__')throw Error('Invalid configuration ID');
+    if(value===null){assertVariantDeletion(next,section,id);delete next[section][id];pending.push({file:path.join(directory,section,id+'.json'),remove:true});continue;}
+    if(!Object.hasOwn(old[section],id)){createEquipmentVariant(old,section,value?.variantOf,id,value?.name);if(value.id!==id||(section==='weapons'&&value.weapon?.id!==id))throw Error('Variant ID mismatch');}
+    else if(value?.variantOf!==old[section][id]?.variantOf)throw Error('Variant origin cannot be changed');
     next[section][id]=value;pending.push({file:path.join(directory,section,id+'.json'),value:JSON.stringify(value,null,2)+'\n'});
    }
    for(const c of Object.values(next.units))for(const key of ['hp','en','cost'])if(!Number.isFinite(c.attributes.stats[key])||c.attributes.stats[key]<0)throw Error('Invalid '+key);
    const runtime=compileArmaments(JSON.parse(fs.readFileSync(runtimeFile,'utf8')),next);
    pending.push({file:runtimeFile,value:JSON.stringify(runtime,null,2)+'\n'});
-   const written=[];try{for(const entry of pending){entry.previous=fs.readFileSync(entry.file);fs.writeFileSync(entry.file+'.editor-tmp',entry.value);fs.renameSync(entry.file+'.editor-tmp',entry.file);written.push(entry);}}
-   catch(error){for(const entry of written.reverse())fs.writeFileSync(entry.file,entry.previous);throw error;}
+   const written=[];try{for(const entry of pending){entry.previous=fs.existsSync(entry.file)?fs.readFileSync(entry.file):null;if(entry.remove){fs.unlinkSync(entry.file);written.push(entry);continue;}fs.writeFileSync(entry.file+'.editor-tmp',entry.value);fs.renameSync(entry.file+'.editor-tmp',entry.file);written.push(entry);}}
+   catch(error){for(const entry of written.reverse())if(entry.previous===null)fs.rmSync(entry.file,{force:true});else fs.writeFileSync(entry.file,entry.previous);throw error;}
    finally{for(const entry of pending)fs.rmSync(entry.file+'.editor-tmp',{force:true});}
    return {revision:revision(readArmory(directory)),files:pending.length};
   }

@@ -202,7 +202,6 @@
     "template": "sniper_single",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
-    "movementPenaltyPercent": 0,
     "editorOverrides": {
       "projectile.scopedSpreadAngle": 1,
       "tuning.lifetime": 1.46484375,
@@ -226,7 +225,9 @@
         },
         "dp": 300
       }
-    }
+    },
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0
   },
   "presentation": {
     "layers": [

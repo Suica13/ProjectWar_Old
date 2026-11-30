@@ -138,5 +138,34 @@
     "baseTurnSpeed": 1.25,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": true,
+  "transformedEquipment": {
+    "standard": [
+      {
+        "key": "Common_MortarDouble_RX_75R",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_RX_75R_Cannon",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "EF_RX_75R_DoubleMG",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 3
+      }
+    ]
+  },
+  "transformedWeaponSlots": {
+    "0": [
+      "Common_MortarDouble_RX_75R"
+    ]
+  }
 }

@@ -17,7 +17,7 @@ export const profileFiles={restored:null,
  },
  save(profile){if(!directory||!ready)return;const text=JSON.stringify({...profile,playerAvatar:localStorage.getItem('projectwar-player-avatar')||'',playerId:localStorage.getItem('projectwar-player-id')||''},null,2);queue=queue.catch(()=>{}).then(async()=>{const old=await readFile(directory,filename);if(old)await writeFile(directory,filename+'.bak',old);await writeFile(directory,filename,text);}).catch(e=>notice('\u6587\u4ef6\u5b58\u6863\u5931\u8d25: '+e.message));return queue;},
  mount(base,validate){
-  const host=document.getElementById('audioSettings');if(!host||document.getElementById('profileDirectory'))return;
+  const host=document.getElementById('settingsStorage')||document.getElementById('audioSettings');if(!host||document.getElementById('profileDirectory'))return;
   const button=document.createElement('button');button.id='profileDirectory';
   const label=()=>button.textContent=directory?'\u5b58\u6863\u6587\u4ef6\u5939: '+directory.name+(ready?'':' (\u70b9\u51fb\u6388\u6743)'):'\u9009\u62e9\u5b58\u6863\u6587\u4ef6\u5939';label();
   button.onclick=async()=>{try{

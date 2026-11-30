@@ -196,7 +196,6 @@
     "balanceTemplate": "EF_GroundTypeBazooka",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 50,
-    "movementPenaltyPercent": 10,
     "parameters": {
       "kind": "bazooka",
       "interval": 1.5,
@@ -266,7 +265,9 @@
     "explosionDp": 475,
     "editorOverrides": {
       "tuning.interval": 1.5
-    }
+    },
+    "boostSpeedPenalty": 30,
+    "turnSpeedPenalty": 10
   },
   "presentation": {
     "layers": [

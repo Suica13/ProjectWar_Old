@@ -1,3 +1,4 @@
+import {organizeSettings} from './settings-panel.js';
 import {drawWeaponAimRings} from './weapon-aim-rings.js';
 import {MeleeTrails} from './melee-trails.js';
 const meleeTrails=new MeleeTrails();
@@ -286,6 +287,7 @@ $("dynamicShadows").onchange = (e) => {
   settings.shadows = e.target.checked;
   saveSettings();
 };
+organizeSettings($("battleMenu"));
 const blocked = () =>
   (localWorld ? state?.actors.find(a=>a.id===id)?.entryActive : localMotion?.settleEntry(id,performance.now(),timeline.presentationTime(performance.now()))?.entryActive) ||
   (state?.match.phase && state.match.phase!=="active") ||

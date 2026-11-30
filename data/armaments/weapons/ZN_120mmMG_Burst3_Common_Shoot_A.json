@@ -354,7 +354,6 @@
       ]
     },
     "burstRecovery": 0.5,
-    "movementPenaltyPercent": 5,
     "damageProfile": {
       "direct": {
         "components": {
@@ -366,7 +365,9 @@
     "editorOverrides": {
       "switchAnimation": true,
       "tuning.switchTime": 0.5
-    }
+    },
+    "boostSpeedPenalty": 15,
+    "turnSpeedPenalty": 5
   },
   "presentation": {
     "layers": [

@@ -256,11 +256,12 @@
     "explicitLifetime": true,
     "fireMode": "semi",
     "explosionDamage": 3500,
-    "movementPenaltyPercent": 0,
     "editorOverrides": {
       "switchAnimation": true,
       "tuning.switchTime": 0.5
-    }
+    },
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0
   },
   "presentation": {
     "layers": [],

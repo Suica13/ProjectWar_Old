@@ -327,7 +327,6 @@
       "interval": 0,
       "cooldown": 0.125
     },
-    "movementPenaltyPercent": 5,
     "damageProfile": {
       "direct": {
         "components": {
@@ -339,7 +338,9 @@
     "editorOverrides": {
       "switchAnimation": true,
       "tuning.switchTime": 0.5
-    }
+    },
+    "boostSpeedPenalty": 15,
+    "turnSpeedPenalty": 5
   },
   "presentation": {
     "layers": [

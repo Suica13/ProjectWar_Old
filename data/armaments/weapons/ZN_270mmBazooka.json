@@ -195,7 +195,6 @@
     "balanceStatus": "template",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 50,
-    "movementPenaltyPercent": 10,
     "damageProfile": {
       "direct": {
         "components": {
@@ -265,7 +264,9 @@
     },
     "editorOverrides": {
       "tuning.interval": 1.5
-    }
+    },
+    "boostSpeedPenalty": 30,
+    "turnSpeedPenalty": 10
   },
   "presentation": {
     "layers": [

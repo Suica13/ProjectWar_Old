@@ -1,10 +1,10 @@
 {
   "id": "EF_GroundTypeBazooka",
-  "name": "陆战型火箭筒_[A动画] Lv1",
+  "name": "陆战型火箭筒前期型_[A动画] Lv1",
   "sourceUnit": "RGM_79_G",
   "weapon": {
     "id": "EF_GroundTypeBazooka",
-    "name": "陆战型火箭筒",
+    "name": "陆战型火箭筒前期型 Lv1",
     "sourceName": "EF_GroundTypeBazooka",
     "slot": "primary",
     "clip": "Common_Shoot_A",
@@ -64,13 +64,13 @@
     "levelSource": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeBazooka.gw",
     "localization": {
       "zh": {
-        "name": "陆战型火箭筒"
+        "name": "陆战型火箭筒前期型 Lv1"
       },
       "en": {
-        "name": "Ground Type Bazooka"
+        "name": "Ground Type Bazooka (Early Type)"
       },
       "ja": {
-        "name": "陸戦型バズーカ"
+        "name": "陸戦型バズーカ (前期型)"
       }
     },
     "source": {
@@ -195,7 +195,6 @@
     "balanceStatus": "template",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 50,
-    "movementPenaltyPercent": 10,
     "damageProfile": {
       "direct": {
         "components": {
@@ -265,7 +264,9 @@
     },
     "editorOverrides": {
       "tuning.interval": 1.5
-    }
+    },
+    "boostSpeedPenalty": 30,
+    "turnSpeedPenalty": 10
   },
   "presentation": {
     "layers": [

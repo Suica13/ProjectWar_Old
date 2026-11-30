@@ -240,7 +240,6 @@
     "accuracyDefaultsVersion": 1,
     "costIncrement": 75,
     "nativeMissileCycle": true,
-    "movementPenaltyPercent": 0,
     "parameters": {
       "kind": "missile",
       "interval": 5,
@@ -303,7 +302,9 @@
     "explosionDamageComponents": {
       "shell": 5000
     },
-    "explosionDp": 200
+    "explosionDp": 200,
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0
   },
   "presentation": {
     "layers": [

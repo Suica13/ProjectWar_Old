@@ -214,7 +214,6 @@
     "fireMode": "semi",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 25,
-    "movementPenaltyPercent": 5,
     "parameters": {
       "kind": "shotgun",
       "interval": 1,
@@ -267,7 +266,9 @@
       "tuning.lifetime": 1.125,
       "explicitLifetime": true,
       "tuning.switchTime": 0.5
-    }
+    },
+    "boostSpeedPenalty": 15,
+    "turnSpeedPenalty": 5
   },
   "presentation": {
     "layers": [

@@ -32,8 +32,8 @@ test('local pilot owns motion and lock: server echoes never rewind it',()=>{
  }
  assert.ok(lastX>a.x+50);assert.equal(a.angle,0);assert.equal(a.x,1600);
  a.hp-=200;local.accept(w.snapshot(),'a',510);assert.equal(local.render(a,510).hp,a.hp);assert.equal(local.render(a,510).x,lastX);
- a.stun='daze';a.stunUntil=2;local.accept(w.snapshot(),'a',520);assert.equal(local.render(a,520),a);
- assert.equal(local.render(a,2000),a,'connection timeout stops local control');
+ a.stun='daze';a.stunUntil=2;local.accept(w.snapshot(),'a',520);assert.equal(local.render(a,520).x,lastX);assert.equal(local.render(a,520).stun,'daze');
+ const stopped=local.render(a,520).x;local.input('a',{x:1,y:0},2000);assert.equal(local.render(a,2000).x,stopped,'connection timeout stops local control');
 });
 
 test('local fire, reload and guard are immediate; uploaded shots and events are consumed once',async()=>{
@@ -102,4 +102,29 @@ test('authoritative system expiry overrides local active state with clock-adjust
  const local=new LocalMotion({...data,battleMap:null});local.accept(w.snapshot(),'a',0);local.world.time=12;const own=local.world.actors.get('a');own.systemStartedAt=11;
  a.systemId=null;a.systemForcedEndAt=10;a.stun='stun';a.stunUntil=11;local.accept(w.snapshot(),'a',20);
  assert.equal(own.systemId,null);assert.equal(own.stun,'stun');assert.equal(own.stunUntil,13);
+});
+
+for(const kind of ['stun','dead'])test(`local ${kind} inertia stays continuous across delayed echoes and server accepts motion only`,async()=>{
+ const {receivePilot}=await import('../public/pilot-sync.js');
+ const w=new World(data,false),a=w.add('a',false,1600,1600);
+ a.vx=a.moveVX=400;a.vy=a.moveVY=50;a.clientControlled=true;
+ const local=new LocalMotion({...data,battleMap:null});local.accept(w.snapshot(),'a',0);
+ a.clipStart=.01;a.clip=kind==='dead'?'Common_Death':'Common_Daze';
+ if(kind==='dead'){a.hp=0;a.dead=10;a.explosionAt=Infinity;}else{a.stun='daze';a.stunUntil=3;}
+ w.freezeMotion(a);local.accept(w.snapshot(),'a',0);
+ let lastX=local.render(a,0).x,lastStep=Infinity;
+ for(let frame=1;frame<=60;frame++){
+  const now=frame*1000/120;
+  if(frame%5===0){const echo=w.snapshot();echo.actors[0].x-=300;echo.actors[0].vx=1;echo.actors[0].disabledMotion={x:1,y:0};local.accept(echo,'a',now);assert.equal(local.render(a,now).x,lastX,'echo cannot reset camera anchor');}
+  local.input('a',{x:-1,y:-1,fire:true,boost:true,slot:a.slot},now);
+  const shown=local.render(a,now),delta=shown.x-lastX;
+  assert.ok(delta>0&&delta<=lastStep+1e-6,`inertia must decay: ${delta} / ${lastStep}`);lastX=shown.x;lastStep=delta;
+  const packet=local.packet('a');assert.equal(packet.disabled.kind,kind);
+  packet.state.hp=999999;packet.state.attack={slot:0};packet.shots=[{slot:1,x:1,y:1,angle:0,speed:1,life:1}];
+  const hp=a.hp,shots=w.projectiles.length;assert.equal(receivePilot(w,'a',packet),true);
+  assert.equal(a.hp,hp);assert.equal(a.attack,null);assert.equal(w.projectiles.length,shots);assert.equal(a.x,shown.x);
+  w.step(1/120);assert.equal(a.x,shown.x,'server must not integrate client inertia twice');
+ }
+ assert.ok(lastX>1700);assert.equal(local.render(a,500).hp,a.hp);
+ const stale=local.packet('a');a.deployedAt=77;assert.equal(receivePilot(w,'a',stale),false);
 });

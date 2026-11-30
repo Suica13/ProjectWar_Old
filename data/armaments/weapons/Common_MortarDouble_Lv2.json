@@ -306,7 +306,6 @@
     "template": "mortar_barrage",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 100,
-    "movementPenaltyPercent": 0,
     "damageProfile": {
       "direct": {
         "components": {
@@ -372,7 +371,9 @@
     "editorOverrides": {
       "tuning.magazine": 6,
       "infiniteAmmo": false
-    }
+    },
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0
   },
   "presentation": {
     "layers": [],

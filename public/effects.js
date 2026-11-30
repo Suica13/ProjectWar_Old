@@ -1,3 +1,5 @@
+import {meleeEffectAnchor} from './melee-effect-anchor.js';
+import {SYSTEM_FILTER_FRAMES} from './system-screen-filter.js';
 import {isSubmerged} from './water-map.js';
 import {isMeleeSlot} from './weapon-state.js';
 import {BoostTrails} from './boost-trails.js';
@@ -28,7 +30,7 @@ export function eventEffects(data, event) {
   if (event.type === "fire") {
     const w = event.skill ? data.skills[0] : data.weapons[event.slot];
     return event.skill || isMeleeSlot(data,event.slot)
-      ? w.combos?.[event.comboIndex || 0]?.swingEffects ||
+      ? (event.counter?w.counter?.stage:w.combos?.[event.comboIndex || 0])?.swingEffects ||
           (w.attack?.steps || []).flatMap((s) => s.swingEffects || [])
       : w.muzzleEffects || [];
   }
@@ -51,6 +53,7 @@ export async function loadEffects(data) {
       files.add(w.projectile.texture.replace("../../", ""));
       if (w.projectile.trail) files.add(w.projectile.trail.texture);
     }
+  for(const file of SYSTEM_FILTER_FRAMES)files.add(file);
   const images = {};
   await Promise.all(
     [...files].map(async (file) => {
@@ -105,6 +108,7 @@ export function drawEffect(
   angle = 0,
   scale = TUNING.scale,
   crowded = false,
+  anchored = false,
 ) {
   const effect = data.effects[id];
   if (!effect) return false;
@@ -118,8 +122,8 @@ export function drawEffect(
     scale *
     (effect.scaleFrom +
       ((effect.scaleTo - effect.scaleFrom) * age) / effectDuration(effect));
-  const forward = effect.offset.y + effect.drift * age,
-    lateral = effect.offset.x;
+  const forward = anchored?0:effect.offset.y + effect.drift * age,
+    lateral = anchored?0:effect.offset.x;
   ctx.save();
   ctx.translate(
     x + (Math.cos(angle) * forward - Math.sin(angle) * lateral) * scale,
@@ -331,14 +335,20 @@ export class CombatEffects {
         if (!effect || age >= effectDuration(effect)) continue;
         expired = false;
         let point = e,
-          angle = e.angle || 0;
+          angle = e.angle || 0,anchorScale=TUNING.scale,anchored=false;
 
         // Death events retain their world position after the wreck moves or respawns.
         if(e.type==='destroy'&&this.data.battleMap?.environment==='space')point={x:e.x+(e.entryOffsetX||0),y:e.y+(e.entryOffsetY||0)-(e.elevation||0)};
         if (e.type === "stun" && actor) point = actor;
         if (e.type === "fire" && (e.skill || isMeleeSlot(unitData(this.data,e),e.slot)) && actor?.hp > 0) {
-          point = actor;
+          point = e.counter?{x:actor.x+(actor.entryOffsetX||0),y:actor.y+(actor.entryOffsetY||0)-(actor.elevation||0)}:actor;
           angle = actor.angle;
+          const model=unitData(this.data,actor);
+          // Never apply the old body-relative offset a second time at the weapon mount.
+          if(!e.skill&&model.weapons[e.slot]?.swingAnchor==='weapon'){
+           if(actor.attack?.slot!==e.slot||actor.attack?.comboIndex!==(e.comboIndex||0))continue;
+           point=meleeEffectAnchor(model,actor,e,id,actor.renderTime??time);angle=point.rotation-Math.PI/2-(effect.rotation+90)*Math.PI/180;anchorScale=point.scale;anchored=true;
+          }else point={x:actor.x+(actor.entryOffsetX||0),y:actor.y+(actor.entryOffsetY||0)-(actor.elevation||0)};
         }
         if (e.type === "fire" && !e.skill && !isMeleeSlot(unitData(this.data,e),e.slot) && actor?.hp > 0) {
           if (!e.secondary && e.slot !== 2 && actor.slot !== e.slot) continue;
@@ -355,7 +365,7 @@ export class CombatEffects {
             point.x,
             point.y,
             age,
-            angle, TUNING.scale, crowded,
+            angle, anchorScale, crowded, anchored,
           )
         )
           this.drawn++;

@@ -1,3 +1,5 @@
+import {normalizeEquipmentPenalties} from './equipment-penalties.js';
+import {prepareShields} from './shield-equipment.js';
 import {unitWeaponEntry} from './weapon-adapters.js';
 import {resolveWeaponTemplates} from './weapon-templates.js';
 import {prepareEquipment,applyEquipment} from './editor-model.js';
@@ -34,17 +36,17 @@ function rewrite(value,names){
  return value;
 }
 export function compileArmaments(source,armory){
- armory=prepareEquipment(clone(armory));
+ armory=prepareEquipment(prepareShields(clone(armory),source));
  armory=resolveWeaponTemplates(armory);
  for(const [key,e]of Object.entries(armory.weapons))if(!Number.isFinite(e.weapon.costIncrement??0)||(e.weapon.costIncrement??0)<0)throw Error(`${key}: invalid weapon COST increment`);
- for(const[key,e]of Object.entries(armory.weapons))if(!Number.isFinite(e.weapon.movementPenaltyPercent??0)||(e.weapon.movementPenaltyPercent??0)<0||(e.weapon.movementPenaltyPercent??0)>100)throw Error(`${key}: invalid carrying slowdown percent`);
+ for(const [id,w]of [...Object.entries(armory.weapons).map(([id,e])=>[id,e.weapon]),...Object.entries(armory.shields)]){normalizeEquipmentPenalties(w);for(const key of ['boostSpeedPenalty','turnSpeedPenalty'])if(!Number.isFinite(w[key])||w[key]<0)throw Error(`${id}: invalid carrying slowdown ${key}`);}
  for(const [id,e]of Object.entries(armory.weapons))for(const key of ['boostLungeSpeedPercent','boostLungeHeat'])if(e.weapon[key]!=null&&(!Number.isFinite(e.weapon[key])||e.weapon[key]<0))throw Error(`${id}: invalid ${key}`);
  for(const [id,s]of Object.entries(armory.shields||{})){
   if(!Number.isFinite(s.hp)||s.hp<0)throw Error(`${id}: invalid shield HP`);
   for(const key of ['width','length'])if(!Number.isFinite(s.hitbox?.[key])||s.hitbox[key]<=0)throw Error(`${id}: invalid shield hitbox`);
   for(const d of Object.values(s.defenses||{}))for(const key of ['percent','flat'])if(!Number.isFinite(d[key])||d[key]<0)throw Error(`${id}: invalid shield defense`);
  }
- const output=clone(source);output.roster={...clone(armory.roster||{}),...output.roster};if(armory.music){output.music=clone(armory.music.battle);output.menuMusic=clone(armory.music.menu);}const models=[output,...Object.values(output.roster||{})];
+ const output=clone(source);output.shieldLibrary=clone(armory.shields);output.roster={...clone(armory.roster||{}),...output.roster};if(armory.music){output.music=clone(armory.music.battle);output.menuMusic=clone(armory.music.menu);}const models=[output,...Object.values(output.roster||{})];
  for(const model of models){
   const id=model.unit.id,c=armory.units[id],profile=armory.profiles[id];
   if(!c||!profile)throw Error(`Missing unit armament configuration: ${id}`);
@@ -59,6 +61,12 @@ export function compileArmaments(source,armory){
    }
   }
   if(c.mobility)model.unit.mobility=clone(c.mobility);
+  model.shieldLibrary=output.shieldLibrary;
+  model.shieldEquipment={default:Object.hasOwn(c,'defaultShield')?c.defaultShield:c.shieldId||null,candidates:[...new Set(c.shieldCandidates||[c.shieldId].filter(Boolean))]};
+  for(const key of [model.shieldEquipment.default,...model.shieldEquipment.candidates].filter(Boolean)){
+   const s=armory.shields[key];if(!s?.art)throw Error(`${id}: unknown shield ${key}`);
+   model.unit.materials.textures['Shield_'+key]='@/'+s.art;
+  }
   model.unit.wip=!!c.wip;
   model.unit.defaultWeaponKit=c.acquisitionPreset?'__preset_player':c.kits[0].id;
   model.unit.aiWeaponKits=c.aiPresets?(c.aiPresets.length?c.aiPresets.map((_,i)=>'__preset_ai_'+i):[model.unit.defaultWeaponKit]):c.kits.map(k=>k.id);
@@ -127,6 +135,12 @@ export function compileArmaments(source,armory){
    }
    prepared.set(key,weapon);
   }
+  // Shield art is equipment, even when the native layer also names a weapon.
+  for(const native of profile.layers.filter(l=>l.visibleWhen?.shieldVisible)){
+   const layer=clone(native),shield=armory.shields[c.shieldBindings?.[layer.texture]||c.shieldId];
+   layer.visibleWhen={shieldVisible:true};layer.hidden=false;if(shield)layer.shieldHitbox=clone(shield.hitbox);
+   const index=model.unit.layers.findIndex(l=>l.name===native.name);if(index>=0)model.unit.layers[index]=layer;else model.unit.layers.push(layer);
+  }
   for(const [slot,key] of keys)slots.set(slot,clone(prepared.get(key)));
   const max=Math.max(...slots.keys());model.weapons=[];
   for(let slot=0;slot<=max;slot++){if(!slots.has(slot))throw Error(`${id}: missing runtime slot ${slot}`);model.weapons.push(slots.get(slot));}
@@ -158,7 +172,7 @@ export function compileArmaments(source,armory){
  applyEquipment(output,armory);
  for(const m of [output,...Object.values(output.roster)]){
   const c=armory.units[m.unit.id],profile=armory.profiles[m.unit.id],native=new Set([...Object.values(profile.originalSlots),...Object.values(profile.originalKitMelee)]),bindings={...c.fixedSlots,...c.handheldSlots};
-  m.loadoutLibrary={};m.weaponLoadouts={};m.weaponReplacements=clone(c.mainWeaponSlots||{});
+  m.loadoutLibrary={};m.weaponLoadouts={};m.shieldWeaponSlots=clone(c.shieldWeaponSlots||[]);m.weaponReplacements=clone(c.mainWeaponSlots||{});m.secondaryReplacements=clone(c.secondaryWeaponSlots||{});m.transformSecondaryReplacements=clone(c.transformedSecondaryWeaponSlots||{});m.equipmentVisualGroups=clone(c.equipmentVisualGroups||[]);
   const add=(key,w,slot=null)=>{const e=unitWeaponEntry(armory,key,m.unit.id);if(!e||!w)return;const prefix=`Armory_${key.replace(/[^a-zA-Z0-9_]/g,'_')}`;m.loadoutLibrary[key]={weapon:clone(w),slot,portable:e.mountType==='handheld',replaceable:!w.actionWeapon&&!/^Common_Push/.test(w.id),layers:e.presentation.layers.map(l=>native.has(key)?l.name:`${prefix}_${l.name}`)};};
   for(const[slot,key]of Object.entries(bindings))add(key,m.weapons[Number(slot)],Number(slot));
   for(const[kit,key]of Object.entries(c.kitMelee))add(key,m.kitMelee?.[kit]||m.weapons[0],m.weapons[0]?.id===m.kitMelee?.[kit]?.id?0:null);
@@ -166,6 +180,13 @@ export function compileArmaments(source,armory){
   for(const kit of c.kits){const rows=c.kitEquipment?.[kit.id];const keys=(role,slots)=>rows?rows.filter(r=>r.role===role).sort((a,b)=>a.order-b.order).map(r=>r.key):slots.map(slot=>slot===0?(c.kitMelee[kit.id]||bindings[slot]):bindings[slot]);
    m.weaponLoadouts[kit.id]={mainOrders:rows?.filter(r=>r.role==='primary').sort((a,b)=>a.order-b.order).map(r=>r.order),secondaryOrders:rows?.filter(r=>r.role==='secondary').sort((a,b)=>a.order-b.order).map(r=>r.order),main:keys('primary',m.kitMainSlots[kit.id]),secondary:keys('secondary',m.kitSecondarySlots[kit.id]),actions:rows?rows.filter(r=>r.role==='action').map(r=>r.key):(c.actions||[])};
   }
+  m.transformLoadouts={};m.transformReplacements=clone(c.transformedWeaponSlots||{});
+  for(const [kit,rows]of Object.entries(c.transformedEquipment||{})){
+   const ordered=role=>rows.filter(r=>r.role===role).sort((a,b)=>a.order-b.order);
+   m.transformLoadouts[kit]={main:ordered('primary').map(r=>r.key),mainOrders:ordered('primary').map(r=>r.order),secondary:ordered('secondary').map(r=>r.key),secondaryOrders:ordered('secondary').map(r=>r.order),actions:[]};
+  }
+  const defaultForm=m.transformLoadouts[m.unit.defaultWeaponKit]||Object.values(m.transformLoadouts)[0];
+  if(defaultForm)for(const kit of c.kits)if(!m.transformLoadouts[kit.id])m.transformLoadouts[kit.id]=clone(defaultForm);
   m.weaponAliases=Object.fromEntries(Object.entries(armory.aliases||{}).filter(([,key])=>m.loadoutLibrary[key]));
  }
 

@@ -1,10 +1,10 @@
 {
   "id": "EF_90mmMG_L",
-  "name": "90mm机枪_[A_L / A_FA动画] Lv1",
+  "name": "90mm机枪前期型_[A_L / A_FA动画] Lv1",
   "sourceUnit": "RGM_79",
   "weapon": {
     "id": "EF_90mmMG_L",
-    "name": "90mm机枪",
+    "name": "90mm机枪前期型 Lv1",
     "clip": "Common_Shoot_A_L",
     "slot": "primary",
     "sourceName": "EF_90mmMG_L",
@@ -153,13 +153,13 @@
     "levelSource": "Units/BattleUnits/Weapon/Shell/EF_90mmMG_L.gw",
     "localization": {
       "zh": {
-        "name": "90mm机枪"
+        "name": "90mm机枪前期型 Lv1"
       },
       "en": {
-        "name": "90mm Machine Gun"
+        "name": "90mm Machine Gun (Early Type)"
       },
       "ja": {
-        "name": "90mmマシンガン"
+        "name": "90mmマシンガン (前期型)"
       }
     },
     "source": {
@@ -259,7 +259,7 @@
       }
     },
     "tuning": {
-      "magazine": 25,
+      "magazine": 30,
       "reload": 2.5,
       "interval": 0.13,
       "windup": 0,
@@ -284,7 +284,7 @@
       "speed": 1800,
       "lifetime": 1.0416666666666667,
       "spread": 3,
-      "magazine": 25,
+      "magazine": 30,
       "reload": 2.5,
       "reloadEN": 60,
       "switchTime": 0.5,
@@ -300,7 +300,6 @@
       "interval": 0,
       "cooldown": 0.13
     },
-    "movementPenaltyPercent": 0,
     "damageProfile": {
       "direct": {
         "dp": 75,
@@ -308,7 +307,9 @@
           "shell": 1000
         }
       }
-    }
+    },
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0
   },
   "presentation": {
     "layers": [

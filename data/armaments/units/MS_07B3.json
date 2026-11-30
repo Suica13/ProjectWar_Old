@@ -123,5 +123,13 @@
   "shieldId": "ZN_GattlingShield_Blue",
   "shieldBindings": {
     "ZN_GattlingShield_Blue.png": "ZN_GattlingShield_Blue"
-  }
+  },
+  "shieldWeaponSlots": [
+    {
+      "shield": "ZN_GattlingShield_Blue",
+      "key": "ZN_MS_07B3_Minigun",
+      "role": "secondary",
+      "order": 2
+    }
+  ]
 }

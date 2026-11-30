@@ -262,14 +262,15 @@
         "dp": 375
       }
     },
-    "movementPenaltyPercent": 10,
     "editorOverrides": {
       "projectile.scopedSpreadAngle": 1,
       "tuning.lifetime": 1.875,
       "explicitLifetime": true,
       "tuning.speed": 3125,
       "tuning.interval": 2.5
-    }
+    },
+    "boostSpeedPenalty": 30,
+    "turnSpeedPenalty": 10
   },
   "presentation": {
     "layers": [

@@ -287,7 +287,8 @@
       "interval": 0,
       "cooldown": 0.13
     },
-    "movementPenaltyPercent": 0
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0
   },
   "presentation": {
     "layers": [
@@ -800,5 +801,6 @@
     "animation": "A动画",
     "nativeLevelOne": "EF_100mmMG__lv1"
   },
-  "compatibleUnits": []
+  "compatibleUnits": [],
+  "libraryNumber": 61
 }

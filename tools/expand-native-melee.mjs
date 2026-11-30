@@ -1,0 +1,23 @@
+import fs from 'node:fs';import path from 'node:path';import {readArmory} from './build-armaments.mjs';
+const root='data/armaments',source=process.argv[2]||'E:/RustedWarfare_Reunion/mods/units/GW_BattleUniverse_DLC_0079',armory=readArmory(),clone=structuredClone;
+const bones={arm1:'Pelvis',arm2:'Body',arm3:'LeftArm',arm4:'RightArm',arm5:'LeftShoulder',arm6:'RightShoulder',arm10:'LeftWeapon',arm11:'RightWeapon',arm19:'Head',arm20:'Eye',leg17:'LeftFoot',leg18:'LeftLeg',leg19:'RightFoot',leg20:'RightLeg'};
+const animations={};
+function animation(suffix){const name='Common_Melee_'+suffix;if(animations[name])return animations[name];const file=`Template/Unit/Animation/Cqb/${name}.gw`,raw=fs.readFileSync(path.join(source,file),'utf8'),section=raw.split(`[animation_${name}]`)[1]?.split(/\r?\n\[/)[0];if(!section)throw Error('Missing native animation '+name);const scale=Number(section.match(/KeyframeTimeScale:\s*([\d.]+)/)?.[1]||1),curves={};let duration=0;
+ for(const match of section.matchAll(/(arm\d+|leg\d+)_([\d.]+)s:\s*\{([^}]+)\}/g)){const bone=bones[match[1]];if(!bone)continue;const time=Number(match[2])*scale;duration=Math.max(duration,time);for(const p of match[3].matchAll(/(\w+)\s*:\s*(-?[\d.]+)/g)){curves[bone]??={};(curves[bone][p[1]]??=[]).push([time,Number(p[2])]);}}
+ for(const fields of Object.values(curves))for(const points of Object.values(fields))points.sort((a,b)=>a[0]-b[0]);if(!duration)throw Error('Empty animation '+name);return animations[name]={duration,curves,source:file};}
+const patterns={A:['A'],F:['F'],B:['B'],AF:['A','F'],BF:['B','F'],AFB:['A','F','B'],AL:['A_L'],FL:['F_L'],BLFL:['B_L','F_L'],A_Fast:['A_Fast'],AF_Fast:['A_Fast','F_Fast'],Double_A:['Double_A'],Double_B:['Double_B'],Double_AF:['Double_A','Double_F'],Double_AFB:['Double_A','Double_F','Double_B'],Double_AALDF:['A','A_L','Double_F'],Double_BBLDF:['B','B_L','Double_F'],Double_DBDF:['Double_B','Double_F'],Double_DE:['Double_G'],TwoHanded_A:['TwoHanded_A'],TwoHanded_B:['TwoHanded_B'],Thrust_A:['Thrust_A'],Thrust_B:['Thrust_B'],Dash_A:['Dash_A']};
+function stage(suffix){const clip='Common_Melee_'+suffix,anim=animation(suffix),old=Object.values(armory.templates).flatMap(t=>t.stages||[]).find(s=>s.clip===clip);return old?clone(old):{clip,sourceWindup:Math.min(.6,anim.duration*.3),hitStart:.2,hitEnd:.4,playbackRate:1.25,animationDuration:Math.max(.65,.2+(anim.duration-Math.min(.6,anim.duration*.3))/1.25),strikes:1};}
+const added=[];
+for(const family of ['CloseCombat','EF_BeamSaber'])for(const [pattern,sequence]of Object.entries(patterns)){
+ const id=family+'_'+pattern;if(armory.weapons[id])continue;
+ const dual=pattern.startsWith('Double'),e=clone(armory.weapons[family==='CloseCombat'?'CloseCombat_A':dual?'EF_BeamSaber_Double_DBDF':'EF_BeamSaber_A']),w=e.weapon;
+ e.id=w.id=id;e.name=w.name=(family==='CloseCombat'?'近身格斗':'光束军刀')+'_'+pattern+' Lv1';w.localization={zh:{name:e.name}};w.sourceName=id;w.level=1;w.slot='primary';e.mountType='handheld';e.sharedMelee=true;delete e.libraryVariant;delete w.availability;delete w.editorOverrides;delete w.combos;delete w.duel;
+ const key='melee_native_'+pattern;armory.templates[key]={type:'melee',stages:sequence.map(stage)};w.template=key;w.clip=armory.templates[key].stages[0].clip;w.meleeEffects=[];w.attack={startAnimation:w.clip,steps:[]};e.presentation.animations={};e.meleeVariant={combo:pattern,level:1,color:family==='CloseCombat'?null:'Pink'};
+ for(const suffix of sequence){const clip='Common_Melee_'+suffix,s=stage(suffix),color=family==='CloseCombat'?'White':'Pink',left=suffix.endsWith('_L')||suffix==='F',fx=`Cqb_Fire_${suffix.includes('B')?2:1}_${color}_${left?'L':'R'}`;w.meleeEffects.push([fx]);w.attack.steps.push({animation:clip,delay:0},{weaponDisplayIndex:w.displayIndex??1,delay:0},{shots:1,delay:s.sourceWindup,swingEffects:[fx]});e.presentation.animations[clip]=animation(suffix);}
+ for(const l of e.presentation.layers){l.visibleWhen={...l.visibleWhen,heldWeapon:id};if(pattern==='AL'||pattern==='FL'||pattern==='BLFL'){l.bone='LeftWeapon';l.requiredParts=['leftArm'];}delete l.visibleWhen.kit;}
+ e.nativeMeleeSource={animations:sequence.map(s=>'Template/Unit/Animation/Cqb/Common_Melee_'+s+'.gw'),adaptation:'ProjectWar shared timing and balance'};
+ if(/^(Thrust|Dash)/.test(pattern))w.meleeMotion={lungeDistance:pattern==='Dash_A'?220:135,lungeDuration:pattern==='Dash_A'?.35:.22,halfAngleDegrees:pattern==='Dash_A'?30:18};
+ armory.weapons[id]=e;added.push(id);
+}
+for(const id of added)fs.writeFileSync(`${root}/weapons/${id}.json`,JSON.stringify(armory.weapons[id],null,2)+'\n');
+fs.writeFileSync(`${root}/templates.json`,JSON.stringify(armory.templates,null,2)+'\n');console.log(JSON.stringify({added,animations:Object.keys(animations)},null,2));

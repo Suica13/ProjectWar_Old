@@ -145,5 +145,42 @@
     "baseTurnSpeed": 1.5,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": true,
+  "transformedEquipment": {
+    "standard": [
+      {
+        "key": "EF_RTX_440_HandGun",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_RTX_440_Flamethrower",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "EF_RTX_440_Rocket",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_Cannon_NoStop",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 3
+      }
+    ]
+  },
+  "transformedWeaponSlots": {
+    "0": [
+      "EF_RTX_440_HandGun"
+    ],
+    "1": [
+      "EF_RTX_440_Flamethrower"
+    ]
+  }
 }

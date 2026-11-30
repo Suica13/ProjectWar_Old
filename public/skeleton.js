@@ -2,7 +2,7 @@ import {drawBladeGlow,beamMelee,meleeLayer} from './melee-blade.js';
 import {waterAt} from './water-map.js';
 import {elevationScale} from './elevation-presentation.js';
 import {isSubmerged} from './water-map.js';
-import {isMeleeSlot,meleeAction,primaryPoseActive} from './weapon-state.js';
+import {isMeleeSlot,meleeAction,primaryPoseActive,activeMeleeCombo} from './weapon-state.js';
 import { ENTRY_STYLES, LANDING_SETTLE } from "./entry-animation.js";
 import { unitData } from "./catalog.js";
 import { LOWER_BONES, locomotionKey, clipTime } from "./animation-state.js";
@@ -119,6 +119,7 @@ export function runtimePose(data, key, elapsed, loop = false) {
   );
 }
 export function actorLocalPose(data, a, time) {
+  if(a.counterStance&&!a.attack&&!a.stun&&a.hp>0)return actorLocalPose(data,{...a,counterStance:null,guarding:true},time);
   data = unitData(data, a);
   if(a.attack?.skill&&a.hp>0){
     const clip=data.animations[data.skills[0].clip],age=Math.max(0,time-a.clipStart);
@@ -210,10 +211,13 @@ export function actorLocalPose(data, a, time) {
       Math.max(0.001, age + a.reload);
   } else if (meleeAction(data,a)) {
     action =
-      data.weapons[a.attack?.slot??a.lastMeleeSlot??0].combos?.[a.attack.comboIndex]?.clip || "Common_Melee_A";
+      activeMeleeCombo(data,a)?.clip || "Common_Melee_A";
     actionElapsed =
       (elapsed * data.runtimeAnimations[action].duration) /
       (a.attack.duration || data.melee.duration);
+  } else if(a.counterStance&&data.weapons[a.slot]?.counter?.active){
+    action=data.weapons[a.slot].counter.stage.clip;
+    actionElapsed=Math.max(.01,(data.weapons[a.slot].counter.stage.sourceWindup||.2)*.65);
   } else if(a.scoped&&!a.guarding&&!a.stun){
     action="Common_Shoot_A2";actionElapsed=data.runtimeAnimations.Common_Shoot_A2.duration;
   } else if (a.attack?.slot === 1 && !a.attack.emitted) {
@@ -243,7 +247,7 @@ export function actorLocalPose(data, a, time) {
   if (action) {
     let upper = runtimePose(data, action, actionElapsed);
     if (meleeAction(data,a) && elapsed < 0.08) {
-      const previousCombo = data.weapons[a.attack?.slot??a.lastMeleeSlot??0].combos?.[a.lastMeleeCombo];
+      const previousCombo = (a.lastMeleeCounter?data.weapons[a.lastMeleeSlot??0].counter?.stage:data.weapons[a.attack?.slot??a.lastMeleeSlot??0].combos?.[a.lastMeleeCombo]);
       const from =
         previousCombo && time - a.lastMeleeEnd < 0.2
           ? runtimePose(
@@ -257,7 +261,7 @@ export function actorLocalPose(data, a, time) {
     for (const [bone, values] of Object.entries(upper))
       if (bone !== "$space" && !LOWER_BONES.includes(bone)) pose[bone] = values;
   } else if (!a.guarding && time - a.lastMeleeEnd < 0.14) {
-    const combo = data.weapons[a.attack?.slot??a.lastMeleeSlot??0].combos?.[a.lastMeleeCombo];
+    const combo = (a.lastMeleeCounter?data.weapons[a.lastMeleeSlot??0].counter?.stage:data.weapons[a.attack?.slot??a.lastMeleeSlot??0].combos?.[a.lastMeleeCombo]);
     if (combo) {
       const end = runtimePose(
         data,
@@ -318,7 +322,7 @@ export function originalPose(data, a, time) {
 
   const shotHold = data.weapons[a.slot]?.shotHold??2;
   if (!a.preview && meleeAction(data,a)) {
-    const combo = data.weapons[a.attack?.slot??a.lastMeleeSlot??0].combos[a.attack.comboIndex || 0];
+    const combo = activeMeleeCombo(data,a);
     key = a.attack.skill ? data.skills[0].clip : combo.clip;
     const age = Math.max(0, time - a.clipStart);
     elapsed = combo.sourceWindup
@@ -331,6 +335,8 @@ export function originalPose(data, a, time) {
       elapsed = Math.min(age, 0.24) * 1.25;
     }
     once = true;
+  } else if(a.counterStance&&!a.stun&&a.hp>0&&data.weapons[a.slot]?.counter?.enabled){
+    const stage=data.weapons[a.slot].counter.stage;key=stage.clip;elapsed=Math.max(.01,(stage.sourceWindup||.2)*.65);once=true;
   } else if(a.attack?.slot>0 && data.weapons[a.slot].throwRelease){
     key=data.weapons[a.slot].clip;elapsed=Math.max(0,time-a.clipStart);once=true;
   } else if((a.scoped || a.charging && a.chargeSlot===a.slot) && a.hp>0 && !a.stun && !a.guarding){
@@ -538,7 +544,7 @@ function displayedWeaponSlot(a,data,time){
 }
 export function weaponDisplayIndex(a,data,time){
  const slot=displayedWeaponSlot(a,data,time),w=data?.weapons[slot];
- if(meleeAction(data,a)&&!a.attack.skill&&slot===a.attack.slot)return w?.combos?.[Math.max(0,a.attack.comboIndex??a.comboIndex??0)]?.displayIndex??w?.displayIndex??1;
+ if(meleeAction(data,a)&&!a.attack.skill&&slot===a.attack.slot)return activeMeleeCombo(data,a)?.displayIndex??w?.displayIndex??1;
  return w?.readyDisplayIndex??w?.displayIndex??(isMeleeSlot(data,slot)?1:0);
 }
 function visibilityVariables(a,data,time){

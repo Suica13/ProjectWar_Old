@@ -183,7 +183,6 @@
       ]
     ],
     "costIncrement": 75,
-    "movementPenaltyPercent": 5,
     "damageProfile": {
       "direct": {
         "components": {
@@ -194,7 +193,9 @@
       }
     },
     "boostLungeSpeedPercent": 50,
-    "boostLungeHeat": 10
+    "boostLungeHeat": 10,
+    "boostSpeedPenalty": 15,
+    "turnSpeedPenalty": 5
   },
   "presentation": {
     "layers": [

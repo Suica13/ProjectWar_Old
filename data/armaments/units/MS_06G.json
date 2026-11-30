@@ -208,7 +208,7 @@
         "order": 1
       },
       {
-        "key": "ZN_120mmMG_Burst3_Common_Shoot_A",
+        "key": "ZN_4XMSL",
         "role": "primary",
         "order": 2
       },
@@ -313,7 +313,7 @@
       "order": 1
     },
     {
-      "key": "ZN_120mmMG_Burst3_Common_Shoot_A",
+      "key": "ZN_4XMSL",
       "role": "primary",
       "order": 2
     },
@@ -404,5 +404,7 @@
         }
       ]
     }
-  ]
+  ],
+  "shieldCandidates": [],
+  "defaultShield": null
 }

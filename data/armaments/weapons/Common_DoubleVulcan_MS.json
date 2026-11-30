@@ -299,7 +299,6 @@
       "cooldown": 0.125
     },
     "presentationFamily": "machine_gun",
-    "movementPenaltyPercent": 0,
     "damageProfile": {
       "direct": {
         "components": {
@@ -486,7 +485,9 @@
           "barrel": 0
         }
       ]
-    }
+    },
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0
   },
   "presentation": {
     "layers": [],

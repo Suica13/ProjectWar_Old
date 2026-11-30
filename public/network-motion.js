@@ -1,5 +1,6 @@
+import {advanceHeight} from './water-map.js';
 import { presentEntry } from "./entry-animation.js";
-import { pilotState, PILOT_EVENTS } from "./pilot-sync.js";
+import { pilotState, PILOT_EVENTS, disabledMotionState } from "./pilot-sync.js";
 import { muzzlePosition } from "./skeleton.js";
 import { World, wrap } from "./simulation.js";
 
@@ -77,7 +78,7 @@ export class LocalMotion {
   const a=state.actors.find(a=>a.id===id);if(!a)return;
   this.seq=Math.max(this.seq,a.pilotSeq||0);
   const old=this.world?.actors.get(id);
-  const reset=!old||a.deployedAt!==this.author?.deployedAt||a.unitId!==old.unitId||a.hp<=0||a.awaitingSortie||(a.entryActive&&a.entryAnimationStart!==old?.entryAnimationStart)||state.match.ended||state.match.phase&&state.match.phase!=='active';
+  const reset=!old||a.deployedAt!==this.author?.deployedAt||a.unitId!==old.unitId||a.awaitingSortie||(a.entryActive&&a.entryAnimationStart!==old?.entryAnimationStart)||state.match.ended||state.match.phase&&state.match.phase!=='active';
   if(!this.world){
    this.world=new World(this.data,false,this.data.battleMap);this.world.localPilotId=id;
    this.world.muzzle=(actor,slot)=>muzzlePosition(this.data,actor,slot,this.world.time,2.6);
@@ -94,15 +95,24 @@ export class LocalMotion {
    this.world.projectiles=[];this.shots=[];this.events=[];this.feedback=[];this.contacts=[];this.seenShots.clear();this.lastSend=now;
   }else{
    if(old.entryActive&&!a.entryActive)this.settleEntry(id,now,state.time);
-   const own=pilotState(old),input=old.input;
+   const disabled=a.hp<=0||!!a.stun,wasDisabled=old.hp<=0||!!old.stun;
+   const own=disabled?disabledMotionState(old):pilotState(old),input=old.input;
+   const oldClip=old.clip,oldClipStart=old.clipStart;
+   if(disabled)own.disabledMotion=wasDisabled?structuredClone(old.disabledMotion):{x:old.vx||0,y:old.vy||0};
    // Preserve local action edge state along with pilot-owned fields.
    for(const k of ['secondarySwitchPending','transformPending','firePressPending','flightPending','reloadPending','secondaryHeld','secondaryPending','skillPending','meleeBuffered','chargeReleasePending'])own[k]=old[k];
    if(a.entryActive){for(const k of ['entryActive','entryStartedAt','entryLandedAt','entryOffsetX','entryOffsetY'])own[k]=old[k];}
+   if((a.counterRevision||0)!==(this.author?.counterRevision||0)){
+     const offset=this.world.time-state.time,server=pilotState(a,offset);
+     for(const key of ['counterStance','attack','clip','clipStart','clipOnce','animationEnd','comboIndex','cooldown','weaponReady','angle'])own[key]=server[key];
+     own.firePressPending=false;own.meleeBuffered=false;
+   }
    const protection=old.spawnProtectedUntil===0?0:a.spawnProtectedUntil;
    Object.assign(old,structuredClone(a),own,{input,spawnProtectedUntil:protection});
    if(a.systemForcedEndAt!=null&&a.systemForcedEndAt+this.world.time-state.time>=(own.systemStartedAt||0)){old.systemId=null;old.systemCharge=0;}
    if(a.burnUntil)old.burnUntil=a.burnUntil+this.world.time-state.time;
-   if(a.stun){old.stunUntil=a.stunUntil+this.world.time-state.time;old.attack=null;old.charging=false;old.missileLockProgress=0;this.world.freezeMotion(old);this.shots=[];this.events=[];this.contacts=[];}
+   if(disabled){old.clip=a.clip;if(this.author?.clipStart===a.clipStart&&oldClip===a.clip)old.clipStart=oldClipStart;else old.clipStart=this.world.time;old.attack=null;old.charging=false;old.missileLockProgress=0;this.world.freezeMotion(old);this.shots=[];this.events=[];this.contacts=[];}
+   if(a.stun)old.stunUntil=a.stunUntil+this.world.time-state.time;
   }
   this.world.match=structuredClone(state.match);this.world.points=[];
   this.world.predictionTargets=new Map(state.actors.filter(b=>b.id!==id).map(b=>[b.id,b]));
@@ -126,7 +136,9 @@ export class LocalMotion {
  input(id,input,now){
   this.settleEntry(id,now);
   const dt=this.lastSend==null?0:Math.max(0,Math.min(.15,(now-this.lastSend)/1000));this.lastSend=now;
-  if(!this.world||now-this.received>1000||this.author.hp<=0||this.author.awaitingSortie||this.world.actors.get(id)?.entryActive||this.world.match.ended||this.world.match.phase&&this.world.match.phase!=="active")return ++this.seq;
+  if(!this.world||now-this.received>1000||this.author.awaitingSortie||this.world.actors.get(id)?.entryActive||this.world.match.ended||this.world.match.phase&&this.world.match.phase!=="active")return ++this.seq;
+  const actor=this.world.actors.get(id);
+  if(actor.hp<=0){this.world.time+=dt;this.world.moveDisabled(actor,dt);advanceHeight(this.world.map,actor,dt);return ++this.seq;}
   this.world.input(id,input);
   let left=dt;while(left>1e-6){const step=Math.min(1/60,left);this.world.step(step);left-=step;}
   this.world.events=[];
@@ -134,15 +146,20 @@ export class LocalMotion {
   return ++this.seq;
  }
  packet(id){
-  const a=this.world?.actors.get(id);if(!a||a.hp<=0||a.entryActive||a.stun||a.awaitingSortie)return undefined;
-  const result={seq:++this.seq,time:this.world.time,deployedAt:a.deployedAt,state:pilotState(a),shots:this.shots,events:this.events,contacts:this.contacts};
+  const a=this.world?.actors.get(id);if(!a||a.entryActive||a.awaitingSortie)return undefined;
+  if(a.hp<=0||a.stun){
+   this.shots=[];this.events=[];this.contacts=[];
+   return {seq:++this.seq,time:this.world.time,deployedAt:a.deployedAt,disabled:{kind:a.hp<=0?'dead':'stun',clipStart:this.author.clipStart,stunUntil:this.author.stunUntil},state:disabledMotionState(a)};
+  }
+  const result={seq:++this.seq,time:this.world.time,deployedAt:a.deployedAt,counterRevision:a.counterRevision||0,state:pilotState(a),shots:this.shots,events:this.events,contacts:this.contacts};
   this.shots=[];this.events=[];this.contacts=[];return result;
  }
  drainFeedback(){const events=this.feedback;this.feedback=[];return events;}
  render(author,now,presentationTime){
   const a=this.settleEntry(author.id,now,presentationTime)||this.world?.actors.get(author.id);
   if(a?.entryActive)return presentEntry(a,presentationTime??this.authorTime+Math.max(0,now-this.received)/1000);
-  if(!a||author.hp<=0||author.stun||author.awaitingSortie)return author;
+  if(!a||author.awaitingSortie)return author;
+  if(author.hp<=0||author.stun)return {...author,...disabledMotionState(a),clip:a.clip,clipStart:a.clipStart,renderTime:this.world.time};
   return {...author,...pilotState(a),entryActive:a.entryActive,entryStartedAt:a.entryStartedAt,entryLandedAt:a.entryLandedAt,entryOffsetX:a.entryOffsetX,entryOffsetY:a.entryOffsetY,spawnProtectedUntil:a.spawnProtectedUntil,renderTime:this.world.time};
  }
 }

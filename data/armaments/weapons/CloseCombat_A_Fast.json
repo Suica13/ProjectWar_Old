@@ -1,0 +1,1097 @@
+{
+  "id": "CloseCombat_A_Fast",
+  "name": "近身格斗_A_Fast Lv1",
+  "sourceUnit": "RFF_06",
+  "mountType": "handheld",
+  "compatibleUnits": [
+    "RFF_06"
+  ],
+  "weapon": {
+    "id": "CloseCombat_A_Fast",
+    "name": "近身格斗_A_Fast Lv1",
+    "type": "melee",
+    "min": 1,
+    "max": 1,
+    "en": 10,
+    "sourceName": "CloseCombat_A_Fast",
+    "slot": "primary",
+    "clip": "Common_Melee_A_Fast",
+    "damagePerShot": 10000,
+    "damageComponents": {
+      "melee": 5000,
+      "meleeShell": 5000
+    },
+    "hitsPerShot": 1,
+    "attack": {
+      "startAnimation": "Common_Melee_A_Fast",
+      "steps": [
+        {
+          "animation": "Common_Melee_A_Fast",
+          "delay": 0
+        },
+        {
+          "weaponDisplayIndex": 1,
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "delay": 0.51,
+          "swingEffects": [
+            "Cqb_Fire_1_White_R"
+          ]
+        }
+      ]
+    },
+    "partBreakModifier": 1,
+    "changeHeldWeapon": true,
+    "hitEffect": "Cqb_Hit_1",
+    "sound": {
+      "file": "../../sounds/Fist_1.ogg",
+      "volume": 0.5
+    },
+    "targetModifiers": {
+      "air": 0.75,
+      "water": 0.75,
+      "ground": 1,
+      "space": 1
+    },
+    "category": "melee",
+    "nativePayload": {
+      "CqbDamage": 2000,
+      "CqbShellDamage": 2000,
+      "DpDamage": 750,
+      "PartBreakModifier": 1,
+      "CockpitBreakModifier": 0.5,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiSizeLargeDamage": 1.25,
+      "AntiSizeSmallDamage": 0.75,
+      "AntiBuilding": 1,
+      "AntiAqua": 0.75,
+      "AntiAir": 0.75,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "HeightHitRange": 35,
+      "ProjectileSpeed": 0,
+      "ProjectileSpread": 0,
+      "ProjectileLife": 0.25,
+      "ProjectileAttackTimes": 1
+    },
+    "antiSize": {
+      "small": {
+        "damage": 0.75
+      },
+      "large": {
+        "damage": 1.25
+      }
+    },
+    "nativeTiming": {
+      "source": "Units/BattleUnits/Weapon/Cqb/Common_Cqb_A.gw",
+      "barrel": "Common_Cqb_A",
+      "entry": "hiddenAction_Common_Cqb_A_Fire",
+      "cooldown": 3,
+      "duration": 2,
+      "firstShot": 0.6,
+      "lastShot": 0.6,
+      "firingEvents": 1,
+      "projectiles": 1,
+      "declaredEnergy": 0,
+      "energyMode": "perVolley",
+      "energyPerEmission": 0,
+      "energy": 0,
+      "actions": [
+        "hiddenAction_Common_Cqb_A_Fire",
+        "hiddenAction_SetAttackingOn",
+        "hiddenAction_SendEnemyTryAttack_Cqb",
+        "hiddenAction_Common_Cqb_A_SetWeaponIndex",
+        "hiddenAction_Common_Cqb_A_Step_1",
+        "hiddenAction_Common_Cqb_A_Fire_Step_1",
+        "hiddenAction_Common_Cqb_A_Fire_Step_2",
+        "hiddenAction_Common_Cqb_A_Fire_Step_Final",
+        "hiddenAction_SetAttackingOff"
+      ]
+    },
+    "displayIndex": 1,
+    "level": 1,
+    "levelSource": "Units/BattleUnits/Weapon/Cqb/Common_Cqb_A.gw",
+    "source": {
+      "file": "Units/BattleUnits/Weapon/Cqb/Common_Cqb_A.gw",
+      "barrels": [
+        {
+          "id": "Common_Cqb_A",
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    "localization": {
+      "zh": {
+        "name": "近身格斗_A_Fast Lv1"
+      }
+    },
+    "requiredParts": [
+      "rightArm"
+    ],
+    "muzzle": {
+      "bone": "Body",
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "legacyBalance": {
+      "damageComponents": {
+        "melee": 2500,
+        "meleeBeam": 2500
+      },
+      "damagePerShot": 5000,
+      "en": 0
+    },
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "interval": 1,
+      "windup": 0,
+      "range": 140,
+      "speed": 0,
+      "switchTime": 0.35
+    },
+    "energyMode": "none",
+    "energyCost": 0,
+    "reloadEnergy": 0,
+    "infiniteAmmo": true,
+    "icon": "ui/weapon-icons/Cqb_1.png",
+    "balanceStatus": "placeholder",
+    "template": "melee_native_A_Fast",
+    "costIncrement": 0,
+    "meleeEffects": [
+      [
+        "Cqb_Fire_1_White_R"
+      ]
+    ],
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "melee": 5000,
+          "meleeShell": 5000
+        },
+        "dp": 750
+      }
+    },
+    "boostLungeSpeedPercent": 50,
+    "boostLungeHeat": 10,
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0
+  },
+  "presentation": {
+    "layers": [],
+    "textures": {},
+    "animations": {
+      "Common_Melee_A_Fast": {
+        "duration": 1.7,
+        "curves": {
+          "Head": {
+            "x": [
+              [
+                0.2125,
+                0
+              ],
+              [
+                0.425,
+                0
+              ],
+              [
+                0.6375,
+                0
+              ],
+              [
+                0.85,
+                0
+              ],
+              [
+                1.7,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0.2125,
+                0
+              ],
+              [
+                0.425,
+                0
+              ],
+              [
+                0.6375,
+                0
+              ],
+              [
+                0.85,
+                0
+              ],
+              [
+                1.7,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0.2125,
+                0
+              ],
+              [
+                0.425,
+                0
+              ],
+              [
+                0.6375,
+                0
+              ],
+              [
+                0.85,
+                0
+              ],
+              [
+                1.7,
+                0
+              ]
+            ]
+          },
+          "Eye": {
+            "x": [
+              [
+                0.2125,
+                0
+              ],
+              [
+                0.425,
+                0
+              ],
+              [
+                0.6375,
+                0
+              ],
+              [
+                0.85,
+                0
+              ],
+              [
+                1.7,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0.2125,
+                0
+              ],
+              [
+                0.425,
+                0
+              ],
+              [
+                0.6375,
+                0
+              ],
+              [
+                0.85,
+                0
+              ],
+              [
+                1.7,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0.2125,
+                0
+              ],
+              [
+                0.425,
+                0
+              ],
+              [
+                0.6375,
+                0
+              ],
+              [
+                0.85,
+                0
+              ],
+              [
+                1.7,
+                0
+              ]
+            ]
+          },
+          "Body": {
+            "x": [
+              [
+                0.2125,
+                0
+              ],
+              [
+                0.425,
+                0
+              ],
+              [
+                0.6375,
+                0
+              ],
+              [
+                0.85,
+                0
+              ],
+              [
+                1.275,
+                0
+              ],
+              [
+                1.7,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0.2125,
+                -0.5
+              ],
+              [
+                0.425,
+                -0.5
+              ],
+              [
+                0.6375,
+                -0.15
+              ],
+              [
+                0.85,
+                0
+              ],
+              [
+                1.275,
+                0
+              ],
+              [
+                1.7,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0.2125,
+                30
+              ],
+              [
+                0.425,
+                30
+              ],
+              [
+                0.6375,
+                -80
+              ],
+              [
+                0.85,
+                -90
+              ],
+              [
+                1.275,
+                -90
+              ],
+              [
+                1.7,
+                0
+              ]
+            ]
+          },
+          "LeftArm": {
+            "x": [
+              [
+                0.2125,
+                2
+              ],
+              [
+                0.425,
+                2
+              ],
+              [
+                0.6375,
+                6
+              ],
+              [
+                0.85,
+                8
+              ],
+              [
+                1.275,
+                8
+              ],
+              [
+                1.7,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0.2125,
+                5
+              ],
+              [
+                0.425,
+                5
+              ],
+              [
+                0.6375,
+                -7
+              ],
+              [
+                0.85,
+                -9
+              ],
+              [
+                1.275,
+                -9
+              ],
+              [
+                1.7,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0.2125,
+                25
+              ],
+              [
+                0.425,
+                25
+              ],
+              [
+                0.6375,
+                -40
+              ],
+              [
+                0.85,
+                -70
+              ],
+              [
+                1.275,
+                -70
+              ],
+              [
+                1.7,
+                0
+              ]
+            ]
+          },
+          "LeftShoulder": {
+            "x": [
+              [
+                0.2125,
+                2
+              ],
+              [
+                0.425,
+                2
+              ],
+              [
+                0.6375,
+                6
+              ],
+              [
+                0.85,
+                8
+              ],
+              [
+                1.275,
+                8
+              ],
+              [
+                1.7,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0.2125,
+                5
+              ],
+              [
+                0.425,
+                5
+              ],
+              [
+                0.6375,
+                -7
+              ],
+              [
+                0.85,
+                -9
+              ],
+              [
+                1.275,
+                -9
+              ],
+              [
+                1.7,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0.2125,
+                25
+              ],
+              [
+                0.425,
+                25
+              ],
+              [
+                0.6375,
+                -40
+              ],
+              [
+                0.85,
+                -70
+              ],
+              [
+                1.275,
+                -70
+              ],
+              [
+                1.7,
+                0
+              ]
+            ]
+          },
+          "RightArm": {
+            "x": [
+              [
+                0.2125,
+                -2
+              ],
+              [
+                0.425,
+                -2
+              ],
+              [
+                0.6375,
+                -8
+              ],
+              [
+                0.85,
+                -10
+              ],
+              [
+                1.275,
+                -10
+              ],
+              [
+                1.7,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0.2125,
+                -4
+              ],
+              [
+                0.425,
+                -5
+              ],
+              [
+                0.6375,
+                7
+              ],
+              [
+                0.85,
+                9
+              ],
+              [
+                1.275,
+                9
+              ],
+              [
+                1.7,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0.2125,
+                60
+              ],
+              [
+                0.425,
+                60
+              ],
+              [
+                0.6375,
+                -80
+              ],
+              [
+                0.85,
+                -90
+              ],
+              [
+                1.275,
+                -90
+              ],
+              [
+                1.7,
+                0
+              ]
+            ]
+          },
+          "RightShoulder": {
+            "x": [
+              [
+                0.2125,
+                -2
+              ],
+              [
+                0.425,
+                -2
+              ],
+              [
+                0.6375,
+                -8
+              ],
+              [
+                0.85,
+                -10
+              ],
+              [
+                1.275,
+                -10
+              ],
+              [
+                1.7,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0.2125,
+                -3.5
+              ],
+              [
+                0.425,
+                -4
+              ],
+              [
+                0.6375,
+                7
+              ],
+              [
+                0.85,
+                9
+              ],
+              [
+                1.275,
+                9
+              ],
+              [
+                1.7,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0.2125,
+                60
+              ],
+              [
+                0.425,
+                60
+              ],
+              [
+                0.6375,
+                -80
+              ],
+              [
+                0.85,
+                -90
+              ],
+              [
+                1.275,
+                -90
+              ],
+              [
+                1.7,
+                0
+              ]
+            ]
+          },
+          "LeftWeapon": {
+            "x": [
+              [
+                0.2125,
+                2
+              ],
+              [
+                0.425,
+                2
+              ],
+              [
+                0.6375,
+                2
+              ],
+              [
+                0.85,
+                1
+              ],
+              [
+                1.275,
+                1
+              ],
+              [
+                1.7,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0.2125,
+                5
+              ],
+              [
+                0.425,
+                5
+              ],
+              [
+                0.6375,
+                -3
+              ],
+              [
+                0.85,
+                -1
+              ],
+              [
+                1.275,
+                -1
+              ],
+              [
+                1.7,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0.2125,
+                25
+              ],
+              [
+                0.425,
+                25
+              ],
+              [
+                0.6375,
+                -40
+              ],
+              [
+                0.85,
+                -70
+              ],
+              [
+                1.275,
+                -70
+              ],
+              [
+                1.7,
+                0
+              ]
+            ]
+          },
+          "RightWeapon": {
+            "x": [
+              [
+                0.2125,
+                5
+              ],
+              [
+                0.425,
+                5
+              ],
+              [
+                0.6375,
+                -2
+              ],
+              [
+                0.85,
+                1
+              ],
+              [
+                1.275,
+                1
+              ],
+              [
+                1.7,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0.2125,
+                8
+              ],
+              [
+                0.425,
+                8
+              ],
+              [
+                0.6375,
+                1
+              ],
+              [
+                0.85,
+                6
+              ],
+              [
+                1.275,
+                6
+              ],
+              [
+                1.7,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0.2125,
+                90
+              ],
+              [
+                0.425,
+                90
+              ],
+              [
+                0.6375,
+                -100
+              ],
+              [
+                0.85,
+                -120
+              ],
+              [
+                1.275,
+                -120
+              ],
+              [
+                1.7,
+                0
+              ]
+            ]
+          },
+          "LeftFoot": {
+            "y": [
+              [
+                0.2125,
+                -2
+              ],
+              [
+                0.425,
+                -2
+              ],
+              [
+                0.6375,
+                5
+              ],
+              [
+                1.275,
+                5
+              ],
+              [
+                1.7,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0.2125,
+                -6
+              ],
+              [
+                0.425,
+                -6
+              ],
+              [
+                0.6375,
+                -6
+              ],
+              [
+                1.275,
+                -6
+              ],
+              [
+                1.7,
+                0
+              ]
+            ]
+          },
+          "LeftLeg": {
+            "y": [
+              [
+                0.2125,
+                -2
+              ],
+              [
+                0.425,
+                -2
+              ],
+              [
+                0.6375,
+                5
+              ],
+              [
+                1.275,
+                5
+              ],
+              [
+                1.7,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0.2125,
+                -6
+              ],
+              [
+                0.425,
+                -6
+              ],
+              [
+                0.6375,
+                -6
+              ],
+              [
+                1.275,
+                -6
+              ],
+              [
+                1.7,
+                0
+              ]
+            ]
+          },
+          "RightFoot": {
+            "y": [
+              [
+                0.2125,
+                2
+              ],
+              [
+                0.425,
+                2
+              ],
+              [
+                0.6375,
+                -2
+              ],
+              [
+                1.275,
+                -2
+              ],
+              [
+                1.7,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0.2125,
+                4
+              ],
+              [
+                0.425,
+                4
+              ],
+              [
+                0.6375,
+                4
+              ],
+              [
+                1.275,
+                4
+              ],
+              [
+                1.7,
+                0
+              ]
+            ]
+          },
+          "RightLeg": {
+            "y": [
+              [
+                0.2125,
+                2
+              ],
+              [
+                0.425,
+                2
+              ],
+              [
+                0.6375,
+                -2
+              ],
+              [
+                1.275,
+                -2
+              ],
+              [
+                1.7,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0.2125,
+                4
+              ],
+              [
+                0.425,
+                4
+              ],
+              [
+                0.6375,
+                4
+              ],
+              [
+                1.275,
+                4
+              ],
+              [
+                1.7,
+                0
+              ]
+            ]
+          }
+        },
+        "source": "Template/Unit/Animation/Cqb/Common_Melee_A_Fast.gw"
+      }
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "Units/BattleUnits/Weapon/Cqb/Common_Cqb_A.gw",
+    "damageComponents": {
+      "melee": 2000,
+      "meleeShell": 2000
+    }
+  },
+  "sharedMelee": true,
+  "meleeVariant": {
+    "combo": "A_Fast",
+    "level": 1,
+    "color": null
+  },
+  "nativeMeleeSource": {
+    "animations": [
+      "Template/Unit/Animation/Cqb/Common_Melee_A_Fast.gw"
+    ],
+    "adaptation": "ProjectWar shared timing and balance"
+  }
+}

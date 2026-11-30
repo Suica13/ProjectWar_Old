@@ -146,5 +146,33 @@
   "shieldId": "EF_LaterStandardTypeShield_Blue_B",
   "shieldBindings": {
     "EF_LaterStandardTypeShield_Blue_B.png": "EF_LaterStandardTypeShield_Blue_B"
-  }
+  },
+  "kitEquipment": {
+    "kit_0": [
+      {
+        "key": "EF_BeamSaber_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_RGM_79DO_BR",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "EF_90mmMG_Lv2",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
+  },
+  "defaultShield": "EF_LaterStandardTypeShield_Blue_B",
+  "shieldCandidates": [
+    "EF_LaterStandardTypeShield_Blue_B"
+  ]
 }

@@ -1,3 +1,4 @@
+import {activeMeleeCombo} from './weapon-state.js';
 import {presentationPose} from './presentation-pose.js';
 import {unitData} from './catalog.js';
 import {transform,visible} from './skeleton.js';
@@ -15,7 +16,7 @@ export class MeleeTrails{
   const data=unitData(root,a),attack=a.attack,w=data.weapons[attack?.slot],wet=isSubmerged(root.battleMap,a),cross=wet!==isSubmerged(root.battleMap,viewer);
   let record=this.actors.get(a.id);const identity=[a.unitId,a.kit,a.slot,a.systemId,a.transformed].join(':');
   if(record&&(record.identity!==identity||time<record.time||time-record.time>.3)){this.actors.delete(a.id);record=null;}
-  const combo=w?.combos?.[attack?.comboIndex||0],elapsed=time-(attack?.start??a.clipStart);
+  const combo=attack?activeMeleeCombo(data,a):null,elapsed=time-(attack?.start??a.clipStart);
   const active=!a.stun&&!attack?.skill&&!w?.actionWeapon&&combo&&!w.projectile?.tether&&elapsed>=Math.max(0,(attack.hitStart??combo.hitStart??0)-.05)&&elapsed<=(attack.hitEnd??combo.hitEnd??combo.animationDuration)+.06;
   if(!record&&!active)return;
   if(!record){record={identity,time,tracks:new Map()};this.actors.set(a.id,record);if(this.actors.size>64)this.actors.delete(this.actors.keys().next().value);}

@@ -1,10 +1,10 @@
 {
   "id": "EF_90mmMG_L_Burst3",
-  "name": "90mm机枪_[A_L / A_FA动画] Lv1 [三连发]",
+  "name": "90mm机枪前期型_[A_L / A_FA动画] Lv1 [三连发]",
   "sourceUnit": "RGM_79",
   "weapon": {
     "id": "EF_90mmMG_L_Burst3",
-    "name": "90mm机枪（三连发）",
+    "name": "90mm机枪前期型 Lv1（三连发）",
     "clip": "Common_Shoot_A_L",
     "slot": "primary",
     "sourceName": "EF_90mmMG_L",
@@ -153,7 +153,7 @@
     "levelSource": "Units/BattleUnits/Weapon/Shell/EF_90mmMG_L.gw",
     "localization": {
       "zh": {
-        "name": "90mm机枪（三连发）"
+        "name": "90mm机枪前期型 Lv1（三连发）"
       }
     },
     "source": {
@@ -253,7 +253,7 @@
       }
     },
     "tuning": {
-      "magazine": 25,
+      "magazine": 30,
       "reload": 2.5,
       "interval": 0.25,
       "windup": 0,
@@ -278,7 +278,7 @@
       "speed": 1800,
       "lifetime": 1.0416666666666667,
       "spread": 1,
-      "magazine": 25,
+      "magazine": 30,
       "reload": 2.5,
       "reloadEN": 60,
       "switchTime": 0.5,
@@ -329,7 +329,6 @@
       ]
     },
     "burstRecovery": 0.25,
-    "movementPenaltyPercent": 0,
     "damageProfile": {
       "direct": {
         "dp": 90,
@@ -337,7 +336,9 @@
           "shell": 1350
         }
       }
-    }
+    },
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0
   },
   "presentation": {
     "layers": [

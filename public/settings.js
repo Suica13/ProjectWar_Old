@@ -24,6 +24,7 @@ export function volume(category) {
   return settings.master * (settings[category] ?? settings.sfx);
 }
 export function saveSettings() {
+  if(typeof window!=="undefined")window.dispatchEvent(new Event("projectwar-settings-changed"));
   try {
     localStorage.setItem("projectwar.settings", JSON.stringify(settings));
   } catch {}

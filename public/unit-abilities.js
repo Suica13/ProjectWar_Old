@@ -1,3 +1,4 @@
+import {saveFormEquipment,restoreFormEquipment} from './transform-equipment.js';
 import {applyStun} from './status-effects.js';
 import {unitData,mainSlots,secondarySlots} from './catalog.js';
 ﻿// Real-time abilities are pilot-controlled; HP recovery/drain remain authoritative.
@@ -27,7 +28,7 @@ export function updateAbilities(world,a,data,dt,input=true){
  const i=a.input;
  if(a.transformPending){
   a.transformPending=false;const transform=transformAbility(unit);
-  if(transform&&time>=(a.transformReady||0)&&!a.artillery&&!a.attack&&!a.reload){a.transformed=!a.transformed;const next=unitData(world.data,a);a.primarySlot=next.kitSlots[a.kit]??0;if(!mainSlots(next,a.kit).includes(a.slot))a.slot=a.input.slot=a.primarySlot;a.secondarySlot=secondarySlots(next,a.kit)[0]??2;if(a.transformed&&transform.deploymentMode)world.moveDisabled(a);a.transformReady=time+(transform.cooldown||.5);a.secondaryClipUntil=0;a.charging=false;a.chargeElapsed=0;a.chargeReleasePending=false;a.missileLockProgress=0;a.missileLockTarget=null;a.clip='Common_Idle';a.clipStart=time;a.primaryRemaining=a.secondaryRemaining=0;world.event('transformToggle',{actor:a.id,unitId:a.unitId,x:a.x,y:a.y,active:a.transformed});}
+  if(transform&&time>=(a.transformReady||0)&&!a.artillery&&!a.attack&&!a.reload){saveFormEquipment(a,data);a.transformed=!a.transformed;const next=unitData(world.data,a);restoreFormEquipment(a,next);if(a.transformed&&transform.deploymentMode)world.moveDisabled(a);a.transformReady=time+(transform.cooldown||.5);a.secondaryClipUntil=0;a.charging=false;a.chargeElapsed=0;a.chargeReleasePending=false;a.missileLockProgress=0;a.missileLockTarget=null;a.clip='Common_Idle';a.clipStart=time;a.primaryRemaining=a.secondaryRemaining=0;world.event('transformToggle',{actor:a.id,unitId:a.unitId,x:a.x,y:a.y,active:a.transformed});}
  }
  const holding=i.system||i.boostSystem;
  if(!holding){a.systemCharge=0;a.systemHeld=false;}

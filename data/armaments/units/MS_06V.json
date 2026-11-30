@@ -144,5 +144,34 @@
     "baseTurnSpeed": 0.65,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": true,
+  "transformedEquipment": {
+    "standard": [
+      {
+        "key": "ZN_MS_06V_MG",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MS_06V_Cannon",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleVulcan_MTank",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 3
+      }
+    ]
+  },
+  "transformedWeaponSlots": {
+    "0": [
+      "ZN_MS_06V_MG"
+    ]
+  }
 }

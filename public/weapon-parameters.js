@@ -156,7 +156,9 @@ export function interceptionClass(w){
 }
 export function canIntercept(missile,weapon){return (missile.projectile?.interceptedBy??['melee','vulcan']).includes(interceptionClass(weapon));}
 export function renderCarryPenalty(entry,parent,onchange=()=>{}){
- const label=document.createElement('label');label.textContent='携带减速（%）';const input=document.createElement('input');input.type='number';input.min='0';input.max='100';input.step='any';input.value=entry.weapon.movementPenaltyPercent??0;input.dataset.path='weapon.movementPenaltyPercent';input.title='携带即生效；所有已装备武器相加，1 表示最终移动速度降低 1%';input.oninput=()=>{if(input.checkValidity()&&Number.isFinite(input.valueAsNumber)){entry.weapon.movementPenaltyPercent=input.valueAsNumber;onchange();}};label.append(input);parent.append(label);
+ for(const [key,text,factor]of [['boostSpeedPenalty','推进速度减少',3],['turnSpeedPenalty','普通 / 推进转向速度减少（°/秒）',1]]){
+ const label=document.createElement('label');label.textContent=text;const input=document.createElement('input');input.type='number';input.min='0';input.step='any';input.value=entry.weapon[key]??(entry.weapon.movementPenaltyPercent||0)*factor;input.dataset.path='weapon.'+key;input.title='携带即生效；已装备武器与盾牌的固定减速相加';input.oninput=()=>{if(input.checkValidity()&&Number.isFinite(input.valueAsNumber)){entry.weapon[key]=input.valueAsNumber;onchange();}};label.append(input);parent.append(label);
+ }
 }
 export function renderMeleeLunge(entry,parent,onchange=()=>{}){
  const w=entry.weapon;if(w.type!=='melee'||w.actionWeapon||w.id?.startsWith('Common_Push')||w.projectile?.tether)return;
@@ -165,7 +167,16 @@ export function renderMeleeLunge(entry,parent,onchange=()=>{}){
   input.oninput=()=>{if(input.checkValidity()&&Number.isFinite(input.valueAsNumber)){w[key]=input.valueAsNumber;onchange();}};label.append(input);parent.append(label);
  }
 }
+export const COUNTER_BRANCHES={single:'单手',dual:'双持',unarmedTackle:'徒手（冲撞）'};
+function renderMeleeBranches(entry,parent,onchange){
+ const w=entry.weapon;if(w.type!=='melee'||w.actionWeapon)return;
+ const field=(obj,key,text,min=0,max=10000)=>{const label=document.createElement('label'),input=document.createElement('input');label.textContent=text;input.type='number';input.min=min;input.max=max;input.step='any';input.value=obj[key];input.dataset.path='weapon.'+(obj===w.counter?'counter.':'meleeMotion.')+key;input.oninput=()=>{if(input.checkValidity()&&Number.isFinite(input.valueAsNumber)){obj[key]=input.valueAsNumber;onchange();}};label.append(input);parent.append(label);};
+ if(w.counter){const label=document.createElement('label'),select=document.createElement('select');label.textContent='格斗反击分支';select.dataset.path='weapon.counter.branch';select.add(new Option('不启用反击','none'));for(const [id,text]of Object.entries(COUNTER_BRANCHES))select.add(new Option(text,id));select.value=w.counter.enabled?w.counter.branch:'none';select.onchange=()=>{w.counter.enabled=select.value!=='none';if(w.counter.enabled)w.counter.branch=select.value;onchange();};label.append(select);parent.append(label);field(w.counter,'damageMultiplier','反击伤害倍率',0,10);field(w.counter,'stunSeconds','反击硬直（秒）',0,10);}
+ if(w.meleeMotion){field(w.meleeMotion,'lungeDistance','突进位移距离',0,1000);field(w.meleeMotion,'lungeDuration','突进持续时间（秒）',.01,3);field(w.meleeMotion,'halfAngleDegrees','攻击半角（度）',1,180);}
+}
 export function renderWeaponParameters(entry,parent,onchange=()=>{}){
+ const concurrency=document.createElement('label'),toggle=document.createElement('input');toggle.type='checkbox';toggle.checked=!!entry.weapon.blockWhilePrimaryFiring;toggle.dataset.path='weapon.blockWhilePrimaryFiring';toggle.onchange=()=>{entry.weapon.blockWhilePrimaryFiring=toggle.checked;onchange();};concurrency.append(toggle,document.createTextNode('作为副武器：主武器开火期间禁止发射'));parent.append(concurrency);
+ renderMeleeBranches(entry,parent,onchange);
  renderMeleeLunge(entry,parent,onchange);
  renderCarryPenalty(entry,parent,onchange);
  renderDamageControls(entry,parent,onchange);

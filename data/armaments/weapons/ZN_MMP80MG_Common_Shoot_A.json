@@ -1,11 +1,11 @@
 {
   "id": "ZN_MMP80MG_Common_Shoot_A",
-  "name": "MMP-80机枪_[A动画] Lv1",
+  "name": "MMP-80机枪前期型_[A动画] Lv1",
   "sourceUnit": "MS_08TX",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_MMP80MG",
-    "name": "MMP-80机枪",
+    "name": "MMP-80机枪前期型 Lv1",
     "sourceName": "ZN_MMP80MG",
     "slot": "primary",
     "clip": "Common_Shoot_A",
@@ -175,13 +175,13 @@
     },
     "localization": {
       "zh": {
-        "name": "头部火神炮"
+        "name": "MMP-80机枪前期型 Lv1"
       },
       "ja": {
-        "name": "頭部バルカン"
+        "name": "頭部バルカン (前期型)"
       },
       "en": {
-        "name": "Head Vulcans"
+        "name": "Head Vulcans (Early Type)"
       }
     },
     "requiredParts": [
@@ -272,7 +272,7 @@
       }
     },
     "tuning": {
-      "magazine": 25,
+      "magazine": 30,
       "reload": 2.5,
       "interval": 0.1,
       "windup": 0,
@@ -299,7 +299,7 @@
       "speed": 2000,
       "lifetime": 1,
       "spread": 3,
-      "magazine": 25,
+      "magazine": 30,
       "reload": 2.5,
       "switchTime": 0.5,
       "reloadEN": 60,
@@ -338,7 +338,6 @@
       "interval": 0,
       "cooldown": 0.1
     },
-    "movementPenaltyPercent": 5,
     "damageProfile": {
       "direct": {
         "components": {
@@ -350,7 +349,9 @@
     "editorOverrides": {
       "switchAnimation": true,
       "tuning.switchTime": 0.5
-    }
+    },
+    "boostSpeedPenalty": 15,
+    "turnSpeedPenalty": 5
   },
   "presentation": {
     "layers": [

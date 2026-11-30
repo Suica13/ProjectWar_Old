@@ -212,5 +212,34 @@
         "order": 3
       }
     ]
-  }
+  },
+  "secondaryWeaponSlots": {
+    "0": [
+      "Common_DoubleCannon",
+      "EF_RX_77_2_MS"
+    ]
+  },
+  "equipmentVisualGroups": [
+    {
+      "variants": [
+        {
+          "weapons": [
+            "Common_DoubleCannon",
+            "Common_MortarDouble_Lv2"
+          ],
+          "layers": [
+            "RX_77_2_Cannon"
+          ]
+        },
+        {
+          "weapons": [
+            "EF_RX_77_2_MS"
+          ],
+          "layers": [
+            "RX_77_2_SML"
+          ]
+        }
+      ]
+    }
+  ]
 }

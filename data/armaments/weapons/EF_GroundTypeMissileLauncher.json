@@ -264,7 +264,6 @@
     "accuracyDefaultsVersion": 1,
     "costIncrement": 50,
     "nativeMissileCycle": true,
-    "movementPenaltyPercent": 10,
     "damageProfile": {
       "direct": {
         "components": {
@@ -327,7 +326,9 @@
     "shotHold": 2,
     "explicitLifetime": true,
     "pellets": 1,
-    "fireMode": "semi"
+    "fireMode": "semi",
+    "boostSpeedPenalty": 30,
+    "turnSpeedPenalty": 10
   },
   "presentation": {
     "layers": [

@@ -1,11 +1,11 @@
 {
   "id": "ZN_MMP80MG_Burst3_Common_Shoot_A",
-  "name": "MMP-80机枪_[A动画] Lv1 [三连发]",
+  "name": "MMP-80机枪前期型_[A动画] Lv1 [三连发]",
   "sourceUnit": "MS_08TX",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_MMP80MG@MS_08TX_Burst3",
-    "name": "MMP-80机枪（三连发）",
+    "name": "MMP-80机枪前期型 Lv1（三连发）",
     "sourceName": "ZN_MMP80MG",
     "slot": "primary",
     "clip": "Common_Shoot_A",
@@ -175,7 +175,7 @@
     },
     "localization": {
       "zh": {
-        "name": "MMP-80机枪（三连发）"
+        "name": "MMP-80机枪前期型 Lv1（三连发）"
       }
     },
     "requiredParts": [
@@ -266,7 +266,7 @@
       }
     },
     "tuning": {
-      "magazine": 25,
+      "magazine": 30,
       "reload": 2.5,
       "interval": 0.25,
       "windup": 0,
@@ -293,7 +293,7 @@
       "speed": 2000,
       "lifetime": 1,
       "spread": 1,
-      "magazine": 25,
+      "magazine": 30,
       "reload": 2.5,
       "switchTime": 0.5,
       "reloadEN": 60,
@@ -365,7 +365,6 @@
       ]
     },
     "burstRecovery": 0.25,
-    "movementPenaltyPercent": 5,
     "damageProfile": {
       "direct": {
         "components": {
@@ -377,7 +376,9 @@
     "editorOverrides": {
       "switchAnimation": true,
       "tuning.switchTime": 0.5
-    }
+    },
+    "boostSpeedPenalty": 15,
+    "turnSpeedPenalty": 5
   },
   "presentation": {
     "layers": [

@@ -4,7 +4,7 @@ export function shieldBoxes(data,actor,time){
  if(!(actor.shield>0))return [];
  const layers=data.unit.layers.filter(l=>l.visibleWhen?.shieldVisible&&visible(l,actor,data,time));
  if(!layers.length)return [];
- const pose=actorLocalPose(data,actor,time);
+ const pose=actor.staticPose?{}:actorLocalPose(data,actor,time);
  return layers.map(l=>{const t=transform(data.unit,l,actor.angle,pose),size=l.shieldHitbox||{};return {x:actor.x+t.x*2.6,y:actor.y+t.y*2.6,angle:t.rotation,halfWidth:(size.width??14)*Math.abs(t.scaleX)/2,halfHeight:(size.length??62)*Math.abs(t.scaleY)/2};});
 }
 export function segmentBox(x,y,ex,ey,b){

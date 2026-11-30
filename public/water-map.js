@@ -10,6 +10,7 @@ export const WATER_TEST_MAP={
 };
 export function waterAt(map,actor){
  if(!actor)return false;
+ if(map?.waterTileMask){const x=Math.floor(actor.x/map.tileWidth),y=Math.floor(actor.y/map.tileHeight);return x>=0&&y>=0&&x<map.columns&&y<map.rows&&map.waterTileMask[y*map.columns+x]==='1';}
  const contains=r=>actor.x>=r.x&&actor.x<r.x+r.width&&actor.y>=r.y&&actor.y<r.y+r.height;
  return (!!map?.waterRegions?.some(contains)||(map?.river&&riverDistance(map,actor.x,actor.y)<=map.river.width/2))&&!map?.dryRegions?.some(contains);
 }

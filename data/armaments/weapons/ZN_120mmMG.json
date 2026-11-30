@@ -319,7 +319,6 @@
       "interval": 0,
       "cooldown": 0.125
     },
-    "movementPenaltyPercent": 5,
     "damageProfile": {
       "direct": {
         "components": {
@@ -327,7 +326,9 @@
         },
         "dp": 85
       }
-    }
+    },
+    "boostSpeedPenalty": 15,
+    "turnSpeedPenalty": 5
   },
   "presentation": {
     "layers": [

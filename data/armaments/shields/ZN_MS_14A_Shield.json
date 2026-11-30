@@ -25,5 +25,8 @@
   "hitbox": {
     "width": 62,
     "length": 14
-  }
+  },
+  "boostSpeedPenalty": 25,
+  "turnSpeedPenalty": 5,
+  "costIncrement": 25
 }

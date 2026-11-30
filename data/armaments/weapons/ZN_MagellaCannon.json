@@ -200,7 +200,6 @@
     "balanceTemplate": "EF_180mmCannon",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 75,
-    "movementPenaltyPercent": 10,
     "parameters": {
       "kind": "hand_cannon",
       "interval": 1.5,
@@ -259,7 +258,9 @@
       "tuning.lifetime": 3.375,
       "explicitLifetime": true,
       "explosionDp": 468.75
-    }
+    },
+    "boostSpeedPenalty": 30,
+    "turnSpeedPenalty": 10
   },
   "presentation": {
     "layers": [

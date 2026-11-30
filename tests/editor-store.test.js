@@ -1,3 +1,4 @@
+import {createEquipmentVariant} from '../public/equipment-variants.js';
 import {equipmentFor} from '../public/editor-model.js';
 ﻿import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import os from 'node:os';
 import {editorStore,handleEditorRequest} from '../tools/editor-store.mjs';import http from 'node:http';import {once} from 'node:events';
@@ -20,5 +21,18 @@ test('local editor overwrites source and runtime, rejects stale edits and unauth
  assert.equal((await post(body)).status,409);
  unit.attributes.stats.hp=44000;body.revision=result.revision;assert.equal((await post(body)).status,200);
  assert.equal(store.data().armory.units.RGM_79.attributes.stats.hp,44000);
+
+ for(const section of ['weapons','shields']){
+  let current=store.data();const source=section==='weapons'?'EF_100mmMG':unit.shieldId,id='Test_'+section+'_Variant';
+  const value=createEquipmentVariant(current.armory,section,source,id,'测试变体');
+  let result=store.save({token:current.saveToken,revision:current.revision,patch:{[section]:{[id]:value}}});
+  assert.equal(store.data().armory[section][id].variantOf,source);assert.ok(fs.existsSync(path.join(root,'data/armaments',section,id+'.json')));
+  current=store.data();const ref=structuredClone(current.armory.units.RGM_79);if(section==='shields'){ref.shieldCandidates??=[ref.shieldId];ref.shieldCandidates.push(id);}else{ref.mainWeaponSlots??={};ref.mainWeaponSlots['1']=[id];}
+  store.save({token:current.saveToken,revision:current.revision,patch:{units:{RGM_79:ref}}});current=store.data();
+  assert.throws(()=>store.save({token:current.saveToken,revision:current.revision,patch:{[section]:{[id]:null}}}),/引用/);
+  if(section==='shields')ref.shieldCandidates=ref.shieldCandidates.filter(k=>k!==id);else delete ref.mainWeaponSlots['1'];
+  store.save({token:current.saveToken,revision:current.revision,patch:{units:{RGM_79:ref}}});current=store.data();
+  store.save({token:current.saveToken,revision:current.revision,patch:{[section]:{[id]:null}}});assert.equal(store.data().armory[section][id],undefined);assert.ok(!fs.existsSync(path.join(root,'data/armaments',section,id+'.json')));if(section==='shields')assert.equal(JSON.parse(fs.readFileSync(path.join(root,'public/assets/rgm79.json'))).shieldLibrary[id],undefined);
+ }
  }finally{if(server)await new Promise(resolve=>server.close(resolve));fs.rmSync(root,{recursive:true,force:true});}
 });

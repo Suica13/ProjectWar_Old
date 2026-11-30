@@ -1,3 +1,4 @@
+import {secondaryFireBlocked} from './weapon-state.js';
 import {splashRadii} from './splash.js';
 // Artillery projectiles use ground coordinates for collision and a separate falling visual.
 import {mainSlots,secondarySlots,unitData} from './catalog.js';
@@ -7,7 +8,7 @@ export function updateArtillery(world,a,data,dt){
   a.artilleryNonce=request.nonce;
   const w=data.weapons[request.slot],spec=w?.mortar;
   const primary=mainSlots(data,a.kit).includes(request.slot)&&a.slot===request.slot;
-  if(spec&&(primary||secondarySlots(data,a.kit).includes(request.slot))&&!w.disabled&&!a.stun&&!a.attack&&!a.reload&&(!primary||!a.switchUntil)&&!a.artillery&&world.time>=(a.weaponReady[request.slot]||0)&&a.ammo[request.slot]>0&&Math.hypot(request.x-a.x,request.y-a.y)<=spec.range&&request.x>=0&&request.y>=0&&(!world.map||request.x<=world.map.width&&request.y<=world.map.height)){
+  if(spec&&(primary||!secondaryFireBlocked(data,a,w))&&(primary||secondarySlots(data,a.kit).includes(request.slot))&&!w.disabled&&!a.stun&&!a.attack&&!a.reload&&(!primary||!a.switchUntil)&&!a.artillery&&world.time>=(a.weaponReady[request.slot]||0)&&a.ammo[request.slot]>0&&Math.hypot(request.x-a.x,request.y-a.y)<=spec.range&&request.x>=0&&request.y>=0&&(!world.map||request.x<=world.map.width&&request.y<=world.map.height)){
    if(!primary)a.secondarySlot=request.slot;
    a.artillery={primary,slot:request.slot,x:request.x,y:request.y,startedAt:world.time,next:world.time+(spec.schedule?.[0]?.time||0),until:world.time+spec.channel,remaining:Math.min(spec.count,a.ammo[request.slot]),index:0};
    a.weaponReady[request.slot]=world.time+Math.max(w.tuning.interval,spec.channel);a.secondaryRemaining=a.primaryRemaining=0;a.secondaryPending=false;

@@ -322,7 +322,8 @@
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
     "nativeMissileCycle": true,
-    "movementPenaltyPercent": 0
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0
   },
   "presentation": {
     "layers": [],

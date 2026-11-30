@@ -231,7 +231,6 @@
     "template": "beam_shotgun",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
-    "movementPenaltyPercent": 0,
     "parameters": {
       "kind": "beam_shotgun",
       "pelletSpread": 12,
@@ -243,7 +242,9 @@
       "tuning.lifetime": 0.46875,
       "explicitLifetime": true
     },
-    "explicitLifetime": true
+    "explicitLifetime": true,
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0
   },
   "presentation": {
     "layers": [],

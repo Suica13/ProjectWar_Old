@@ -354,7 +354,8 @@
         "dp": 125
       }
     },
-    "movementPenaltyPercent": 5
+    "boostSpeedPenalty": 15,
+    "turnSpeedPenalty": 5
   },
   "presentation": {
     "layers": [

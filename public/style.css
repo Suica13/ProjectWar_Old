@@ -3118,3 +3118,63 @@ header .mission {
  #roomPanel #roster .room-player button{grid-column:3;grid-row:1;}
  #roomPanel #roster .room-player .room-ready-badge{grid-column:1/-1;grid-row:2;justify-self:start;margin:0;font-size:11px;padding:2px 5px;}
 }
+
+/* Shield equipment shares the weapon list geometry and full detail split. */
+#customizePanel #armamentList .shield-slot{display:block;width:100%;box-sizing:border-box;text-align:left;font:inherit;border-radius:0;min-height:66px;}
+#customizePanel .shield-slot h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:12px;}
+#customizePanel .shield-slot p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#customizePanel #weaponDetailsBody>.shield-detail-panels{grid-row:1/-1;width:100%;min-height:0;}
+.shield-detail-panels .weapon-effect-panel h3{overflow-wrap:anywhere;}
+.shield-detail-panels .weapon-detail-art{height:82px;}
+
+#weaponLibraryPanel{min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+#weaponLibraryPanel[hidden]{display:none}
+.armory-library-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex-shrink:0}
+.armory-library-toolbar h2{margin:0;font-size:20px}.armory-library-toolbar input{flex:1;min-width:160px}
+.armory-library-toolbar input,.armory-library-toolbar select,.armory-library-fields input,.armory-library-fields select,.armory-library-fields textarea{background:#102632;color:#effaff;border:1px solid #49788c;padding:8px;box-sizing:border-box;max-width:100%}
+.armory-library-layout{display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1fr);gap:12px;min-height:0;flex:1;overflow:hidden}
+.armory-library-left{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.armory-library-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:8px;overflow:auto;min-height:0;flex:1}
+.armory-library-card{display:flex;align-items:center;gap:10px;min-width:0;min-height:88px;text-align:left;background:#12303d;border:1px solid #49788c;padding:9px;overflow:hidden}
+.armory-library-card img{width:52px;height:48px;object-fit:contain;image-rendering:pixelated;flex-shrink:0}.armory-library-card span{min-width:0}.armory-library-card strong,.armory-library-card small{display:block;overflow-wrap:anywhere}.armory-library-card small{color:#a0c3d2;margin-top:4px}
+.armory-library-pager{display:flex;justify-content:center;align-items:center;gap:12px;padding-top:8px;flex-shrink:0}
+.armory-library-detail{overflow:auto;min-height:0;border:1px solid #49788c;background:#102632;padding:12px;scrollbar-width:thin}
+.armory-detail-header h2{font-size:20px;margin:0 0 5px;overflow-wrap:anywhere}.armory-detail-header small{display:block;overflow-wrap:anywhere;color:#9cbac8;margin-bottom:10px}
+.armory-library-detail .weapon-detail-art{height:100px;margin-bottom:12px}.armory-detail-actions{display:flex;gap:8px;margin-top:12px}.armory-detail-actions button{min-width:88px}
+.armory-library-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.armory-library-fields>label{display:flex;flex-direction:column;gap:6px;min-width:0;background:#163442;border:1px solid #3a6276;padding:8px}.armory-library-fields>details,.armory-library-fields>.weapon-parameter-form,.armory-library-fields>.damage-profile-editor{grid-column:1/-1}.armory-library-fields details label{display:flex;flex-direction:column;margin:6px 0}
+.armory-library-users{border-top:1px solid #49788c;margin-top:16px;padding-top:10px}.armory-usage-row{display:flex;flex-direction:column;gap:5px;border:1px solid #3a6276;background:#163442;padding:9px;margin:7px 0}.armory-usage-row span{color:#a7d8cf;font-size:12px}
+@media(max-width:1100px){.armory-library-list{grid-template-columns:1fr}}
+@media(max-width:700px){.armory-library-layout{grid-template-columns:minmax(180px,.8fr) minmax(260px,1.2fr);overflow-x:auto}.armory-library-toolbar{gap:6px}.armory-library-toolbar h2{font-size:16px}.armory-library-fields{grid-template-columns:1fr}}
+#customizePanel #armamentList .armament-card{height:66px;min-height:66px;box-sizing:border-box;}
+#customizePanel #armamentList .armament-card h3,#customizePanel #armamentList .armament-card p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#customizePanel #armamentList .shield-slot .armament-slot{font-size:14px;}
+#weaponLibraryPanel header,#weaponLibraryPanel footer{position:static;inset:auto;pointer-events:auto;transform:none;}
+#weaponLibraryPanel .armory-detail-header{display:block;margin-bottom:12px;}
+#customizePanel .shield-detail-panels .weapon-replacement-list{flex:1;overflow:auto;align-content:start}
+#customizePanel .shield-detail-panels .replacement-weapon{width:100%;position:relative;cursor:pointer}
+#customizePanel .shield-detail-panels .add-replacement{grid-column:1/-1;min-height:44px}
+/* Independent shield equipment follows the three secondary slots. */
+#customizePanel #armamentList .editor-shield-slot{position:relative;flex-shrink:0;background:#194255;border-color:#70cfdf;box-shadow:0 4px 0 #102632;}
+.weapon-stat-grid dd:has(.shield-inline-value){display:flex;align-items:center;gap:4px}
+.weapon-stat-grid .shield-inline-value{width:100%;min-width:0;max-width:100%;box-sizing:border-box;background:#102632;color:#effaff;border:1px solid #5293a5;padding:5px;font:inherit}
+.shield-inline-name{width:100%;box-sizing:border-box;background:#102632;color:#effaff;border:1px solid #5293a5;padding:5px;font:inherit}
+
+/* Settings retain the existing controls and their saved values. */
+#battleMenu{width:min(920px,94vw);max-height:90dvh;padding:24px;overflow:auto;background:linear-gradient(135deg,#102b38,#071820);border:1px solid #4d8797}
+#battleMenu .dialog-title{position:sticky;top:-24px;background:#102b38;z-index:2;padding:12px 0}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.settings-section{min-width:0;border:1px solid #345765;background:#0a1e29;padding:16px}
+.settings-section h3{margin:0;color:#8ce4ed;border-left:3px solid #54cbd6;padding-left:10px}
+.settings-section p{color:#8eaab7;font-size:14px;margin:10px 0 16px}
+#battleMenu .settings-section label{display:flex;gap:12px;min-height:42px;margin:8px 0;padding:6px 0;border-bottom:1px solid #28434f}
+.settings-section input[type=range]{min-width:50px;flex:1;width:100px;accent-color:#55ccdb}.settings-section output{font-size:14px;min-width:42px;text-align:right;color:#a7e4ea}
+.settings-section input[type=checkbox]{width:22px;height:22px;accent-color:#55ccdb}.settings-section select{max-width:55%;background:#173848;color:#e0f5fa;padding:8px;border:1px solid #456b7b}
+.settings-actions{display:flex;justify-content:flex-end;margin-top:18px}.settings-actions button{padding:10px 24px}
+@media(max-width:650px){.settings-grid{grid-template-columns:minmax(0,1fr)}#battleMenu{padding:14px}.settings-section{padding:12px}}
+
+#battleMenu .settings-actions{position:static;inset:auto;width:auto;transform:none;pointer-events:auto}
+
+#battleMenu #audioSettings input{width:100px;min-width:30px;flex:1}#battleMenu .settings-section label>span{font-size:16px;min-width:0}#battleMenu .settings-section input[type=checkbox]{flex-shrink:0}
+
+@media(min-width:651px){.settings-section:first-child{grid-row:span 3}.settings-section:not(:first-child){grid-column:2}}
+#settingsStorage button{max-width:100%;white-space:normal;overflow-wrap:anywhere}.settings-actions{flex-shrink:0}

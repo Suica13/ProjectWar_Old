@@ -1,10 +1,10 @@
 {
   "id": "EF_HypeBazooka_Lv2",
-  "name": "火箭筒_[A动画] Lv2",
+  "name": "超级火箭筒前期型_[A动画] Lv2",
   "sourceUnit": "RGM_79",
   "weapon": {
     "id": "EF_HypeBazooka_Lv2",
-    "name": "火箭筒 Lv2",
+    "name": "超级火箭筒前期型 Lv2",
     "sourceName": "EF_HypeBazooka",
     "slot": "primary",
     "clip": "Common_Shoot_A",
@@ -83,7 +83,7 @@
     },
     "localization": {
       "zh": {
-        "name": "火箭筒 Lv2"
+        "name": "超级火箭筒前期型 Lv2"
       }
     },
     "requiredParts": [
@@ -183,7 +183,6 @@
     "balanceStatus": "template",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
-    "movementPenaltyPercent": 0,
     "damageProfile": {
       "area": {
         "components": {
@@ -199,7 +198,9 @@
     },
     "editorOverrides": {
       "tuning.interval": 1.5
-    }
+    },
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0
   },
   "presentation": {
     "layers": [

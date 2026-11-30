@@ -245,7 +245,6 @@
     "pellets": 1,
     "fireMode": "semi",
     "explosionDamage": 2000,
-    "movementPenaltyPercent": 10,
     "damageProfile": {
       "area": {
         "components": {
@@ -259,7 +258,9 @@
       "tuning.lifetime": 3.1389508928571432,
       "explicitLifetime": true,
       "explosionDp": 468.75
-    }
+    },
+    "boostSpeedPenalty": 30,
+    "turnSpeedPenalty": 10
   },
   "presentation": {
     "layers": [

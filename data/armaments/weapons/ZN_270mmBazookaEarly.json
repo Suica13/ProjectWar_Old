@@ -1,11 +1,11 @@
 {
   "id": "ZN_270mmBazookaEarly",
-  "name": "270mm火箭筒_[A动画] Lv1",
+  "name": "270mm火箭筒前期型_[A动画] Lv1",
   "sourceUnit": "MS_05",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_270mmBazookaEarly",
-    "name": "270mm火箭筒",
+    "name": "270mm火箭筒前期型 Lv1",
     "sourceName": "ZN_270mmBazookaEarly",
     "slot": "primary",
     "clip": "Common_Shoot_A",
@@ -86,13 +86,13 @@
     },
     "localization": {
       "zh": {
-        "name": "火箭筒"
+        "name": "270mm火箭筒前期型 Lv1"
       },
       "ja": {
-        "name": "ハイパー・バズーカ"
+        "name": "ハイパー・バズーカ (前期型)"
       },
       "en": {
-        "name": "Hyper Bazooka"
+        "name": "Hyper Bazooka (Early Type)"
       }
     },
     "requiredParts": [
@@ -194,7 +194,6 @@
     "balanceTemplate": "EF_GroundTypeBazooka",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 50,
-    "movementPenaltyPercent": 10,
     "damageProfile": {
       "direct": {
         "components": {
@@ -264,7 +263,9 @@
     },
     "editorOverrides": {
       "tuning.interval": 1.5
-    }
+    },
+    "boostSpeedPenalty": 30,
+    "turnSpeedPenalty": 10
   },
   "presentation": {
     "layers": [

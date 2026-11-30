@@ -1,3 +1,4 @@
+import {FORM_TIME_FIELDS} from './transform-equipment.js';
 import {isMeleeSlot} from './weapon-state.js';
 import {recoverSystemHp,systemAbility} from "./unit-abilities.js";
 import { unitData } from "./catalog.js";
@@ -6,7 +7,7 @@ import { unitData } from "./catalog.js";
 export const PILOT_FIELDS = (`x y angle vx vy moveVX moveVY moveAngle moving walkStart walkSpeed restPoseUntil
 systemId systemStartedAt systemUntil systemReady systemCharge systemHeld flying flightHeld flightReady boosting boostHeld boostAge boostCooldown heat overheated elevation verticalSpeed guarding
 artillery artilleryNonce secondaryClip secondaryClipStart secondaryClipUntil secondarySlot transformed transformReady slot switchSlot switchStart switchUntil clip clipStart clipOnce animationEnd locomotion locomotionStart
-scoped secondaryReload secondaryReloadSlot secondaryReloadStart lastMeleeSlot attack comboIndex meleeTransition lastMeleeEnd lastMeleeCombo lastAttackSkill
+formSelections sharedWeaponState scoped secondaryReload secondaryReloadSlot secondaryReloadStart lastMeleeSlot attack comboIndex meleeTransition lastMeleeEnd lastMeleeCombo lastMeleeCounter counterStance lastAttackSkill
 shotBarrels ammo en spareMagazines weaponHeat weaponHeatLocked weaponCooling weaponOverheated weaponReady lastShot firePoseStart
 cooldown reload reloadSlot reloadStart secondaryReady secondaryRemaining secondaryNext secondaryBarrel
 primaryRemaining primaryNext primaryBurstSlot primaryGuidanceTarget primaryBarrel
@@ -21,14 +22,30 @@ export function pilotState(actor, offset=0) {
  if(out.artillery){out.artillery.startedAt+=offset;out.artillery.next+=offset;out.artillery.until+=offset;}
  if(out.attack)for(const key of ['hitAt','endAt'])out.attack[key]+=offset;
  if(out.meleeTransition)out.meleeTransition.start+=offset;
+ for(const state of Object.values(out.sharedWeaponState||{}))for(const key of FORM_TIME_FIELDS)if(Number.isFinite(state[key])&&state[key]>0)state[key]+=offset;
  return out;
 }
+// Incapacitated pilots retain motion ownership, never combat/outcome ownership.
+export const DISABLED_MOTION_FIELDS='x y angle vx vy moveVX moveVY moveAngle moving boosting walkSpeed elevation verticalSpeed disabledMotion'.split(' ');
+export function disabledMotionState(a){return Object.fromEntries(DISABLED_MOTION_FIELDS.filter(k=>a[k]!==undefined).map(k=>[k,structuredClone(a[k])]));}
 export function receivePilot(world,id,packet) {
  const a=world.actors.get(id);
- if(!a||a.bot||a.hp<=0||a.stun||a.awaitingSortie||a.entryActive||world.match.ended||world.match.phase&&world.match.phase!=='active')return false;
+ if(!a||a.bot||a.awaitingSortie||a.entryActive||world.match.ended||world.match.phase&&world.match.phase!=='active')return false;
  if(!packet||!Number.isFinite(packet.time)||!Number.isSafeInteger(packet.seq)||packet.seq<=(a.pilotSeq??-1)||packet.deployedAt!==a.deployedAt)return false;
  const control=packet.state;
  if(!control||!['x','y','angle'].every(k=>Number.isFinite(control[k])))return false;
+ const disabled=a.hp<=0?'dead':a.stun?'stun':null;
+ if(disabled||packet.disabled){
+  if(!disabled||packet.disabled?.kind!==disabled||packet.disabled.clipStart!==a.clipStart||(disabled==='stun'&&packet.disabled.stunUntil!==a.stunUntil))return false;
+  const motion=disabledMotionState(control);
+  for(const [key,value]of Object.entries(motion))if(key==='disabledMotion'?value!=null&&![value.x,value.y].every(Number.isFinite):typeof value==='number'&&!Number.isFinite(value))return false;
+  Object.assign(a,motion);a.moving=a.boosting=false;a.pilotSeq=packet.seq;a.clientControlled=true;
+  return true; // Ignore queued shots, events, ammo, attacks and health while disabled.
+ }
+ // Server resolves incoming damage and counter activation. Stale pilot poses cannot undo it.
+ if((packet.counterRevision||0)!==(a.counterRevision||0)){
+   Object.assign(a,disabledMotionState(control));a.pilotSeq=packet.seq;return true;
+ }
  const shifted=pilotState(control,world.time-packet.time);
  const key=control.attack?`${packet.deployedAt}:${control.clipStart}:${control.attack.slot}:${control.attack.comboIndex}:${!!control.attack.skill}`:null;
  if(shifted.attack){
@@ -51,7 +68,7 @@ export function receivePilot(world,id,packet) {
  }
  for(const contact of packet.contacts||[]){
   const target=world.actors.get(contact.id);
-  if(target&&world.enemy(a,target))world.damage(target,a,model.skills[0],contact.angle);
+  if(target&&world.enemy(a,target)&&!contact.counter)world.damage(target,a,model.skills[0],contact.angle);
  }
  return true;
 }

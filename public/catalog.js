@@ -130,7 +130,7 @@ export function formationLoadouts(root, profile) {
   }));
 }
 
-export function mainSlots(data,kit){return (data.kitMainSlots?.[kit] || [0,kitSlot(data,kit)]).filter(s=>!data.weapons[s]?.placeholder);}
+export function mainSlots(data,kit){return (data.kitMainSlots?.[kit] || [0,kitSlot(data,kit)]).filter(s=>!data.weapons[s]?.placeholder&&!data.weapons[s]?.shieldLocked);}
 
 export function weaponSlotNumber(data,kit,slot,secondary=false){const slots=(secondary?data.kitSecondarySlots?.[kit]:data.kitMainSlots?.[kit])||(secondary?secondarySlots(data,kit):mainSlots(data,kit)),index=slots.indexOf(slot),spec=data.equipmentSpec?.defaults||data.weaponLoadouts?.[kit];return spec?.[secondary?'secondaryOrders':'mainOrders']?.[index]??index+1;}
 
@@ -151,23 +151,25 @@ export function weaponEnergyBlocked(actor,weapon,slot){
   return actor.en<(weapon.energyCost||0);
 }
 
-export function secondarySlots(data,kit){return (data.kitSecondarySlots?.[kit]??(data.weapons[2]?.disabled?[]:[2])).filter(s=>!data.weapons[s]?.placeholder);}
+export function secondarySlots(data,kit){return (data.kitSecondarySlots?.[kit]??(data.weapons[2]?.disabled?[]:[2])).filter(s=>!data.weapons[s]?.placeholder&&!data.weapons[s]?.shieldLocked);}
 
 function transformedData(base,actor){
  if(!actor?.transformed)return base;
  const ability=base.unit.abilities?.find(s=>s.type==='transform');if(!ability?.form)return base;
  if(!cache.has(base))cache.set(base,new Map());const map=cache.get(base);const cacheKey='transformed:'+actor.kit;if(map.has(cacheKey))return map.get(cacheKey);
+ const configured=base.transformLoadouts?.[base.equipmentSpec?.legacy||actor.kit];
+ if(configured)base=equippedModel(base.equipmentBase||base,actor.kit,true)||base;
  const form=ability.form,mobility={...base.unit.mobility};
  for(const key of ['moveSpeed','walkSpeed'])if(mobility[key]!=null)mobility[key]*=form.speedMultiplier;
  for(const key of ['boostSpeed','boostStartForceSpeed'])if(mobility[key]!=null)mobility[key]*=form.boostMultiplier;
  for(const key of ['moveRotateSpeed','boostRotateSpeed'])if(mobility[key]!=null)mobility[key]*=form.turnMultiplier;
  const formKit=form.kitMap?.[base.equipmentSpec?.legacy||actor.kit]||form.defaultKit;
  const allowed=form.kitWeapons?.[formKit]||form.weaponIds;
- const weapons=base.weapons.map(w=>allowed.includes(w.id)&&(!form.weaponOverrides||form.weaponOverrides[w.id])?{...w,...form.weaponOverrides?.[w.id],disabled:false}:{...w,disabled:true});
- const primary=Object.fromEntries(Object.entries(base.kitMainSlots||{}).map(([kit,slots])=>[kit,slots.filter(s=>!weapons[s].disabled)]));
+ const weapons=base.weapons.map(w=>(configured||allowed.includes(w.id)&&(!form.weaponOverrides||form.weaponOverrides[w.id]))?{...w,...form.weaponOverrides?.[w.id],disabled:!!w.shieldLocked}:{...w,disabled:true});
+ const primary=configured?base.kitMainSlots:Object.fromEntries(Object.entries(base.kitMainSlots||{}).map(([kit,slots])=>[kit,slots.filter(s=>!weapons[s].disabled)]));
  for(const kit of Object.keys(primary))if(!primary[kit].length)primary[kit]=[0];
- const secondary=Object.fromEntries(Object.keys(base.kitSlots).map(kit=>[kit,weapons.flatMap((w,s)=>s>0&&!w.disabled&&!primary[kit].includes(s)?[s]:[])]));
- const result={...base,unit:{...base.unit,mobility,skeleton:form.skeleton,layers:form.layers,materials:{...base.unit.materials,textures:{...base.unit.materials.textures,...form.textures}}},animations:{...base.animations,...form.animations},weapons,
+ const secondary=configured?base.kitSecondarySlots:Object.fromEntries(Object.keys(base.kitSlots).map(kit=>[kit,weapons.flatMap((w,s)=>s>0&&!w.disabled&&!primary[kit].includes(s)?[s]:[])]));
+ const result={...base,unit:{...base.unit,mobility,skeleton:form.skeleton,layers:[...form.layers.filter(l=>!l.visibleWhen?.shieldVisible),...base.unit.layers.filter(l=>l.visibleWhen?.shieldVisible)],materials:{...base.unit.materials,textures:{...base.unit.materials.textures,...form.textures}}},animations:{...base.animations,...form.animations},weapons,
  kitMainSlots:primary,kitSecondarySlots:secondary,kitSlots:Object.fromEntries(Object.keys(primary).map(kit=>[kit,primary[kit].find(s=>s>0)??0]))};
  map.set(cacheKey,result);return result;
 }

@@ -237,7 +237,6 @@
     "presentationFamily": "cannon",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 100,
-    "movementPenaltyPercent": 0,
     "damageProfile": {
       "direct": {
         "components": {
@@ -306,7 +305,9 @@
       "tuning.lifetime": 3.375,
       "explicitLifetime": true,
       "explosionDp": 262.5
-    }
+    },
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0
   },
   "presentation": {
     "layers": [],

@@ -27,8 +27,14 @@ export function resolveWeaponTemplates(armory){
     dpDamage:w.nativePayload?.DpDamage||0,swingEffects:w.meleeEffects?.[i]||[]}));
    w.clip=w.combos[0].clip;
   }
+  if(entry.nativeMeleeSource){
+   w.swingAnchor='weapon';
+   for(const combo of w.combos||[])if(/_(Thrust|Dash)_/.test(combo.clip))combo.swingEffects=combo.swingEffects.map(id=>id.replace('Cqb_Fire_1_','Cqb_Fire_2_'));
+  }
   if(w.type!=='melee'){let index=w.displayIndex??0;for(const step of w.attack?.steps||[]){if(step.weaponDisplayIndex!=null)index=step.weaponDisplayIndex;if(step.shots)break;}w.readyDisplayIndex=index;}
   if(w.type==='melee'&&w.combos){const indices=meleeDisplayIndices(w);for(const [i,c]of w.combos.entries())c.displayIndex=indices[i]??w.displayIndex??1;}
+  if(w.counter?.active){const branch=armory.templates.meleeCounters?.[w.counter.branch];if(branch){w.counter.stage={...armory.templates.meleeDefaults,...branch.stage,dpDamage:w.nativePayload?.DpDamage||0,displayIndex:w.displayIndex??1,swingEffects:w.meleeEffects?.[0]||[]};entry.presentation.animations[w.counter.stage.clip]=structuredClone(branch.animation);}}
+  if(w.counter&&!w.counter.active)delete w.counter;
   if(w.balanceTemplate)continue;
   if(w.projectile?.tether&&/HeatRod/.test(w.id))w.statusStun=2;
   if(/Flamethrower/.test(w.id)){w.statusBurn=w.nativePayload?.BurnedDamage||3;w.flame={duration:w.nativePayload?.ProjectileLife||4.5,pulses:w.nativePayload?.ProjectileAttackTimes||12,range:300,halfAngle:.32,effect:'Flamethrower_Fire_1'};w.fireMode='semi';w.icon='ui/weapon-icons/FlameThrower_1.png';w.tuning.interval=w.nativeTiming?.cooldown||9;w.burst={count:1,interval:.1,cooldown:w.tuning.interval};delete w.volley;w.muzzleEffects=[];delete w.projectile.trail;w.hitEffect='Burned_1';}

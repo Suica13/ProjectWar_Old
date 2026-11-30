@@ -1,7 +1,14 @@
+import {settings} from './settings.js';
+import {previewActor} from './unit-preview.js';
+import {drawShieldBoxes} from './shield-hitbox.js';
+import {applyShield} from './shield-equipment.js';
+import {prepareShields} from './shield-equipment.js';
+import {WeaponLibrary} from './weapon-library.js';
+import {mountShieldSlot} from './shield-slot-ui.js';
 import {mountUnitInfoEditor} from './unit-info-editor.js';
 import {openWeaponPicker} from './editor-weapon-picker.js';
 import {openPresetEditor} from './preset-editor.js';
-import {loadoutSpec} from './weapon-loadout.js';
+import {loadoutSpec,activeLoadoutSpec} from './weapon-loadout.js';
 import {unitData} from './catalog.js';
 import {renderWeaponParameters,renderCarryPenalty} from './weapon-parameters.js';
 
@@ -13,6 +20,8 @@ import {loadImages} from './skeleton.js';
 import {assetUrl} from './assets.js';
 let config=globalThis.ProjectWarPack?.editor||globalThis.ProjectWarEditor;
 if(typeof location!=='undefined'&&!config&&!globalThis.ProjectWarPack&&['localhost','127.0.0.1'].includes(location.hostname)){try{const r=await fetch('/editor-data');if(r.ok)config=await r.json();}catch{}}
+let refreshEditorShield=null;
+if(typeof window!=='undefined')window.addEventListener('projectwar-settings-changed',()=>refreshEditorShield?.());
 const storage='projectwar-unit-editor-committed-v1';
 let saved=config?structuredClone(config.armory):null,draft,editing=false;
 if(config){try{const patch=JSON.parse(localStorage.getItem(storage));if(patch?.revision===config.revision){for(const s of ['units','weapons','shields'])Object.assign(saved[s],patch[s]);if(globalThis.ProjectWarPack)globalThis.ProjectWarPack.data=compileArmaments(globalThis.ProjectWarPack.data,saved);}}catch{}}
@@ -53,7 +62,7 @@ async function save(base,button){
   const activeSpec=loadoutSpec(unitData(base.data,base.profile.unit),base.profile.kit);
   const editedRows=activeSpec?draft.units[base.profile.unit].kitEquipment?.[activeSpec.legacy]:null;
   saved=structuredClone(draft);editing=false;Object.assign(base.data,compiled);clearUnitCache(base.data);
-  if(editedRows){const token='slots:'+JSON.stringify([activeSpec.legacy,editedRows.filter(r=>r.role==='primary').sort((a,b)=>a.order-b.order).map(r=>r.key)]);if(loadoutSpec(unitData(base.data,base.profile.unit),token))base.setUnitKit(base.profile.unit,token,base.customizeSlot);}
+  if(editedRows){const formRows=draft.units[base.profile.unit].transformedEquipment?.[activeSpec.legacy];const options={...activeSpec.options};if(formRows&&options.formMain)options.formMain=formRows.filter(r=>r.role==='primary').sort((a,b)=>a.order-b.order).map(r=>r.key);const token='slots:'+JSON.stringify([activeSpec.legacy,editedRows.filter(r=>r.role==='primary').sort((a,b)=>a.order-b.order).map(r=>r.key),options]);if(loadoutSpec(unitData(base.data,base.profile.unit),token))base.setUnitKit(base.profile.unit,token,base.customizeSlot);}
 Object.assign(base.images,newImages);await base.actions.editorRefresh?.();base.render();status('\u5df2\u4fdd\u5b58\u5230\u9879\u76ee');
  }catch(e){status(e.name==='AbortError'?'\u5df2\u53d6\u6d88\u4fdd\u5b58':e.message);}finally{base.editorSaving=false;button.disabled=false;}
 }
@@ -73,7 +82,9 @@ function chooseWeaponIcon(entry,onchange){
 }
 export function mountUnitEditor(base){
  if(!config)return;
- const banner=document.querySelector('.custom-banner'),button=el('button',editing?'\u4fdd\u5b58':'\u7f16\u8f91');button.id='unitEditorToggle';button.type='button';banner.append(button);button.onclick=()=>{if(editing)save(base,button);else{draft=structuredClone(saved);const spec=loadoutSpec(unitData(base.data,base.profile.unit),base.profile.kit);if(spec){const unit=draft.units[base.profile.unit];unit.kitEquipment??={};unit.kitEquipment[spec.legacy]=[...spec.keys.map((key,i)=>({key,role:'primary',order:spec.defaults.mainOrders?.[i]??i+1})),...spec.defaults.secondary.map((key,i)=>({key,role:'secondary',order:spec.defaults.secondaryOrders?.[i]??i+1})),...spec.defaults.actions.map((key,i)=>({key,role:'action',order:i+1}))];}editing=true;base.customize();}};
+ // Older developer services and cached packs may omit the shield catalog.
+ prepareShields(saved,base.data);if(draft)prepareShields(draft,base.data);
+ const banner=document.querySelector('.custom-banner'),button=el('button',editing?'\u4fdd\u5b58':'\u7f16\u8f91');button.id='unitEditorToggle';button.type='button';banner.append(button);button.onclick=()=>{if(editing)save(base,button);else{draft=structuredClone(saved);const spec=activeLoadoutSpec(unitData(base.data,base.profile.unit),base.profile.kit,!!base.customizeForm);if(spec){const unit=draft.units[base.profile.unit],field=base.customizeForm?'transformedEquipment':'kitEquipment';unit[field]??={};unit[field][spec.legacy]=[...spec.keys.map((key,i)=>({key,role:'primary',order:spec.defaults.mainOrders?.[i]??i+1})),...spec.defaults.secondary.map((key,i)=>({key,role:'secondary',order:spec.defaults.secondaryOrders?.[i]??i+1})),...spec.defaults.actions.map((key,i)=>({key,role:'action',order:i+1}))];}editing=true;base.customize();}};
  const message=el('span',null,'unit-editor-status');message.id='unitEditorStatus';banner.append(message);
  const native=el('button','\u539f MOD \u6b66\u5668\u914d\u7f6e');native.id='nativeWeaponConfigurations';native.onclick=()=>{
   const d=el('dialog',null,'editor-dialog'),search=el('input'),list=el('div');search.placeholder='\u641c\u7d22\u6b66\u5668 / \u89e3\u9501\u6761\u4ef6';
@@ -84,9 +95,9 @@ export function mountUnitEditor(base){
  if(!editing){button.click();document.getElementById('viewDefaultEquipment').click();return;}
  openPresetEditor(base,draft,()=>{base.customize();status('默认配置已应用到草稿，点击保存写入项目');});
  };banner.append(defaults);
- if(!editing)return;
+ if(!editing){refreshEditorShield=null;document.getElementById('hangarContent').oninput=null;return;}
  const cancel=el('button','\u53d6\u6d88');cancel.id='unitEditorCancel';cancel.onclick=()=>{editing=false;draft=null;base.customize();};banner.append(cancel);
- const c=draft.units[base.profile.unit],kit=loadoutSpec(unitData(base.data,base.profile.unit),base.profile.kit)?.legacy||c.kits[0].id;c.kitEquipment??={};c.kitEquipment[kit]??=equipmentFor(draft,base.profile.unit,kit);const rows=c.kitEquipment[kit];
+ const c=draft.units[base.profile.unit],kit=loadoutSpec(unitData(base.data,base.profile.unit),base.profile.kit)?.legacy||c.kits[0].id;const field=base.customizeForm?'transformedEquipment':'kitEquipment';c[field]??={};c[field][kit]??=base.customizeForm?[]:equipmentFor(draft,base.profile.unit,kit);const rows=c[field][kit];
  mountUnitInfoEditor(c,unitData(base.data,base.profile.unit).unit,draft.shields);
 
  const list=document.getElementById('armamentList');list.replaceChildren();document.querySelectorAll('[data-armament]').forEach(b=>{b.disabled=b.dataset.armament!=='weapons';b.setAttribute('aria-pressed',String(!b.disabled));b.onclick=null;});
@@ -115,11 +126,12 @@ export function mountUnitEditor(base){
  const controls=el('div',null,'editor-equipment-controls');const order=el('input');order.type='number';order.min=1;order.max=row.role==='primary'?5:3;order.value=row.order;order.dataset.field='order';order.oninput=()=>row.order=order.valueAsNumber;const label=el('label','\u88c5\u5907\u5e8f\u53f7');label.append(order);
  const role=el('select');role.dataset.field='role';for(const[k,n]of [['primary','\u4e3b\u6b66\u5668'],['secondary','\u526f\u6b66\u5668']])role.add(new Option(n,k));role.value=row.role;role.onchange=()=>{row.role=role.value;row.order=Math.max(0,...rows.filter(r=>r!==row&&r.role===row.role).map(r=>r.order))+1;base.customize();};
  const users=el('button','\u4f7f\u7528\u5355\u4f4d');users.onclick=()=>showUsers(row.key);const remove=el('button','\u79fb\u9664');remove.onclick=()=>{rows.splice(rows.indexOf(row),1);base.customize();};controls.append(label,role,users,remove);effect.append(controls);
- if(row.role==='primary'&&!/^Common_Push/.test(entry.weapon.id)){
+ if(!/^Common_Push/.test(entry.weapon.id)){
  const index=row.order-1,model=unitData(base.data,base.profile.unit);
- const candidates=Object.entries(draft.weapons).filter(([key,e])=>['handheld','fixed'].includes(e.mountType)&&!/^Common_Push/.test(e.weapon.id)&&e.weapon.tuning&&(!e.weapon.disabled||e.weapon.placeholder)&&!e.weapon.availability?.mergedInto&&!/_Fake$/.test(e.weapon.id)&&(e.weapon.placeholder?e.reservedRole===row.role&&e.reservedOrder===row.order:entry.weapon.placeholder||(e.weapon.type==='melee')===(entry.weapon.type==='melee')));
- let allowed=[...new Set([row.key,...(c.mainWeaponSlots?.[index]??[])])];
- const persist=()=>{c.mainWeaponSlots??={};c.mainWeaponSlots[index]=[...allowed];for(const key of allowed){if(draft.weapons[key].mountType==='handheld'&&!c.allowedWeapons.includes(key))c.allowedWeapons.push(key);if(!Object.values({...c.fixedSlots,...c.handheldSlots}).includes(key)&&!Object.values(c.kitMelee).includes(key)){const slot=Math.max(2,...Object.keys({...c.handheldSlots,...c.fixedSlots}).map(Number))+1;(draft.weapons[key].mountType==='fixed'?c.fixedSlots:c.handheldSlots)[slot]=key;}}};
+ const candidates=Object.entries(draft.weapons).filter(([key,e])=>['handheld','fixed'].includes(e.mountType)&&!/^Common_Push/.test(e.weapon.id)&&e.weapon.tuning&&(row.role!=='secondary'||e.weapon.projectile||e.weapon.placeholder)&&(!e.weapon.disabled||e.weapon.placeholder)&&!e.weapon.availability?.mergedInto&&!/_Fake$/.test(e.weapon.id)&&(e.weapon.placeholder?e.reservedRole===row.role&&e.reservedOrder===row.order:entry.weapon.placeholder||(e.weapon.type==='melee')===(entry.weapon.type==='melee')));
+ const candidatesField=row.role==='secondary'?(base.customizeForm?'transformedSecondaryWeaponSlots':'secondaryWeaponSlots'):(base.customizeForm?'transformedWeaponSlots':'mainWeaponSlots');
+ let allowed=[...new Set([row.key,...(c[candidatesField]?.[index]??[])])];
+ const persist=()=>{c[candidatesField]??={};c[candidatesField][index]=[...allowed];for(const key of allowed){if(draft.weapons[key].mountType==='handheld'&&!c.allowedWeapons.includes(key))c.allowedWeapons.push(key);if(!Object.values({...c.fixedSlots,...c.handheldSlots}).includes(key)&&!Object.values(c.kitMelee).includes(key)){const slot=Math.max(2,...Object.keys({...c.handheldSlots,...c.fixedSlots}).map(Number))+1;(draft.weapons[key].mountType==='fixed'?c.fixedSlots:c.handheldSlots)[slot]=key;}}};
  const renderAllowed=()=>{
  replacementList.replaceChildren();
  for(const key of allowed){const weapon=draft.weapons[key]?.weapon||model.loadoutLibrary[key]?.weapon;if(!weapon)continue;
@@ -128,7 +140,7 @@ export function mountUnitEditor(base){
  const body=el('span');body.append(el('strong',weapon.name),el('small','COST +'+(weapon.costIncrement||0)));
  const remove=el('button',key===row.key?'装备中':'移除');remove.className='remove-replacement';remove.disabled=key===row.key;
  remove.onclick=e=>{e.stopPropagation();allowed=allowed.filter(k=>k!==key);persist();renderAllowed();};
- const duplicate=rows.some(r=>r!==row&&r.role==='primary'&&r.key===key);
+ const duplicate=rows.some(r=>r!==row&&r.key===key);
  tile.setAttribute('role','button');tile.tabIndex=0;tile.setAttribute('aria-pressed',String(key===row.key));tile.setAttribute('aria-disabled',String(duplicate));
  const equip=()=>{if(key===row.key||duplicate)return;persist();row.key=key;base.editorWeaponKey=key;base.customize();};
  tile.onclick=e=>{if(!e.target.closest('button'))equip();};
@@ -159,6 +171,33 @@ export function mountUnitEditor(base){
 
  }
 
+ if(selectedEditorWeapon==='shield')base.editorWeaponKey='shield';
+ mountShieldSlot(base,{config:c,library:draft.shields,weapons:draft.weapons,transformed:!!base.customizeForm});
+ const preview=document.getElementById('hangarPreview');
+ const refreshShieldDebug=()=>{
+  base.draw(preview,0,1.5,base.profile.unit);delete preview.dataset.shieldDebug;
+  if(!settings.debug)return;
+  const raw=unitData(base.data,base.profile.unit),key=Object.hasOwn(c,'defaultShield')?c.defaultShield:c.shieldId;
+  const model=applyShield({...raw,shieldEquipment:{},shieldLibrary:draft.shields},key);
+  const actor=previewActor(base.data,base.profile,base.profile.unit);actor.x=actor.y=0;actor.elevation=0;actor.shield=model.unit.shield.hp;actor.staticPose=true;actor.transformed=!!base.customizeForm;
+  const ctx=preview.getContext('2d'),scale=Number(preview.dataset.previewScale)/2.6;
+  ctx.save();ctx.translate(preview.width/2,preview.height/2);ctx.scale(scale,scale);drawShieldBoxes(ctx,model,actor,0);ctx.restore();preview.dataset.shieldDebug=String(!!actor.shield);
+ };
+ refreshEditorShield=refreshShieldDebug;refreshShieldDebug();document.getElementById('hangarContent').oninput=refreshShieldDebug;
+
 }
 
 export const isDeveloperBuild=()=>!!config;
+
+function runtimeArmory(data){const result={weapons:{},shields:data.shieldLibrary||{},units:{}};for(const model of [data,...Object.values(data.roster||{})]){for(const [id,e]of Object.entries(model.loadoutLibrary||{}))result.weapons[id]??={id,name:e.weapon.name,mountType:e.portable?'handheld':'fixed',weapon:e.weapon};const kitEquipment=Object.fromEntries(Object.entries(model.weaponLoadouts||{}).map(([kit,v])=>[kit,[...v.main.map(key=>({key,role:'primary'})),...v.secondary.map(key=>({key,role:'secondary'}))]]));result.units[model.unit.id]={attributes:model.unit,kits:Object.keys(kitEquipment).map(id=>({id})),kitEquipment,shieldWeaponSlots:model.shieldWeaponSlots,secondaryWeaponSlots:model.secondaryReplacements,transformedSecondaryWeaponSlots:model.transformSecondaryReplacements,mainWeaponSlots:model.weaponReplacements,transformedWeaponSlots:model.transformReplacements,transformedEquipment:Object.fromEntries(Object.entries(model.transformLoadouts||{}).map(([kit,v])=>[kit,[...v.main,...v.secondary].map(key=>({key}))])),defaultShield:model.shieldEquipment?.default,shieldCandidates:model.shieldEquipment?.candidates};}return result;}
+export function renderWeaponLibrary(base){
+ base.weaponLibrary??=new WeaponLibrary(document.getElementById('weaponLibraryPanel'),{catalog:()=>saved||runtimeArmory(base.data),shieldArt:id=>base.data.shieldLibrary?.[id]?.art,save:config?async(section,id,value)=>{
+ if(editing)throw Error('请先保存或取消单位编辑。');
+ const next=structuredClone(saved);if(value===null)delete next[section][id];else next[section][id]=structuredClone(value);checkValues(next);
+ if(!config.saveEndpoint)throw Error('请通过 ProjectWar-Developer.exe 启动开发者版后保存。');
+ const compiled=compileArmaments(base.data,next),images=await loadImages(compiled),response=await fetch(config.saveEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:config.saveToken,revision:config.revision,patch:{[section]:{[id]:value}}})}),result=await response.json();
+ if(!response.ok)throw Error(result.error||'保存失败');
+ saved=next;config.armory=structuredClone(next);config.revision=result.revision;try{localStorage.removeItem(storage);}catch{}
+ Object.assign(base.data,compiled);clearUnitCache(base.data);Object.assign(base.images,images);await base.actions.editorRefresh?.();base.formation();base.storage();
+ }:null});base.weaponLibrary.render();
+}

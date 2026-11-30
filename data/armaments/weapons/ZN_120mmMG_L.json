@@ -293,7 +293,8 @@
       "interval": 0,
       "cooldown": 0.13
     },
-    "movementPenaltyPercent": 0
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0
   },
   "presentation": {
     "layers": [

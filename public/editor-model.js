@@ -1,3 +1,4 @@
+import {prepareShieldWeaponSlots} from './shield-weapons.js';
 import {unitWeaponEntry} from './weapon-adapters.js';
 import {encyclopediaEntries} from './encyclopedia.js';
 
@@ -19,7 +20,12 @@ export function equipmentFor(a,id,kit){
  const role=fixed.includes(slot)?'secondary':'primary';rows.push({key,role,order:rows.filter(r=>r.role===role).length+1});}
  for(const key of c.actions||[])rows.push({key,role:'action',order:1});return migrateEquipment(rows);
 }
-export function weaponUsers(a,key){return Object.entries(a.units).filter(([id,c])=>c.kits.some(k=>equipmentFor(a,id,k.id).some(e=>e.key===key))).map(([id,c])=>({id,name:c.attributes.name}));}
+export function weaponUsers(a,key,shield=false){
+ return Object.entries(a.units).flatMap(([id,c])=>{const uses=[];if((c.shieldWeaponSlots||[]).some(b=>shield?b.shield===key:b.key===key))uses.push('盾牌武装槽位');
+ if(shield){if((Object.hasOwn(c,'defaultShield')?c.defaultShield:c.shieldId)===key)uses.push('默认装备');if((c.shieldCandidates||[c.shieldId]).includes(key))uses.push('可替换');}
+ else{if(c.kits.some(k=>equipmentFor(a,id,k.id).some(e=>e.key===key)))uses.push('武器配置');if(c.acquisitionPreset?.some(e=>e.key===key))uses.push('玩家默认');if(c.aiPresets?.some(p=>p.rows.some(e=>e.key===key)))uses.push('AI 预设');if(Object.values(c.transformedEquipment||{}).some(rows=>rows.some(e=>e.key===key)))uses.push('变形配置');if([...Object.values(c.mainWeaponSlots||{}),...Object.values(c.transformedWeaponSlots||{}),...Object.values(c.secondaryWeaponSlots||{}),...Object.values(c.transformedSecondaryWeaponSlots||{})].some(keys=>keys.includes(key)))uses.push('可替换');}
+ return uses.length?[{id,name:c.attributes.name||id,uses}]:[];});
+}
 export function validateEquipment(a,id,rows){
  const counts={primary:0,secondary:0},seen=new Set();
  for(const r of rows){const e=a.weapons[r.key];if(!e)throw Error('Unknown weapon: '+r.key);
@@ -47,7 +53,8 @@ export function prepareEquipment(a){
  }
  }
 
- for(const[id,c]of Object.entries(a.units))for(const[kit,rows]of Object.entries(c.kitEquipment||{})){
+ for(const c of Object.values(a.units))prepareShieldWeaponSlots(a,c);
+ for(const[id,c]of Object.entries(a.units))for(const[kit,rows]of [...Object.entries(c.kitEquipment||{}),...Object.entries(c.transformedEquipment||{})]){
  if(!c.kits.some(k=>k.id===kit))throw Error('Unknown kit: '+kit);validateEquipment(a,id,rows);
  const firstMelee=rows.filter(r=>r.role==='primary'&&a.weapons[r.key].weapon.type==='melee').sort((a,b)=>a.order-b.order)[0]?.key;
  for(const r of rows){const e=a.weapons[r.key];if(/^Common_Push/.test(e.weapon.id))continue;

@@ -1,5 +1,8 @@
+import {shieldWeaponAvailable,shieldWeaponLabel} from './shield-weapons.js';
+import {COUNTER_BRANCHES} from './weapon-parameters.js';
+import {mountShieldSlot} from './shield-slot-ui.js';
 import {DAMAGE_TYPES,damageGroup} from './damage-profile.js';
-import {loadoutSpec,replacementKeys,replaceMainWeapon,equipmentName} from './weapon-loadout.js';
+import {loadoutSpec,activeLoadoutSpec,replacementKeys,replaceMainWeapon,secondaryReplacementKeys,replaceSecondaryWeapon,equipmentName} from './weapon-loadout.js';
 import {Encyclopedia} from './encyclopedia.js';
 import {BaseInventoryPages} from './base-inventory-pages.js';
 import {normalizeBaseInventory,syncPilotAssignments} from './pilot-roster.js';
@@ -7,7 +10,7 @@ import {addPreviewLabels} from './preview-labels.js';
 import {bindDragPreview} from './drag-preview.js';
 import {profileFiles} from './profile-files.js';
 import {previewActor} from './unit-preview.js';
-import {mountUnitEditor} from './unit-editor.js';
+import {mountUnitEditor,renderWeaponLibrary} from './unit-editor.js';
 import { ROOM_CAPACITY } from "./room-limits.js";
 import { respawnSeconds,loadoutCost,costLabel,orderedInventory,inventoryNumber,unitData, UNIT_IDS, kitSlot, normalizeLoadout, normalizeFormation, formationLoadouts, mainSlots, weaponSlotNumber, secondarySlots, normalizeInventory, inventoryUnits } from "./catalog.js";
 import { assetUrl } from "./assets.js";
@@ -154,10 +157,11 @@ export class BaseUI {
       this.customize();
     }
     if(page==="catalog")this.encyclopedia.render();
-    const section = page==="catalog"?"catalog":["lobby", "room"].includes(page) ? "lobby" : "base";
+    if(page==="weapons")renderWeaponLibrary(this);
+    const section = ["catalog","weapons"].includes(page)?"catalog":["lobby", "room"].includes(page) ? "lobby" : "base";
     document.querySelectorAll("#baseNav [data-page]").forEach((b) => {
       b.hidden =
-        (b.dataset.page==="catalog"?"catalog":["lobby", "room"].includes(b.dataset.page) ? "lobby" : "base") !==
+        (["catalog","weapons"].includes(b.dataset.page)?"catalog":["lobby", "room"].includes(b.dataset.page) ? "lobby" : "base") !==
         section;
     });
     document
@@ -181,6 +185,7 @@ export class BaseUI {
       );
     $("baseTitle").textContent = {
       catalog: "单位图鉴",
+      weapons: "武器总览",
       lobby: "作战大厅",
       room: "当前房间",
       facilities: "基地设施",
@@ -195,10 +200,11 @@ export class BaseUI {
     this.facilities();
   }
   customize() {
+    if(!unitData(this.data,this.profile.unit).unit.abilities?.some(a=>a.type==='transform'))this.customizeForm=false;
     const listScroll=$("customUnitList")?.scrollTop || 0;
     const back=$("closeCustomize");if(back)$("customizePanel").prepend(back);
     document.querySelector(".custom-unit-list-panel")?.remove();
-    const data = unitData(this.data, {unitId:this.profile.unit,kit:this.profile.kit}),
+    const data = unitData(this.data, {unitId:this.profile.unit,kit:this.profile.kit,transformed:!!this.customizeForm}),
       u = data.unit;
     $("hangarContent").innerHTML = `
       <div class="custom-banner"><strong>Customize</strong><span id="customTarget"></span></div>
@@ -261,7 +267,7 @@ export class BaseUI {
       row.innerHTML=`<span>${label}</span><b>${value}${suffix}</b><i><em style="width:${Math.max(0,Math.min(100,value/Math.max(1,max)*100))}%"></em></i>`;
       panel.append(row);
     };
-    for(const [label,get] of [["\u8010\u4e45",v=>v.stats.hp],["\u76fe\u724c",v=>v.shield.hp],["EN",v=>v.stats.en]]) addBar(performance,label,get(u)||0,Math.max(1,...roster.map(get)));
+    for(const [label,get] of [["\u8010\u4e45",v=>v.stats.hp],["EN",v=>v.stats.en]]) addBar(performance,label,get(u)||0,Math.max(1,...roster.map(get)));
     addBar(performance,"DP \u4e0a\u9650",u.duel?.dpMax??1000,2000);
     for (const [label, value, max, suffix] of [
       [
@@ -349,9 +355,9 @@ export class BaseUI {
       ...(data.kitSecondarySlots?.[this.profile.kit]||secondarySlots(data,this.profile.kit)).map((slot,i)=>[`SUB ${weaponSlotNumber(data,this.profile.kit,slot,true)} / Q / Tab`,data.weapons[slot]]),
     ];
     for (const [slot, w] of chosen) {
-      if (w.disabled&&!w.placeholder) continue;
+      if (w.disabled&&!w.placeholder&&!w.shieldLocked) continue;
       const card = document.createElement("article");
-      card.className = "armament-card";
+      card.className = "armament-card";if(w.shieldLocked){card.style.opacity=".45";card.title="需要装备对应盾牌";}
       card.dataset.kind = "weapons";card.dataset.slotLabel=slot;
       if (w.icon) {
         const icon = document.createElement("img");
@@ -422,8 +428,10 @@ export class BaseUI {
         const stats=document.createElement('dl');stats.className='weapon-stat-grid';
         const stat=(label,value)=>{const item=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;item.append(dt,dd);stats.append(item);};
         stat('伤害',w.damagePerShot||0);stat('DP',w.nativePayload?.DpDamage||0);
-        stat('携带减速',(w.movementPenaltyPercent||0)+'%');stat('装备槽位',tag.textContent);stat('COST 增加量','+'+(w.costIncrement||0));
+        stat('副武器同时开火',w.blockWhilePrimaryFiring?'主武器开火时禁止':'允许');stat('推进速度减少',w.boostSpeedPenalty||0);stat('普通 / 推进转向减少',(w.turnSpeedPenalty||0)+'°/秒');stat('装备槽位',tag.textContent);stat('COST 增加量','+'+(w.costIncrement||0));
         if(w.type==='melee')stat('格斗段数',(w.combos?.length||1)+' 段');
+        if(w.counter?.enabled){stat('反击分支',COUNTER_BRANCHES[w.counter.branch]||w.counter.branch);stat('反击架势','左键发动 / 再次左键取消');stat('架势移动速度','50%（防御姿态）');stat('受格斗伤害 / DP','25% / 25%');stat('反击伤害倍率',w.counter.damageMultiplier+'×');}
+        if(w.meleeMotion){stat('突进距离',w.meleeMotion.lungeDistance);stat('突进时间',w.meleeMotion.lungeDuration+' 秒');stat('攻击半角',w.meleeMotion.halfAngleDegrees+'°');}
         if(w.type==='melee'&&!w.actionWeapon&&!w.id?.startsWith('Common_Push')&&!w.projectile?.tether){stat('首段推进格斗提速','+'+(w.boostLungeSpeedPercent??50)+'%');stat('首段推进格斗额外热量',(w.boostLungeHeat??10)+' 点');}
         if(w.tuning){stat('射击间隔',w.tuning.interval+' 秒');stat('射程',w.tuning.range??'—');stat('弹速',w.tuning.speed??0);}
         if(w.energyMode==='heat'){stat('单发过热',w.heat.perShot+'%');stat('过热恢复',w.heat.recovery+'% / 秒');if(w.heat.fullCharge)stat('满蓄力过热',w.heat.fullCharge+'%');}
@@ -437,9 +445,9 @@ export class BaseUI {
         if(w.lockSeconds)stat('锁定时间',w.lockSeconds+' 秒');
         stat('部位破坏', (w.partBreakModifier??1)+'×');effect.append(stats);
         const replacements=document.createElement('section');replacements.className='weapon-replacement-panel';const heading=document.createElement('h3');heading.textContent='可替换武器';const list=document.createElement('div');list.className='weapon-replacement-list';replacements.append(heading,list);host.append(effect,replacements);
-        const raw=unitData(this.data,u.id),spec=loadoutSpec(raw,this.profile.kit),index=slot.startsWith('MAIN ')&&spec?(spec.defaults.mainOrders||spec.defaults.main.map((_,i)=>i+1)).indexOf(Number(slot.slice(5))):-1;
-        const options=index>=0&&spec?replacementKeys(raw,spec.defaults.main[index],index,spec.defaults.mainOrders?.[index]):[];
-        for(const key of options){const entry=raw.loadoutLibrary[key],button=document.createElement('button');button.className='replacement-weapon';button.dataset.weaponKey=key;const img=new Image();if(entry.weapon.icon)img.src=assetUrl(entry.weapon.icon);img.alt='';const body=document.createElement('span'),name=document.createElement('strong'),cost=document.createElement('small'),state=document.createElement('b');name.textContent=entry.weapon.name;cost.textContent=`COST +${entry.weapon.costIncrement||0}`;state.textContent=spec.keys[index]===key?'装备中':'选择';body.append(name,cost);button.append(img,body,state);button.disabled=spec.keys[index]===key||spec.keys.includes(key);button.onclick=()=>{const token=replaceMainWeapon(raw,this.profile.kit,index,key);this.setUnitKit(u.id,token,this.customizeSlot);this.customize();this.storage();};list.append(button);}
+        const raw=unitData(this.data,u.id),spec=activeLoadoutSpec(raw,this.profile.kit,!!this.customizeForm),sub=slot.startsWith('SUB '),order=Number(slot.match(/(?:MAIN|SUB) (\d+)/)?.[1]),orders=sub?spec?.defaults.secondaryOrders:spec?.defaults.mainOrders,index=(orders||[]).indexOf(order),selectedKeys=sub?spec?.defaults.secondary:spec?.keys;
+        const options=index>=0&&spec?(sub?secondaryReplacementKeys(raw,(this.customizeForm?raw.transformLoadouts:raw.weaponLoadouts)[spec.legacy].secondary[index],order,!!this.customizeForm):replacementKeys(raw,spec.defaults.main[index],index,order,!!this.customizeForm)):[];
+        for(const key of options){const entry=raw.loadoutLibrary[key],button=document.createElement('button');button.className='replacement-weapon';button.dataset.weaponKey=key;const img=new Image();if(entry.weapon.icon)img.src=assetUrl(entry.weapon.icon);const body=document.createElement('span'),name=document.createElement('strong'),cost=document.createElement('small'),state=document.createElement('b');name.textContent=entry.weapon.name;cost.textContent=`COST +${entry.weapon.costIncrement||0}`;const locked=!shieldWeaponAvailable(raw,key,spec.shield);state.textContent=locked?'需装备对应盾牌':selectedKeys[index]===key?'装备中':'选择';if(locked){button.style.opacity='.4';button.title='需要：'+shieldWeaponLabel(raw,key);}body.append(name,cost);button.append(img,body,state);button.disabled=locked||spec.keys.includes(key)||spec.defaults.secondary.includes(key);button.onclick=()=>{const token=(sub?replaceSecondaryWeapon:replaceMainWeapon)(raw,this.profile.kit,index,key,!!this.customizeForm);this.setUnitKit(u.id,token,this.customizeSlot);this.customize();this.storage();};list.append(button);}
         if(options.length<=1){const note=document.createElement('p');note.textContent=index<0?'固定武装，不可替换':'此槽位暂无其他兼容武器';list.append(note);}
         document.querySelectorAll('#armamentList .armament-card').forEach(c=>c.classList.toggle('selected',c===card));
       };
@@ -475,6 +483,8 @@ export class BaseUI {
       bindContext(card,()=>showContext(card,title.textContent,null,['未装备零件','暂无零件效果']));
       $('armamentList').append(card);
     }
+    if(u.abilities?.some(a=>a.type==='transform')){const toggle=document.createElement('button');toggle.id='customizeFormToggle';toggle.textContent=this.customizeForm?'变形后配置（点击切换变形前）':'变形前配置（点击切换变形后）';toggle.onclick=()=>{this.customizeForm=!this.customizeForm;this.selectedWeaponLabel=null;this.editorWeaponKey=null;this.customize();};document.querySelector('.custom-banner').append(toggle);}
+    mountShieldSlot(this);
     const selectTab = (tab) => {
       this.armamentTab = tab;
       document
@@ -829,7 +839,7 @@ export class BaseUI {
       images = this.images.units?.[unitId] || this.images;
     const c = canvas.getContext("2d");
     c.clearRect(0, 0, canvas.width, canvas.height);
-    const a = previewActor(this.data,this.profile,unitId,selectedKit);
+    const a = previewActor(this.data,this.profile,unitId,selectedKit);if(canvas.id==='hangarPreview')a.transformed=!!this.customizeForm;
     // ProjectGreed uses one map-cell camera and model origin, not sprite bounds.
     scale =
       ((Math.min(canvas.width, canvas.height) - 48) / 160) *

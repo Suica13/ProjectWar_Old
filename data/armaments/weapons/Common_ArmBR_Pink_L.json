@@ -227,12 +227,13 @@
     "balanceTemplate": "EF_GroundTypeBeamRifle",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
-    "movementPenaltyPercent": 0,
     "explicitLifetime": true,
     "editorOverrides": {
       "tuning.lifetime": 1.3020833333333335,
       "explicitLifetime": true
-    }
+    },
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0
   },
   "presentation": {
     "layers": [],

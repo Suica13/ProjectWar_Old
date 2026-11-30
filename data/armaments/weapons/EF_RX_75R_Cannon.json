@@ -225,7 +225,6 @@
     "presentationFamily": "cannon",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
-    "movementPenaltyPercent": 0,
     "parameters": {
       "kind": "shoulder_cannon",
       "lifetime": 3.1389508928571432,
@@ -246,7 +245,9 @@
       "tuning.lifetime": 3.1389508928571432,
       "explicitLifetime": true,
       "explosionDp": 468.75
-    }
+    },
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0
   },
   "presentation": {
     "layers": [],
