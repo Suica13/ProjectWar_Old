@@ -5,7 +5,7 @@ import {World} from '../public/simulation.js';import {isSniper} from '../public/
 import {updateArtillery} from '../public/artillery.js';
 const data=compileArmaments(JSON.parse(fs.readFileSync('public/assets/rgm79.json')),readArmory());
 test('handheld cannons collide normally, mounted cannons retain aimed ground explosion',()=>{
- for(const m of [data,...Object.values(data.roster)])for(const w of m.weapons){if(w.template==='cannon_handheld')assert.equal(w.projectile.groundTarget,false,w.id);if(m.unit.id==='RX_77_2'&&w.id==='Common_DoubleCannon')assert.equal(w.projectile.groundTarget,true,w.id);}
+ for(const m of [data,...Object.values(data.roster)])for(const w of m.weapons){if(w.template==='cannon_handheld')assert.equal(!!w.projectile.groundTarget,false,w.id);if(m.unit.id==='RX_77_2'&&w.id==='Common_DoubleCannon')assert.equal(w.projectile.groundTarget,true,w.id);}
 });
 test('grenade waits for native release and starts the throw immediately',()=>{
  const m=[data,...Object.values(data.roster)].find(m=>m.weapons.some(w=>w.throwRelease));const slot=m.weapons.findIndex(w=>w.throwRelease),w=m.weapons[slot];
@@ -21,8 +21,8 @@ test('mortar resets artillery animation for each scheduled shot',()=>{
  const a={input:{},artillery:{slot,x:100,y:0,startedAt:0,next:1,until:10,remaining:2,index:0},lastShot:{},hp:100,secondaryClipStart:0};
  const world={time:1,moveDisabled(){},emit(){emissions++;}};updateArtillery(world,a,m,.01);assert.equal(a.secondaryClipStart,1);assert.ok(emissions);assert.equal(a.secondaryClip,w.mortar.animations[0].clip);
 });
-test('only spray gun and light GM beam gun use beam-gun category; snipers are identified',()=>{
- for(const m of [data,...Object.values(data.roster)])for(const w of m.weapons){if(w.category==='beam_gun')assert.match(w.id,/^EF_(BeamSprayGun|BeamGun)(?:_Lv\d+)?$/);if(w.category==='sniper')assert.ok(isSniper(w));}
+test('beam-gun category retains beam payloads and snipers are identified',()=>{
+ for(const m of [data,...Object.values(data.roster)])for(const w of m.weapons){if(w.category==='beam_gun')assert.equal(w.type,'beam',w.id);if(w.category==='sniper')assert.ok(isSniper(w));}
 });
 
 test('special native kits survive profile validation while nonexistent kits are rejected',()=>{

@@ -1,0 +1,506 @@
+{
+  "schemaVersion": 2,
+  "id": "RB_79M",
+  "code": "RB-79M",
+  "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RB_79M/RB_79M.ini",
+  "materials": {
+    "textures": {
+      "RB_79M_Body_1.png": "textures/RB_79M_Body_1.png",
+      "RB_79M_ArmL_1.png": "textures/RB_79M_ArmL_1.png",
+      "RB_79M_ArmR_1.png": "textures/RB_79M_ArmR_1.png",
+      "CameraGun.png": "../../shared/equipment/b528bae833de20972cda88dd0bff80ba78a41b40a7b815f00d1895c7da30761a.png",
+      "RB_79M_Top_1.png": "textures/RB_79M_Top_1.png",
+      "RB_79M.png": "textures/RB_79M.png",
+      "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+      "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
+    },
+    "icon": "RB_79M.png"
+  },
+  "skeleton": {
+    "Pelvis": {
+      "x": 0,
+      "y": 0
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftArm": {
+      "x": -9,
+      "y": 0
+    },
+    "RightArm": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftShoulder": {
+      "x": -9,
+      "y": 0
+    },
+    "RightShoulder": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "RightWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment12": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment13": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment15": {
+      "x": 0,
+      "y": 0
+    },
+    "Head": {
+      "x": 0,
+      "y": 0
+    },
+    "Eye": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftFoot": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "LeftLeg": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "RightFoot": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    },
+    "RightLeg": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    }
+  },
+  "layers": [
+    {
+      "name": "ArmL",
+      "texture": "RB_79M_ArmL_1.png",
+      "bone": "LeftArm",
+      "order": 4,
+      "scale": 0.35,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "ArmR",
+      "texture": "RB_79M_ArmR_1.png",
+      "bone": "RightArm",
+      "order": 4,
+      "scale": 0.35,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "BoostReversing",
+      "texture": "BoostReversing_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 1,
+      "offset": {
+        "x": -1,
+        "y": -10
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "sustainedThrust": true
+      },
+      "scaleX": 1,
+      "independentClock": true
+    },
+    {
+      "name": "Boost",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 4.1,
+      "scale": 1,
+      "offset": {
+        "x": -1,
+        "y": -5
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Body",
+      "texture": "RB_79M_Body_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 0.35,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "Body_Turret",
+      "texture": "RB_79M_Top_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 0.35,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    }
+  ],
+  "animations": {
+    "EnterPilot": "../../animations/EnterPilot__AMX_002.json",
+    "QuitPilot": "../../animations/QuitPilot.json",
+    "NoPilotIdle": "../../animations/NoPilotIdle.json",
+    "Common_Idle": "../../animations/Common_Idle__EMS_10.json",
+    "Common_Dodge_L": "../../animations/Common_Dodge_L.json",
+    "Common_Dodge_R": "../../animations/Common_Dodge_R.json",
+    "OnMoving": "../../animations/OnMoving.json",
+    "OnMovingReversing": "../../animations/OnMovingReversing.json",
+    "OnMovingWalk": "../../animations/OnMovingWalk.json",
+    "Guard": "../../animations/Guard__AMX_002.json",
+    "Common_Dead": "../../animations/Common_Dead__AMX_002.json",
+    "Common_Stun": "../../animations/Common_Stun__AMX_002.json",
+    "Common_Daze": "../../animations/Common_Daze__AMX_002.json",
+    "Common_Stagger": "../../animations/Common_Stagger__AMX_002.json",
+    "Common_Cannon_Shoot_A": "../../animations/Common_Cannon_Shoot_A__AMX_002.json",
+    "Common_Shoot_A": "../../animations/Common_Shoot_A__AMX_002.json",
+    "Common_Shoot_A_FA": "../../animations/Common_Shoot_A_FA__AMX_002.json",
+    "Common_Melee_A": "../../animations/Common_Melee_A__FA_78_1.json",
+    "ImportedIdle": "../../animations/ImportedIdle.json"
+  },
+  "stats": {
+    "hp": 6500,
+    "en": 600,
+    "move": 5,
+    "mobility": 100,
+    "cost": 100,
+    "counterLimit": 1,
+    "accuracy": 110,
+    "partStructuralStrength": 110,
+    "partsBreakable": false,
+    "movementType": "ground",
+    "adaptability": {
+      "ground": 10,
+      "space": 100,
+      "water": 10,
+      "air": 10,
+      "atmosphere": 0,
+      "mountain": 10,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "ship": false,
+    "actionPoints": 10,
+    "sensors": {
+      "sight": 7,
+      "radar": 9,
+      "antiDetection": 0,
+      "revealOnDetection": false,
+      "antiDetect": false,
+      "stealth": false,
+      "stealthAqua": false,
+      "antiDetectAqua": false
+    },
+    "speed": 85
+  },
+  "attackBonuses": {
+    "melee": 0,
+    "shooting": 0,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 5,
+      "flat": 0
+    },
+    "shell": {
+      "percent": 10,
+      "flat": 25
+    },
+    "melee": {
+      "percent": 5,
+      "flat": 0
+    },
+    "dp": {
+      "percent": 5,
+      "flat": 0
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 0,
+    "blockChance": 0,
+    "coverage": 0,
+    "defenses": {
+      "beam": {
+        "percent": 1,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 1,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 1,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 1,
+        "flat": 0
+      }
+    }
+  },
+  "sourceStats": {
+    "enBeforeReduction": 600,
+    "enCapacityMultiplier": 1,
+    "hp": 5000,
+    "walkSpeed": 0.6,
+    "boostSpeed": 1.2,
+    "turnSpeed": 1,
+    "reaction": 100,
+    "shooting": 100,
+    "melee": 100,
+    "nativeTags": [
+      "RB_79M",
+      "Unit",
+      "MP",
+      "EFSF",
+      "0079",
+      "UC"
+    ],
+    "nativeSkills": [],
+    "balanceStatus": "native-level",
+    "accuracy": 110,
+    "unitLevel": 400,
+    "tacticalMoveBeforeBonus": 4,
+    "adaptability": {
+      "ground": 10,
+      "space": 100,
+      "water": 10,
+      "air": 10,
+      "mountain": 10,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 18,
+      "radar": 324,
+      "antiDetection": 0
+    },
+    "v17BaseHp": 5000,
+    "technologyEra": "0079T1",
+    "actionTurnSpeed": 1,
+    "mobilityMoveTarget": 5
+  },
+  "presentation": {
+    "shield": false,
+    "mapScale": 1,
+    "battleScale": 1,
+    "idle": "Common_Idle",
+    "move": "OnMoving",
+    "stagger": "Common_Stagger",
+    "dodge": "Common_Dodge_L",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "OnMovingWalk",
+    "movement": "boost",
+    "moveSoundKey": "moveSound"
+  },
+  "name": "铁球M型",
+  "faction": "EFSF",
+  "tags": [
+    "EFSF",
+    "0079T1"
+  ],
+  "localization": {
+    "zh": {
+      "name": "铁球M型",
+      "description": "装备了机雷夹舱的铁球,用于宇宙空间中的布防作业"
+    },
+    "en": {
+      "name": "Ball M Type",
+      "description": "Ball equipped with a mine-dispersal pod, designed for defensive operations in space"
+    },
+    "ja": {}
+  },
+  "weapons": {
+    "Common_Cqb_A": {
+      "ref": "Common_Cqb_A__lv1",
+      "overrides": {
+        "attack": {
+          "steps": [
+            {
+              "animation": "Common_Melee_A",
+              "delay": 0
+            },
+            {
+              "weaponDisplayIndex": 1,
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "swingEffects": [
+                "Cqb_Fire_1_White_R"
+              ],
+              "delay": 0.6
+            },
+            {
+              "delay": 1.4
+            }
+          ],
+          "startAnimation": "Common_Melee_A"
+        },
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Cqb/Common_Cqb_A.gw",
+          "barrels": [
+            {
+              "id": "Common_Cqb_A",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "muzzle": {
+          "bone": "Body",
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "remove": [
+        "swingEffects"
+      ]
+    }
+  },
+  "mechanics": [
+    {
+      "id": "movement",
+      "name": "地面移动",
+      "status": "implemented"
+    },
+    {
+      "id": "special_Common_MineLauncher_Continuous_Back_Space_RB_79M",
+      "name": "special_Common_MineLauncher_Continuous_Back_Space_RB_79M",
+      "source": "Units/BattleUnits/Weapon/Sp/Common_MineLauncher_Continuous_Back_Space_RB_79M.gw",
+      "status": "review"
+    }
+  ],
+  "weaponKits": [
+    {
+      "id": "standard",
+      "name": "标准套件",
+      "cost": 0,
+      "weapons": [
+        "Common_Cqb_A"
+      ],
+      "conversionBaseCost": 0
+    }
+  ],
+  "description": "装备了机雷夹舱的铁球,用于宇宙空间中的布防作业",
+  "costBalance": {
+    "nativeLevel": 400,
+    "levelMultiplier": 0.25,
+    "published": 100
+  },
+  "nativeLayoutRevision": 1,
+  "deferredWeapons": [],
+  "skills": [
+    {
+      "id": "Common_CameraGun",
+      "type": "recon",
+      "name": "摄像枪",
+      "reconMode": "camera",
+      "range": 15,
+      "enCost": 30,
+      "actionCost": 3,
+      "maxUses": 99,
+      "consumeAction": false,
+      "waterOnly": false,
+      "durationRounds": 2,
+      "cooldownTurns": 1,
+      "effect": "Light_75_NotAttached",
+      "sound": {
+        "file": "../../sounds/Detect_4.ogg",
+        "volume": 0.5
+      },
+      "localization": {
+        "zh": {
+          "name": "摄像枪"
+        },
+        "en": {
+          "name": "Camera Gun"
+        },
+        "ja": {
+          "name": "カメラガン"
+        }
+      },
+      "minRange": 10,
+      "areaSight": 3,
+      "areaRadar": 3,
+      "description": "射程10～15格，消耗3 AP与30 EN；揭露目标半径3格视野并探测敌人，持续至下次己方回合。"
+    }
+  ],
+  "nativeCombatRevision": 1,
+  "unitTags": [
+    "MobilePod",
+    "Recon"
+  ],
+  "transport": {
+    "slotCost": 1,
+    "loadTags": [
+      "CanLoadInto"
+    ]
+  },
+  "hangars": [],
+  "refits": [],
+  "pilotForms": [],
+  "production": {
+    "enabled": true,
+    "refitFrom": []
+  }
+}

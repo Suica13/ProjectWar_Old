@@ -1,10 +1,10 @@
 {
   "id": "EF_BeamSaber_A_Blue",
-  "name": "光束军刀_A_Blue Lv1",
+  "name": "光束军刀_A_Blue",
   "sourceUnit": "RGM_79",
   "weapon": {
     "id": "EF_BeamSaber_A_Blue",
-    "name": "光束军刀_A_Blue Lv1",
+    "name": "光束军刀_A_Blue",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -130,7 +130,7 @@
     },
     "localization": {
       "zh": {
-        "name": "光束军刀_A_Blue Lv1"
+        "name": "光束军刀_A_Blue"
       }
     },
     "requiredParts": [
@@ -1099,7 +1099,7 @@
       }
     },
     "textures": {
-      "EF_BeamSaber_Blue.png": "weapons/shared-melee/EF_BeamSaber_Blue.png"
+      "EF_BeamSaber_Blue.png": "shared/equipment/00587212c25e4162cf78a49d3409cbc2c71f718ff3a13424b86197f1e1344d2b.png"
     }
   },
   "mountType": "handheld",

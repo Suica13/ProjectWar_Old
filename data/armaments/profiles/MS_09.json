@@ -333,14 +333,14 @@
     "MS_09_LegL_1.png": "textures/MS_09_LegL_1.png",
     "MS_09_LegR_1.png": "textures/MS_09_LegR_1.png",
     "ZN_120mmMG.png": "textures/ZN_120mmMG.png",
-    "ZN_380mmBazooka.png": "textures/ZN_380mmBazooka.png",
-    "ZN_HeatSaber.png": "textures/ZN_HeatSaber.png",
+    "ZN_380mmBazooka.png": "../../shared/equipment/80ffd1d9a050edc3bef0e3e1df3f288e83b18980348764dc140728006a5e2c40.png",
+    "ZN_HeatSaber.png": "../../shared/equipment/45e162e226912484b2c89d24c32d70b43ad7bb5cdb1587f890b1aca88b4709b3.png",
     "MS_09_ArmL_2.png": "textures/MS_09_ArmL_2.png",
     "MS_09.png": "textures/MS_09.png",
     "MS_09_Eye_1.png": "textures/MS_09_Eye_1.png",
-    "Boost_1.png": "textures/Boost_1.png",
+    "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
     "HoverMove_1.png": "textures/HoverMove_1.png",
-    "BoostReversing_1.png": "textures/BoostReversing_1.png"
+    "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
   },
   "animations": {
     "EnterPilot": {
@@ -9563,7 +9563,7 @@
           }
         },
         "textures": {
-          "ZN_120mmMG.png": "weapons/ZN_120mmMG@MS_09/ZN_120mmMG.png"
+          "ZN_120mmMG.png": "shared/equipment/72ff468788104e4bd48141a0116ecc8408739c79388acb5581abfd74be4e3643.png"
         }
       }
     },
@@ -10064,7 +10064,7 @@
           }
         },
         "textures": {
-          "ZN_120mmMG.png": "weapons/ZN_120mmMG@MS_09/ZN_120mmMG.png"
+          "ZN_120mmMG.png": "shared/equipment/72ff468788104e4bd48141a0116ecc8408739c79388acb5581abfd74be4e3643.png"
         }
       }
     }

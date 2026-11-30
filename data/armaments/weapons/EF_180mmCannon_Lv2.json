@@ -611,7 +611,7 @@
       }
     },
     "textures": {
-      "EF_180mmCannon.png": "weapons/EF_180mmCannon/EF_180mmCannon.png"
+      "EF_180mmCannon.png": "shared/equipment/1dd4ba51a6f60e5c789b1bba71ac2c94995644543dd460c9662d72e963ab7b94.png"
     }
   },
   "mountType": "handheld",

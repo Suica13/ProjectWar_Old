@@ -1,0 +1,155 @@
+{
+  "unit": "MS_06F_EFSF",
+  "wip": true,
+  "allowedWeapons": [
+    "ZN_HeatHawk_A",
+    "ZN_120mmMG",
+    "ZN_270mmBazooka"
+  ],
+  "handheldSlots": {
+    "0": "ZN_HeatHawk_A",
+    "1": "ZN_120mmMG",
+    "3": "ZN_270mmBazooka"
+  },
+  "fixedSlots": {
+    "2": "Empty"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_0",
+      "name": "120mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "120mm机枪套件"
+        },
+        "en": {
+          "name": "120mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "120mmマシンガン装備"
+        }
+      }
+    },
+    {
+      "id": "kit_1",
+      "name": "270mm火箭筒套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "kit_0": 1,
+    "kit_1": 3
+  },
+  "kitMainSlots": {
+    "kit_0": [
+      0,
+      1
+    ],
+    "kit_1": [
+      0,
+      3
+    ]
+  },
+  "actions": [
+    "Common_Push_A@MS_06F_EFSF"
+  ],
+  "attributes": {
+    "name": "扎古II[EFSF]",
+    "stats": {
+      "hp": 23500,
+      "en": 675,
+      "cost": 100,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 75,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 10,
+      "melee": 0,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 5,
+        "flat": 17.5
+      },
+      "beam": {
+        "percent": 2.5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 2.5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 2.5,
+        "flat": 0
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 0.5,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1,
+    "duel": {
+      "boostRecoverSpeed": 25,
+      "boostOverHeatRecoverSpeed": 35
+    }
+  },
+  "mobility": {
+    "moveSpeed": 0.6541666666666667,
+    "boostSpeed": 1.3083333333333333,
+    "moveRotateSpeed": 110.94366926962348,
+    "boostRotateSpeed": 110.94366926962348,
+    "moveAccelerationTime": 0.1,
+    "moveFrontSpeedModifier": 1,
+    "moveSideSpeedModifier": 0.9,
+    "moveBackSpeedModifier": 0.8,
+    "boostFrontSpeedModifier": 1,
+    "boostSideSpeedModifier": 0.85,
+    "boostBackSpeedModifier": 0.7,
+    "boostStartForceSpeed": 1.8666666666666665,
+    "boostStartForceFromRest": 0,
+    "boostStartForceAccelerationTime": 0.1,
+    "boostStartForceHoldTime": 0.25,
+    "boostStartForceDecelerationTime": 0.1,
+    "worldScale": 240,
+    "shield": {
+      "shieldMoveSpeedPerBuff": 0.95,
+      "shieldBoostSpeedPerBuff": 0.95
+    },
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06F_EFSF/MS_06F_EFSF.ini"
+  }
+}

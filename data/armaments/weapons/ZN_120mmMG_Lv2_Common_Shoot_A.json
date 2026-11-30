@@ -825,7 +825,7 @@
       }
     },
     "textures": {
-      "ZN_120mmMG.png": "weapons/ZN_120mmMG@EMS_10/ZN_120mmMG.png"
+      "ZN_120mmMG.png": "shared/equipment/72ff468788104e4bd48141a0116ecc8408739c79388acb5581abfd74be4e3643.png"
     }
   },
   "nativeBalanceSource": {

@@ -1,6 +1,6 @@
 {
   "id": "EF_BeamDagger_Double_AALDE",
-  "name": "近身格斗_[双持动画] Lv1",
+  "name": "近身格斗_[双持动画]",
   "sourceUnit": "RX_78XX",
   "mountType": "handheld",
   "weapon": {
@@ -274,9 +274,16 @@
     "balanceStatus": "placeholder",
     "template": "melee_A_A_L_Double_G_Common_Pose_A",
     "meleeEffects": [
-      [],
-      [],
-      [],
+      [
+        "Cqb_Fire_1_Pink_R_S"
+      ],
+      [
+        "Cqb_Fire_1_Pink_L_S"
+      ],
+      [
+        "Cqb_Fire_1_Pink_R_S",
+        "Cqb_Fire_1_Pink_L_S"
+      ],
       []
     ],
     "swingEffects": [
@@ -310,7 +317,8 @@
     "boostLungeHeat": 10,
     "boostSpeedPenalty": 0,
     "turnSpeedPenalty": 0,
-    "mobilityModifierVersion": 1
+    "mobilityModifierVersion": 1,
+    "swingAnchor": "weapon"
   },
   "presentation": {
     "layers": [
@@ -336,7 +344,7 @@
       }
     ],
     "textures": {
-      "EF_BeamDagger.png": "weapons/EF_BeamDagger_Double_AALDE/EF_BeamDagger.png"
+      "EF_BeamDagger.png": "shared/equipment/176d640d5078b108a452aced54e68e6ea64de3e66148212b3fc0a8aeaa7f400a.png"
     },
     "animations": {
       "Common_Melee_A": {

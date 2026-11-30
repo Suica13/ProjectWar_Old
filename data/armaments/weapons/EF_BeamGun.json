@@ -1,6 +1,6 @@
 {
   "id": "EF_BeamGun",
-  "name": "光束枪_[A动画] Lv1",
+  "name": "光束枪_[A动画]",
   "sourceUnit": "RGM_79_Commander",
   "mountType": "handheld",
   "weapon": {
@@ -727,7 +727,7 @@
       }
     },
     "textures": {
-      "EF_BeamGun.png": "weapons/EF_BeamGun/EF_BeamGun.png"
+      "EF_BeamGun.png": "shared/equipment/2cb98fa13016f8107a563616787bd30adf06e3c17a1e65b807a3a16a9082a70a.png"
     }
   },
   "nativeBalanceSource": {

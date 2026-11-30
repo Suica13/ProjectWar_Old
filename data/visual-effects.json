@@ -1077,6 +1077,381 @@
       "sounds": [],
       "source": "MOD native turret shoot_flame: Beam_Fire_1_Yellow",
       "duration": 0.4166666666666667
+    },
+    "BZ_Fire_1_XS": {
+      "texture": "textures/BZ_Fire_1.png",
+      "frames": 5,
+      "startFrame": 0,
+      "endFrame": 4,
+      "fps": 6,
+      "scaleFrom": 0.5,
+      "scaleTo": 0.5,
+      "alpha": 0.85,
+      "rotation": -90,
+      "offset": {
+        "x": -2.5,
+        "y": 10
+      },
+      "drift": 0,
+      "attached": false,
+      "sounds": [],
+      "source": "MOD native turret shoot_flame: BZ_Fire_1_XS",
+      "duration": 0.8333333333333334
+    },
+    "Explosion_Hit_1_XL": {
+      "texture": "textures/Explosion_Hit_1.png",
+      "frames": 5,
+      "startFrame": 0,
+      "endFrame": 4,
+      "fps": 9,
+      "scaleFrom": 2.75,
+      "scaleTo": 2.75,
+      "alpha": 0.85,
+      "rotation": -90,
+      "offset": {
+        "x": -1,
+        "y": 0
+      },
+      "drift": 0,
+      "sounds": [
+        {
+          "file": "../sounds/Explosion_Hit_1.ogg",
+          "volume": 0.35
+        }
+      ],
+      "source": "MOD native Explosion_Hit_1_XL",
+      "duration": 0.5555555555555556
+    },
+    "Explosion_Hit_2_XS": {
+      "texture": "textures/Explosion_Hit_2.png",
+      "frames": 6,
+      "startFrame": 0,
+      "endFrame": 5,
+      "fps": 9,
+      "scaleFrom": 0.4,
+      "scaleTo": 0.4,
+      "alpha": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "drift": 0,
+      "sounds": [
+        {
+          "file": "../sounds/Explosion_Hit_1.ogg",
+          "volume": 0.35
+        }
+      ],
+      "source": "MOD native Explosion_Hit_2_XS",
+      "duration": 0.6666666666666666
+    },
+    "Railgun_Fire_1": {
+      "texture": "textures/Railgun_Fire_1.png",
+      "frames": 5,
+      "startFrame": 0,
+      "endFrame": 4,
+      "fps": 6,
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "alpha": 0.85,
+      "rotation": -90,
+      "offset": {
+        "x": 0,
+        "y": 40
+      },
+      "drift": 0,
+      "attached": true,
+      "sounds": [],
+      "source": "MOD native turret shoot_flame: Railgun_Fire_1",
+      "duration": 0.8333333333333334
+    },
+    "Explosion_Hit_2_L": {
+      "texture": "textures/Explosion_Hit_2.png",
+      "frames": 6,
+      "startFrame": 0,
+      "endFrame": 5,
+      "fps": 9,
+      "scaleFrom": 1.35,
+      "scaleTo": 1.35,
+      "alpha": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "drift": 0,
+      "sounds": [
+        {
+          "file": "../sounds/Explosion_Hit_1.ogg",
+          "volume": 0.35
+        }
+      ],
+      "source": "MOD native Explosion_Hit_2_L",
+      "duration": 0.6666666666666666
+    },
+    "Cannon_Fire_1": {
+      "texture": "textures/Cannon_Fire_1.png",
+      "frames": 6,
+      "startFrame": 0,
+      "endFrame": 5,
+      "fps": 6,
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "alpha": 1,
+      "rotation": -90,
+      "offset": {
+        "x": -2.5,
+        "y": 20
+      },
+      "drift": 0,
+      "attached": false,
+      "sounds": [],
+      "source": "MOD native turret shoot_flame: Cannon_Fire_1",
+      "duration": 1
+    },
+    "Explosion_Hit_1_L": {
+      "texture": "textures/Explosion_Hit_1.png",
+      "frames": 5,
+      "startFrame": 0,
+      "endFrame": 4,
+      "fps": 9,
+      "scaleFrom": 1.85,
+      "scaleTo": 1.85,
+      "alpha": 0.85,
+      "rotation": -90,
+      "offset": {
+        "x": -1,
+        "y": 10
+      },
+      "drift": 0,
+      "sounds": [
+        {
+          "file": "../sounds/Explosion_Hit_1.ogg",
+          "volume": 0.35
+        }
+      ],
+      "source": "MOD native Explosion_Hit_1_L",
+      "duration": 0.5555555555555556
+    },
+    "Beam_Hit_1_S_Pink": {
+      "texture": "textures/Beam_Hit_1_Pink.png",
+      "frames": 6,
+      "startFrame": 0,
+      "endFrame": 5,
+      "fps": 12,
+      "scaleFrom": 0.35,
+      "scaleTo": 0.35,
+      "alpha": 0.75,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 10
+      },
+      "drift": 45,
+      "sounds": [
+        {
+          "file": "../sounds/Beam_Hit_1.ogg",
+          "volume": 0.15
+        }
+      ],
+      "source": "Resource/Image/Fx/Weapon/Beam/Common/Beam_Hit_1_Pink.gw",
+      "duration": 0.5
+    },
+    "Beam_Fire_1_Pink_S": {
+      "texture": "textures/Beam_Fire_1_Pink.png",
+      "frames": 5,
+      "startFrame": 0,
+      "endFrame": 4,
+      "fps": 12,
+      "scaleFrom": 0.3,
+      "scaleTo": 0.3,
+      "alpha": 0.85,
+      "rotation": -90,
+      "offset": {
+        "x": 0,
+        "y": 25
+      },
+      "drift": 0,
+      "attached": true,
+      "sounds": [],
+      "source": "MOD native turret shoot_flame: Beam_Fire_1_Pink_S",
+      "duration": 0.4166666666666667
+    },
+    "Beam_Exp_1_Pink": {
+      "texture": "textures/Beam_Exp_1_Pink.png",
+      "frames": 4,
+      "startFrame": 0,
+      "endFrame": 3,
+      "fps": 8.100000000000001,
+      "scaleFrom": 1.5,
+      "scaleTo": 2,
+      "alpha": 0.85,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "drift": 60,
+      "sounds": [
+        {
+          "file": "../sounds/Beam_Hit_2.ogg",
+          "volume": 0.85
+        }
+      ],
+      "source": "MOD native Beam_Exp_1_Pink",
+      "duration": 0.4938271604938271
+    },
+    "Beam_Charge_3_Pink": {
+      "texture": "textures/Beam_Charge_3_Pink.png",
+      "frames": 5,
+      "startFrame": 0,
+      "endFrame": 4,
+      "fps": 9,
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "alpha": 1,
+      "rotation": -90,
+      "offset": {
+        "x": 0,
+        "y": 40
+      },
+      "drift": 0,
+      "attached": true,
+      "sounds": [],
+      "source": "MOD native turret shoot_flame: Beam_Charge_3_Pink",
+      "duration": 0.5555555555555556
+    },
+    "Flash_1_N": {
+      "texture": "textures/Flash_1.png",
+      "frames": 1,
+      "startFrame": 0,
+      "endFrame": 0,
+      "fps": 60,
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "alpha": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "drift": 0,
+      "sounds": [],
+      "source": "MOD native Flash_1_N",
+      "duration": 0.016666666666666666
+    },
+    "Beam_Exp_1_Yellow": {
+      "texture": "textures/Beam_Exp_1_Yellow.png",
+      "frames": 4,
+      "startFrame": 0,
+      "endFrame": 3,
+      "fps": 8.100000000000001,
+      "scaleFrom": 1.5,
+      "scaleTo": 2,
+      "alpha": 0.85,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "drift": 60,
+      "sounds": [
+        {
+          "file": "../sounds/Beam_Hit_2.ogg",
+          "volume": 0.85
+        }
+      ],
+      "source": "MOD native Beam_Exp_1_Yellow",
+      "duration": 0.4938271604938271
+    },
+    "Beam_Charge_3_Yellow": {
+      "texture": "textures/Beam_Charge_3_Yellow.png",
+      "frames": 5,
+      "startFrame": 0,
+      "endFrame": 4,
+      "fps": 9,
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "alpha": 1,
+      "rotation": -90,
+      "offset": {
+        "x": 0,
+        "y": 40
+      },
+      "drift": 0,
+      "attached": true,
+      "sounds": [],
+      "source": "MOD native turret shoot_flame: Beam_Charge_3_Yellow",
+      "duration": 0.5555555555555556
+    },
+    "Beam_Hit_2_Blue": {
+      "texture": "textures/Beam_Hit_2_Blue.png",
+      "frames": 6,
+      "startFrame": 0,
+      "endFrame": 5,
+      "fps": 12,
+      "scaleFrom": 0.85,
+      "scaleTo": 0.85,
+      "alpha": 0.85,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 20
+      },
+      "drift": 45,
+      "sounds": [
+        {
+          "file": "../sounds/Beam_Hit_1.ogg",
+          "volume": 0.25
+        }
+      ],
+      "source": "MOD native Beam_Hit_2_Blue",
+      "duration": 0.5
+    },
+    "Beam_Fire_1_Blue": {
+      "texture": "textures/Beam_Fire_1_Blue.png",
+      "frames": 5,
+      "startFrame": 0,
+      "endFrame": 4,
+      "fps": 12,
+      "scaleFrom": 0.6,
+      "scaleTo": 0.6,
+      "alpha": 0.85,
+      "rotation": -90,
+      "offset": {
+        "x": 0,
+        "y": 25
+      },
+      "drift": 0,
+      "attached": true,
+      "sounds": [],
+      "source": "MOD native turret shoot_flame: Beam_Fire_1_Blue",
+      "duration": 0.4166666666666667
+    },
+    "Beam_Hit_1_S_Yellow": {
+      "texture": "textures/Beam_Hit_1_Yellow.png",
+      "frames": 6,
+      "startFrame": 0,
+      "endFrame": 5,
+      "fps": 12,
+      "scaleFrom": 0.35,
+      "scaleTo": 0.35,
+      "alpha": 0.75,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 10
+      },
+      "drift": 45,
+      "sounds": [
+        {
+          "file": "../sounds/Beam_Hit_1.ogg",
+          "volume": 0.15
+        }
+      ],
+      "source": "MOD native Beam_Hit_1_S_Yellow",
+      "duration": 0.5
     }
   },
   "deathTransition": {

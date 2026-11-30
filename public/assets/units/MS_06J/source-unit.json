@@ -17,14 +17,14 @@
       "MS_06J_FootR_1.png": "textures/MS_06J_FootR_1.png",
       "MS_06J_LegR_1.png": "textures/MS_06J_LegR_1.png",
       "ZN_120mmMG.png": "textures/ZN_120mmMG.png",
-      "ZN_270mmBazooka.png": "textures/ZN_270mmBazooka.png",
-      "ZN_MagellaCannon.png": "textures/ZN_MagellaCannon.png",
+      "ZN_270mmBazooka.png": "../../shared/equipment/05b0e64f3bc0b8511dcfc42d261c789fd3df3e8ca46963fb03323a52d2814375.png",
+      "ZN_MagellaCannon.png": "../../shared/equipment/fe3279254f8c4937a25ef74541106b5e282a97fbccf7bed3d44f8d02975ce74f.png",
       "ZN_MagellaCannon_Backpack.png": "textures/ZN_MagellaCannon_Backpack.png",
       "ZN_HeatHawk.png": "textures/ZN_HeatHawk.png",
       "MS_06J.png": "textures/MS_06J.png",
       "MS_06J_Eye_1.png": "textures/MS_06J_Eye_1.png",
-      "Boost_1.png": "textures/Boost_1.png",
-      "BoostReversing_1.png": "textures/BoostReversing_1.png"
+      "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+      "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
     },
     "icon": "MS_06J.png"
   },

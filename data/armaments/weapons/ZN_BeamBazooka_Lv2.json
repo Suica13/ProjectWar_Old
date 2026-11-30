@@ -727,7 +727,7 @@
       }
     },
     "textures": {
-      "ZN_BeamBazooka.png": "weapons/ZN_BeamBazooka/ZN_BeamBazooka.png"
+      "ZN_BeamBazooka.png": "shared/equipment/5c87a8f617527e553712eea16edf6e91fbac3ff3e6b359cf3d9e9640666a133b.png"
     }
   },
   "nativeBalanceSource": {

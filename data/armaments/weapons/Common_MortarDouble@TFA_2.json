@@ -239,7 +239,7 @@
       "en": 0
     },
     "tuning": {
-      "magazine": 5,
+      "magazine": 6,
       "reload": 2,
       "interval": 1,
       "windup": 0,
@@ -345,7 +345,10 @@
       "Common_MortarDouble_L"
     ],
     "actionCost": 5,
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "parameters": {
+      "magazine": 6
+    }
   },
   "presentation": {
     "layers": [],

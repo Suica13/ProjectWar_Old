@@ -1,0 +1,155 @@
+{
+  "unit": "MS_05S",
+  "wip": true,
+  "allowedWeapons": [
+    "ZN_HeatHawk_A",
+    "ZN_105mmMG",
+    "ZN_270mmBazookaEarly"
+  ],
+  "handheldSlots": {
+    "0": "ZN_HeatHawk_A",
+    "1": "ZN_105mmMG",
+    "3": "ZN_270mmBazookaEarly"
+  },
+  "fixedSlots": {
+    "2": "Empty"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_0",
+      "name": "105mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "105mm机枪套件"
+        },
+        "en": {
+          "name": "105mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "105mmマシンガン装備"
+        }
+      }
+    },
+    {
+      "id": "kit_1",
+      "name": "270mm火箭筒套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "kit_0": 1,
+    "kit_1": 3
+  },
+  "kitMainSlots": {
+    "kit_0": [
+      0,
+      1
+    ],
+    "kit_1": [
+      0,
+      3
+    ]
+  },
+  "actions": [
+    "Common_Push_A@MS_05S"
+  ],
+  "attributes": {
+    "name": "旧扎古[指挥官式样]",
+    "stats": {
+      "hp": 19800,
+      "en": 675,
+      "cost": 100,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 75,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 10,
+      "melee": 5,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 2.5,
+        "flat": 12.5
+      },
+      "beam": {
+        "percent": 2.5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 2.5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 2.5,
+        "flat": 0
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 0.5,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1,
+    "duel": {
+      "boostRecoverSpeed": 25,
+      "boostOverHeatRecoverSpeed": 35
+    }
+  },
+  "mobility": {
+    "moveSpeed": 0.6541666666666667,
+    "boostSpeed": 1.3083333333333333,
+    "moveRotateSpeed": 108.07888029396936,
+    "boostRotateSpeed": 108.07888029396936,
+    "moveAccelerationTime": 0.1,
+    "moveFrontSpeedModifier": 1,
+    "moveSideSpeedModifier": 0.9,
+    "moveBackSpeedModifier": 0.8,
+    "boostFrontSpeedModifier": 1,
+    "boostSideSpeedModifier": 0.85,
+    "boostBackSpeedModifier": 0.7,
+    "boostStartForceSpeed": 1.8666666666666665,
+    "boostStartForceFromRest": 0,
+    "boostStartForceAccelerationTime": 0.1,
+    "boostStartForceHoldTime": 0.25,
+    "boostStartForceDecelerationTime": 0.1,
+    "worldScale": 240,
+    "shield": {
+      "shieldMoveSpeedPerBuff": 0.95,
+      "shieldBoostSpeedPerBuff": 0.95
+    },
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_05/MS_05S.ini"
+  }
+}

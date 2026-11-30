@@ -2,14 +2,17 @@
   "unit": "GAT_X105_S",
   "wip": true,
   "allowedWeapons": [
-    "OMNI_GAT_X105_S_ThrowBoomerang"
+    "OMNI_GAT_X105_AntiShipSword_BF_B"
   ],
   "handheldSlots": {
-    "0": "OMNI_GAT_X105_S_ThrowBoomerang"
+    "0": "OMNI_GAT_X105_AntiShipSword_BF_B"
   },
   "fixedSlots": {
     "1": "Common_DoubleVulcan_MS@GAT_X105_S",
-    "2": "none@GAT_X105_S"
+    "2": "none@GAT_X105_S",
+    "3": "PhaseShiftSwitch",
+    "4": "OMNI_GAT_X105_S_ThrowBoomerang",
+    "5": "OMNI_GAT_X105_S_RocketAnchor"
   },
   "kitMelee": {},
   "kits": [
@@ -29,7 +32,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@GAT_X105_S"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "强袭高达[S]",
@@ -123,5 +126,42 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "OMNI_GAT_X105_AntiShipSword_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleVulcan_MS@GAT_X105_S",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "PhaseShiftSwitch",
+        "role": "secondary",
+        "order": 3
+      }
+    ]
+  },
+  "secondaryWeaponSlots": {
+    "2": [
+      "PhaseShiftSwitch"
+    ]
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "Common_Push_A",
+      "OMNI_GAT_X105_S_ThrowBoomerang",
+      "OMNI_GAT_X105_S_RocketAnchor",
+      "OMNI_GAT_X105_AntiShipSword_BF_B"
+    ]
   }
 }

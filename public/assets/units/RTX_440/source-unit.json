@@ -19,12 +19,12 @@
       "RTX_440_GroundTypeRocket.png": "textures/RTX_440_GroundTypeRocket.png",
       "RTX_440_GroundTypeMissile.png": "textures/RTX_440_GroundTypeMissile.png",
       "RTX_440_GroundTypeMine.png": "textures/RTX_440_GroundTypeMine.png",
-      "RTX_440_Cannon_1.png": "textures/RTX_440_Cannon_1.png",
+      "RTX_440_Cannon_1.png": "../../shared/equipment/66d6c5a426f423f38d365b0bc2d41589dfa614cd7b7813e024a621652837a2c5.png",
       "RTX_440_LegL_S_1.png": "textures/RTX_440_LegL_S_1.png",
       "RTX_440_LegR_S_1.png": "textures/RTX_440_LegR_S_1.png",
       "RTX_440.png": "textures/RTX_440.png",
-      "Boost_1.png": "textures/Boost_1.png",
-      "BoostReversing_1.png": "textures/BoostReversing_1.png"
+      "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+      "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
     },
     "icon": "RTX_440.png"
   },

@@ -98,6 +98,7 @@ export class LocalMotion {
    if(old.entryActive&&!a.entryActive)this.settleEntry(id,now,state.time);
    const disabled=a.hp<=0||!!a.stun,wasDisabled=old.hp<=0||!!old.stun;
    const own=disabled?disabledMotionState(old):pilotState(old),input=old.input;
+   own.en=Math.max(0,(own.en??old.en)-Math.max(0,(a.psEnergySpent||0)-(old.psEnergySeen||0)));own.psEnergySeen=a.psEnergySpent||0;if(a.cloakBrokenAt>=(old.cloakStartedAt??Infinity))own.opticalCloaked=false;
    const oldClip=old.clip,oldClipStart=old.clipStart;
    if(disabled)own.disabledMotion=wasDisabled?structuredClone(old.disabledMotion):{x:old.vx||0,y:old.vy||0};
    // Preserve local action edge state along with pilot-owned fields.

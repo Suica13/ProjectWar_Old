@@ -1,11 +1,11 @@
 {
   "id": "ZN_HeatSword_MS_07B3_BF_B",
-  "name": "热能剑_B3_BF Lv1",
+  "name": "热能剑_B3_BF",
   "sourceUnit": "MS_07B3",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_HeatSword_MS_07B3_BF_B",
-    "name": "热能剑_B3_BF Lv1",
+    "name": "热能剑_B3_BF",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -141,7 +141,7 @@
     "levelSource": "Units/BattleUnits/Weapon/Cqb/ZN_HeatSword_MS_07B3_BF.gw",
     "localization": {
       "zh": {
-        "name": "热能剑_B3_BF Lv1"
+        "name": "热能剑_B3_BF"
       }
     },
     "source": {
@@ -2163,7 +2163,7 @@
       }
     },
     "textures": {
-      "ZN_HeatSword_MS_07B3.png": "weapons/ZN_HeatSword_MS_07B3_BF_B@MS_07B3/ZN_HeatSword_MS_07B3.png"
+      "ZN_HeatSword_MS_07B3.png": "shared/equipment/0e2388ba9fa9b2e3e84f96d525f794a678933abd198a231477b421f0ddcf5ad5.png"
     }
   },
   "nativeBalanceSource": {

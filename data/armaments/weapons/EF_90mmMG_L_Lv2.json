@@ -328,7 +328,7 @@
       }
     ],
     "textures": {
-      "EF_90mmMG.png": "weapons/EF_90mmMG_L/EF_90mmMG.png"
+      "EF_90mmMG.png": "shared/equipment/faefe38d7baa1f58e6a4fee252597fbe9c5fc0449806fd48d0085528e5ab6a29.png"
     },
     "animations": {
       "Common_Shoot_A_L": {

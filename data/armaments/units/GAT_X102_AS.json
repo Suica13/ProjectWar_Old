@@ -3,17 +3,20 @@
   "wip": true,
   "allowedWeapons": [
     "EF_BeamSaber_A",
-    "OMNI_GAT_X102_BR@GAT_X102_AS"
+    "OMNI_GAT_X102_BR@GAT_X102_AS",
+    "EF_BeamSaber_A_Lv2"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_A",
-    "4": "OMNI_GAT_X102_BR@GAT_X102_AS"
+    "4": "OMNI_GAT_X102_BR@GAT_X102_AS",
+    "7": "EF_BeamSaber_A_Lv2"
   },
   "fixedSlots": {
     "1": "Common_Railgun@GAT_X102_AS",
     "2": "none@GAT_X102_AS",
     "3": "OMNI_GAT_X102_AS_MS",
-    "5": "Common_DoubleVulcan_MS@GAT_X102_AS"
+    "5": "Common_DoubleVulcan_MS@GAT_X102_AS",
+    "6": "PhaseShiftSwitch"
   },
   "kitMelee": {},
   "kits": [
@@ -36,7 +39,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@GAT_X102_AS"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "决斗高达[AS]",
@@ -130,5 +133,51 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "OMNI_GAT_X102_BR@GAT_X102_AS",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS@GAT_X102_AS",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_Railgun@GAT_X102_AS",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "OMNI_GAT_X102_AS_MS",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "PhaseShiftSwitch",
+        "role": "secondary",
+        "order": 3
+      }
+    ]
+  },
+  "secondaryWeaponSlots": {
+    "2": [
+      "PhaseShiftSwitch",
+      "Common_Push_A"
+    ]
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "Common_Push_A",
+      "EF_BeamSaber_A_Lv2"
+    ]
   }
 }

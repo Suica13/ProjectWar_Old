@@ -1,6 +1,6 @@
 {
   "id": "EF_180mmCannon_PR",
-  "name": "180mm加农炮_[A动画] Lv1",
+  "name": "180mm加农炮_[A动画]",
   "sourceUnit": "RX_80PR_GroundType",
   "mountType": "handheld",
   "weapon": {
@@ -734,7 +734,7 @@
       }
     },
     "textures": {
-      "EF_180mmCannon.png": "weapons/EF_180mmCannon_PR/EF_180mmCannon.png"
+      "EF_180mmCannon.png": "shared/equipment/1dd4ba51a6f60e5c789b1bba71ac2c94995644543dd460c9662d72e963ab7b94.png"
     }
   },
   "nativeBalanceSource": {

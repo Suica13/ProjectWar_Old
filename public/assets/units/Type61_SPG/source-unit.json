@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 2,
+  "id": "Type61_SPG",
+  "code": "Type61-SPG",
+  "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/Type61_SPG/Type61_SPG.ini",
+  "materials": {
+    "textures": {
+      "Type61_SPG_Body_1.png": "textures/Type61_SPG_Body_1.png",
+      "Type61_SPG_Turret_1.png": "textures/Type61_SPG_Turret_1.png",
+      "Type61_SPG.png": "textures/Type61_SPG.png",
+      "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+      "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
+    },
+    "icon": "Type61_SPG.png"
+  },
+  "skeleton": {
+    "Pelvis": {
+      "x": 0,
+      "y": 0
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftArm": {
+      "x": -9,
+      "y": 0
+    },
+    "RightArm": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftShoulder": {
+      "x": -9,
+      "y": 0
+    },
+    "RightShoulder": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "RightWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment12": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment13": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment15": {
+      "x": 0,
+      "y": 0
+    },
+    "Head": {
+      "x": 0,
+      "y": 0
+    },
+    "Eye": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftFoot": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "LeftLeg": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "RightFoot": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    },
+    "RightLeg": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    }
+  },
+  "layers": [
+    {
+      "name": "BoostReversing",
+      "texture": "BoostReversing_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "scaleX": 1,
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "offset": {
+        "x": -2.5,
+        "y": -12
+      },
+      "frames": 3,
+      "frame": 0,
+      "frameFps": 12,
+      "visibleWhen": {
+        "sustainedThrust": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Body",
+      "texture": "Type61_SPG_Body_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 0.65,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "Body_Turret",
+      "texture": "Type61_SPG_Turret_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 0.65,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    }
+  ],
+  "animations": {
+    "OnMoving": "../../animations/OnMoving.json",
+    "OnMovingReversing": "../../animations/OnMovingReversing.json",
+    "Common_Dead": "../../animations/Common_Dead__AMX_002.json",
+    "Common_Stun": "../../animations/Common_Stun__AMX_002.json",
+    "Common_Idle": "../../animations/Common_Idle__AntiZakuTank.json",
+    "ImportedIdle": "../../animations/ImportedIdle.json"
+  },
+  "stats": {
+    "hp": 5500,
+    "en": 350,
+    "move": 5,
+    "mobility": 60,
+    "cost": 75,
+    "counterLimit": 1,
+    "accuracy": 100,
+    "partStructuralStrength": 100,
+    "partsBreakable": false,
+    "movementType": "ground",
+    "adaptability": {
+      "ground": 100,
+      "space": 50,
+      "water": 10,
+      "air": 10,
+      "atmosphere": 0,
+      "mountain": 100,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "ship": false,
+    "actionPoints": 10,
+    "sensors": {
+      "sight": 7,
+      "radar": 9,
+      "antiDetection": 0,
+      "revealOnDetection": false,
+      "antiDetect": false,
+      "stealth": false,
+      "stealthAqua": false,
+      "antiDetectAqua": false
+    },
+    "deployed": false,
+    "speed": 70
+  },
+  "attackBonuses": {
+    "melee": 0,
+    "shooting": 25,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 5,
+      "flat": 0
+    },
+    "shell": {
+      "percent": 5,
+      "flat": 0
+    },
+    "melee": {
+      "percent": 5,
+      "flat": 0
+    },
+    "dp": {
+      "percent": 5,
+      "flat": 0
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 0,
+    "blockChance": 0,
+    "coverage": 0,
+    "defenses": {
+      "beam": {
+        "percent": 1,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 1,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 1,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 1,
+        "flat": 0
+      }
+    }
+  },
+  "sourceStats": {
+    "enBeforeReduction": 350,
+    "enCapacityMultiplier": 1,
+    "hp": 4500,
+    "walkSpeed": 0.5,
+    "boostSpeed": 1,
+    "turnSpeed": 0.75,
+    "reaction": 60,
+    "shooting": 125,
+    "melee": 100,
+    "nativeTags": [
+      "Type61_SPG",
+      "Unit",
+      "Tank",
+      "EFSF",
+      "0079",
+      "UC"
+    ],
+    "nativeSkills": [
+      "Deploy"
+    ],
+    "balanceStatus": "native-level",
+    "accuracy": 100,
+    "unitLevel": 300,
+    "tacticalMoveBeforeBonus": 4,
+    "adaptability": {
+      "ground": 100,
+      "space": 10,
+      "water": 10,
+      "air": 10,
+      "mountain": 100,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 18,
+      "radar": 324,
+      "antiDetection": 0
+    },
+    "v17BaseHp": 4500,
+    "technologyEra": "0079T1",
+    "actionTurnSpeed": 0.75,
+    "mobilityMoveTarget": 5
+  },
+  "presentation": {
+    "shield": false,
+    "mapScale": 1,
+    "battleScale": 1,
+    "idle": "Common_Idle",
+    "move": "ImportedIdle",
+    "stagger": "ImportedIdle",
+    "dodge": "ImportedIdle",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "ImportedIdle",
+    "movement": "walk",
+    "moveSoundKey": "tankMoveSound"
+  },
+  "name": "61式主战坦克[榴弹炮搭载型]",
+  "faction": "EFSF",
+  "tags": [
+    "EFSF",
+    "0079T1"
+  ],
+  "localization": {
+    "zh": {
+      "name": "61式主战坦克[榴弹炮搭载型]",
+      "description": "[原创]在61式战车上搭载榴弹炮的改修型号"
+    },
+    "en": {
+      "name": "Type61 Mode.SPG",
+      "description": "[Original] Modified Type 61 tank equipped with a howitzer"
+    },
+    "ja": {}
+  },
+  "weapons": {
+    "Common_Mortar_Type61_SPG": {
+      "ref": "Common_Mortar_Type61_SPG__lv1",
+      "overrides": {
+        "slot": "skill",
+        "noCounter": true,
+        "description": "迫击炮技能：攻击目标单元格，每回合一次，使用后本回合不能普通攻击。",
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/Common_Mortar_Type61_SPG.gw",
+          "barrels": [
+            {
+              "id": "Common_Mortar_Type61_SPG",
+              "x": 0,
+              "y": 15
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 0,
+                "y": 15
+              }
+            }
+          ]
+        },
+        "maxUsesPerTurn": 1
+      }
+    }
+  },
+  "mechanics": [
+    {
+      "id": "movement",
+      "name": "地面移动",
+      "status": "implemented"
+    },
+    {
+      "id": "Deploy",
+      "source": "Template/Unit/Skill/Deploy.gw",
+      "status": "adapted",
+      "name": "部署：切换原生形态，部署期间禁止移动"
+    }
+  ],
+  "weaponKits": [
+    {
+      "id": "standard",
+      "name": "标准套件",
+      "cost": 0,
+      "weapons": [
+        "Common_Mortar_Type61_SPG"
+      ]
+    }
+  ],
+  "description": "[原创]在61式战车上搭载榴弹炮的改修型号",
+  "costBalance": {
+    "nativeLevel": 300,
+    "levelMultiplier": 0.25,
+    "published": 75
+  },
+  "nativeLayoutRevision": 1,
+  "deferredWeapons": [],
+  "skills": [
+    {
+      "id": "EnterDeployMode",
+      "type": "transform",
+      "deploymentMode": true,
+      "name": "部署",
+      "range": 0,
+      "maxUses": 99,
+      "consumeAction": true,
+      "source": {
+        "mode": "transform",
+        "unitId": "Type61_SPG_DeployState",
+        "kitId": "standard",
+        "kitMap": {
+          "standard": "standard"
+        },
+        "inheritResources": true,
+        "hpRecoveryPercent": 0,
+        "enRecoveryPercent": 0,
+        "shieldRecoveryPercent": 0,
+        "repairAllParts": false
+      },
+      "effect": "Light_75_NotAttached",
+      "sound": {
+        "file": "../../sounds/Transform_4.ogg",
+        "volume": 0.6
+      },
+      "nativeAction": "action_EnterDeployMode",
+      "localization": {
+        "zh": {
+          "name": "部署"
+        },
+        "en": {
+          "name": "Deploy"
+        },
+        "ja": {
+          "name": "展開"
+        }
+      }
+    }
+  ],
+  "nativeCombatRevision": 1,
+  "unitTags": [
+    "Tank",
+    "Vehicle"
+  ],
+  "transport": {
+    "slotCost": 1,
+    "loadTags": [
+      "CanLoadInto"
+    ]
+  },
+  "hangars": [],
+  "refits": [],
+  "pilotForms": [],
+  "production": {
+    "enabled": true,
+    "refitFrom": []
+  }
+}

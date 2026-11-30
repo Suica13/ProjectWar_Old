@@ -3,16 +3,19 @@
   "wip": true,
   "allowedWeapons": [
     "OMNI_GAT_X207_BR",
-    "OMNI_GAT_X207_MS"
+    "OMNI_GAT_X207_MS",
+    "Common_ArmBeamSaber_BF_B"
   ],
   "handheldSlots": {
     "1": "OMNI_GAT_X207_BR",
-    "3": "OMNI_GAT_X207_MS"
+    "3": "OMNI_GAT_X207_MS",
+    "6": "Common_ArmBeamSaber_BF_B"
   },
   "fixedSlots": {
     "0": "OMNI_GAT_X207_RocketAnchor",
     "2": "none@GAT_X207",
-    "4": "Common_DoubleVulcan_MS@GAT_X207"
+    "4": "Common_DoubleVulcan_MS@GAT_X207",
+    "5": "PhaseShiftSwitch"
   },
   "kitMelee": {},
   "kits": [
@@ -34,7 +37,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@GAT_X207"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "迅雷高达",
@@ -128,5 +131,51 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "OMNI_GAT_X207_RocketAnchor",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "OMNI_GAT_X207_BR",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "OMNI_GAT_X207_MS",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_DoubleVulcan_MS@GAT_X207",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "PhaseShiftSwitch",
+        "role": "secondary",
+        "order": 3
+      }
+    ]
+  },
+  "secondaryWeaponSlots": {
+    "2": [
+      "PhaseShiftSwitch"
+    ]
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "Common_Push_A",
+      "OMNI_GAT_X207_RocketAnchor",
+      "Common_ArmBeamSaber_BF_B"
+    ]
   }
 }

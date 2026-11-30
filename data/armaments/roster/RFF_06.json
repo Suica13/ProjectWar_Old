@@ -19,10 +19,10 @@
         "RFF_06_FootR_1.png": "textures/RFF_06_FootR_1.png",
         "RFF_06_LegR_1.png": "textures/RFF_06_LegR_1.png",
         "EF_100mmMG.png": "textures/EF_100mmMG.png",
-        "EF_RFF_06_Cannon.png": "textures/EF_RFF_06_Cannon.png",
+        "EF_RFF_06_Cannon.png": "../../shared/equipment/0d2fb71b430ec875a9f9772d8937b45b6bed0648f40aa36364b71c513fac268f.png",
         "RFF_06.png": "textures/RFF_06.png",
-        "Boost_1.png": "textures/Boost_1.png",
-        "BoostReversing_1.png": "textures/BoostReversing_1.png"
+        "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+        "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
       },
       "icon": "RFF_06.png"
     },

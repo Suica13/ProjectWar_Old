@@ -1,0 +1,920 @@
+{
+  "unit": {
+    "schemaVersion": 2,
+    "id": "DabudeClass",
+    "code": "DabudeClass",
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/DabudeClass/DabudeClass.ini",
+    "materials": {
+      "textures": {
+        "DabudeClass.png": "textures/DabudeClass.png",
+        "DabudeClass_Body_1.png": "textures/DabudeClass_Body_1.png",
+        "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+        "Ring150_Action.png": "textures/Ring150_Action.png",
+        "DabudeClass_Turret_1.png": "textures/DabudeClass_Turret_1.png",
+        "DabudeClass_Turret_2.png": "textures/DabudeClass_Turret_2.png",
+        "DabudeClass_Turret_Bridge_1.png": "textures/DabudeClass_Turret_Bridge_1.png"
+      },
+      "icon": "DabudeClass.png"
+    },
+    "skeleton": {
+      "Turret_DabudeClass_Turret_Cannon_L1": {
+        "x": -67,
+        "y": 17,
+        "endDirOffset": -45
+      },
+      "Turret_DabudeClass_Turret_Cannon_R1": {
+        "x": 67,
+        "y": 17,
+        "endDirOffset": 45
+      },
+      "Turret_DabudeClass_Turret_AA_L1": {
+        "x": -19,
+        "y": 62,
+        "endDirOffset": -45
+      },
+      "Turret_DabudeClass_Turret_AA_R1": {
+        "x": 19,
+        "y": 62,
+        "endDirOffset": 45
+      },
+      "Turret_DabudeClass_Turret_AA_L2": {
+        "x": -33,
+        "y": 59,
+        "endDirOffset": -90
+      },
+      "Turret_DabudeClass_Turret_AA_R2": {
+        "x": 33,
+        "y": 59,
+        "endDirOffset": 90
+      },
+      "Turret_DabudeClass_Turret_AA_L3": {
+        "x": -28,
+        "y": 49,
+        "endDirOffset": -125
+      },
+      "Turret_DabudeClass_Turret_AA_R3": {
+        "x": 28,
+        "y": 49,
+        "endDirOffset": 125
+      },
+      "Turret_DabudeClass_Turret_Bridge": {
+        "x": 0,
+        "y": 0,
+        "endDirOffset": 0
+      },
+      "Body": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "layers": [
+      {
+        "name": "Body",
+        "texture": "DabudeClass_Body_1.png",
+        "bone": "Body",
+        "order": 4,
+        "scale": 1.25,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {}
+      },
+      {
+        "name": "DabudeClass_Turret_AA_L1",
+        "bone": "Turret_DabudeClass_Turret_AA_L1",
+        "moduleId": "DabudeClass_Turret_AA_L1",
+        "texture": "DabudeClass_Turret_2.png",
+        "order": 5.001,
+        "scale": 1.25,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "DabudeClass_Turret_AA_R1",
+        "bone": "Turret_DabudeClass_Turret_AA_R1",
+        "moduleId": "DabudeClass_Turret_AA_R1",
+        "texture": "DabudeClass_Turret_2.png",
+        "order": 5.001,
+        "scale": 1.25,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "DabudeClass_Turret_AA_L2",
+        "bone": "Turret_DabudeClass_Turret_AA_L2",
+        "moduleId": "DabudeClass_Turret_AA_L2",
+        "texture": "DabudeClass_Turret_2.png",
+        "order": 5.001,
+        "scale": 1.25,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "DabudeClass_Turret_AA_R2",
+        "bone": "Turret_DabudeClass_Turret_AA_R2",
+        "moduleId": "DabudeClass_Turret_AA_R2",
+        "texture": "DabudeClass_Turret_2.png",
+        "order": 5.001,
+        "scale": 1.25,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "DabudeClass_Turret_AA_L3",
+        "bone": "Turret_DabudeClass_Turret_AA_L3",
+        "moduleId": "DabudeClass_Turret_AA_L3",
+        "texture": "DabudeClass_Turret_2.png",
+        "order": 5.001,
+        "scale": 1.25,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "DabudeClass_Turret_AA_R3",
+        "bone": "Turret_DabudeClass_Turret_AA_R3",
+        "moduleId": "DabudeClass_Turret_AA_R3",
+        "texture": "DabudeClass_Turret_2.png",
+        "order": 5.001,
+        "scale": 1.25,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "DabudeClass_Turret_Bridge",
+        "bone": "Turret_DabudeClass_Turret_Bridge",
+        "moduleId": "DabudeClass_Turret_Bridge",
+        "texture": "DabudeClass_Turret_Bridge_1.png",
+        "order": 5.001,
+        "scale": 1.25,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "DabudeClass_Turret_Cannon_L1",
+        "bone": "Turret_DabudeClass_Turret_Cannon_L1",
+        "moduleId": "DabudeClass_Turret_Cannon_L1",
+        "texture": "DabudeClass_Turret_1.png",
+        "order": 5.005,
+        "scale": 1.25,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "DabudeClass_Turret_Cannon_R1",
+        "bone": "Turret_DabudeClass_Turret_Cannon_R1",
+        "moduleId": "DabudeClass_Turret_Cannon_R1",
+        "texture": "DabudeClass_Turret_1.png",
+        "order": 5.005,
+        "scale": 1.25,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    ],
+    "animations": {
+      "ImportedIdle": "../../animations/ImportedIdle.json"
+    },
+    "stats": {
+      "hp": 125000,
+      "en": 9000,
+      "cost": 1000,
+      "adaptability": {
+        "ground": 100,
+        "space": 10,
+        "water": 100,
+        "air": 10,
+        "mountain": 75,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "melee": 0,
+      "shooting": 20,
+      "beam": 0,
+      "shell": 0
+    },
+    "defenses": {
+      "beam": {
+        "percent": 30,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 35,
+        "flat": 125
+      },
+      "melee": {
+        "percent": 20,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 100,
+        "flat": 0
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 0
+    },
+    "sourceStats": {
+      "enBeforeReduction": 9000,
+      "enCapacityMultiplier": 1,
+      "hp": 125000,
+      "walkSpeed": 0.5,
+      "boostSpeed": 0.75,
+      "turnSpeed": 0.25,
+      "reaction": 50,
+      "shooting": 120,
+      "melee": 100,
+      "nativeTags": [
+        "DabudeClass",
+        "Unit",
+        "Ship",
+        "CmdUnit",
+        "ZEON",
+        "0079",
+        "UC",
+        "LargeUnit",
+        "MpUpUnit_X8"
+      ],
+      "nativeSkills": [
+        "AutoRepair",
+        "LaunchAllUnits",
+        "CmdCom",
+        "SupplyPoint",
+        "SupplyPoint_UseEN"
+      ],
+      "balanceStatus": "native-level",
+      "accuracy": 105,
+      "unitLevel": 4000,
+      "tacticalMoveBeforeBonus": 3,
+      "adaptability": {
+        "ground": 100,
+        "space": 10,
+        "water": 100,
+        "air": 10,
+        "mountain": 75,
+        "atmosphere": 0
+      },
+      "sensors": {
+        "sight": 22,
+        "radar": 500,
+        "antiDetection": -200
+      },
+      "technologyEra": "0079T1",
+      "actionTurnSpeed": 0.25,
+      "mobilityMoveTarget": 6,
+      "shipHullBeforeReduction": 125000,
+      "shipBalanceMultiplier": 0.7,
+      "shipFactionHullMultiplier": 1,
+      "shipFactionAccuracyMultiplier": 1,
+      "shipFactionEvasionMultiplier": 1,
+      "shipFootprintBeforeCompaction": {
+        "width": 1,
+        "height": 3
+      }
+    },
+    "presentation": {
+      "shield": false,
+      "mapScale": 1,
+      "battleScale": 0.9,
+      "idle": "ImportedIdle",
+      "move": "ImportedIdle",
+      "stagger": "ImportedIdle",
+      "dodge": "ImportedIdle",
+      "deathEffect": "Explosion_Ground_1",
+      "walk": "ImportedIdle",
+      "movement": "ship",
+      "deathType": "large",
+      "moveSoundKey": null
+    },
+    "name": "达布德级",
+    "faction": "ZEON",
+    "tags": [
+      "ZEON",
+      "0079T1"
+    ],
+    "localization": {
+      "zh": {
+        "name": "达布德级",
+        "description": "巨型陆上指挥舰,提供大范围指挥效果"
+      },
+      "en": {
+        "name": "Dabude Class",
+        "description": "Giant Ground Command Ship, provides wide-area command effects"
+      },
+      "ja": {}
+    },
+    "weapons": {
+      "Common_Turret_Mortar_DabudeClass": {
+        "ref": "Common_Turret_Mortar_DabudeClass__lv1",
+        "overrides": {
+          "slot": "skill",
+          "noCounter": true,
+          "description": "迫击炮技能：攻击目标单元格，每回合一次，使用后本回合不能普通攻击。",
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/DabudeClass/DabudeClass_Turret_Cannon.ini",
+            "barrels": [
+              {
+                "id": "Common_Turret_Mortar_DabudeClass",
+                "x": 0,
+                "y": 37.5
+              },
+              {
+                "id": "DabudeClass_Turret_Cannon",
+                "x": -7,
+                "y": 80
+              },
+              {
+                "id": "Common_Turret_Mortar_DabudeClass",
+                "x": 0,
+                "y": 37.5
+              },
+              {
+                "id": "DabudeClass_Turret_Cannon",
+                "x": -7,
+                "y": 80
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Turret_DabudeClass_Turret_Cannon_L1",
+                "offset": {
+                  "x": 0,
+                  "y": 37.5
+                }
+              },
+              {
+                "bone": "Turret_DabudeClass_Turret_Cannon_L1",
+                "offset": {
+                  "x": -7,
+                  "y": 80
+                },
+                "alternatingOffsetX": 14
+              },
+              {
+                "bone": "Turret_DabudeClass_Turret_Cannon_R1",
+                "offset": {
+                  "x": 0,
+                  "y": 37.5
+                }
+              },
+              {
+                "bone": "Turret_DabudeClass_Turret_Cannon_R1",
+                "offset": {
+                  "x": -7,
+                  "y": 80
+                },
+                "alternatingOffsetX": 14
+              }
+            ]
+          },
+          "maxUsesPerTurn": 1
+        }
+      },
+      "DabudeClass_Turret_Cannon": {
+        "ref": "DabudeClass_Turret_Cannon__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/DabudeClass/DabudeClass_Turret_Cannon.ini",
+            "barrels": [
+              {
+                "id": "Common_Turret_Mortar_DabudeClass",
+                "x": 0,
+                "y": 37.5
+              },
+              {
+                "id": "DabudeClass_Turret_Cannon",
+                "x": -7,
+                "y": 80
+              },
+              {
+                "id": "Common_Turret_Mortar_DabudeClass",
+                "x": 0,
+                "y": 37.5
+              },
+              {
+                "id": "DabudeClass_Turret_Cannon",
+                "x": -7,
+                "y": 80
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Turret_DabudeClass_Turret_Cannon_L1",
+                "offset": {
+                  "x": 0,
+                  "y": 37.5
+                }
+              },
+              {
+                "bone": "Turret_DabudeClass_Turret_Cannon_L1",
+                "offset": {
+                  "x": -7,
+                  "y": 80
+                },
+                "alternatingOffsetX": 14
+              },
+              {
+                "bone": "Turret_DabudeClass_Turret_Cannon_R1",
+                "offset": {
+                  "x": 0,
+                  "y": 37.5
+                }
+              },
+              {
+                "bone": "Turret_DabudeClass_Turret_Cannon_R1",
+                "offset": {
+                  "x": -7,
+                  "y": 80
+                },
+                "alternatingOffsetX": 14
+              }
+            ]
+          }
+        }
+      },
+      "DabudeClass_Turret_AA": {
+        "ref": "DabudeClass_Turret_AA__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/DabudeClass/DabudeClass_Turret_AA.ini",
+            "barrels": [
+              {
+                "id": "DabudeClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              },
+              {
+                "id": "DabudeClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              },
+              {
+                "id": "DabudeClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              },
+              {
+                "id": "DabudeClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              },
+              {
+                "id": "DabudeClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              },
+              {
+                "id": "DabudeClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Turret_DabudeClass_Turret_AA_L1",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_DabudeClass_Turret_AA_R1",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_DabudeClass_Turret_AA_L2",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_DabudeClass_Turret_AA_R2",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_DabudeClass_Turret_AA_L3",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_DabudeClass_Turret_AA_R3",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              }
+            ]
+          }
+        }
+      }
+    },
+    "mechanics": [
+      {
+        "id": "movement",
+        "name": "地面移动",
+        "status": "implemented"
+      },
+      {
+        "id": "LaunchAllUnits",
+        "source": "Template/Unit/Skill/LaunchAllUnits.gw",
+        "status": "adapted",
+        "name": "格纳库：搭载、逐台出击、舰毁紧急退出；搭载中每回合恢复25%耐久、50% EN并修复两个随机受损部位"
+      },
+      {
+        "id": "CmdCom",
+        "source": "Template/Unit/Skill/CmdCom.gw",
+        "status": "adapted",
+        "name": "通信指挥：范围与效果随驾驶员领导力变化"
+      },
+      {
+        "id": "Common_MinovskyParticle_M",
+        "name": "米诺夫斯基粒子散布：格子区域内防守回避、反侦测与制导干扰",
+        "status": "adapted",
+        "source": "Units/BattleUnits/Weapon/Sp/Common_MinovskyParticle_M.gw"
+      }
+    ],
+    "weaponKits": [
+      {
+        "id": "standard",
+        "name": "标准装备",
+        "cost": 0
+      }
+    ],
+    "skills": [
+      {
+        "id": "Common_MinovskyParticle_M",
+        "type": "minovsky",
+        "name": "米诺夫斯基粒子散布[M]",
+        "radius": 9,
+        "enCost": 450,
+        "actionCost": 2,
+        "durationRounds": 4,
+        "cooldownTurns": 3,
+        "maxUses": 99,
+        "consumeAction": false,
+        "effect": "Light_75_NotAttached",
+        "sound": {
+          "file": "../../sounds/Detect_3.ogg",
+          "volume": 0.5
+        },
+        "localization": {
+          "zh": {
+            "name": "米诺夫斯基粒子散布[M]"
+          },
+          "en": {
+            "name": "Minovsky Particle Dispersal [M]"
+          },
+          "ja": {
+            "name": "ミノフスキー粒子散布[M]"
+          }
+        }
+      }
+    ],
+    "description": "巨型陆上指挥舰,提供大范围指挥效果",
+    "costBalance": {
+      "nativeLevel": 4000,
+      "levelMultiplier": 0.25,
+      "published": 1000
+    },
+    "nativeLayoutRevision": 1,
+    "deferredWeapons": [],
+    "nativeCombatRevision": 1,
+    "unitTags": [
+      "Ship",
+      "Support",
+      "Transport"
+    ],
+    "transport": {
+      "slotCost": 1,
+      "loadTags": []
+    },
+    "hangars": [
+      {
+        "id": "Hangar_1",
+        "name": "格纳库 1",
+        "capacity": 8,
+        "allowedTags": [
+          "CanLoadInto",
+          "CanLoadIntoSpace",
+          "CanLoadIntoAir"
+        ],
+        "launchRange": 1,
+        "emergencyRange": 3,
+        "source": "Units/CommonUnit/Hangar/Hangar_X8.ini",
+        "sourceUnit": "Hangar_X8"
+      },
+      {
+        "id": "Hangar_2",
+        "name": "格纳库 2",
+        "capacity": 1,
+        "allowedTags": [
+          "CanLoadIntoAir"
+        ],
+        "launchRange": 1,
+        "emergencyRange": 3,
+        "source": "Units/CommonUnit/Hangar/Hangar_X1_Aircraft_UseEN_Show.ini",
+        "sourceUnit": "Hangar_X1_Aircraft_UseEN_Show"
+      }
+    ],
+    "refits": [],
+    "pilotForms": [],
+    "production": {
+      "enabled": true,
+      "refitFrom": []
+    },
+    "vehicleController": {
+      "type": "ship",
+      "turrets": [
+        {
+          "id": "DabudeClass_Turret_Cannon_L1",
+          "name": "DabudeClass_Turret_Cannon_L1",
+          "hp": 10000,
+          "bone": "Turret_DabudeClass_Turret_Cannon_L1",
+          "x": -67,
+          "y": 17,
+          "idleDir": -45,
+          "arc": 120,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/DabudeClass/DabudeClass_Turret_Cannon.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_DabudeClass_Turret_Cannon"
+            ]
+          }
+        },
+        {
+          "id": "DabudeClass_Turret_Cannon_R1",
+          "name": "DabudeClass_Turret_Cannon_R1",
+          "hp": 10000,
+          "bone": "Turret_DabudeClass_Turret_Cannon_R1",
+          "x": 67,
+          "y": 17,
+          "idleDir": 45,
+          "arc": 120,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/DabudeClass/DabudeClass_Turret_Cannon.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_DabudeClass_Turret_Cannon"
+            ]
+          }
+        },
+        {
+          "id": "DabudeClass_Turret_AA_L1",
+          "name": "DabudeClass_Turret_AA_L1",
+          "hp": 5000,
+          "bone": "Turret_DabudeClass_Turret_AA_L1",
+          "x": -19,
+          "y": 62,
+          "idleDir": -45,
+          "arc": 180,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/DabudeClass/DabudeClass_Turret_AA.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_DabudeClass_Turret_AA"
+            ]
+          }
+        },
+        {
+          "id": "DabudeClass_Turret_AA_R1",
+          "name": "DabudeClass_Turret_AA_R1",
+          "hp": 5000,
+          "bone": "Turret_DabudeClass_Turret_AA_R1",
+          "x": 19,
+          "y": 62,
+          "idleDir": 45,
+          "arc": 180,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/DabudeClass/DabudeClass_Turret_AA.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_DabudeClass_Turret_AA"
+            ]
+          }
+        },
+        {
+          "id": "DabudeClass_Turret_AA_L2",
+          "name": "DabudeClass_Turret_AA_L2",
+          "hp": 5000,
+          "bone": "Turret_DabudeClass_Turret_AA_L2",
+          "x": -33,
+          "y": 59,
+          "idleDir": -90,
+          "arc": 180,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/DabudeClass/DabudeClass_Turret_AA.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_DabudeClass_Turret_AA"
+            ]
+          }
+        },
+        {
+          "id": "DabudeClass_Turret_AA_R2",
+          "name": "DabudeClass_Turret_AA_R2",
+          "hp": 5000,
+          "bone": "Turret_DabudeClass_Turret_AA_R2",
+          "x": 33,
+          "y": 59,
+          "idleDir": 90,
+          "arc": 180,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/DabudeClass/DabudeClass_Turret_AA.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_DabudeClass_Turret_AA"
+            ]
+          }
+        },
+        {
+          "id": "DabudeClass_Turret_AA_L3",
+          "name": "DabudeClass_Turret_AA_L3",
+          "hp": 5000,
+          "bone": "Turret_DabudeClass_Turret_AA_L3",
+          "x": -28,
+          "y": 49,
+          "idleDir": -125,
+          "arc": 180,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/DabudeClass/DabudeClass_Turret_AA.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_DabudeClass_Turret_AA"
+            ]
+          }
+        },
+        {
+          "id": "DabudeClass_Turret_AA_R3",
+          "name": "DabudeClass_Turret_AA_R3",
+          "hp": 5000,
+          "bone": "Turret_DabudeClass_Turret_AA_R3",
+          "x": 28,
+          "y": 49,
+          "idleDir": 125,
+          "arc": 180,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/DabudeClass/DabudeClass_Turret_AA.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_DabudeClass_Turret_AA"
+            ]
+          }
+        },
+        {
+          "id": "DabudeClass_Turret_Bridge",
+          "name": "DabudeClass_Turret_Bridge",
+          "hp": 10000,
+          "bone": "Turret_DabudeClass_Turret_Bridge",
+          "x": 0,
+          "y": 0,
+          "idleDir": 0,
+          "arc": 0,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/DabudeClass/DabudeClass_Turret_Bridge.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_Body_Bridge"
+            ]
+          }
+        }
+      ],
+      "flightHeight": 0,
+      "inertia": 1.2
+    },
+    "boostCapacity": 115,
+    "mobility": {
+      "moveSpeed": 0.5,
+      "boostSpeed": 0.75,
+      "moveRotateSpeed": 14.32394487827058,
+      "boostRotateSpeed": 14.32394487827058,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 1,
+      "moveBackSpeedModifier": 1,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 1,
+      "boostBackSpeedModifier": 1,
+      "boostStartForceSpeed": 1.8666666666666665,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "worldScale": 240,
+      "shield": {},
+      "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+    },
+    "combatRole": "general",
+    "balanceSource": "BattleUniverse",
+    "balanceStatus": "native",
+    "rig": {
+      "version": 1,
+      "space": "legacy-model",
+      "animationSpace": "legacy-model"
+    }
+  },
+  "animations": {},
+  "weapons": [],
+  "skills": [],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      1,
+      3
+    ]
+  },
+  "kitMelee": {}
+}

@@ -7,7 +7,8 @@ const step=(w,n)=>{for(let i=0;i<n;i++)w.step(1/60);};
 function setup(data=structuredClone(source)){const w=new World(data,false),a=w.add('a',false,1000,1000,'RGM_79');w.equip(a,{unit:'RGM_79',kit:'beam_spray'});a.angle=0;w.muzzle=(a,s)=>muzzlePosition(data,a,s,w.time);return{w,a,m:unitData(data,a)};}
 test('two melee weapons compile into distinct slots and the second swings, damages and renders its own effects',()=>{
  const armory=readArmory(),c=armory.units.RGM_79,rows=equipmentFor(armory,'RGM_79','beam_spray');
- const key=Object.keys(armory.weapons).find(k=>armory.weapons[k].mountType==='handheld'&&armory.weapons[k].weapon.type==='melee'&&!rows.some(r=>r.key===k));assert.ok(key);
+ const key='EF_BeamSaber_AF';assert.ok(armory.weapons[key]);
+ for(let i=rows.length-1;i>=0;i--)if(rows[i].role==='primary'&&rows[i].order>=3)rows.splice(i,1);
  rows.push({key,role:'primary',order:3});c.kitEquipment={beam_spray:rows};const data=compileArmaments(source,armory),{w,a,m}=setup(data),slot=m.kitMainSlots.beam_spray[2];
  assert.ok(slot>0);assert.equal(m.weapons[slot].id,armory.weapons[key].weapon.id);assert.equal(cleanInput({slot}).slot,slot);
  a.slot=slot;a.input.slot=slot;const b=w.add('b',false,1090,1000,'RGM_79');b.team=1;const hp=b.hp;
@@ -17,7 +18,7 @@ test('two melee weapons compile into distinct slots and the second swings, damag
 });
 test('secondary reload and burst do not block primary shots or replace their pose',()=>{
  const{w,a,m}=setup(),sub=a.secondarySlot;Object.assign(m.weapons[sub],{infiniteAmmo:false,reloadEnergy:0});m.weapons[sub].tuning={...m.weapons[sub].tuning,magazine:2,reload:2};a.ammo[sub]=0;
- w.input(a.id,{slot:a.slot,fire:true,aim:0});step(w,20);assert.ok(a.secondaryReload>0);assert.equal(a.reload,0);assert.ok(w.events.some(e=>e.type==='fire'&&e.slot===a.slot));
+ w.input(a.id,{slot:a.slot,fire:true,secondary:true,aim:0});step(w,20);assert.ok(a.secondaryReload>0);assert.equal(a.reload,0);assert.ok(w.events.some(e=>e.type==='fire'&&e.slot===a.slot));
  a.secondaryClip=m.weapons[sub].clip;a.secondaryClipStart=w.time-.1;a.secondaryClipUntil=w.time+2;
  assert.deepEqual(actorLocalPose(m,a,w.time),actorLocalPose(m,{...a,secondaryClipUntil:0},w.time));
  step(w,130);assert.equal(a.ammo[sub],2);assert.equal(a.secondaryReload,0);

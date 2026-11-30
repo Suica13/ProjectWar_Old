@@ -1,11 +1,11 @@
 {
   "id": "ZN_HeatSword_Double_DBDF",
-  "name": "热能剑_双持_DoubleBDoubleF Lv1",
+  "name": "热能剑_双持_DoubleBDoubleF",
   "sourceUnit": "MS_08TX_Kai",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_HeatSword_Double_DBDF",
-    "name": "热能剑_双持_DoubleBDoubleF Lv1",
+    "name": "热能剑_双持_DoubleBDoubleF",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -176,7 +176,7 @@
     },
     "localization": {
       "zh": {
-        "name": "热能剑_双持_DoubleBDoubleF Lv1"
+        "name": "热能剑_双持_DoubleBDoubleF"
       }
     },
     "requiredParts": [],
@@ -2368,7 +2368,7 @@
       }
     },
     "textures": {
-      "ZN_HeatSword_MS_08TX_Kai.png": "weapons/ZN_HeatSword_Double_DBDF/ZN_HeatSword_MS_08TX_Kai.png"
+      "ZN_HeatSword_MS_08TX_Kai.png": "shared/equipment/cafeef29a3e4ea736e7ac62ce4fce6b439116a10695607634ee50d06b7094d9a.png"
     }
   },
   "nativeBalanceSource": {

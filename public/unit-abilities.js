@@ -3,7 +3,7 @@ import {applyStun} from './status-effects.js';
 import {unitData,mainSlots,secondarySlots} from './catalog.js';
 ﻿// Real-time abilities are pilot-controlled; HP recovery/drain remain authoritative.
 export const SYSTEM_HOLD=1,SYSTEM_DURATION=60;
-export function systemAbility(unit,actor){return unit.abilities?.find(a=>a.id===actor?.systemId)||unit.abilities?.find(a=>!['flight','transform'].includes(a.type));}
+export function systemAbility(unit,actor){return unit.abilities?.find(a=>a.id===actor?.systemId)||unit.abilities?.find(a=>!['flight','transform','phase_shift','optical_camouflage'].includes(a.type));}
 export function transformAbility(unit){return unit.abilities?.find(a=>a.type==='transform');}
 export function flightAbility(unit){return unit.abilities?.find(a=>a.type==='flight');}
 export function canStartSystem(actor,unit,time){

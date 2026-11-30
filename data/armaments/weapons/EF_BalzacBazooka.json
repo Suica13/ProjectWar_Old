@@ -1,6 +1,6 @@
 {
   "id": "EF_BalzacBazooka",
-  "name": "火箭筒_[A动画] Lv1",
+  "name": "火箭筒_[A动画]",
   "sourceUnit": "RX_77_3D",
   "mountType": "handheld",
   "weapon": {
@@ -729,7 +729,7 @@
       }
     },
     "textures": {
-      "EF_BalzacBazooka.png": "weapons/EF_BalzacBazooka/EF_BalzacBazooka.png"
+      "EF_BalzacBazooka.png": "shared/equipment/67b4708020fb92b76f692f48a8632a62c30182393786cb85683e65fe42bd0e95.png"
     }
   },
   "nativeBalanceSource": {

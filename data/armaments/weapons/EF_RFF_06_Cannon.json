@@ -1,6 +1,6 @@
 {
   "id": "EF_RFF_06_Cannon",
-  "name": "加农炮_[Two_Handed_A动画] Lv1",
+  "name": "加农炮_[Two_Handed_A动画]",
   "sourceUnit": "RFF_06",
   "mountType": "handheld",
   "weapon": {
@@ -636,7 +636,7 @@
       }
     },
     "textures": {
-      "EF_RFF_06_Cannon.png": "weapons/EF_RFF_06_Cannon/EF_RFF_06_Cannon.png"
+      "EF_RFF_06_Cannon.png": "shared/equipment/0d2fb71b430ec875a9f9772d8937b45b6bed0648f40aa36364b71c513fac268f.png"
     }
   },
   "nativeBalanceSource": {

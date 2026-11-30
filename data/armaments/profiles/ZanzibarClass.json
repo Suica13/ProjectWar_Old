@@ -1,0 +1,364 @@
+{
+  "layers": [
+    {
+      "name": "Boost",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 1,
+      "scale": 1,
+      "offset": {
+        "x": -2.5,
+        "y": -9
+      },
+      "scaleX": 0.65,
+      "scaleY": 1.15,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Boost_L1",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 1,
+      "scale": 4,
+      "offset": {
+        "x": -8,
+        "y": -125
+      },
+      "scaleX": -0.75,
+      "scaleY": 1.15,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Boost_R1",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 1,
+      "scale": 4,
+      "offset": {
+        "x": 8,
+        "y": -125
+      },
+      "scaleX": 0.65,
+      "scaleY": 1.15,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "ZanzibarClass_Turret_AA_L2",
+      "bone": "Turret_ZanzibarClass_Turret_AA_L2",
+      "moduleId": "ZanzibarClass_Turret_AA_L2",
+      "texture": "ZanzibarClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ZanzibarClass_Turret_AA_R2",
+      "bone": "Turret_ZanzibarClass_Turret_AA_R2",
+      "moduleId": "ZanzibarClass_Turret_AA_R2",
+      "texture": "ZanzibarClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ZanzibarClass_Turret_AA_L3",
+      "bone": "Turret_ZanzibarClass_Turret_AA_L3",
+      "moduleId": "ZanzibarClass_Turret_AA_L3",
+      "texture": "ZanzibarClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ZanzibarClass_Turret_AA_R3",
+      "bone": "Turret_ZanzibarClass_Turret_AA_R3",
+      "moduleId": "ZanzibarClass_Turret_AA_R3",
+      "texture": "ZanzibarClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ZanzibarClass_Turret_AA_L5",
+      "bone": "Turret_ZanzibarClass_Turret_AA_L5",
+      "moduleId": "ZanzibarClass_Turret_AA_L5",
+      "texture": "ZanzibarClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ZanzibarClass_Turret_AA_R5",
+      "bone": "Turret_ZanzibarClass_Turret_AA_R5",
+      "moduleId": "ZanzibarClass_Turret_AA_R5",
+      "texture": "ZanzibarClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ZanzibarClass_Turret_AA_M",
+      "bone": "Turret_ZanzibarClass_Turret_AA_M",
+      "moduleId": "ZanzibarClass_Turret_AA_M",
+      "texture": "ZanzibarClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "Body",
+      "texture": "ZanzibarClass_Body_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 1.25,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "ZanzibarClass_Turret_MegaBeamCannon_L1",
+      "bone": "Turret_ZanzibarClass_Turret_MegaBeamCannon_L1",
+      "moduleId": "ZanzibarClass_Turret_MegaBeamCannon_L1",
+      "texture": "ZanzibarClass_Turret_MegaBeamCannon_1.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ZanzibarClass_Turret_MegaBeamCannon_R1",
+      "bone": "Turret_ZanzibarClass_Turret_MegaBeamCannon_R1",
+      "moduleId": "ZanzibarClass_Turret_MegaBeamCannon_R1",
+      "texture": "ZanzibarClass_Turret_MegaBeamCannon_1.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ZanzibarClass_Turret_AA_L1",
+      "bone": "Turret_ZanzibarClass_Turret_AA_L1",
+      "moduleId": "ZanzibarClass_Turret_AA_L1",
+      "texture": "ZanzibarClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ZanzibarClass_Turret_AA_R1",
+      "bone": "Turret_ZanzibarClass_Turret_AA_R1",
+      "moduleId": "ZanzibarClass_Turret_AA_R1",
+      "texture": "ZanzibarClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ZanzibarClass_Turret_AA_L4",
+      "bone": "Turret_ZanzibarClass_Turret_AA_L4",
+      "moduleId": "ZanzibarClass_Turret_AA_L4",
+      "texture": "ZanzibarClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ZanzibarClass_Turret_AA_R4",
+      "bone": "Turret_ZanzibarClass_Turret_AA_R4",
+      "moduleId": "ZanzibarClass_Turret_AA_R4",
+      "texture": "ZanzibarClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ZanzibarClass_Turret_Cannon_M1",
+      "bone": "Turret_ZanzibarClass_Turret_Cannon_M1",
+      "moduleId": "ZanzibarClass_Turret_Cannon_M1",
+      "texture": "ZanzibarClass_Turret_Cannon_1.png",
+      "order": 5.005,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  ],
+  "materials": {
+    "ZanzibarClass.png": "textures/ZanzibarClass.png",
+    "ZanzibarClass_Body_1.png": "textures/ZanzibarClass_Body_1.png",
+    "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+    "RooketBooster.png": "../../shared/equipment/dfc5c84a8a0893e680572dc04aa8e4a4ec7fd4129a8639a574ab3112e8919c68.png",
+    "ZanzibarClass_Turret_Cannon_1.png": "textures/ZanzibarClass_Turret_Cannon_1.png",
+    "ZanzibarClass_Turret_MegaBeamCannon_1.png": "textures/ZanzibarClass_Turret_MegaBeamCannon_1.png",
+    "ZanzibarClass_Turret_AA_1.png": "textures/ZanzibarClass_Turret_AA_1.png"
+  },
+  "animations": {
+    "ImportedIdle": {
+      "duration": 1,
+      "curves": {}
+    },
+    "Common_Idle": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMoving": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMovingWalk": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMovingReversing": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Guard": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Dead": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Stun": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Daze": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Stagger": {
+      "duration": 1,
+      "bones": {}
+    }
+  },
+  "originalSlots": {
+    "1": "ZanzibarClass_Turret_Cannon",
+    "3": "ZanzibarClass_Turret_MegaBeamCannon"
+  },
+  "originalKitMelee": {},
+  "originalKitSlots": {
+    "standard": 1
+  },
+  "originalKitMainSlots": {
+    "standard": [
+      1,
+      3
+    ]
+  },
+  "originalKits": [
+    {
+      "id": "standard",
+      "name": "标准装备",
+      "cost": 0
+    }
+  ]
+}

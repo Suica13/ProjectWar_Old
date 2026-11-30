@@ -20,7 +20,7 @@ test('capture radius doubles without mutating source map',()=>{
  for(let i=0;i<510;i++)w.step(1/60);assert.equal(w.points[0].owner,a.team);
 });
 test('AI routes its full body around a blocking building instead of oscillating at the wall',()=>{
- const map={width:1400,height:1200,obstacles:[{id:'wall',x:700,y:600,width:200,height:600,angle:0,hp:20000}],points:[{id:'p',x:1200,y:600,radius:60}],spawns:[{x:180,y:600},{x:1200,y:600}]};
+ const map={width:1400,height:1200,obstacles:[{id:'wall',x:700,y:600,width:200,height:600,angle:0,hp:20000}],points:[{id:'p',x:1200,y:600,radius:60}],spawns:[{x:180,y:600},{x:1200,y:1050}]};
  const w=new World(data,false,map),a=w.add('pilot',false,180,600);a.team=0;
  assert.notEqual(mapMovementRayHit(w.map,180,600,1200,600,32),Infinity);
  for(let i=0;i<1500;i++){w.time+=1/60;w.aiPathBudget=4;const input=botInput(w,a,data);a.x+=input.x*160/60;a.y+=input.y*160/60;resolveMapCollision(w.map,a);}

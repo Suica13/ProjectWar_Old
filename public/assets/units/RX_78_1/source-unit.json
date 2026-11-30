@@ -16,17 +16,17 @@
       "RX_78_1_Foot_1.png": "textures/RX_78_1_Foot_1.png",
       "RX_78_1_LegL_1.png": "textures/RX_78_1_LegL_1.png",
       "RX_78_1_LegR_1.png": "textures/RX_78_1_LegR_1.png",
-      "EF_HypeBazooka.png": "textures/EF_HypeBazooka.png",
+      "EF_HypeBazooka.png": "../../shared/equipment/eadec392c5adaa7206c2167b7064a61604ed59ca780e76246c946fc9e80892f4.png",
       "EF_RX_78_1_BR.png": "textures/EF_RX_78_1_BR.png",
       "EF_100mmMG.png": "textures/EF_100mmMG.png",
-      "EF_BeamSaber.png": "textures/EF_BeamSaber.png",
+      "EF_BeamSaber.png": "../../shared/equipment/0d860d2e854d968a73445abe34d99c8cb8747c71babfc47c86cfe4d279b02435.png",
       "EF_BeamJavelin.png": "textures/EF_BeamJavelin.png",
-      "RX_78_1_Body_BeamSaberL_1.png": "textures/RX_78_1_Body_BeamSaberL_1.png",
-      "RX_78_1_Body_BeamSaberR_1.png": "textures/RX_78_1_Body_BeamSaberR_1.png",
+      "RX_78_1_Body_BeamSaberL_1.png": "../../shared/equipment/87e6f9c3195da7d450deee503f08216b8a032580fdf65d7ea2360869c015944f.png",
+      "RX_78_1_Body_BeamSaberR_1.png": "../../shared/equipment/b5ca066071a462fd51d872aa83036377534b7882ae43173a19cecb443ae22d1e.png",
       "EF_EarlyStandardTypeShield_Black_B.png": "textures/EF_EarlyStandardTypeShield_Black_B.png",
       "RX_78_1.png": "textures/RX_78_1.png",
-      "Boost_1.png": "textures/Boost_1.png",
-      "BoostReversing_1.png": "textures/BoostReversing_1.png"
+      "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+      "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
     },
     "icon": "RX_78_1.png"
   },

@@ -15,8 +15,9 @@ import {mountUnitEditor,renderWeaponLibrary} from './unit-editor.js';
 import { ROOM_CAPACITY } from "./room-limits.js";
 import { respawnSeconds,loadoutCost,costLabel,orderedInventory,inventoryNumber,unitData, UNIT_IDS, kitSlot, normalizeLoadout, normalizeFormation, formationLoadouts, mainSlots, weaponSlotNumber, secondarySlots, normalizeInventory, inventoryUnits } from "./catalog.js";
 import { assetUrl } from "./assets.js";
-import { drawActor } from "./skeleton.js";
+import { actorPose, transform, visible, drawActor } from "./skeleton.js";
 import { drawRoleBadge } from "./unit-badge.js";
+const previewBackdrop=u=>u.vehicleController?.type==='ship'||u.unitTags?.some(t=>['Ship','MA','Large','LargeUnit','Transport'].includes(t))?'ui/warehouse-ship-topdown.webp':'ui/warehouse-unit-topdown.webp';
 const $ = (id) => document.getElementById(id);
 export const KIT_SLOTS = { beam_spray: 1, machine_gun: 3, bazooka: 4 };
 export const primarySlot = profile => profileCatalog ? kitSlot(unitData(profileCatalog,{unitId:profile.unit,kit:profile.kit}),profile.kit) : 1;
@@ -224,8 +225,8 @@ export class BaseUI {
     const listTitle=document.querySelector(".custom-banner");if(back){listTitle.prepend(back);back.hidden=false;back.onclick=()=>this.closeCustomize();}
     const options=(id,values,value)=>{for(const [key,label] of values)$(id).add(new Option(label,key));$(id).value=value;};
     const tags=inventoryUnits(this.profile).flatMap(id=>unitData(this.data,id).unit.tags||[]);
-    options("unitFaction",[["","\u5168\u90e8\u9635\u8425"],...[...new Set(tags.filter(t=>['EFSF','ZEON','PMC'].includes(t)))].map(t=>[t,{EFSF:'\u5730\u7403\u8054\u90a6',ZEON:'\u5409\u7fc1',PMC:'PMC'}[t]])],filters.faction);
-    options("unitEra",[["","\u5168\u90e8\u5e74\u4ee3"],...[...new Set(tags.filter(t=>/^\d{4}T\d+$/.test(t)))].sort().map(t=>[t,`U.C. ${t.slice(0,4)} / ${t.slice(4)}`])],filters.era);
+    options("unitFaction",[["","\u5168\u90e8\u9635\u8425"],...[...new Set(tags.filter(t=>['EFSF','ZEON','PMC','OMNI','ZAFT','ORB'].includes(t)))].map(t=>[t,{EFSF:'\u5730\u7403\u8054\u90a6',ZEON:'\u5409\u7fc1',PMC:'PMC',OMNI:'地球联合军',ZAFT:'扎夫特',ORB:'奥布'}[t]])],filters.faction);
+    options("unitEra",[["","\u5168\u90e8\u5e74\u4ee3"],...[...new Set(tags.filter(t=>/^(?:\d{4}T\d+|CE_\d{4}_T\d+)$/.test(t)))].sort().map(t=>[t,t.startsWith('CE_')?`C.E. ${t.slice(3,7)} / ${t.slice(8)}`:`U.C. ${t.slice(0,4)} / ${t.slice(4)}`])],filters.era);
     options("unitRole",[["","\u5168\u90e8\u5c5e\u6027"],["raid","\u7a81\u51fb"],["general","\u6cdb\u7528"],["support","\u652f\u63f4"],["normal","\u4e00\u822c"]],filters.role);
     options("unitSort",[["stock","\u5e93\u5b58\u987a\u5e8f"],["cost-up","COST \u4f4e\u5230\u9ad8"],["cost-down","COST \u9ad8\u5230\u4f4e"],["name","\u540d\u79f0\u6392\u5e8f"]],filters.sort);
     $("unitSearch").value=filters.query;
@@ -234,7 +235,7 @@ export class BaseUI {
     $("previewModel").textContent = u.name;
     addPreviewLabels(document.querySelector('.unit-stage'),u);
     document.querySelector(".unit-stage").style.backgroundImage =
-      `linear-gradient(#07131b1a,#07131b33),url("${assetUrl("ui/warehouse-unit-topdown.webp")}")`;
+      `linear-gradient(#07131b1a,#07131b33),url("${assetUrl(previewBackdrop(u))}")`;
     const stats = document.querySelector(".unit-stats");
     const infoTabs = document.createElement("div");
     infoTabs.className = "unit-info-tabs";
@@ -471,7 +472,7 @@ export class BaseUI {
       const card=document.createElement('article');card.className='armament-card';card.dataset.kind='skills';
       const img=document.createElement('img');img.className='armament-icon';if(ability.icon)img.src=assetUrl(ability.icon);else img.hidden=true;img.alt='';
       const name=document.createElement('strong');name.textContent=ability.name;
-      const detail=document.createElement('span');detail.textContent=(ability.type==='fullboost'&&u.abilities.some(a=>a.type==='overdrive'))?'H \u6309\u4f4f 1s / 60s':ability.type==='transform'?'T \u53d8\u5f62':ability.type==='flight'?'G \u5207\u6362\u98de\u884c':'F \u6309\u4f4f 1s / 60s';
+      const detail=document.createElement('span');detail.textContent=(ability.type==='fullboost'&&u.abilities.some(a=>a.type==='overdrive'))?'H \u6309\u4f4f 1s / 60s':ability.type==='transform'?'T \u53d8\u5f62':ability.type==='phase_shift'?'副武器切换 / 3s':ability.type==='optical_camouflage'?'F 切换隐身':ability.type==='flight'?'G \u5207\u6362\u98de\u884c':'F \u6309\u4f4f 1s / 60s';
       card.append(img,name,detail);$('armamentList').append(card);
       bindContext(card,()=>showContext(card,ability.name,ability.icon,[detail.textContent,...[ability.description,ability.effect].filter(v=>typeof v==='string'&&v)]));
 
@@ -547,10 +548,10 @@ export class BaseUI {
       const badgeContext=badge.getContext('2d');badgeContext.scale(2,2);drawRoleBadge(badgeContext,u.combatRole,0,0,24);
       heading.append(badge,code);
       const identity=document.createElement("span");identity.className="custom-card-identity";
-      const faction=(u.tags||[]).find(t=>['EFSF','ZEON','PMC'].includes(t))||"";
-      const era=(u.tags||[]).find(t=>/^\d{4}T\d+$/.test(t));
-      const factionTag=document.createElement("span");factionTag.dataset.faction=faction;factionTag.textContent={EFSF:'\u5730\u7403\u8054\u90a6\u519b',ZEON:'\u5409\u7fc1\u516c\u56fd\u519b',PMC:'PMC'}[faction]||faction;
-      const eraTag=document.createElement("span");eraTag.textContent=era?`U.C. ${era.slice(0,4)} / ${era.slice(4)}`:"\u2014";identity.append(factionTag,eraTag);
+      const faction=(u.tags||[]).find(t=>['EFSF','ZEON','PMC','OMNI','ZAFT','ORB'].includes(t))||"";
+      const era=(u.tags||[]).find(t=>/^(?:\d{4}T\d+|CE_\d{4}_T\d+)$/.test(t));
+      const factionTag=document.createElement("span");factionTag.dataset.faction=faction;factionTag.textContent={EFSF:'\u5730\u7403\u8054\u90a6\u519b',ZEON:'\u5409\u7fc1\u516c\u56fd\u519b',PMC:'PMC',OMNI:'地球联合军',ZAFT:'扎夫特',ORB:'奥布'}[faction]||faction;
+      const eraTag=document.createElement("span");eraTag.textContent=era?(era.startsWith('CE_')?`C.E. ${era.slice(3,7)} / ${era.slice(8)}`:`U.C. ${era.slice(0,4)} / ${era.slice(4)}`):"\u2014";identity.append(factionTag,eraTag);
       const tags=document.createElement("span");tags.className="custom-card-tags";
       for(const label of [...(u.unitTags||[]),{raid:'\u7a81\u51fb',general:'\u6cdb\u7528',support:'\u652f\u63f4',normal:'\u4e00\u822c'}[u.combatRole]]){if(!label)continue;const tag=document.createElement("span");tag.textContent=label;tags.append(tag);}
       const metrics=document.createElement('span');metrics.className='custom-card-metrics';metrics.innerHTML='<span class="formation-cost" title="COST"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg><b></b></span><span class="formation-cd" title="CD"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 5V2m0 6v5l3 2"/></svg><b></b></span>';
@@ -701,7 +702,7 @@ export class BaseUI {
       card.ondragleave=()=>card.classList.remove('drop-target');
       card.ondrop=e=>{e.preventDefault();card.classList.remove('drop-target');this.assignFormationUnit(index,e.dataTransfer.getData('application/projectwar-unit'));};
       const kit=this.profile.formationKits[index],preview=card.querySelector('.warehouse-preview');
-      preview.style.backgroundImage=`url("${assetUrl('ui/warehouse-unit-topdown.webp')}")`;
+      preview.style.backgroundImage=`url("${assetUrl(previewBackdrop(u))}")`;
       addPreviewLabels(preview,u);
       this.bindFormationSwap(preview,index,assetUrl(`units/${id}/${u.materials.textures[u.materials.icon]}`));
       const name=card.querySelector('.warehouse-name strong');name.textContent=u.name;name.title=u.name;
@@ -846,8 +847,15 @@ export class BaseUI {
       1.5 *
       (data.unit.presentation?.mapScale ?? 1) *
       (canvas.id === "hangarPreview" ? 1.3 : canvas.dataset.hangarPreview ? 1.5 : canvas.dataset.formationPreview ? 1.3 : 0.9);
-    a.x = canvas.width / 2;
-    a.y = canvas.height / 2;
+    let centerX=0,centerY=0;
+    if(previewBackdrop(data.unit).includes('ship')){
+      const pose=actorPose(data,a,0),bounds=[];
+      for(const l of data.unit.layers){const img=images[l.texture];if(!img||!visible(l,a,data,0))continue;const t=transform(data.unit,l,a.angle,pose),hw=img.width/(l.frames||1)*Math.abs(t.scaleX)/2,hh=img.height*Math.abs(t.scaleY)/2,cx=Math.abs(Math.cos(t.rotation)),sx=Math.abs(Math.sin(t.rotation)),rx=hw*cx+hh*sx,ry=hw*sx+hh*cx;bounds.push([t.x-rx,t.y-ry,t.x+rx,t.y+ry]);}
+      if(bounds.length){const x0=Math.min(...bounds.map(b=>b[0])),y0=Math.min(...bounds.map(b=>b[1])),x1=Math.max(...bounds.map(b=>b[2])),y1=Math.max(...bounds.map(b=>b[3]));scale=Math.min(scale,canvas.width*.74/Math.max(1,x1-x0),canvas.height*.68/Math.max(1,y1-y0));centerX=(x0+x1)/2;centerY=(y0+y1)/2;}
+      const host=canvas.closest('.unit-stage,.warehouse-preview');if(host)host.style.backgroundImage=`url("${assetUrl(previewBackdrop(data.unit))}")`;
+    }
+    a.x = canvas.width / 2-centerX*scale;
+    a.y = canvas.height / 2-centerY*scale;
     canvas.dataset.previewScale = String(scale);
     canvas.dataset.previewWeapon = unitData(this.data,a).weapons[a.slot]?.id || "";
     canvas.dataset.previewKit = a.kit;

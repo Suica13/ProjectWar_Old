@@ -1,10 +1,10 @@
 {
   "id": "ZN_TwinBeamSword_F_Blue",
-  "name": "双刃光束军刀_F_Blue Lv1",
+  "name": "双刃光束军刀_F_Blue",
   "sourceUnit": "MS_14A",
   "weapon": {
     "id": "ZN_TwinBeamSword_F_Blue",
-    "name": "双刃光束军刀_F_Blue Lv1",
+    "name": "双刃光束军刀_F_Blue",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -112,7 +112,7 @@
     "levelSource": "Units/BattleUnits/Weapon/Cqb/ZN_TwinBeamSword_A.gw",
     "localization": {
       "zh": {
-        "name": "双刃光束军刀_F_Blue Lv1"
+        "name": "双刃光束军刀_F_Blue"
       }
     },
     "source": {
@@ -1172,7 +1172,7 @@
       }
     },
     "textures": {
-      "ZN_TwinBeamSword.png": "weapons/ZN_TwinBeamSword_A/ZN_TwinBeamSword.png"
+      "ZN_TwinBeamSword.png": "shared/equipment/abd409652bf2492ffb837dc9cb811c7932fed6672046be5989b5190ddc91546f.png"
     }
   },
   "mountType": "handheld",

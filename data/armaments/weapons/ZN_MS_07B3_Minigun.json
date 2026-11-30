@@ -830,7 +830,7 @@
       }
     },
     "textures": {
-      "ZN_GattlingShield_Blue.png": "weapons/ZN_MS_07B3_Minigun/ZN_GattlingShield_Blue.png"
+      "ZN_GattlingShield_Blue.png": "shared/equipment/7329287f10230fc2248ce5c15efdc003c28ccdc131b29f7f45b6c6ac1609dafa.png"
     }
   },
   "nativeBalanceSource": {

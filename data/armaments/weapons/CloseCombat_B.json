@@ -1,6 +1,6 @@
 {
   "id": "CloseCombat_B",
-  "name": "近身格斗_B Lv1",
+  "name": "近身格斗_B",
   "sourceUnit": "MSM_04",
   "mountType": "handheld",
   "compatibleUnits": [
@@ -8,7 +8,7 @@
   ],
   "weapon": {
     "id": "CloseCombat_B",
-    "name": "近身格斗_B Lv1",
+    "name": "近身格斗_B",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -132,7 +132,7 @@
     },
     "localization": {
       "zh": {
-        "name": "近身格斗_B Lv1"
+        "name": "近身格斗_B"
       }
     },
     "requiredParts": [

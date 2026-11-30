@@ -1,6 +1,6 @@
 {
   "id": "ZN_MS_07B3_Minigun_Common_Shoot_A_L",
-  "name": "加特林盾牌_[A_L动画] Lv1",
+  "name": "加特林盾牌_[A_L动画]",
   "sourceUnit": "MS_07H8",
   "mountType": "handheld",
   "weapon": {
@@ -836,7 +836,7 @@
       }
     },
     "textures": {
-      "ZN_GattlingShield_Brown.png": "weapons/ZN_MS_07B3_Minigun@MS_07H8/ZN_GattlingShield_Brown.png"
+      "ZN_GattlingShield_Brown.png": "shared/equipment/90956df7337e02114d856458016ad09e68e3f878c083dccc40cd43e39bad0087.png"
     }
   },
   "nativeBalanceSource": {

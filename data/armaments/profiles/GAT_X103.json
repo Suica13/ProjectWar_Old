@@ -591,11 +591,11 @@
     "PS__GAT_X103_LegL_1.png": "textures/PS__GAT_X103_LegL_1.png",
     "PS__GAT_X103_FootR_1.png": "textures/PS__GAT_X103_FootR_1.png",
     "PS__GAT_X103_LegR_1.png": "textures/PS__GAT_X103_LegR_1.png",
-    "OMNI_GAT_X103_RailGun.png": "textures/OMNI_GAT_X103_RailGun.png",
+    "OMNI_GAT_X103_RailGun.png": "../../shared/equipment/2978323012da2813ad3bc1308da4e837db55b596f448b62cad9db9fc95d99282.png",
     "OMNI_GAT_X103_BR.png": "textures/OMNI_GAT_X103_BR.png",
     "GAT_X103.png": "textures/GAT_X103.png",
-    "Boost_1.png": "textures/Boost_1.png",
-    "BoostReversing_1.png": "textures/BoostReversing_1.png"
+    "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+    "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
   },
   "animations": {
     "EnterPilot": {

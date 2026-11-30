@@ -1,0 +1,818 @@
+{
+  "schemaVersion": 2,
+  "id": "RGM_79U",
+  "code": "RGM-79U",
+  "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79U/RGM_79U.ini",
+  "materials": {
+    "textures": {
+      "RGM_79U_Crotch_1.png": "textures/RGM_79U_Crotch_1.png",
+      "RGM_79U_Body_1.png": "textures/RGM_79U_Body_1.png",
+      "RGM_79U_ArmL_1.png": "textures/RGM_79U_ArmL_1.png",
+      "RGM_79U_ArmR_1.png": "textures/RGM_79U_ArmR_1.png",
+      "RGM_79U_ShoulderL_1.png": "textures/RGM_79U_ShoulderL_1.png",
+      "RGM_79U_ShoulderR_1.png": "textures/RGM_79U_ShoulderR_1.png",
+      "RGM_79U_Head_1.png": "textures/RGM_79U_Head_1.png",
+      "RGM_79U_Head_1_Close.png": "textures/RGM_79U_Head_1_Close.png",
+      "RGM_79U_Foot_1.png": "textures/RGM_79U_Foot_1.png",
+      "RGM_79U_LegL_1.png": "textures/RGM_79U_LegL_1.png",
+      "RGM_79U_LegR_1.png": "textures/RGM_79U_LegR_1.png",
+      "EF_HarpoonGun.png": "../../shared/equipment/0e06382bd0a5018fc9be9b43469c8fc11aa02e7be3c1b9c8bf38e725d7b783f2.png",
+      "Harpoon_1.png": "textures/Harpoon_1.png",
+      "RGM_79U.png": "textures/RGM_79U.png",
+      "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+      "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
+    },
+    "icon": "RGM_79U.png"
+  },
+  "skeleton": {
+    "Pelvis": {
+      "x": 0,
+      "y": 0
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftArm": {
+      "x": -9,
+      "y": 0
+    },
+    "RightArm": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftShoulder": {
+      "x": -9,
+      "y": 0
+    },
+    "RightShoulder": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "RightWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment12": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment13": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment15": {
+      "x": 0,
+      "y": 0
+    },
+    "Head": {
+      "x": 0,
+      "y": 0
+    },
+    "Eye": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftFoot": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "LeftLeg": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "RightFoot": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    },
+    "RightLeg": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    }
+  },
+  "layers": [
+    {
+      "name": "LeftFoot",
+      "texture": "RGM_79U_Foot_1.png",
+      "bone": "LeftFoot",
+      "order": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "requiredParts": [
+        "leftLeg"
+      ],
+      "visibleWhen": {}
+    },
+    {
+      "name": "RightFoot",
+      "texture": "RGM_79U_Foot_1.png",
+      "bone": "RightFoot",
+      "order": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "requiredParts": [
+        "rightLeg"
+      ],
+      "visibleWhen": {}
+    },
+    {
+      "name": "LeftLeg",
+      "texture": "RGM_79U_LegL_1.png",
+      "bone": "LeftLeg",
+      "order": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "requiredParts": [
+        "leftLeg"
+      ],
+      "visibleWhen": {}
+    },
+    {
+      "name": "RightLeg",
+      "texture": "RGM_79U_LegR_1.png",
+      "bone": "RightLeg",
+      "order": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "requiredParts": [
+        "rightLeg"
+      ],
+      "visibleWhen": {}
+    },
+    {
+      "name": "Crotch",
+      "texture": "RGM_79U_Crotch_1.png",
+      "bone": "Pelvis",
+      "order": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "ArmL",
+      "texture": "RGM_79U_ArmL_1.png",
+      "bone": "LeftArm",
+      "order": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "requiredParts": [
+        "leftArm"
+      ],
+      "visibleWhen": {}
+    },
+    {
+      "name": "ArmR",
+      "texture": "RGM_79U_ArmR_1.png",
+      "bone": "RightArm",
+      "order": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "requiredParts": [
+        "rightArm"
+      ],
+      "visibleWhen": {}
+    },
+    {
+      "name": "BoostReversing",
+      "texture": "BoostReversing_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "offset": {
+        "x": -2.5,
+        "y": -12
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "sustainedThrust": true
+      },
+      "scaleX": 1,
+      "independentClock": true
+    },
+    {
+      "name": "Boost",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 4.1,
+      "scale": 2,
+      "offset": {
+        "x": -2.5,
+        "y": -7
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Body",
+      "texture": "RGM_79U_Body_1.png",
+      "bone": "Body",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "EF_HarpoonGun",
+      "texture": "EF_HarpoonGun.png",
+      "bone": "RightArm",
+      "order": 5.5,
+      "scale": 0.75,
+      "rotation": 0,
+      "offset": {
+        "x": 1,
+        "y": 5.5
+      },
+      "visibleWhen": {},
+      "requiredParts": [
+        "rightArm"
+      ]
+    },
+    {
+      "name": "EF_HarpoonGun_Harpoon_1",
+      "texture": "Harpoon_1.png",
+      "bone": "RightArm",
+      "order": 5.5,
+      "scale": 0.65,
+      "rotation": 0,
+      "offset": {
+        "x": 2.5,
+        "y": 31
+      },
+      "requiredParts": [
+        "rightArm"
+      ],
+      "visibleWhen": {}
+    },
+    {
+      "name": "EF_HarpoonGun_Harpoon_2",
+      "texture": "Harpoon_1.png",
+      "bone": "RightArm",
+      "order": 5.5,
+      "scale": 0.65,
+      "rotation": 0,
+      "offset": {
+        "x": -0.5,
+        "y": 31
+      },
+      "requiredParts": [
+        "rightArm"
+      ],
+      "visibleWhen": {}
+    },
+    {
+      "name": "ShoulderL",
+      "texture": "RGM_79U_ShoulderL_1.png",
+      "bone": "LeftShoulder",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "requiredParts": [
+        "leftArm"
+      ],
+      "visibleWhen": {}
+    },
+    {
+      "name": "ShoulderR",
+      "texture": "RGM_79U_ShoulderR_1.png",
+      "bone": "RightShoulder",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "requiredParts": [
+        "rightArm"
+      ],
+      "visibleWhen": {}
+    },
+    {
+      "name": "Head",
+      "texture": "RGM_79U_Head_1.png",
+      "bone": "Head",
+      "order": 7,
+      "offset": {
+        "x": -0.5,
+        "y": 0
+      },
+      "visibleWhen": {
+        "visorClosed": false
+      },
+      "requiredParts": [
+        "head"
+      ]
+    },
+    {
+      "name": "Head_Close",
+      "texture": "RGM_79U_Head_1_Close.png",
+      "bone": "Head",
+      "order": 7,
+      "offset": {
+        "x": -0.5,
+        "y": 0
+      },
+      "visibleWhen": {
+        "visorClosed": true
+      },
+      "requiredParts": [
+        "head"
+      ]
+    }
+  ],
+  "animations": {
+    "EnterPilot": "../../animations/EnterPilot.json",
+    "QuitPilot": "../../animations/QuitPilot.json",
+    "NoPilotIdle": "../../animations/NoPilotIdle.json",
+    "Common_Idle": "../../animations/Common_Idle__EMS_10.json",
+    "Common_Dodge_L": "../../animations/Common_Dodge_L.json",
+    "Common_Dodge_R": "../../animations/Common_Dodge_R.json",
+    "OnMoving": "../../animations/OnMoving.json",
+    "OnMovingReversing": "../../animations/OnMovingReversing.json",
+    "OnMovingWalk": "../../animations/OnMovingWalk.json",
+    "Guard": "../../animations/Guard__AMX_002.json",
+    "Common_Dead": "../../animations/Common_Dead__AMX_002.json",
+    "Common_Stun": "../../animations/Common_Stun__AMX_002.json",
+    "Common_Daze": "../../animations/Common_Daze__AMX_002.json",
+    "Common_Stagger": "../../animations/Common_Stagger__AMX_002.json",
+    "Common_Push_A": "../../animations/Common_Push_A__ApsarasII.json",
+    "Common_Shoot_Two_Handed_A": "../../animations/Common_Shoot_Two_Handed_A.json",
+    "Common_Melee_B": "../../animations/Common_Melee_B__MSM_04.json",
+    "ImportedIdle": "../../animations/ImportedIdle.json"
+  },
+  "stats": {
+    "hp": 23000,
+    "en": 600,
+    "move": 5,
+    "mobility": 110,
+    "cost": 300,
+    "counterLimit": 1,
+    "accuracy": 110,
+    "partStructuralStrength": 120,
+    "partsBreakable": true,
+    "movementType": "amphibious",
+    "adaptability": {
+      "ground": 100,
+      "space": 50,
+      "water": 100,
+      "air": 10,
+      "atmosphere": 0,
+      "mountain": 100,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "ship": false,
+    "sensors": {
+      "sight": 8,
+      "radar": 10,
+      "antiDetection": 0,
+      "revealOnDetection": false,
+      "antiDetect": false,
+      "stealth": false,
+      "stealthAqua": false,
+      "antiDetectAqua": false
+    },
+    "actionPoints": 10,
+    "speed": 90
+  },
+  "attackBonuses": {
+    "melee": 5,
+    "shooting": 10,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 5,
+      "flat": 0
+    },
+    "shell": {
+      "percent": 10,
+      "flat": 75
+    },
+    "melee": {
+      "percent": 10,
+      "flat": 100
+    },
+    "dp": {
+      "percent": 10,
+      "flat": 15
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 0,
+    "blockChance": 0,
+    "coverage": 0,
+    "defenses": {
+      "beam": {
+        "percent": 1,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 1,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 1,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 1,
+        "flat": 0
+      }
+    },
+    "requiredParts": []
+  },
+  "sourceStats": {
+    "hp": 18500,
+    "walkSpeed": 0.65,
+    "boostSpeed": 1.25,
+    "turnSpeed": 1.5,
+    "reaction": 110,
+    "shooting": 110,
+    "melee": 105,
+    "nativeTags": [
+      "RGM_79U",
+      "Unit",
+      "MS",
+      "EFSF",
+      "0079",
+      "UC"
+    ],
+    "nativeSkills": [
+      "Sonar"
+    ],
+    "accuracy": 110,
+    "partStructuralStrength": 120,
+    "enBeforeReduction": 600,
+    "enCapacityMultiplier": 1,
+    "adaptability": {
+      "ground": 100,
+      "space": 25,
+      "water": 100,
+      "air": 10,
+      "mountain": 100,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 20,
+      "radar": 360,
+      "antiDetection": 0
+    },
+    "balanceStatus": "native-level",
+    "unitLevel": 1150,
+    "tacticalMoveBeforeBonus": 4,
+    "v17BaseHp": 18500,
+    "technologyEra": "0079T1",
+    "actionTurnSpeed": 1.5,
+    "mobilityMoveTarget": 5
+  },
+  "presentation": {
+    "shield": false,
+    "mapScale": 1,
+    "battleScale": 1,
+    "idle": "Common_Idle",
+    "move": "OnMoving",
+    "stagger": "Common_Stagger",
+    "dodge": "Common_Dodge_L",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "OnMovingWalk",
+    "movement": "boost",
+    "moveSoundKey": "moveSound"
+  },
+  "name": "吉姆海防型",
+  "faction": "EFSF",
+  "tags": [
+    "EFSF",
+    "0079T1"
+  ],
+  "localization": {
+    "zh": {
+      "name": "吉姆海防型",
+      "description": "加装了声纳和水中用背包的吉姆,用于水下探索任务"
+    },
+    "en": {
+      "name": "GM Sloep",
+      "description": "A GM equipped with sonar and an underwater backpack, designed for subaquatic exploration missions"
+    },
+    "ja": {}
+  },
+  "weapons": {
+    "Common_Push_A": {
+      "ref": "Common_Push_A__lv1",
+      "overrides": {
+        "attack": {
+          "steps": [
+            {
+              "animation": "Common_Push_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 0.75,
+              "requiredParts": [],
+              "swingEffects": [
+                "Cqb_Fire_2_Kick_White_R"
+              ],
+              "delay": 0.45
+            },
+            {
+              "delay": 1.0
+            }
+          ],
+          "startAnimation": "Common_Push_A"
+        },
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Cqb/Common_Push_A.gw",
+          "barrelX": 0,
+          "barrelY": 0,
+          "cooldownSeconds": 3,
+          "barrels": [
+            {
+              "id": "Common_Push_A",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "muzzle": {
+          "bone": "Body",
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "remove": [
+        "swingEffects"
+      ]
+    },
+    "EF_HarpoonGun": {
+      "ref": "EF_HarpoonGun__lv1",
+      "overrides": {
+        "requiredParts": [
+          "rightArm"
+        ],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/EF_HarpoonGun.gw",
+          "barrels": [
+            {
+              "id": "EF_HarpoonGun",
+              "x": 10,
+              "y": 5
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "EF_HarpoonGun",
+              "point": {
+                "x": -4.082155997157844e-17,
+                "y": 0.6666666666666666
+              }
+            }
+          ]
+        }
+      }
+    },
+    "EF_HarpoonGun_Cqb_B": {
+      "ref": "EF_HarpoonGun_Cqb_B__lv1",
+      "overrides": {
+        "attack": {
+          "steps": [
+            {
+              "animation": "Common_Melee_B",
+              "delay": 0
+            },
+            {
+              "weaponDisplayIndex": 0,
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 0.75,
+              "requiredParts": [],
+              "swingEffects": [
+                "Cqb_Fire_2_White_R"
+              ],
+              "delay": 0.4
+            },
+            {
+              "delay": 1.0
+            }
+          ],
+          "startAnimation": "Common_Melee_B"
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Cqb/EF_HarpoonGun_Cqb_B.gw",
+          "barrels": [
+            {
+              "id": "EF_HarpoonGun_Cqb_B",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "muzzle": {
+          "bone": "Body",
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "remove": [
+        "swingEffects"
+      ]
+    },
+    "Common_DoubleVulcan_MS": {
+      "ref": "Common_DoubleVulcan_MS__lv1",
+      "overrides": {
+        "requiredParts": [
+          "head"
+        ],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MS.gw",
+          "barrels": [
+            {
+              "id": "Common_DoubleVulcan_MS",
+              "x": 3,
+              "y": 0
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Head",
+              "offset": {
+                "x": 3,
+                "y": 0
+              },
+              "alternatingOffsetX": -6
+            }
+          ]
+        }
+      }
+    }
+  },
+  "mechanics": [
+    {
+      "id": "movement",
+      "name": "两栖：可穿越陆地与水域",
+      "status": "implemented"
+    },
+    {
+      "id": "Sonar",
+      "source": "Template/Unit/Skill/Sonar.gw",
+      "status": "adapted",
+      "name": "声呐"
+    },
+    {
+      "id": "SonarScan",
+      "name": "SonarScan",
+      "status": "adapted"
+    }
+  ],
+  "weaponKits": [
+    {
+      "id": "main_0",
+      "name": "标准套件",
+      "cost": 0,
+      "weapons": [
+        "EF_HarpoonGun",
+        "EF_HarpoonGun_Cqb_B",
+        "Common_DoubleVulcan_MS",
+        "Common_Push_A"
+      ]
+    }
+  ],
+  "description": "加装了声纳和水中用背包的吉姆,用于水下探索任务",
+  "skills": [
+    {
+      "id": "SonarScan",
+      "type": "recon",
+      "name": "声呐搜索",
+      "range": 6,
+      "maxUses": 99,
+      "consumeAction": true,
+      "enCost": 15,
+      "waterOnly": true,
+      "effect": "Light_75_NotAttached",
+      "sound": {
+        "file": "../../sounds/Transform_4.ogg",
+        "volume": 0.3
+      }
+    },
+    {
+      "id": "Common_DetectArea",
+      "type": "recon",
+      "name": "索敌",
+      "reconMode": "scan",
+      "range": 25,
+      "enCost": 100,
+      "actionCost": 1,
+      "maxUses": 99,
+      "consumeAction": false,
+      "waterOnly": false,
+      "durationRounds": 2,
+      "cooldownTurns": 1,
+      "effect": "Light_75_NotAttached",
+      "sound": {
+        "file": "../../sounds/Detect_3.ogg",
+        "volume": 0.5
+      },
+      "localization": {
+        "zh": {
+          "name": "索敌"
+        },
+        "en": {
+          "name": "Active Scan"
+        },
+        "ja": {
+          "name": "索敵"
+        }
+      }
+    }
+  ],
+  "kitAliases": {
+    "standard": "main_0"
+  },
+  "nativeLayoutRevision": 1,
+  "deferredWeapons": [],
+  "costBalance": {
+    "nativeLevel": 1150,
+    "levelMultiplier": 0.25,
+    "published": 300
+  },
+  "nativeCombatRevision": 1,
+  "unitTags": [
+    "MS",
+    "Amphibious",
+    "Recon"
+  ],
+  "transport": {
+    "slotCost": 2,
+    "loadTags": [
+      "CanLoadInto",
+      "CanUseSFS"
+    ]
+  },
+  "hangars": [],
+  "refits": [],
+  "pilotForms": [],
+  "production": {
+    "enabled": true,
+    "refitFrom": []
+  }
+}

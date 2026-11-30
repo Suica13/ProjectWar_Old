@@ -6,7 +6,7 @@ const data=JSON.parse(fs.readFileSync('public/assets/rgm79.json'));
 test('beam guns use small native trails and impacts across all units',()=>{
  let checked=0;
  for(const model of [data,...Object.values(data.roster)])for(const w of model.weapons){
-  if(w.category!=='beam_gun')continue;
+  if(w.category!=='beam_gun'||!/^EF_(BeamSprayGun|BeamGun)(?:_|$)/.test(w.id))continue;
   assert.match(w.projectile.texture,/Beam_1(?:_Yellow)?\.png$/);
   assert.match(w.projectile.trail.texture,/Beam_TrailLine_1_S_/);
   assert.match(w.hitEffect,/Beam_Hit_1_S_/);

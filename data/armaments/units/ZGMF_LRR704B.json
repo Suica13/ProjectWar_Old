@@ -2,13 +2,14 @@
   "unit": "ZGMF_LRR704B",
   "wip": true,
   "allowedWeapons": [
-    "ZGMF_LRR704B_LBR"
+    "ZGMF_LRR704B_LBR",
+    "CloseCombat_A"
   ],
   "handheldSlots": {
+    "0": "CloseCombat_A",
     "1": "ZGMF_LRR704B_LBR"
   },
   "fixedSlots": {
-    "0": "Common_Cqb_A@ZGMF_LRR704B",
     "2": "none@ZGMF_LRR704B"
   },
   "kitMelee": {},
@@ -30,7 +31,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@ZGMF_LRR704B"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "长距离强行侦察型金恩",
@@ -41,7 +42,7 @@
       "adaptability": {
         "ground": 100,
         "space": 100,
-        "water": 50,
+        "water": 75,
         "air": 10,
         "atmosphere": 0
       }
@@ -124,5 +125,11 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "Common_Push_A",
+      "CloseCombat_A"
+    ]
   }
 }

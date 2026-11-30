@@ -224,7 +224,7 @@
       }
     ],
     "textures": {
-      "ZN_TwinBeamSword.png": "weapons/ZN_TwinBeamSword_AF_A/ZN_TwinBeamSword.png"
+      "ZN_TwinBeamSword.png": "shared/equipment/abd409652bf2492ffb837dc9cb811c7932fed6672046be5989b5190ddc91546f.png"
     },
     "animations": {
       "Common_Melee_A": {

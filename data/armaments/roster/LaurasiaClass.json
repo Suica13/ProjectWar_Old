@@ -8,8 +8,8 @@
       "textures": {
         "LaurasiaClass.png": "textures/LaurasiaClass.png",
         "LaurasiaClass_Body_1.png": "textures/LaurasiaClass_Body_1.png",
-        "Boost_1.png": "textures/Boost_1.png",
-        "RooketBoosterX2.png": "textures/RooketBoosterX2.png",
+        "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+        "RooketBoosterX2.png": "../../shared/equipment/e16e3e4c68fdb80e964e9c61d6a1069ffed198efe49e5de4dc03bb529d424b88.png",
         "LaurasiaClass_Turret_MainCannon_1.png": "textures/LaurasiaClass_Turret_MainCannon_1.png",
         "LaurasiaClass_Turret_BeamCannon_1.png": "textures/LaurasiaClass_Turret_BeamCannon_1.png",
         "LaurasiaClass_Turret_RailGun_1.png": "textures/LaurasiaClass_Turret_RailGun_1.png",

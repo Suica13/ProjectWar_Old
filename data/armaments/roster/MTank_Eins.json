@@ -1,0 +1,395 @@
+{
+  "unit": {
+    "schemaVersion": 2,
+    "id": "MTank_Eins",
+    "code": "MTank-Eins",
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MTank_Eins/MTank_Eins.ini",
+    "materials": {
+      "textures": {
+        "MTank_Eins_Body_1.png": "textures/MTank_Eins_Body_1.png",
+        "MTank_Eins.png": "textures/MTank_Eins.png",
+        "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+        "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png",
+        "MTank_Eins_Turret_1.png": "textures/MTank_Eins_Turret_1.png"
+      },
+      "icon": "MTank_Eins.png"
+    },
+    "skeleton": {
+      "Pelvis": {
+        "x": 0,
+        "y": 0
+      },
+      "Body": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftArm": {
+        "x": -9,
+        "y": 0
+      },
+      "RightArm": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftShoulder": {
+        "x": -9,
+        "y": 0
+      },
+      "RightShoulder": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "RightWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment12": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment13": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment15": {
+        "x": 0,
+        "y": 0
+      },
+      "Head": {
+        "x": 0,
+        "y": 0
+      },
+      "Eye": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftFoot": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "LeftLeg": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "RightFoot": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      },
+      "RightLeg": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      },
+      "Turret_ZN_MTank_Eins_Cannon": {
+        "x": 0,
+        "y": -3.5,
+        "endDirOffset": 0
+      }
+    },
+    "layers": [
+      {
+        "name": "BoostReversing",
+        "texture": "BoostReversing_1.png",
+        "bone": "Body",
+        "order": 4,
+        "scale": 2,
+        "scaleX": 1,
+        "scaleY": 1.5,
+        "rotation": 0,
+        "alpha": 0.75,
+        "offset": {
+          "x": -2.5,
+          "y": -12
+        },
+        "frames": 3,
+        "frame": 0,
+        "frameFps": 12,
+        "visibleWhen": {
+          "sustainedThrust": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "Body",
+        "texture": "MTank_Eins_Body_1.png",
+        "bone": "Body",
+        "order": 5,
+        "scale": 0.5,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {}
+      },
+      {
+        "name": "Turret",
+        "bone": "Turret_ZN_MTank_Eins_Cannon",
+        "texture": "MTank_Eins_Turret_1.png",
+        "order": 5,
+        "scale": 0.5,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "rotation": 0,
+        "visibleWhen": {}
+      }
+    ],
+    "animations": {
+      "OnMoving": "../../animations/OnMoving.json",
+      "OnMovingReversing": "../../animations/OnMovingReversing.json",
+      "Common_Dead": "../../animations/Common_Dead__AMX_002.json",
+      "Common_Stun": "../../animations/Common_Stun__AMX_002.json",
+      "Common_Idle": "../../animations/Common_Idle__AntiZakuTank.json",
+      "ImportedIdle": "../../animations/ImportedIdle.json"
+    },
+    "stats": {
+      "hp": 4500,
+      "en": 300,
+      "cost": 75,
+      "adaptability": {
+        "ground": 100,
+        "space": 10,
+        "water": 50,
+        "air": 10,
+        "mountain": 100,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "melee": 0,
+      "shooting": 15,
+      "beam": 0,
+      "shell": 0
+    },
+    "defenses": {
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 10,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 5,
+        "flat": 0
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 0
+    },
+    "sourceStats": {
+      "enBeforeReduction": 300,
+      "enCapacityMultiplier": 1,
+      "hp": 4500,
+      "walkSpeed": 0.65,
+      "boostSpeed": 1,
+      "turnSpeed": 1.35,
+      "reaction": 50,
+      "shooting": 115,
+      "melee": 100,
+      "nativeTags": [
+        "MTank_Eins",
+        "Unit",
+        "Tank",
+        "ZEON",
+        "0079",
+        "UC"
+      ],
+      "nativeSkills": [],
+      "balanceStatus": "native-level",
+      "accuracy": 110,
+      "unitLevel": 250,
+      "tacticalMoveBeforeBonus": 4,
+      "adaptability": {
+        "ground": 100,
+        "space": 10,
+        "water": 50,
+        "air": 10,
+        "mountain": 100,
+        "atmosphere": 0
+      },
+      "sensors": {
+        "sight": 17,
+        "radar": 306,
+        "antiDetection": 0
+      },
+      "v17BaseHp": 4500,
+      "technologyEra": "0079T1",
+      "actionTurnSpeed": 1.35,
+      "mobilityMoveTarget": 5
+    },
+    "presentation": {
+      "shield": false,
+      "mapScale": 1,
+      "battleScale": 1,
+      "idle": "Common_Idle",
+      "move": "ImportedIdle",
+      "stagger": "ImportedIdle",
+      "dodge": "ImportedIdle",
+      "deathEffect": "Explosion_Ground_1",
+      "walk": "ImportedIdle",
+      "movement": "tank",
+      "moveSoundKey": "tankMoveSound"
+    },
+    "name": "马哲兰坦克一型",
+    "faction": "ZEON",
+    "tags": [
+      "ZEON",
+      "0079T1"
+    ],
+    "localization": {
+      "zh": {
+        "name": "马哲兰坦克一型",
+        "description": "对马哲兰坦克进行再设计后得到的空降战车"
+      },
+      "en": {
+        "name": "MTank Eins",
+        "description": "An air-droppable combat vehicle developed from a redesigned Magella tank"
+      },
+      "ja": {}
+    },
+    "weapons": {
+      "ZN_MTank_Eins_Cannon": {
+        "ref": "ZN_MTank_Eins_Cannon__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Shell/ZN_MTank_Eins_Cannon.gw",
+            "barrels": [
+              {
+                "id": "ZN_MTank_Eins_Cannon",
+                "x": 3,
+                "y": 15
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Turret_ZN_MTank_Eins_Cannon",
+                "offset": {
+                  "x": 3,
+                  "y": 18.5
+                },
+                "alternatingOffsetX": -6
+              }
+            ]
+          }
+        }
+      }
+    },
+    "mechanics": [
+      {
+        "id": "movement",
+        "name": "地面移动",
+        "status": "implemented"
+      }
+    ],
+    "weaponKits": [
+      {
+        "id": "standard",
+        "name": "标准装备",
+        "cost": 0
+      }
+    ],
+    "description": "对马哲兰坦克进行再设计后得到的空降战车",
+    "costBalance": {
+      "nativeLevel": 250,
+      "levelMultiplier": 0.25,
+      "published": 75
+    },
+    "nativeLayoutRevision": 1,
+    "deferredWeapons": [],
+    "skills": [],
+    "nativeCombatRevision": 1,
+    "unitTags": [
+      "Tank",
+      "Vehicle"
+    ],
+    "transport": {
+      "slotCost": 1,
+      "loadTags": [
+        "CanLoadInto"
+      ]
+    },
+    "hangars": [],
+    "refits": [],
+    "pilotForms": [],
+    "production": {
+      "enabled": true,
+      "refitFrom": []
+    },
+    "vehicleController": {
+      "type": "tank",
+      "turrets": [
+        {
+          "id": "ZN_MTank_Eins_Cannon",
+          "bone": "Turret_ZN_MTank_Eins_Cannon",
+          "idleDir": 0,
+          "arc": 180
+        }
+      ],
+      "flightHeight": 0,
+      "inertia": 0.15
+    },
+    "boostCapacity": 115,
+    "mobility": {
+      "moveSpeed": 0.65,
+      "boostSpeed": 1,
+      "moveRotateSpeed": 77.34930234266115,
+      "boostRotateSpeed": 77.34930234266115,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 1,
+      "moveBackSpeedModifier": 1,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 1,
+      "boostBackSpeedModifier": 1,
+      "boostStartForceSpeed": 1.8666666666666665,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "worldScale": 240,
+      "shield": {},
+      "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+    },
+    "combatRole": "general",
+    "balanceSource": "BattleUniverse",
+    "balanceStatus": "native",
+    "rig": {
+      "version": 1,
+      "space": "legacy-model",
+      "animationSpace": "legacy-model"
+    }
+  },
+  "animations": {},
+  "weapons": [],
+  "skills": [],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      1
+    ]
+  },
+  "kitMelee": {}
+}

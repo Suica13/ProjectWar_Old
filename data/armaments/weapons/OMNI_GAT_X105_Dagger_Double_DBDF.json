@@ -1,17 +1,17 @@
 {
   "id": "OMNI_GAT_X105_Dagger_Double_DBDF",
-  "name": "双持短刀_DBDF Lv1",
-  "sourceUnit": "RX_78XX",
+  "name": "强袭双短刀_DBDF",
+  "sourceUnit": "GAT_X105",
   "mountType": "handheld",
   "weapon": {
     "id": "OMNI_GAT_X105_Dagger_Double_DBDF",
-    "name": "双持短刀_DBDF Lv1",
+    "name": "强袭双短刀_DBDF",
     "type": "melee",
     "min": 1,
     "max": 1,
     "en": 0,
     "sourceName": "OMNI_GAT_X105_Dagger_Double_DBDF",
-    "slot": "secondary",
+    "slot": "primary",
     "clip": "Common_Melee_Double_B",
     "damagePerShot": 7500,
     "damageComponents": {
@@ -101,12 +101,15 @@
       "CqbDamage": 1500,
       "CqbShellDamage": 1500,
       "DpDamage": 450,
+      "WeaponAccuracy": 125,
       "PartBreakModifier": 1.25,
       "CockpitBreakModifier": 0.75,
       "PilotDamageModifier": 1,
       "PilotTrueDamage": 0,
       "AntiSizeLargeDamage": 1.25,
       "AntiSizeSmallDamage": 0.75,
+      "AntiSizeLargeAccuracy": 1.25,
+      "AntiSizeSmallAccuracy": 0.75,
       "AntiBuilding": 1,
       "AntiAqua": 0.75,
       "AntiAir": 0.75,
@@ -120,10 +123,12 @@
     },
     "antiSize": {
       "small": {
-        "damage": 0.75
+        "damage": 0.75,
+        "accuracy": 0.75
       },
       "large": {
-        "damage": 1.25
+        "damage": 1.25,
+        "accuracy": 1.25
       }
     },
     "nativeTiming": {
@@ -162,10 +167,10 @@
     "level": 1,
     "levelSource": "Units/BattleUnits/Weapon/Cqb/OMNI_GAT_X105_Dagger_Double_DBDF.gw",
     "source": {
-      "file": "Units/BattleUnits/Weapon/Cqb/EF_BeamDagger_Double_AALDF.gw",
+      "file": "Units/BattleUnits/Weapon/Cqb/OMNI_GAT_X105_Dagger_Double_DBDF.gw",
       "barrels": [
         {
-          "id": "EF_BeamDagger_Double_AALDF",
+          "id": "OMNI_GAT_X105_Dagger_Double_DBDF",
           "x": 0,
           "y": 0
         }
@@ -173,7 +178,7 @@
     },
     "localization": {
       "zh": {
-        "name": "双持短刀_DBDF Lv1"
+        "name": "强袭双短刀_DBDF"
       }
     },
     "requiredParts": [],
@@ -195,23 +200,18 @@
     "tuning": {
       "magazine": 0,
       "reload": 0,
-      "interval": 1,
+      "interval": 3.5,
       "windup": 0,
       "range": 140,
       "speed": 0,
-      "switchTime": 0.35
+      "switchTime": 0.2
     },
     "energyMode": "none",
     "energyCost": 0,
     "reloadEnergy": 0,
     "infiniteAmmo": true,
     "icon": "ui/weapon-icons/Cqb_1.png",
-    "anyParts": [
-      "leftArm",
-      "rightArm"
-    ],
-    "balanceStatus": "placeholder",
-    "template": "melee_Double_B_Double_F",
+    "template": "melee_native_OMNI_GAT_X105_Dagger_Double_DBDF",
     "meleeEffects": [
       [
         "Cqb_Fire_2_White_R",
@@ -223,40 +223,37 @@
       ]
     ],
     "costIncrement": 0,
-    "damageProfile": {
-      "direct": {
-        "components": {
-          "melee": 3750,
-          "meleeShell": 3750
-        },
-        "dp": 450
-      }
-    },
     "boostLungeSpeedPercent": 50,
     "boostLungeHeat": 10,
-    "boostSpeedPenalty": 0,
-    "turnSpeedPenalty": 0,
-    "mobilityModifierVersion": 1
+    "boostSpeedPenalty": -15,
+    "turnSpeedPenalty": -5,
+    "mobilityModifierVersion": 1,
+    "hit": 125,
+    "sourceHit": 125,
+    "hitMultiplier": 1,
+    "hitBonus": 0,
+    "actionCost": 2,
+    "anyParts": [
+      "leftArm",
+      "rightArm"
+    ],
+    "swingAnchor": "weapon"
   },
   "presentation": {
     "layers": [
       {
         "name": "OMNI_GAT_X105_Dagger_Double_DBDF",
         "texture": "OMNI_GAT_X105_Dagger.png",
-        "bone": "RightWeapon",
+        "bone": "RightArm",
         "order": 4.5,
-        "scale": 0.85,
-        "scaleX": 1,
         "rotation": -15,
-        "frames": 1,
-        "frame": 0,
         "offset": {
           "x": 2,
           "y": 12
         },
         "visibleWhen": {
-          "heldWeapon": "OMNI_GAT_X105_Dagger_Double_DBDF",
-          "weaponDisplayIndex": 1
+          "weaponDisplayIndex": 1,
+          "heldWeapon": "OMNI_GAT_X105_Dagger_Double_DBDF"
         },
         "requiredParts": [
           "rightArm"
@@ -265,28 +262,25 @@
       {
         "name": "OMNI_GAT_X105_Dagger_Double_DBDF_L",
         "texture": "OMNI_GAT_X105_Dagger.png",
-        "bone": "LeftWeapon",
+        "bone": "LeftArm",
         "order": 4.5,
-        "scale": 0.85,
         "scaleX": -1,
         "rotation": 15,
-        "frames": 1,
-        "frame": 0,
         "offset": {
           "x": -2,
           "y": 12
         },
-        "visibleWhen": {
-          "heldWeapon": "OMNI_GAT_X105_Dagger_Double_DBDF",
-          "weaponDisplayIndex": 1
-        },
         "requiredParts": [
           "leftArm"
-        ]
+        ],
+        "visibleWhen": {
+          "weaponDisplayIndex": 1,
+          "heldWeapon": "OMNI_GAT_X105_Dagger_Double_DBDF"
+        }
       }
     ],
     "textures": {
-      "OMNI_GAT_X105_Dagger.png": "weapons/OMNI_GAT_X105_Dagger_Double_DBDF/OMNI_GAT_X105_Dagger.png"
+      "OMNI_GAT_X105_Dagger.png": "weapons/native-ce/OMNI_GAT_X105_Dagger.png"
     },
     "animations": {
       "Common_Melee_Double_B": {
@@ -2381,5 +2375,9 @@
     }
   },
   "sharedMelee": true,
-  "compatibleUnits": []
+  "nativeMeleeSource": {
+    "mod": "BattleUniverseSEED",
+    "source": "Units/BattleUnits/Weapon/Cqb/OMNI_GAT_X105_Dagger_Double_DBDF.gw",
+    "adaptation": "Native stages, timing and effects; damage x2.5"
+  }
 }

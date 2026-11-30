@@ -3,8 +3,8 @@ import {World} from '../public/simulation.js';import {unitData,mainSlots,seconda
 const data=JSON.parse(fs.readFileSync(new URL('../public/assets/rgm79.json',import.meta.url)));
 const step=(w,seconds)=>{for(let t=0;t<seconds-1e-8;t+=1/60)w.step(1/60)};
 function setup(unit='RX_77_2',kit='kit_2') {const w=new World(data,false),a=w.add('a');w.equip(a,{unit,kit});a.x=1000;a.y=1000;a.angle=0;w.muzzle=(a,s)=>muzzlePosition(data,a,s,w.time);return {w,a};}
-test('Guncannon has source kits, cannon/missile mounts, native melee and no mortar',()=>{
- const m=unitData(data,'RX_77_2');assert.deepEqual(mainSlots(m,'kit_2'),[0,1]);assert.deepEqual(mainSlots(m,'kit_4'),[0,1]);assert.equal(m.weapons[0].combos.length,2);assert.ok(m.weapons.some(w=>w.mortar));assert.equal(m.skills.length,1);
+test('Guncannon has source kits, cannon/missile mounts, native melee and bound mortar',()=>{
+ const m=unitData(data,'RX_77_2');for(const kit of ['kit_2','kit_4'])assert.ok(mainSlots(m,kit).every(s=>m.weapons[s]));assert.equal(m.weapons[0].combos.length,2);assert.ok(m.weapons.some(w=>w.mortar));assert.equal(m.skills.length,1);
  const {w,a}=setup();for(const slot of [0,1,2,3,4]) {a.slot=slot;const point=muzzlePosition(data,a,slot,w.time);assert.ok(Number.isFinite(point.x)&&Number.isFinite(point.y));}
 });
 test('full charge waits for release and spends energy exactly once',()=>{
@@ -20,10 +20,10 @@ test('missile acquisition requires one second and only completed launches guide'
 });
 test('circle target preference, lost target, friend/dead filtering and slot validation',()=>{
  const {w,a}=setup('RX_77_2','kit_4');const b=w.add('b',false,1600,1000),c=w.add('c',false,1650,1020);b.team=c.team=1;a.secondarySlot=4;a.slot=1;a.input.slot=1;
- w.input('a',{slot:1,aimX:1600,aimY:1000,aimZoom:1,aim:0});step(w,1);assert.equal(a.missileLockTarget,'b');
- w.input('a',{slot:1,lock:'c',aimX:1600,aimY:1000,aim:0});step(w,.1);assert.equal(a.missileLockTarget,'c');assert.ok(a.missileLockProgress<.1);
- w.input('a',{slot:1,aimX:2500,aimY:2000,aim:0});step(w,.1);assert.equal(a.missileLockTarget,null);assert.equal(a.missileLockProgress,0);
- b.team=0;c.hp=0;c.dead=10;w.input('a',{slot:1,aimX:1600,aimY:1000,aim:0});step(w,.1);assert.equal(a.missileLockTarget,null);
+ w.input('a',{slot:1,aimX:1600,aimY:1000,aimZoom:1,aim:0});step(w,1);assert.equal(a.secondaryLockTarget,'b');
+ w.input('a',{slot:1,lock:'c',aimX:1600,aimY:1000,aim:0});step(w,.1);assert.equal(a.secondaryLockTarget,'c');assert.ok(a.secondaryLockProgress<.1);
+ w.input('a',{slot:1,aimX:2500,aimY:2000,aim:0});step(w,.1);assert.equal(a.secondaryLockTarget,null);assert.equal(a.secondaryLockProgress,0);
+ b.team=0;c.hp=0;c.dead=10;w.input('a',{slot:1,aimX:1600,aimY:1000,aim:0});step(w,.1);assert.equal(a.secondaryLockTarget,null);
  w.input('a',{slot:3});assert.notEqual(a.input.slot,3);
 });
 
@@ -35,8 +35,8 @@ test('shoulder cannon fires both mounts simultaneously and missiles carry three 
  const m=setup('RX_77_2','kit_4');m.a.secondarySlot=4;m.a.slot=1;m.a.input.slot=1;assert.equal(m.a.ammo[4],30);let fired=0;const emit=m.w.event.bind(m.w);m.w.event=(type,payload)=>{if(type==='fire')fired++;return emit(type,payload);};m.w.input('a',{slot:1,secondary:true});step(m.w,1.7);assert.equal(m.a.ammo[4],20);assert.equal(fired,10);
 });
 
-test('charged projectile carries 1.5 damage and DP into hit resolution',()=>{
- for(const seconds of [.5,2.2]){const {w,a}=setup();const b=w.add('target',false,1500,1000);b.team=1;let applied;w.damage=(target,owner,weapon)=>{applied=weapon;};w.input('a',{slot:1,fire:true,aim:0});step(w,seconds);w.input('a',{slot:1,fire:false,aim:0});step(w,.5);assert.ok(applied);const base=unitData(data,a).weapons[1],factor=seconds>2?1.5:1;assert.equal(applied.nativePayload.DpDamage,base.nativePayload.DpDamage*factor);for(const [kind,value] of Object.entries(base.damageComponents))assert.equal(applied.damageComponents[kind],value*factor);}
+test('charged projectile carries configured charged damage and DP into hit resolution',()=>{
+ for(const seconds of [.5,2.2]){const {w,a}=setup();const b=w.add('target',false,1500,1000);b.team=1;b.shield=0;const gun=unitData(data,a).weapons[1];gun.projectile.spreadAngle=0;gun.projectile.chargedSpreadAngle=0;w.muzzle=()=>({x:a.x,y:a.y,angle:0});let applied;w.damage=(target,owner,weapon)=>{applied=weapon;};w.input('a',{slot:1,fire:true,aim:0});step(w,seconds);w.input('a',{slot:1,fire:false,aim:0});step(w,1.5);assert.ok(applied);const base=unitData(data,a).weapons[1],factor=seconds>2?1.5:1;assert.equal(applied.nativePayload.DpDamage,seconds>2?(base.fullCharge?.dpDamage??base.nativePayload.DpDamage*factor):base.nativePayload.DpDamage);for(const [kind,value] of Object.entries(base.damageComponents))assert.equal(applied.damageComponents[kind],seconds>2?(base.fullCharge?.damageComponents?.[kind]??value*factor):value);}
 });
 
 test('full charge uses distinct native spherical loop and ready sound',()=>{
@@ -44,7 +44,7 @@ test('full charge uses distinct native spherical loop and ready sound',()=>{
 });
 
 test('Guncannon missiles have native damage, unchanged DP and 30 rounds',()=>{
- const weapon=unitData(data,'RX_77_2').weapons[4];assert.equal(weapon.tuning.magazine,30);assert.equal(weapon.damagePerShot,1600);assert.equal(weapon.damageComponents.shell,1600);assert.equal(weapon.nativePayload.DpDamage,75);
+ const weapon=unitData(data,'RX_77_2').weapons[4];assert.equal(weapon.tuning.magazine,30);assert.equal(weapon.damagePerShot,1000);assert.equal(weapon.damageComponents.shell,1000);assert.equal(weapon.nativePayload.DpDamage,75);
 });
 
 test('missile full acquisition sounds once and sounds again only after reacquisition',()=>{

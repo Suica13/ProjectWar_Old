@@ -58,7 +58,7 @@ test("destroyed unit coasts through ten-second respawn wait and cannot receive i
   assert.ok(a.hp <= 0);
   assert.equal(a.input.fire, false);
   assert.equal(w.deploy(a.id, { unit: "RGM_79" }), false);
-  step(w, 1940);
+  step(w, Math.ceil((Math.max(...Object.values(a.unitReadyAt||{}))-w.time)*60)+1);
   assert.equal(a.dead, 0);
   assert.equal(w.deploy(a.id, { unit: "RGM_79" }), true);
   assert.equal(a.disabledMotion, null);

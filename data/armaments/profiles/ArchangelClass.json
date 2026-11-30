@@ -322,7 +322,7 @@
   "materials": {
     "ArchangelClass.png": "textures/ArchangelClass.png",
     "ArchangelClass_Body_1.png": "textures/ArchangelClass_Body_1.png",
-    "Boost_1.png": "textures/Boost_1.png",
+    "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
     "ArchangelClass_Turret_BeamCannon_1.png": "textures/ArchangelClass_Turret_BeamCannon_1.png",
     "ArchangelClass_Turret_Railgun_1.png": "textures/ArchangelClass_Turret_Railgun_1.png",
     "ArchangelClass_Turret_AA_1.png": "textures/ArchangelClass_Turret_AA_1.png"

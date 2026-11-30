@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 2,
+  "id": "FF_X7",
+  "code": "FF-X7",
+  "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/FF_X7/FF_X7.ini",
+  "materials": {
+    "textures": {
+      "FF_X7_Body_1.png": "textures/FF_X7_Body_1.png",
+      "FF_X7.png": "textures/FF_X7.png",
+      "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+      "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
+    },
+    "icon": "FF_X7.png"
+  },
+  "skeleton": {
+    "Body": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "layers": [
+    {
+      "name": "BoostReversing",
+      "texture": "BoostReversing_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "scaleX": 1,
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "offset": {
+        "x": -2.5,
+        "y": -12
+      },
+      "frames": 3,
+      "frame": 0,
+      "frameFps": 12,
+      "visibleWhen": {
+        "sustainedThrust": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "BoostLoop",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 4.1,
+      "frames": 3,
+      "frameFps": 4,
+      "offset": {
+        "x": -1,
+        "y": -8
+      },
+      "scale": 1.25,
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Body",
+      "texture": "FF_X7_Body_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 0.5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    }
+  ],
+  "animations": {
+    "AircraftIdle": "../../animations/AircraftIdle.json"
+  },
+  "stats": {
+    "hp": 10500,
+    "en": 450,
+    "move": 9,
+    "mobility": 140,
+    "cost": 125,
+    "counterLimit": 1,
+    "accuracy": 115,
+    "partStructuralStrength": 100,
+    "adaptability": {
+      "ground": 100,
+      "space": 100,
+      "water": 10,
+      "air": 100,
+      "atmosphere": 0,
+      "mountain": 10,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "movementType": "air",
+    "partsBreakable": false,
+    "actionPoints": 11,
+    "sensors": {
+      "sight": 9,
+      "radar": 13.88888888888889,
+      "antiDetection": 0,
+      "revealOnDetection": false,
+      "antiDetect": false,
+      "stealth": false,
+      "stealthAqua": false,
+      "antiDetectAqua": false
+    },
+    "pilotExperienceMultiplier": 1.25,
+    "speed": 195
+  },
+  "attackBonuses": {
+    "melee": 0,
+    "shooting": 15,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 5,
+      "flat": 0
+    },
+    "shell": {
+      "percent": 15,
+      "flat": 125
+    },
+    "melee": {
+      "percent": 10,
+      "flat": 100
+    },
+    "dp": {
+      "percent": 10,
+      "flat": 20
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 0,
+    "blockChance": 0,
+    "coverage": 0,
+    "defenses": {
+      "beam": {
+        "percent": 1,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 1,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 1,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 1,
+        "flat": 0
+      }
+    }
+  },
+  "sourceStats": {
+    "enBeforeReduction": 450,
+    "enCapacityMultiplier": 1,
+    "hp": 8500,
+    "walkSpeed": 1.5,
+    "boostSpeed": 2.75,
+    "turnSpeed": 2.25,
+    "reaction": 140,
+    "shooting": 115,
+    "melee": 100,
+    "en": 450,
+    "accuracy": 115,
+    "groundAdaptability": 10,
+    "skyAdaptability": 100,
+    "unitLevel": 500,
+    "balanceStatus": "native-level",
+    "tacticalMoveBeforeBonus": 9,
+    "adaptability": {
+      "ground": 10,
+      "space": 100,
+      "water": 10,
+      "air": 100,
+      "mountain": 10,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 22,
+      "radar": 500,
+      "antiDetection": 0
+    },
+    "v17BaseHp": 8500,
+    "technologyEra": "0079T1",
+    "learningComputerNativeMultiplier": 1.1,
+    "actionTurnSpeed": 2.25,
+    "mobilityMoveTarget": 10
+  },
+  "presentation": {
+    "shield": false,
+    "mapScale": 1,
+    "battleScale": 1,
+    "idle": "AircraftIdle",
+    "move": "AircraftIdle",
+    "stagger": "AircraftIdle",
+    "dodge": "AircraftIdle",
+    "deathEffect": "Explosion_Ground_1",
+    "movement": "boost",
+    "walk": "AircraftIdle",
+    "moveSoundKey": "moveSound"
+  },
+  "name": "核心战斗机",
+  "faction": "EFSF",
+  "tags": [
+    "EFSF",
+    "0079T1"
+  ],
+  "localization": {
+    "zh": {
+      "name": "核心战斗机",
+      "description": "V计划产物之一,皆在保护MS驾驶员的安全"
+    },
+    "en": {
+      "name": "Core Fighter",
+      "description": "One of the products of the V Project, all aimed at protecting the safety of MS pilots"
+    },
+    "ja": {
+      "name": "コア・ファイター"
+    }
+  },
+  "weapons": {
+    "Common_DoubleVulcan_FF_X7": {
+      "ref": "Common_DoubleVulcan_FF_X7__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_FF_X7.gw",
+          "barrelX": 1,
+          "barrelY": 6,
+          "damageComponents": {
+            "shell": 250
+          },
+          "barrels": [
+            {
+              "id": "Common_DoubleVulcan_FF_X7",
+              "x": 1,
+              "y": 6
+            },
+            {
+              "id": "Common_DoubleVulcan_FF_X7_L",
+              "x": -1,
+              "y": 6
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 1,
+                "y": 6
+              }
+            },
+            {
+              "bone": "Body",
+              "offset": {
+                "x": -1,
+                "y": 6
+              }
+            }
+          ]
+        }
+      }
+    },
+    "Common_DoubleMS_FF_X7": {
+      "ref": "Common_DoubleMS_FF_X7__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/Common_DoubleMS_FF_X7.gw",
+          "barrelX": 3,
+          "barrelY": 0,
+          "damageComponents": {
+            "shell": 1200
+          },
+          "barrels": [
+            {
+              "id": "Common_DoubleMS_FF_X7",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "Common_DoubleMS_FF_X7_L",
+              "x": -3,
+              "y": 0
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 3,
+                "y": 0
+              },
+              "alternatingOffsetX": 0
+            },
+            {
+              "bone": "Body",
+              "offset": {
+                "x": -3,
+                "y": 0
+              },
+              "alternatingOffsetX": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "weaponKits": [
+    {
+      "id": "standard",
+      "name": "标准套件",
+      "cost": 0,
+      "weapons": [
+        "Common_DoubleVulcan_FF_X7",
+        "Common_DoubleMS_FF_X7"
+      ],
+      "localization": {
+        "zh": {
+          "name": "标准套件"
+        },
+        "en": {
+          "name": "Standard"
+        },
+        "ja": {
+          "name": "標準装備"
+        }
+      }
+    }
+  ],
+  "description": "V计划产物之一,皆在保护MS驾驶员的安全",
+  "nativeLayoutRevision": 1,
+  "deferredWeapons": [],
+  "costBalance": {
+    "nativeLevel": 500,
+    "levelMultiplier": 0.25,
+    "published": 125
+  },
+  "skills": [],
+  "nativeCombatRevision": 1,
+  "unitTags": [
+    "Aircraft"
+  ],
+  "transport": {
+    "slotCost": 1,
+    "loadTags": [
+      "CanLoadIntoAir"
+    ]
+  },
+  "hangars": [],
+  "mechanics": [
+    {
+      "id": "LPC",
+      "source": "Template/Unit/Skill/LPC.gw",
+      "status": "adapted",
+      "name": "学习型电脑：驾驶员经验获取×1.25"
+    }
+  ],
+  "refits": [
+    {
+      "id": "action_CustomUnit_FF_X7Bst",
+      "unitId": "FF_X7Bst",
+      "money": 200,
+      "supplies": 400,
+      "unlockUnits": [
+        "FF_X7Bst"
+      ],
+      "blocked": false,
+      "source": {
+        "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/FF_X7/FF_X7.ini",
+        "action": "action_CustomUnit_FF_X7Bst",
+        "seconds": 20
+      }
+    }
+  ],
+  "pilotForms": [],
+  "production": {
+    "enabled": true,
+    "refitFrom": []
+  }
+}

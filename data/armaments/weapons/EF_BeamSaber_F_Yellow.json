@@ -1,11 +1,11 @@
 {
   "id": "EF_BeamSaber_F_Yellow",
-  "name": "光束军刀_F_Yellow Lv1",
+  "name": "光束军刀_F_Yellow",
   "sourceUnit": "MS_11S",
   "mountType": "handheld",
   "weapon": {
     "id": "EF_BeamSaber_F_Yellow",
-    "name": "光束军刀_F_Yellow Lv1",
+    "name": "光束军刀_F_Yellow",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -129,7 +129,7 @@
     },
     "localization": {
       "zh": {
-        "name": "光束军刀_F_Yellow Lv1"
+        "name": "光束军刀_F_Yellow"
       }
     },
     "requiredParts": [
@@ -1203,7 +1203,7 @@
       }
     },
     "textures": {
-      "EF_BeamSaber_Yellow.png": "weapons/shared-melee/EF_BeamSaber_Yellow.png"
+      "EF_BeamSaber_Yellow.png": "shared/equipment/e26a9b7c4a3fd27da448de1be302f04b872d3c493b7108d63ed9fa7d02195d52.png"
     }
   },
   "nativeBalanceSource": {

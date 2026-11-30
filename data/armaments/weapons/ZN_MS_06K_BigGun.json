@@ -1,6 +1,6 @@
 {
   "id": "ZN_MS_06K_BigGun",
-  "name": "双联装大枪_[Common_StandShoot_A动画] Lv1",
+  "name": "双联装大枪_[Common_StandShoot_A动画]",
   "sourceUnit": "MS_06K",
   "mountType": "handheld",
   "weapon": {
@@ -664,7 +664,7 @@
       }
     },
     "textures": {
-      "ZN_BigGun.png": "weapons/ZN_MS_06K_BigGun/ZN_BigGun.png"
+      "ZN_BigGun.png": "shared/equipment/00a87d312c9b56953243e12c12873c1fa9f1573a54b786159b9e70d203f4c17f.png"
     }
   },
   "nativeBalanceSource": {

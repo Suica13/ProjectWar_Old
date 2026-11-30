@@ -1,0 +1,1447 @@
+{
+  "schemaVersion": 2,
+  "id": "HeavyForkClass",
+  "code": "HeavyForkClass",
+  "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/HeavyForkClass/HeavyForkClass.ini",
+  "materials": {
+    "textures": {
+      "HeavyForkClass.png": "textures/HeavyForkClass.png",
+      "HeavyForkClass_Body_1.png": "textures/HeavyForkClass_Body_1.png",
+      "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+      "HoverMove_1.png": "textures/HoverMove_1.png",
+      "Ring150_Action.png": "textures/Ring150_Action.png",
+      "HeavyForkClass_Turret_CN_1.png": "textures/HeavyForkClass_Turret_CN_1.png",
+      "HeavyForkClass_Turret_MS_1.png": "textures/HeavyForkClass_Turret_MS_1.png",
+      "HeavyForkClass_Turret_AA_1.png": "textures/HeavyForkClass_Turret_AA_1.png",
+      "HeavyForkClass_Turret_MG_1.png": "textures/HeavyForkClass_Turret_MG_1.png"
+    },
+    "icon": "HeavyForkClass.png"
+  },
+  "skeleton": {
+    "Turret_HeavyForkClass_Turret_Cannon_L1": {
+      "x": -57,
+      "y": 110,
+      "endDirOffset": -15
+    },
+    "Turret_HeavyForkClass_Turret_Cannon_R1": {
+      "x": 57,
+      "y": 110,
+      "endDirOffset": 15
+    },
+    "Turret_HeavyForkClass_Turret_Cannon_M1": {
+      "x": 0,
+      "y": 30,
+      "endDirOffset": 0
+    },
+    "Turret_HeavyForkClass_Turret_MS_L1": {
+      "x": -55.5,
+      "y": 48,
+      "endDirOffset": 0
+    },
+    "Turret_HeavyForkClass_Turret_MS_R1": {
+      "x": 55.5,
+      "y": 48,
+      "endDirOffset": 0
+    },
+    "Turret_HeavyForkClass_Turret_AA_L1": {
+      "x": -26,
+      "y": -21,
+      "endDirOffset": -45
+    },
+    "Turret_HeavyForkClass_Turret_AA_R1": {
+      "x": 26,
+      "y": -21,
+      "endDirOffset": 45
+    },
+    "Turret_HeavyForkClass_Turret_AA_L2": {
+      "x": -26,
+      "y": -35,
+      "endDirOffset": -90
+    },
+    "Turret_HeavyForkClass_Turret_AA_R2": {
+      "x": 26,
+      "y": -35,
+      "endDirOffset": 90
+    },
+    "Turret_HeavyForkClass_Turret_AA_L3": {
+      "x": -8,
+      "y": -68,
+      "endDirOffset": -135
+    },
+    "Turret_HeavyForkClass_Turret_AA_R3": {
+      "x": 8,
+      "y": -68,
+      "endDirOffset": 135
+    },
+    "Turret_HeavyForkClass_Turret_MG_L1": {
+      "x": -86,
+      "y": 70,
+      "endDirOffset": -45
+    },
+    "Turret_HeavyForkClass_Turret_MG_R1": {
+      "x": 86,
+      "y": 70,
+      "endDirOffset": 45
+    },
+    "Turret_HeavyForkClass_Turret_MG_L2": {
+      "x": -86,
+      "y": 56,
+      "endDirOffset": -90
+    },
+    "Turret_HeavyForkClass_Turret_MG_R2": {
+      "x": 86,
+      "y": 56,
+      "endDirOffset": 90
+    },
+    "Turret_HeavyForkClass_Turret_MG_L3": {
+      "x": -86,
+      "y": 44,
+      "endDirOffset": -135
+    },
+    "Turret_HeavyForkClass_Turret_MG_R3": {
+      "x": 86,
+      "y": 44,
+      "endDirOffset": 135
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "layers": [
+    {
+      "name": "Hover",
+      "texture": "HoverMove_1.png",
+      "bone": "Body",
+      "order": 0,
+      "scale": 1,
+      "offset": {
+        "x": 0,
+        "y": 35
+      },
+      "alpha": 0.5,
+      "frames": 6,
+      "frameFps": 10,
+      "frame": 0,
+      "visibleWhen": {
+        "moving": true,
+        "onLand": true
+      }
+    },
+    {
+      "name": "Body",
+      "texture": "HeavyForkClass_Body_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 1.25,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "HeavyForkClass_Turret_AA_L1",
+      "bone": "Turret_HeavyForkClass_Turret_AA_L1",
+      "moduleId": "HeavyForkClass_Turret_AA_L1",
+      "texture": "HeavyForkClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_AA_R1",
+      "bone": "Turret_HeavyForkClass_Turret_AA_R1",
+      "moduleId": "HeavyForkClass_Turret_AA_R1",
+      "texture": "HeavyForkClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_AA_L2",
+      "bone": "Turret_HeavyForkClass_Turret_AA_L2",
+      "moduleId": "HeavyForkClass_Turret_AA_L2",
+      "texture": "HeavyForkClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_AA_R2",
+      "bone": "Turret_HeavyForkClass_Turret_AA_R2",
+      "moduleId": "HeavyForkClass_Turret_AA_R2",
+      "texture": "HeavyForkClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_AA_L3",
+      "bone": "Turret_HeavyForkClass_Turret_AA_L3",
+      "moduleId": "HeavyForkClass_Turret_AA_L3",
+      "texture": "HeavyForkClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_AA_R3",
+      "bone": "Turret_HeavyForkClass_Turret_AA_R3",
+      "moduleId": "HeavyForkClass_Turret_AA_R3",
+      "texture": "HeavyForkClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_MG_L1",
+      "bone": "Turret_HeavyForkClass_Turret_MG_L1",
+      "moduleId": "HeavyForkClass_Turret_MG_L1",
+      "texture": "HeavyForkClass_Turret_MG_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_MG_R1",
+      "bone": "Turret_HeavyForkClass_Turret_MG_R1",
+      "moduleId": "HeavyForkClass_Turret_MG_R1",
+      "texture": "HeavyForkClass_Turret_MG_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_MG_L2",
+      "bone": "Turret_HeavyForkClass_Turret_MG_L2",
+      "moduleId": "HeavyForkClass_Turret_MG_L2",
+      "texture": "HeavyForkClass_Turret_MG_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_MG_R2",
+      "bone": "Turret_HeavyForkClass_Turret_MG_R2",
+      "moduleId": "HeavyForkClass_Turret_MG_R2",
+      "texture": "HeavyForkClass_Turret_MG_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_MG_L3",
+      "bone": "Turret_HeavyForkClass_Turret_MG_L3",
+      "moduleId": "HeavyForkClass_Turret_MG_L3",
+      "texture": "HeavyForkClass_Turret_MG_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_MG_R3",
+      "bone": "Turret_HeavyForkClass_Turret_MG_R3",
+      "moduleId": "HeavyForkClass_Turret_MG_R3",
+      "texture": "HeavyForkClass_Turret_MG_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_Cannon_L1",
+      "bone": "Turret_HeavyForkClass_Turret_Cannon_L1",
+      "moduleId": "HeavyForkClass_Turret_Cannon_L1",
+      "texture": "HeavyForkClass_Turret_CN_1.png",
+      "order": 5.005,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_Cannon_R1",
+      "bone": "Turret_HeavyForkClass_Turret_Cannon_R1",
+      "moduleId": "HeavyForkClass_Turret_Cannon_R1",
+      "texture": "HeavyForkClass_Turret_CN_1.png",
+      "order": 5.005,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_Cannon_M1",
+      "bone": "Turret_HeavyForkClass_Turret_Cannon_M1",
+      "moduleId": "HeavyForkClass_Turret_Cannon_M1",
+      "texture": "HeavyForkClass_Turret_CN_1.png",
+      "order": 5.005,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_MS_L1",
+      "bone": "Turret_HeavyForkClass_Turret_MS_L1",
+      "moduleId": "HeavyForkClass_Turret_MS_L1",
+      "texture": "HeavyForkClass_Turret_MS_1.png",
+      "order": 5.005,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_MS_R1",
+      "bone": "Turret_HeavyForkClass_Turret_MS_R1",
+      "moduleId": "HeavyForkClass_Turret_MS_R1",
+      "texture": "HeavyForkClass_Turret_MS_1.png",
+      "order": 5.005,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  ],
+  "animations": {
+    "ImportedIdle": "../../animations/ImportedIdle.json"
+  },
+  "stats": {
+    "hp": 115500,
+    "en": 9000,
+    "move": 7,
+    "mobility": 57.5,
+    "cost": 1250,
+    "counterLimit": 1,
+    "accuracy": 82.225,
+    "partStructuralStrength": 100,
+    "partsBreakable": false,
+    "movementType": "hover",
+    "adaptability": {
+      "ground": 100,
+      "space": 50,
+      "water": 100,
+      "air": 10,
+      "atmosphere": 0,
+      "mountain": 75,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "ship": true,
+    "footprint": {
+      "width": 1,
+      "height": 2
+    },
+    "modules": [
+      {
+        "id": "HeavyForkClass_Turret_Cannon_L1",
+        "name": "HeavyForkClass_Turret_Cannon_L1",
+        "hp": 13500,
+        "bone": "Turret_HeavyForkClass_Turret_Cannon_L1",
+        "x": -57,
+        "y": 110,
+        "idleDir": -15,
+        "arc": 120,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/HeavyForkClass/HeavyForkClass_Turret_Cannon.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_HeavyForkClass_Turret_Cannon"
+          ]
+        }
+      },
+      {
+        "id": "HeavyForkClass_Turret_Cannon_R1",
+        "name": "HeavyForkClass_Turret_Cannon_R1",
+        "hp": 13500,
+        "bone": "Turret_HeavyForkClass_Turret_Cannon_R1",
+        "x": 57,
+        "y": 110,
+        "idleDir": 15,
+        "arc": 120,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/HeavyForkClass/HeavyForkClass_Turret_Cannon.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_HeavyForkClass_Turret_Cannon"
+          ]
+        }
+      },
+      {
+        "id": "HeavyForkClass_Turret_Cannon_M1",
+        "name": "HeavyForkClass_Turret_Cannon_M1",
+        "hp": 13500,
+        "bone": "Turret_HeavyForkClass_Turret_Cannon_M1",
+        "x": 0,
+        "y": 30,
+        "idleDir": 0,
+        "arc": 120,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/HeavyForkClass/HeavyForkClass_Turret_Cannon.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_HeavyForkClass_Turret_Cannon"
+          ]
+        }
+      },
+      {
+        "id": "HeavyForkClass_Turret_MS_L1",
+        "name": "HeavyForkClass_Turret_MS_L1",
+        "hp": 10000,
+        "bone": "Turret_HeavyForkClass_Turret_MS_L1",
+        "x": -55.5,
+        "y": 48,
+        "idleDir": 0,
+        "arc": 180,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/HeavyForkClass/HeavyForkClass_Turret_MS.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_HeavyForkClass_Turret_MS"
+          ]
+        }
+      },
+      {
+        "id": "HeavyForkClass_Turret_MS_R1",
+        "name": "HeavyForkClass_Turret_MS_R1",
+        "hp": 10000,
+        "bone": "Turret_HeavyForkClass_Turret_MS_R1",
+        "x": 55.5,
+        "y": 48,
+        "idleDir": 0,
+        "arc": 180,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/HeavyForkClass/HeavyForkClass_Turret_MS.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_HeavyForkClass_Turret_MS"
+          ]
+        }
+      },
+      {
+        "id": "HeavyForkClass_Turret_AA_L1",
+        "name": "HeavyForkClass_Turret_AA_L1",
+        "hp": 6000,
+        "bone": "Turret_HeavyForkClass_Turret_AA_L1",
+        "x": -26,
+        "y": -21,
+        "idleDir": -45,
+        "arc": 180,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/HeavyForkClass/HeavyForkClass_Turret_AA.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_HeavyForkClass_Turret_AA"
+          ]
+        }
+      },
+      {
+        "id": "HeavyForkClass_Turret_AA_R1",
+        "name": "HeavyForkClass_Turret_AA_R1",
+        "hp": 6000,
+        "bone": "Turret_HeavyForkClass_Turret_AA_R1",
+        "x": 26,
+        "y": -21,
+        "idleDir": 45,
+        "arc": 180,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/HeavyForkClass/HeavyForkClass_Turret_AA.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_HeavyForkClass_Turret_AA"
+          ]
+        }
+      },
+      {
+        "id": "HeavyForkClass_Turret_AA_L2",
+        "name": "HeavyForkClass_Turret_AA_L2",
+        "hp": 6000,
+        "bone": "Turret_HeavyForkClass_Turret_AA_L2",
+        "x": -26,
+        "y": -35,
+        "idleDir": -90,
+        "arc": 180,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/HeavyForkClass/HeavyForkClass_Turret_AA.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_HeavyForkClass_Turret_AA"
+          ]
+        }
+      },
+      {
+        "id": "HeavyForkClass_Turret_AA_R2",
+        "name": "HeavyForkClass_Turret_AA_R2",
+        "hp": 6000,
+        "bone": "Turret_HeavyForkClass_Turret_AA_R2",
+        "x": 26,
+        "y": -35,
+        "idleDir": 90,
+        "arc": 180,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/HeavyForkClass/HeavyForkClass_Turret_AA.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_HeavyForkClass_Turret_AA"
+          ]
+        }
+      },
+      {
+        "id": "HeavyForkClass_Turret_AA_L3",
+        "name": "HeavyForkClass_Turret_AA_L3",
+        "hp": 6000,
+        "bone": "Turret_HeavyForkClass_Turret_AA_L3",
+        "x": -8,
+        "y": -68,
+        "idleDir": -135,
+        "arc": 180,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/HeavyForkClass/HeavyForkClass_Turret_AA.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_HeavyForkClass_Turret_AA"
+          ]
+        }
+      },
+      {
+        "id": "HeavyForkClass_Turret_AA_R3",
+        "name": "HeavyForkClass_Turret_AA_R3",
+        "hp": 6000,
+        "bone": "Turret_HeavyForkClass_Turret_AA_R3",
+        "x": 8,
+        "y": -68,
+        "idleDir": 135,
+        "arc": 180,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/HeavyForkClass/HeavyForkClass_Turret_AA.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_HeavyForkClass_Turret_AA"
+          ]
+        }
+      },
+      {
+        "id": "HeavyForkClass_Turret_MG_L1",
+        "name": "HeavyForkClass_Turret_MG_L1",
+        "hp": 7500,
+        "bone": "Turret_HeavyForkClass_Turret_MG_L1",
+        "x": -86,
+        "y": 70,
+        "idleDir": -45,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/HeavyForkClass/HeavyForkClass_Turret_MG.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_HeavyForkClass_Turret_MG"
+          ]
+        }
+      },
+      {
+        "id": "HeavyForkClass_Turret_MG_R1",
+        "name": "HeavyForkClass_Turret_MG_R1",
+        "hp": 7500,
+        "bone": "Turret_HeavyForkClass_Turret_MG_R1",
+        "x": 86,
+        "y": 70,
+        "idleDir": 45,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/HeavyForkClass/HeavyForkClass_Turret_MG.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_HeavyForkClass_Turret_MG"
+          ]
+        }
+      },
+      {
+        "id": "HeavyForkClass_Turret_MG_L2",
+        "name": "HeavyForkClass_Turret_MG_L2",
+        "hp": 7500,
+        "bone": "Turret_HeavyForkClass_Turret_MG_L2",
+        "x": -86,
+        "y": 56,
+        "idleDir": -90,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/HeavyForkClass/HeavyForkClass_Turret_MG.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_HeavyForkClass_Turret_MG"
+          ]
+        }
+      },
+      {
+        "id": "HeavyForkClass_Turret_MG_R2",
+        "name": "HeavyForkClass_Turret_MG_R2",
+        "hp": 7500,
+        "bone": "Turret_HeavyForkClass_Turret_MG_R2",
+        "x": 86,
+        "y": 56,
+        "idleDir": 90,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/HeavyForkClass/HeavyForkClass_Turret_MG.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_HeavyForkClass_Turret_MG"
+          ]
+        }
+      },
+      {
+        "id": "HeavyForkClass_Turret_MG_L3",
+        "name": "HeavyForkClass_Turret_MG_L3",
+        "hp": 7500,
+        "bone": "Turret_HeavyForkClass_Turret_MG_L3",
+        "x": -86,
+        "y": 44,
+        "idleDir": -135,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/HeavyForkClass/HeavyForkClass_Turret_MG.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_HeavyForkClass_Turret_MG"
+          ]
+        }
+      },
+      {
+        "id": "HeavyForkClass_Turret_MG_R3",
+        "name": "HeavyForkClass_Turret_MG_R3",
+        "hp": 7500,
+        "bone": "Turret_HeavyForkClass_Turret_MG_R3",
+        "x": 86,
+        "y": 44,
+        "idleDir": 135,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/HeavyForkClass/HeavyForkClass_Turret_MG.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_HeavyForkClass_Turret_MG"
+          ]
+        }
+      }
+    ],
+    "autoRepair": {
+      "hpPercent": 10,
+      "enCost": 10
+    },
+    "commandAuras": [
+      {
+        "type": "cmdCom",
+        "name": "通信指挥",
+        "source": "Template/Unit/Skill/CmdCom.gw"
+      }
+    ],
+    "actionPoints": 10,
+    "sensors": {
+      "sight": 10,
+      "radar": 13.88888888888889,
+      "antiDetection": -6.944444444444445,
+      "revealOnDetection": true,
+      "antiDetect": false,
+      "stealth": false,
+      "stealthAqua": false,
+      "antiDetectAqua": false
+    },
+    "speed": 45,
+    "accuracyMultiplier": 0.65
+  },
+  "attackBonuses": {
+    "melee": 0,
+    "shooting": 25,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 30,
+      "flat": 0
+    },
+    "shell": {
+      "percent": 25,
+      "flat": 100
+    },
+    "melee": {
+      "percent": 20,
+      "flat": 0
+    },
+    "dp": {
+      "percent": 100,
+      "flat": 0
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 0,
+    "blockChance": 0,
+    "coverage": 0,
+    "defenses": {
+      "beam": {
+        "percent": 1,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 1,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 1,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 1,
+        "flat": 0
+      }
+    }
+  },
+  "sourceStats": {
+    "enBeforeReduction": 9000,
+    "enCapacityMultiplier": 1,
+    "hp": 150000,
+    "walkSpeed": 0.45,
+    "boostSpeed": 0.65,
+    "turnSpeed": 0.25,
+    "reaction": 50,
+    "shooting": 125,
+    "melee": 100,
+    "nativeTags": [
+      "HeavyForkClass",
+      "Unit",
+      "Ship",
+      "CmdUnit",
+      "EFSF",
+      "0079",
+      "UC",
+      "LargeUnit",
+      "MpUpUnit_X6"
+    ],
+    "nativeSkills": [
+      "AutoRepair",
+      "LaunchAllUnits",
+      "Hover",
+      "CmdCom"
+    ],
+    "balanceStatus": "native-level",
+    "accuracy": 115,
+    "unitLevel": 5000,
+    "tacticalMoveBeforeBonus": 3,
+    "adaptability": {
+      "ground": 100,
+      "space": 10,
+      "water": 100,
+      "air": 10,
+      "mountain": 75,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 24,
+      "radar": 500,
+      "antiDetection": -200
+    },
+    "technologyEra": "0079T1",
+    "actionTurnSpeed": 0.25,
+    "mobilityMoveTarget": 6,
+    "shipHullBeforeReduction": 150000,
+    "shipBalanceMultiplier": 0.7,
+    "shipFactionHullMultiplier": 1.1,
+    "shipFactionAccuracyMultiplier": 1.1,
+    "shipFactionEvasionMultiplier": 1.15,
+    "shipFootprintBeforeCompaction": {
+      "width": 1,
+      "height": 3
+    }
+  },
+  "presentation": {
+    "shield": false,
+    "mapScale": 1,
+    "battleScale": 0.9,
+    "idle": "ImportedIdle",
+    "move": "ImportedIdle",
+    "stagger": "ImportedIdle",
+    "dodge": "ImportedIdle",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "ImportedIdle",
+    "movement": "walk",
+    "deathType": "large",
+    "moveSoundKey": "moveSound"
+  },
+  "name": "重叉级",
+  "faction": "EFSF",
+  "tags": [
+    "EFSF",
+    "0079T1"
+  ],
+  "localization": {
+    "zh": {
+      "name": "重叉级",
+      "description": "改良型陆上战舰,并加装了导弹发射器"
+    },
+    "en": {
+      "name": "HeavyForkClass",
+      "description": "Giant land battleship equipped with thermonuclear engine, capable of crossing seas"
+    },
+    "ja": {}
+  },
+  "weapons": {
+    "Common_Turret_Mortar_HeavyForkClass": {
+      "ref": "Common_Turret_Mortar_HeavyForkClass__lv1",
+      "overrides": {
+        "slot": "skill",
+        "noCounter": true,
+        "description": "迫击炮技能：攻击目标单元格，每回合一次，使用后本回合不能普通攻击。",
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/HeavyForkClass/HeavyForkClass_Turret_Cannon.ini",
+          "barrels": [
+            {
+              "id": "Common_Turret_Mortar_HeavyForkClass",
+              "x": 0,
+              "y": 37.5
+            },
+            {
+              "id": "HeavyForkClass_Turret_Cannon",
+              "x": -5,
+              "y": 37.5
+            },
+            {
+              "id": "Common_Turret_Mortar_HeavyForkClass",
+              "x": 0,
+              "y": 37.5
+            },
+            {
+              "id": "HeavyForkClass_Turret_Cannon",
+              "x": -5,
+              "y": 37.5
+            },
+            {
+              "id": "Common_Turret_Mortar_HeavyForkClass",
+              "x": 0,
+              "y": 37.5
+            },
+            {
+              "id": "HeavyForkClass_Turret_Cannon",
+              "x": -5,
+              "y": 37.5
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_HeavyForkClass_Turret_Cannon_L1",
+              "offset": {
+                "x": 0,
+                "y": 37.5
+              }
+            },
+            {
+              "bone": "Turret_HeavyForkClass_Turret_Cannon_L1",
+              "offset": {
+                "x": -5,
+                "y": 37.5
+              },
+              "alternatingOffsetX": 10
+            },
+            {
+              "bone": "Turret_HeavyForkClass_Turret_Cannon_R1",
+              "offset": {
+                "x": 0,
+                "y": 37.5
+              }
+            },
+            {
+              "bone": "Turret_HeavyForkClass_Turret_Cannon_R1",
+              "offset": {
+                "x": -5,
+                "y": 37.5
+              },
+              "alternatingOffsetX": 10
+            },
+            {
+              "bone": "Turret_HeavyForkClass_Turret_Cannon_M1",
+              "offset": {
+                "x": 0,
+                "y": 37.5
+              }
+            },
+            {
+              "bone": "Turret_HeavyForkClass_Turret_Cannon_M1",
+              "offset": {
+                "x": -5,
+                "y": 37.5
+              },
+              "alternatingOffsetX": 10
+            }
+          ]
+        },
+        "maxUsesPerTurn": 1
+      }
+    },
+    "HeavyForkClass_Turret_Cannon": {
+      "ref": "HeavyForkClass_Turret_Cannon__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/HeavyForkClass/HeavyForkClass_Turret_Cannon.ini",
+          "barrels": [
+            {
+              "id": "Common_Turret_Mortar_HeavyForkClass",
+              "x": 0,
+              "y": 37.5
+            },
+            {
+              "id": "HeavyForkClass_Turret_Cannon",
+              "x": -5,
+              "y": 37.5
+            },
+            {
+              "id": "Common_Turret_Mortar_HeavyForkClass",
+              "x": 0,
+              "y": 37.5
+            },
+            {
+              "id": "HeavyForkClass_Turret_Cannon",
+              "x": -5,
+              "y": 37.5
+            },
+            {
+              "id": "Common_Turret_Mortar_HeavyForkClass",
+              "x": 0,
+              "y": 37.5
+            },
+            {
+              "id": "HeavyForkClass_Turret_Cannon",
+              "x": -5,
+              "y": 37.5
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_HeavyForkClass_Turret_Cannon_L1",
+              "offset": {
+                "x": 0,
+                "y": 37.5
+              }
+            },
+            {
+              "bone": "Turret_HeavyForkClass_Turret_Cannon_L1",
+              "offset": {
+                "x": -5,
+                "y": 37.5
+              },
+              "alternatingOffsetX": 10
+            },
+            {
+              "bone": "Turret_HeavyForkClass_Turret_Cannon_R1",
+              "offset": {
+                "x": 0,
+                "y": 37.5
+              }
+            },
+            {
+              "bone": "Turret_HeavyForkClass_Turret_Cannon_R1",
+              "offset": {
+                "x": -5,
+                "y": 37.5
+              },
+              "alternatingOffsetX": 10
+            },
+            {
+              "bone": "Turret_HeavyForkClass_Turret_Cannon_M1",
+              "offset": {
+                "x": 0,
+                "y": 37.5
+              }
+            },
+            {
+              "bone": "Turret_HeavyForkClass_Turret_Cannon_M1",
+              "offset": {
+                "x": -5,
+                "y": 37.5
+              },
+              "alternatingOffsetX": 10
+            }
+          ]
+        }
+      }
+    },
+    "HeavyForkClass_Turret_MS": {
+      "ref": "HeavyForkClass_Turret_MS__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/HeavyForkClass/HeavyForkClass_Turret_MS.ini",
+          "barrels": [
+            {
+              "id": "HeavyForkClass_Turret_MS",
+              "x": 5,
+              "y": 5
+            },
+            {
+              "id": "HeavyForkClass_Turret_MS",
+              "x": 5,
+              "y": 5
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_HeavyForkClass_Turret_MS_L1",
+              "offset": {
+                "x": 5,
+                "y": 5
+              },
+              "alternatingOffsetX": -10
+            },
+            {
+              "bone": "Turret_HeavyForkClass_Turret_MS_R1",
+              "offset": {
+                "x": 5,
+                "y": 5
+              },
+              "alternatingOffsetX": -10
+            }
+          ]
+        }
+      }
+    },
+    "HeavyForkClass_Turret_AA": {
+      "ref": "HeavyForkClass_Turret_AA__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/HeavyForkClass/HeavyForkClass_Turret_AA.ini",
+          "barrels": [
+            {
+              "id": "HeavyForkClass_Turret_AA",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "HeavyForkClass_Turret_AA",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "HeavyForkClass_Turret_AA",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "HeavyForkClass_Turret_AA",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "HeavyForkClass_Turret_AA",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "HeavyForkClass_Turret_AA",
+              "x": 2,
+              "y": 6
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_HeavyForkClass_Turret_AA_L1",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_HeavyForkClass_Turret_AA_R1",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_HeavyForkClass_Turret_AA_L2",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_HeavyForkClass_Turret_AA_R2",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_HeavyForkClass_Turret_AA_L3",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_HeavyForkClass_Turret_AA_R3",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            }
+          ]
+        }
+      }
+    },
+    "HeavyForkClass_Turret_MG": {
+      "ref": "HeavyForkClass_Turret_MG__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/HeavyForkClass/HeavyForkClass_Turret_MG.ini",
+          "barrels": [
+            {
+              "id": "HeavyForkClass_Turret_MG",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "HeavyForkClass_Turret_MG",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "HeavyForkClass_Turret_MG",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "HeavyForkClass_Turret_MG",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "HeavyForkClass_Turret_MG",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "HeavyForkClass_Turret_MG",
+              "x": 2,
+              "y": 6
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_HeavyForkClass_Turret_MG_L1",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_HeavyForkClass_Turret_MG_R1",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_HeavyForkClass_Turret_MG_L2",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_HeavyForkClass_Turret_MG_R2",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_HeavyForkClass_Turret_MG_L3",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_HeavyForkClass_Turret_MG_R3",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            }
+          ]
+        }
+      }
+    }
+  },
+  "mechanics": [
+    {
+      "id": "movement",
+      "name": "气垫移动：可横越水域；仅在地面移动时循环气垫特效",
+      "status": "implemented"
+    },
+    {
+      "id": "AutoRepair",
+      "source": "Template/Unit/Skill/AutoRepair.gw",
+      "status": "adapted",
+      "name": "自动修复：己方行动开始时消耗10 EN恢复10%HP"
+    },
+    {
+      "id": "LaunchAllUnits",
+      "source": "Template/Unit/Skill/LaunchAllUnits.gw",
+      "status": "adapted",
+      "name": "格纳库：搭载、逐台出击、舰毁紧急退出；搭载中每回合恢复25%耐久、50% EN并修复两个随机受损部位"
+    },
+    {
+      "id": "CmdCom",
+      "source": "Template/Unit/Skill/CmdCom.gw",
+      "status": "adapted",
+      "name": "通信指挥：范围与效果随驾驶员领导力变化"
+    },
+    {
+      "id": "Common_MinovskyParticle_M",
+      "name": "米诺夫斯基粒子散布：格子区域内防守回避、反侦测与制导干扰",
+      "status": "adapted",
+      "source": "Units/BattleUnits/Weapon/Sp/Common_MinovskyParticle_M.gw"
+    }
+  ],
+  "weaponKits": [
+    {
+      "id": "standard",
+      "name": "标准套件",
+      "cost": 0,
+      "weapons": [
+        "HeavyForkClass_Turret_Cannon",
+        "Common_Turret_Mortar_HeavyForkClass",
+        "HeavyForkClass_Turret_MS",
+        "HeavyForkClass_Turret_AA",
+        "HeavyForkClass_Turret_MG"
+      ]
+    }
+  ],
+  "description": "改良型陆上战舰,并加装了导弹发射器",
+  "costBalance": {
+    "nativeLevel": 5000,
+    "levelMultiplier": 0.25,
+    "published": 1250
+  },
+  "nativeLayoutRevision": 1,
+  "deferredWeapons": [],
+  "skills": [
+    {
+      "id": "Common_MinovskyParticle_M",
+      "type": "minovsky",
+      "name": "米诺夫斯基粒子散布[M]",
+      "radius": 9,
+      "enCost": 450,
+      "actionCost": 2,
+      "durationRounds": 4,
+      "cooldownTurns": 3,
+      "maxUses": 99,
+      "consumeAction": false,
+      "effect": "Light_75_NotAttached",
+      "sound": {
+        "file": "../../sounds/Detect_3.ogg",
+        "volume": 0.5
+      },
+      "localization": {
+        "zh": {
+          "name": "米诺夫斯基粒子散布[M]"
+        },
+        "en": {
+          "name": "Minovsky Particle Dispersal [M]"
+        },
+        "ja": {
+          "name": "ミノフスキー粒子散布[M]"
+        }
+      }
+    }
+  ],
+  "nativeCombatRevision": 1,
+  "unitTags": [
+    "Ship",
+    "Hover",
+    "Transport"
+  ],
+  "transport": {
+    "slotCost": 1,
+    "loadTags": []
+  },
+  "hangars": [
+    {
+      "id": "Hangar_1",
+      "name": "格纳库 1",
+      "capacity": 6,
+      "allowedTags": [
+        "CanLoadInto",
+        "CanLoadIntoSpace",
+        "CanLoadIntoAir"
+      ],
+      "launchRange": 1,
+      "emergencyRange": 3,
+      "source": "Units/CommonUnit/Hangar/Hangar_X6.ini",
+      "sourceUnit": "Hangar_X6"
+    }
+  ],
+  "refits": [],
+  "pilotForms": [],
+  "production": {
+    "enabled": true,
+    "refitFrom": []
+  }
+}

@@ -10,7 +10,7 @@ import {
   OverheatSmoke,
 } from "../public/skeleton.js";
 import {
-  effectFrame,
+  effectFrame, effectDuration,
   eventEffects,
   CombatEffects,
   drawProjectile,
@@ -48,11 +48,11 @@ test("all RGM-79 effect dependencies, sprites and sounds are self-contained", ()
         new URL("../public/assets/effects/" + e.texture, import.meta.url),
       ),
     );
-    assert.ok(e.duration > 0);
+    const duration=effectDuration(e);assert.ok(duration > 0);
     assert.equal(effectFrame(e, -0.01), null);
     assert.equal(effectFrame(e, 0), e.startFrame);
-    assert.equal(effectFrame(e, e.duration), null);
-    assert.equal(effectFrame(e, e.duration - 0.001), e.endFrame);
+    assert.equal(effectFrame(e, duration), null);
+    assert.equal(effectFrame(e, duration - 0.001), e.endFrame);
     for (const s of e.sounds)
       assert.ok(
         fs.existsSync(

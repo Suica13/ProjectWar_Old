@@ -14,7 +14,7 @@ export function waterAt(map,actor){
  const contains=r=>actor.x>=r.x&&actor.x<r.x+r.width&&actor.y>=r.y&&actor.y<r.y+r.height;
  return (!!map?.waterRegions?.some(contains)||(map?.river&&riverDistance(map,actor.x,actor.y)<=map.river.width/2))&&!map?.dryRegions?.some(contains);
 }
-export function isSubmerged(map,actor){return waterAt(map,actor)&&(actor.elevation??1)<=-5;}
+export function isSubmerged(map,actor){return !!waterAt(map,actor)&&(actor.elevation??1)<=-5;}
 export function advanceHeight(map,a,dt,flightHeight=30){
  if(map?.environment==='space'&&!a.entryActive){a.verticalSpeed=0;a.elevation??=1;return false;}
  const previous=a.elevation??1,water=waterAt(map,a),floor=water?-5:1;

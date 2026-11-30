@@ -1,0 +1,327 @@
+{
+  "id": "Common_Turret_Mortar_DabudeClass@GallopClass",
+  "name": "迫击炮轰炸",
+  "sourceUnit": "GallopClass",
+  "mountType": "handheld",
+  "compatibleUnits": [
+    "GallopClass"
+  ],
+  "weapon": {
+    "name": "迫击炮轰炸",
+    "type": "shell",
+    "min": 5,
+    "max": 9,
+    "hit": 60,
+    "en": 0,
+    "sourceName": "Common_Turret_Mortar_DabudeClass",
+    "sourceHit": 75,
+    "hitMultiplier": 1,
+    "hitBonus": 0,
+    "slot": "primary",
+    "clip": null,
+    "damagePerShot": 3000,
+    "damageComponents": {
+      "shell": 3000
+    },
+    "hitsPerShot": 1,
+    "attack": {
+      "steps": [
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 0.5,
+          "requiredParts": [],
+          "moduleId": "GallopClass_Turret_Cannon_M1",
+          "delay": 1.1,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 0.5,
+          "requiredParts": [],
+          "moduleId": "GallopClass_Turret_Cannon_M1",
+          "delay": 0.1,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 0.5,
+          "requiredParts": [],
+          "moduleId": "GallopClass_Turret_Cannon_M1",
+          "delay": 0.1,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 0.5,
+          "requiredParts": [],
+          "moduleId": "GallopClass_Turret_Cannon_M1",
+          "delay": 0.6,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 0.5,
+          "requiredParts": [],
+          "moduleId": "GallopClass_Turret_Cannon_M1",
+          "delay": 0.1,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 0.5,
+          "requiredParts": [],
+          "moduleId": "GallopClass_Turret_Cannon_M1",
+          "delay": 0.1,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 0.5,
+          "requiredParts": [],
+          "moduleId": "GallopClass_Turret_Cannon_M1",
+          "delay": 0.6,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 0.5,
+          "requiredParts": [],
+          "moduleId": "GallopClass_Turret_Cannon_M1",
+          "delay": 0.1,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 0.5,
+          "requiredParts": [],
+          "moduleId": "GallopClass_Turret_Cannon_M1",
+          "delay": 0.1,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "delay": 1.5,
+          "shipDamageBeforeReduction": {}
+        }
+      ],
+      "startAnimation": null
+    },
+    "partBreakModifier": 0.5,
+    "changeHeldWeapon": false,
+    "projectile": {
+      "texture": "../../projectiles/Cannon_1.png",
+      "scale": 0.75,
+      "speed": 60,
+      "forwardOffset": -5,
+      "rotation": 0,
+      "motion": "mortar",
+      "spreadDegrees": 25,
+      "spreadAngle": 25
+    },
+    "hitEffect": "Explosion_Hit_1_XL",
+    "targetModifiers": {
+      "air": 0.5,
+      "water": 0.75,
+      "ground": 1,
+      "space": 1
+    },
+    "moduleIds": [
+      "GallopClass_Turret_Cannon_M1"
+    ],
+    "muzzleEffects": [
+      "BZ_Fire_1",
+      "BZ_Fire_1"
+    ],
+    "category": "mortar",
+    "noCounter": true,
+    "special": {
+      "type": "blast",
+      "radius": 0
+    },
+    "description": "迫击炮技能：攻击目标单元格，每回合一次，使用后本回合不能普通攻击。",
+    "nativePayload": {
+      "offsetRandomXY": 100,
+      "ShellDamage": 3000,
+      "DpDamage": 500,
+      "WeaponAccuracy": 75,
+      "PartBreakModifier": 0.5,
+      "CockpitBreakModifier": 0.5,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiBuilding": 2,
+      "AntiAqua": 0.75,
+      "AntiAir": 0.5,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "ProjectileSpeed": 60,
+      "ProjectileSpread": 25,
+      "ProjectileExplosionRange": 80,
+      "ProjectileLife": 70
+    },
+    "antiSize": {
+      "small": {
+        "damage": 1,
+        "accuracy": 1
+      },
+      "large": {
+        "damage": 1,
+        "accuracy": 1
+      },
+      "medium": {
+        "damage": 1,
+        "accuracy": 0.75
+      }
+    },
+    "nativeTiming": {
+      "source": "Units/BattleUnits/GallopClass/GallopClass_Turret_Cannon.ini",
+      "barrel": "Common_Turret_Mortar_DabudeClass",
+      "entry": "action_Common_Turret_Mortar_DabudeClass_Trigger",
+      "cooldown": 180,
+      "duration": 4.4,
+      "firstShot": 1.1,
+      "lastShot": 2.900000000000001,
+      "firingEvents": 9,
+      "projectiles": 9,
+      "declaredEnergy": 100,
+      "energyMode": "perVolley",
+      "energyPerEmission": 0,
+      "energy": 0,
+      "actions": [
+        "action_Common_Turret_Mortar_DabudeClass_Trigger",
+        "hiddenAction_Common_Turret_Mortar_DabudeClass_B3_Step_1",
+        "hiddenAction_Common_Turret_Mortar_DabudeClass_Fire_Step_1",
+        "hiddenAction_Common_Turret_Mortar_DabudeClass_Fire_Step_2",
+        "hiddenAction_Common_Turret_Mortar_DabudeClass_Fire_Step_3",
+        "hiddenAction_Common_Turret_Mortar_DabudeClass_Fire_Step_Final"
+      ]
+    },
+    "actionCost": 5,
+    "shipExplosiveAccuracyMultiplier": 0.8,
+    "shipDamageBeforeReduction": {
+      "damagePerShot": 3000,
+      "damageComponents": {
+        "shell": 3000
+      }
+    },
+    "shipDamageMultiplier": 0.75,
+    "level": 1,
+    "levelSource": "Units/BattleUnits/GallopClass/GallopClass_Turret_Cannon.ini",
+    "requiredParts": [],
+    "source": {
+      "file": "Units/BattleUnits/GallopClass/GallopClass_Turret_Cannon.ini",
+      "barrels": [
+        {
+          "id": "Common_Turret_Mortar_DabudeClass",
+          "x": 0,
+          "y": 30
+        },
+        {
+          "id": "GallopClass_Turret_Cannon",
+          "x": -5,
+          "y": 37.5
+        }
+      ]
+    },
+    "muzzle": {
+      "mounts": [
+        {
+          "bone": "Turret_GallopClass_Turret_Cannon_M1",
+          "offset": {
+            "x": 0,
+            "y": 30
+          }
+        },
+        {
+          "bone": "Turret_GallopClass_Turret_Cannon_M1",
+          "offset": {
+            "x": -5,
+            "y": 37.5
+          },
+          "alternatingOffsetX": 10
+        }
+      ]
+    },
+    "maxUsesPerTurn": 1,
+    "id": "Common_Turret_Mortar_DabudeClass",
+    "balanceTemplate": "native_vehicle",
+    "balanceStatus": "native",
+    "switchAnimation": false,
+    "continuousFirePose": false,
+    "fireCycle": [
+      {
+        "time": 1.1,
+        "barrel": 0
+      },
+      {
+        "time": 1.2000000000000002,
+        "barrel": 0
+      },
+      {
+        "time": 1.3000000000000003,
+        "barrel": 0
+      },
+      {
+        "time": 1.9000000000000004,
+        "barrel": 0
+      },
+      {
+        "time": 2.0000000000000004,
+        "barrel": 0
+      },
+      {
+        "time": 2.1000000000000005,
+        "barrel": 0
+      },
+      {
+        "time": 2.7000000000000006,
+        "barrel": 0
+      },
+      {
+        "time": 2.8000000000000007,
+        "barrel": 0
+      },
+      {
+        "time": 2.900000000000001,
+        "barrel": 0
+      }
+    ],
+    "volley": {
+      "count": 9,
+      "interval": 0.1
+    },
+    "burst": {
+      "count": 9,
+      "interval": 0.1,
+      "cooldown": 180
+    },
+    "energyMode": "free",
+    "energyCost": 0,
+    "infiniteAmmo": true,
+    "explicitLifetime": true,
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "windup": 0,
+      "switchTime": 0.1,
+      "interval": 180,
+      "speed": 1200,
+      "range": 8400,
+      "lifetime": 7
+    },
+    "icon": "ui/weapon-icons/Bazooka_1.png",
+    "accuracyDefaultsVersion": 1
+  },
+  "presentation": {
+    "layers": [],
+    "textures": {},
+    "animations": {}
+  }
+}

@@ -1,6 +1,6 @@
 {
   "id": "EF_GroundTypeBeamRifle",
-  "name": "光束步枪_[A动画] Lv1",
+  "name": "光束步枪_[A动画]",
   "sourceUnit": "RGM_79_G",
   "weapon": {
     "id": "EF_GroundTypeBeamRifle",
@@ -702,7 +702,7 @@
       }
     },
     "textures": {
-      "EF_GroundTypeBeamRifle.png": "weapons/EF_GroundTypeBeamRifle/EF_GroundTypeBeamRifle.png"
+      "EF_GroundTypeBeamRifle.png": "shared/equipment/78956986b31af4ebc16fbccf870ccf12d957152fc09a826d499b7e1266869ca2.png"
     }
   },
   "mountType": "handheld",

@@ -1,0 +1,876 @@
+{
+  "schemaVersion": 2,
+  "id": "MP_02A",
+  "code": "MP-02A",
+  "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MP_02A/MP_02A.ini",
+  "materials": {
+    "textures": {
+      "MP_02A_Body_1.png": "textures/MP_02A_Body_1.png",
+      "MP_02A_ArmL_1.png": "textures/MP_02A_ArmL_1.png",
+      "MP_02A_ArmR_1.png": "textures/MP_02A_ArmR_1.png",
+      "ZN_120mmMG.png": "textures/ZN_120mmMG.png",
+      "ZN_270mmBazooka.png": "../../shared/equipment/05b0e64f3bc0b8511dcfc42d261c789fd3df3e8ca46963fb03323a52d2814375.png",
+      "MP_02A_MS_1.png": "textures/MP_02A_MS_1.png",
+      "MP_02A.png": "textures/MP_02A.png",
+      "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+      "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
+    },
+    "icon": "MP_02A.png"
+  },
+  "skeleton": {
+    "Pelvis": {
+      "x": 0,
+      "y": 0
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftArm": {
+      "x": -9,
+      "y": 0
+    },
+    "RightArm": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftShoulder": {
+      "x": -9,
+      "y": 0
+    },
+    "RightShoulder": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "RightWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment12": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment13": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment15": {
+      "x": 0,
+      "y": 0
+    },
+    "Head": {
+      "x": 0,
+      "y": 0
+    },
+    "Eye": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftFoot": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "LeftLeg": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "RightFoot": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    },
+    "RightLeg": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    }
+  },
+  "layers": [
+    {
+      "name": "ArmL",
+      "texture": "MP_02A_ArmL_1.png",
+      "bone": "LeftArm",
+      "order": 4,
+      "scale": 0.6,
+      "offset": {
+        "x": -5,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "ArmR",
+      "texture": "MP_02A_ArmR_1.png",
+      "bone": "RightArm",
+      "order": 4,
+      "scale": 0.6,
+      "offset": {
+        "x": 5,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "BoostReversing",
+      "texture": "BoostReversing_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 1,
+      "offset": {
+        "x": -1,
+        "y": -10
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "sustainedThrust": true
+      },
+      "scaleX": 1,
+      "independentClock": true
+    },
+    {
+      "name": "Boost",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 4.1,
+      "scale": 1,
+      "offset": {
+        "x": -1,
+        "y": -5
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Body",
+      "texture": "MP_02A_Body_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 0.6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "ZN_270mmBazooka",
+      "texture": "ZN_270mmBazooka.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 0.95,
+      "rotation": 0,
+      "offset": {
+        "x": 12,
+        "y": 5
+      },
+      "visibleWhen": {
+        "kit": [
+          "main_1"
+        ],
+        "weaponDisplayIndex": 0
+      }
+    },
+    {
+      "name": "Body_MS",
+      "texture": "MP_02A_MS_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 0.6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "ZN_120mmMG",
+      "texture": "ZN_120mmMG.png",
+      "bone": "Body",
+      "order": 5.5,
+      "scale": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 12,
+        "y": 0
+      },
+      "visibleWhen": {
+        "kit": [
+          "standard"
+        ],
+        "weaponDisplayIndex": 0
+      }
+    }
+  ],
+  "animations": {
+    "EnterPilot": "../../animations/EnterPilot__AMX_002.json",
+    "QuitPilot": "../../animations/QuitPilot.json",
+    "NoPilotIdle": "../../animations/NoPilotIdle.json",
+    "Common_Idle": "../../animations/Common_Idle__EMS_10.json",
+    "Common_Dodge_L": "../../animations/Common_Dodge_L.json",
+    "Common_Dodge_R": "../../animations/Common_Dodge_R.json",
+    "OnMoving": "../../animations/OnMoving.json",
+    "OnMovingReversing": "../../animations/OnMovingReversing.json",
+    "OnMovingWalk": "../../animations/OnMovingWalk.json",
+    "Guard": "../../animations/Guard__AMX_002.json",
+    "Common_Dead": "../../animations/Common_Dead__AMX_002.json",
+    "Common_Stun": "../../animations/Common_Stun__AMX_002.json",
+    "Common_Daze": "../../animations/Common_Daze__AMX_002.json",
+    "Common_Stagger": "../../animations/Common_Stagger__AMX_002.json",
+    "Common_Shoot_A": "../../animations/Common_Shoot_A__AMX_002.json",
+    "Common_Shoot_A_FA": "../../animations/Common_Shoot_A_FA__AMX_002.json",
+    "Common_StandShoot_A": "../../animations/Common_StandShoot_A.json",
+    "Common_Melee_A": "../../animations/Common_Melee_A__FA_78_1.json",
+    "ImportedIdle": "../../animations/ImportedIdle.json"
+  },
+  "stats": {
+    "hp": 7000,
+    "en": 500,
+    "move": 5,
+    "mobility": 110,
+    "cost": 100,
+    "counterLimit": 1,
+    "accuracy": 110,
+    "partStructuralStrength": 110,
+    "partsBreakable": false,
+    "movementType": "ground",
+    "adaptability": {
+      "ground": 10,
+      "space": 100,
+      "water": 10,
+      "air": 10,
+      "atmosphere": 0,
+      "mountain": 10,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "ship": false,
+    "actionPoints": 10,
+    "sensors": {
+      "sight": 7,
+      "radar": 9,
+      "antiDetection": 0,
+      "revealOnDetection": false,
+      "antiDetect": false,
+      "stealth": false,
+      "stealthAqua": false,
+      "antiDetectAqua": false
+    },
+    "speed": 80
+  },
+  "attackBonuses": {
+    "melee": 0,
+    "shooting": 0,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 5,
+      "flat": 0
+    },
+    "shell": {
+      "percent": 10,
+      "flat": 25
+    },
+    "melee": {
+      "percent": 5,
+      "flat": 0
+    },
+    "dp": {
+      "percent": 5,
+      "flat": 0
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 0,
+    "blockChance": 0,
+    "coverage": 0,
+    "defenses": {
+      "beam": {
+        "percent": 1,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 1,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 1,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 1,
+        "flat": 0
+      }
+    }
+  },
+  "sourceStats": {
+    "enBeforeReduction": 500,
+    "enCapacityMultiplier": 1,
+    "hp": 5500,
+    "walkSpeed": 0.6,
+    "boostSpeed": 1.15,
+    "turnSpeed": 1.25,
+    "reaction": 110,
+    "shooting": 100,
+    "melee": 100,
+    "nativeTags": [
+      "MP_02A",
+      "Unit",
+      "MP",
+      "ZEON",
+      "0079",
+      "UC"
+    ],
+    "nativeSkills": [],
+    "balanceStatus": "native-level",
+    "accuracy": 110,
+    "unitLevel": 400,
+    "tacticalMoveBeforeBonus": 4,
+    "adaptability": {
+      "ground": 10,
+      "space": 100,
+      "water": 10,
+      "air": 10,
+      "mountain": 10,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 18,
+      "radar": 324,
+      "antiDetection": 0
+    },
+    "v17BaseHp": 5500,
+    "technologyEra": "0079T1",
+    "actionTurnSpeed": 1.25,
+    "mobilityMoveTarget": 5
+  },
+  "presentation": {
+    "shield": false,
+    "mapScale": 1,
+    "battleScale": 1,
+    "idle": "Common_Idle",
+    "move": "OnMoving",
+    "stagger": "Common_Stagger",
+    "dodge": "Common_Dodge_L",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "OnMovingWalk",
+    "movement": "boost",
+    "moveSoundKey": "moveSound"
+  },
+  "name": "食人魔",
+  "faction": "ZEON",
+  "tags": [
+    "ZEON",
+    "0079T1"
+  ],
+  "localization": {
+    "zh": {
+      "name": "食人魔",
+      "description": "吉翁军为填补与联邦那种几何增长的作战单位差距,而生产的急造机动舱"
+    },
+    "en": {
+      "name": "Oggo",
+      "description": "The Zeon forces, in order to fill the gap against the Federation’s exponentially growing combat units, produced hastily-manufactured Mobile Pods"
+    },
+    "ja": {}
+  },
+  "weapons": {
+    "ZN_120mmMG": {
+      "ref": "ZN_120mmMG__lv1",
+      "overrides": {
+        "clip": "Common_StandShoot_A",
+        "damagePerShot": 350,
+        "damageComponents": {
+          "shell": 350
+        },
+        "attack": {
+          "steps": [
+            {
+              "weaponDisplayIndex": 0,
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.3
+            },
+            {
+              "animation": "Common_StandShoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_StandShoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_StandShoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_StandShoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_StandShoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_StandShoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_StandShoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_StandShoot_A",
+              "delay": 0
+            },
+            {
+              "delay": 0.3
+            }
+          ],
+          "startAnimation": null
+        },
+        "nativePayload": {
+          "ShellDamage": 350,
+          "DpDamage": 25,
+          "WeaponAccuracy": 100,
+          "PartBreakModifier": 1,
+          "CockpitBreakModifier": 1,
+          "PilotDamageModifier": 1,
+          "PilotTrueDamage": 0,
+          "AntiSizeLargeDamage": 1,
+          "AntiSizeSmallDamage": 0.75,
+          "AntiSizeLargeAccuracy": 1,
+          "AntiSizeSmallAccuracy": 0.75,
+          "AntiBuilding": 1,
+          "AntiAqua": 0.75,
+          "AntiAir": 1,
+          "AntiLand": 1,
+          "AntiSpace": 1,
+          "HeightChangeSpeed": 2,
+          "HeightHitRange": 20,
+          "ProjectileSpeed": 75,
+          "ProjectileSpread": 5,
+          "ProjectileLife": 25
+        },
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG.gw",
+          "barrels": [
+            {
+              "id": "ZN_120mmMG",
+              "x": 12.5,
+              "y": 15
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "ZN_120mmMG",
+              "point": {
+                "x": 0.5000000000000009,
+                "y": -15
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ZN_270mmBazooka": {
+      "ref": "ZN_270mmBazooka__lv1",
+      "overrides": {
+        "clip": "Common_StandShoot_A",
+        "damagePerShot": 7000,
+        "damageComponents": {
+          "shell": 7000
+        },
+        "attack": {
+          "steps": [
+            {
+              "weaponDisplayIndex": 0,
+              "delay": 0
+            },
+            {
+              "animation": "Common_StandShoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1.25,
+              "requiredParts": [],
+              "delay": 0.35
+            },
+            {
+              "delay": 0.3
+            }
+          ],
+          "startAnimation": null
+        },
+        "nativePayload": {
+          "ShellDamage": 7000,
+          "DpDamage": 300,
+          "WeaponAccuracy": 75,
+          "PartBreakModifier": 1.25,
+          "CockpitBreakModifier": 0.75,
+          "PilotDamageModifier": 1,
+          "PilotTrueDamage": 0,
+          "AntiAqua": 0.75,
+          "AntiAir": 0.75,
+          "AntiLand": 1,
+          "AntiSpace": 1,
+          "AntiSizeLargeDamage": 1.25,
+          "AntiSizeSmallDamage": 0.75,
+          "AntiSizeLargeAccuracy": 1.25,
+          "AntiSizeSmallAccuracy": 0.75,
+          "AntiBuilding": 1.5,
+          "HeightChangeSpeed": 2,
+          "HeightHitRange": 20,
+          "ProjectileSpeed": 55,
+          "ProjectileSpread": 1,
+          "ProjectileExplosionRange": 30,
+          "ProjectileLife": 22,
+          "ProjectileBlastRange": 50,
+          "ProjectileBlastDamageModifier": 0.2,
+          "ProjectileBlastDpModifier": 1
+        },
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/ZN_270mmBazooka.gw",
+          "barrels": [
+            {
+              "id": "ZN_270mmBazooka",
+              "x": 12.5,
+              "y": 25
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "ZN_270mmBazooka",
+              "point": {
+                "x": 0.5263157894736855,
+                "y": -21.05263157894737
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ZN_MP_02A_MS": {
+      "ref": "ZN_MP_02A_MS__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/ZN_MP_02A_MS.gw",
+          "barrels": [
+            {
+              "id": "ZN_MP_02A_MS",
+              "x": -11,
+              "y": 5
+            },
+            {
+              "id": "ZN_MP_02A_MS_L",
+              "x": -13,
+              "y": 5
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": -11,
+                "y": 5
+              }
+            },
+            {
+              "bone": "Body",
+              "offset": {
+                "x": -13,
+                "y": 5
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ZN_MP_02A_MS_L": {
+      "ref": "ZN_MP_02A_MS_L__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/ZN_MP_02A_MS.gw",
+          "barrels": [
+            {
+              "id": "ZN_MP_02A_MS",
+              "x": -11,
+              "y": 5
+            },
+            {
+              "id": "ZN_MP_02A_MS_L",
+              "x": -13,
+              "y": 5
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": -11,
+                "y": 5
+              }
+            },
+            {
+              "bone": "Body",
+              "offset": {
+                "x": -13,
+                "y": 5
+              }
+            }
+          ]
+        },
+        "availability": {
+          "hidden": true,
+          "reasons": [
+            "paired_weapon"
+          ],
+          "mergedInto": "ZN_MP_02A_MS"
+        }
+      }
+    },
+    "Common_Cqb_A": {
+      "ref": "Common_Cqb_A__lv1",
+      "overrides": {
+        "attack": {
+          "steps": [
+            {
+              "animation": "Common_Melee_A",
+              "delay": 0
+            },
+            {
+              "weaponDisplayIndex": 1,
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "swingEffects": [
+                "Cqb_Fire_1_White_R"
+              ],
+              "delay": 0.6
+            },
+            {
+              "delay": 1.4
+            }
+          ],
+          "startAnimation": "Common_Melee_A"
+        },
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Cqb/Common_Cqb_A.gw",
+          "barrels": [
+            {
+              "id": "Common_Cqb_A",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "muzzle": {
+          "bone": "Body",
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "remove": [
+        "swingEffects"
+      ]
+    }
+  },
+  "mechanics": [
+    {
+      "id": "movement",
+      "name": "地面移动",
+      "status": "implemented"
+    }
+  ],
+  "weaponKits": [
+    {
+      "id": "standard",
+      "name": "120mm机枪套件",
+      "cost": 0,
+      "weapons": [
+        "ZN_120mmMG",
+        "Common_Cqb_A"
+      ],
+      "localization": {
+        "zh": {
+          "name": "120mm机枪套件"
+        },
+        "en": {
+          "name": "120mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "120mmマシンガン装備"
+        }
+      },
+      "conversionBaseCost": 0
+    },
+    {
+      "id": "main_1",
+      "name": "270mm火箭筒套件",
+      "cost": 25,
+      "weapons": [
+        "ZN_270mmBazooka",
+        "Common_Cqb_A"
+      ],
+      "conversionBaseCost": 50
+    },
+    {
+      "id": "main_2",
+      "name": "导弹发射器套件",
+      "cost": 25,
+      "weapons": [
+        "ZN_MP_02A_MS",
+        "Common_Cqb_A"
+      ],
+      "conversionBaseCost": 50
+    }
+  ],
+  "description": "吉翁军为填补与联邦那种几何增长的作战单位差距,而生产的急造机动舱",
+  "costBalance": {
+    "nativeLevel": 400,
+    "levelMultiplier": 0.25,
+    "published": 100
+  },
+  "nativeLayoutRevision": 1,
+  "deferredWeapons": [],
+  "skills": [],
+  "nativeCombatRevision": 1,
+  "unitTags": [
+    "MobilePod"
+  ],
+  "transport": {
+    "slotCost": 1,
+    "loadTags": [
+      "CanLoadInto"
+    ]
+  },
+  "hangars": [],
+  "refits": [],
+  "pilotForms": [],
+  "production": {
+    "enabled": true,
+    "refitFrom": []
+  },
+  "pairedWeapons": [
+    {
+      "id": "ZN_MP_02A_MS",
+      "channels": [
+        {
+          "id": "ZN_MP_02A_MS",
+          "weaponId": "ZN_MP_02A_MS",
+          "muzzleIndex": 0,
+          "requiredParts": [],
+          "limb": null
+        },
+        {
+          "id": "ZN_MP_02A_MS_L",
+          "weaponId": "ZN_MP_02A_MS_L",
+          "muzzleIndex": 1,
+          "requiredParts": [],
+          "limb": null
+        }
+      ]
+    }
+  ]
+}

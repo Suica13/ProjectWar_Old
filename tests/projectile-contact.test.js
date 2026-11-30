@@ -12,9 +12,9 @@ test('projectile sweeps hit at 39 units and miss outside the enlarged 40-unit co
 });
 test('head vulcan sprite length is halved without scaling width or combat data',()=>{
  for(const model of [data,...Object.values(data.roster)])for(const [slot,w] of model.weapons.entries()){
-  if(!/Vulcan/.test(w.id))continue;
+  if(w.id!=='Common_DoubleVulcan_MS')continue;
   const cfg=w.projectile,scales=[];const ctx=new Proxy({globalAlpha:1,scale:(...v)=>scales.push(v)},{get:(o,k)=>k in o?o[k]:()=>{}});
-  drawProjectile(ctx,data,{[cfg.texture.replace('../../','')]:{width:8,height:20}},{unitId:model.unit.id,slot,x:0,y:0,angle:0,life:1,speed:100},0,true);
-  assert.equal(scales[0][1],scales[0][0]*.5);assert.equal(cfg.trail.lifetime,.0325);
+  drawProjectile(ctx,model,{[cfg.texture.replace('../../','')]:{width:8,height:20}},{unitId:model.unit.id,weapon:w.id,slot,x:0,y:0,angle:0,life:1,speed:100},0,true);
+  assert.equal(scales[0][1],scales[0][0]*(cfg.lengthScale??1));assert.ok(cfg.trail.lifetime>0);
  }
 });

@@ -87,7 +87,7 @@
     },
     "localization": {
       "zh": {
-        "name": "超级火箭筒前期型 Lv1"
+        "name": "超级火箭筒前期型"
       },
       "ja": {
         "name": "ハイパー・バズーカ (前期型)"
@@ -795,7 +795,7 @@
       }
     },
     "textures": {
-      "ORB_MBF_P03_Bazooka.png": "weapons/ORB_MBF_P03_Bazooka/ORB_MBF_P03_Bazooka.png"
+      "ORB_MBF_P03_Bazooka.png": "shared/equipment/eac8d80bb24dea0b03cd27b99d31dfdb9bad3f30d1471ab2130bc043656954a6.png"
     }
   }
 }

@@ -1,0 +1,517 @@
+{
+  "unit": {
+    "schemaVersion": 2,
+    "id": "Army_Squad_EFSF_0079_N_G_A",
+    "code": "Army-Squad-EFSF-0079-N-G-A",
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/Army_Squad/Squad/Army_Squad_EFSF_0079_N_G_A.ini",
+    "materials": {
+      "textures": {
+        "Pilot_EFSF_0079_GroundArmy_1.png": "textures/Pilot_EFSF_0079_GroundArmy_1.png",
+        "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+        "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png",
+        "EFSF_0079_GroundArmy_Standard_6.png": "textures/EFSF_0079_GroundArmy_Standard_6.png",
+        "EFSF_0079_GroundArmy_Standard_4.png": "textures/EFSF_0079_GroundArmy_Standard_4.png",
+        "EFSF_0079_GroundArmy_Standard_5.png": "textures/EFSF_0079_GroundArmy_Standard_5.png",
+        "EFSF_0079_GroundArmy_Standard_7.png": "textures/EFSF_0079_GroundArmy_Standard_7.png"
+      },
+      "icon": "Pilot_EFSF_0079_GroundArmy_1.png"
+    },
+    "skeleton": {
+      "Pelvis": {
+        "x": 0,
+        "y": 0
+      },
+      "Body": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftArm": {
+        "x": -9,
+        "y": 0
+      },
+      "RightArm": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftShoulder": {
+        "x": -9,
+        "y": 0
+      },
+      "RightShoulder": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "RightWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment12": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment13": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment15": {
+        "x": 0,
+        "y": 0
+      },
+      "Head": {
+        "x": 0,
+        "y": 0
+      },
+      "Eye": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftFoot": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "LeftLeg": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "RightFoot": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      },
+      "RightLeg": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      },
+      "Member1": {
+        "x": -3,
+        "y": 2
+      },
+      "Member2": {
+        "x": 6,
+        "y": 12
+      },
+      "Member3": {
+        "x": -6,
+        "y": 12
+      },
+      "Member4": {
+        "x": -14,
+        "y": 7
+      },
+      "Member5": {
+        "x": 14,
+        "y": 7
+      },
+      "Member6": {
+        "x": 12,
+        "y": -10
+      },
+      "Member7": {
+        "x": 0,
+        "y": -14
+      },
+      "Member8": {
+        "x": -12,
+        "y": -10
+      },
+      "Member9": {
+        "x": 3,
+        "y": -2
+      }
+    },
+    "layers": [
+      {
+        "name": "Member1",
+        "bone": "Member1",
+        "texture": "EFSF_0079_GroundArmy_Standard_6.png",
+        "order": 3,
+        "scale": 0.5
+      },
+      {
+        "name": "Member2",
+        "bone": "Member2",
+        "texture": "EFSF_0079_GroundArmy_Standard_4.png",
+        "order": 3,
+        "scale": 0.5
+      },
+      {
+        "name": "Member3",
+        "bone": "Member3",
+        "texture": "EFSF_0079_GroundArmy_Standard_4.png",
+        "order": 3,
+        "scale": 0.5
+      },
+      {
+        "name": "Member4",
+        "bone": "Member4",
+        "texture": "EFSF_0079_GroundArmy_Standard_4.png",
+        "order": 3,
+        "scale": 0.5
+      },
+      {
+        "name": "Member5",
+        "bone": "Member5",
+        "texture": "EFSF_0079_GroundArmy_Standard_4.png",
+        "order": 3,
+        "scale": 0.5
+      },
+      {
+        "name": "Member6",
+        "bone": "Member6",
+        "texture": "EFSF_0079_GroundArmy_Standard_5.png",
+        "order": 3,
+        "scale": 0.5
+      },
+      {
+        "name": "Member7",
+        "bone": "Member7",
+        "texture": "EFSF_0079_GroundArmy_Standard_5.png",
+        "order": 3,
+        "scale": 0.5
+      },
+      {
+        "name": "Member8",
+        "bone": "Member8",
+        "texture": "EFSF_0079_GroundArmy_Standard_5.png",
+        "order": 3,
+        "scale": 0.5
+      },
+      {
+        "name": "Member9",
+        "bone": "Member9",
+        "texture": "EFSF_0079_GroundArmy_Standard_7.png",
+        "order": 3,
+        "scale": 0.5
+      },
+      {
+        "name": "BoostReversing",
+        "texture": "BoostReversing_1.png",
+        "bone": "Body",
+        "order": 4,
+        "scale": 2,
+        "scaleX": 1,
+        "scaleY": 1.5,
+        "rotation": 0,
+        "alpha": 0.75,
+        "offset": {
+          "x": -2.5,
+          "y": -12
+        },
+        "frames": 3,
+        "frame": 0,
+        "frameFps": 12,
+        "visibleWhen": {
+          "sustainedThrust": true
+        },
+        "independentClock": true
+      }
+    ],
+    "animations": {
+      "OnMoving": "../../animations/OnMoving.json",
+      "OnMovingReversing": "../../animations/OnMovingReversing.json",
+      "Common_Dead": "../../animations/Common_Dead__AMX_002.json",
+      "Common_Stun": "../../animations/Common_Stun__AMX_002.json",
+      "Common_Idle": "../../animations/Common_Idle__AntiZakuTank.json",
+      "ImportedIdle": "../../animations/ImportedIdle.json"
+    },
+    "stats": {
+      "hp": 1500,
+      "en": 450,
+      "cost": 25,
+      "adaptability": {
+        "ground": 100,
+        "space": 10,
+        "water": 50,
+        "air": 10,
+        "mountain": 100,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "melee": 0,
+      "shooting": 0,
+      "beam": 0,
+      "shell": 0
+    },
+    "defenses": {
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 5,
+        "flat": 0
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 0
+    },
+    "sourceStats": {
+      "enBeforeReduction": 450,
+      "enCapacityMultiplier": 1,
+      "hp": 1500,
+      "walkSpeed": 0.4,
+      "boostSpeed": 0.65,
+      "turnSpeed": 2,
+      "reaction": 100,
+      "shooting": 100,
+      "melee": 100,
+      "nativeTags": [
+        "Army_Squad",
+        "Unit",
+        "Human",
+        "EFSF",
+        "0079",
+        "UC",
+        "SmallUnit"
+      ],
+      "nativeSkills": [
+        "CantDeconstruct",
+        "Stealth"
+      ],
+      "balanceStatus": "native-level",
+      "accuracy": 100,
+      "unitLevel": 100,
+      "tacticalMoveBeforeBonus": 3,
+      "adaptability": {
+        "ground": 100,
+        "space": 10,
+        "water": 50,
+        "air": 10,
+        "mountain": 100,
+        "atmosphere": 0
+      },
+      "sensors": {
+        "sight": 18,
+        "radar": 324,
+        "antiDetection": 100
+      },
+      "v17BaseHp": 1500,
+      "technologyEra": "0079T1",
+      "actionTurnSpeed": 2,
+      "mobilityMoveTarget": 4
+    },
+    "presentation": {
+      "shield": false,
+      "mapScale": 1,
+      "battleScale": 1,
+      "idle": "ImportedIdle",
+      "move": "ImportedIdle",
+      "stagger": "ImportedIdle",
+      "dodge": "ImportedIdle",
+      "deathEffect": "Explosion_Ground_1",
+      "walk": "ImportedIdle",
+      "movement": null,
+      "moveSoundKey": null
+    },
+    "name": "步兵班[EFSF][0079]",
+    "faction": "EFSF",
+    "tags": [
+      "EFSF",
+      "0079T1"
+    ],
+    "localization": {
+      "zh": {
+        "name": "步兵班[EFSF][0079]",
+        "description": "联邦军一般士兵班组"
+      },
+      "en": {
+        "name": "Army Squad[EFSF][0079]",
+        "description": "Federation standard infantry squad"
+      },
+      "ja": {}
+    },
+    "weapons": {
+      "Squad_Combined_Weapons": {
+        "ref": "Army_Squad_EFSF_0079_O_G_Member_P__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/Army_Squad/Member/EFSF_0079/Army_Squad_EFSF_0079_O_G_Member_P.ini",
+            "barrels": [
+              {
+                "id": "Army_Squad_EFSF_0079_O_G_Member_P",
+                "x": 1,
+                "y": 4
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Member1",
+                "offset": {
+                  "x": 4,
+                  "y": 2
+                }
+              },
+              {
+                "bone": "Member2",
+                "offset": {
+                  "x": -6,
+                  "y": -7
+                }
+              },
+              {
+                "bone": "Member3",
+                "offset": {
+                  "x": 6,
+                  "y": -7
+                }
+              },
+              {
+                "bone": "Member4",
+                "offset": {
+                  "x": 14,
+                  "y": -2
+                }
+              },
+              {
+                "bone": "Member5",
+                "offset": {
+                  "x": -14,
+                  "y": -2
+                }
+              },
+              {
+                "bone": "Member6",
+                "offset": {
+                  "x": -11,
+                  "y": 10
+                }
+              },
+              {
+                "bone": "Member7",
+                "offset": {
+                  "x": 1,
+                  "y": 14
+                }
+              },
+              {
+                "bone": "Member8",
+                "offset": {
+                  "x": 13,
+                  "y": 10
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "mechanics": [
+      {
+        "id": "movement",
+        "name": "地面移动",
+        "status": "implemented"
+      },
+      {
+        "id": "CantDeconstruct",
+        "source": "Template/Unit/Skill/CantDeconstruct.gw",
+        "status": "not_applicable",
+        "name": "CantDeconstruct"
+      },
+      {
+        "id": "Stealth",
+        "source": "Template/Unit/Skill/Stealth.gw",
+        "status": "adapted",
+        "name": "隐蔽：降低敌方雷达的有效侦测距离"
+      }
+    ],
+    "weaponKits": [
+      {
+        "id": "standard",
+        "name": "标准装备",
+        "cost": 0
+      }
+    ],
+    "description": "联邦军一般士兵班组",
+    "costBalance": {
+      "nativeLevel": 100,
+      "levelMultiplier": 0.25,
+      "published": 0
+    },
+    "nativeLayoutRevision": 1,
+    "deferredWeapons": [],
+    "skills": [],
+    "nativeCombatRevision": 1,
+    "unitTags": [
+      "Infantry"
+    ],
+    "transport": {
+      "slotCost": 1,
+      "loadTags": [
+        "CanLoadInto",
+        "Human"
+      ]
+    },
+    "hangars": [],
+    "refits": [],
+    "pilotForms": [],
+    "production": {
+      "enabled": true,
+      "refitFrom": []
+    },
+    "boostCapacity": 115,
+    "mobility": {
+      "moveSpeed": 0.4,
+      "boostSpeed": 0.65,
+      "moveRotateSpeed": 114.59155902616465,
+      "boostRotateSpeed": 114.59155902616465,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 1,
+      "moveBackSpeedModifier": 1,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 1,
+      "boostBackSpeedModifier": 1,
+      "boostStartForceSpeed": 1.8666666666666665,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "worldScale": 240,
+      "shield": {},
+      "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+    },
+    "combatRole": "general",
+    "balanceSource": "BattleUniverse",
+    "balanceStatus": "native",
+    "rig": {
+      "version": 1,
+      "space": "legacy-model",
+      "animationSpace": "legacy-model"
+    }
+  },
+  "animations": {},
+  "weapons": [],
+  "skills": [],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      1
+    ]
+  },
+  "kitMelee": {}
+}

@@ -1,10 +1,10 @@
 {
   "id": "EF_90mmMG_L_LateType_Burst3",
-  "name": "90mm机枪后期型_[A_L / A_FA动画] Lv1 [三连发]",
+  "name": "90mm机枪后期型_[A_L / A_FA动画] [三连发]",
   "sourceUnit": "RGM_79",
   "weapon": {
     "id": "EF_90mmMG_L_LateType_Burst3",
-    "name": "90mm机枪后期型 Lv1（三连发）",
+    "name": "90mm机枪后期型（三连发）",
     "clip": "Common_Shoot_A_L",
     "slot": "primary",
     "sourceName": "EF_90mmMG_L",
@@ -153,7 +153,7 @@
     "levelSource": "Units/BattleUnits/Weapon/Shell/EF_90mmMG_L.gw",
     "localization": {
       "zh": {
-        "name": "90mm机枪后期型 Lv1（三连发）"
+        "name": "90mm机枪后期型（三连发）"
       }
     },
     "source": {
@@ -363,7 +363,7 @@
       }
     ],
     "textures": {
-      "EF_90mmMG.png": "weapons/EF_90mmMG_L/EF_90mmMG.png"
+      "EF_90mmMG.png": "shared/equipment/faefe38d7baa1f58e6a4fee252597fbe9c5fc0449806fd48d0085528e5ab6a29.png"
     },
     "animations": {
       "Common_Shoot_A_L": {

@@ -1,11 +1,11 @@
 {
   "id": "ZN_HeatSaber_AF",
-  "name": "热能军刀_AF Lv1",
+  "name": "热能军刀_AF",
   "sourceUnit": "MS_09D",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_HeatSaber_AF_A",
-    "name": "热能军刀_AF Lv1",
+    "name": "热能军刀_AF",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -146,7 +146,7 @@
     },
     "localization": {
       "zh": {
-        "name": "热能军刀_AF Lv1"
+        "name": "热能军刀_AF"
       }
     },
     "requiredParts": [
@@ -2084,7 +2084,7 @@
       }
     },
     "textures": {
-      "ZN_HeatSaber.png": "weapons/ZN_HeatSaber_AF_A/ZN_HeatSaber.png"
+      "ZN_HeatSaber.png": "shared/equipment/45e162e226912484b2c89d24c32d70b43ad7bb5cdb1587f890b1aca88b4709b3.png"
     }
   },
   "nativeBalanceSource": {

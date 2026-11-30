@@ -18,14 +18,14 @@
         "ZGMF_1017M_LegL_1.png": "textures/ZGMF_1017M_LegL_1.png",
         "ZGMF_1017M_FootR_1.png": "textures/ZGMF_1017M_FootR_1.png",
         "ZGMF_1017M_LegR_1.png": "textures/ZGMF_1017M_LegR_1.png",
-        "ZAFT_ZGMF_1017M_MG.png": "textures/ZAFT_ZGMF_1017M_MG.png",
+        "ZAFT_ZGMF_1017M_MG.png": "../../shared/equipment/0165b7ee8603b4bd5eb84114668c2df8367dcf9b71b51bf837dcec5fae24fd65.png",
         "ZAFT_ZGMF_1017_BZ.png": "textures/ZAFT_ZGMF_1017_BZ.png",
         "ZAFT_ZGMF_1017_SB.png": "textures/ZAFT_ZGMF_1017_SB.png",
         "ZGMF_1017M_Body_WingL_1.png": "textures/ZGMF_1017M_Body_WingL_1.png",
         "ZGMF_1017M_Body_WingR_1.png": "textures/ZGMF_1017M_Body_WingR_1.png",
         "ZGMF_1017M.png": "textures/ZGMF_1017M.png",
-        "Boost_1.png": "textures/Boost_1.png",
-        "BoostReversing_1.png": "textures/BoostReversing_1.png"
+        "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+        "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
       },
       "icon": "ZGMF_1017M.png"
     },

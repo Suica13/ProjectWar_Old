@@ -11,6 +11,7 @@ const pick=(value,keys)=>Object.fromEntries(keys.filter(k=>value?.[k]!==undefine
 export function projectWarAttributes(a){
  const out=pick(a,['name','stats','attackBonuses','defenses','shield','boostCapacity','combatRole','resistanceImportVersion','durabilityImportVersion','energyImportVersion']);
  if(out.stats){out.stats=pick(out.stats,['hp','en','cost','adaptability']);if(out.stats.adaptability)out.stats.adaptability=pick(out.stats.adaptability,['ground','space','water','air','atmosphere']);}
+ if(out.stats?.adaptability?.water===50)out.stats.adaptability.water=75;
  if(a.duel)out.duel=pick(a.duel,['dpMax','boostFuelUsePerSecond','boostRecoverSpeed','boostOverHeatRecoverSpeed']);
  if(out.attackBonuses)out.attackBonuses=pick(out.attackBonuses,['shooting','melee','shell','beam']);
  if(out.defenses)out.defenses=pick(out.defenses,['shell','beam','melee','dp','sp']);

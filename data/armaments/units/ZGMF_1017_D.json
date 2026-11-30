@@ -5,16 +5,17 @@
     "ZAFT_ZGMF_1017_D_MS",
     "ZAFT_ZGMF_1017_D_MS_L",
     "ZAFT_ZGMF_1017_D_LMS",
-    "ZAFT_ZGMF_1017_D_LMS_L"
+    "ZAFT_ZGMF_1017_D_LMS_L",
+    "CloseCombat_A"
   ],
   "handheldSlots": {
+    "0": "CloseCombat_A",
     "1": "ZAFT_ZGMF_1017_D_MS",
     "3": "ZAFT_ZGMF_1017_D_MS_L",
     "4": "ZAFT_ZGMF_1017_D_LMS",
     "5": "ZAFT_ZGMF_1017_D_LMS_L"
   },
   "fixedSlots": {
-    "0": "Common_Cqb_A@ZGMF_1017_D",
     "2": "none@ZGMF_1017_D"
   },
   "kitMelee": {},
@@ -36,7 +37,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@ZGMF_1017_D"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "金恩[D型]",
@@ -47,7 +48,7 @@
       "adaptability": {
         "ground": 100,
         "space": 100,
-        "water": 50,
+        "water": 75,
         "air": 10,
         "atmosphere": 0
       }
@@ -130,5 +131,11 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "Common_Push_A",
+      "CloseCombat_A"
+    ]
   }
 }

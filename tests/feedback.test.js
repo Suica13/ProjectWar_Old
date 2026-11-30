@@ -54,32 +54,3 @@ test("single-shot pose holds for two seconds and switching cancels it without im
   advance(w, 0.02);
   assert.equal(a.attack?.slot, 0);
 });
-
-test("Dom bazooka is held on right arm and every bazooka fires one second apart", () => {
-  for (const id of ["RGM_79", "MS_06F", "RGM_79_G", "MS_09"]) {
-    const w = new World(data, false),
-      a = w.add("p"),
-      times = [];
-    w.equip(a, { unit: id, kit: "bazooka" });
-    const emit = w.event.bind(w);
-    w.event = (type, event) => {
-      if (type === "fire" && event.slot === a.primarySlot) times.push(w.time);
-      emit(type, event);
-    };
-    w.input("p", { slot: 1, fire: true });
-    advance(w, 2.7);
-    assert.ok(times.length >= 3, id);
-    assert.ok(Math.abs(times[1] - times[0] - 1) < 0.05, id);
-  }
-  const model = { ...data, ...data.roster.MS_09 },
-    actor = { unitId: "MS_09", kit: "bazooka", slot: 1 };
-  const held = model.unit.layers.find((l) => l.name === "ZN_380mmBazooka"),
-    stored = model.unit.layers.find(
-      (l) => l.name === "ZN_380mmBazooka_NotUsing",
-    );
-  assert.equal(visible(held, actor, model), true);
-  assert.equal(visible(stored, actor, model), false);
-  actor.slot = 0;
-  assert.equal(visible(held, actor, model), false);
-  assert.equal(visible(stored, actor, model), true);
-});

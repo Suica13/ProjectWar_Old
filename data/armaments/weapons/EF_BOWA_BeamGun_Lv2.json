@@ -695,7 +695,7 @@
       }
     },
     "textures": {
-      "EF_BOWA_BeamGun.png": "weapons/EF_BOWA_BeamGun/EF_BOWA_BeamGun.png"
+      "EF_BOWA_BeamGun.png": "shared/equipment/e51d5e693c049399d308141bd1418c5591a4352912dd085e6b15658330f9e8d7.png"
     }
   },
   "nativeBalanceSource": {

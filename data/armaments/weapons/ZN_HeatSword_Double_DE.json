@@ -1,6 +1,6 @@
 {
   "id": "ZN_HeatSword_Double_DE",
-  "name": "近身格斗_[双持动画] Lv1",
+  "name": "近身格斗_[双持动画]",
   "sourceUnit": "MS_08TX_Kai",
   "mountType": "handheld",
   "weapon": {
@@ -288,7 +288,7 @@
       }
     ],
     "textures": {
-      "ZN_HeatSword_MS_08TX_Kai.png": "weapons/ZN_HeatSword_Double_DE/ZN_HeatSword_MS_08TX_Kai.png"
+      "ZN_HeatSword_MS_08TX_Kai.png": "shared/equipment/cafeef29a3e4ea736e7ac62ce4fce6b439116a10695607634ee50d06b7094d9a.png"
     },
     "animations": {
       "Common_Melee_Double_G": {

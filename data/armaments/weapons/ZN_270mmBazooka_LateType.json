@@ -1,10 +1,10 @@
 {
   "id": "ZN_270mmBazooka_LateType",
-  "name": "270mm火箭筒后期型_[A动画] Lv1",
+  "name": "270mm火箭筒后期型_[A动画]",
   "sourceUnit": "MS_06F",
   "weapon": {
     "id": "ZN_270mmBazooka_LateType",
-    "name": "270mm火箭筒后期型 Lv1",
+    "name": "270mm火箭筒后期型",
     "sourceName": "ZN_270mmBazooka",
     "slot": "primary",
     "clip": "Common_Shoot_A",
@@ -64,7 +64,7 @@
     "levelSource": "Units/BattleUnits/Weapon/Shell/ZN_270mmBazooka.gw",
     "localization": {
       "zh": {
-        "name": "270mm火箭筒后期型 Lv1"
+        "name": "270mm火箭筒后期型"
       },
       "en": {
         "name": "270mm Bazooka (Late Type)"
@@ -766,7 +766,7 @@
       }
     },
     "textures": {
-      "ZN_270mmBazooka.png": "weapons/ZN_270mmBazooka/ZN_270mmBazooka.png"
+      "ZN_270mmBazooka.png": "shared/equipment/05b0e64f3bc0b8511dcfc42d261c789fd3df3e8ca46963fb03323a52d2814375.png"
     }
   },
   "mountType": "handheld",

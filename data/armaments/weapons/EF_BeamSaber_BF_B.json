@@ -2,23 +2,21 @@
   "id": "EF_BeamSaber_BF_B",
   "name": "光束军刀",
   "sourceUnit": "TMF_A_802",
-  "mountType": "action",
-  "compatibleUnits": [
-    "TMF_A_802"
-  ],
+  "mountType": "fixed",
   "weapon": {
     "id": "EF_BeamSaber_BF_B",
     "name": "光束军刀",
     "type": "melee",
     "min": 1,
     "max": 1,
-    "en": 10,
+    "en": 0,
     "sourceName": "EF_BeamSaber_BF_B",
-    "slot": "secondary",
+    "slot": "primary",
     "clip": "Common_Melee_B",
-    "damagePerShot": 5000,
+    "damagePerShot": 12500,
     "damageComponents": {
-      "melee": 5000
+      "melee": 6250,
+      "meleeBeam": 6250
     },
     "hitsPerShot": 1,
     "attack": {
@@ -74,7 +72,7 @@
     "nativePayload": {
       "CqbDamage": 2500,
       "CqbBeamDamage": 2500,
-      "DpDamage": 300,
+      "DpDamage": 750,
       "WeaponAccuracy": 125,
       "PartBreakModifier": 0.75,
       "CockpitBreakModifier": 1.25,
@@ -151,7 +149,7 @@
     },
     "localization": {
       "zh": {
-        "name": "光束军刀_A Lv1"
+        "name": "光束军刀"
       }
     },
     "requiredParts": [
@@ -175,88 +173,42 @@
     "tuning": {
       "magazine": 0,
       "reload": 0,
-      "interval": 1,
+      "interval": 3.5,
       "windup": 0,
       "range": 140,
       "speed": 0,
-      "switchTime": 0.35
+      "switchTime": 0.2
     },
     "energyMode": "none",
     "energyCost": 0,
     "reloadEnergy": 0,
     "infiniteAmmo": true,
     "icon": "ui/weapon-icons/Cqb_1.png",
-    "template": "melee_A",
+    "template": "melee_native_EF_BeamSaber_BF_B",
     "meleeEffects": [
       [
-        "Cqb_Fire_1_Pink_R"
+        "Cqb_Fire_2_Pink_R"
+      ],
+      [
+        "Cqb_Fire_1_Pink_L"
       ]
     ],
     "costIncrement": 25,
-    "damageProfile": {
-      "direct": {
-        "components": {
-          "melee": 6250,
-          "meleeBeam": 6250
-        },
-        "dp": 750
-      }
-    },
     "boostLungeSpeedPercent": 50,
     "boostLungeHeat": 10,
     "boostSpeedPenalty": -15,
     "turnSpeedPenalty": -5,
     "mobilityModifierVersion": 1,
-    "continuousFirePose": false,
-    "combos": [
-      {
-        "playOnFullBodyLayer": 0,
-        "attackSoundVolume": 0.15,
-        "effectStart": 0,
-        "effectPlaybackSpeed": 1,
-        "effectSkipSound": 0,
-        "hitEffectSkipSound": 0,
-        "hitFeedbackStrength": 1,
-        "hitboxStartFrame": 7,
-        "hitboxEndFrame": 23,
-        "comboAcceptStart": 0.5,
-        "comboHoldTime": 0.5,
-        "partBreakMultiplierPercent": 100,
-        "maxTargets": 2,
-        "damageFalloffRate": 1,
-        "additionalMovementStart": 0,
-        "additionalMovementEnd": 0.25,
-        "additionalMovementDirection": 0,
-        "additionalMovementBaseDistance": 2,
-        "additionalMovementMaxDistance": 4,
-        "additionalMovementSpeedFactor": 0.15,
-        "playBoostStartEffect": 0,
-        "clip": "Common_Melee_B",
-        "sourceWindup": 0.6,
-        "hitStart": 0.24,
-        "hitEnd": 0.44,
-        "playbackRate": 1.25,
-        "animationDuration": 1.3599999999999999,
-        "strikes": 1,
-        "beamDamage": 0,
-        "shellDamage": 0,
-        "cqbDamage": 5000,
-        "dpDamage": 300,
-        "swingEffects": [
-          "Cqb_Fire_1_Pink_R"
-        ],
-        "displayIndex": 1
-      }
-    ],
     "hit": 125,
     "sourceHit": 125,
     "hitMultiplier": 1,
     "hitBonus": 0,
     "actionCost": 2,
-    "balanceStatus": "placeholder"
+    "swingAnchor": "weapon"
   },
   "presentation": {
     "layers": [],
+    "textures": {},
     "animations": {
       "Common_Melee_B": {
         "duration": 1.4,
@@ -2188,7 +2140,14 @@
           }
         }
       }
-    },
-    "textures": {}
-  }
+    }
+  },
+  "nativeMeleeSource": {
+    "mod": "BattleUniverseSEED",
+    "source": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_BF.gw",
+    "adaptation": "Native stages, timing and effects; damage x2.5"
+  },
+  "compatibleUnits": [
+    "TMF_A_802"
+  ]
 }

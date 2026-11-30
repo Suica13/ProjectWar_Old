@@ -1,6 +1,6 @@
 {
   "id": "ZN_MS_10_MS_MS",
-  "name": "导弹发射器_[Common_StandShoot_A动画] Lv1",
+  "name": "导弹发射器_[Common_StandShoot_A动画]",
   "sourceUnit": "MS_10",
   "mountType": "handheld",
   "weapon": {
@@ -700,7 +700,7 @@
       }
     },
     "textures": {
-      "ZN_MS_10_MS.png": "weapons/ZN_MS_10_MS_MS/ZN_MS_10_MS.png"
+      "ZN_MS_10_MS.png": "shared/equipment/c07c125295ac9f92ed03b8241c61bd6f06e15d2a817a00f8ee2a2d9ea19e9db2.png"
     }
   },
   "nativeBalanceSource": {

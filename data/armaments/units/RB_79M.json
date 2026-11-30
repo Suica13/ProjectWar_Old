@@ -1,0 +1,98 @@
+{
+  "unit": "RB_79M",
+  "wip": true,
+  "allowedWeapons": [],
+  "handheldSlots": {},
+  "fixedSlots": {
+    "0": "Empty",
+    "1": "Empty",
+    "2": "Empty"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "standard",
+      "name": "标准装备",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      1
+    ]
+  },
+  "kitSecondarySlots": {
+    "standard": []
+  },
+  "actions": [],
+  "attributes": {
+    "name": "铁球M型",
+    "stats": {
+      "hp": 8500,
+      "en": 900,
+      "cost": 100,
+      "adaptability": {
+        "ground": 10,
+        "space": 100,
+        "water": 10,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "defenses": {
+      "shell": {
+        "percent": 5,
+        "flat": 12.5
+      },
+      "beam": {
+        "percent": 2.5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 2.5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 2.5,
+        "flat": 0
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general",
+    "duel": {
+      "boostRecoverSpeed": 25,
+      "boostOverHeatRecoverSpeed": 35
+    },
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
+  },
+  "mobility": {
+    "moveSpeed": 0.6,
+    "boostSpeed": 1.2,
+    "moveRotateSpeed": 57.29577951308232,
+    "boostRotateSpeed": 57.29577951308232,
+    "moveAccelerationTime": 0.1,
+    "moveFrontSpeedModifier": 1,
+    "moveSideSpeedModifier": 1,
+    "moveBackSpeedModifier": 1,
+    "boostFrontSpeedModifier": 1,
+    "boostSideSpeedModifier": 1,
+    "boostBackSpeedModifier": 1,
+    "boostStartForceSpeed": 1.8666666666666665,
+    "boostStartForceFromRest": 0,
+    "boostStartForceAccelerationTime": 0.1,
+    "boostStartForceHoldTime": 0.25,
+    "boostStartForceDecelerationTime": 0.1,
+    "worldScale": 240,
+    "shield": {},
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+  }
+}

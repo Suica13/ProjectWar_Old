@@ -723,7 +723,7 @@
       }
     },
     "textures": {
-      "ZN_360mmBazooka.png": "weapons/ZN_360mmBazooka@MS_06F2_Commander/ZN_360mmBazooka.png"
+      "ZN_360mmBazooka.png": "shared/equipment/80ffd1d9a050edc3bef0e3e1df3f288e83b18980348764dc140728006a5e2c40.png"
     }
   },
   "nativeBalanceSource": {

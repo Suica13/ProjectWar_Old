@@ -1,3 +1,4 @@
+import {phaseSpec,phaseActive,cloakSpec} from './phase-shift.js';
 import {updateShipPanel} from './ship-fire-control-ui.js';
 import {organizeSettings} from './settings-panel.js';
 import {drawWeaponAimRings} from './weapon-aim-rings.js';
@@ -933,7 +934,7 @@ function toggleLock() {
       (a) =>
         a.id !== id &&
         a.team !== me.team &&
-        a.hp > 0 &&
+        a.hp > 0 && !a.opticalCloaked &&
         inLockView(me, a, cameraPan),
     )
     .map((a) => ({
@@ -987,7 +988,7 @@ function updateHud(me) {
   $('cycleMainPad').hidden=mainSlots(model,me.kit).length<2;
 
   $('transformPad').hidden=!transformAbility(model.unit);$('cycleSecondaryPad').hidden=secondarySlots(model,me.kit).length<2;
-  $('systemPad').hidden=!systemAbility(model.unit)&&model.unit.vehicleController?.type!=='ship';$('systemPad').textContent=model.unit.vehicleController?.type==='ship'?'瞄准模式':'系统';$('flightPad').hidden=!flightAbility(model.unit);
+  $('systemPad').hidden=!systemAbility(model.unit)&&!cloakSpec(model.unit)&&model.unit.vehicleController?.type!=='ship';$('systemPad').textContent=model.unit.vehicleController?.type==='ship'?'瞄准模式':cloakSpec(model.unit)?'隐身':'系统';$('flightPad').hidden=!flightAbility(model.unit);
   const shownPrimary=me.slot>0?me.slot:me.primarySlot??1;
   const equippedMain=mainSlots(model,me.kit);
   document.querySelector('[data-slot="0"]').hidden=!equippedMain.includes(0);
@@ -1004,9 +1005,10 @@ function updateHud(me) {
     ["hp", model.unit.stats.hp, "hp"],
   ]) {
     $(`${label}Text`).textContent =
-      `${Math.max(0,Math.ceil(me[key])).toLocaleString()} / ${max.toLocaleString()}`;
+      `${Math.max(0,Math.ceil(me[key]))}/${Math.round(max)}`;
     $(`${label}Bar`).style.width = `${max ? Math.max(0,Math.min(100,(100 * me[key]) / max)) : 0}%`;
   }
+  const ps=phaseSpec(model.unit);$('psTrack').hidden=!ps;$('hpText').closest('.meter').classList.toggle('has-ps',!!ps);if(ps){$('psFill').style.width=`${Math.max(0,100*me.psHp/ps.hp)}%`;$('psText').textContent=`PS ${Math.ceil(me.psHp)} / ${ps.hp}${phaseActive(model.unit,me)?'':me.opticalCloaked?' 暂停':' 关闭'}`;$('psTrack').classList.toggle('inactive',!phaseActive(model.unit,me));}
   $("hpText").closest(".meter").classList.toggle("low", me.hp / model.unit.stats.hp < 0.25);
   document.querySelector(".unit-energy").classList.toggle("low", me.en / model.unit.stats.en < 0.25);
   document.querySelector(".heat.meter.boost").classList.toggle("faded", !me.boosting && !me.overheated && me.heat <= 0);
@@ -1066,7 +1068,7 @@ function updateHud(me) {
     me.en / model.unit.stats.en < 0.25,
   );
   $("energyState").textContent =
-    `${Math.floor(me.en)} / ${model.unit.stats.en}`;
+    `${Math.floor(me.en)}/${model.unit.stats.en}`;
   for (const [iconId, slotId] of [
     ["meleeIcon", 0],
     ["primaryIcon", shownPrimary],
@@ -1110,6 +1112,7 @@ function updateHud(me) {
         : slotId === 0
           ? model.melee.duration
           : weapon.tuning.interval;
+    button.classList.toggle('system-active',weapon.utility==='phase_shift'&&phaseActive(model.unit,me));if(weapon.utility==='phase_shift'){button.title=phaseActive(model.unit,me)?'PS装甲已开启':me.opticalCloaked?'隐身中：PS装甲暂停':'PS装甲已关闭';}
     const heatLocked = !!me.weaponHeatLocked?.[slotId];
     const noEnergy = weaponEnergyBlocked(me,weapon,slotId);
     const redFill = noEnergy || heatLocked;

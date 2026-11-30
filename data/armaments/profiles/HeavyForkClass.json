@@ -1,0 +1,366 @@
+{
+  "layers": [
+    {
+      "name": "Hover",
+      "texture": "HoverMove_1.png",
+      "bone": "Body",
+      "order": 0,
+      "scale": 1,
+      "offset": {
+        "x": 0,
+        "y": 35
+      },
+      "alpha": 0.5,
+      "frames": 6,
+      "frameFps": 10,
+      "frame": 0,
+      "visibleWhen": {
+        "moving": true,
+        "onLand": true
+      }
+    },
+    {
+      "name": "Body",
+      "texture": "HeavyForkClass_Body_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 1.25,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "HeavyForkClass_Turret_AA_L1",
+      "bone": "Turret_HeavyForkClass_Turret_AA_L1",
+      "moduleId": "HeavyForkClass_Turret_AA_L1",
+      "texture": "HeavyForkClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_AA_R1",
+      "bone": "Turret_HeavyForkClass_Turret_AA_R1",
+      "moduleId": "HeavyForkClass_Turret_AA_R1",
+      "texture": "HeavyForkClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_AA_L2",
+      "bone": "Turret_HeavyForkClass_Turret_AA_L2",
+      "moduleId": "HeavyForkClass_Turret_AA_L2",
+      "texture": "HeavyForkClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_AA_R2",
+      "bone": "Turret_HeavyForkClass_Turret_AA_R2",
+      "moduleId": "HeavyForkClass_Turret_AA_R2",
+      "texture": "HeavyForkClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_AA_L3",
+      "bone": "Turret_HeavyForkClass_Turret_AA_L3",
+      "moduleId": "HeavyForkClass_Turret_AA_L3",
+      "texture": "HeavyForkClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_AA_R3",
+      "bone": "Turret_HeavyForkClass_Turret_AA_R3",
+      "moduleId": "HeavyForkClass_Turret_AA_R3",
+      "texture": "HeavyForkClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_MG_L1",
+      "bone": "Turret_HeavyForkClass_Turret_MG_L1",
+      "moduleId": "HeavyForkClass_Turret_MG_L1",
+      "texture": "HeavyForkClass_Turret_MG_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_MG_R1",
+      "bone": "Turret_HeavyForkClass_Turret_MG_R1",
+      "moduleId": "HeavyForkClass_Turret_MG_R1",
+      "texture": "HeavyForkClass_Turret_MG_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_MG_L2",
+      "bone": "Turret_HeavyForkClass_Turret_MG_L2",
+      "moduleId": "HeavyForkClass_Turret_MG_L2",
+      "texture": "HeavyForkClass_Turret_MG_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_MG_R2",
+      "bone": "Turret_HeavyForkClass_Turret_MG_R2",
+      "moduleId": "HeavyForkClass_Turret_MG_R2",
+      "texture": "HeavyForkClass_Turret_MG_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_MG_L3",
+      "bone": "Turret_HeavyForkClass_Turret_MG_L3",
+      "moduleId": "HeavyForkClass_Turret_MG_L3",
+      "texture": "HeavyForkClass_Turret_MG_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_MG_R3",
+      "bone": "Turret_HeavyForkClass_Turret_MG_R3",
+      "moduleId": "HeavyForkClass_Turret_MG_R3",
+      "texture": "HeavyForkClass_Turret_MG_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_Cannon_L1",
+      "bone": "Turret_HeavyForkClass_Turret_Cannon_L1",
+      "moduleId": "HeavyForkClass_Turret_Cannon_L1",
+      "texture": "HeavyForkClass_Turret_CN_1.png",
+      "order": 5.005,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_Cannon_R1",
+      "bone": "Turret_HeavyForkClass_Turret_Cannon_R1",
+      "moduleId": "HeavyForkClass_Turret_Cannon_R1",
+      "texture": "HeavyForkClass_Turret_CN_1.png",
+      "order": 5.005,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_Cannon_M1",
+      "bone": "Turret_HeavyForkClass_Turret_Cannon_M1",
+      "moduleId": "HeavyForkClass_Turret_Cannon_M1",
+      "texture": "HeavyForkClass_Turret_CN_1.png",
+      "order": 5.005,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_MS_L1",
+      "bone": "Turret_HeavyForkClass_Turret_MS_L1",
+      "moduleId": "HeavyForkClass_Turret_MS_L1",
+      "texture": "HeavyForkClass_Turret_MS_1.png",
+      "order": 5.005,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HeavyForkClass_Turret_MS_R1",
+      "bone": "Turret_HeavyForkClass_Turret_MS_R1",
+      "moduleId": "HeavyForkClass_Turret_MS_R1",
+      "texture": "HeavyForkClass_Turret_MS_1.png",
+      "order": 5.005,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  ],
+  "materials": {
+    "HeavyForkClass.png": "textures/HeavyForkClass.png",
+    "HeavyForkClass_Body_1.png": "textures/HeavyForkClass_Body_1.png",
+    "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+    "HoverMove_1.png": "textures/HoverMove_1.png",
+    "Ring150_Action.png": "textures/Ring150_Action.png",
+    "HeavyForkClass_Turret_CN_1.png": "textures/HeavyForkClass_Turret_CN_1.png",
+    "HeavyForkClass_Turret_MS_1.png": "textures/HeavyForkClass_Turret_MS_1.png",
+    "HeavyForkClass_Turret_AA_1.png": "textures/HeavyForkClass_Turret_AA_1.png",
+    "HeavyForkClass_Turret_MG_1.png": "textures/HeavyForkClass_Turret_MG_1.png"
+  },
+  "animations": {
+    "ImportedIdle": {
+      "duration": 1,
+      "curves": {}
+    },
+    "Common_Idle": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMoving": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMovingWalk": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMovingReversing": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Guard": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Dead": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Stun": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Daze": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Stagger": {
+      "duration": 1,
+      "bones": {}
+    }
+  },
+  "originalSlots": {
+    "1": "Common_Turret_Mortar_HeavyForkClass",
+    "3": "HeavyForkClass_Turret_Cannon",
+    "4": "HeavyForkClass_Turret_MS"
+  },
+  "originalKitMelee": {},
+  "originalKitSlots": {
+    "standard": 1
+  },
+  "originalKitMainSlots": {
+    "standard": [
+      1,
+      3,
+      4
+    ]
+  },
+  "originalKits": [
+    {
+      "id": "standard",
+      "name": "标准装备",
+      "cost": 0
+    }
+  ]
+}

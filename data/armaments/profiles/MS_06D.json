@@ -378,11 +378,11 @@
     "MS_06D_FootR_1.png": "textures/MS_06D_FootR_1.png",
     "MS_06D_LegR_1.png": "textures/MS_06D_LegR_1.png",
     "ZN_120mmMGShortVer.png": "textures/ZN_120mmMGShortVer.png",
-    "ZN_BigGun.png": "textures/ZN_BigGun.png",
+    "ZN_BigGun.png": "../../shared/equipment/00a87d312c9b56953243e12c12873c1fa9f1573a54b786159b9e70d203f4c17f.png",
     "ZN_HeatHawk.png": "textures/ZN_HeatHawk.png",
     "MS_06D.png": "textures/MS_06D.png",
-    "Boost_1.png": "textures/Boost_1.png",
-    "BoostReversing_1.png": "textures/BoostReversing_1.png"
+    "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+    "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
   },
   "animations": {
     "EnterPilot": {
@@ -10632,7 +10632,7 @@
           }
         },
         "textures": {
-          "ZN_BigGun.png": "weapons/ZN_MS_06K_BigGun@MS_06D/ZN_BigGun.png"
+          "ZN_BigGun.png": "shared/equipment/00a87d312c9b56953243e12c12873c1fa9f1573a54b786159b9e70d203f4c17f.png"
         }
       }
     },

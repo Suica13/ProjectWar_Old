@@ -16,12 +16,12 @@
       "MS_05SP_Foot_1.png": "textures/MS_05SP_Foot_1.png",
       "MS_05SP_LegL_1.png": "textures/MS_05SP_LegL_1.png",
       "MS_05SP_LegR_1.png": "textures/MS_05SP_LegR_1.png",
-      "ZN_LongRangeBeamSniperRifle.png": "textures/ZN_LongRangeBeamSniperRifle.png",
+      "ZN_LongRangeBeamSniperRifle.png": "../../shared/equipment/9e72af4a7bed10f5f8e6cf6a7849dc9fe60041b3d076ed2af8ff34447ed9a843.png",
       "ZN_105mmMG.png": "textures/ZN_105mmMG.png",
       "ZN_HeatHawk.png": "textures/ZN_HeatHawk.png",
       "MS_05SP.png": "textures/MS_05SP.png",
-      "Boost_1.png": "textures/Boost_1.png",
-      "BoostReversing_1.png": "textures/BoostReversing_1.png"
+      "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+      "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
     },
     "icon": "MS_05SP.png"
   },

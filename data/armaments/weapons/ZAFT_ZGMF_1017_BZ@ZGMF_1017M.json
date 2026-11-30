@@ -87,7 +87,7 @@
     },
     "localization": {
       "zh": {
-        "name": "超级火箭筒前期型 Lv1"
+        "name": "超级火箭筒前期型"
       },
       "ja": {
         "name": "ハイパー・バズーカ (前期型)"
@@ -795,7 +795,7 @@
       }
     },
     "textures": {
-      "ZAFT_ZGMF_1017_BZ.png": "weapons/ZAFT_ZGMF_1017_BZ@ZGMF_1017M/ZAFT_ZGMF_1017_BZ.png"
+      "ZAFT_ZGMF_1017_BZ.png": "shared/equipment/ea6e999c1730f64c3d5f07c87057e20243ec3a7ba328a7eb3f5240d0c0ee301c.png"
     }
   }
 }

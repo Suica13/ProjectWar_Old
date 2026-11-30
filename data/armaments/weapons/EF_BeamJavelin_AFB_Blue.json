@@ -1,10 +1,10 @@
 {
   "id": "EF_BeamJavelin_AFB_Blue",
-  "name": "光束标枪_AFB_Blue Lv1",
+  "name": "光束标枪_AFB_Blue",
   "sourceUnit": "RX_78_1",
   "weapon": {
     "id": "EF_BeamJavelin_AFB_Blue",
-    "name": "光束标枪_AFB_Blue Lv1",
+    "name": "光束标枪_AFB_Blue",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -146,7 +146,7 @@
     "levelSource": "Units/BattleUnits/Weapon/Cqb/EF_BeamJavelin_BF.gw",
     "localization": {
       "zh": {
-        "name": "光束标枪_AFB_Blue Lv1"
+        "name": "光束标枪_AFB_Blue"
       }
     },
     "requiredParts": [

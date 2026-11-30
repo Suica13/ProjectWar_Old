@@ -7,7 +7,7 @@ export class BoostTrails{
  update(data,actors,time,enabled,visible){
   if(time<this.time||time-this.time>2)this.clear();this.time=time;
   this.points=enabled?this.points.filter(p=>time-p.t<p.life):[];const active=new Set();
-  for(const a of actors){const unit=unitData(data,a).unit;if(unit.vehicleController?.type==='tank')continue;if(!enabled||a.hp<=0||!(permanentExhaust(unit)||((a.inSpace||data.battleMap?.environment==='space')?a.moving:(a.boosting||a.flying)))||!visible(a))continue;
+  for(const a of actors){const unit=unitData(data,a).unit;if(unit.vehicleController?.type==='tank')continue;if(!enabled||a.hp<=0||a.opticalCloaked||!(permanentExhaust(unit)||((a.inSpace||data.battleMap?.environment==='space')?a.moving:(a.boosting||a.flying)))||!visible(a))continue;
    const model=unitData(data,a),type=model.unit.abilities?.find(s=>s.id===a.systemId)?.type;
    if(!permanentExhaust(unit)&&!a.inSpace&&a.overheated&&!a.attack?.skill&&type!=='overboost')continue;active.add(a.id);if(time-(this.last.get(a.id)??-Infinity)<.045)continue;this.last.set(a.id,time);
    const mount=transform(model.unit,{bone:'Body'},a.angle,presentationPose(data,a,a.renderTime??time)),angle=mount.rotation-Math.PI/2,c=Math.cos(angle),s=Math.sin(angle);

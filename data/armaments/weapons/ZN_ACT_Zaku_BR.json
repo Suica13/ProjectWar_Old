@@ -1,6 +1,6 @@
 {
   "id": "ZN_ACT_Zaku_BR",
-  "name": "光束步枪_[A动画] Lv1",
+  "name": "光束步枪_[A动画]",
   "sourceUnit": "MS_11",
   "mountType": "handheld",
   "weapon": {
@@ -725,7 +725,7 @@
       }
     },
     "textures": {
-      "ZN_ACT_Zaku_BR.png": "weapons/ZN_ACT_Zaku_BR/ZN_ACT_Zaku_BR.png"
+      "ZN_ACT_Zaku_BR.png": "shared/equipment/c49693cad3e6faa5305d0b15d0c408a0f15df5d30e14f382d6acb47c5f9fc826.png"
     }
   },
   "nativeBalanceSource": {

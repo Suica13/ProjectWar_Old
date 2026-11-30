@@ -1,0 +1,104 @@
+{
+  "unit": "G_Fighter",
+  "wip": true,
+  "allowedWeapons": [
+    "Common_DoubleMS_G_Fighter",
+    "EF_G_Fighter_BR"
+  ],
+  "handheldSlots": {
+    "1": "Common_DoubleMS_G_Fighter",
+    "3": "EF_G_Fighter_BR"
+  },
+  "fixedSlots": {
+    "0": "Empty",
+    "2": "Empty"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "standard",
+      "name": "标准装备",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      1,
+      3
+    ]
+  },
+  "kitSecondarySlots": {
+    "standard": []
+  },
+  "actions": [],
+  "attributes": {
+    "name": "G战机",
+    "stats": {
+      "hp": 23500,
+      "en": 1125,
+      "cost": 500,
+      "adaptability": {
+        "ground": 10,
+        "space": 100,
+        "water": 10,
+        "air": 100,
+        "atmosphere": 0
+      }
+    },
+    "defenses": {
+      "shell": {
+        "percent": 7.5,
+        "flat": 75
+      },
+      "beam": {
+        "percent": 2.5,
+        "flat": 75
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 50
+      },
+      "dp": {
+        "percent": 5,
+        "flat": 10
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general",
+    "duel": {
+      "boostRecoverSpeed": 25,
+      "boostOverHeatRecoverSpeed": 35
+    },
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
+  },
+  "mobility": {
+    "moveSpeed": 1.55,
+    "boostSpeed": 2.5,
+    "moveRotateSpeed": 134.64508185574346,
+    "boostRotateSpeed": 134.64508185574346,
+    "moveAccelerationTime": 0.1,
+    "moveFrontSpeedModifier": 1,
+    "moveSideSpeedModifier": 1,
+    "moveBackSpeedModifier": 1,
+    "boostFrontSpeedModifier": 1,
+    "boostSideSpeedModifier": 1,
+    "boostBackSpeedModifier": 1,
+    "boostStartForceSpeed": 1.8666666666666665,
+    "boostStartForceFromRest": 0,
+    "boostStartForceAccelerationTime": 0.1,
+    "boostStartForceHoldTime": 0.25,
+    "boostStartForceDecelerationTime": 0.1,
+    "worldScale": 240,
+    "shield": {},
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+  }
+}

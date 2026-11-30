@@ -172,5 +172,10 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "OMNI_GAT_X105_S_RocketAnchor"
+    ]
   }
 }

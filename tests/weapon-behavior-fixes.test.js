@@ -11,7 +11,7 @@ test('Guncannon shoulder cannons emit simultaneously from distinct mounts',()=>{
 });
 test('grenade crosses an enemy and detonates only at the selected ground point',()=>{
  const{w,a,m}=setup('MS_06S'),slot=m.weapons.findIndex(w=>/^Common_Grenade_/.test(w.id));assert.ok(slot>0);a.input.aimX=1500;a.input.aimY=1000;const b=w.add('b',false,1200,1000,'RGM_79');b.team=1;const hp=b.hp;
- w.emit(a,slot,true);const p=w.projectiles[0];assert.ok(p.groundTarget);const flight=p.flightRemaining;step(w,Math.floor(flight*30));assert.equal(b.hp,hp);assert.ok(w.projectiles.includes(p));step(w,Math.ceil(flight*60));assert.equal(w.projectiles.length,0);assert.equal(p.x,1500);assert.equal(p.y,1000);
+ w.emit(a,slot,true);const p=w.projectiles[0];assert.ok(p.groundTarget);const target={...p.groundTarget};const flight=p.flightRemaining;step(w,Math.floor(flight*30));assert.equal(b.hp,hp);assert.ok(w.projectiles.includes(p));step(w,Math.ceil(flight*60));assert.equal(w.projectiles.length,0);assert.deepEqual({x:p.x,y:p.y},target);
 });
 test('artillery warning outer radius is the damage radius and fringe damage is strengthened',()=>{
  const{w,a,m}=setup('RX_75'),slot=m.weapons.findIndex(w=>w.mortar),gun=m.weapons[slot],arcs=[];

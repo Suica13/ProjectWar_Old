@@ -3,14 +3,15 @@
   "wip": true,
   "allowedWeapons": [
     "ZAFT_UMF_5_MS",
-    "ZAFT_UMF_5_BG"
+    "ZAFT_UMF_5_BG",
+    "CloseCombat_Double_A"
   ],
   "handheldSlots": {
+    "0": "CloseCombat_Double_A",
     "1": "ZAFT_UMF_5_MS",
     "3": "ZAFT_UMF_5_BG"
   },
   "fixedSlots": {
-    "0": "Common_Cqb_Double_A@UMF_5",
     "2": "none@UMF_5"
   },
   "kitMelee": {},
@@ -32,7 +33,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@UMF_5"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "佐诺",
@@ -126,5 +127,11 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "Common_Push_A",
+      "CloseCombat_Double_A"
+    ]
   }
 }

@@ -1,20 +1,28 @@
-
-import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
-import {readArmory,compileArmaments} from '../tools/build-armaments.mjs';import {equipmentFor,weaponUsers,releaseCatalog} from '../public/editor-model.js';import {unitData} from '../public/catalog.js';import {randomBot} from '../public/ai.js';
-const source=JSON.parse(fs.readFileSync('public/assets/rgm79.json')),a=readArmory();
-test('equipment editor changes shared damage, hotkey ordering, secondary roles and removals',()=>{
- const copy=structuredClone(a),c=copy.units.RGM_79,kit='beam_spray',rows=equipmentFor(copy,'RGM_79',kit);c.kitEquipment={[kit]:rows};
- const gun=rows.find(r=>r.key==='EF_BeamSprayGun');assert.ok(gun);gun.role='secondary';gun.order=2;rows.splice(rows.findIndex(r=>r.role==='action'),1);
- copy.weapons[gun.key].weapon.damagePerShot=2222;const built=compileArmaments(source,copy),model=unitData(built,{unitId:'RGM_79',kit});assert.deepEqual(model.kitMainSlots[kit],[0]);assert.ok(model.kitSecondarySlots[kit].includes(1));assert.equal(model.weapons[1].damagePerShot,2222);assert.deepEqual(model.skills,[]);assert.ok(weaponUsers(copy,gun.key).some(u=>u.id==='RGM_79'));
+﻿import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {readArmory,compileArmaments} from '../tools/build-armaments.mjs';
+import {validateEquipment,weaponUsers,releaseCatalog} from '../public/editor-model.js';
+import {unitData,mainSlots,secondarySlots} from '../public/catalog.js';import {randomBot} from '../public/ai.js';
+const source=JSON.parse(fs.readFileSync('public/assets/rgm79.json')),armory=readArmory();
+function fixture(rows){const a=structuredClone(armory),c=a.units.RGM_79;c.acquisitionPreset=null;c.aiPresets=[];c.kitEquipment.beam_spray=rows;return a;}
+test('editor moves a weapon to secondary and shared damage reaches the equipped model',()=>{
+ const a=fixture([{key:'EF_BeamSaber_A',role:'primary',order:1},{key:'EF_BeamSprayGun',role:'secondary',order:1}]);
+ const w=a.weapons.EF_BeamSprayGun.weapon;w.editorOverrides={...w.editorOverrides,damagePerShot:2222,'damageComponents.beam':2222};
+ const built=compileArmaments(source,a),m=unitData(built,{unitId:'RGM_79',kit:'beam_spray'});
+ assert.equal(mainSlots(m,'beam_spray').length,1);const slot=secondarySlots(m,'beam_spray').find(s=>m.weapons[s].id==='EF_BeamSprayGun');assert.ok(slot!=null);assert.equal(m.weapons[slot].damagePerShot,2222);assert.equal(m.skills.length,0);assert.ok(weaponUsers(a,'EF_BeamSprayGun').some(u=>u.id==='RGM_79'));
 });
-test('equipment editor adds foreign handheld weapon with presentation and honors custom magazine',()=>{
- const copy=structuredClone(a),c=copy.units.RGM_79,kit='beam_spray',rows=equipmentFor(copy,'RGM_79',kit),key=Object.keys(copy.weapons).find(k=>copy.weapons[k].sourceUnit==='MS_06F'&&copy.weapons[k].mountType==='handheld'&&copy.weapons[k].weapon.category==='machine_gun');
- rows.push({key,role:'primary',order:3});c.kitEquipment={[kit]:rows};copy.weapons[key].weapon.editorOverrides={'tuning.magazine':77};const built=compileArmaments(source,copy),slot=built.kitMainSlots[kit][2];assert.equal(built.weapons[slot].id,copy.weapons[key].weapon.id);assert.equal(built.weapons[slot].tuning.magazine,77);assert.ok(built.unit.layers.some(l=>l.name.startsWith('Armory_')));
+test('editor equips foreign handheld art and preserves the editable magazine parameter',()=>{
+ const key='ZN_120mmMG',a=fixture([{key:'EF_BeamSaber_A',role:'primary',order:1},{key,role:'primary',order:2}]);
+ a.weapons[key].weapon.parameters={...a.weapons[key].weapon.parameters,magazine:77};
+ const built=compileArmaments(source,a),m=unitData(built,{unitId:'RGM_79',kit:'beam_spray'}),slot=mainSlots(m,'beam_spray')[1];assert.equal(m.weapons[slot].id,key);assert.equal(m.weapons[slot].tuning.magazine,77);assert.ok(m.unit.layers.some(l=>l.name.startsWith('Armory_'+key)));
 });
-test('WIP removes units from publication including default unit and AI selection',()=>{
- const copy=structuredClone(source);copy.roster.RX_77_2.unit.wip=false;copy.unit.wip=true;for(const id of ['MS_06F','RGM_79_G','MS_09'])copy.roster[id].unit.wip=true;const released=releaseCatalog(copy);assert.notEqual(released.unit.id,'RGM_79');assert.ok(!released.roster.RGM_79);assert.ok(!released.roster.MS_09);assert.equal(randomBot(released,1).loadout.unit,released.unit.id);assert.equal(copy.unit.wip,true);
+test('publication and AI exclude WIP without assuming a single released model',()=>{
+ const copy=structuredClone(source);copy.unit.wip=true;copy.roster.MS_09.unit.wip=true;copy.roster.RX_77_2.unit.wip=false;const released=releaseCatalog(copy);
+ for(const m of [released,...Object.values(released.roster)])assert.notEqual(m.unit.wip,true);
+ for(let i=0;i<20;i++){const id=randomBot(released,i).loadout.unit;assert.notEqual(unitData(released,id).unit.wip,true);}
  for(const m of [copy,...Object.values(copy.roster)])m.unit.wip=true;assert.throws(()=>releaseCatalog(copy),/all units are WIP/);
 });
-test('invalid equipment ordering and foreign fixed weapons cannot be saved',()=>{
- const copy=structuredClone(a),c=copy.units.RGM_79,rows=equipmentFor(copy,'RGM_79','beam_spray');c.kitEquipment={beam_spray:rows};rows[1].order=1;assert.throws(()=>compileArmaments(source,copy),/Duplicate equipment order/);rows[1].order=2;rows.push({key:copy.units.MS_09.fixedSlots[2],role:'secondary',order:2});assert.throws(()=>compileArmaments(source,copy),/Fixed weapon/);
+test('editor rejects duplicate orders and allows detachable fixed ranged armaments',()=>{
+ const rows=[{key:'EF_BeamSaber_A',role:'primary',order:1},{key:'EF_BeamSprayGun',role:'primary',order:1}];assert.throws(()=>validateEquipment(armory,'RGM_79',rows),/Duplicate equipment order/);
+ rows[1]={key:'Common_DoubleVulcan_MS',role:'primary',order:2};assert.doesNotThrow(()=>validateEquipment(armory,'RGM_79',rows));
+ rows.push({key:'Common_Push_A',role:'primary',order:3});assert.throws(()=>validateEquipment(armory,'RGM_79',rows),/secondary slot/);
 });

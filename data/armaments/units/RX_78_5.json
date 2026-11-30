@@ -1,0 +1,162 @@
+{
+  "unit": "RX_78_5",
+  "wip": true,
+  "allowedWeapons": [
+    "EF_BeamSaber_AF_Fast_A",
+    "EF_HypeBazooka@RX_78_5",
+    "EF_HyperBeamRifle@RX_78_5"
+  ],
+  "handheldSlots": {
+    "0": "EF_BeamSaber_AF_Fast_A",
+    "1": "EF_HypeBazooka@RX_78_5",
+    "3": "EF_HyperBeamRifle@RX_78_5"
+  },
+  "fixedSlots": {
+    "2": "Empty",
+    "4": "Common_ArmBR_Pink@RX_78_5",
+    "5": "Common_ArmBR_Pink_L@RX_78_5",
+    "6": "Common_DoubleVulcan_MS_Lv2"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_1",
+      "name": "光束步枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "光束步枪套件"
+        },
+        "en": {
+          "name": "Beam Rifle Kit"
+        },
+        "ja": {
+          "name": "ビーム・ライフル装備"
+        }
+      }
+    },
+    {
+      "id": "kit_0",
+      "name": "火箭筒套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "kit_1": 3,
+    "kit_0": 1
+  },
+  "kitMainSlots": {
+    "kit_1": [
+      0,
+      3,
+      4,
+      6
+    ],
+    "kit_0": [
+      0,
+      1,
+      4,
+      6
+    ]
+  },
+  "actions": [
+    "Common_Push_A@RX_78_5"
+  ],
+  "attributes": {
+    "name": "高达5号机",
+    "stats": {
+      "hp": 64000,
+      "en": 1350,
+      "cost": 875,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 75,
+        "air": 50,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 35,
+      "melee": 35,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 10,
+        "flat": 175
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 150
+      },
+      "melee": {
+        "percent": 7.5,
+        "flat": 175
+      },
+      "dp": {
+        "percent": 7.5,
+        "flat": 12.5
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 5,
+          "flat": 12.5
+        },
+        "beam": {
+          "percent": 2.5,
+          "flat": 12.5
+        },
+        "melee": {
+          "percent": 2.5,
+          "flat": 75
+        },
+        "dp": {
+          "percent": 5,
+          "flat": 12.5
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1,
+    "duel": {
+      "boostRecoverSpeed": 25,
+      "boostOverHeatRecoverSpeed": 35
+    }
+  },
+  "mobility": {
+    "moveSpeed": 0.8041666666666666,
+    "boostSpeed": 1.8583333333333332,
+    "moveRotateSpeed": 168.2394487827058,
+    "boostRotateSpeed": 168.2394487827058,
+    "moveAccelerationTime": 0.1,
+    "moveFrontSpeedModifier": 1,
+    "moveSideSpeedModifier": 0.9,
+    "moveBackSpeedModifier": 0.8,
+    "boostFrontSpeedModifier": 1,
+    "boostSideSpeedModifier": 0.85,
+    "boostBackSpeedModifier": 0.7,
+    "boostStartForceSpeed": 1.8666666666666665,
+    "boostStartForceFromRest": 0,
+    "boostStartForceAccelerationTime": 0.1,
+    "boostStartForceHoldTime": 0.25,
+    "boostStartForceDecelerationTime": 0.1,
+    "worldScale": 240,
+    "shield": {
+      "shieldMoveSpeedPerBuff": 0.95,
+      "shieldBoostSpeedPerBuff": 0.95
+    },
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_78_5/RX_78_5.ini"
+  }
+}

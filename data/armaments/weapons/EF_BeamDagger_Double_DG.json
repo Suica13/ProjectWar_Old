@@ -1,11 +1,11 @@
 {
   "id": "EF_BeamDagger_Double_DG",
-  "name": "光束匕首_双持_DG Lv1",
+  "name": "光束匕首_双持_DG",
   "sourceUnit": "RX_78XX",
   "mountType": "handheld",
   "weapon": {
     "id": "EF_BeamDagger_Double_DG",
-    "name": "光束匕首_双持_DG Lv1",
+    "name": "光束匕首_双持_DG",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -113,7 +113,7 @@
     },
     "localization": {
       "zh": {
-        "name": "光束匕首_双持_DG Lv1"
+        "name": "光束匕首_双持_DG"
       }
     },
     "requiredParts": [],
@@ -664,7 +664,7 @@
       }
     },
     "textures": {
-      "EF_BeamDagger.png": "weapons/EF_BeamDagger_Double_AALDF/EF_BeamDagger.png"
+      "EF_BeamDagger.png": "shared/equipment/176d640d5078b108a452aced54e68e6ea64de3e66148212b3fc0a8aeaa7f400a.png"
     }
   },
   "sharedMelee": true,

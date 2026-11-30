@@ -41,7 +41,7 @@ test("beam heat locks at full, cannot reset by switching, cools and charges EN o
   assert.equal(a.en, 750);
   advance(w, 0.25);
   w.input("a", { slot: 1 });
-  assert.equal(a.en, 725);
+  assert.equal(a.en, 750-data.weapons[1].energyCost);
   assert.ok(a.weaponHeat[1] > 0);
   a.weaponHeat[1] = 99;
   a.cooldown = 0;

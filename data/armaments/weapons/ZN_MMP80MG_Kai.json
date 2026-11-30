@@ -1,11 +1,11 @@
 {
   "id": "ZN_MMP80MG_Kai",
-  "name": "MMP-80机枪后期型_[A动画] Lv1",
+  "name": "MMP-80机枪后期型_[A动画]",
   "sourceUnit": "MS_06F2_Commander",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_MMP80MG_Kai",
-    "name": "MMP-80机枪后期型 Lv1",
+    "name": "MMP-80机枪后期型",
     "sourceName": "ZN_MMP80MG_Kai",
     "slot": "primary",
     "clip": "Common_Shoot_A",
@@ -190,7 +190,7 @@
     },
     "localization": {
       "zh": {
-        "name": "MMP-80机枪后期型 Lv1"
+        "name": "MMP-80机枪后期型"
       },
       "ja": {
         "name": "頭部バルカン (後期型)"

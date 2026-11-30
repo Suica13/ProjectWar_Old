@@ -1,11 +1,11 @@
 {
   "id": "EF_BeamSaber_BF",
-  "name": "光束军刀_BF Lv1",
+  "name": "光束军刀_BF",
   "sourceUnit": "RGM_79L",
   "mountType": "handheld",
   "weapon": {
     "id": "EF_BeamSaber_BF",
-    "name": "光束军刀_BF Lv1",
+    "name": "光束军刀_BF",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -149,7 +149,7 @@
     },
     "localization": {
       "zh": {
-        "name": "光束军刀_BF Lv1"
+        "name": "光束军刀_BF"
       }
     },
     "requiredParts": [
@@ -2167,7 +2167,7 @@
       }
     },
     "textures": {
-      "EF_BeamSaber.png": "weapons/shared-melee/EF_BeamSaber.png"
+      "EF_BeamSaber.png": "shared/equipment/0d860d2e854d968a73445abe34d99c8cb8747c71babfc47c86cfe4d279b02435.png"
     }
   },
   "nativeBalanceSource": {

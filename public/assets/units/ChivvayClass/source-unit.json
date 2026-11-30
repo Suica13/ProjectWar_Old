@@ -1,0 +1,1830 @@
+{
+  "schemaVersion": 2,
+  "id": "ChivvayClass",
+  "code": "ChivvayClass",
+  "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/ChivvayClass/ChivvayClass.ini",
+  "materials": {
+    "textures": {
+      "ChivvayClass.png": "textures/ChivvayClass.png",
+      "ChivvayClass_Body_1.png": "textures/ChivvayClass_Body_1.png",
+      "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+      "RooketBooster.png": "../../shared/equipment/dfc5c84a8a0893e680572dc04aa8e4a4ec7fd4129a8639a574ab3112e8919c68.png",
+      "ChivvayClass_Turret_BeamCannon_1.png": "textures/ChivvayClass_Turret_BeamCannon_1.png",
+      "ChivvayClass_Turret_MG_1.png": "textures/ChivvayClass_Turret_MG_1.png",
+      "ChivvayClass_Turret_AA_1.png": "textures/ChivvayClass_Turret_AA_1.png"
+    },
+    "icon": "ChivvayClass.png"
+  },
+  "skeleton": {
+    "Turret_ChivvayClass_Turret_BeamCannon_M1": {
+      "x": 0,
+      "y": 60,
+      "endDirOffset": 0
+    },
+    "Turret_ChivvayClass_Turret_BeamCannon_M2": {
+      "x": 0,
+      "y": -122,
+      "endDirOffset": 180
+    },
+    "Turret_ChivvayClass_Turret_AMS_L1": {
+      "x": -25,
+      "y": 85,
+      "endDirOffset": 0
+    },
+    "Turret_ChivvayClass_Turret_AMS_R1": {
+      "x": 25,
+      "y": 85,
+      "endDirOffset": 0
+    },
+    "Turret_ChivvayClass_Turret_AMS_L2": {
+      "x": 35,
+      "y": 75,
+      "endDirOffset": 0
+    },
+    "Turret_ChivvayClass_Turret_AMS_R2": {
+      "x": 35,
+      "y": 75,
+      "endDirOffset": 0
+    },
+    "Turret_ChivvayClass_Turret_MS_M1": {
+      "x": 0,
+      "y": 60,
+      "endDirOffset": 0
+    },
+    "Turret_ChivvayClass_Turret_MS_M2": {
+      "x": 0,
+      "y": 40,
+      "endDirOffset": 0
+    },
+    "Turret_ChivvayClass_Turret_MS_M3": {
+      "x": 0,
+      "y": 20,
+      "endDirOffset": 0
+    },
+    "Turret_ChivvayClass_Turret_MG_L1": {
+      "x": -29.5,
+      "y": -12,
+      "endDirOffset": -90
+    },
+    "Turret_ChivvayClass_Turret_MG_R1": {
+      "x": 29.5,
+      "y": -12,
+      "endDirOffset": 90
+    },
+    "Turret_ChivvayClass_Turret_MG_L2": {
+      "x": -29.5,
+      "y": -24,
+      "endDirOffset": -90
+    },
+    "Turret_ChivvayClass_Turret_MG_R2": {
+      "x": 29.5,
+      "y": -24,
+      "endDirOffset": 90
+    },
+    "Turret_ChivvayClass_Turret_MG_L3": {
+      "x": -29.5,
+      "y": -36,
+      "endDirOffset": -90
+    },
+    "Turret_ChivvayClass_Turret_MG_R3": {
+      "x": 29.5,
+      "y": -36,
+      "endDirOffset": 90
+    },
+    "Turret_ChivvayClass_Turret_AA_L1": {
+      "x": -48.5,
+      "y": -9.5,
+      "endDirOffset": -90
+    },
+    "Turret_ChivvayClass_Turret_AA_R1": {
+      "x": 48.5,
+      "y": -9.5,
+      "endDirOffset": 90
+    },
+    "Turret_ChivvayClass_Turret_AA_L2": {
+      "x": -48.5,
+      "y": -17,
+      "endDirOffset": -90
+    },
+    "Turret_ChivvayClass_Turret_AA_R2": {
+      "x": 48.5,
+      "y": -17,
+      "endDirOffset": 90
+    },
+    "Turret_ChivvayClass_Turret_AA_L3": {
+      "x": -48.5,
+      "y": -24.5,
+      "endDirOffset": -90
+    },
+    "Turret_ChivvayClass_Turret_AA_R3": {
+      "x": 48.5,
+      "y": -24.5,
+      "endDirOffset": 90
+    },
+    "Turret_ChivvayClass_Turret_AA_L4": {
+      "x": -48.5,
+      "y": -37.5,
+      "endDirOffset": -90
+    },
+    "Turret_ChivvayClass_Turret_AA_R4": {
+      "x": 48.5,
+      "y": -37.5,
+      "endDirOffset": 90
+    },
+    "Turret_ChivvayClass_Turret_AA_L5": {
+      "x": -48.5,
+      "y": -45,
+      "endDirOffset": -90
+    },
+    "Turret_ChivvayClass_Turret_AA_R5": {
+      "x": 48.5,
+      "y": -45,
+      "endDirOffset": 90
+    },
+    "Turret_ChivvayClass_Turret_AA_L6": {
+      "x": -48.5,
+      "y": -52.5,
+      "endDirOffset": -90
+    },
+    "Turret_ChivvayClass_Turret_AA_R6": {
+      "x": 48.5,
+      "y": -52.5,
+      "endDirOffset": 90
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "layers": [
+    {
+      "name": "Boost",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 1,
+      "scale": 1,
+      "offset": {
+        "x": -2.5,
+        "y": -9
+      },
+      "scaleX": 0.65,
+      "scaleY": 1,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Boost_L1",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 1,
+      "scale": 4,
+      "offset": {
+        "x": -35,
+        "y": -125
+      },
+      "scaleX": -0.65,
+      "scaleY": 1,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Boost_R1",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 1,
+      "scale": 4,
+      "offset": {
+        "x": 35,
+        "y": -125
+      },
+      "scaleX": 0.65,
+      "scaleY": 1,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "ChivvayClass_Turret_MG_L1",
+      "bone": "Turret_ChivvayClass_Turret_MG_L1",
+      "moduleId": "ChivvayClass_Turret_MG_L1",
+      "texture": "ChivvayClass_Turret_MG_1.png",
+      "order": 3.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ChivvayClass_Turret_MG_R1",
+      "bone": "Turret_ChivvayClass_Turret_MG_R1",
+      "moduleId": "ChivvayClass_Turret_MG_R1",
+      "texture": "ChivvayClass_Turret_MG_1.png",
+      "order": 3.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ChivvayClass_Turret_MG_L2",
+      "bone": "Turret_ChivvayClass_Turret_MG_L2",
+      "moduleId": "ChivvayClass_Turret_MG_L2",
+      "texture": "ChivvayClass_Turret_MG_1.png",
+      "order": 3.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ChivvayClass_Turret_MG_R2",
+      "bone": "Turret_ChivvayClass_Turret_MG_R2",
+      "moduleId": "ChivvayClass_Turret_MG_R2",
+      "texture": "ChivvayClass_Turret_MG_1.png",
+      "order": 3.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ChivvayClass_Turret_MG_L3",
+      "bone": "Turret_ChivvayClass_Turret_MG_L3",
+      "moduleId": "ChivvayClass_Turret_MG_L3",
+      "texture": "ChivvayClass_Turret_MG_1.png",
+      "order": 3.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ChivvayClass_Turret_MG_R3",
+      "bone": "Turret_ChivvayClass_Turret_MG_R3",
+      "moduleId": "ChivvayClass_Turret_MG_R3",
+      "texture": "ChivvayClass_Turret_MG_1.png",
+      "order": 3.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "Body",
+      "texture": "ChivvayClass_Body_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 1.25,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "ChivvayClass_Turret_BeamCannon_M1",
+      "bone": "Turret_ChivvayClass_Turret_BeamCannon_M1",
+      "moduleId": "ChivvayClass_Turret_BeamCannon_M1",
+      "texture": "ChivvayClass_Turret_BeamCannon_1.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ChivvayClass_Turret_BeamCannon_M2",
+      "bone": "Turret_ChivvayClass_Turret_BeamCannon_M2",
+      "moduleId": "ChivvayClass_Turret_BeamCannon_M2",
+      "texture": "ChivvayClass_Turret_BeamCannon_1.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ChivvayClass_Turret_AA_L1",
+      "bone": "Turret_ChivvayClass_Turret_AA_L1",
+      "moduleId": "ChivvayClass_Turret_AA_L1",
+      "texture": "ChivvayClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ChivvayClass_Turret_AA_R1",
+      "bone": "Turret_ChivvayClass_Turret_AA_R1",
+      "moduleId": "ChivvayClass_Turret_AA_R1",
+      "texture": "ChivvayClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ChivvayClass_Turret_AA_L2",
+      "bone": "Turret_ChivvayClass_Turret_AA_L2",
+      "moduleId": "ChivvayClass_Turret_AA_L2",
+      "texture": "ChivvayClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ChivvayClass_Turret_AA_R2",
+      "bone": "Turret_ChivvayClass_Turret_AA_R2",
+      "moduleId": "ChivvayClass_Turret_AA_R2",
+      "texture": "ChivvayClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ChivvayClass_Turret_AA_L3",
+      "bone": "Turret_ChivvayClass_Turret_AA_L3",
+      "moduleId": "ChivvayClass_Turret_AA_L3",
+      "texture": "ChivvayClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ChivvayClass_Turret_AA_R3",
+      "bone": "Turret_ChivvayClass_Turret_AA_R3",
+      "moduleId": "ChivvayClass_Turret_AA_R3",
+      "texture": "ChivvayClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ChivvayClass_Turret_AA_L4",
+      "bone": "Turret_ChivvayClass_Turret_AA_L4",
+      "moduleId": "ChivvayClass_Turret_AA_L4",
+      "texture": "ChivvayClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ChivvayClass_Turret_AA_R4",
+      "bone": "Turret_ChivvayClass_Turret_AA_R4",
+      "moduleId": "ChivvayClass_Turret_AA_R4",
+      "texture": "ChivvayClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ChivvayClass_Turret_AA_L5",
+      "bone": "Turret_ChivvayClass_Turret_AA_L5",
+      "moduleId": "ChivvayClass_Turret_AA_L5",
+      "texture": "ChivvayClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ChivvayClass_Turret_AA_R5",
+      "bone": "Turret_ChivvayClass_Turret_AA_R5",
+      "moduleId": "ChivvayClass_Turret_AA_R5",
+      "texture": "ChivvayClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ChivvayClass_Turret_AA_L6",
+      "bone": "Turret_ChivvayClass_Turret_AA_L6",
+      "moduleId": "ChivvayClass_Turret_AA_L6",
+      "texture": "ChivvayClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ChivvayClass_Turret_AA_R6",
+      "bone": "Turret_ChivvayClass_Turret_AA_R6",
+      "moduleId": "ChivvayClass_Turret_AA_R6",
+      "texture": "ChivvayClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  ],
+  "animations": {
+    "ImportedIdle": "../../animations/ImportedIdle.json"
+  },
+  "stats": {
+    "hp": 63000,
+    "en": 12000,
+    "move": 6,
+    "mobility": 50,
+    "cost": 1000,
+    "counterLimit": 1,
+    "accuracy": 68.25,
+    "partStructuralStrength": 100,
+    "partsBreakable": false,
+    "movementType": "ground",
+    "adaptability": {
+      "ground": 0,
+      "space": 100,
+      "water": 10,
+      "air": 10,
+      "atmosphere": 0,
+      "mountain": 10,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "ship": true,
+    "footprint": {
+      "width": 1,
+      "height": 2
+    },
+    "modules": [
+      {
+        "id": "ChivvayClass_Turret_BeamCannon_M1",
+        "name": "ChivvayClass_Turret_BeamCannon_M1",
+        "hp": 13500,
+        "bone": "Turret_ChivvayClass_Turret_BeamCannon_M1",
+        "x": 0,
+        "y": 60,
+        "idleDir": 0,
+        "arc": 95,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_BeamCannon.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_ChivvayClass_Turret_BeamCannon"
+          ]
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_BeamCannon_M2",
+        "name": "ChivvayClass_Turret_BeamCannon_M2",
+        "hp": 13500,
+        "bone": "Turret_ChivvayClass_Turret_BeamCannon_M2",
+        "x": 0,
+        "y": -122,
+        "idleDir": 180,
+        "arc": 95,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_BeamCannon.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_ChivvayClass_Turret_BeamCannon"
+          ]
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_AMS_L1",
+        "name": "ChivvayClass_Turret_AMS_L1",
+        "hp": 7500,
+        "bone": "Turret_ChivvayClass_Turret_AMS_L1",
+        "x": -25,
+        "y": 85,
+        "idleDir": 0,
+        "arc": 180,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_AMS.ini",
+          "separateSprite": false,
+          "belowHull": false,
+          "decals": []
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_AMS_R1",
+        "name": "ChivvayClass_Turret_AMS_R1",
+        "hp": 7500,
+        "bone": "Turret_ChivvayClass_Turret_AMS_R1",
+        "x": 25,
+        "y": 85,
+        "idleDir": 0,
+        "arc": 180,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_AMS.ini",
+          "separateSprite": false,
+          "belowHull": false,
+          "decals": []
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_AMS_L2",
+        "name": "ChivvayClass_Turret_AMS_L2",
+        "hp": 7500,
+        "bone": "Turret_ChivvayClass_Turret_AMS_L2",
+        "x": 35,
+        "y": 75,
+        "idleDir": 0,
+        "arc": 180,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_AMS.ini",
+          "separateSprite": false,
+          "belowHull": false,
+          "decals": []
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_AMS_R2",
+        "name": "ChivvayClass_Turret_AMS_R2",
+        "hp": 7500,
+        "bone": "Turret_ChivvayClass_Turret_AMS_R2",
+        "x": 35,
+        "y": 75,
+        "idleDir": 0,
+        "arc": 180,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_AMS.ini",
+          "separateSprite": false,
+          "belowHull": false,
+          "decals": []
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_MS_M1",
+        "name": "ChivvayClass_Turret_MS_M1",
+        "hp": 7500,
+        "bone": "Turret_ChivvayClass_Turret_MS_M1",
+        "x": 0,
+        "y": 60,
+        "idleDir": 0,
+        "arc": 180,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_MS.ini",
+          "separateSprite": false,
+          "belowHull": false,
+          "decals": []
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_MS_M2",
+        "name": "ChivvayClass_Turret_MS_M2",
+        "hp": 7500,
+        "bone": "Turret_ChivvayClass_Turret_MS_M2",
+        "x": 0,
+        "y": 40,
+        "idleDir": 0,
+        "arc": 180,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_MS.ini",
+          "separateSprite": false,
+          "belowHull": false,
+          "decals": []
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_MS_M3",
+        "name": "ChivvayClass_Turret_MS_M3",
+        "hp": 7500,
+        "bone": "Turret_ChivvayClass_Turret_MS_M3",
+        "x": 0,
+        "y": 20,
+        "idleDir": 0,
+        "arc": 180,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_MS.ini",
+          "separateSprite": false,
+          "belowHull": false,
+          "decals": []
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_MG_L1",
+        "name": "ChivvayClass_Turret_MG_L1",
+        "hp": 3500,
+        "bone": "Turret_ChivvayClass_Turret_MG_L1",
+        "x": -29.5,
+        "y": -12,
+        "idleDir": -90,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_MG.ini",
+          "separateSprite": true,
+          "belowHull": true,
+          "decals": [
+            "decal_ChivvayClass_Turret_MG"
+          ]
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_MG_R1",
+        "name": "ChivvayClass_Turret_MG_R1",
+        "hp": 3500,
+        "bone": "Turret_ChivvayClass_Turret_MG_R1",
+        "x": 29.5,
+        "y": -12,
+        "idleDir": 90,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_MG.ini",
+          "separateSprite": true,
+          "belowHull": true,
+          "decals": [
+            "decal_ChivvayClass_Turret_MG"
+          ]
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_MG_L2",
+        "name": "ChivvayClass_Turret_MG_L2",
+        "hp": 3500,
+        "bone": "Turret_ChivvayClass_Turret_MG_L2",
+        "x": -29.5,
+        "y": -24,
+        "idleDir": -90,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_MG.ini",
+          "separateSprite": true,
+          "belowHull": true,
+          "decals": [
+            "decal_ChivvayClass_Turret_MG"
+          ]
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_MG_R2",
+        "name": "ChivvayClass_Turret_MG_R2",
+        "hp": 3500,
+        "bone": "Turret_ChivvayClass_Turret_MG_R2",
+        "x": 29.5,
+        "y": -24,
+        "idleDir": 90,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_MG.ini",
+          "separateSprite": true,
+          "belowHull": true,
+          "decals": [
+            "decal_ChivvayClass_Turret_MG"
+          ]
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_MG_L3",
+        "name": "ChivvayClass_Turret_MG_L3",
+        "hp": 3500,
+        "bone": "Turret_ChivvayClass_Turret_MG_L3",
+        "x": -29.5,
+        "y": -36,
+        "idleDir": -90,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_MG.ini",
+          "separateSprite": true,
+          "belowHull": true,
+          "decals": [
+            "decal_ChivvayClass_Turret_MG"
+          ]
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_MG_R3",
+        "name": "ChivvayClass_Turret_MG_R3",
+        "hp": 3500,
+        "bone": "Turret_ChivvayClass_Turret_MG_R3",
+        "x": 29.5,
+        "y": -36,
+        "idleDir": 90,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_MG.ini",
+          "separateSprite": true,
+          "belowHull": true,
+          "decals": [
+            "decal_ChivvayClass_Turret_MG"
+          ]
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_AA_L1",
+        "name": "ChivvayClass_Turret_AA_L1",
+        "hp": 3500,
+        "bone": "Turret_ChivvayClass_Turret_AA_L1",
+        "x": -48.5,
+        "y": -9.5,
+        "idleDir": -90,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_AA.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_ChivvayClass_Turret_AA"
+          ]
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_AA_R1",
+        "name": "ChivvayClass_Turret_AA_R1",
+        "hp": 3500,
+        "bone": "Turret_ChivvayClass_Turret_AA_R1",
+        "x": 48.5,
+        "y": -9.5,
+        "idleDir": 90,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_AA.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_ChivvayClass_Turret_AA"
+          ]
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_AA_L2",
+        "name": "ChivvayClass_Turret_AA_L2",
+        "hp": 3500,
+        "bone": "Turret_ChivvayClass_Turret_AA_L2",
+        "x": -48.5,
+        "y": -17,
+        "idleDir": -90,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_AA.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_ChivvayClass_Turret_AA"
+          ]
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_AA_R2",
+        "name": "ChivvayClass_Turret_AA_R2",
+        "hp": 3500,
+        "bone": "Turret_ChivvayClass_Turret_AA_R2",
+        "x": 48.5,
+        "y": -17,
+        "idleDir": 90,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_AA.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_ChivvayClass_Turret_AA"
+          ]
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_AA_L3",
+        "name": "ChivvayClass_Turret_AA_L3",
+        "hp": 3500,
+        "bone": "Turret_ChivvayClass_Turret_AA_L3",
+        "x": -48.5,
+        "y": -24.5,
+        "idleDir": -90,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_AA.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_ChivvayClass_Turret_AA"
+          ]
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_AA_R3",
+        "name": "ChivvayClass_Turret_AA_R3",
+        "hp": 3500,
+        "bone": "Turret_ChivvayClass_Turret_AA_R3",
+        "x": 48.5,
+        "y": -24.5,
+        "idleDir": 90,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_AA.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_ChivvayClass_Turret_AA"
+          ]
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_AA_L4",
+        "name": "ChivvayClass_Turret_AA_L4",
+        "hp": 3500,
+        "bone": "Turret_ChivvayClass_Turret_AA_L4",
+        "x": -48.5,
+        "y": -37.5,
+        "idleDir": -90,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_AA.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_ChivvayClass_Turret_AA"
+          ]
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_AA_R4",
+        "name": "ChivvayClass_Turret_AA_R4",
+        "hp": 3500,
+        "bone": "Turret_ChivvayClass_Turret_AA_R4",
+        "x": 48.5,
+        "y": -37.5,
+        "idleDir": 90,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_AA.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_ChivvayClass_Turret_AA"
+          ]
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_AA_L5",
+        "name": "ChivvayClass_Turret_AA_L5",
+        "hp": 3500,
+        "bone": "Turret_ChivvayClass_Turret_AA_L5",
+        "x": -48.5,
+        "y": -45,
+        "idleDir": -90,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_AA.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_ChivvayClass_Turret_AA"
+          ]
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_AA_R5",
+        "name": "ChivvayClass_Turret_AA_R5",
+        "hp": 3500,
+        "bone": "Turret_ChivvayClass_Turret_AA_R5",
+        "x": 48.5,
+        "y": -45,
+        "idleDir": 90,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_AA.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_ChivvayClass_Turret_AA"
+          ]
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_AA_L6",
+        "name": "ChivvayClass_Turret_AA_L6",
+        "hp": 3500,
+        "bone": "Turret_ChivvayClass_Turret_AA_L6",
+        "x": -48.5,
+        "y": -52.5,
+        "idleDir": -90,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_AA.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_ChivvayClass_Turret_AA"
+          ]
+        }
+      },
+      {
+        "id": "ChivvayClass_Turret_AA_R6",
+        "name": "ChivvayClass_Turret_AA_R6",
+        "hp": 3500,
+        "bone": "Turret_ChivvayClass_Turret_AA_R6",
+        "x": 48.5,
+        "y": -52.5,
+        "idleDir": 90,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_AA.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_ChivvayClass_Turret_AA"
+          ]
+        }
+      }
+    ],
+    "commandAuras": [
+      {
+        "type": "cmdDef",
+        "name": "防御指挥",
+        "source": "Template/Unit/Skill/CmdDef.gw"
+      },
+      {
+        "type": "cmdCom",
+        "name": "通信指挥",
+        "source": "Template/Unit/Skill/CmdCom.gw"
+      }
+    ],
+    "supplyAura": {
+      "range": 2,
+      "hpPercent": 5,
+      "enPercent": 10
+    },
+    "actionPoints": 10,
+    "sensors": {
+      "sight": 8,
+      "radar": 15.277777777777779,
+      "antiDetection": -8.680555555555555,
+      "revealOnDetection": true,
+      "antiDetect": false,
+      "stealth": false,
+      "stealthAqua": false,
+      "antiDetectAqua": false
+    },
+    "speed": 55,
+    "accuracyMultiplier": 0.65
+  },
+  "attackBonuses": {
+    "melee": 0,
+    "shooting": 15,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 25,
+      "flat": 0
+    },
+    "shell": {
+      "percent": 30,
+      "flat": 150
+    },
+    "melee": {
+      "percent": 20,
+      "flat": 0
+    },
+    "dp": {
+      "percent": 100,
+      "flat": 0
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 0,
+    "blockChance": 0,
+    "coverage": 0,
+    "defenses": {
+      "beam": {
+        "percent": 1,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 1,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 1,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 1,
+        "flat": 0
+      }
+    }
+  },
+  "sourceStats": {
+    "enBeforeReduction": 12000,
+    "enCapacityMultiplier": 1,
+    "hp": 90000,
+    "walkSpeed": 0.55,
+    "boostSpeed": 0.8,
+    "turnSpeed": 0.35,
+    "reaction": 50,
+    "shooting": 115,
+    "melee": 100,
+    "nativeTags": [
+      "ChivvayClass",
+      "Unit",
+      "Ship",
+      "CmdUnit",
+      "ZEON",
+      "0079",
+      "UC",
+      "LargeUnit",
+      "MpUpUnit_X8"
+    ],
+    "nativeSkills": [
+      "AutoRepair",
+      "LaunchAllUnits",
+      "CmdCom",
+      "CmdDef",
+      "SupplyPoint",
+      "SupplyPoint_UseEN",
+      "CustomUnit_NewUnit"
+    ],
+    "balanceStatus": "native-level",
+    "accuracy": 105,
+    "unitLevel": 4000,
+    "tacticalMoveBeforeBonus": 3,
+    "adaptability": {
+      "ground": 10,
+      "space": 100,
+      "water": 10,
+      "air": 10,
+      "mountain": 10,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 20,
+      "radar": 550,
+      "antiDetection": -250
+    },
+    "technologyEra": "0079T1",
+    "actionTurnSpeed": 0.35,
+    "mobilityMoveTarget": 6,
+    "shipHullBeforeReduction": 90000,
+    "shipBalanceMultiplier": 0.7,
+    "shipFactionHullMultiplier": 1,
+    "shipFactionAccuracyMultiplier": 1,
+    "shipFactionEvasionMultiplier": 1,
+    "shipFootprintBeforeCompaction": {
+      "width": 1,
+      "height": 3
+    }
+  },
+  "presentation": {
+    "shield": false,
+    "mapScale": 1,
+    "battleScale": 0.9,
+    "idle": "ImportedIdle",
+    "move": "ImportedIdle",
+    "stagger": "ImportedIdle",
+    "dodge": "ImportedIdle",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "ImportedIdle",
+    "movement": "boost",
+    "deathType": "large",
+    "moveSoundKey": "moveSound"
+  },
+  "name": "契贝级",
+  "faction": "ZEON",
+  "tags": [
+    "ZEON",
+    "0079T1"
+  ],
+  "localization": {
+    "zh": {
+      "name": "契贝级",
+      "description": "吉翁公国军舰队高速重巡洋舰"
+    },
+    "en": {
+      "name": "Chivvay Class",
+      "description": "Principality of Zeon's Main Fleet Battleship"
+    },
+    "ja": {}
+  },
+  "weapons": {
+    "ChivvayClass_Turret_BeamCannon": {
+      "ref": "ChivvayClass_Turret_BeamCannon__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_BeamCannon.ini",
+          "barrels": [
+            {
+              "id": "ChivvayClass_Turret_BeamCannon",
+              "x": 3,
+              "y": 12
+            },
+            {
+              "id": "ChivvayClass_Turret_BeamCannon",
+              "x": 3,
+              "y": 12
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_ChivvayClass_Turret_BeamCannon_M1",
+              "offset": {
+                "x": 3,
+                "y": 12
+              },
+              "alternatingOffsetX": -6
+            },
+            {
+              "bone": "Turret_ChivvayClass_Turret_BeamCannon_M2",
+              "offset": {
+                "x": 3,
+                "y": 12
+              },
+              "alternatingOffsetX": -6
+            }
+          ]
+        }
+      }
+    },
+    "ChivvayClass_Turret_AMS": {
+      "ref": "ChivvayClass_Turret_AMS__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_AMS.ini",
+          "barrels": [
+            {
+              "id": "ChivvayClass_Turret_AMS",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "ChivvayClass_Turret_AMS",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "ChivvayClass_Turret_AMS",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "ChivvayClass_Turret_AMS",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_ChivvayClass_Turret_AMS_L1",
+              "offset": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            {
+              "bone": "Turret_ChivvayClass_Turret_AMS_R1",
+              "offset": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            {
+              "bone": "Turret_ChivvayClass_Turret_AMS_L2",
+              "offset": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            {
+              "bone": "Turret_ChivvayClass_Turret_AMS_R2",
+              "offset": {
+                "x": 0,
+                "y": 0
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ChivvayClass_Turret_MS": {
+      "ref": "ChivvayClass_Turret_MS__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_MS.ini",
+          "barrels": [
+            {
+              "id": "ChivvayClass_Turret_MS",
+              "x": 30,
+              "y": 0
+            },
+            {
+              "id": "ChivvayClass_Turret_MS",
+              "x": 30,
+              "y": 0
+            },
+            {
+              "id": "ChivvayClass_Turret_MS",
+              "x": 30,
+              "y": 0
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_ChivvayClass_Turret_MS_M1",
+              "offset": {
+                "x": 30,
+                "y": 0
+              },
+              "alternatingOffsetX": -60
+            },
+            {
+              "bone": "Turret_ChivvayClass_Turret_MS_M2",
+              "offset": {
+                "x": 30,
+                "y": 0
+              },
+              "alternatingOffsetX": -60
+            },
+            {
+              "bone": "Turret_ChivvayClass_Turret_MS_M3",
+              "offset": {
+                "x": 30,
+                "y": 0
+              },
+              "alternatingOffsetX": -60
+            }
+          ]
+        }
+      }
+    },
+    "ChivvayClass_Turret_MG": {
+      "ref": "ChivvayClass_Turret_MG__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_MG.ini",
+          "barrels": [
+            {
+              "id": "ChivvayClass_Turret_MG",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "ChivvayClass_Turret_MG",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "ChivvayClass_Turret_MG",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "ChivvayClass_Turret_MG",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "ChivvayClass_Turret_MG",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "ChivvayClass_Turret_MG",
+              "x": 2,
+              "y": 6
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_ChivvayClass_Turret_MG_L1",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_ChivvayClass_Turret_MG_R1",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_ChivvayClass_Turret_MG_L2",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_ChivvayClass_Turret_MG_R2",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_ChivvayClass_Turret_MG_L3",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_ChivvayClass_Turret_MG_R3",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            }
+          ]
+        }
+      }
+    },
+    "ChivvayClass_Turret_AA": {
+      "ref": "ChivvayClass_Turret_AA__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/ChivvayClass/ChivvayClass_Turret_AA.ini",
+          "barrels": [
+            {
+              "id": "ChivvayClass_Turret_AA",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "ChivvayClass_Turret_AA",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "ChivvayClass_Turret_AA",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "ChivvayClass_Turret_AA",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "ChivvayClass_Turret_AA",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "ChivvayClass_Turret_AA",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "ChivvayClass_Turret_AA",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "ChivvayClass_Turret_AA",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "ChivvayClass_Turret_AA",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "ChivvayClass_Turret_AA",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "ChivvayClass_Turret_AA",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "ChivvayClass_Turret_AA",
+              "x": 2,
+              "y": 6
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_ChivvayClass_Turret_AA_L1",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_ChivvayClass_Turret_AA_R1",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_ChivvayClass_Turret_AA_L2",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_ChivvayClass_Turret_AA_R2",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_ChivvayClass_Turret_AA_L3",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_ChivvayClass_Turret_AA_R3",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_ChivvayClass_Turret_AA_L4",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_ChivvayClass_Turret_AA_R4",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_ChivvayClass_Turret_AA_L5",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_ChivvayClass_Turret_AA_R5",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_ChivvayClass_Turret_AA_L6",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_ChivvayClass_Turret_AA_R6",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            }
+          ]
+        }
+      }
+    }
+  },
+  "mechanics": [
+    {
+      "id": "movement",
+      "name": "地面移动",
+      "status": "implemented"
+    },
+    {
+      "id": "LaunchAllUnits",
+      "source": "Template/Unit/Skill/LaunchAllUnits.gw",
+      "status": "adapted",
+      "name": "格纳库：搭载、逐台出击、舰毁紧急退出；搭载中每回合恢复25%耐久、50% EN并修复两个随机受损部位"
+    },
+    {
+      "id": "CmdCom",
+      "source": "Template/Unit/Skill/CmdCom.gw",
+      "status": "adapted",
+      "name": "通信指挥：范围与效果随驾驶员领导力变化"
+    },
+    {
+      "id": "CmdDef",
+      "source": "Template/Unit/Skill/CmdDef.gw",
+      "status": "adapted",
+      "name": "防御指挥：范围与效果随驾驶员领导力变化"
+    },
+    {
+      "id": "CustomUnit_NewUnit",
+      "source": "Template/Unit/Skill/CustomUnit_NewUnit.gw",
+      "status": "adapted",
+      "name": "特殊变换：配属对应ACE时自动转换为专用机，普通改装费用保留为许可报价来源"
+    },
+    {
+      "id": "special_Common_ReEntry_NeedBooster",
+      "name": "大气层突入",
+      "source": "Units/BattleUnits/Weapon/Sp/Common_ReEntry_NeedBooster.gw",
+      "status": "review"
+    },
+    {
+      "id": "Common_MinovskyParticle_M",
+      "name": "米诺夫斯基粒子散布：格子区域内防守回避、反侦测与制导干扰",
+      "status": "adapted",
+      "source": "Units/BattleUnits/Weapon/Sp/Common_MinovskyParticle_M.gw"
+    }
+  ],
+  "weaponKits": [
+    {
+      "id": "standard",
+      "name": "标准套件",
+      "cost": 0,
+      "weapons": [
+        "ChivvayClass_Turret_BeamCannon",
+        "ChivvayClass_Turret_AMS",
+        "ChivvayClass_Turret_MS",
+        "ChivvayClass_Turret_MG",
+        "ChivvayClass_Turret_AA"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "Common_MinovskyParticle_M",
+      "type": "minovsky",
+      "name": "米诺夫斯基粒子散布[M]",
+      "radius": 9,
+      "enCost": 450,
+      "actionCost": 2,
+      "durationRounds": 4,
+      "cooldownTurns": 3,
+      "maxUses": 99,
+      "consumeAction": false,
+      "effect": "Light_75_NotAttached",
+      "sound": {
+        "file": "../../sounds/Detect_3.ogg",
+        "volume": 0.5
+      },
+      "localization": {
+        "zh": {
+          "name": "米诺夫斯基粒子散布[M]"
+        },
+        "en": {
+          "name": "Minovsky Particle Dispersal [M]"
+        },
+        "ja": {
+          "name": "ミノフスキー粒子散布[M]"
+        }
+      }
+    },
+    {
+      "id": "Common_FullBoost",
+      "type": "fullboost",
+      "name": "全力推进",
+      "actionCost": 0,
+      "enCost": 250,
+      "consumeAction": false,
+      "range": 0,
+      "effect": "Flash_1_N",
+      "sound": {
+        "file": "../../sounds/Action_8.ogg",
+        "volume": 0.5
+      },
+      "duration": 2,
+      "cooldownTurns": 1,
+      "moveBonus": 2,
+      "mobilityMultiplier": 1.1,
+      "description": "消耗250 EN，在2个己方回合内移动力+2、反应系数×1.10；效果结束后冷却1个己方回合。搭载中仍会持续与计时。"
+    }
+  ],
+  "description": "吉翁公国军舰队高速重巡洋舰",
+  "costBalance": {
+    "nativeLevel": 4000,
+    "levelMultiplier": 0.25,
+    "published": 1000
+  },
+  "nativeLayoutRevision": 1,
+  "deferredWeapons": [],
+  "nativeCombatRevision": 1,
+  "unitTags": [
+    "Ship",
+    "Support",
+    "Transport"
+  ],
+  "transport": {
+    "slotCost": 1,
+    "loadTags": []
+  },
+  "hangars": [
+    {
+      "id": "Hangar_1",
+      "name": "格纳库 1",
+      "capacity": 8,
+      "allowedTags": [
+        "CanLoadInto",
+        "CanLoadIntoSpace",
+        "CanLoadIntoAir"
+      ],
+      "launchRange": 1,
+      "emergencyRange": 3,
+      "source": "Units/CommonUnit/Hangar/Hangar_X8.ini",
+      "sourceUnit": "Hangar_X8"
+    }
+  ],
+  "refits": [
+    {
+      "id": "action_CustomUnit_NewUnit_ChivvayClassKai",
+      "unitId": "ChivvayClassKai",
+      "money": 750,
+      "supplies": 1500,
+      "unlockUnits": [
+        "ChivvayClassKai"
+      ],
+      "blocked": false,
+      "source": {
+        "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/ChivvayClass/ChivvayClass.ini",
+        "action": "action_CustomUnit_NewUnit_ChivvayClassKai",
+        "seconds": 30
+      }
+    }
+  ],
+  "pilotForms": [],
+  "production": {
+    "enabled": true,
+    "refitFrom": []
+  }
+}

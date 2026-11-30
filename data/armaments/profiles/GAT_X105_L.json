@@ -571,13 +571,13 @@
     "PS__GAT_X105_FootR_1.png": "textures/PS__GAT_X105_FootR_1.png",
     "PS__GAT_X105_LegR_1.png": "textures/PS__GAT_X105_LegR_1.png",
     "OMNI_GAT_X105_Launcher.png": "textures/OMNI_GAT_X105_Launcher.png",
-    "OMNI_GAT_X105_Dagger.png": "textures/OMNI_GAT_X105_Dagger.png",
+    "OMNI_GAT_X105_Dagger.png": "../../shared/equipment/a9c09fc3841dda384341704601f59239152b048e53a734e5f75854ddee8b0542.png",
     "GAT_X105_BackPack_Launcher.png": "textures/GAT_X105_BackPack_Launcher.png",
     "GAT_X105_BackPack_Launcher_Cannon.png": "textures/GAT_X105_BackPack_Launcher_Cannon.png",
     "GAT_X105_ShoulderR_Launcher_1.png": "textures/GAT_X105_ShoulderR_Launcher_1.png",
     "GAT_X105_L.png": "textures/GAT_X105_L.png",
-    "Boost_1.png": "textures/Boost_1.png",
-    "BoostReversing_1.png": "textures/BoostReversing_1.png"
+    "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+    "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
   },
   "animations": {
     "EnterPilot": {
@@ -11194,6 +11194,7 @@
     }
   },
   "originalSlots": {
+    "0": "OMNI_GAT_X105_Dagger_Double_DBDF",
     "1": "OMNI_GAT_X105_Launcher"
   },
   "originalKitMelee": {},

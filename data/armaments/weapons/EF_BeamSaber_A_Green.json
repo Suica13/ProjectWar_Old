@@ -1,10 +1,10 @@
 {
   "id": "EF_BeamSaber_A_Green",
-  "name": "光束军刀_A_Green Lv1",
+  "name": "光束军刀_A_Green",
   "sourceUnit": "RGM_79",
   "weapon": {
     "id": "EF_BeamSaber_A_Green",
-    "name": "光束军刀_A_Green Lv1",
+    "name": "光束军刀_A_Green",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -130,7 +130,7 @@
     },
     "localization": {
       "zh": {
-        "name": "光束军刀_A_Green Lv1"
+        "name": "光束军刀_A_Green"
       }
     },
     "requiredParts": [
@@ -1099,7 +1099,7 @@
       }
     },
     "textures": {
-      "EF_BeamSaber_Green.png": "weapons/shared-melee/EF_BeamSaber_Green.png"
+      "EF_BeamSaber_Green.png": "shared/equipment/8bfb8d1e823c4f0720f62759dd2012ad80f6778cc51f6997a7441df2865a11da.png"
     }
   },
   "mountType": "handheld",

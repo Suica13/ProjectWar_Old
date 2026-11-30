@@ -1,10 +1,10 @@
 {
   "id": "ZN_HeatSaber_BF",
-  "name": "热能军刀_BF Lv1",
+  "name": "热能军刀_BF",
   "sourceUnit": "MS_09",
   "weapon": {
     "id": "ZN_HeatSaber_BF",
-    "name": "热能军刀_BF Lv1",
+    "name": "热能军刀_BF",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -127,7 +127,7 @@
     "levelSource": "Units/BattleUnits/Weapon/Cqb/ZN_HeatSaber_A.gw",
     "localization": {
       "zh": {
-        "name": "热能军刀_BF Lv1"
+        "name": "热能军刀_BF"
       }
     },
     "source": {
@@ -2154,7 +2154,7 @@
       }
     },
     "textures": {
-      "ZN_HeatSaber.png": "weapons/ZN_HeatSaber_A/ZN_HeatSaber.png"
+      "ZN_HeatSaber.png": "shared/equipment/45e162e226912484b2c89d24c32d70b43ad7bb5cdb1587f890b1aca88b4709b3.png"
     }
   },
   "mountType": "handheld",

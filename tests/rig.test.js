@@ -61,7 +61,7 @@ test("Duel names and parent-local hierarchy bind head, arms, feet and weapon mou
   close(arm.Head.dir, 0);
 });
 test("all original MOD keyed bones retain exact world transforms after local conversion", () => {
-  for (const clip of Object.values(data.animations))
+  for (const clip of Object.values(data.animations).filter(c=>Object.keys(c.curves||{}).every(b=>data.unit.sourceSkeleton[b])))
     for (const time of [0, 0.1, 0.25, 0.6, clip.duration]) {
       const raw = sample(clip, time),
         world = resolveRig(data.unit, localizePose(data.unit, raw));

@@ -1,3 +1,4 @@
+import {phaseActive} from './phase-shift.js';
 import {exhaustMounts,permanentExhaust} from './propulsion-mounts.js';
 import {vehiclePose} from './vehicle-controller.js';
 import {meleeTexture} from './melee-texture.js';
@@ -560,7 +561,7 @@ function visibilityVariables(a,data,time){
       data?.weapons[displayedWeaponSlot(a,data,time)]?.id,
     weaponDisplayIndex:weaponDisplayIndex(a,data,time),
     shieldVisible: a.shield > 0,
-    visorClosed: false,
+    visorClosed: false,phaseShiftActive:phaseActive(data.unit,a),opticalCamouflage:!!a.opticalCloaked,
     thrustActive: !!data.unit.vehicleController&&data.unit.vehicleController.type!=='tank'&&a.hp>0&&a.moving&&a.boosting,
     moving: !!a.moving && a.hp > 0,
     onLand,
@@ -587,16 +588,15 @@ export function visible(layer, a, data, time, vars) {
   );
 }
 export async function loadImages(data) {
-  const units = {};
+  const units = {},decoded=new Map();
   for (const model of [data, ...Object.values(data.roster || {})]) {
     const images = (units[model.unit.id] = {});
     await Promise.all(
       Object.entries({...model.unit.materials.textures,...Object.assign({},...(model.unit.abilities||[]).map(a=>a.form?.textures||{}))}).map(
         async ([name, file]) => {
-          const image = new Image();
-          image.src = assetUrl(file.startsWith("@/") ? file.slice(2) : `units/${model.unit.id}/${file}`);
-          await image.decode();
-          images[name] = image;
+          const url=assetUrl(file.startsWith("@/") ? file.slice(2) : `units/${model.unit.id}/${file}`);
+          if(!decoded.has(url))decoded.set(url,(async()=>{const image=new Image();image.src=url;await image.decode();return image;})());
+          images[name]=await decoded.get(url);
         },
       ),
     );
@@ -610,6 +610,7 @@ const sortedLayers = new WeakMap();
 export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = false, presentation = null) {
   scale*=presentation?.heightScale??elevationScale(a);
   const shadowPass=presentation?.shadowPass??a.shadowPass;
+  if(a.opticalCloaked&&shadowPass)return;
   data = unitData(data, a);
   images = images.units?.[data.unit.id] || images;
   const pose = a.staticPose ? {} : presentation?.pose ?? a.renderPoseOverride ?? actorLocalPose(data, a, time);
@@ -648,8 +649,8 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
       : layer.frame || 0;
     const glow=glowing&&meleeLayer(layer,held);
     if(ctx.drawLayer&&!glow){
-      const hover=a.unitId==="MS_09"&&(layer.visibleWhen?.moving||layer.visibleWhen?.sustainedThrust)?.9:1;
-      ctx.drawLayer(img,frame*fw,fw,fh,t,layer.alpha??1,layer.hueRotate||0,hover);continue;
+      const hover=(a.unitId==="MS_09"&&(layer.visibleWhen?.moving||layer.visibleWhen?.sustainedThrust)?.9:1);
+      ctx.drawLayer(img,frame*fw,fw,fh,t,(layer.alpha??1)*(a.opticalCloaked?.18:1),layer.hueRotate||0,hover);continue;
     }
     ctx.save();
     ctx.translate(t.x, t.y);
@@ -660,7 +661,7 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
         ? 0.9
         : 1;
     ctx.scale(t.scaleX * hoverScale, t.scaleY * hoverScale);
-    ctx.globalAlpha = (layer.alpha ?? 1);
+    ctx.globalAlpha = (layer.alpha ?? 1)*(a.opticalCloaked?.18:1);
     if(layer.hueRotate)ctx.filter = `hue-rotate(${layer.hueRotate}deg)`;
     if(glow)drawBladeGlow(ctx,img,{...layer,frame},time);
     ctx.drawImage(img, frame * fw, 0, fw, fh, -fw / 2, -fh / 2, fw, fh);
@@ -678,6 +679,7 @@ function drawThrusters(ctx, data, pose, a, time, crowded) {
   ctx.translate(mount.x, mount.y);
   ctx.rotate(mount.rotation - Math.PI / 2);
   if (!crowded) ctx.globalCompositeOperation = "lighter";
+  ctx.globalAlpha *= (a.opticalCloaked?.18:1);
   ctx.globalAlpha *= (a.inSpace||data.battleMap?.environment==="space")?.4:.62;
 
   const pulse = 1 + 0.05 * Math.sin(time * 39) + 0.03 * Math.sin(time * 67);

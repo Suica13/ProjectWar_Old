@@ -1,0 +1,448 @@
+{
+  "unit": {
+    "schemaVersion": 2,
+    "id": "Wappa",
+    "code": "Wappa",
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/Wappa/Wappa.ini",
+    "materials": {
+      "textures": {
+        "Wappa_Body_1.png": "textures/Wappa_Body_1.png",
+        "ZEON_0079_Pilot_Green_3.png": "textures/ZEON_0079_Pilot_Green_3.png",
+        "Wappa_Top_1.png": "textures/Wappa_Top_1.png",
+        "Wappa.png": "textures/Wappa.png",
+        "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+        "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png",
+        "HoverMove_1.png": "textures/HoverMove_1.png"
+      },
+      "icon": "Wappa.png"
+    },
+    "skeleton": {
+      "Pelvis": {
+        "x": 0,
+        "y": 0
+      },
+      "Body": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftArm": {
+        "x": -9,
+        "y": 0
+      },
+      "RightArm": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftShoulder": {
+        "x": -9,
+        "y": 0
+      },
+      "RightShoulder": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "RightWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment12": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment13": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment15": {
+        "x": 0,
+        "y": 0
+      },
+      "Head": {
+        "x": 0,
+        "y": 0
+      },
+      "Eye": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftFoot": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "LeftLeg": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "RightFoot": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      },
+      "RightLeg": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      }
+    },
+    "layers": [
+      {
+        "name": "Hover",
+        "texture": "HoverMove_1.png",
+        "bone": "Pelvis",
+        "order": 0,
+        "scale": 0.15,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "alpha": 0.5,
+        "frames": 6,
+        "frameFps": 10,
+        "frame": 0,
+        "visibleWhen": {
+          "moving": true,
+          "onLand": true
+        }
+      },
+      {
+        "name": "BoostReversing",
+        "texture": "BoostReversing_1.png",
+        "bone": "Body",
+        "order": 4,
+        "scale": 2,
+        "scaleX": 1,
+        "scaleY": 1.5,
+        "rotation": 0,
+        "alpha": 0.75,
+        "offset": {
+          "x": -2.5,
+          "y": -12
+        },
+        "frames": 3,
+        "frame": 0,
+        "frameFps": 12,
+        "visibleWhen": {
+          "sustainedThrust": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "Body",
+        "texture": "Wappa_Body_1.png",
+        "bone": "Body",
+        "order": 5,
+        "scale": 0.6,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {}
+      },
+      {
+        "name": "Pilot",
+        "texture": "ZEON_0079_Pilot_Green_3.png",
+        "bone": "Body",
+        "order": 5,
+        "scale": 0.5,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {}
+      },
+      {
+        "name": "Top",
+        "texture": "Wappa_Top_1.png",
+        "bone": "Body",
+        "order": 5,
+        "scale": 0.6,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {}
+      }
+    ],
+    "animations": {
+      "OnMoving": "../../animations/OnMoving.json",
+      "OnMovingReversing": "../../animations/OnMovingReversing.json",
+      "Common_Dead": "../../animations/Common_Dead__AMX_002.json",
+      "Common_Stun": "../../animations/Common_Stun__AMX_002.json",
+      "Common_Idle": "../../animations/Common_Idle__AntiZakuTank.json",
+      "ImportedIdle": "../../animations/ImportedIdle.json"
+    },
+    "stats": {
+      "hp": 1500,
+      "en": 250,
+      "cost": 25,
+      "adaptability": {
+        "ground": 100,
+        "space": 10,
+        "water": 100,
+        "air": 10,
+        "mountain": 100,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "melee": -25,
+      "shooting": 0,
+      "beam": 0,
+      "shell": 0
+    },
+    "defenses": {
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 5,
+        "flat": 0
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 0
+    },
+    "sourceStats": {
+      "enBeforeReduction": 250,
+      "enCapacityMultiplier": 1,
+      "hp": 1500,
+      "walkSpeed": 1.25,
+      "boostSpeed": 2,
+      "turnSpeed": 1.25,
+      "reaction": 140,
+      "shooting": 100,
+      "melee": 75,
+      "nativeTags": [
+        "Wappa",
+        "Unit",
+        "Tank"
+      ],
+      "nativeSkills": [
+        "Hover",
+        "Stealth"
+      ],
+      "balanceStatus": "native-level",
+      "accuracy": 105,
+      "unitLevel": 100,
+      "tacticalMoveBeforeBonus": 7,
+      "adaptability": {
+        "ground": 100,
+        "space": 10,
+        "water": 100,
+        "air": 10,
+        "mountain": 100,
+        "atmosphere": 0
+      },
+      "sensors": {
+        "sight": 20,
+        "radar": 450,
+        "antiDetection": 50
+      },
+      "v17BaseHp": 1500,
+      "technologyEra": "0079T1",
+      "actionTurnSpeed": 1.25,
+      "mobilityMoveTarget": 8
+    },
+    "presentation": {
+      "shield": false,
+      "mapScale": 1,
+      "battleScale": 1,
+      "idle": "Common_Idle",
+      "move": "ImportedIdle",
+      "stagger": "ImportedIdle",
+      "dodge": "ImportedIdle",
+      "deathEffect": "Explosion_Ground_1",
+      "walk": "ImportedIdle",
+      "movement": "tank",
+      "moveSoundKey": "moveSound"
+    },
+    "name": "瓦帕",
+    "faction": "ZEON",
+    "tags": [
+      "ZEON",
+      "0079T1"
+    ],
+    "localization": {
+      "zh": {
+        "name": "瓦帕",
+        "description": "吉翁军快速侦察单位"
+      },
+      "en": {
+        "name": "Wappa",
+        "description": "Zeon rapid reconnaissance unit"
+      },
+      "ja": {}
+    },
+    "weapons": {
+      "ZN_Wappa_MG": {
+        "ref": "ZN_Wappa_MG__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Shell/ZN_Wappa_MG.gw",
+            "barrels": [
+              {
+                "id": "ZN_Wappa_MG",
+                "x": 0,
+                "y": 3
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Body",
+                "offset": {
+                  "x": 0,
+                  "y": 3
+                }
+              }
+            ]
+          }
+        }
+      },
+      "ZN_Wappa_C4": {
+        "ref": "ZN_Wappa_C4__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Shell/ZN_Wappa_C4.gw",
+            "barrels": [
+              {
+                "id": "ZN_Wappa_C4",
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "muzzleNote": "Native weapon has no standalone muzzle flash"
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Body",
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "mechanics": [
+      {
+        "id": "movement",
+        "name": "气垫移动：可横越水域；仅在地面移动时循环气垫特效",
+        "status": "implemented"
+      },
+      {
+        "id": "Stealth",
+        "source": "Template/Unit/Skill/Stealth.gw",
+        "status": "adapted",
+        "name": "隐蔽：降低敌方雷达的有效侦测距离"
+      }
+    ],
+    "weaponKits": [
+      {
+        "id": "standard",
+        "name": "标准装备",
+        "cost": 0
+      }
+    ],
+    "description": "吉翁军快速侦察单位",
+    "costBalance": {
+      "nativeLevel": 100,
+      "levelMultiplier": 0.25,
+      "published": 25
+    },
+    "nativeLayoutRevision": 1,
+    "deferredWeapons": [],
+    "skills": [],
+    "nativeCombatRevision": 1,
+    "unitTags": [
+      "Vehicle",
+      "Hover"
+    ],
+    "transport": {
+      "slotCost": 1,
+      "loadTags": [
+        "CanLoadInto"
+      ]
+    },
+    "hangars": [],
+    "refits": [],
+    "pilotForms": [],
+    "production": {
+      "enabled": true,
+      "refitFrom": []
+    },
+    "vehicleController": {
+      "type": "tank",
+      "turrets": [],
+      "flightHeight": 0,
+      "inertia": 0.15
+    },
+    "boostCapacity": 115,
+    "mobility": {
+      "moveSpeed": 1.25,
+      "boostSpeed": 2,
+      "moveRotateSpeed": 71.6197243913529,
+      "boostRotateSpeed": 71.6197243913529,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 1,
+      "moveBackSpeedModifier": 1,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 1,
+      "boostBackSpeedModifier": 1,
+      "boostStartForceSpeed": 1.8666666666666665,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "worldScale": 240,
+      "shield": {},
+      "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+    },
+    "combatRole": "general",
+    "balanceSource": "BattleUniverse",
+    "balanceStatus": "native",
+    "rig": {
+      "version": 1,
+      "space": "legacy-model",
+      "animationSpace": "legacy-model"
+    }
+  },
+  "animations": {},
+  "weapons": [],
+  "skills": [],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      1
+    ]
+  },
+  "kitMelee": {}
+}

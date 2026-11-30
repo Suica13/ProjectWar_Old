@@ -1,0 +1,635 @@
+{
+  "unit": {
+    "schemaVersion": 2,
+    "id": "JotunheimClass",
+    "code": "JotunheimClass",
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/JotunheimClass/JotunheimClass.ini",
+    "materials": {
+      "textures": {
+        "JotunheimClass.png": "textures/JotunheimClass.png",
+        "JotunheimClass_Body_1.png": "textures/JotunheimClass_Body_1.png",
+        "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+        "JotunheimClass_Turret_BeamCannon_1.png": "textures/JotunheimClass_Turret_BeamCannon_1.png",
+        "JotunheimClass_Turret_AA_1.png": "textures/JotunheimClass_Turret_AA_1.png"
+      },
+      "icon": "JotunheimClass.png"
+    },
+    "skeleton": {
+      "Turret_JotunheimClass_Turret_BeamCannon_M1": {
+        "x": 0,
+        "y": 58,
+        "endDirOffset": 0
+      },
+      "Turret_JotunheimClass_Turret_AA_L1": {
+        "x": -28,
+        "y": 128,
+        "endDirOffset": -35
+      },
+      "Turret_JotunheimClass_Turret_AA_R1": {
+        "x": 28,
+        "y": 128,
+        "endDirOffset": 35
+      },
+      "Turret_JotunheimClass_Turret_AA_L2": {
+        "x": -72,
+        "y": -127,
+        "endDirOffset": -145
+      },
+      "Turret_JotunheimClass_Turret_AA_R2": {
+        "x": 72,
+        "y": -127,
+        "endDirOffset": 145
+      },
+      "Body": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "layers": [
+      {
+        "name": "Boost",
+        "texture": "Boost_1.png",
+        "bone": "Body",
+        "order": 1,
+        "scale": 3.5,
+        "offset": {
+          "x": -3,
+          "y": -145
+        },
+        "scaleY": 1.5,
+        "rotation": 0,
+        "alpha": 0.75,
+        "frames": 3,
+        "frameFps": 12,
+        "frame": 0,
+        "visibleWhen": {
+          "thrustActive": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "Body",
+        "texture": "JotunheimClass_Body_1.png",
+        "bone": "Body",
+        "order": 4,
+        "scale": 1.25,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {}
+      },
+      {
+        "name": "JotunheimClass_Turret_BeamCannon_M1",
+        "bone": "Turret_JotunheimClass_Turret_BeamCannon_M1",
+        "moduleId": "JotunheimClass_Turret_BeamCannon_M1",
+        "texture": "JotunheimClass_Turret_BeamCannon_1.png",
+        "order": 5.001,
+        "scale": 1.25,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "JotunheimClass_Turret_AA_L1",
+        "bone": "Turret_JotunheimClass_Turret_AA_L1",
+        "moduleId": "JotunheimClass_Turret_AA_L1",
+        "texture": "JotunheimClass_Turret_AA_1.png",
+        "order": 5.001,
+        "scale": 1,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "JotunheimClass_Turret_AA_R1",
+        "bone": "Turret_JotunheimClass_Turret_AA_R1",
+        "moduleId": "JotunheimClass_Turret_AA_R1",
+        "texture": "JotunheimClass_Turret_AA_1.png",
+        "order": 5.001,
+        "scale": 1,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "JotunheimClass_Turret_AA_L2",
+        "bone": "Turret_JotunheimClass_Turret_AA_L2",
+        "moduleId": "JotunheimClass_Turret_AA_L2",
+        "texture": "JotunheimClass_Turret_AA_1.png",
+        "order": 5.001,
+        "scale": 1,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "JotunheimClass_Turret_AA_R2",
+        "bone": "Turret_JotunheimClass_Turret_AA_R2",
+        "moduleId": "JotunheimClass_Turret_AA_R2",
+        "texture": "JotunheimClass_Turret_AA_1.png",
+        "order": 5.001,
+        "scale": 1,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    ],
+    "animations": {
+      "ImportedIdle": "../../animations/ImportedIdle.json"
+    },
+    "stats": {
+      "hp": 60000,
+      "en": 22500,
+      "cost": 500,
+      "adaptability": {
+        "ground": 10,
+        "space": 100,
+        "water": 10,
+        "air": 10,
+        "mountain": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "melee": 0,
+      "shooting": 5,
+      "beam": 0,
+      "shell": 0
+    },
+    "defenses": {
+      "beam": {
+        "percent": 25,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 30,
+        "flat": 75
+      },
+      "melee": {
+        "percent": 20,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 100,
+        "flat": 0
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 0
+    },
+    "sourceStats": {
+      "enBeforeReduction": 22500,
+      "enCapacityMultiplier": 1,
+      "hp": 60000,
+      "walkSpeed": 0.55,
+      "boostSpeed": 0.8,
+      "turnSpeed": 0.35,
+      "reaction": 55,
+      "shooting": 105,
+      "melee": 100,
+      "nativeTags": [
+        "JotunheimClass",
+        "Unit",
+        "CmdUnit",
+        "Ship",
+        "EFSF",
+        "0079",
+        "UC",
+        "LargeUnit",
+        "MpUpUnit_X8"
+      ],
+      "nativeSkills": [
+        "AutoRepair",
+        "LaunchAllUnits",
+        "CmdCom",
+        "SupplyPoint"
+      ],
+      "balanceStatus": "native-level",
+      "accuracy": 115,
+      "unitLevel": 2000,
+      "tacticalMoveBeforeBonus": 3,
+      "adaptability": {
+        "ground": 10,
+        "space": 100,
+        "water": 10,
+        "air": 10,
+        "mountain": 10,
+        "atmosphere": 0
+      },
+      "sensors": {
+        "sight": 20,
+        "radar": 500,
+        "antiDetection": -200
+      },
+      "technologyEra": "0079T1",
+      "actionTurnSpeed": 0.35,
+      "mobilityMoveTarget": 6,
+      "shipHullBeforeReduction": 60000,
+      "shipBalanceMultiplier": 0.7,
+      "shipFactionHullMultiplier": 1,
+      "shipFactionAccuracyMultiplier": 1,
+      "shipFactionEvasionMultiplier": 1,
+      "shipFootprintBeforeCompaction": {
+        "width": 1,
+        "height": 3
+      }
+    },
+    "presentation": {
+      "shield": false,
+      "mapScale": 1,
+      "battleScale": 0.9,
+      "idle": "ImportedIdle",
+      "move": "ImportedIdle",
+      "stagger": "ImportedIdle",
+      "dodge": "ImportedIdle",
+      "deathEffect": "Explosion_Ground_1",
+      "walk": "ImportedIdle",
+      "movement": "ship",
+      "deathType": "large",
+      "moveSoundKey": "moveSound"
+    },
+    "name": "尤顿海姆级",
+    "faction": "ZEON",
+    "tags": [
+      "ZEON",
+      "0079T1"
+    ],
+    "localization": {
+      "zh": {
+        "name": "尤顿海姆级",
+        "description": "由民用运输舰改造而来的试验型支援舰"
+      },
+      "en": {
+        "name": "Jotunheim Class",
+        "description": "An experimental support ship converted from a civilian transport vessel,"
+      },
+      "ja": {}
+    },
+    "weapons": {
+      "JotunheimClass_Turret_BeamCannon": {
+        "ref": "JotunheimClass_Turret_BeamCannon__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/JotunheimClass/JotunheimClass_Turret_BeamCannon.ini",
+            "barrels": [
+              {
+                "id": "JotunheimClass_Turret_BeamCannon",
+                "x": 0,
+                "y": 6
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Turret_JotunheimClass_Turret_BeamCannon_M1",
+                "offset": {
+                  "x": 0,
+                  "y": 6
+                }
+              }
+            ]
+          }
+        }
+      },
+      "JotunheimClass_Turret_AA": {
+        "ref": "JotunheimClass_Turret_AA__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/JotunheimClass/JotunheimClass_Turret_AA.ini",
+            "barrels": [
+              {
+                "id": "JotunheimClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              },
+              {
+                "id": "JotunheimClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              },
+              {
+                "id": "JotunheimClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              },
+              {
+                "id": "JotunheimClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Turret_JotunheimClass_Turret_AA_L1",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_JotunheimClass_Turret_AA_R1",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_JotunheimClass_Turret_AA_L2",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_JotunheimClass_Turret_AA_R2",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              }
+            ]
+          }
+        }
+      }
+    },
+    "mechanics": [
+      {
+        "id": "movement",
+        "name": "地面移动",
+        "status": "implemented"
+      },
+      {
+        "id": "LaunchAllUnits",
+        "source": "Template/Unit/Skill/LaunchAllUnits.gw",
+        "status": "adapted",
+        "name": "格纳库：搭载、逐台出击、舰毁紧急退出；搭载中每回合恢复25%耐久、50% EN并修复两个随机受损部位"
+      },
+      {
+        "id": "CmdCom",
+        "source": "Template/Unit/Skill/CmdCom.gw",
+        "status": "adapted",
+        "name": "通信指挥：范围与效果随驾驶员领导力变化"
+      }
+    ],
+    "weaponKits": [
+      {
+        "id": "standard",
+        "name": "标准装备",
+        "cost": 0
+      }
+    ],
+    "skills": [
+      {
+        "id": "Common_FullBoost",
+        "type": "fullboost",
+        "name": "全力推进",
+        "actionCost": 0,
+        "enCost": 250,
+        "consumeAction": false,
+        "range": 0,
+        "effect": "Flash_1_N",
+        "sound": {
+          "file": "../../sounds/Action_8.ogg",
+          "volume": 0.5
+        },
+        "duration": 2,
+        "cooldownTurns": 1,
+        "moveBonus": 2,
+        "mobilityMultiplier": 1.1,
+        "description": "消耗250 EN，在2个己方回合内移动力+2、反应系数×1.10；效果结束后冷却1个己方回合。搭载中仍会持续与计时。"
+      }
+    ],
+    "description": "由民用运输舰改造而来的试验型支援舰",
+    "costBalance": {
+      "nativeLevel": 2000,
+      "levelMultiplier": 0.25,
+      "published": 500
+    },
+    "nativeLayoutRevision": 1,
+    "deferredWeapons": [],
+    "nativeCombatRevision": 1,
+    "unitTags": [
+      "Ship",
+      "Support",
+      "Transport"
+    ],
+    "transport": {
+      "slotCost": 1,
+      "loadTags": []
+    },
+    "hangars": [
+      {
+        "id": "Hangar_1",
+        "name": "格纳库 1",
+        "capacity": 4,
+        "allowedTags": [
+          "CanLoadInto",
+          "CanLoadIntoSpace",
+          "CanLoadIntoAir"
+        ],
+        "launchRange": 1,
+        "emergencyRange": 3,
+        "source": "Units/CommonUnit/Hangar/Hangar_X4.ini",
+        "sourceUnit": "Hangar_X4"
+      },
+      {
+        "id": "Hangar_2",
+        "name": "格纳库 2",
+        "capacity": 4,
+        "allowedTags": [
+          "CanLoadInto",
+          "CanLoadIntoSpace",
+          "CanLoadIntoAir"
+        ],
+        "launchRange": 1,
+        "emergencyRange": 3,
+        "source": "Units/CommonUnit/Hangar/Hangar_X4.ini",
+        "sourceUnit": "Hangar_X4"
+      }
+    ],
+    "refits": [],
+    "pilotForms": [],
+    "production": {
+      "enabled": true,
+      "refitFrom": []
+    },
+    "vehicleController": {
+      "type": "ship",
+      "turrets": [
+        {
+          "id": "JotunheimClass_Turret_BeamCannon_M1",
+          "name": "JotunheimClass_Turret_BeamCannon_M1",
+          "hp": 10000,
+          "bone": "Turret_JotunheimClass_Turret_BeamCannon_M1",
+          "x": 0,
+          "y": 58,
+          "idleDir": 0,
+          "arc": 150,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/JotunheimClass/JotunheimClass_Turret_BeamCannon.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_JotunheimClass_Turret_BeamCannon"
+            ]
+          }
+        },
+        {
+          "id": "JotunheimClass_Turret_AA_L1",
+          "name": "JotunheimClass_Turret_AA_L1",
+          "hp": 5000,
+          "bone": "Turret_JotunheimClass_Turret_AA_L1",
+          "x": -28,
+          "y": 128,
+          "idleDir": -35,
+          "arc": 180,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/JotunheimClass/JotunheimClass_Turret_AA.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_JotunheimClass_Turret_AA"
+            ]
+          }
+        },
+        {
+          "id": "JotunheimClass_Turret_AA_R1",
+          "name": "JotunheimClass_Turret_AA_R1",
+          "hp": 5000,
+          "bone": "Turret_JotunheimClass_Turret_AA_R1",
+          "x": 28,
+          "y": 128,
+          "idleDir": 35,
+          "arc": 180,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/JotunheimClass/JotunheimClass_Turret_AA.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_JotunheimClass_Turret_AA"
+            ]
+          }
+        },
+        {
+          "id": "JotunheimClass_Turret_AA_L2",
+          "name": "JotunheimClass_Turret_AA_L2",
+          "hp": 5000,
+          "bone": "Turret_JotunheimClass_Turret_AA_L2",
+          "x": -72,
+          "y": -127,
+          "idleDir": -145,
+          "arc": 180,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/JotunheimClass/JotunheimClass_Turret_AA.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_JotunheimClass_Turret_AA"
+            ]
+          }
+        },
+        {
+          "id": "JotunheimClass_Turret_AA_R2",
+          "name": "JotunheimClass_Turret_AA_R2",
+          "hp": 5000,
+          "bone": "Turret_JotunheimClass_Turret_AA_R2",
+          "x": 72,
+          "y": -127,
+          "idleDir": 145,
+          "arc": 180,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/JotunheimClass/JotunheimClass_Turret_AA.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_JotunheimClass_Turret_AA"
+            ]
+          }
+        }
+      ],
+      "flightHeight": 0,
+      "inertia": 1.2
+    },
+    "boostCapacity": 115,
+    "mobility": {
+      "moveSpeed": 0.55,
+      "boostSpeed": 0.8,
+      "moveRotateSpeed": 20.05352282957881,
+      "boostRotateSpeed": 20.05352282957881,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 1,
+      "moveBackSpeedModifier": 1,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 1,
+      "boostBackSpeedModifier": 1,
+      "boostStartForceSpeed": 1.8666666666666665,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "worldScale": 240,
+      "shield": {},
+      "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+    },
+    "combatRole": "general",
+    "balanceSource": "BattleUniverse",
+    "balanceStatus": "native",
+    "rig": {
+      "version": 1,
+      "space": "legacy-model",
+      "animationSpace": "legacy-model"
+    }
+  },
+  "animations": {},
+  "weapons": [],
+  "skills": [],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      1
+    ]
+  },
+  "kitMelee": {}
+}

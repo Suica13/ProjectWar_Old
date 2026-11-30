@@ -1,0 +1,582 @@
+{
+  "schemaVersion": 2,
+  "id": "ApsarasIII",
+  "code": "ApsarasIII",
+  "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/ApsarasIII/ApsarasIII.ini",
+  "materials": {
+    "textures": {
+      "ApsarasIII_Body_1.png": "textures/ApsarasIII_Body_1.png",
+      "ApsarasIII_Eye_1.png": "textures/ApsarasIII_Eye_1.png",
+      "ApsarasIII_Body_2.png": "textures/ApsarasIII_Body_2.png",
+      "ApsarasIII.png": "textures/ApsarasIII.png",
+      "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+      "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png",
+      "Boost_FlyHover_1.png": "../../shared/equipment/27f65d8d7a0ef19a1bc1e75a87008c0e965952d20bbab52fa4dd023c5aceecc9.png"
+    },
+    "icon": "ApsarasIII.png"
+  },
+  "skeleton": {
+    "Pelvis": {
+      "x": 0,
+      "y": 0
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftArm": {
+      "x": -9,
+      "y": 0
+    },
+    "RightArm": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftShoulder": {
+      "x": -9,
+      "y": 0
+    },
+    "RightShoulder": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "RightWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment12": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment13": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment15": {
+      "x": 0,
+      "y": 0
+    },
+    "Head": {
+      "x": 0,
+      "y": 0
+    },
+    "Eye": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftFoot": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "LeftLeg": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "RightFoot": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    },
+    "RightLeg": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    }
+  },
+  "layers": [
+    {
+      "name": "FlyHover",
+      "texture": "Boost_FlyHover_1.png",
+      "bone": "Pelvis",
+      "order": 0,
+      "scale": 1.75,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "alpha": 0.35,
+      "frames": 10,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {}
+    },
+    {
+      "name": "BoostReversing",
+      "texture": "BoostReversing_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "scaleX": 1,
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "offset": {
+        "x": -2.5,
+        "y": -12
+      },
+      "frames": 3,
+      "frame": 0,
+      "frameFps": 12,
+      "visibleWhen": {
+        "sustainedThrust": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Body",
+      "texture": "ApsarasIII_Body_1.png",
+      "bone": "Body",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": 0
+      }
+    },
+    {
+      "name": "Body_2",
+      "texture": "ApsarasIII_Body_2.png",
+      "bone": "Body",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": {
+          "not": 0
+        }
+      }
+    },
+    {
+      "name": "Eye",
+      "texture": "ApsarasIII_Eye_1.png",
+      "bone": "Body",
+      "order": 7.5,
+      "scale": 1.5,
+      "offset": {
+        "x": 0,
+        "y": 24
+      },
+      "visibleWhen": {
+        "visorClosed": false
+      }
+    }
+  ],
+  "animations": {
+    "EnterPilot": "../../animations/EnterPilot__AMX_002.json",
+    "QuitPilot": "../../animations/QuitPilot.json",
+    "NoPilotIdle": "../../animations/NoPilotIdle.json",
+    "Common_Idle": "../../animations/Common_Idle__ApsarasII.json",
+    "OnMoving": "../../animations/OnMoving.json",
+    "OnMovingReversing": "../../animations/OnMovingReversing.json",
+    "OnMovingWalk": "../../animations/OnMovingWalk.json",
+    "Guard": "../../animations/Guard__AMX_002.json",
+    "Common_Dead": "../../animations/Common_Dead__AMX_002.json",
+    "Common_Stun": "../../animations/Common_Stun__AMX_002.json",
+    "Common_Daze": "../../animations/Common_Daze__AMX_002.json",
+    "Common_Stagger": "../../animations/Common_Stagger__AMX_002.json",
+    "Common_Cannon_Shoot_A": "../../animations/Common_Cannon_Shoot_A__AMX_002.json",
+    "Common_Push_A": "../../animations/Common_Push_A__ApsarasII.json",
+    "ImportedIdle": "../../animations/ImportedIdle.json"
+  },
+  "stats": {
+    "hp": 112500,
+    "en": 1200,
+    "move": 8,
+    "mobility": 70,
+    "cost": 750,
+    "counterLimit": 1,
+    "accuracy": 130,
+    "partStructuralStrength": 125,
+    "partsBreakable": false,
+    "movementType": "ground",
+    "adaptability": {
+      "ground": 10,
+      "space": 50,
+      "water": 10,
+      "air": 100,
+      "atmosphere": 0,
+      "mountain": 10,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "ship": false,
+    "sensors": {
+      "sight": 10,
+      "radar": 12,
+      "antiDetection": 0,
+      "revealOnDetection": false,
+      "antiDetect": false,
+      "stealth": false,
+      "stealthAqua": false,
+      "antiDetectAqua": false
+    },
+    "actionPoints": 10,
+    "speed": 135
+  },
+  "attackBonuses": {
+    "melee": 15,
+    "shooting": 45,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 10,
+      "flat": 200
+    },
+    "shell": {
+      "percent": 15,
+      "flat": 250
+    },
+    "melee": {
+      "percent": 10,
+      "flat": 200
+    },
+    "dp": {
+      "percent": 10,
+      "flat": 30
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 0,
+    "blockChance": 0,
+    "coverage": 0,
+    "defenses": {
+      "beam": {
+        "percent": 1,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 1,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 1,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 1,
+        "flat": 0
+      }
+    }
+  },
+  "sourceStats": {
+    "hp": 90000,
+    "walkSpeed": 0.85,
+    "boostSpeed": 1.9,
+    "turnSpeed": 0.75,
+    "reaction": 70,
+    "shooting": 145,
+    "melee": 115,
+    "nativeTags": [
+      "ApsarasIII",
+      "Unit",
+      "MA",
+      "ZEON",
+      "0079",
+      "UC",
+      "LargeUnit"
+    ],
+    "nativeSkills": [
+      "CantDeconstruct",
+      "FlyHover",
+      "FlyUnit"
+    ],
+    "balanceStatus": "native-level",
+    "accuracy": 130,
+    "unitLevel": 3000,
+    "enBeforeReduction": 1200,
+    "enCapacityMultiplier": 1,
+    "tacticalMoveBeforeBonus": 7,
+    "adaptability": {
+      "ground": 10,
+      "space": 50,
+      "water": 10,
+      "air": 100,
+      "mountain": 10,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 24,
+      "radar": 432,
+      "antiDetection": 0
+    },
+    "v17BaseHp": 90000,
+    "technologyEra": "0079T1",
+    "actionTurnSpeed": 0.75,
+    "mobilityMoveTarget": 8
+  },
+  "presentation": {
+    "shield": false,
+    "mapScale": 1,
+    "battleScale": 1,
+    "idle": "Common_Idle",
+    "move": "OnMovingWalk",
+    "stagger": "Common_Stagger",
+    "dodge": "ImportedIdle",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "OnMovingWalk",
+    "movement": "walk",
+    "moveSoundKey": null
+  },
+  "name": "阿普萨拉斯III",
+  "faction": "ZEON",
+  "tags": [
+    "ZEON",
+    "0079T1"
+  ],
+  "localization": {
+    "zh": {
+      "name": "阿普萨拉斯III",
+      "description": "吉翁公国军用于进攻地球联邦军加布罗基地而制造的MA"
+    },
+    "en": {
+      "name": "ApsarasIII",
+      "description": "An MA produced by the Principality of Zeon to attack the Earth Federation's Gabro base"
+    },
+    "ja": {}
+  },
+  "weapons": {
+    "ZN_ApsarasIII_MegaBeamCannon": {
+      "ref": "ZN_ApsarasIII_MegaBeamCannon__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Beam/ZN_ApsarasIII_MegaBeamCannon.gw",
+          "barrels": [
+            {
+              "id": "ZN_ApsarasIII_MegaBeamCannon",
+              "x": 0,
+              "y": 30
+            }
+          ],
+          "muzzleNote": "Native weapon has no standalone muzzle flash"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 0,
+                "y": 30
+              }
+            }
+          ]
+        },
+        "availability": {
+          "hidden": true,
+          "reasons": [
+            "converted_skill"
+          ],
+          "convertedSkill": "Irradiation"
+        }
+      }
+    },
+    "ZN_ApsarasIII_ChestBeam": {
+      "ref": "ZN_ApsarasIII_ChestBeam__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Beam/ZN_ApsarasIII_ChestBeam.gw",
+          "barrels": [
+            {
+              "id": "ZN_ApsarasIII_ChestBeam",
+              "x": 0,
+              "y": 30
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 0,
+                "y": 30
+              }
+            }
+          ]
+        }
+      }
+    },
+    "Common_Push_L_A": {
+      "ref": "Common_Push_L_A__lv2",
+      "overrides": {
+        "attack": {
+          "steps": [
+            {
+              "animation": "Common_Push_A",
+              "delay": 0
+            },
+            {
+              "weaponDisplayIndex": 0,
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 0.75,
+              "requiredParts": [],
+              "swingEffects": [
+                "Cqb_Fire_2_Kick_White_R"
+              ],
+              "delay": 0.45
+            },
+            {
+              "delay": 1
+            }
+          ],
+          "startAnimation": "Common_Push_A"
+        },
+        "changeHeldWeapon": true,
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Cqb/Common_Push_L_A.gw",
+          "barrels": [
+            {
+              "id": "Common_Push_L_A",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "displayIndex": 0,
+        "muzzle": {
+          "bone": "Body",
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "remove": [
+        "swingEffects"
+      ]
+    }
+  },
+  "mechanics": [
+    {
+      "id": "movement",
+      "name": "地面移动",
+      "status": "implemented"
+    },
+    {
+      "id": "CantDeconstruct",
+      "source": "Template/Unit/Skill/CantDeconstruct.gw",
+      "status": "not_applicable",
+      "name": "CantDeconstruct"
+    },
+    {
+      "id": "FlyHover",
+      "source": "Template/Unit/Skill/FlyHover.gw",
+      "status": "review",
+      "name": "悬浮飞行"
+    },
+    {
+      "id": "FlyUnit",
+      "source": "Template/Unit/Skill/FlyUnit.gw",
+      "status": "review",
+      "name": "飞行模式"
+    },
+    {
+      "id": "special_Common_ReEntry_FromSpace",
+      "name": "大气层突入",
+      "source": "Units/BattleUnits/Weapon/Sp/Common_ReEntry_FromSpace.gw",
+      "status": "review"
+    },
+    {
+      "id": "special_Common_EMP_M",
+      "name": "special_Common_EMP_M",
+      "source": "Units/BattleUnits/Weapon/Sp/Common_EMP_M.gw",
+      "status": "review"
+    },
+    {
+      "id": "Irradiation",
+      "status": "adapted",
+      "name": "光束照射：方向射线、蓄力、逐机命中；原版固定演出与判定射程独立"
+    }
+  ],
+  "weaponKits": [
+    {
+      "id": "standard",
+      "name": "标准套件",
+      "cost": 0,
+      "weapons": [
+        "ZN_ApsarasIII_ChestBeam",
+        "Common_Push_L_A"
+      ]
+    }
+  ],
+  "description": "吉翁公国军用于进攻地球联邦军加布罗基地而制造的MA",
+  "nativeLayoutRevision": 1,
+  "deferredWeapons": [],
+  "costBalance": {
+    "nativeLevel": 3000,
+    "levelMultiplier": 0.25,
+    "published": 750
+  },
+  "skills": [
+    {
+      "ref": "ZN_ApsarasIII_MegaBeamCannon__skill_irradiation__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "muzzle": {
+          "mounts": [
+            {
+              "root": true,
+              "offset": {
+                "x": 0,
+                "y": 40
+              }
+            }
+          ]
+        },
+        "chargeMuzzle": {
+          "mounts": [
+            {
+              "root": true,
+              "offset": {
+                "x": 0,
+                "y": 50
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "nativeCombatRevision": 1,
+  "unitTags": [
+    "MA",
+    "LargeUnit"
+  ],
+  "transport": {
+    "slotCost": 3,
+    "loadTags": [
+      "CanLoadInto"
+    ]
+  },
+  "hangars": [],
+  "refits": [],
+  "pilotForms": [],
+  "production": {
+    "enabled": true,
+    "refitFrom": []
+  }
+}

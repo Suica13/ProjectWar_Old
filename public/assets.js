@@ -1,6 +1,6 @@
 // Standalone HTML supplies embedded assets; development uses HTTP paths.
 export function assetUrl(file) {
-  const key = file.replace(/^\/assets\//, "").replace(/^(\.\.\/)+/, "");
+  const parts=[];for(const part of file.replace(/^\/assets\//, "").replaceAll("\\","/").split("/")){if(part==="..")parts.pop();else if(part&&part!==".")parts.push(part);}const key=parts.join("/");
   return globalThis.ProjectWarPack?.assets[key] || "/assets/" + key;
 }
 export async function loadUnitData() {

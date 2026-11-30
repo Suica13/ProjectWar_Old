@@ -1,0 +1,467 @@
+{
+  "layers": [
+    {
+      "name": "Boost",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 1,
+      "scale": 1,
+      "offset": {
+        "x": -2.5,
+        "y": -9
+      },
+      "scaleX": 0.65,
+      "scaleY": 1.25,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Boost_L1",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 1,
+      "scale": 3.5,
+      "offset": {
+        "x": -12,
+        "y": -210
+      },
+      "scaleX": -0.65,
+      "scaleY": 1.25,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Boost_R1",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 1,
+      "scale": 3.5,
+      "offset": {
+        "x": 12,
+        "y": -210
+      },
+      "scaleX": 0.65,
+      "scaleY": 1.25,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "MagellanClass_Turret_BeamCannon_M2",
+      "bone": "Turret_MagellanClass_Turret_BeamCannon_M2",
+      "moduleId": "MagellanClass_Turret_BeamCannon_M2",
+      "texture": "MagellanClass_Turret_BeamCannon_1.png",
+      "order": 3.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "MagellanClass_Turret_BeamCannon_L1",
+      "bone": "Turret_MagellanClass_Turret_BeamCannon_L1",
+      "moduleId": "MagellanClass_Turret_BeamCannon_L1",
+      "texture": "MagellanClass_Turret_BeamCannon_2.png",
+      "order": 3.001,
+      "scale": 1.25,
+      "scaleX": -1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "MagellanClass_Turret_BeamCannon_R1",
+      "bone": "Turret_MagellanClass_Turret_BeamCannon_R1",
+      "moduleId": "MagellanClass_Turret_BeamCannon_R1",
+      "texture": "MagellanClass_Turret_BeamCannon_2.png",
+      "order": 3.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "MagellanClass_Turret_BeamCannon_L2",
+      "bone": "Turret_MagellanClass_Turret_BeamCannon_L2",
+      "moduleId": "MagellanClass_Turret_BeamCannon_L2",
+      "texture": "MagellanClass_Turret_BeamCannon_2.png",
+      "order": 3.001,
+      "scale": 1.25,
+      "scaleX": -1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "MagellanClass_Turret_BeamCannon_R2",
+      "bone": "Turret_MagellanClass_Turret_BeamCannon_R2",
+      "moduleId": "MagellanClass_Turret_BeamCannon_R2",
+      "texture": "MagellanClass_Turret_BeamCannon_2.png",
+      "order": 3.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "MagellanClass_Turret_AA_L5",
+      "bone": "Turret_MagellanClass_Turret_AA_L5",
+      "moduleId": "MagellanClass_Turret_AA_L5",
+      "texture": "MagellanClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 0.7,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "MagellanClass_Turret_AA_R5",
+      "bone": "Turret_MagellanClass_Turret_AA_R5",
+      "moduleId": "MagellanClass_Turret_AA_R5",
+      "texture": "MagellanClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 0.7,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "MagellanClass_Turret_AA_L6",
+      "bone": "Turret_MagellanClass_Turret_AA_L6",
+      "moduleId": "MagellanClass_Turret_AA_L6",
+      "texture": "MagellanClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 0.7,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "MagellanClass_Turret_AA_R6",
+      "bone": "Turret_MagellanClass_Turret_AA_R6",
+      "moduleId": "MagellanClass_Turret_AA_R6",
+      "texture": "MagellanClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 0.7,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "Body",
+      "texture": "MagellanClass_Body_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 1.25,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "MagellanClass_Turret_BeamCannon_M1",
+      "bone": "Turret_MagellanClass_Turret_BeamCannon_M1",
+      "moduleId": "MagellanClass_Turret_BeamCannon_M1",
+      "texture": "MagellanClass_Turret_BeamCannon_1.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "MagellanClass_Turret_BeamCannon_M3",
+      "bone": "Turret_MagellanClass_Turret_BeamCannon_M3",
+      "moduleId": "MagellanClass_Turret_BeamCannon_M3",
+      "texture": "MagellanClass_Turret_BeamCannon_1.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "MagellanClass_Turret_AA_L1",
+      "bone": "Turret_MagellanClass_Turret_AA_L1",
+      "moduleId": "MagellanClass_Turret_AA_L1",
+      "texture": "MagellanClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "MagellanClass_Turret_AA_R1",
+      "bone": "Turret_MagellanClass_Turret_AA_R1",
+      "moduleId": "MagellanClass_Turret_AA_R1",
+      "texture": "MagellanClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "MagellanClass_Turret_AA_L2",
+      "bone": "Turret_MagellanClass_Turret_AA_L2",
+      "moduleId": "MagellanClass_Turret_AA_L2",
+      "texture": "MagellanClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "MagellanClass_Turret_AA_R2",
+      "bone": "Turret_MagellanClass_Turret_AA_R2",
+      "moduleId": "MagellanClass_Turret_AA_R2",
+      "texture": "MagellanClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "MagellanClass_Turret_AA_L3",
+      "bone": "Turret_MagellanClass_Turret_AA_L3",
+      "moduleId": "MagellanClass_Turret_AA_L3",
+      "texture": "MagellanClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 0.7,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "MagellanClass_Turret_AA_R3",
+      "bone": "Turret_MagellanClass_Turret_AA_R3",
+      "moduleId": "MagellanClass_Turret_AA_R3",
+      "texture": "MagellanClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 0.7,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "MagellanClass_Turret_AA_L4",
+      "bone": "Turret_MagellanClass_Turret_AA_L4",
+      "moduleId": "MagellanClass_Turret_AA_L4",
+      "texture": "MagellanClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 0.7,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "MagellanClass_Turret_AA_R4",
+      "bone": "Turret_MagellanClass_Turret_AA_R4",
+      "moduleId": "MagellanClass_Turret_AA_R4",
+      "texture": "MagellanClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 0.7,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "MagellanClass_Turret_AA_L7",
+      "bone": "Turret_MagellanClass_Turret_AA_L7",
+      "moduleId": "MagellanClass_Turret_AA_L7",
+      "texture": "MagellanClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 0.7,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "MagellanClass_Turret_AA_R7",
+      "bone": "Turret_MagellanClass_Turret_AA_R7",
+      "moduleId": "MagellanClass_Turret_AA_R7",
+      "texture": "MagellanClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 0.7,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  ],
+  "materials": {
+    "MagellanClass.png": "textures/MagellanClass.png",
+    "MagellanClass_Body_1.png": "textures/MagellanClass_Body_1.png",
+    "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+    "RooketBooster.png": "../../shared/equipment/04b012a24803a5d9a80fa20ba73e1785831d475c50e42a3a3bbe9657c7c8f6f0.png",
+    "MagellanClass_Turret_BeamCannon_1.png": "textures/MagellanClass_Turret_BeamCannon_1.png",
+    "MagellanClass_Turret_BeamCannon_2.png": "textures/MagellanClass_Turret_BeamCannon_2.png",
+    "MagellanClass_Turret_AA_1.png": "textures/MagellanClass_Turret_AA_1.png"
+  },
+  "animations": {
+    "ImportedIdle": {
+      "duration": 1,
+      "curves": {}
+    },
+    "Common_Idle": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMoving": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMovingWalk": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMovingReversing": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Guard": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Dead": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Stun": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Daze": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Stagger": {
+      "duration": 1,
+      "bones": {}
+    }
+  },
+  "originalSlots": {
+    "1": "MagellanClass_Turret_BeamCannon"
+  },
+  "originalKitMelee": {},
+  "originalKitSlots": {
+    "standard": 1
+  },
+  "originalKitMainSlots": {
+    "standard": [
+      1
+    ]
+  },
+  "originalKits": [
+    {
+      "id": "standard",
+      "name": "标准装备",
+      "cost": 0
+    }
+  ]
+}

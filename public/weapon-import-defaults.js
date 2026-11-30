@@ -12,7 +12,12 @@ export function importTemplateKey(w){
  return null;
 }
 export function initializeWeaponDefaults(entry,defaults){
- const w=entry.weapon;if(w.balanceTemplate||!defaults)return false;
+ const w=entry.weapon;
+ if(/^Common_Push/.test(w.id)){w.actionWeapon=true;w.infiniteAmmo=true;w.tuning={magazine:0,reload:0,interval:3,windup:0,speed:0,damage:0,switchTime:.1,...w.tuning};}
+
+ const clean=name=>typeof name==='string'?name.replace(/\s*Lv\.?\s*1(?!\d)/gi,'').trim():name;
+ entry.name=clean(entry.name);w.name=clean(w.name);for(const locale of Object.values(w.localization||{}))if(locale.name)locale.name=clean(locale.name);
+ if(w.balanceTemplate||!defaults)return false;
  const key=importTemplateKey(w),base=defaults.weapons[key];if(!base)return false;
  const wireSeconds=w.projectile?.wireSeconds;
  const smallBeamTexture=w.category==='beam_gun'?w.projectile?.texture:null;

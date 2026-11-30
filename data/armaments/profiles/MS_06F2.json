@@ -418,12 +418,12 @@
     "ZN_Panzerfaust.png": "textures/ZN_Panzerfaust.png",
     "ZN_Panzerfaust_B.png": "textures/ZN_Panzerfaust_B.png",
     "ZN_120mmMG.png": "textures/ZN_120mmMG.png",
-    "ZN_360mmBazooka.png": "textures/ZN_360mmBazooka.png",
+    "ZN_360mmBazooka.png": "../../shared/equipment/80ffd1d9a050edc3bef0e3e1df3f288e83b18980348764dc140728006a5e2c40.png",
     "ZN_120mmMG_AntiAir.png": "textures/ZN_120mmMG_AntiAir.png",
     "ZN_HeatHawk.png": "textures/ZN_HeatHawk.png",
     "MS_06F2.png": "textures/MS_06F2.png",
-    "Boost_1.png": "textures/Boost_1.png",
-    "BoostReversing_1.png": "textures/BoostReversing_1.png"
+    "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+    "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
   },
   "animations": {
     "EnterPilot": {
@@ -9672,7 +9672,7 @@
           }
         },
         "textures": {
-          "ZN_120mmMG.png": "weapons/ZN_120mmMG@MS_06F2/ZN_120mmMG.png"
+          "ZN_120mmMG.png": "shared/equipment/72ff468788104e4bd48141a0116ecc8408739c79388acb5581abfd74be4e3643.png"
         }
       }
     },
@@ -10173,7 +10173,7 @@
           }
         },
         "textures": {
-          "ZN_120mmMG_AntiAir.png": "weapons/ZN_120mmMG_AntiAir@MS_06F2/ZN_120mmMG_AntiAir.png"
+          "ZN_120mmMG_AntiAir.png": "shared/equipment/6efa678e780d349f8af80fab4ff2dae876c1df8d46b70bf8cbc501adcb0398b8.png"
         }
       }
     },
@@ -10672,7 +10672,7 @@
           }
         },
         "textures": {
-          "ZN_120mmMG.png": "weapons/ZN_120mmMG@MS_06F2/ZN_120mmMG.png"
+          "ZN_120mmMG.png": "shared/equipment/72ff468788104e4bd48141a0116ecc8408739c79388acb5581abfd74be4e3643.png"
         }
       }
     },
@@ -11173,7 +11173,7 @@
           }
         },
         "textures": {
-          "ZN_120mmMG_AntiAir.png": "weapons/ZN_120mmMG_AntiAir@MS_06F2/ZN_120mmMG_AntiAir.png"
+          "ZN_120mmMG_AntiAir.png": "shared/equipment/6efa678e780d349f8af80fab4ff2dae876c1df8d46b70bf8cbc501adcb0398b8.png"
         }
       }
     },

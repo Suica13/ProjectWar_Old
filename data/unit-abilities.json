@@ -186,15 +186,15 @@
             "System_MS_08TX_Kai_Exam_FootR_1.png": "@/units/MS_08TX_Kai/system/MS_08TX_Kai_Exam_FootR_1.png",
             "System_MS_08TX_Kai_Exam_LegL_1.png": "@/units/MS_08TX_Kai/system/MS_08TX_Kai_Exam_LegL_1.png",
             "System_MS_08TX_Kai_Exam_LegR_1.png": "@/units/MS_08TX_Kai/system/MS_08TX_Kai_Exam_LegR_1.png",
-            "System_ZN_Shotgun.png": "@/units/MS_08TX_Kai/system/ZN_Shotgun.png",
-            "System_ZN_HeatSword_MS_08TX_Kai_NotUsing.png": "@/units/MS_08TX_Kai/system/ZN_HeatSword_MS_08TX_Kai_NotUsing.png",
+            "System_ZN_Shotgun.png": "@/shared/equipment/d630b1b0ae83c8066f7586a9a0029cb7b9baf1a770ff7005fbff2a3006c7327c.png",
+            "System_ZN_HeatSword_MS_08TX_Kai_NotUsing.png": "@/shared/equipment/b49a6568339ec42da28b2d1a7f3a715f41105b24ac30a811b21db40f8c489e3f.png",
             "System_MS_08TX_Kai_Exam_Crotch_1.png": "@/units/MS_08TX_Kai/system/MS_08TX_Kai_Exam_Crotch_1.png",
             "System_MS_08TX_Kai_Exam_ArmL_1.png": "@/units/MS_08TX_Kai/system/MS_08TX_Kai_Exam_ArmL_1.png",
             "System_MS_08TX_Kai_Exam_ArmR_1.png": "@/units/MS_08TX_Kai/system/MS_08TX_Kai_Exam_ArmR_1.png",
-            "System_BoostReversing_1_Red.png": "@/units/MS_08TX_Kai/system/BoostReversing_1_Red.png",
-            "System_Boost_1_Red.png": "@/units/MS_08TX_Kai/system/Boost_1_Red.png",
+            "System_BoostReversing_1_Red.png": "@/shared/equipment/c9c5dbb4ce17c88d669f49c789c3bc8fc6037021a11c7294a095fb84390b957f.png",
+            "System_Boost_1_Red.png": "@/shared/equipment/fe9274720a2bbe33cffbfd57bdb3b21157166be8bfad787a44fd4e630bf9ce5b.png",
             "System_MS_08TX_Kai_Exam_Body_1.png": "@/units/MS_08TX_Kai/system/MS_08TX_Kai_Exam_Body_1.png",
-            "System_ZN_HeatSword_MS_08TX_Kai.png": "@/units/MS_08TX_Kai/system/ZN_HeatSword_MS_08TX_Kai.png",
+            "System_ZN_HeatSword_MS_08TX_Kai.png": "@/shared/equipment/cafeef29a3e4ea736e7ac62ce4fce6b439116a10695607634ee50d06b7094d9a.png",
             "System_MS_08TX_Kai_Exam_ShoulderL_1.png": "@/units/MS_08TX_Kai/system/MS_08TX_Kai_Exam_ShoulderL_1.png",
             "System_MS_08TX_Kai_Exam_ShoulderR_1.png": "@/units/MS_08TX_Kai/system/MS_08TX_Kai_Exam_ShoulderR_1.png",
             "System_MS_08TX_Kai_Exam_Head_1.png": "@/units/MS_08TX_Kai/system/MS_08TX_Kai_Exam_Head_1.png",
@@ -349,14 +349,14 @@
             "System_RX_79_BD_1_Exam_LegL_1.png": "@/units/RX_79_BD_1/system/RX_79_BD_1_Exam_LegL_1.png",
             "System_RX_79_BD_1_Exam_LegR_1.png": "@/units/RX_79_BD_1/system/RX_79_BD_1_Exam_LegR_1.png",
             "System_EF_100mmMG_Blue.png": "@/units/RX_79_BD_1/system/EF_100mmMG_Blue.png",
-            "System_EF_GroundTypeBeamRifle_Blue.png": "@/units/RX_79_BD_1/system/EF_GroundTypeBeamRifle_Blue.png",
+            "System_EF_GroundTypeBeamRifle_Blue.png": "@/shared/equipment/b46b858cb6340d4edd9bbee4efb2d38068da8cf34f3f014ddbd263e0a77f498b.png",
             "System_RX_79_BD_1_Exam_Crotch_1.png": "@/units/RX_79_BD_1/system/RX_79_BD_1_Exam_Crotch_1.png",
             "System_RX_79_BD_1_Exam_ArmL_1.png": "@/units/RX_79_BD_1/system/RX_79_BD_1_Exam_ArmL_1.png",
             "System_RX_79_BD_1_Exam_ArmR_1.png": "@/units/RX_79_BD_1/system/RX_79_BD_1_Exam_ArmR_1.png",
-            "System_BoostReversing_1_Red.png": "@/units/RX_79_BD_1/system/BoostReversing_1_Red.png",
-            "System_Boost_1_Red.png": "@/units/RX_79_BD_1/system/Boost_1_Red.png",
+            "System_BoostReversing_1_Red.png": "@/shared/equipment/c9c5dbb4ce17c88d669f49c789c3bc8fc6037021a11c7294a095fb84390b957f.png",
+            "System_Boost_1_Red.png": "@/shared/equipment/fe9274720a2bbe33cffbfd57bdb3b21157166be8bfad787a44fd4e630bf9ce5b.png",
             "System_RX_79_BD_1_Exam_Body_1.png": "@/units/RX_79_BD_1/system/RX_79_BD_1_Exam_Body_1.png",
-            "System_EF_GroundTypeShield_Blue_B.png": "@/units/RX_79_BD_1/system/EF_GroundTypeShield_Blue_B.png",
+            "System_EF_GroundTypeShield_Blue_B.png": "@/shared/equipment/90843738d5de2a3e49d774af42bfc98d46be862a55870dae5af08c79098d68d1.png",
             "System_RX_79_BD_1_Exam_ShoulderL_1.png": "@/units/RX_79_BD_1/system/RX_79_BD_1_Exam_ShoulderL_1.png",
             "System_RX_79_BD_1_Exam_ShoulderR_1.png": "@/units/RX_79_BD_1/system/RX_79_BD_1_Exam_ShoulderR_1.png",
             "System_RX_79_BD_1_Exam_Head_1.png": "@/units/RX_79_BD_1/system/RX_79_BD_1_Exam_Head_1.png",
@@ -468,17 +468,17 @@
             "System_RX_79_BD_2_EXAM_Foot_1.png": "@/units/RX_79_BD_2/system/RX_79_BD_2_EXAM_Foot_1.png",
             "System_RX_79_BD_2_EXAM_LegL_1.png": "@/units/RX_79_BD_2/system/RX_79_BD_2_EXAM_LegL_1.png",
             "System_RX_79_BD_2_EXAM_LegR_1.png": "@/units/RX_79_BD_2/system/RX_79_BD_2_EXAM_LegR_1.png",
-            "System_EF_GroundTypeBeamRifle_Blue.png": "@/units/RX_79_BD_2/system/EF_GroundTypeBeamRifle_Blue.png",
+            "System_EF_GroundTypeBeamRifle_Blue.png": "@/shared/equipment/b46b858cb6340d4edd9bbee4efb2d38068da8cf34f3f014ddbd263e0a77f498b.png",
             "System_RX_79_BD_2_EXAM_Crotch_1.png": "@/units/RX_79_BD_2/system/RX_79_BD_2_EXAM_Crotch_1.png",
             "System_RX_79_BD_2_EXAM_ArmL_1.png": "@/units/RX_79_BD_2/system/RX_79_BD_2_EXAM_ArmL_1.png",
             "System_RX_79_BD_2_EXAM_ArmR_1.png": "@/units/RX_79_BD_2/system/RX_79_BD_2_EXAM_ArmR_1.png",
-            "System_BoostReversing_1_Red.png": "@/units/RX_79_BD_2/system/BoostReversing_1_Red.png",
-            "System_Boost_1_Red.png": "@/units/RX_79_BD_2/system/Boost_1_Red.png",
+            "System_BoostReversing_1_Red.png": "@/shared/equipment/c9c5dbb4ce17c88d669f49c789c3bc8fc6037021a11c7294a095fb84390b957f.png",
+            "System_Boost_1_Red.png": "@/shared/equipment/fe9274720a2bbe33cffbfd57bdb3b21157166be8bfad787a44fd4e630bf9ce5b.png",
             "System_RX_79_BD_2_EXAM_Body_1.png": "@/units/RX_79_BD_2/system/RX_79_BD_2_EXAM_Body_1.png",
-            "System_EF_BeamSaber.png": "@/units/RX_79_BD_2/system/EF_BeamSaber.png",
+            "System_EF_BeamSaber.png": "@/shared/equipment/0d860d2e854d968a73445abe34d99c8cb8747c71babfc47c86cfe4d279b02435.png",
             "System_RX_79_BD_2_EXAM_ShoulderL_1.png": "@/units/RX_79_BD_2/system/RX_79_BD_2_EXAM_ShoulderL_1.png",
             "System_RX_79_BD_2_EXAM_ShoulderR_1.png": "@/units/RX_79_BD_2/system/RX_79_BD_2_EXAM_ShoulderR_1.png",
-            "System_EF_LaterTypeShield_BD_2.png": "@/units/RX_79_BD_2/system/EF_LaterTypeShield_BD_2.png",
+            "System_EF_LaterTypeShield_BD_2.png": "@/shared/equipment/f48dbb96f1cad9fdd9104d823b9aab84deff70e2cf4610ea954b56bc3dacb54d.png",
             "System_RX_79_BD_2_EXAM_Head_1.png": "@/units/RX_79_BD_2/system/RX_79_BD_2_EXAM_Head_1.png",
             "System_RX_79_BD_2_EXAM_Head_1_Close.png": "@/units/RX_79_BD_2/system/RX_79_BD_2_EXAM_Head_1_Close.png"
           }
@@ -601,22 +601,22 @@
             }
           ],
           "textures": {
-            "System_EF_GroundTypeBazooka.png": "@/units/RX_80PR/system/EF_GroundTypeBazooka.png",
+            "System_EF_GroundTypeBazooka.png": "@/shared/equipment/c3c7df4d7fc769c85be04aed377c02cc15feea6be5ca458edd44e1c2967a8b8f.png",
             "System_RX_80PR_HADES_Foot_1.png": "@/units/RX_80PR/system/RX_80PR_HADES_Foot_1.png",
             "System_RX_80PR_HADES_LegL_2.png": "@/units/RX_80PR/system/RX_80PR_HADES_LegL_2.png",
             "System_RX_80PR_HADES_LegR_2.png": "@/units/RX_80PR/system/RX_80PR_HADES_LegR_2.png",
             "System_EF_90mmMG.png": "@/units/RX_80PR/system/EF_90mmMG.png",
-            "System_EF_GroundTypeBeamRifle_PR.png": "@/units/RX_80PR/system/EF_GroundTypeBeamRifle_PR.png",
+            "System_EF_GroundTypeBeamRifle_PR.png": "@/shared/equipment/9f93064b5639850275e157bbcc3e4a94b173b658bb7e4c8796cee8e3a3408ef9.png",
             "System_RX_80PR_HADES_Crotch_1.png": "@/units/RX_80PR/system/RX_80PR_HADES_Crotch_1.png",
             "System_RX_80PR_HADES_ArmL_1.png": "@/units/RX_80PR/system/RX_80PR_HADES_ArmL_1.png",
             "System_RX_80PR_HADES_ArmR_1.png": "@/units/RX_80PR/system/RX_80PR_HADES_ArmR_1.png",
-            "System_BoostReversing_1_Red.png": "@/units/RX_80PR/system/BoostReversing_1_Red.png",
-            "System_Boost_1_Red.png": "@/units/RX_80PR/system/Boost_1_Red.png",
+            "System_BoostReversing_1_Red.png": "@/shared/equipment/c9c5dbb4ce17c88d669f49c789c3bc8fc6037021a11c7294a095fb84390b957f.png",
+            "System_Boost_1_Red.png": "@/shared/equipment/fe9274720a2bbe33cffbfd57bdb3b21157166be8bfad787a44fd4e630bf9ce5b.png",
             "System_RX_80PR_HADES_Body_1.png": "@/units/RX_80PR/system/RX_80PR_HADES_Body_1.png",
-            "System_EF_BeamSaber.png": "@/units/RX_80PR/system/EF_BeamSaber.png",
+            "System_EF_BeamSaber.png": "@/shared/equipment/0d860d2e854d968a73445abe34d99c8cb8747c71babfc47c86cfe4d279b02435.png",
             "System_RX_80PR_HADES_ShoulderL_1.png": "@/units/RX_80PR/system/RX_80PR_HADES_ShoulderL_1.png",
             "System_RX_80PR_HADES_ShoulderR_1.png": "@/units/RX_80PR/system/RX_80PR_HADES_ShoulderR_1.png",
-            "System_EF_GroundTypeShieldKai_PR.png": "@/units/RX_80PR/system/EF_GroundTypeShieldKai_PR.png",
+            "System_EF_GroundTypeShieldKai_PR.png": "@/shared/equipment/1ed8f220d1aa34fd5ea9c33108866660c65d11e2df03cfc131cafbf03a982c51.png",
             "System_RX_80PR_HADES_Head_1.png": "@/units/RX_80PR/system/RX_80PR_HADES_Head_1.png",
             "System_RX_80PR_HADES_Head_1_Close.png": "@/units/RX_80PR/system/RX_80PR_HADES_Head_1_Close.png"
           }
@@ -743,23 +743,23 @@
             }
           ],
           "textures": {
-            "System_EF_GroundTypeBazooka.png": "@/units/RX_80PR_GroundType/system/EF_GroundTypeBazooka.png",
+            "System_EF_GroundTypeBazooka.png": "@/shared/equipment/c3c7df4d7fc769c85be04aed377c02cc15feea6be5ca458edd44e1c2967a8b8f.png",
             "System_RX_80PR_HADES_Foot_1.png": "@/units/RX_80PR_GroundType/system/RX_80PR_HADES_Foot_1.png",
             "System_RX_80PR_HADES_LegL_2.png": "@/units/RX_80PR_GroundType/system/RX_80PR_HADES_LegL_2.png",
             "System_RX_80PR_HADES_LegR_2.png": "@/units/RX_80PR_GroundType/system/RX_80PR_HADES_LegR_2.png",
             "System_EF_90mmMG.png": "@/units/RX_80PR_GroundType/system/EF_90mmMG.png",
-            "System_EF_GroundTypeBeamRifle_PR.png": "@/units/RX_80PR_GroundType/system/EF_GroundTypeBeamRifle_PR.png",
-            "System_EF_180mmCannon.png": "@/units/RX_80PR_GroundType/system/EF_180mmCannon.png",
+            "System_EF_GroundTypeBeamRifle_PR.png": "@/shared/equipment/9f93064b5639850275e157bbcc3e4a94b173b658bb7e4c8796cee8e3a3408ef9.png",
+            "System_EF_180mmCannon.png": "@/shared/equipment/1dd4ba51a6f60e5c789b1bba71ac2c94995644543dd460c9662d72e963ab7b94.png",
             "System_RX_80PR_HADES_Crotch_1.png": "@/units/RX_80PR_GroundType/system/RX_80PR_HADES_Crotch_1.png",
             "System_RX_80PR_HADES_ArmL_1.png": "@/units/RX_80PR_GroundType/system/RX_80PR_HADES_ArmL_1.png",
             "System_RX_80PR_HADES_ArmR_1.png": "@/units/RX_80PR_GroundType/system/RX_80PR_HADES_ArmR_1.png",
-            "System_BoostReversing_1_Red.png": "@/units/RX_80PR_GroundType/system/BoostReversing_1_Red.png",
-            "System_Boost_1_Red.png": "@/units/RX_80PR_GroundType/system/Boost_1_Red.png",
+            "System_BoostReversing_1_Red.png": "@/shared/equipment/c9c5dbb4ce17c88d669f49c789c3bc8fc6037021a11c7294a095fb84390b957f.png",
+            "System_Boost_1_Red.png": "@/shared/equipment/fe9274720a2bbe33cffbfd57bdb3b21157166be8bfad787a44fd4e630bf9ce5b.png",
             "System_RX_80PR_HADES_Body_1.png": "@/units/RX_80PR_GroundType/system/RX_80PR_HADES_Body_1.png",
-            "System_RX_80PR_HADES_Backpack_180mmCannon_1.png": "@/units/RX_80PR_GroundType/system/RX_80PR_HADES_Backpack_180mmCannon_1.png",
+            "System_RX_80PR_HADES_Backpack_180mmCannon_1.png": "@/shared/equipment/33c1cb1210c6cea10abd4b54c4f78b820ddf91d3b40039955b7c1e28b2d71d55.png",
             "System_RX_80PR_HADES_ShoulderL_1.png": "@/units/RX_80PR_GroundType/system/RX_80PR_HADES_ShoulderL_1.png",
             "System_RX_80PR_HADES_ShoulderR_1.png": "@/units/RX_80PR_GroundType/system/RX_80PR_HADES_ShoulderR_1.png",
-            "System_EF_GroundTypeShieldKai_PR.png": "@/units/RX_80PR_GroundType/system/EF_GroundTypeShieldKai_PR.png",
+            "System_EF_GroundTypeShieldKai_PR.png": "@/shared/equipment/1ed8f220d1aa34fd5ea9c33108866660c65d11e2df03cfc131cafbf03a982c51.png",
             "System_RX_80PR_HADES_Head_1.png": "@/units/RX_80PR_GroundType/system/RX_80PR_HADES_Head_1.png",
             "System_RX_80PR_HADES_Head_1_Close.png": "@/units/RX_80PR_GroundType/system/RX_80PR_HADES_Head_1_Close.png"
           }
@@ -1043,9 +1043,9 @@
             "Transform_MS_06V_Eye_1.png": "@/units/MS_06V/transform/MS_06V_Eye_1.png",
             "Transform_ZN_105mmMG.png": "@/units/MS_06V/transform/ZN_105mmMG.png",
             "Transform_MS_06V.png": "@/units/MS_06V/transform/MS_06V.png",
-            "Transform_Boost_1.png": "@/units/MS_06V/transform/Boost_1.png",
-            "Transform_BoostReversing_1.png": "@/units/MS_06V/transform/BoostReversing_1.png",
-            "Transform_MS_06V_Cannon_1.png": "@/units/MS_06V/transform/MS_06V_Cannon_1.png"
+            "Transform_Boost_1.png": "@/shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+            "Transform_BoostReversing_1.png": "@/shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png",
+            "Transform_MS_06V_Cannon_1.png": "@/shared/equipment/53b1a64159eefdc87dade3003fc9d29726d6bc5a33e99076c69e44c2036a4e20.png"
           },
           "animations": {
             "OnMoving": {
@@ -4850,12 +4850,12 @@
             "Transform_RTX_440_GroundTypeRocket.png": "@/units/RTX_440/transform/RTX_440_GroundTypeRocket.png",
             "Transform_RTX_440_GroundTypeMissile.png": "@/units/RTX_440/transform/RTX_440_GroundTypeMissile.png",
             "Transform_RTX_440_GroundTypeMine.png": "@/units/RTX_440/transform/RTX_440_GroundTypeMine.png",
-            "Transform_RTX_440_Cannon_1.png": "@/units/RTX_440/transform/RTX_440_Cannon_1.png",
+            "Transform_RTX_440_Cannon_1.png": "@/shared/equipment/66d6c5a426f423f38d365b0bc2d41589dfa614cd7b7813e024a621652837a2c5.png",
             "Transform_RTX_440_LegL_S_1.png": "@/units/RTX_440/transform/RTX_440_LegL_S_1.png",
             "Transform_RTX_440_LegR_S_1.png": "@/units/RTX_440/transform/RTX_440_LegR_S_1.png",
             "Transform_RTX_440.png": "@/units/RTX_440/transform/RTX_440.png",
-            "Transform_Boost_1.png": "@/units/RTX_440/transform/Boost_1.png",
-            "Transform_BoostReversing_1.png": "@/units/RTX_440/transform/BoostReversing_1.png"
+            "Transform_Boost_1.png": "@/shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+            "Transform_BoostReversing_1.png": "@/shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
           },
           "animations": {
             "EnterPilot": {
@@ -14140,10 +14140,10 @@
             "Transform_RX_75R_LegR_1.png": "@/units/RX_75R/transform/RX_75R_LegR_1.png",
             "Transform_RX_75R_Chassis_1.png": "@/units/RX_75R/transform/RX_75R_Chassis_1.png",
             "Transform_RX_75R_Body_2.png": "@/units/RX_75R/transform/RX_75R_Body_2.png",
-            "Transform_GuntankM.png": "@/units/RX_75R/transform/GuntankM.png",
-            "Transform_Boost_1.png": "@/units/RX_75R/transform/Boost_1.png",
-            "Transform_BoostReversing_1.png": "@/units/RX_75R/transform/BoostReversing_1.png",
-            "Transform_RX_75R_Cannon_1.png": "@/units/RX_75R/transform/RX_75R_Cannon_1.png"
+            "Transform_GuntankM.png": "@/shared/equipment/2930ddba0cc137796f948285d64c849f376c2e3a88cd73d075c92812c5101006.png",
+            "Transform_Boost_1.png": "@/shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+            "Transform_BoostReversing_1.png": "@/shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png",
+            "Transform_RX_75R_Cannon_1.png": "@/shared/equipment/5d694d6c4ea24e7824ab4571c15dadfdbc6377714d440e359e969f95f6bd30fe.png"
           },
           "animations": {
             "OnMoving": {
@@ -17740,10 +17740,10 @@
             "Transform_YMT_05_ShoulderR_1.png": "@/units/YMT_05/transform/YMT_05_ShoulderR_1.png",
             "Transform_YMT_05_Eye_1.png": "@/units/YMT_05/transform/YMT_05_Eye_1.png",
             "Transform_YMT_05_Chassis_1.png": "@/units/YMT_05/transform/YMT_05_Chassis_1.png",
-            "Transform_YMT_05_Cannon_1.png": "@/units/YMT_05/transform/YMT_05_Cannon_1.png",
+            "Transform_YMT_05_Cannon_1.png": "@/shared/equipment/b4fac1e8440f82ed3e749cbd8dd8d6d5fc774a98cf87cf1df5444d4444dc264e.png",
             "Transform_YMT_05.png": "@/units/YMT_05/transform/YMT_05.png",
-            "Transform_Boost_1.png": "@/units/YMT_05/transform/Boost_1.png",
-            "Transform_BoostReversing_1.png": "@/units/YMT_05/transform/BoostReversing_1.png",
+            "Transform_Boost_1.png": "@/shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+            "Transform_BoostReversing_1.png": "@/shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png",
             "Transform_HoverMove_1.png": "@/units/YMT_05/transform/HoverMove_1.png"
           },
           "animations": {
@@ -25733,6 +25733,357 @@
               "ZN_YMT_05_MainCannon_HE",
               "Common_Push_A"
             ]
+          }
+        }
+      }
+    ],
+    "GAT_X102": [
+      {
+        "id": "PhaseShift",
+        "type": "phase_shift",
+        "name": "PS装甲",
+        "icon": "ui/skills/PhaseShiftArmor.png",
+        "hp": 20000,
+        "level": 0.8,
+        "description": "抵抗大量实弹伤害与硬直效果。副武器切换，冷却3秒。消耗PS耐久吸收80%实弹、20%实弹穿甲及40%格斗实弹伤害；不抵抗光束。承伤消耗EN，隐身期间暂停防护。"
+      }
+    ],
+    "GAT_X102_AS": [
+      {
+        "id": "PhaseShift",
+        "type": "phase_shift",
+        "name": "PS装甲",
+        "icon": "ui/skills/PhaseShiftArmor.png",
+        "hp": 20000,
+        "level": 0.8,
+        "description": "抵抗大量实弹伤害与硬直效果。副武器切换，冷却3秒。消耗PS耐久吸收80%实弹、20%实弹穿甲及40%格斗实弹伤害；不抵抗光束。承伤消耗EN，隐身期间暂停防护。"
+      }
+    ],
+    "GAT_X103": [
+      {
+        "id": "PhaseShift",
+        "type": "phase_shift",
+        "name": "PS装甲",
+        "icon": "ui/skills/PhaseShiftArmor.png",
+        "hp": 20000,
+        "level": 0.8,
+        "description": "抵抗大量实弹伤害与硬直效果。副武器切换，冷却3秒。消耗PS耐久吸收80%实弹、20%实弹穿甲及40%格斗实弹伤害；不抵抗光束。承伤消耗EN，隐身期间暂停防护。"
+      }
+    ],
+    "GAT_X105": [
+      {
+        "id": "PhaseShift",
+        "type": "phase_shift",
+        "name": "PS装甲",
+        "icon": "ui/skills/PhaseShiftArmor.png",
+        "hp": 20000,
+        "level": 0.8,
+        "description": "抵抗大量实弹伤害与硬直效果。副武器切换，冷却3秒。消耗PS耐久吸收80%实弹、20%实弹穿甲及40%格斗实弹伤害；不抵抗光束。承伤消耗EN，隐身期间暂停防护。"
+      }
+    ],
+    "GAT_X105_A": [
+      {
+        "id": "PhaseShift",
+        "type": "phase_shift",
+        "name": "PS装甲",
+        "icon": "ui/skills/PhaseShiftArmor.png",
+        "hp": 20000,
+        "level": 0.8,
+        "description": "抵抗大量实弹伤害与硬直效果。副武器切换，冷却3秒。消耗PS耐久吸收80%实弹、20%实弹穿甲及40%格斗实弹伤害；不抵抗光束。承伤消耗EN，隐身期间暂停防护。"
+      }
+    ],
+    "GAT_X105_L": [
+      {
+        "id": "PhaseShift",
+        "type": "phase_shift",
+        "name": "PS装甲",
+        "icon": "ui/skills/PhaseShiftArmor.png",
+        "hp": 20000,
+        "level": 0.8,
+        "description": "抵抗大量实弹伤害与硬直效果。副武器切换，冷却3秒。消耗PS耐久吸收80%实弹、20%实弹穿甲及40%格斗实弹伤害；不抵抗光束。承伤消耗EN，隐身期间暂停防护。"
+      }
+    ],
+    "GAT_X105_S": [
+      {
+        "id": "PhaseShift",
+        "type": "phase_shift",
+        "name": "PS装甲",
+        "icon": "ui/skills/PhaseShiftArmor.png",
+        "hp": 20000,
+        "level": 0.8,
+        "description": "抵抗大量实弹伤害与硬直效果。副武器切换，冷却3秒。消耗PS耐久吸收80%实弹、20%实弹穿甲及40%格斗实弹伤害；不抵抗光束。承伤消耗EN，隐身期间暂停防护。"
+      }
+    ],
+    "GAT_X207": [
+      {
+        "id": "PhaseShift",
+        "type": "phase_shift",
+        "name": "PS装甲",
+        "icon": "ui/skills/PhaseShiftArmor.png",
+        "hp": 20000,
+        "level": 0.8,
+        "description": "抵抗大量实弹伤害与硬直效果。副武器切换，冷却3秒。消耗PS耐久吸收80%实弹、20%实弹穿甲及40%格斗实弹伤害；不抵抗光束。承伤消耗EN，隐身期间暂停防护。"
+      },
+      {
+        "id": "OpticalCamouflage",
+        "type": "optical_camouflage",
+        "name": "海市蜃楼胶质（光学迷彩）",
+        "icon": "ui/skills/OpticalCamouflage.png",
+        "enPerSecond": 5,
+        "description": "F键切换隐身，持续消耗EN；攻击、硬直或较大伤害解除。隐身期间PS暂停并使用灰色贴图；结束后恢复原开关状态。"
+      }
+    ],
+    "GAT_X303": [
+      {
+        "id": "PhaseShift",
+        "type": "phase_shift",
+        "name": "PS装甲",
+        "icon": "ui/skills/PhaseShiftArmor.png",
+        "hp": 20000,
+        "level": 0.8,
+        "description": "抵抗大量实弹伤害与硬直效果。副武器切换，冷却3秒。消耗PS耐久吸收80%实弹、20%实弹穿甲及40%格斗实弹伤害；不抵抗光束。承伤消耗EN，隐身期间暂停防护。"
+      }
+    ],
+    "RX_79_BD_2_NMBS": [
+      {
+        "id": "EXAM",
+        "type": "overdrive",
+        "name": "EXAM系统",
+        "effect": "System_EXAM_1",
+        "sound": {
+          "file": "sounds/Exam_1.ogg",
+          "volume": 0.5
+        },
+        "key": "F",
+        "minHp": 0.15,
+        "heal": 0.25,
+        "hpDrain": 0.015,
+        "stopHp": 0.1,
+        "cooldown": 50,
+        "startDuration": 1.875,
+        "speedMultiplier": 1.3333333333333333,
+        "attackBonus": {
+          "melee": 25,
+          "shooting": 25
+        },
+        "icon": "ui/abilities/EXAM.png",
+        "duration": 60,
+        "form": {
+          "layers": [
+            {
+              "name": "LeftFoot",
+              "texture": "System_RX_79_BD_2_EXAM_Foot_1.png"
+            },
+            {
+              "name": "RightFoot",
+              "texture": "System_RX_79_BD_2_EXAM_Foot_1.png"
+            },
+            {
+              "name": "LeftLeg",
+              "texture": "System_RX_79_BD_2_EXAM_LegL_1.png"
+            },
+            {
+              "name": "RightLeg",
+              "texture": "System_RX_79_BD_2_EXAM_LegR_1.png"
+            },
+            {
+              "name": "EF_GroundTypeBeamRifle_Blue_NotUsing",
+              "texture": "System_EF_GroundTypeBeamRifle_Blue.png"
+            },
+            {
+              "name": "Crotch",
+              "texture": "System_RX_79_BD_2_EXAM_Crotch_1.png"
+            },
+            {
+              "name": "ArmL",
+              "texture": "System_RX_79_BD_2_EXAM_ArmL_1.png"
+            },
+            {
+              "name": "ArmR",
+              "texture": "System_RX_79_BD_2_EXAM_ArmR_1.png"
+            },
+            {
+              "name": "BoostReversing",
+              "texture": "System_BoostReversing_1_Red.png"
+            },
+            {
+              "name": "Boost",
+              "texture": "System_Boost_1_Red.png"
+            },
+            {
+              "name": "Body",
+              "texture": "System_RX_79_BD_2_EXAM_Body_1.png"
+            },
+            {
+              "name": "EF_BeamSaber_Double_AALDF",
+              "texture": "System_EF_BeamSaber.png"
+            },
+            {
+              "name": "EF_BeamSaber_Double_AALDF_L",
+              "texture": "System_EF_BeamSaber.png"
+            },
+            {
+              "name": "EF_GroundTypeBeamRifle_Blue",
+              "texture": "System_EF_GroundTypeBeamRifle_Blue.png"
+            },
+            {
+              "name": "ShoulderL",
+              "texture": "System_RX_79_BD_2_EXAM_ShoulderL_2.png"
+            },
+            {
+              "name": "ShoulderR",
+              "texture": "System_RX_79_BD_2_EXAM_ShoulderR_2.png"
+            },
+            {
+              "name": "Shield",
+              "texture": "System_EF_LaterTypeShield_BD_2.png"
+            },
+            {
+              "name": "Head",
+              "texture": "System_RX_79_BD_2_EXAM_Head_1.png"
+            },
+            {
+              "name": "Head_Close",
+              "texture": "System_RX_79_BD_2_EXAM_Head_1_Close.png"
+            }
+          ],
+          "textures": {
+            "System_RX_79_BD_2_EXAM_Foot_1.png": "@/units/RX_79_BD_2_NMBS/system/RX_79_BD_2_EXAM_Foot_1.png",
+            "System_RX_79_BD_2_EXAM_LegL_1.png": "@/units/RX_79_BD_2_NMBS/system/RX_79_BD_2_EXAM_LegL_1.png",
+            "System_RX_79_BD_2_EXAM_LegR_1.png": "@/units/RX_79_BD_2_NMBS/system/RX_79_BD_2_EXAM_LegR_1.png",
+            "System_EF_GroundTypeBeamRifle_Blue.png": "@/shared/equipment/b46b858cb6340d4edd9bbee4efb2d38068da8cf34f3f014ddbd263e0a77f498b.png",
+            "System_RX_79_BD_2_EXAM_Crotch_1.png": "@/units/RX_79_BD_2_NMBS/system/RX_79_BD_2_EXAM_Crotch_1.png",
+            "System_RX_79_BD_2_EXAM_ArmL_1.png": "@/units/RX_79_BD_2_NMBS/system/RX_79_BD_2_EXAM_ArmL_1.png",
+            "System_RX_79_BD_2_EXAM_ArmR_1.png": "@/units/RX_79_BD_2_NMBS/system/RX_79_BD_2_EXAM_ArmR_1.png",
+            "System_BoostReversing_1_Red.png": "@/shared/equipment/c9c5dbb4ce17c88d669f49c789c3bc8fc6037021a11c7294a095fb84390b957f.png",
+            "System_Boost_1_Red.png": "@/shared/equipment/fe9274720a2bbe33cffbfd57bdb3b21157166be8bfad787a44fd4e630bf9ce5b.png",
+            "System_RX_79_BD_2_EXAM_Body_1.png": "@/units/RX_79_BD_2_NMBS/system/RX_79_BD_2_EXAM_Body_1.png",
+            "System_EF_BeamSaber.png": "@/shared/equipment/0d860d2e854d968a73445abe34d99c8cb8747c71babfc47c86cfe4d279b02435.png",
+            "System_RX_79_BD_2_EXAM_ShoulderL_2.png": "@/units/RX_79_BD_2_NMBS/system/RX_79_BD_2_EXAM_ShoulderL_2.png",
+            "System_RX_79_BD_2_EXAM_ShoulderR_2.png": "@/units/RX_79_BD_2_NMBS/system/RX_79_BD_2_EXAM_ShoulderR_2.png",
+            "System_EF_LaterTypeShield_BD_2.png": "@/shared/equipment/f48dbb96f1cad9fdd9104d823b9aab84deff70e2cf4610ea954b56bc3dacb54d.png",
+            "System_RX_79_BD_2_EXAM_Head_1.png": "@/units/RX_79_BD_2_NMBS/system/RX_79_BD_2_EXAM_Head_1.png",
+            "System_RX_79_BD_2_EXAM_Head_1_Close.png": "@/units/RX_79_BD_2_NMBS/system/RX_79_BD_2_EXAM_Head_1_Close.png"
+          }
+        }
+      }
+    ],
+    "RX_79_BD_3": [
+      {
+        "id": "EXAM",
+        "type": "overdrive",
+        "name": "EXAM系统",
+        "effect": "System_EXAM_1",
+        "sound": {
+          "file": "sounds/Exam_1.ogg",
+          "volume": 0.5
+        },
+        "key": "F",
+        "minHp": 0.15,
+        "heal": 0.25,
+        "hpDrain": 0.015,
+        "stopHp": 0.1,
+        "cooldown": 50,
+        "startDuration": 1.875,
+        "speedMultiplier": 1.3333333333333333,
+        "attackBonus": {
+          "melee": 25,
+          "shooting": 25
+        },
+        "icon": "ui/abilities/EXAM.png",
+        "duration": 60,
+        "form": {
+          "layers": [
+            {
+              "name": "LeftFoot",
+              "texture": "System_RX_79_BD_3_EXAM_Foot_1.png"
+            },
+            {
+              "name": "RightFoot",
+              "texture": "System_RX_79_BD_3_EXAM_Foot_1.png"
+            },
+            {
+              "name": "LeftLeg",
+              "texture": "System_RX_79_BD_3_EXAM_LegL_1.png"
+            },
+            {
+              "name": "RightLeg",
+              "texture": "System_RX_79_BD_3_EXAM_LegR_1.png"
+            },
+            {
+              "name": "EF_GroundTypeBeamRifle_LateType_NotUsing",
+              "texture": "System_EF_GroundTypeBeamRifle.png"
+            },
+            {
+              "name": "Crotch",
+              "texture": "System_RX_79_BD_3_EXAM_Crotch_1.png"
+            },
+            {
+              "name": "ArmL",
+              "texture": "System_RX_79_BD_3_EXAM_ArmL_1.png"
+            },
+            {
+              "name": "ArmR",
+              "texture": "System_RX_79_BD_3_EXAM_ArmR_1.png"
+            },
+            {
+              "name": "BoostReversing",
+              "texture": "System_BoostReversing_1_Red.png"
+            },
+            {
+              "name": "Boost",
+              "texture": "System_Boost_1_Red.png"
+            },
+            {
+              "name": "Body",
+              "texture": "System_RX_79_BD_3_EXAM_Body_1.png"
+            },
+            {
+              "name": "EF_GroundTypeBeamRifle_LateType",
+              "texture": "System_EF_GroundTypeBeamRifle.png"
+            },
+            {
+              "name": "EF_BeamSaber_BF",
+              "texture": "System_EF_BeamSaber.png"
+            },
+            {
+              "name": "ShoulderL",
+              "texture": "System_RX_79_BD_3_EXAM_ShoulderL_1.png"
+            },
+            {
+              "name": "ShoulderR",
+              "texture": "System_RX_79_BD_3_EXAM_ShoulderR_1.png"
+            },
+            {
+              "name": "Shield",
+              "texture": "System_EF_LateStandardTypeShield_BD_3.png"
+            },
+            {
+              "name": "Head",
+              "texture": "System_RX_79_BD_3_EXAM_Head_1.png"
+            },
+            {
+              "name": "Head_Close",
+              "texture": "System_RX_79_BD_3_EXAM_Head_1_Close.png"
+            }
+          ],
+          "textures": {
+            "System_RX_79_BD_3_EXAM_Foot_1.png": "@/units/RX_79_BD_3/system/RX_79_BD_3_EXAM_Foot_1.png",
+            "System_RX_79_BD_3_EXAM_LegL_1.png": "@/units/RX_79_BD_3/system/RX_79_BD_3_EXAM_LegL_1.png",
+            "System_RX_79_BD_3_EXAM_LegR_1.png": "@/units/RX_79_BD_3/system/RX_79_BD_3_EXAM_LegR_1.png",
+            "System_EF_GroundTypeBeamRifle.png": "@/shared/equipment/78956986b31af4ebc16fbccf870ccf12d957152fc09a826d499b7e1266869ca2.png",
+            "System_RX_79_BD_3_EXAM_Crotch_1.png": "@/units/RX_79_BD_3/system/RX_79_BD_3_EXAM_Crotch_1.png",
+            "System_RX_79_BD_3_EXAM_ArmL_1.png": "@/units/RX_79_BD_3/system/RX_79_BD_3_EXAM_ArmL_1.png",
+            "System_RX_79_BD_3_EXAM_ArmR_1.png": "@/units/RX_79_BD_3/system/RX_79_BD_3_EXAM_ArmR_1.png",
+            "System_BoostReversing_1_Red.png": "@/shared/equipment/c9c5dbb4ce17c88d669f49c789c3bc8fc6037021a11c7294a095fb84390b957f.png",
+            "System_Boost_1_Red.png": "@/shared/equipment/fe9274720a2bbe33cffbfd57bdb3b21157166be8bfad787a44fd4e630bf9ce5b.png",
+            "System_RX_79_BD_3_EXAM_Body_1.png": "@/units/RX_79_BD_3/system/RX_79_BD_3_EXAM_Body_1.png",
+            "System_EF_BeamSaber.png": "@/shared/equipment/0d860d2e854d968a73445abe34d99c8cb8747c71babfc47c86cfe4d279b02435.png",
+            "System_RX_79_BD_3_EXAM_ShoulderL_1.png": "@/units/RX_79_BD_3/system/RX_79_BD_3_EXAM_ShoulderL_1.png",
+            "System_RX_79_BD_3_EXAM_ShoulderR_1.png": "@/units/RX_79_BD_3/system/RX_79_BD_3_EXAM_ShoulderR_1.png",
+            "System_EF_LateStandardTypeShield_BD_3.png": "@/shared/equipment/babb857b52ad87a4db1a54b31df28a35bbef196f79c17480f5c19d50e241b656.png",
+            "System_RX_79_BD_3_EXAM_Head_1.png": "@/units/RX_79_BD_3/system/RX_79_BD_3_EXAM_Head_1.png",
+            "System_RX_79_BD_3_EXAM_Head_1_Close.png": "@/units/RX_79_BD_3/system/RX_79_BD_3_EXAM_Head_1_Close.png"
           }
         }
       }

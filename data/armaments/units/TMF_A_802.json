@@ -39,7 +39,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@TMF_A_802"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "巴库",
@@ -50,7 +50,7 @@
       "adaptability": {
         "ground": 100,
         "space": 50,
-        "water": 50,
+        "water": 75,
         "air": 10,
         "atmosphere": 0
       }
@@ -133,5 +133,11 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "Common_Push_A",
+      "EF_BeamSaber_BF_B"
+    ]
   }
 }

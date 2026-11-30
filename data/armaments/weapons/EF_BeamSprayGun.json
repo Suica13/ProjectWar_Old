@@ -1,6 +1,6 @@
 {
   "id": "EF_BeamSprayGun",
-  "name": "光束喷枪_[A/A2动画] Lv1",
+  "name": "光束喷枪_[A/A2动画]",
   "sourceUnit": "RGM_79",
   "weapon": {
     "id": "EF_BeamSprayGun",
@@ -1129,7 +1129,7 @@
       }
     },
     "textures": {
-      "EF_BeamSprayGun.png": "weapons/EF_BeamSprayGun/EF_BeamSprayGun.png"
+      "EF_BeamSprayGun.png": "shared/equipment/7dfce78fc8b0def087565d15b00ebbcfedbfc2040a218ab622576fe394f67535.png"
     }
   },
   "mountType": "handheld",

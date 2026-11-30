@@ -1,0 +1,577 @@
+{
+  "unit": {
+    "schemaVersion": 2,
+    "id": "U_Type_Submarine",
+    "code": "U-Type-Submarine",
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/U_Type_Submarine/U_Type_Submarine.ini",
+    "materials": {
+      "textures": {
+        "U_Type_Submarine.png": "textures/U_Type_Submarine.png",
+        "U_Type_Submarine_Body_1.png": "textures/U_Type_Submarine_Body_1.png",
+        "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png"
+      },
+      "icon": "U_Type_Submarine.png"
+    },
+    "skeleton": {
+      "Turret_U_Type_Submarine_Turret_AMS_L1": {
+        "x": -15,
+        "y": 125,
+        "endDirOffset": 0
+      },
+      "Turret_U_Type_Submarine_Turret_AMS_R1": {
+        "x": 15,
+        "y": 125,
+        "endDirOffset": 0
+      },
+      "Turret_U_Type_Submarine_Turret_MS_M1": {
+        "x": 0,
+        "y": 0,
+        "endDirOffset": 0
+      },
+      "Turret_U_Type_Submarine_Turret_MS_M2": {
+        "x": 0,
+        "y": -20,
+        "endDirOffset": 0
+      },
+      "Turret_U_Type_Submarine_Turret_MS_M3": {
+        "x": 0,
+        "y": -40,
+        "endDirOffset": 0
+      },
+      "Body": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "layers": [
+      {
+        "name": "Body",
+        "texture": "U_Type_Submarine_Body_1.png",
+        "bone": "Body",
+        "order": 4,
+        "scale": 1.25,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {}
+      },
+      {
+        "name": "Boost",
+        "texture": "Boost_1.png",
+        "bone": "Body",
+        "order": 4,
+        "scale": 2,
+        "offset": {
+          "x": -20,
+          "y": -135
+        },
+        "scaleX": 1.25,
+        "scaleY": 2.5,
+        "rotation": 0,
+        "alpha": 0.1,
+        "frames": 3,
+        "frameFps": 12,
+        "frame": 0,
+        "visibleWhen": {
+          "thrustActive": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "Boost_R",
+        "texture": "Boost_1.png",
+        "bone": "Body",
+        "order": 4,
+        "scale": 2,
+        "offset": {
+          "x": 20,
+          "y": -135
+        },
+        "scaleX": -1.25,
+        "scaleY": 2.5,
+        "rotation": 0,
+        "alpha": 0.1,
+        "frames": 3,
+        "frameFps": 12,
+        "frame": 0,
+        "visibleWhen": {
+          "thrustActive": true
+        },
+        "independentClock": true
+      }
+    ],
+    "animations": {
+      "ImportedIdle": "../../animations/ImportedIdle.json"
+    },
+    "stats": {
+      "hp": 75000,
+      "en": 6000,
+      "cost": 500,
+      "adaptability": {
+        "ground": 100,
+        "space": 10,
+        "water": 100,
+        "air": 10,
+        "mountain": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "melee": 0,
+      "shooting": 30,
+      "beam": 0,
+      "shell": 0
+    },
+    "defenses": {
+      "beam": {
+        "percent": 30,
+        "flat": 25
+      },
+      "shell": {
+        "percent": 25,
+        "flat": 25
+      },
+      "melee": {
+        "percent": 20,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 100,
+        "flat": 0
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 0
+    },
+    "sourceStats": {
+      "enBeforeReduction": 6000,
+      "enCapacityMultiplier": 1,
+      "hp": 75000,
+      "walkSpeed": 0.65,
+      "boostSpeed": 1,
+      "turnSpeed": 0.45,
+      "reaction": 75,
+      "shooting": 130,
+      "melee": 100,
+      "nativeTags": [
+        "U_Type_Submarine",
+        "Unit",
+        "Ship",
+        "CmdUnit",
+        "EFSF",
+        "0079",
+        "UC",
+        "LargeUnit",
+        "NavyUnit",
+        "MpUpUnit_X6"
+      ],
+      "nativeSkills": [
+        "AutoRepair",
+        "LaunchAllUnits",
+        "ChangeStyle",
+        "Sonar",
+        "Stealth_Aqua"
+      ],
+      "balanceStatus": "native-level",
+      "accuracy": 100,
+      "unitLevel": 2000,
+      "tacticalMoveBeforeBonus": 4,
+      "adaptability": {
+        "ground": 100,
+        "space": 10,
+        "water": 100,
+        "air": 10,
+        "mountain": 10,
+        "atmosphere": 0
+      },
+      "sensors": {
+        "sight": 20,
+        "radar": 550,
+        "antiDetection": -200
+      },
+      "technologyEra": "0079T1",
+      "actionTurnSpeed": 0.45,
+      "mobilityMoveTarget": 7,
+      "shipHullBeforeReduction": 75000,
+      "shipBalanceMultiplier": 0.7,
+      "shipFactionHullMultiplier": 1.1,
+      "shipFactionAccuracyMultiplier": 1.1,
+      "shipFactionEvasionMultiplier": 1.15,
+      "shipFootprintBeforeCompaction": {
+        "width": 1,
+        "height": 3
+      }
+    },
+    "presentation": {
+      "shield": false,
+      "mapScale": 1,
+      "battleScale": 0.9,
+      "idle": "ImportedIdle",
+      "move": "ImportedIdle",
+      "stagger": "ImportedIdle",
+      "dodge": "ImportedIdle",
+      "deathEffect": "Explosion_Ground_1",
+      "walk": "ImportedIdle",
+      "movement": "ship",
+      "deathType": "large",
+      "moveSoundKey": "moveSound"
+    },
+    "name": "U型潜艇",
+    "faction": "EFSF",
+    "tags": [
+      "EFSF",
+      "0079T1"
+    ],
+    "localization": {
+      "zh": {
+        "name": "U型潜艇",
+        "description": "联邦军制式潜水艇"
+      },
+      "en": {
+        "name": "U-Type Submarine",
+        "description": "Federation Standard Submarine"
+      },
+      "ja": {}
+    },
+    "weapons": {
+      "U_Type_Submarine_Turret_AMS": {
+        "ref": "U_Type_Submarine_Turret_AMS__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/U_Type_Submarine/U_Type_Submarine_Turret_AMS.ini",
+            "barrels": [
+              {
+                "id": "U_Type_Submarine_Turret_AMS",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "U_Type_Submarine_Turret_AMS",
+                "x": 0,
+                "y": 0
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Turret_U_Type_Submarine_Turret_AMS_L1",
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              {
+                "bone": "Turret_U_Type_Submarine_Turret_AMS_R1",
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        }
+      },
+      "U_Type_Submarine_Turret_MS": {
+        "ref": "U_Type_Submarine_Turret_MS__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/U_Type_Submarine/U_Type_Submarine_Turret_MS.ini",
+            "barrels": [
+              {
+                "id": "U_Type_Submarine_Turret_MS",
+                "x": 28.5,
+                "y": 0
+              },
+              {
+                "id": "U_Type_Submarine_Turret_MS",
+                "x": 28.5,
+                "y": 0
+              },
+              {
+                "id": "U_Type_Submarine_Turret_MS",
+                "x": 28.5,
+                "y": 0
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Turret_U_Type_Submarine_Turret_MS_M1",
+                "offset": {
+                  "x": 28.5,
+                  "y": 0
+                },
+                "alternatingOffsetX": -57
+              },
+              {
+                "bone": "Turret_U_Type_Submarine_Turret_MS_M2",
+                "offset": {
+                  "x": 28.5,
+                  "y": 0
+                },
+                "alternatingOffsetX": -57
+              },
+              {
+                "bone": "Turret_U_Type_Submarine_Turret_MS_M3",
+                "offset": {
+                  "x": 28.5,
+                  "y": 0
+                },
+                "alternatingOffsetX": -57
+              }
+            ]
+          }
+        }
+      }
+    },
+    "mechanics": [
+      {
+        "id": "movement",
+        "name": "海军：只能在水域移动和部署",
+        "status": "implemented"
+      },
+      {
+        "id": "AutoRepair",
+        "source": "Template/Unit/Skill/AutoRepair.gw",
+        "status": "adapted",
+        "name": "自动修复：己方行动开始时消耗10 EN恢复10%HP"
+      },
+      {
+        "id": "LaunchAllUnits",
+        "source": "Template/Unit/Skill/LaunchAllUnits.gw",
+        "status": "adapted",
+        "name": "格纳库：搭载、逐台出击、舰毁紧急退出；搭载中每回合恢复25%耐久、50% EN并修复两个随机受损部位"
+      },
+      {
+        "id": "ChangeStyle",
+        "source": "Template/Unit/Skill/ChangeStyle.gw",
+        "status": "review",
+        "name": "姿态切换"
+      },
+      {
+        "id": "Sonar",
+        "source": "Template/Unit/Skill/Sonar.gw",
+        "status": "adapted",
+        "name": "声呐"
+      },
+      {
+        "id": "Stealth_Aqua",
+        "source": "Template/Unit/Skill/Stealth_Aqua.gw",
+        "status": "adapted",
+        "name": "水下隐蔽：位于水中时降低敌方雷达有效距离"
+      },
+      {
+        "id": "SonarScan",
+        "name": "SonarScan",
+        "status": "adapted"
+      }
+    ],
+    "weaponKits": [
+      {
+        "id": "standard",
+        "name": "标准装备",
+        "cost": 0
+      }
+    ],
+    "description": "联邦军制式潜水艇",
+    "skills": [
+      {
+        "id": "SonarScan",
+        "type": "recon",
+        "name": "声呐搜索",
+        "range": 6,
+        "maxUses": 99,
+        "consumeAction": true,
+        "enCost": 15,
+        "waterOnly": true,
+        "effect": "Light_75_NotAttached",
+        "sound": {
+          "file": "../../sounds/Transform_4.ogg",
+          "volume": 0.3
+        }
+      }
+    ],
+    "costBalance": {
+      "nativeLevel": 2000,
+      "levelMultiplier": 0.25,
+      "published": 500
+    },
+    "nativeLayoutRevision": 1,
+    "deferredWeapons": [],
+    "nativeCombatRevision": 1,
+    "unitTags": [
+      "Ship",
+      "Recon",
+      "Transport"
+    ],
+    "transport": {
+      "slotCost": 1,
+      "loadTags": []
+    },
+    "hangars": [
+      {
+        "id": "Hangar_1",
+        "name": "格纳库 1",
+        "capacity": 6,
+        "allowedTags": [
+          "CanLoadInto",
+          "CanLoadIntoSpace",
+          "CanLoadIntoAir"
+        ],
+        "launchRange": 1,
+        "emergencyRange": 3,
+        "source": "Units/CommonUnit/Hangar/Hangar_X6.ini",
+        "sourceUnit": "Hangar_X6"
+      }
+    ],
+    "refits": [],
+    "pilotForms": [],
+    "production": {
+      "enabled": true,
+      "refitFrom": []
+    },
+    "vehicleController": {
+      "type": "ship",
+      "turrets": [
+        {
+          "id": "U_Type_Submarine_Turret_AMS_L1",
+          "name": "U_Type_Submarine_Turret_AMS_L1",
+          "hp": 7500,
+          "bone": "Turret_U_Type_Submarine_Turret_AMS_L1",
+          "x": -15,
+          "y": 125,
+          "idleDir": 0,
+          "arc": 180,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/U_Type_Submarine/U_Type_Submarine_Turret_AMS.ini",
+            "separateSprite": false,
+            "belowHull": false,
+            "decals": []
+          }
+        },
+        {
+          "id": "U_Type_Submarine_Turret_AMS_R1",
+          "name": "U_Type_Submarine_Turret_AMS_R1",
+          "hp": 7500,
+          "bone": "Turret_U_Type_Submarine_Turret_AMS_R1",
+          "x": 15,
+          "y": 125,
+          "idleDir": 0,
+          "arc": 180,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/U_Type_Submarine/U_Type_Submarine_Turret_AMS.ini",
+            "separateSprite": false,
+            "belowHull": false,
+            "decals": []
+          }
+        },
+        {
+          "id": "U_Type_Submarine_Turret_MS_M1",
+          "name": "U_Type_Submarine_Turret_MS_M1",
+          "hp": 7500,
+          "bone": "Turret_U_Type_Submarine_Turret_MS_M1",
+          "x": 0,
+          "y": 0,
+          "idleDir": 0,
+          "arc": 180,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/U_Type_Submarine/U_Type_Submarine_Turret_MS.ini",
+            "separateSprite": false,
+            "belowHull": false,
+            "decals": []
+          }
+        },
+        {
+          "id": "U_Type_Submarine_Turret_MS_M2",
+          "name": "U_Type_Submarine_Turret_MS_M2",
+          "hp": 7500,
+          "bone": "Turret_U_Type_Submarine_Turret_MS_M2",
+          "x": 0,
+          "y": -20,
+          "idleDir": 0,
+          "arc": 180,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/U_Type_Submarine/U_Type_Submarine_Turret_MS.ini",
+            "separateSprite": false,
+            "belowHull": false,
+            "decals": []
+          }
+        },
+        {
+          "id": "U_Type_Submarine_Turret_MS_M3",
+          "name": "U_Type_Submarine_Turret_MS_M3",
+          "hp": 7500,
+          "bone": "Turret_U_Type_Submarine_Turret_MS_M3",
+          "x": 0,
+          "y": -40,
+          "idleDir": 0,
+          "arc": 180,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/U_Type_Submarine/U_Type_Submarine_Turret_MS.ini",
+            "separateSprite": false,
+            "belowHull": false,
+            "decals": []
+          }
+        }
+      ],
+      "flightHeight": 0,
+      "inertia": 1.2
+    },
+    "boostCapacity": 115,
+    "mobility": {
+      "moveSpeed": 0.65,
+      "boostSpeed": 1,
+      "moveRotateSpeed": 25.783100780887047,
+      "boostRotateSpeed": 25.783100780887047,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 1,
+      "moveBackSpeedModifier": 1,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 1,
+      "boostBackSpeedModifier": 1,
+      "boostStartForceSpeed": 1.8666666666666665,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "worldScale": 240,
+      "shield": {},
+      "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+    },
+    "combatRole": "general",
+    "balanceSource": "BattleUniverse",
+    "balanceStatus": "native",
+    "rig": {
+      "version": 1,
+      "space": "legacy-model",
+      "animationSpace": "legacy-model"
+    }
+  },
+  "animations": {},
+  "weapons": [],
+  "skills": [],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      1
+    ]
+  },
+  "kitMelee": {}
+}

@@ -1,0 +1,2238 @@
+{
+  "id": "GwazineClass_Turret_AA",
+  "name": "对空机枪",
+  "sourceUnit": "GwazineClass",
+  "mountType": "fixed",
+  "compatibleUnits": [
+    "GwazineClass"
+  ],
+  "weapon": {
+    "name": "对空机枪",
+    "type": "shell",
+    "min": 1,
+    "max": 2,
+    "hit": 125,
+    "en": 50,
+    "sourceName": "GwazineClass_Turret_AA",
+    "sourceHit": 125,
+    "hitMultiplier": 1,
+    "hitBonus": 0,
+    "slot": "secondary",
+    "clip": null,
+    "damagePerShot": 300,
+    "damageComponents": {
+      "shell": 250,
+      "shellAP": 50
+    },
+    "hitsPerShot": 1,
+    "attack": {
+      "steps": [
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 2,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 3,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 4,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L3",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 5,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R3",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 6,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L4",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 7,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R4",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 8,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L5",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 9,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R5",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L1",
+          "delay": 0.2,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 2,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 3,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 4,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L3",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 5,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R3",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 6,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L4",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 7,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R4",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 8,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L5",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 9,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R5",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L1",
+          "delay": 0.2,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 2,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 3,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 4,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L3",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 5,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R3",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 6,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L4",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 7,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R4",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 8,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L5",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 9,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R5",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L1",
+          "delay": 0.2,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 2,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 3,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 4,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L3",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 5,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R3",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 6,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L4",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 7,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R4",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 8,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L5",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 9,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R5",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L1",
+          "delay": 0.2,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 2,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 3,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 4,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L3",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 5,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R3",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 6,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L4",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 7,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R4",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 8,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L5",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 9,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R5",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L1",
+          "delay": 0.2,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 2,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 3,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 4,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L3",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 5,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R3",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 6,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L4",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 7,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R4",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 8,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L5",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 9,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R5",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L1",
+          "delay": 0.2,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 2,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 3,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 4,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L3",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 5,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R3",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 6,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L4",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 7,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R4",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 8,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L5",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 9,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R5",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L1",
+          "delay": 0.2,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 2,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 3,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 4,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L3",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 5,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R3",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 6,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L4",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 7,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R4",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 8,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L5",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 9,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R5",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L1",
+          "delay": 0.2,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 2,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 3,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 4,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L3",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 5,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R3",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 6,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L4",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 7,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R4",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 8,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L5",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 9,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R5",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L1",
+          "delay": 0.2,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 2,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 3,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 4,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L3",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 5,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R3",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 6,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L4",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 7,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R4",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 8,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_L5",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 0,
+          "muzzleIndex": 9,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "GwazineClass_Turret_AA_R5",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        }
+      ],
+      "startAnimation": null
+    },
+    "partBreakModifier": 1,
+    "changeHeldWeapon": false,
+    "projectile": {
+      "texture": "../../projectiles/MG_1.png",
+      "scale": 0.25,
+      "speed": 90,
+      "forwardOffset": -10,
+      "rotation": 0,
+      "spreadDegrees": 6,
+      "spreadAngle": 6
+    },
+    "hitEffect": "MG_Hit_1_S",
+    "sound": {
+      "file": "../../sounds/MachineGun_2.ogg",
+      "volume": 0.3
+    },
+    "targetModifiers": {
+      "air": 1.5,
+      "water": 1,
+      "ground": 1,
+      "space": 1
+    },
+    "moduleIds": [
+      "GwazineClass_Turret_AA_L1",
+      "GwazineClass_Turret_AA_R1",
+      "GwazineClass_Turret_AA_L2",
+      "GwazineClass_Turret_AA_R2",
+      "GwazineClass_Turret_AA_L3",
+      "GwazineClass_Turret_AA_R3",
+      "GwazineClass_Turret_AA_L4",
+      "GwazineClass_Turret_AA_R4",
+      "GwazineClass_Turret_AA_L5",
+      "GwazineClass_Turret_AA_R5"
+    ],
+    "muzzleEffects": [
+      "MG_Fire_1_S",
+      "MG_Fire_1_S",
+      "MG_Fire_1_S",
+      "MG_Fire_1_S",
+      "MG_Fire_1_S",
+      "MG_Fire_1_S",
+      "MG_Fire_1_S",
+      "MG_Fire_1_S",
+      "MG_Fire_1_S",
+      "MG_Fire_1_S"
+    ],
+    "category": "machine_gun",
+    "nativePayload": {
+      "ShellDamage": 250,
+      "ShellAPDamage": 50,
+      "DpDamage": 5,
+      "WeaponAccuracy": 125,
+      "PartBreakModifier": 1,
+      "CockpitBreakModifier": 0.5,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiSizeLargeDamage": 1,
+      "AntiSizeSmallDamage": 0.75,
+      "AntiSizeLargeAccuracy": 1,
+      "AntiSizeSmallAccuracy": 0.75,
+      "AntiBuilding": 1,
+      "AntiAqua": 1,
+      "AntiAir": 1.5,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "HeightChangeSpeed": 2,
+      "HeightHitRange": 25,
+      "ProjectileSpeed": 90,
+      "ProjectileSpread": 6,
+      "ProjectileLife": 7.5
+    },
+    "antiSize": {
+      "small": {
+        "damage": 0.75,
+        "accuracy": 0.75
+      },
+      "large": {
+        "damage": 1,
+        "accuracy": 1
+      }
+    },
+    "nativeTiming": {
+      "source": "Units/BattleUnits/GwazineClass/GwazineClass_Turret_AA.ini",
+      "barrel": "GwazineClass_Turret_AA",
+      "entry": "automatic_turret",
+      "cooldown": 2,
+      "duration": 1.8,
+      "firstShot": 0,
+      "lastShot": 1.8,
+      "firingEvents": 100,
+      "projectiles": 100,
+      "declaredEnergy": 0.5,
+      "energyMode": "perShot",
+      "energyPerEmission": 0.5,
+      "energy": 50,
+      "actions": []
+    },
+    "rangeRole": "ship_anti_air",
+    "actionCost": 2,
+    "shipAntiAirBeforeReduction": [
+      {
+        "shots": 1,
+        "muzzleIndex": 0,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L1",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 1,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R1",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 2,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L2",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 3,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R2",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 4,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L3",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 5,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R3",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 6,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L4",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 7,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R4",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 8,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L5",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 9,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R5",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 0,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L1",
+        "delay": 0.2
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 1,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R1",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 2,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L2",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 3,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R2",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 4,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L3",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 5,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R3",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 6,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L4",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 7,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R4",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 8,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L5",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 9,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R5",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 0,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L1",
+        "delay": 0.2
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 1,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R1",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 2,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L2",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 3,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R2",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 4,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L3",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 5,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R3",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 6,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L4",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 7,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R4",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 8,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L5",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 9,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R5",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 0,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L1",
+        "delay": 0.2
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 1,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R1",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 2,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L2",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 3,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R2",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 4,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L3",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 5,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R3",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 6,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L4",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 7,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R4",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 8,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L5",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 9,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R5",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 0,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L1",
+        "delay": 0.2
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 1,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R1",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 2,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L2",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 3,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R2",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 4,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L3",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 5,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R3",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 6,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L4",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 7,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R4",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 8,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L5",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 9,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R5",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 0,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L1",
+        "delay": 0.2
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 1,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R1",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 2,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L2",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 3,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R2",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 4,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L3",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 5,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R3",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 6,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L4",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 7,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R4",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 8,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L5",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 9,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R5",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 0,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L1",
+        "delay": 0.2
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 1,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R1",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 2,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L2",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 3,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R2",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 4,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L3",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 5,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R3",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 6,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L4",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 7,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R4",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 8,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L5",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 9,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R5",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 0,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L1",
+        "delay": 0.2
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 1,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R1",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 2,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L2",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 3,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R2",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 4,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L3",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 5,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R3",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 6,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L4",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 7,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R4",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 8,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L5",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 9,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R5",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 0,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L1",
+        "delay": 0.2
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 1,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R1",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 2,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L2",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 3,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R2",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 4,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L3",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 5,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R3",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 6,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L4",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 7,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R4",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 8,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L5",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 9,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R5",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 0,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L1",
+        "delay": 0.2
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 1,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R1",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 2,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L2",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 3,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R2",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 4,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L3",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 5,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R3",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 6,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L4",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 7,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R4",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 8,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_L5",
+        "delay": 0
+      },
+      {
+        "shots": 1,
+        "muzzleIndex": 9,
+        "partBreakModifier": 1,
+        "requiredParts": [],
+        "moduleId": "GwazineClass_Turret_AA_R5",
+        "delay": 0
+      }
+    ],
+    "shipDamageBeforeReduction": {
+      "damagePerShot": 300,
+      "damageComponents": {
+        "shell": 250,
+        "shellAP": 50
+      }
+    },
+    "shipDamageMultiplier": 0.75,
+    "level": 1,
+    "levelSource": "Units/BattleUnits/GwazineClass/GwazineClass_Turret_AA.ini",
+    "localization": {
+      "zh": {
+        "name": "对空机枪"
+      },
+      "en": {
+        "name": "Anti-Air Machine Gun"
+      },
+      "ja": {
+        "name": "対空機銃"
+      }
+    },
+    "requiredParts": [],
+    "source": {
+      "file": "Units/BattleUnits/GwazineClass/GwazineClass_Turret_AA.ini",
+      "barrels": [
+        {
+          "id": "GwazineClass_Turret_AA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "id": "GwazineClass_Turret_AA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "id": "GwazineClass_Turret_AA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "id": "GwazineClass_Turret_AA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "id": "GwazineClass_Turret_AA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "id": "GwazineClass_Turret_AA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "id": "GwazineClass_Turret_AA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "id": "GwazineClass_Turret_AA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "id": "GwazineClass_Turret_AA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "id": "GwazineClass_Turret_AA",
+          "x": 2,
+          "y": 6
+        }
+      ]
+    },
+    "muzzle": {
+      "mounts": [
+        {
+          "bone": "Turret_GwazineClass_Turret_AA_L1",
+          "offset": {
+            "x": 2,
+            "y": 6
+          },
+          "alternatingOffsetX": -4
+        },
+        {
+          "bone": "Turret_GwazineClass_Turret_AA_R1",
+          "offset": {
+            "x": 2,
+            "y": 6
+          },
+          "alternatingOffsetX": -4
+        },
+        {
+          "bone": "Turret_GwazineClass_Turret_AA_L2",
+          "offset": {
+            "x": 2,
+            "y": 6
+          },
+          "alternatingOffsetX": -4
+        },
+        {
+          "bone": "Turret_GwazineClass_Turret_AA_R2",
+          "offset": {
+            "x": 2,
+            "y": 6
+          },
+          "alternatingOffsetX": -4
+        },
+        {
+          "bone": "Turret_GwazineClass_Turret_AA_L3",
+          "offset": {
+            "x": 2,
+            "y": 6
+          },
+          "alternatingOffsetX": -4
+        },
+        {
+          "bone": "Turret_GwazineClass_Turret_AA_R3",
+          "offset": {
+            "x": 2,
+            "y": 6
+          },
+          "alternatingOffsetX": -4
+        },
+        {
+          "bone": "Turret_GwazineClass_Turret_AA_L4",
+          "offset": {
+            "x": 2,
+            "y": 6
+          },
+          "alternatingOffsetX": -4
+        },
+        {
+          "bone": "Turret_GwazineClass_Turret_AA_R4",
+          "offset": {
+            "x": 2,
+            "y": 6
+          },
+          "alternatingOffsetX": -4
+        },
+        {
+          "bone": "Turret_GwazineClass_Turret_AA_L5",
+          "offset": {
+            "x": 2,
+            "y": 6
+          },
+          "alternatingOffsetX": -4
+        },
+        {
+          "bone": "Turret_GwazineClass_Turret_AA_R5",
+          "offset": {
+            "x": 2,
+            "y": 6
+          },
+          "alternatingOffsetX": -4
+        }
+      ]
+    },
+    "id": "GwazineClass_Turret_AA",
+    "balanceTemplate": "native_vehicle",
+    "balanceStatus": "native",
+    "switchAnimation": false,
+    "continuousFirePose": false,
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0,
+        "barrel": 1
+      },
+      {
+        "time": 0,
+        "barrel": 2
+      },
+      {
+        "time": 0,
+        "barrel": 3
+      },
+      {
+        "time": 0,
+        "barrel": 4
+      },
+      {
+        "time": 0,
+        "barrel": 5
+      },
+      {
+        "time": 0,
+        "barrel": 6
+      },
+      {
+        "time": 0,
+        "barrel": 7
+      },
+      {
+        "time": 0,
+        "barrel": 8
+      },
+      {
+        "time": 0,
+        "barrel": 9
+      },
+      {
+        "time": 0.2,
+        "barrel": 10
+      },
+      {
+        "time": 0.2,
+        "barrel": 11
+      },
+      {
+        "time": 0.2,
+        "barrel": 12
+      },
+      {
+        "time": 0.2,
+        "barrel": 13
+      },
+      {
+        "time": 0.2,
+        "barrel": 14
+      },
+      {
+        "time": 0.2,
+        "barrel": 15
+      },
+      {
+        "time": 0.2,
+        "barrel": 16
+      },
+      {
+        "time": 0.2,
+        "barrel": 17
+      },
+      {
+        "time": 0.2,
+        "barrel": 18
+      },
+      {
+        "time": 0.2,
+        "barrel": 19
+      },
+      {
+        "time": 0.4,
+        "barrel": 0
+      },
+      {
+        "time": 0.4,
+        "barrel": 1
+      },
+      {
+        "time": 0.4,
+        "barrel": 2
+      },
+      {
+        "time": 0.4,
+        "barrel": 3
+      },
+      {
+        "time": 0.4,
+        "barrel": 4
+      },
+      {
+        "time": 0.4,
+        "barrel": 5
+      },
+      {
+        "time": 0.4,
+        "barrel": 6
+      },
+      {
+        "time": 0.4,
+        "barrel": 7
+      },
+      {
+        "time": 0.4,
+        "barrel": 8
+      },
+      {
+        "time": 0.4,
+        "barrel": 9
+      },
+      {
+        "time": 0.6000000000000001,
+        "barrel": 10
+      },
+      {
+        "time": 0.6000000000000001,
+        "barrel": 11
+      },
+      {
+        "time": 0.6000000000000001,
+        "barrel": 12
+      },
+      {
+        "time": 0.6000000000000001,
+        "barrel": 13
+      },
+      {
+        "time": 0.6000000000000001,
+        "barrel": 14
+      },
+      {
+        "time": 0.6000000000000001,
+        "barrel": 15
+      },
+      {
+        "time": 0.6000000000000001,
+        "barrel": 16
+      },
+      {
+        "time": 0.6000000000000001,
+        "barrel": 17
+      },
+      {
+        "time": 0.6000000000000001,
+        "barrel": 18
+      },
+      {
+        "time": 0.6000000000000001,
+        "barrel": 19
+      },
+      {
+        "time": 0.8,
+        "barrel": 0
+      },
+      {
+        "time": 0.8,
+        "barrel": 1
+      },
+      {
+        "time": 0.8,
+        "barrel": 2
+      },
+      {
+        "time": 0.8,
+        "barrel": 3
+      },
+      {
+        "time": 0.8,
+        "barrel": 4
+      },
+      {
+        "time": 0.8,
+        "barrel": 5
+      },
+      {
+        "time": 0.8,
+        "barrel": 6
+      },
+      {
+        "time": 0.8,
+        "barrel": 7
+      },
+      {
+        "time": 0.8,
+        "barrel": 8
+      },
+      {
+        "time": 0.8,
+        "barrel": 9
+      }
+    ],
+    "volley": {
+      "count": 50,
+      "interval": 0.1
+    },
+    "burst": {
+      "count": 50,
+      "interval": 0.1,
+      "cooldown": 2
+    },
+    "energyMode": "free",
+    "energyCost": 0.5,
+    "infiniteAmmo": true,
+    "explicitLifetime": true,
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "windup": 0,
+      "switchTime": 0.1,
+      "interval": 2,
+      "speed": 1800,
+      "range": 1350,
+      "lifetime": 0.75
+    },
+    "icon": "ui/weapon-icons/Grenade_2.png",
+    "accuracyDefaultsVersion": 1,
+    "turretSweep": {
+      "degrees": 35,
+      "duration": 1.8,
+      "cycles": 1
+    }
+  },
+  "presentation": {
+    "layers": [],
+    "textures": {},
+    "animations": {}
+  }
+}

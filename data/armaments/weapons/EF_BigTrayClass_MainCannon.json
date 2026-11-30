@@ -1,0 +1,247 @@
+{
+  "id": "EF_BigTrayClass_MainCannon",
+  "name": "加农炮",
+  "sourceUnit": "BigTrayClass",
+  "mountType": "handheld",
+  "compatibleUnits": [
+    "BigTrayClass"
+  ],
+  "weapon": {
+    "name": "加农炮",
+    "type": "shell",
+    "min": 3,
+    "max": 8,
+    "hit": 60,
+    "en": 0,
+    "sourceName": "EF_BigTrayClass_MainCannon",
+    "sourceHit": 75,
+    "hitMultiplier": 1,
+    "hitBonus": 0,
+    "slot": "primary",
+    "clip": null,
+    "damagePerShot": 8000,
+    "damageComponents": {
+      "shell": 8000
+    },
+    "hitsPerShot": 1,
+    "attack": {
+      "steps": [
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 0.5,
+          "requiredParts": [],
+          "delay": 3.2,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 0.5,
+          "requiredParts": [],
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "delay": 1.5,
+          "shipDamageBeforeReduction": {}
+        }
+      ],
+      "startAnimation": null
+    },
+    "partBreakModifier": 0.5,
+    "changeHeldWeapon": false,
+    "projectile": {
+      "texture": "../../projectiles/Cannon_1.png",
+      "scale": 0.75,
+      "speed": 5,
+      "forwardOffset": -5,
+      "rotation": 0,
+      "spreadDegrees": 0,
+      "spreadAngle": 0
+    },
+    "hitEffect": "Explosion_Hit_2_L",
+    "sound": {
+      "file": "../../sounds/ShellCannon_5.ogg",
+      "volume": 0.6
+    },
+    "targetModifiers": {
+      "air": 0.5,
+      "water": 0.75,
+      "ground": 1,
+      "space": 1
+    },
+    "muzzleEffects": [
+      "Cannon_Fire_1",
+      "Cannon_Fire_1"
+    ],
+    "mergedPositions": [
+      "EF_BigTrayClass_MainCannon",
+      "EF_BigTrayClass_MainCannon_L"
+    ],
+    "category": "cannon",
+    "nativePayload": {
+      "ShellDamage": 8000,
+      "DpDamage": 500,
+      "WeaponAccuracy": 75,
+      "PartBreakModifier": 0.5,
+      "CockpitBreakModifier": 0.5,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiBuilding": 3,
+      "AntiAqua": 0.75,
+      "AntiAir": 0.5,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "AntiSizeLargeDamage": 1.25,
+      "AntiSizeSmallDamage": 0.75,
+      "AntiSizeLargeAccuracy": 1.25,
+      "AntiSizeSmallAccuracy": 0.75,
+      "HeightChangeSpeed": 0.5,
+      "HeightHitRange": 10,
+      "ProjectileSpeed": 0,
+      "ProjectileSpread": 0,
+      "ProjectileExplosionRange": 30,
+      "ProjectileLife": 0,
+      "ProjectileBlastRange": 60,
+      "ProjectileBlastDamageModifier": 0.2,
+      "ProjectileBlastDpModifier": 1
+    },
+    "antiSize": {
+      "small": {
+        "damage": 0.75,
+        "accuracy": 0.75
+      },
+      "large": {
+        "damage": 1.25,
+        "accuracy": 1.25
+      },
+      "medium": {
+        "damage": 1,
+        "accuracy": 0.75
+      }
+    },
+    "nativeTiming": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_BigTrayClass_MainCannon.gw",
+      "barrel": "EF_BigTrayClass_MainCannon",
+      "entry": "action_EF_BigTrayClass_MainCannon_Trigger",
+      "cooldown": 120,
+      "duration": 4.7,
+      "firstShot": 3.2,
+      "lastShot": 3.2,
+      "firingEvents": 2,
+      "projectiles": 2,
+      "declaredEnergy": 0,
+      "energyMode": "perVolley",
+      "energyPerEmission": 0,
+      "energy": 0,
+      "actions": [
+        "action_EF_BigTrayClass_MainCannon_Trigger",
+        "hiddenAction_SendEnemyTryAttack_Shoot",
+        "hiddenAction_SetAttackingCantAimOn",
+        "hiddenAction_SetOnSkillOn",
+        "hiddenAction_EF_BigTrayClass_MainCannon_SetWeaponIndex",
+        "hiddenAction_EF_BigTrayClass_MainCannon_B1_Step_1",
+        "hiddenAction_EF_BigTrayClass_MainCannon_Fire_Step_1",
+        "hiddenAction_EF_BigTrayClass_MainCannon_Fire_Step_2",
+        "hiddenAction_EF_BigTrayClass_MainCannon_Fire_Step_3",
+        "hiddenAction_EF_BigTrayClass_MainCannon_Fire_Step_3_Sub",
+        "hiddenAction_EF_BigTrayClass_MainCannon_Fire_Step_Final",
+        "hiddenAction_SetOnSkillOff",
+        "hiddenAction_SetAttackingOff",
+        "hiddenAction_SetAttackingCantTurnOff",
+        "hiddenAction_SetAttackingCantAimOff"
+      ]
+    },
+    "actionCost": 3,
+    "shipExplosiveAccuracyMultiplier": 0.8,
+    "shipDamageBeforeReduction": {
+      "damagePerShot": 8000,
+      "damageComponents": {
+        "shell": 8000
+      }
+    },
+    "shipDamageMultiplier": 0.75,
+    "level": 1,
+    "levelSource": "Units/BattleUnits/Weapon/Shell/EF_BigTrayClass_MainCannon.gw",
+    "requiredParts": [],
+    "source": {
+      "file": "Units/BattleUnits/Weapon/Shell/EF_BigTrayClass_MainCannon.gw",
+      "barrels": [
+        {
+          "id": "EF_BigTrayClass_MainCannon",
+          "x": 30,
+          "y": 75
+        },
+        {
+          "id": "EF_BigTrayClass_MainCannon_L",
+          "x": -30,
+          "y": 75
+        }
+      ]
+    },
+    "muzzle": {
+      "mounts": [
+        {
+          "bone": "Body",
+          "offset": {
+            "x": 30,
+            "y": 75
+          }
+        },
+        {
+          "bone": "Body",
+          "offset": {
+            "x": -30,
+            "y": 75
+          }
+        }
+      ]
+    },
+    "id": "EF_BigTrayClass_MainCannon",
+    "balanceTemplate": "native_vehicle",
+    "balanceStatus": "native",
+    "switchAnimation": false,
+    "continuousFirePose": false,
+    "fireCycle": [
+      {
+        "time": 3.2,
+        "barrel": 0
+      },
+      {
+        "time": 3.2,
+        "barrel": 1
+      }
+    ],
+    "volley": {
+      "count": 2,
+      "interval": 0.1
+    },
+    "burst": {
+      "count": 2,
+      "interval": 0.1,
+      "cooldown": 120
+    },
+    "energyMode": "free",
+    "energyCost": 0,
+    "infiniteAmmo": true,
+    "explicitLifetime": true,
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "windup": 0,
+      "switchTime": 0.1,
+      "interval": 120,
+      "speed": 1200,
+      "range": 2400,
+      "lifetime": 2
+    },
+    "icon": "ui/weapon-icons/Bazooka_1.png",
+    "accuracyDefaultsVersion": 1
+  },
+  "presentation": {
+    "layers": [],
+    "textures": {},
+    "animations": {}
+  }
+}

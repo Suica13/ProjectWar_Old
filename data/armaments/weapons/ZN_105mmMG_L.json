@@ -633,7 +633,7 @@
       }
     },
     "textures": {
-      "ZN_105mmMG.png": "weapons/ZN_105mmMG_L/ZN_105mmMG.png"
+      "ZN_105mmMG.png": "shared/equipment/f39e6062e3b5b3805d35330abeb7a4948c2790a31ae9263958ee7589acea7d74.png"
     }
   },
   "nativeBalanceSource": {

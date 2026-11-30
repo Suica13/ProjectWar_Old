@@ -1,0 +1,192 @@
+{
+  "layers": [
+    {
+      "name": "Body",
+      "texture": "HimalayaClass_Body_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 1.25,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "HimalayaClass_Turret_AA_M1",
+      "bone": "Turret_HimalayaClass_Turret_AA_M1",
+      "moduleId": "HimalayaClass_Turret_AA_M1",
+      "texture": "HimalayaClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HimalayaClass_Turret_AA_M2",
+      "bone": "Turret_HimalayaClass_Turret_AA_M2",
+      "moduleId": "HimalayaClass_Turret_AA_M2",
+      "texture": "HimalayaClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HimalayaClass_Turret_AA_M3",
+      "bone": "Turret_HimalayaClass_Turret_AA_M3",
+      "moduleId": "HimalayaClass_Turret_AA_M3",
+      "texture": "HimalayaClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HimalayaClass_Turret_AA_M4",
+      "bone": "Turret_HimalayaClass_Turret_AA_M4",
+      "moduleId": "HimalayaClass_Turret_AA_M4",
+      "texture": "HimalayaClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HimalayaClass_Turret_CN_M1",
+      "bone": "Turret_HimalayaClass_Turret_CN_M1",
+      "moduleId": "HimalayaClass_Turret_CN_M1",
+      "texture": "HimalayaClass_Turret_CN_1.png",
+      "order": 5.005,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HimalayaClass_Turret_MS_M1",
+      "bone": "Turret_HimalayaClass_Turret_MS_M1",
+      "moduleId": "HimalayaClass_Turret_MS_M1",
+      "texture": "HimalayaClass_Turret_MS_1.png",
+      "order": 5.005,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "HimalayaClass_Turret_MS_M2",
+      "bone": "Turret_HimalayaClass_Turret_MS_M2",
+      "moduleId": "HimalayaClass_Turret_MS_M2",
+      "texture": "HimalayaClass_Turret_MS_1.png",
+      "order": 5.005,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  ],
+  "materials": {
+    "HimalayaClass.png": "textures/HimalayaClass.png",
+    "HimalayaClass_Body_1.png": "textures/HimalayaClass_Body_1.png",
+    "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+    "HimalayaClass_Turret_CN_1.png": "textures/HimalayaClass_Turret_CN_1.png",
+    "HimalayaClass_Turret_MS_1.png": "textures/HimalayaClass_Turret_MS_1.png",
+    "HimalayaClass_Turret_AA_1.png": "textures/HimalayaClass_Turret_AA_1.png"
+  },
+  "animations": {
+    "ImportedIdle": {
+      "duration": 1,
+      "curves": {}
+    },
+    "Common_Idle": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMoving": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMovingWalk": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMovingReversing": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Guard": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Dead": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Stun": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Daze": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Stagger": {
+      "duration": 1,
+      "bones": {}
+    }
+  },
+  "originalSlots": {
+    "1": "HimalayaClass_Turret_CN",
+    "3": "HimalayaClass_Turret_MS"
+  },
+  "originalKitMelee": {},
+  "originalKitSlots": {
+    "standard": 1
+  },
+  "originalKitMainSlots": {
+    "standard": [
+      1,
+      3
+    ]
+  },
+  "originalKits": [
+    {
+      "id": "standard",
+      "name": "标准装备",
+      "cost": 0
+    }
+  ]
+}

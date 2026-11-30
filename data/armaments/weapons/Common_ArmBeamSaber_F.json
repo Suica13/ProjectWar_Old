@@ -1,10 +1,10 @@
 {
   "id": "Common_ArmBeamSaber_F",
-  "name": "腕部光束军刀_F Lv1",
+  "name": "腕部光束军刀_F",
   "sourceUnit": null,
   "weapon": {
     "id": "Common_ArmBeamSaber_F",
-    "name": "腕部光束军刀_F Lv1",
+    "name": "腕部光束军刀_F",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -83,7 +83,7 @@
     },
     "localization": {
       "zh": {
-        "name": "腕部光束军刀_F Lv1"
+        "name": "腕部光束军刀_F"
       }
     },
     "requiredParts": [
@@ -160,7 +160,7 @@
       }
     ],
     "textures": {
-      "Common_ArmBeamSaber.png": "weapons/Common_ArmBeamSaber_F/Common_ArmBeamSaber.png"
+      "Common_ArmBeamSaber.png": "shared/equipment/bfbe1b554ae001fb247fa610dc0e2786940d923218313e0c6e68e7d1519d75f9.png"
     },
     "animations": {
       "Common_Melee_F": {

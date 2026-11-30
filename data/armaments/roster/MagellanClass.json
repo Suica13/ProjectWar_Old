@@ -1,0 +1,1634 @@
+{
+  "unit": {
+    "schemaVersion": 2,
+    "id": "MagellanClass",
+    "code": "MagellanClass",
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MagellanClass/MagellanClass.ini",
+    "materials": {
+      "textures": {
+        "MagellanClass.png": "textures/MagellanClass.png",
+        "MagellanClass_Body_1.png": "textures/MagellanClass_Body_1.png",
+        "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+        "RooketBooster.png": "../../shared/equipment/04b012a24803a5d9a80fa20ba73e1785831d475c50e42a3a3bbe9657c7c8f6f0.png",
+        "MagellanClass_Turret_BeamCannon_1.png": "textures/MagellanClass_Turret_BeamCannon_1.png",
+        "MagellanClass_Turret_BeamCannon_2.png": "textures/MagellanClass_Turret_BeamCannon_2.png",
+        "MagellanClass_Turret_AA_1.png": "textures/MagellanClass_Turret_AA_1.png"
+      },
+      "icon": "MagellanClass.png"
+    },
+    "skeleton": {
+      "Turret_MagellanClass_Turret_BeamCannon_M1": {
+        "x": 0,
+        "y": 157,
+        "endDirOffset": 0
+      },
+      "Turret_MagellanClass_Turret_BeamCannon_M2": {
+        "x": 0,
+        "y": 155,
+        "endDirOffset": 0
+      },
+      "Turret_MagellanClass_Turret_BeamCannon_M3": {
+        "x": 0,
+        "y": 9,
+        "endDirOffset": 0
+      },
+      "Turret_MagellanClass_Turret_BeamCannon_L1": {
+        "x": -35,
+        "y": 10,
+        "endDirOffset": -25
+      },
+      "Turret_MagellanClass_Turret_BeamCannon_R1": {
+        "x": 35,
+        "y": 10,
+        "endDirOffset": 25
+      },
+      "Turret_MagellanClass_Turret_BeamCannon_L2": {
+        "x": -35,
+        "y": -140,
+        "endDirOffset": 205
+      },
+      "Turret_MagellanClass_Turret_BeamCannon_R2": {
+        "x": 35,
+        "y": -140,
+        "endDirOffset": 155
+      },
+      "Turret_MagellanClass_Turret_AMS_L1": {
+        "x": -15,
+        "y": 75,
+        "endDirOffset": 0
+      },
+      "Turret_MagellanClass_Turret_AMS_R1": {
+        "x": 15,
+        "y": 75,
+        "endDirOffset": 0
+      },
+      "Turret_MagellanClass_Turret_AA_L1": {
+        "x": -27,
+        "y": -83,
+        "endDirOffset": -90
+      },
+      "Turret_MagellanClass_Turret_AA_R1": {
+        "x": 27,
+        "y": -83,
+        "endDirOffset": 90
+      },
+      "Turret_MagellanClass_Turret_AA_L2": {
+        "x": -27,
+        "y": -67,
+        "endDirOffset": -90
+      },
+      "Turret_MagellanClass_Turret_AA_R2": {
+        "x": 27,
+        "y": -67,
+        "endDirOffset": 90
+      },
+      "Turret_MagellanClass_Turret_AA_L3": {
+        "x": -35,
+        "y": -87,
+        "endDirOffset": -125
+      },
+      "Turret_MagellanClass_Turret_AA_R3": {
+        "x": 35,
+        "y": -87,
+        "endDirOffset": 125
+      },
+      "Turret_MagellanClass_Turret_AA_L4": {
+        "x": -35,
+        "y": -63,
+        "endDirOffset": -90
+      },
+      "Turret_MagellanClass_Turret_AA_R4": {
+        "x": 35,
+        "y": -63,
+        "endDirOffset": 90
+      },
+      "Turret_MagellanClass_Turret_AA_L5": {
+        "x": -35,
+        "y": -87,
+        "endDirOffset": -125
+      },
+      "Turret_MagellanClass_Turret_AA_R5": {
+        "x": 35,
+        "y": -87,
+        "endDirOffset": 125
+      },
+      "Turret_MagellanClass_Turret_AA_L6": {
+        "x": -35,
+        "y": -63,
+        "endDirOffset": -90
+      },
+      "Turret_MagellanClass_Turret_AA_R6": {
+        "x": 35,
+        "y": -63,
+        "endDirOffset": 90
+      },
+      "Turret_MagellanClass_Turret_AA_L7": {
+        "x": -35,
+        "y": -50,
+        "endDirOffset": -45
+      },
+      "Turret_MagellanClass_Turret_AA_R7": {
+        "x": 35,
+        "y": -50,
+        "endDirOffset": 45
+      },
+      "Body": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "layers": [
+      {
+        "name": "Boost",
+        "texture": "Boost_1.png",
+        "bone": "Body",
+        "order": 1,
+        "scale": 1,
+        "offset": {
+          "x": -2.5,
+          "y": -9
+        },
+        "scaleX": 0.65,
+        "scaleY": 1.25,
+        "rotation": 0,
+        "alpha": 0.75,
+        "frames": 3,
+        "frameFps": 12,
+        "frame": 0,
+        "visibleWhen": {
+          "thrustActive": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "Boost_L1",
+        "texture": "Boost_1.png",
+        "bone": "Body",
+        "order": 1,
+        "scale": 3.5,
+        "offset": {
+          "x": -12,
+          "y": -210
+        },
+        "scaleX": -0.65,
+        "scaleY": 1.25,
+        "rotation": 0,
+        "alpha": 0.75,
+        "frames": 3,
+        "frameFps": 12,
+        "frame": 0,
+        "visibleWhen": {
+          "thrustActive": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "Boost_R1",
+        "texture": "Boost_1.png",
+        "bone": "Body",
+        "order": 1,
+        "scale": 3.5,
+        "offset": {
+          "x": 12,
+          "y": -210
+        },
+        "scaleX": 0.65,
+        "scaleY": 1.25,
+        "rotation": 0,
+        "alpha": 0.75,
+        "frames": 3,
+        "frameFps": 12,
+        "frame": 0,
+        "visibleWhen": {
+          "thrustActive": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "MagellanClass_Turret_BeamCannon_M2",
+        "bone": "Turret_MagellanClass_Turret_BeamCannon_M2",
+        "moduleId": "MagellanClass_Turret_BeamCannon_M2",
+        "texture": "MagellanClass_Turret_BeamCannon_1.png",
+        "order": 3.001,
+        "scale": 1.25,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "MagellanClass_Turret_BeamCannon_L1",
+        "bone": "Turret_MagellanClass_Turret_BeamCannon_L1",
+        "moduleId": "MagellanClass_Turret_BeamCannon_L1",
+        "texture": "MagellanClass_Turret_BeamCannon_2.png",
+        "order": 3.001,
+        "scale": 1.25,
+        "scaleX": -1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "MagellanClass_Turret_BeamCannon_R1",
+        "bone": "Turret_MagellanClass_Turret_BeamCannon_R1",
+        "moduleId": "MagellanClass_Turret_BeamCannon_R1",
+        "texture": "MagellanClass_Turret_BeamCannon_2.png",
+        "order": 3.001,
+        "scale": 1.25,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "MagellanClass_Turret_BeamCannon_L2",
+        "bone": "Turret_MagellanClass_Turret_BeamCannon_L2",
+        "moduleId": "MagellanClass_Turret_BeamCannon_L2",
+        "texture": "MagellanClass_Turret_BeamCannon_2.png",
+        "order": 3.001,
+        "scale": 1.25,
+        "scaleX": -1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "MagellanClass_Turret_BeamCannon_R2",
+        "bone": "Turret_MagellanClass_Turret_BeamCannon_R2",
+        "moduleId": "MagellanClass_Turret_BeamCannon_R2",
+        "texture": "MagellanClass_Turret_BeamCannon_2.png",
+        "order": 3.001,
+        "scale": 1.25,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "MagellanClass_Turret_AA_L5",
+        "bone": "Turret_MagellanClass_Turret_AA_L5",
+        "moduleId": "MagellanClass_Turret_AA_L5",
+        "texture": "MagellanClass_Turret_AA_1.png",
+        "order": 3.001,
+        "scale": 0.7,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "MagellanClass_Turret_AA_R5",
+        "bone": "Turret_MagellanClass_Turret_AA_R5",
+        "moduleId": "MagellanClass_Turret_AA_R5",
+        "texture": "MagellanClass_Turret_AA_1.png",
+        "order": 3.001,
+        "scale": 0.7,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "MagellanClass_Turret_AA_L6",
+        "bone": "Turret_MagellanClass_Turret_AA_L6",
+        "moduleId": "MagellanClass_Turret_AA_L6",
+        "texture": "MagellanClass_Turret_AA_1.png",
+        "order": 3.001,
+        "scale": 0.7,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "MagellanClass_Turret_AA_R6",
+        "bone": "Turret_MagellanClass_Turret_AA_R6",
+        "moduleId": "MagellanClass_Turret_AA_R6",
+        "texture": "MagellanClass_Turret_AA_1.png",
+        "order": 3.001,
+        "scale": 0.7,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "Body",
+        "texture": "MagellanClass_Body_1.png",
+        "bone": "Body",
+        "order": 4,
+        "scale": 1.25,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {}
+      },
+      {
+        "name": "MagellanClass_Turret_BeamCannon_M1",
+        "bone": "Turret_MagellanClass_Turret_BeamCannon_M1",
+        "moduleId": "MagellanClass_Turret_BeamCannon_M1",
+        "texture": "MagellanClass_Turret_BeamCannon_1.png",
+        "order": 5.001,
+        "scale": 1.25,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "MagellanClass_Turret_BeamCannon_M3",
+        "bone": "Turret_MagellanClass_Turret_BeamCannon_M3",
+        "moduleId": "MagellanClass_Turret_BeamCannon_M3",
+        "texture": "MagellanClass_Turret_BeamCannon_1.png",
+        "order": 5.001,
+        "scale": 1.25,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "MagellanClass_Turret_AA_L1",
+        "bone": "Turret_MagellanClass_Turret_AA_L1",
+        "moduleId": "MagellanClass_Turret_AA_L1",
+        "texture": "MagellanClass_Turret_AA_1.png",
+        "order": 5.001,
+        "scale": 0.85,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "MagellanClass_Turret_AA_R1",
+        "bone": "Turret_MagellanClass_Turret_AA_R1",
+        "moduleId": "MagellanClass_Turret_AA_R1",
+        "texture": "MagellanClass_Turret_AA_1.png",
+        "order": 5.001,
+        "scale": 0.85,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "MagellanClass_Turret_AA_L2",
+        "bone": "Turret_MagellanClass_Turret_AA_L2",
+        "moduleId": "MagellanClass_Turret_AA_L2",
+        "texture": "MagellanClass_Turret_AA_1.png",
+        "order": 5.001,
+        "scale": 0.85,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "MagellanClass_Turret_AA_R2",
+        "bone": "Turret_MagellanClass_Turret_AA_R2",
+        "moduleId": "MagellanClass_Turret_AA_R2",
+        "texture": "MagellanClass_Turret_AA_1.png",
+        "order": 5.001,
+        "scale": 0.85,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "MagellanClass_Turret_AA_L3",
+        "bone": "Turret_MagellanClass_Turret_AA_L3",
+        "moduleId": "MagellanClass_Turret_AA_L3",
+        "texture": "MagellanClass_Turret_AA_1.png",
+        "order": 5.001,
+        "scale": 0.7,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "MagellanClass_Turret_AA_R3",
+        "bone": "Turret_MagellanClass_Turret_AA_R3",
+        "moduleId": "MagellanClass_Turret_AA_R3",
+        "texture": "MagellanClass_Turret_AA_1.png",
+        "order": 5.001,
+        "scale": 0.7,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "MagellanClass_Turret_AA_L4",
+        "bone": "Turret_MagellanClass_Turret_AA_L4",
+        "moduleId": "MagellanClass_Turret_AA_L4",
+        "texture": "MagellanClass_Turret_AA_1.png",
+        "order": 5.001,
+        "scale": 0.7,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "MagellanClass_Turret_AA_R4",
+        "bone": "Turret_MagellanClass_Turret_AA_R4",
+        "moduleId": "MagellanClass_Turret_AA_R4",
+        "texture": "MagellanClass_Turret_AA_1.png",
+        "order": 5.001,
+        "scale": 0.7,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "MagellanClass_Turret_AA_L7",
+        "bone": "Turret_MagellanClass_Turret_AA_L7",
+        "moduleId": "MagellanClass_Turret_AA_L7",
+        "texture": "MagellanClass_Turret_AA_1.png",
+        "order": 5.001,
+        "scale": 0.7,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "MagellanClass_Turret_AA_R7",
+        "bone": "Turret_MagellanClass_Turret_AA_R7",
+        "moduleId": "MagellanClass_Turret_AA_R7",
+        "texture": "MagellanClass_Turret_AA_1.png",
+        "order": 5.001,
+        "scale": 0.7,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    ],
+    "animations": {
+      "ImportedIdle": "../../animations/ImportedIdle.json"
+    },
+    "stats": {
+      "hp": 70000,
+      "en": 7500,
+      "cost": 1000,
+      "adaptability": {
+        "ground": 10,
+        "space": 100,
+        "water": 50,
+        "air": 10,
+        "mountain": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "melee": 0,
+      "shooting": 15,
+      "beam": 0,
+      "shell": 0
+    },
+    "defenses": {
+      "beam": {
+        "percent": 30,
+        "flat": 100
+      },
+      "shell": {
+        "percent": 35,
+        "flat": 150
+      },
+      "melee": {
+        "percent": 20,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 100,
+        "flat": 10
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 10
+      }
+    },
+    "shield": {
+      "hp": 0
+    },
+    "sourceStats": {
+      "enBeforeReduction": 7500,
+      "enCapacityMultiplier": 1,
+      "hp": 70000,
+      "walkSpeed": 0.55,
+      "boostSpeed": 0.7,
+      "turnSpeed": 0.35,
+      "reaction": 50,
+      "shooting": 115,
+      "melee": 100,
+      "nativeTags": [
+        "MagellanClass",
+        "Unit",
+        "CmdUnit",
+        "Ship",
+        "EFSF",
+        "0079",
+        "UC",
+        "LargeUnit"
+      ],
+      "nativeSkills": [
+        "AutoRepair",
+        "CmdCom",
+        "CmdDef",
+        "CustomUnit_NewUnit"
+      ],
+      "balanceStatus": "native-level",
+      "accuracy": 110,
+      "unitLevel": 4000,
+      "tacticalMoveBeforeBonus": 3,
+      "adaptability": {
+        "ground": 10,
+        "space": 100,
+        "water": 50,
+        "air": 10,
+        "mountain": 10,
+        "atmosphere": 0
+      },
+      "sensors": {
+        "sight": 20,
+        "radar": 500,
+        "antiDetection": -250
+      },
+      "technologyEra": "0079T1",
+      "actionTurnSpeed": 0.35,
+      "mobilityMoveTarget": 6,
+      "shipHullBeforeReduction": 70000,
+      "shipBalanceMultiplier": 0.7,
+      "shipFactionHullMultiplier": 1.1,
+      "shipFactionAccuracyMultiplier": 1.1,
+      "shipFactionEvasionMultiplier": 1.15,
+      "shipFootprintBeforeCompaction": {
+        "width": 1,
+        "height": 3
+      }
+    },
+    "presentation": {
+      "shield": false,
+      "mapScale": 1,
+      "battleScale": 0.9,
+      "idle": "ImportedIdle",
+      "move": "ImportedIdle",
+      "stagger": "ImportedIdle",
+      "dodge": "ImportedIdle",
+      "deathEffect": "Explosion_Ground_1",
+      "walk": "ImportedIdle",
+      "movement": "ship",
+      "deathType": "large",
+      "moveSoundKey": "moveSound"
+    },
+    "name": "麦哲伦级",
+    "faction": "EFSF",
+    "tags": [
+      "EFSF",
+      "0079T1"
+    ],
+    "localization": {
+      "zh": {
+        "name": "麦哲伦级",
+        "description": "地球联邦军舰队重型战列舰"
+      },
+      "en": {
+        "name": "Magellan Class",
+        "description": "Main battleship of the Earth Federation fleet"
+      },
+      "ja": {}
+    },
+    "weapons": {
+      "MagellanClass_Turret_BeamCannon": {
+        "ref": "MagellanClass_Turret_BeamCannon__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_BeamCannon.ini",
+            "barrels": [
+              {
+                "id": "MagellanClass_Turret_BeamCannon",
+                "x": 2,
+                "y": 18
+              },
+              {
+                "id": "MagellanClass_Turret_BeamCannon",
+                "x": 2,
+                "y": 18
+              },
+              {
+                "id": "MagellanClass_Turret_BeamCannon",
+                "x": 2,
+                "y": 18
+              },
+              {
+                "id": "MagellanClass_Turret_BeamCannon",
+                "x": 2,
+                "y": 18
+              },
+              {
+                "id": "MagellanClass_Turret_BeamCannon",
+                "x": 2,
+                "y": 18
+              },
+              {
+                "id": "MagellanClass_Turret_BeamCannon",
+                "x": 2,
+                "y": 18
+              },
+              {
+                "id": "MagellanClass_Turret_BeamCannon",
+                "x": 2,
+                "y": 18
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Turret_MagellanClass_Turret_BeamCannon_M1",
+                "offset": {
+                  "x": 2,
+                  "y": 18
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_MagellanClass_Turret_BeamCannon_M2",
+                "offset": {
+                  "x": 2,
+                  "y": 18
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_MagellanClass_Turret_BeamCannon_M3",
+                "offset": {
+                  "x": 2,
+                  "y": 18
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_MagellanClass_Turret_BeamCannon_L1",
+                "offset": {
+                  "x": 2,
+                  "y": 18
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_MagellanClass_Turret_BeamCannon_R1",
+                "offset": {
+                  "x": 2,
+                  "y": 18
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_MagellanClass_Turret_BeamCannon_L2",
+                "offset": {
+                  "x": 2,
+                  "y": 18
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_MagellanClass_Turret_BeamCannon_R2",
+                "offset": {
+                  "x": 2,
+                  "y": 18
+                },
+                "alternatingOffsetX": -4
+              }
+            ]
+          }
+        }
+      },
+      "MagellanClass_Turret_AMS": {
+        "ref": "MagellanClass_Turret_AMS__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_AMS.ini",
+            "barrels": [
+              {
+                "id": "MagellanClass_Turret_AMS",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "MagellanClass_Turret_AMS",
+                "x": 0,
+                "y": 0
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Turret_MagellanClass_Turret_AMS_L1",
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              {
+                "bone": "Turret_MagellanClass_Turret_AMS_R1",
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        }
+      },
+      "MagellanClass_Turret_AA": {
+        "ref": "MagellanClass_Turret_AA__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_AA.ini",
+            "barrels": [
+              {
+                "id": "MagellanClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              },
+              {
+                "id": "MagellanClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              },
+              {
+                "id": "MagellanClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              },
+              {
+                "id": "MagellanClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              },
+              {
+                "id": "MagellanClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              },
+              {
+                "id": "MagellanClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              },
+              {
+                "id": "MagellanClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              },
+              {
+                "id": "MagellanClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              },
+              {
+                "id": "MagellanClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              },
+              {
+                "id": "MagellanClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              },
+              {
+                "id": "MagellanClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              },
+              {
+                "id": "MagellanClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              },
+              {
+                "id": "MagellanClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              },
+              {
+                "id": "MagellanClass_Turret_AA",
+                "x": 2,
+                "y": 6
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Turret_MagellanClass_Turret_AA_L1",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_MagellanClass_Turret_AA_R1",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_MagellanClass_Turret_AA_L2",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_MagellanClass_Turret_AA_R2",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_MagellanClass_Turret_AA_L3",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_MagellanClass_Turret_AA_R3",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_MagellanClass_Turret_AA_L4",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_MagellanClass_Turret_AA_R4",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_MagellanClass_Turret_AA_L5",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_MagellanClass_Turret_AA_R5",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_MagellanClass_Turret_AA_L6",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_MagellanClass_Turret_AA_R6",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_MagellanClass_Turret_AA_L7",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              },
+              {
+                "bone": "Turret_MagellanClass_Turret_AA_R7",
+                "offset": {
+                  "x": 2,
+                  "y": 6
+                },
+                "alternatingOffsetX": -4
+              }
+            ]
+          }
+        }
+      }
+    },
+    "mechanics": [
+      {
+        "id": "movement",
+        "name": "地面移动",
+        "status": "implemented"
+      },
+      {
+        "id": "AutoRepair",
+        "source": "Template/Unit/Skill/AutoRepair.gw",
+        "status": "adapted",
+        "name": "自动修复：己方行动开始时消耗10 EN恢复10%HP"
+      },
+      {
+        "id": "CmdCom",
+        "source": "Template/Unit/Skill/CmdCom.gw",
+        "status": "adapted",
+        "name": "通信指挥：范围与效果随驾驶员领导力变化"
+      },
+      {
+        "id": "CmdDef",
+        "source": "Template/Unit/Skill/CmdDef.gw",
+        "status": "adapted",
+        "name": "防御指挥：范围与效果随驾驶员领导力变化"
+      },
+      {
+        "id": "CustomUnit_NewUnit",
+        "source": "Template/Unit/Skill/CustomUnit_NewUnit.gw",
+        "status": "adapted",
+        "name": "特殊变换：配属对应ACE时自动转换为专用机，普通改装费用保留为许可报价来源"
+      },
+      {
+        "id": "special_Common_ReEntry_NeedBooster",
+        "name": "大气层突入",
+        "source": "Units/BattleUnits/Weapon/Sp/Common_ReEntry_NeedBooster.gw",
+        "status": "review"
+      },
+      {
+        "id": "Common_MinovskyParticle_M",
+        "name": "米诺夫斯基粒子散布：格子区域内防守回避、反侦测与制导干扰",
+        "status": "adapted",
+        "source": "Units/BattleUnits/Weapon/Sp/Common_MinovskyParticle_M.gw"
+      }
+    ],
+    "weaponKits": [
+      {
+        "id": "standard",
+        "name": "标准装备",
+        "cost": 0
+      }
+    ],
+    "description": "地球联邦军舰队重型战列舰",
+    "costBalance": {
+      "nativeLevel": 4000,
+      "levelMultiplier": 0.25,
+      "published": 1000
+    },
+    "nativeLayoutRevision": 1,
+    "deferredWeapons": [],
+    "skills": [
+      {
+        "id": "Common_MinovskyParticle_M",
+        "type": "minovsky",
+        "name": "米诺夫斯基粒子散布[M]",
+        "radius": 9,
+        "enCost": 450,
+        "actionCost": 2,
+        "durationRounds": 4,
+        "cooldownTurns": 3,
+        "maxUses": 99,
+        "consumeAction": false,
+        "effect": "Light_75_NotAttached",
+        "sound": {
+          "file": "../../sounds/Detect_3.ogg",
+          "volume": 0.5
+        },
+        "localization": {
+          "zh": {
+            "name": "米诺夫斯基粒子散布[M]"
+          },
+          "en": {
+            "name": "Minovsky Particle Dispersal [M]"
+          },
+          "ja": {
+            "name": "ミノフスキー粒子散布[M]"
+          }
+        }
+      },
+      {
+        "id": "Common_FullBoost",
+        "type": "fullboost",
+        "name": "全力推进",
+        "actionCost": 0,
+        "enCost": 250,
+        "consumeAction": false,
+        "range": 0,
+        "effect": "Flash_1_N",
+        "sound": {
+          "file": "../../sounds/Action_8.ogg",
+          "volume": 0.5
+        },
+        "duration": 2,
+        "cooldownTurns": 1,
+        "moveBonus": 2,
+        "mobilityMultiplier": 1.1,
+        "description": "消耗250 EN，在2个己方回合内移动力+2、反应系数×1.10；效果结束后冷却1个己方回合。搭载中仍会持续与计时。"
+      }
+    ],
+    "nativeCombatRevision": 1,
+    "unitTags": [
+      "Ship"
+    ],
+    "transport": {
+      "slotCost": 1,
+      "loadTags": []
+    },
+    "hangars": [],
+    "refits": [
+      {
+        "id": "action_CustomUnit_NewUnit_MagellanClassLateType",
+        "unitId": "MagellanClassLateType",
+        "money": 750,
+        "supplies": 1500,
+        "unlockUnits": [
+          "MagellanClassLateType"
+        ],
+        "blocked": false,
+        "source": {
+          "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MagellanClass/MagellanClass.ini",
+          "action": "action_CustomUnit_NewUnit_MagellanClassLateType",
+          "seconds": 30
+        }
+      }
+    ],
+    "pilotForms": [],
+    "production": {
+      "enabled": true,
+      "refitFrom": []
+    },
+    "vehicleController": {
+      "type": "ship",
+      "turrets": [
+        {
+          "id": "MagellanClass_Turret_BeamCannon_M1",
+          "name": "MagellanClass_Turret_BeamCannon_M1",
+          "hp": 12500,
+          "bone": "Turret_MagellanClass_Turret_BeamCannon_M1",
+          "x": 0,
+          "y": 157,
+          "idleDir": 0,
+          "arc": 150,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_BeamCannon.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_MagellanClass_Turret_BeamCannon"
+            ]
+          }
+        },
+        {
+          "id": "MagellanClass_Turret_BeamCannon_M2",
+          "name": "MagellanClass_Turret_BeamCannon_M2",
+          "hp": 12500,
+          "bone": "Turret_MagellanClass_Turret_BeamCannon_M2",
+          "x": 0,
+          "y": 155,
+          "idleDir": 0,
+          "arc": 150,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_BeamCannon.ini",
+            "separateSprite": true,
+            "belowHull": true,
+            "decals": [
+              "decal_MagellanClass_Turret_BeamCannon"
+            ]
+          }
+        },
+        {
+          "id": "MagellanClass_Turret_BeamCannon_M3",
+          "name": "MagellanClass_Turret_BeamCannon_M3",
+          "hp": 12500,
+          "bone": "Turret_MagellanClass_Turret_BeamCannon_M3",
+          "x": 0,
+          "y": 9,
+          "idleDir": 0,
+          "arc": 150,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_BeamCannon.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_MagellanClass_Turret_BeamCannon"
+            ]
+          }
+        },
+        {
+          "id": "MagellanClass_Turret_BeamCannon_L1",
+          "name": "MagellanClass_Turret_BeamCannon_L1",
+          "hp": 12500,
+          "bone": "Turret_MagellanClass_Turret_BeamCannon_L1",
+          "x": -35,
+          "y": 10,
+          "idleDir": -25,
+          "arc": 50,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_BeamCannon_3.ini",
+            "separateSprite": true,
+            "belowHull": true,
+            "decals": [
+              "decal_MagellanClass_Turret_BeamCannon"
+            ]
+          }
+        },
+        {
+          "id": "MagellanClass_Turret_BeamCannon_R1",
+          "name": "MagellanClass_Turret_BeamCannon_R1",
+          "hp": 12500,
+          "bone": "Turret_MagellanClass_Turret_BeamCannon_R1",
+          "x": 35,
+          "y": 10,
+          "idleDir": 25,
+          "arc": 50,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_BeamCannon_2.ini",
+            "separateSprite": true,
+            "belowHull": true,
+            "decals": [
+              "decal_MagellanClass_Turret_BeamCannon"
+            ]
+          }
+        },
+        {
+          "id": "MagellanClass_Turret_BeamCannon_L2",
+          "name": "MagellanClass_Turret_BeamCannon_L2",
+          "hp": 12500,
+          "bone": "Turret_MagellanClass_Turret_BeamCannon_L2",
+          "x": -35,
+          "y": -140,
+          "idleDir": 205,
+          "arc": 50,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_BeamCannon_3.ini",
+            "separateSprite": true,
+            "belowHull": true,
+            "decals": [
+              "decal_MagellanClass_Turret_BeamCannon"
+            ]
+          }
+        },
+        {
+          "id": "MagellanClass_Turret_BeamCannon_R2",
+          "name": "MagellanClass_Turret_BeamCannon_R2",
+          "hp": 12500,
+          "bone": "Turret_MagellanClass_Turret_BeamCannon_R2",
+          "x": 35,
+          "y": -140,
+          "idleDir": 155,
+          "arc": 50,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_BeamCannon_2.ini",
+            "separateSprite": true,
+            "belowHull": true,
+            "decals": [
+              "decal_MagellanClass_Turret_BeamCannon"
+            ]
+          }
+        },
+        {
+          "id": "MagellanClass_Turret_AMS_L1",
+          "name": "MagellanClass_Turret_AMS_L1",
+          "hp": 7500,
+          "bone": "Turret_MagellanClass_Turret_AMS_L1",
+          "x": -15,
+          "y": 75,
+          "idleDir": 0,
+          "arc": 180,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_AMS.ini",
+            "separateSprite": false,
+            "belowHull": false,
+            "decals": []
+          }
+        },
+        {
+          "id": "MagellanClass_Turret_AMS_R1",
+          "name": "MagellanClass_Turret_AMS_R1",
+          "hp": 7500,
+          "bone": "Turret_MagellanClass_Turret_AMS_R1",
+          "x": 15,
+          "y": 75,
+          "idleDir": 0,
+          "arc": 180,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_AMS.ini",
+            "separateSprite": false,
+            "belowHull": false,
+            "decals": []
+          }
+        },
+        {
+          "id": "MagellanClass_Turret_AA_L1",
+          "name": "MagellanClass_Turret_AA_L1",
+          "hp": 3500,
+          "bone": "Turret_MagellanClass_Turret_AA_L1",
+          "x": -27,
+          "y": -83,
+          "idleDir": -90,
+          "arc": 90,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_AA.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_MagellanClass_Turret_AA"
+            ]
+          }
+        },
+        {
+          "id": "MagellanClass_Turret_AA_R1",
+          "name": "MagellanClass_Turret_AA_R1",
+          "hp": 3500,
+          "bone": "Turret_MagellanClass_Turret_AA_R1",
+          "x": 27,
+          "y": -83,
+          "idleDir": 90,
+          "arc": 90,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_AA.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_MagellanClass_Turret_AA"
+            ]
+          }
+        },
+        {
+          "id": "MagellanClass_Turret_AA_L2",
+          "name": "MagellanClass_Turret_AA_L2",
+          "hp": 3500,
+          "bone": "Turret_MagellanClass_Turret_AA_L2",
+          "x": -27,
+          "y": -67,
+          "idleDir": -90,
+          "arc": 90,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_AA.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_MagellanClass_Turret_AA"
+            ]
+          }
+        },
+        {
+          "id": "MagellanClass_Turret_AA_R2",
+          "name": "MagellanClass_Turret_AA_R2",
+          "hp": 3500,
+          "bone": "Turret_MagellanClass_Turret_AA_R2",
+          "x": 27,
+          "y": -67,
+          "idleDir": 90,
+          "arc": 90,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_AA.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_MagellanClass_Turret_AA"
+            ]
+          }
+        },
+        {
+          "id": "MagellanClass_Turret_AA_L3",
+          "name": "MagellanClass_Turret_AA_L3",
+          "hp": 3500,
+          "bone": "Turret_MagellanClass_Turret_AA_L3",
+          "x": -35,
+          "y": -87,
+          "idleDir": -125,
+          "arc": 90,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_AA_2.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_MagellanClass_Turret_AA"
+            ]
+          }
+        },
+        {
+          "id": "MagellanClass_Turret_AA_R3",
+          "name": "MagellanClass_Turret_AA_R3",
+          "hp": 3500,
+          "bone": "Turret_MagellanClass_Turret_AA_R3",
+          "x": 35,
+          "y": -87,
+          "idleDir": 125,
+          "arc": 90,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_AA_2.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_MagellanClass_Turret_AA"
+            ]
+          }
+        },
+        {
+          "id": "MagellanClass_Turret_AA_L4",
+          "name": "MagellanClass_Turret_AA_L4",
+          "hp": 3500,
+          "bone": "Turret_MagellanClass_Turret_AA_L4",
+          "x": -35,
+          "y": -63,
+          "idleDir": -90,
+          "arc": 90,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_AA_2.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_MagellanClass_Turret_AA"
+            ]
+          }
+        },
+        {
+          "id": "MagellanClass_Turret_AA_R4",
+          "name": "MagellanClass_Turret_AA_R4",
+          "hp": 3500,
+          "bone": "Turret_MagellanClass_Turret_AA_R4",
+          "x": 35,
+          "y": -63,
+          "idleDir": 90,
+          "arc": 90,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_AA_2.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_MagellanClass_Turret_AA"
+            ]
+          }
+        },
+        {
+          "id": "MagellanClass_Turret_AA_L5",
+          "name": "MagellanClass_Turret_AA_L5",
+          "hp": 3500,
+          "bone": "Turret_MagellanClass_Turret_AA_L5",
+          "x": -35,
+          "y": -87,
+          "idleDir": -125,
+          "arc": 90,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_AA_2.ini",
+            "separateSprite": true,
+            "belowHull": true,
+            "decals": [
+              "decal_MagellanClass_Turret_AA"
+            ]
+          }
+        },
+        {
+          "id": "MagellanClass_Turret_AA_R5",
+          "name": "MagellanClass_Turret_AA_R5",
+          "hp": 3500,
+          "bone": "Turret_MagellanClass_Turret_AA_R5",
+          "x": 35,
+          "y": -87,
+          "idleDir": 125,
+          "arc": 90,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_AA_2.ini",
+            "separateSprite": true,
+            "belowHull": true,
+            "decals": [
+              "decal_MagellanClass_Turret_AA"
+            ]
+          }
+        },
+        {
+          "id": "MagellanClass_Turret_AA_L6",
+          "name": "MagellanClass_Turret_AA_L6",
+          "hp": 3500,
+          "bone": "Turret_MagellanClass_Turret_AA_L6",
+          "x": -35,
+          "y": -63,
+          "idleDir": -90,
+          "arc": 90,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_AA_2.ini",
+            "separateSprite": true,
+            "belowHull": true,
+            "decals": [
+              "decal_MagellanClass_Turret_AA"
+            ]
+          }
+        },
+        {
+          "id": "MagellanClass_Turret_AA_R6",
+          "name": "MagellanClass_Turret_AA_R6",
+          "hp": 3500,
+          "bone": "Turret_MagellanClass_Turret_AA_R6",
+          "x": 35,
+          "y": -63,
+          "idleDir": 90,
+          "arc": 90,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_AA_2.ini",
+            "separateSprite": true,
+            "belowHull": true,
+            "decals": [
+              "decal_MagellanClass_Turret_AA"
+            ]
+          }
+        },
+        {
+          "id": "MagellanClass_Turret_AA_L7",
+          "name": "MagellanClass_Turret_AA_L7",
+          "hp": 3500,
+          "bone": "Turret_MagellanClass_Turret_AA_L7",
+          "x": -35,
+          "y": -50,
+          "idleDir": -45,
+          "arc": 90,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_AA_2.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_MagellanClass_Turret_AA"
+            ]
+          }
+        },
+        {
+          "id": "MagellanClass_Turret_AA_R7",
+          "name": "MagellanClass_Turret_AA_R7",
+          "hp": 3500,
+          "bone": "Turret_MagellanClass_Turret_AA_R7",
+          "x": 35,
+          "y": -50,
+          "idleDir": 45,
+          "arc": 90,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/MagellanClass/MagellanClass_Turret_AA_2.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_MagellanClass_Turret_AA"
+            ]
+          }
+        }
+      ],
+      "flightHeight": 0,
+      "inertia": 1.2
+    },
+    "boostCapacity": 115,
+    "mobility": {
+      "moveSpeed": 0.55,
+      "boostSpeed": 0.7,
+      "moveRotateSpeed": 20.05352282957881,
+      "boostRotateSpeed": 20.05352282957881,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 1,
+      "moveBackSpeedModifier": 1,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 1,
+      "boostBackSpeedModifier": 1,
+      "boostStartForceSpeed": 1.8666666666666665,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "worldScale": 240,
+      "shield": {},
+      "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+    },
+    "combatRole": "general",
+    "balanceSource": "BattleUniverse",
+    "balanceStatus": "native",
+    "rig": {
+      "version": 1,
+      "space": "legacy-model",
+      "animationSpace": "legacy-model"
+    }
+  },
+  "animations": {},
+  "weapons": [],
+  "skills": [],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      1
+    ]
+  },
+  "kitMelee": {}
+}

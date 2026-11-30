@@ -107,7 +107,7 @@
       "en": 0
     },
     "icon": "ui/weapon-icons/ArmGun_1.png",
-    "switchAnimation": false,
+    "switchAnimation": true,
     "balanceStatus": "placeholder",
     "template": "machine_gun_auto",
     "type": "shell",
@@ -192,7 +192,7 @@
       "windup": 0,
       "speed": 1200,
       "range": 1500,
-      "switchTime": 0.1
+      "switchTime": 0.2
     },
     "energyMode": "magazine",
     "energyCost": 0,
@@ -736,7 +736,7 @@
       }
     },
     "textures": {
-      "OMNI_GAT_X103_RailGun.png": "weapons/OMNI_GAT_X103_Railgun/OMNI_GAT_X103_RailGun.png"
+      "OMNI_GAT_X103_RailGun.png": "shared/equipment/2978323012da2813ad3bc1308da4e837db55b596f448b62cad9db9fc95d99282.png"
     }
   }
 }

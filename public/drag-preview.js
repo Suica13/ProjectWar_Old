@@ -1,7 +1,7 @@
 // Screen-space drag icon shared by mouse and touch inventory gestures.
 let activeClear=null;
-for(const event of ['pointerup','pointercancel'])document.addEventListener(event,()=>{activeClear?.();activeClear=null;},true);
-window.addEventListener('blur',()=>{activeClear?.();activeClear=null;});
+for(const event of ['pointerup','pointercancel'])globalThis.document?.addEventListener(event,()=>{activeClear?.();activeClear=null;},true);
+globalThis.window?.addEventListener('blur',()=>{activeClear?.();activeClear=null;});
 export function bindDragPreview(element,src,{native=false}={}){
  let start=null,ghost=null;
  const clear=()=>{ghost?.remove();ghost=null;start=null;};

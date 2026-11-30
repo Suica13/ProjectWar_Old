@@ -280,8 +280,8 @@
     "RX_77_3_Cannon_1.png": "textures/RX_77_3_Cannon_1.png",
     "RX_77_4_BeamCannon_1.png": "textures/RX_77_4_BeamCannon_1.png",
     "RX_77_3.png": "textures/RX_77_3.png",
-    "Boost_1.png": "textures/Boost_1.png",
-    "BoostReversing_1.png": "textures/BoostReversing_1.png"
+    "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+    "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
   },
   "animations": {
     "EnterPilot": {
@@ -10707,7 +10707,7 @@
           }
         },
         "textures": {
-          "EF_RX_77_2_BR.png": "weapons/EF_RX_77_2_BR@RX_77_3/EF_RX_77_2_BR.png"
+          "EF_RX_77_2_BR.png": "shared/equipment/01ca2b4f83fda9c90a9ea0d76cc893131bb6625e0beb69649fced287c0fe2ec6.png"
         }
       }
     },

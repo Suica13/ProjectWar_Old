@@ -1,0 +1,759 @@
+{
+  "schemaVersion": 2,
+  "id": "GallopClass",
+  "code": "GallopClass",
+  "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/GallopClass/GallopClass.ini",
+  "materials": {
+    "textures": {
+      "GallopClass.png": "textures/GallopClass.png",
+      "GallopClass_Body_1.png": "textures/GallopClass_Body_1.png",
+      "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+      "HoverMove_1.png": "textures/HoverMove_1.png",
+      "Ring150_Action.png": "textures/Ring150_Action.png",
+      "GallopClass_Turret_CN_1.png": "textures/GallopClass_Turret_CN_1.png",
+      "GallopClass_Turret_AA_1.png": "textures/GallopClass_Turret_AA_1.png"
+    },
+    "icon": "GallopClass.png"
+  },
+  "skeleton": {
+    "Turret_GallopClass_Turret_Cannon_M1": {
+      "x": 0,
+      "y": -13,
+      "endDirOffset": -180
+    },
+    "Turret_GallopClass_Turret_AA_L1": {
+      "x": -18,
+      "y": 40,
+      "endDirOffset": -15
+    },
+    "Turret_GallopClass_Turret_AA_R1": {
+      "x": 18,
+      "y": 40,
+      "endDirOffset": 15
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "layers": [
+    {
+      "name": "Hover",
+      "texture": "HoverMove_1.png",
+      "bone": "Body",
+      "order": 0,
+      "scale": 0.75,
+      "offset": {
+        "x": 0,
+        "y": 15
+      },
+      "alpha": 0.5,
+      "frames": 6,
+      "frameFps": 10,
+      "frame": 0,
+      "visibleWhen": {
+        "moving": true,
+        "onLand": true
+      }
+    },
+    {
+      "name": "Body",
+      "texture": "GallopClass_Body_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 0.85,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "GallopClass_Turret_AA_L1",
+      "bone": "Turret_GallopClass_Turret_AA_L1",
+      "moduleId": "GallopClass_Turret_AA_L1",
+      "texture": "GallopClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "GallopClass_Turret_AA_R1",
+      "bone": "Turret_GallopClass_Turret_AA_R1",
+      "moduleId": "GallopClass_Turret_AA_R1",
+      "texture": "GallopClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "GallopClass_Turret_Cannon_M1",
+      "bone": "Turret_GallopClass_Turret_Cannon_M1",
+      "moduleId": "GallopClass_Turret_Cannon_M1",
+      "texture": "GallopClass_Turret_CN_1.png",
+      "order": 5.005,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  ],
+  "animations": {
+    "ImportedIdle": "../../animations/ImportedIdle.json"
+  },
+  "stats": {
+    "hp": 31500,
+    "en": 6000,
+    "move": 7,
+    "mobility": 50,
+    "cost": 500,
+    "counterLimit": 1,
+    "accuracy": 68.25,
+    "partStructuralStrength": 100,
+    "partsBreakable": false,
+    "movementType": "hover",
+    "adaptability": {
+      "ground": 100,
+      "space": 50,
+      "water": 100,
+      "air": 10,
+      "atmosphere": 0,
+      "mountain": 75,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "ship": true,
+    "footprint": {
+      "width": 1,
+      "height": 2
+    },
+    "modules": [
+      {
+        "id": "GallopClass_Turret_Cannon_M1",
+        "name": "GallopClass_Turret_Cannon_M1",
+        "hp": 10000,
+        "bone": "Turret_GallopClass_Turret_Cannon_M1",
+        "x": 0,
+        "y": -13,
+        "idleDir": -180,
+        "arc": 120,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/GallopClass/GallopClass_Turret_Cannon.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_GallopClass_Turret_Cannon"
+          ]
+        }
+      },
+      {
+        "id": "GallopClass_Turret_AA_L1",
+        "name": "GallopClass_Turret_AA_L1",
+        "hp": 10000,
+        "bone": "Turret_GallopClass_Turret_AA_L1",
+        "x": -18,
+        "y": 40,
+        "idleDir": -15,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/GallopClass/GallopClass_Turret_AA.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_GallopClass_Turret_AA"
+          ]
+        }
+      },
+      {
+        "id": "GallopClass_Turret_AA_R1",
+        "name": "GallopClass_Turret_AA_R1",
+        "hp": 10000,
+        "bone": "Turret_GallopClass_Turret_AA_R1",
+        "x": 18,
+        "y": 40,
+        "idleDir": 15,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/GallopClass/GallopClass_Turret_AA.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_GallopClass_Turret_AA"
+          ]
+        }
+      }
+    ],
+    "commandAuras": [
+      {
+        "type": "cmdCom",
+        "name": "通信指挥",
+        "source": "Template/Unit/Skill/CmdCom.gw"
+      }
+    ],
+    "supplyAura": {
+      "range": 2,
+      "hpPercent": 5,
+      "enPercent": 10
+    },
+    "actionPoints": 10,
+    "sensors": {
+      "sight": 9,
+      "radar": 13.88888888888889,
+      "antiDetection": -5.208333333333333,
+      "revealOnDetection": true,
+      "antiDetect": false,
+      "stealth": false,
+      "stealthAqua": false,
+      "antiDetectAqua": false
+    },
+    "speed": 45,
+    "accuracyMultiplier": 0.65
+  },
+  "attackBonuses": {
+    "melee": 0,
+    "shooting": 0,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 25,
+      "flat": 0
+    },
+    "shell": {
+      "percent": 25,
+      "flat": 100
+    },
+    "melee": {
+      "percent": 20,
+      "flat": 0
+    },
+    "dp": {
+      "percent": 100,
+      "flat": 0
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 0,
+    "blockChance": 0,
+    "coverage": 0,
+    "defenses": {
+      "beam": {
+        "percent": 1,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 1,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 1,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 1,
+        "flat": 0
+      }
+    }
+  },
+  "sourceStats": {
+    "enBeforeReduction": 6000,
+    "enCapacityMultiplier": 1,
+    "hp": 45000,
+    "walkSpeed": 0.5,
+    "boostSpeed": 0.65,
+    "turnSpeed": 0.25,
+    "reaction": 50,
+    "shooting": 100,
+    "melee": 100,
+    "nativeTags": [
+      "GallopClass",
+      "Unit",
+      "Ship",
+      "CmdUnit",
+      "EFSF",
+      "0079",
+      "UC",
+      "LargeUnit",
+      "MpUpUnit_X8"
+    ],
+    "nativeSkills": [
+      "AutoRepair",
+      "LaunchAllUnits",
+      "Hover",
+      "CmdCom",
+      "SupplyPoint",
+      "SupplyPoint_UseEN"
+    ],
+    "balanceStatus": "native-level",
+    "accuracy": 105,
+    "unitLevel": 2000,
+    "tacticalMoveBeforeBonus": 3,
+    "adaptability": {
+      "ground": 100,
+      "space": 10,
+      "water": 100,
+      "air": 10,
+      "mountain": 75,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 22,
+      "radar": 500,
+      "antiDetection": -150
+    },
+    "technologyEra": "0079T1",
+    "actionTurnSpeed": 0.25,
+    "mobilityMoveTarget": 6,
+    "shipHullBeforeReduction": 45000,
+    "shipBalanceMultiplier": 0.7,
+    "shipFactionHullMultiplier": 1,
+    "shipFactionAccuracyMultiplier": 1,
+    "shipFactionEvasionMultiplier": 1,
+    "shipFootprintBeforeCompaction": {
+      "width": 1,
+      "height": 2
+    }
+  },
+  "presentation": {
+    "shield": false,
+    "mapScale": 1,
+    "battleScale": 0.9,
+    "idle": "ImportedIdle",
+    "move": "ImportedIdle",
+    "stagger": "ImportedIdle",
+    "dodge": "ImportedIdle",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "ImportedIdle",
+    "movement": "walk",
+    "deathType": "large",
+    "moveSoundKey": "moveSound"
+  },
+  "name": "盖洛普级",
+  "faction": "ZEON",
+  "tags": [
+    "ZEON",
+    "0079T1"
+  ],
+  "localization": {
+    "zh": {
+      "name": "盖洛普级",
+      "description": "大型陆战舰,由于搭载了热核引擎可以进行渡海作战"
+    },
+    "en": {
+      "name": "GallopClass",
+      "description": "Large land battleship equipped with thermonuclear engine, capable of crossing seas"
+    },
+    "ja": {}
+  },
+  "weapons": {
+    "Common_Turret_Mortar_DabudeClass": {
+      "ref": "Common_Turret_Mortar_DabudeClass__lv1",
+      "overrides": {
+        "slot": "skill",
+        "damagePerShot": 2250,
+        "damageComponents": {
+          "shell": 2250
+        },
+        "attack": {
+          "steps": [
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 0.5,
+              "requiredParts": [],
+              "moduleId": "GallopClass_Turret_Cannon_M1",
+              "delay": 1.1,
+              "shipDamageBeforeReduction": {}
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 0.5,
+              "requiredParts": [],
+              "moduleId": "GallopClass_Turret_Cannon_M1",
+              "delay": 0.1,
+              "shipDamageBeforeReduction": {}
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 0.5,
+              "requiredParts": [],
+              "moduleId": "GallopClass_Turret_Cannon_M1",
+              "delay": 0.1,
+              "shipDamageBeforeReduction": {}
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 0.5,
+              "requiredParts": [],
+              "moduleId": "GallopClass_Turret_Cannon_M1",
+              "delay": 0.6,
+              "shipDamageBeforeReduction": {}
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 0.5,
+              "requiredParts": [],
+              "moduleId": "GallopClass_Turret_Cannon_M1",
+              "delay": 0.1,
+              "shipDamageBeforeReduction": {}
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 0.5,
+              "requiredParts": [],
+              "moduleId": "GallopClass_Turret_Cannon_M1",
+              "delay": 0.1,
+              "shipDamageBeforeReduction": {}
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 0.5,
+              "requiredParts": [],
+              "moduleId": "GallopClass_Turret_Cannon_M1",
+              "delay": 0.6,
+              "shipDamageBeforeReduction": {}
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 0.5,
+              "requiredParts": [],
+              "moduleId": "GallopClass_Turret_Cannon_M1",
+              "delay": 0.1,
+              "shipDamageBeforeReduction": {}
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 0.5,
+              "requiredParts": [],
+              "moduleId": "GallopClass_Turret_Cannon_M1",
+              "delay": 0.1,
+              "shipDamageBeforeReduction": {}
+            },
+            {
+              "delay": 1.5,
+              "shipDamageBeforeReduction": {}
+            }
+          ],
+          "startAnimation": null
+        },
+        "moduleIds": [
+          "GallopClass_Turret_Cannon_M1"
+        ],
+        "muzzleEffects": [
+          "BZ_Fire_1",
+          "BZ_Fire_1"
+        ],
+        "noCounter": true,
+        "description": "迫击炮技能：攻击目标单元格，每回合一次，使用后本回合不能普通攻击。",
+        "nativePayload": {
+          "offsetRandomXY": 100,
+          "ShellDamage": 3000,
+          "DpDamage": 500,
+          "WeaponAccuracy": 75,
+          "PartBreakModifier": 0.5,
+          "CockpitBreakModifier": 0.5,
+          "PilotDamageModifier": 1,
+          "PilotTrueDamage": 0,
+          "AntiBuilding": 2,
+          "AntiAqua": 0.75,
+          "AntiAir": 0.5,
+          "AntiLand": 1,
+          "AntiSpace": 1,
+          "ProjectileSpeed": 60,
+          "ProjectileSpread": 25,
+          "ProjectileExplosionRange": 80,
+          "ProjectileLife": 70
+        },
+        "nativeTiming": {
+          "source": "Units/BattleUnits/GallopClass/GallopClass_Turret_Cannon.ini",
+          "barrel": "Common_Turret_Mortar_DabudeClass",
+          "entry": "action_Common_Turret_Mortar_DabudeClass_Trigger",
+          "cooldown": 180,
+          "duration": 4.4,
+          "firstShot": 1.1,
+          "lastShot": 2.900000000000001,
+          "firingEvents": 9,
+          "projectiles": 9,
+          "declaredEnergy": 100,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Common_Turret_Mortar_DabudeClass_Trigger",
+            "hiddenAction_Common_Turret_Mortar_DabudeClass_B3_Step_1",
+            "hiddenAction_Common_Turret_Mortar_DabudeClass_Fire_Step_1",
+            "hiddenAction_Common_Turret_Mortar_DabudeClass_Fire_Step_2",
+            "hiddenAction_Common_Turret_Mortar_DabudeClass_Fire_Step_3",
+            "hiddenAction_Common_Turret_Mortar_DabudeClass_Fire_Step_Final"
+          ]
+        },
+        "shipDamageBeforeReduction": {
+          "damagePerShot": 3000,
+          "damageComponents": {
+            "shell": 3000
+          }
+        },
+        "levelSource": "Units/BattleUnits/GallopClass/GallopClass_Turret_Cannon.ini",
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/GallopClass/GallopClass_Turret_Cannon.ini",
+          "barrels": [
+            {
+              "id": "Common_Turret_Mortar_DabudeClass",
+              "x": 0,
+              "y": 30
+            },
+            {
+              "id": "GallopClass_Turret_Cannon",
+              "x": -5,
+              "y": 37.5
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_GallopClass_Turret_Cannon_M1",
+              "offset": {
+                "x": 0,
+                "y": 30
+              }
+            },
+            {
+              "bone": "Turret_GallopClass_Turret_Cannon_M1",
+              "offset": {
+                "x": -5,
+                "y": 37.5
+              },
+              "alternatingOffsetX": 10
+            }
+          ]
+        },
+        "maxUsesPerTurn": 1
+      }
+    },
+    "GallopClass_Turret_Cannon": {
+      "ref": "GallopClass_Turret_Cannon__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/GallopClass/GallopClass_Turret_Cannon.ini",
+          "barrels": [
+            {
+              "id": "Common_Turret_Mortar_DabudeClass",
+              "x": 0,
+              "y": 30
+            },
+            {
+              "id": "GallopClass_Turret_Cannon",
+              "x": -5,
+              "y": 37.5
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_GallopClass_Turret_Cannon_M1",
+              "offset": {
+                "x": 0,
+                "y": 30
+              }
+            },
+            {
+              "bone": "Turret_GallopClass_Turret_Cannon_M1",
+              "offset": {
+                "x": -5,
+                "y": 37.5
+              },
+              "alternatingOffsetX": 10
+            }
+          ]
+        }
+      }
+    },
+    "GallopClass_Turret_AA": {
+      "ref": "GallopClass_Turret_AA__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/GallopClass/GallopClass_Turret_AA.ini",
+          "barrels": [
+            {
+              "id": "GallopClass_Turret_AA",
+              "x": 2,
+              "y": 6
+            },
+            {
+              "id": "GallopClass_Turret_AA",
+              "x": 2,
+              "y": 6
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_GallopClass_Turret_AA_L1",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_GallopClass_Turret_AA_R1",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            }
+          ]
+        }
+      }
+    }
+  },
+  "mechanics": [
+    {
+      "id": "movement",
+      "name": "气垫移动：可横越水域；仅在地面移动时循环气垫特效",
+      "status": "implemented"
+    },
+    {
+      "id": "LaunchAllUnits",
+      "source": "Template/Unit/Skill/LaunchAllUnits.gw",
+      "status": "adapted",
+      "name": "格纳库：搭载、逐台出击、舰毁紧急退出；搭载中每回合恢复25%耐久、50% EN并修复两个随机受损部位"
+    },
+    {
+      "id": "CmdCom",
+      "source": "Template/Unit/Skill/CmdCom.gw",
+      "status": "adapted",
+      "name": "通信指挥：范围与效果随驾驶员领导力变化"
+    },
+    {
+      "id": "Common_MinovskyParticle_M",
+      "name": "米诺夫斯基粒子散布：格子区域内防守回避、反侦测与制导干扰",
+      "status": "adapted",
+      "source": "Units/BattleUnits/Weapon/Sp/Common_MinovskyParticle_M.gw"
+    }
+  ],
+  "weaponKits": [
+    {
+      "id": "standard",
+      "name": "标准套件",
+      "cost": 0,
+      "weapons": [
+        "GallopClass_Turret_Cannon",
+        "Common_Turret_Mortar_DabudeClass",
+        "GallopClass_Turret_AA"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "Common_MinovskyParticle_M",
+      "type": "minovsky",
+      "name": "米诺夫斯基粒子散布[M]",
+      "radius": 9,
+      "enCost": 450,
+      "actionCost": 2,
+      "durationRounds": 4,
+      "cooldownTurns": 3,
+      "maxUses": 99,
+      "consumeAction": false,
+      "effect": "Light_75_NotAttached",
+      "sound": {
+        "file": "../../sounds/Detect_3.ogg",
+        "volume": 0.5
+      },
+      "localization": {
+        "zh": {
+          "name": "米诺夫斯基粒子散布[M]"
+        },
+        "en": {
+          "name": "Minovsky Particle Dispersal [M]"
+        },
+        "ja": {
+          "name": "ミノフスキー粒子散布[M]"
+        }
+      }
+    }
+  ],
+  "description": "大型陆战舰,由于搭载了热核引擎可以进行渡海作战",
+  "costBalance": {
+    "nativeLevel": 2000,
+    "levelMultiplier": 0.25,
+    "published": 500
+  },
+  "nativeLayoutRevision": 1,
+  "deferredWeapons": [],
+  "nativeCombatRevision": 1,
+  "unitTags": [
+    "Ship",
+    "Hover",
+    "Support",
+    "Transport"
+  ],
+  "transport": {
+    "slotCost": 1,
+    "loadTags": []
+  },
+  "hangars": [
+    {
+      "id": "Hangar_1",
+      "name": "格纳库 1",
+      "capacity": 6,
+      "allowedTags": [
+        "CanLoadInto",
+        "CanLoadIntoSpace",
+        "CanLoadIntoAir"
+      ],
+      "launchRange": 1,
+      "emergencyRange": 3,
+      "source": "Units/CommonUnit/Hangar/Hangar_X6.ini",
+      "sourceUnit": "Hangar_X6"
+    }
+  ],
+  "refits": [],
+  "pilotForms": [],
+  "production": {
+    "enabled": true,
+    "refitFrom": []
+  }
+}

@@ -2,9 +2,9 @@ import test from 'node:test';import assert from 'node:assert/strict';import fs f
 import {World} from '../public/simulation.js';import {unitData} from '../public/catalog.js';import {muzzlePosition} from '../public/skeleton.js';import {updateAbilities} from '../public/unit-abilities.js';import {BoostTrails} from '../public/boost-trails.js';
 const data=JSON.parse(fs.readFileSync('public/assets/rgm79.json'));
 const advance=(w,s)=>{for(let t=0;t<s-1e-8;t+=1/60)w.step(1/60);};
-test('heat rod applies independent two-second STUN and cancels movement and attacks',()=>{
- const world=new World(data,false),a=world.add('a'),b=world.add('b',false,2000,2000);b.team=1;b.spawnProtectedUntil=0;b.attack={slot:1};b.vx=100;
- const rod=Object.values(data.roster).flatMap(m=>m.weapons).find(w=>w.statusStun===2);assert.ok(rod);world.damage(b,a,rod,0);assert.equal(b.stun,'stun');assert.equal(b.stunUntil,2);assert.equal(b.vx,0);assert.equal(b.attack,null);advance(world,2.1);assert.equal(b.stun,null);
+test('heat rod applies independent two-second STUN and preserves inertia while cancelling controlled movement and attacks',()=>{
+ const world=new World(data,false),a=world.add('a'),b=world.add('b',false,2000,2000);b.team=1;b.shield=0;b.spawnProtectedUntil=0;b.attack={slot:1};b.vx=100;
+ const rod=Object.values(data.roster).flatMap(m=>m.weapons).find(w=>w.statusStun===2);assert.ok(rod);world.damage(b,a,rod,0);assert.equal(b.stun,'stun');assert.equal(b.stunUntil,2);assert.equal(b.vx,100);assert.equal(b.attack,null);advance(world,2.1);assert.equal(b.stun,null);
 });
 test('EXAM and HADES stop at ten percent and apply exactly one second of STUN',()=>{
  for(const id of ['RX_79_BD_1','RX_80PR']){const w=new World(data,false),a=w.add('a');w.equip(a,{unit:id});const m=unitData(data,a),spec=m.unit.abilities.find(s=>s.type==='overdrive');a.systemId=spec.id;a.systemUntil=60;a.hp=m.unit.stats.hp*.1;updateAbilities(w,a,m,.01);assert.equal(a.systemId,null);assert.equal(a.stun,'stun');assert.equal(a.stunUntil,1);updateAbilities(w,a,m,.01);assert.equal(a.stunUntil,1);}

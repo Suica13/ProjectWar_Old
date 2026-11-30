@@ -1,11 +1,11 @@
 {
   "id": "ZN_HeatHawk_ACT_A_Fast",
-  "name": "热能斧_ACT_AFast Lv1",
+  "name": "热能斧_ACT_AFast",
   "sourceUnit": "MS_11",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_HeatHawk_ACT_A_Fast",
-    "name": "热能斧_ACT_AFast Lv1",
+    "name": "热能斧_ACT_AFast",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -135,7 +135,7 @@
     },
     "localization": {
       "zh": {
-        "name": "热能斧_ACT_AFast Lv1"
+        "name": "热能斧_ACT_AFast"
       }
     },
     "requiredParts": [

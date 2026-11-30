@@ -1,0 +1,691 @@
+{
+  "unit": {
+    "schemaVersion": 2,
+    "id": "Luggun",
+    "code": "Luggun",
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/Luggun/Luggun.ini",
+    "materials": {
+      "textures": {
+        "Luggun_Body_1.png": "textures/Luggun_Body_1.png",
+        "Luggun.png": "textures/Luggun.png",
+        "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+        "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png",
+        "SamsonGroundTransportTruck_Turret_MG_1.png": "../../shared/equipment/2cdb96fb2a05067fe8634d866e6f131609a9ba36035ce66ff9d6934cc7c9ef78.png"
+      },
+      "icon": "Luggun.png"
+    },
+    "skeleton": {
+      "Pelvis": {
+        "x": 0,
+        "y": 0
+      },
+      "Body": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftArm": {
+        "x": -9,
+        "y": 0
+      },
+      "RightArm": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftShoulder": {
+        "x": -9,
+        "y": 0
+      },
+      "RightShoulder": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "RightWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment12": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment13": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment15": {
+        "x": 0,
+        "y": 0
+      },
+      "Head": {
+        "x": 0,
+        "y": 0
+      },
+      "Eye": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftFoot": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "LeftLeg": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "RightFoot": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      },
+      "RightLeg": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      },
+      "Turret_ZN_Luggun_AA_L": {
+        "x": -32.5,
+        "y": -4,
+        "endDirOffset": 0
+      },
+      "Turret_ZN_Luggun_AA_R": {
+        "x": 32.5,
+        "y": -4,
+        "endDirOffset": 0
+      }
+    },
+    "layers": [
+      {
+        "name": "BoostReversing",
+        "texture": "BoostReversing_1.png",
+        "bone": "Body",
+        "order": 4,
+        "scale": 2,
+        "scaleX": 1,
+        "scaleY": 1.5,
+        "rotation": 0,
+        "alpha": 0.75,
+        "offset": {
+          "x": -2.5,
+          "y": -12
+        },
+        "frames": 3,
+        "frame": 0,
+        "frameFps": 12,
+        "visibleWhen": {
+          "sustainedThrust": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "Boost",
+        "texture": "Boost_1.png",
+        "bone": "Body",
+        "order": 4.1,
+        "scale": 2,
+        "offset": {
+          "x": -2.5,
+          "y": -5
+        },
+        "scaleY": 1.5,
+        "rotation": 0,
+        "alpha": 0.75,
+        "frames": 3,
+        "frameFps": 12,
+        "frame": 0,
+        "visibleWhen": {
+          "thrustActive": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "Body",
+        "texture": "Luggun_Body_1.png",
+        "bone": "Body",
+        "order": 5,
+        "scale": 0.6,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {}
+      },
+      {
+        "name": "ZN_Luggun_AA_L",
+        "bone": "Turret_ZN_Luggun_AA_L",
+        "texture": "SamsonGroundTransportTruck_Turret_MG_1.png",
+        "order": 5,
+        "scale": 0.65,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "rotation": 0,
+        "visibleWhen": {}
+      },
+      {
+        "name": "ZN_Luggun_AA_R",
+        "bone": "Turret_ZN_Luggun_AA_R",
+        "texture": "SamsonGroundTransportTruck_Turret_MG_1.png",
+        "order": 5,
+        "scale": 0.65,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "rotation": 0,
+        "visibleWhen": {}
+      }
+    ],
+    "animations": {
+      "OnMoving": "../../animations/OnMoving.json",
+      "OnMovingReversing": "../../animations/OnMovingReversing.json",
+      "Common_Dead": "../../animations/Common_Dead__AMX_002.json",
+      "Common_Stun": "../../animations/Common_Stun__AMX_002.json",
+      "Common_Idle": "../../animations/Common_Idle__AntiZakuTank.json",
+      "ImportedIdle": "../../animations/ImportedIdle.json"
+    },
+    "stats": {
+      "hp": 4500,
+      "en": 1000,
+      "cost": 125,
+      "adaptability": {
+        "ground": 10,
+        "space": 10,
+        "water": 10,
+        "air": 100,
+        "mountain": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "melee": 0,
+      "shooting": 0,
+      "beam": 0,
+      "shell": 0
+    },
+    "defenses": {
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 5,
+        "flat": 0
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 0
+    },
+    "sourceStats": {
+      "enBeforeReduction": 1000,
+      "enCapacityMultiplier": 1,
+      "hp": 4500,
+      "walkSpeed": 2,
+      "boostSpeed": 3,
+      "turnSpeed": 1.25,
+      "reaction": 155,
+      "shooting": 100,
+      "melee": 100,
+      "nativeTags": [
+        "Luggun",
+        "Unit",
+        "Aircraft",
+        "ZEON",
+        "0079",
+        "UC"
+      ],
+      "nativeSkills": [
+        "Fighter",
+        "DogFight_A"
+      ],
+      "balanceStatus": "native-level",
+      "accuracy": 105,
+      "unitLevel": 450,
+      "tacticalMoveBeforeBonus": 9,
+      "adaptability": {
+        "ground": 10,
+        "space": 10,
+        "water": 10,
+        "air": 100,
+        "mountain": 10,
+        "atmosphere": 0
+      },
+      "sensors": {
+        "sight": 25,
+        "radar": 500,
+        "antiDetection": 0
+      },
+      "v17BaseHp": 4500,
+      "technologyEra": "0079T1",
+      "actionTurnSpeed": 1.25,
+      "mobilityMoveTarget": 10
+    },
+    "presentation": {
+      "shield": false,
+      "mapScale": 1,
+      "battleScale": 1,
+      "idle": "Common_Idle",
+      "move": "OnMoving",
+      "stagger": "ImportedIdle",
+      "dodge": "ImportedIdle",
+      "deathEffect": "Explosion_Ground_1",
+      "walk": "ImportedIdle",
+      "movement": "aircraft",
+      "moveSoundKey": "moveSound"
+    },
+    "name": "鲁艮",
+    "faction": "ZEON",
+    "tags": [
+      "ZEON",
+      "0079T1"
+    ],
+    "localization": {
+      "zh": {
+        "name": "鲁艮",
+        "description": "吉翁军高空侦察机"
+      },
+      "en": {
+        "name": "Luggun",
+        "description": "Zeon's high-altitude reconnaissance aircraft"
+      },
+      "ja": {}
+    },
+    "weapons": {
+      "ZN_Luggun_AA_L": {
+        "ref": "ZN_Luggun_AA_L__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Shell/ZN_Luggun_AA.gw",
+            "barrels": [
+              {
+                "id": "ZN_Luggun_AA_L",
+                "x": 0,
+                "y": 3
+              },
+              {
+                "id": "ZN_Luggun_AA_R",
+                "x": 0,
+                "y": 3
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Turret_ZN_Luggun_AA_L",
+                "offset": {
+                  "x": 32.5,
+                  "y": 7
+                }
+              },
+              {
+                "bone": "Turret_ZN_Luggun_AA_R",
+                "offset": {
+                  "x": -32.5,
+                  "y": 7
+                }
+              }
+            ]
+          }
+        }
+      },
+      "ZN_Luggun_AA_R": {
+        "ref": "ZN_Luggun_AA_R__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Shell/ZN_Luggun_AA.gw",
+            "barrels": [
+              {
+                "id": "ZN_Luggun_AA_L",
+                "x": 0,
+                "y": 3
+              },
+              {
+                "id": "ZN_Luggun_AA_R",
+                "x": 0,
+                "y": 3
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Turret_ZN_Luggun_AA_L",
+                "offset": {
+                  "x": 32.5,
+                  "y": 7
+                }
+              },
+              {
+                "bone": "Turret_ZN_Luggun_AA_R",
+                "offset": {
+                  "x": -32.5,
+                  "y": 7
+                }
+              }
+            ]
+          },
+          "availability": {
+            "hidden": true,
+            "reasons": [
+              "paired_weapon"
+            ],
+            "mergedInto": "ZN_Luggun_AA_L"
+          }
+        }
+      },
+      "Common_Bomb_Luggun": {
+        "ref": "Common_Bomb_Luggun__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Shell/Common_Bomb_Luggun.gw",
+            "barrels": [
+              {
+                "id": "Common_Bomb_Luggun",
+                "x": 1,
+                "y": 6
+              },
+              {
+                "id": "Common_Bomb_Luggun_L",
+                "x": -1,
+                "y": 6
+              }
+            ],
+            "muzzleNote": "Native weapon has no standalone muzzle flash"
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Body",
+                "offset": {
+                  "x": 1,
+                  "y": 6
+                }
+              },
+              {
+                "bone": "Body",
+                "offset": {
+                  "x": -1,
+                  "y": 6
+                }
+              }
+            ]
+          }
+        }
+      },
+      "Common_Bomb_Luggun_L": {
+        "ref": "Common_Bomb_Luggun_L__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Shell/Common_Bomb_Luggun.gw",
+            "barrels": [
+              {
+                "id": "Common_Bomb_Luggun",
+                "x": 1,
+                "y": 6
+              },
+              {
+                "id": "Common_Bomb_Luggun_L",
+                "x": -1,
+                "y": 6
+              }
+            ],
+            "muzzleNote": "Native weapon has no standalone muzzle flash"
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Body",
+                "offset": {
+                  "x": 1,
+                  "y": 6
+                }
+              },
+              {
+                "bone": "Body",
+                "offset": {
+                  "x": -1,
+                  "y": 6
+                }
+              }
+            ]
+          },
+          "availability": {
+            "hidden": true,
+            "reasons": [
+              "paired_weapon"
+            ],
+            "mergedInto": "Common_Bomb_Luggun"
+          }
+        }
+      }
+    },
+    "mechanics": [
+      {
+        "id": "movement",
+        "name": "空中移动：可跨越山岩与水域",
+        "status": "implemented"
+      },
+      {
+        "id": "Fighter",
+        "source": "Template/Unit/Skill/Fighter.gw",
+        "status": "adapted",
+        "name": "战斗机特性"
+      },
+      {
+        "id": "DogFight_A",
+        "source": "Template/Unit/Skill/DogFight_A.gw",
+        "status": "review",
+        "name": "空中缠斗"
+      },
+      {
+        "id": "special_Common_MinovskyParticle_S",
+        "name": "special_Common_MinovskyParticle_S",
+        "source": "Units/BattleUnits/Weapon/Sp/Common_MinovskyParticle_S.gw",
+        "status": "review"
+      },
+      {
+        "id": "Common_MinovskyParticle_S",
+        "name": "米诺夫斯基粒子散布：格子区域内防守回避、反侦测与制导干扰",
+        "status": "adapted",
+        "source": "Units/BattleUnits/Weapon/Sp/Common_MinovskyParticle_S.gw"
+      }
+    ],
+    "weaponKits": [
+      {
+        "id": "standard",
+        "name": "标准装备",
+        "cost": 0
+      }
+    ],
+    "description": "吉翁军高空侦察机",
+    "skills": [
+      {
+        "id": "Common_DetectArea",
+        "type": "recon",
+        "name": "索敌",
+        "reconMode": "scan",
+        "range": 31.25,
+        "enCost": 100,
+        "actionCost": 1,
+        "maxUses": 99,
+        "consumeAction": false,
+        "waterOnly": false,
+        "durationRounds": 2,
+        "cooldownTurns": 1,
+        "effect": "Light_75_NotAttached",
+        "sound": {
+          "file": "../../sounds/Detect_3.ogg",
+          "volume": 0.5
+        },
+        "localization": {
+          "zh": {
+            "name": "索敌"
+          },
+          "en": {
+            "name": "Active Scan"
+          },
+          "ja": {
+            "name": "索敵"
+          }
+        }
+      },
+      {
+        "id": "Common_MinovskyParticle_S",
+        "type": "minovsky",
+        "name": "米诺夫斯基粒子散布[S]",
+        "radius": 7,
+        "enCost": 300,
+        "actionCost": 2,
+        "durationRounds": 4,
+        "cooldownTurns": 3,
+        "maxUses": 99,
+        "consumeAction": false,
+        "effect": "Light_75_NotAttached",
+        "sound": {
+          "file": "../../sounds/Detect_3.ogg",
+          "volume": 0.5
+        },
+        "localization": {
+          "zh": {
+            "name": "米诺夫斯基粒子散布[S]"
+          },
+          "en": {
+            "name": "Minovsky Particle Dispersal [S]"
+          },
+          "ja": {
+            "name": "ミノフスキー粒子散布[S]"
+          }
+        }
+      }
+    ],
+    "costBalance": {
+      "nativeLevel": 450,
+      "levelMultiplier": 0.25,
+      "published": 125
+    },
+    "nativeLayoutRevision": 1,
+    "deferredWeapons": [],
+    "nativeCombatRevision": 1,
+    "unitTags": [
+      "Aircraft",
+      "Recon"
+    ],
+    "transport": {
+      "slotCost": 1,
+      "loadTags": [
+        "CanLoadIntoAir"
+      ]
+    },
+    "hangars": [],
+    "refits": [],
+    "pilotForms": [],
+    "production": {
+      "enabled": true,
+      "refitFrom": []
+    },
+    "pairedWeapons": [
+      {
+        "id": "ZN_Luggun_AA_L",
+        "channels": [
+          {
+            "id": "ZN_Luggun_AA_L",
+            "weaponId": "ZN_Luggun_AA_L",
+            "muzzleIndex": 0,
+            "requiredParts": [],
+            "limb": null
+          },
+          {
+            "id": "ZN_Luggun_AA_R",
+            "weaponId": "ZN_Luggun_AA_R",
+            "muzzleIndex": 1,
+            "requiredParts": [],
+            "limb": null
+          }
+        ]
+      }
+    ],
+    "vehicleController": {
+      "type": "aircraft",
+      "turrets": [
+        {
+          "id": "ZN_Luggun_AA_L",
+          "bone": "Turret_ZN_Luggun_AA_L",
+          "idleDir": 0,
+          "arc": 180
+        },
+        {
+          "id": "ZN_Luggun_AA_R",
+          "bone": "Turret_ZN_Luggun_AA_R",
+          "idleDir": 0,
+          "arc": 180
+        }
+      ],
+      "flightHeight": 30,
+      "inertia": 0.25
+    },
+    "boostCapacity": 115,
+    "mobility": {
+      "moveSpeed": 2,
+      "boostSpeed": 3,
+      "moveRotateSpeed": 71.6197243913529,
+      "boostRotateSpeed": 71.6197243913529,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 1,
+      "moveBackSpeedModifier": 1,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 1,
+      "boostBackSpeedModifier": 1,
+      "boostStartForceSpeed": 1.8666666666666665,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "worldScale": 240,
+      "shield": {},
+      "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+    },
+    "combatRole": "general",
+    "balanceSource": "BattleUniverse",
+    "balanceStatus": "native",
+    "rig": {
+      "version": 1,
+      "space": "legacy-model",
+      "animationSpace": "legacy-model"
+    }
+  },
+  "animations": {},
+  "weapons": [],
+  "skills": [],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      1
+    ]
+  },
+  "kitMelee": {}
+}

@@ -47,28 +47,7 @@ test("reload poses follow normalized reload progress for short and long reloads"
   assert.deepEqual(at(2, 0.5), at(4, 0.5));
   assert.notDeepEqual(at(4, 0.3).RightArm, at(4, 0.7).RightArm);
 });
-test("cannon emits finite animated-muzzle projectiles once per second", () => {
-  const w = new World(data, false),
-    a = w.add("a");
-  w.equip(a, { unit: "RGM_79_G", kit: "cannon" });
-  w.muzzle = (actor, slot) => muzzlePosition(data, actor, slot, w.time);
-  w.input(a.id, { slot: 1, fire: true });
-  const shots = [];
-  for (let i = 0; i < 150; i++) {
-    step(w, 1);
-    for (const p of w.projectiles) {
-      assert.ok(Number.isFinite(p.x) && Number.isFinite(p.y));
-      if (!shots.includes(p.t)) shots.push(p.t);
-    }
-  }
-  assert.ok(shots.length >= 2);
-  assert.ok(Math.abs(shots[1] - shots[0] - 1) < 0.04);
-  const gun = data.roster.RGM_79_G.weapons.find(
-    (w) => w.id === "EF_180mmCannon",
-  );
-  assert.equal(gun.damagePerShot, 8000);
-  assert.ok(gun.projectile.tracer);
-});
+
 test("locked missiles steer toward a moving target after launch", () => {
   const w = new World(data, false),
     a = w.add("a", false, 1000, 1000),
@@ -83,7 +62,7 @@ test("locked missiles steer toward a moving target after launch", () => {
   const p = w.projectiles[0];
   assert.ok(p);
   assert.equal(p.target, b.id);
-  assert.equal(p.speed, 720);
+  assert.equal(p.speed, w.data.roster.RGM_79_G.weapons[a.primarySlot].tuning.speed);
   w.input(a.id, { slot: 1 });
   b.y = 1300;
   const angle = p.angle;

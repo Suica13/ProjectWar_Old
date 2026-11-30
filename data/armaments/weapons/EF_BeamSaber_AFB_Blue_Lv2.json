@@ -3059,7 +3059,7 @@
       }
     },
     "textures": {
-      "EF_BeamSaber_Blue.png": "weapons/shared-melee/EF_BeamSaber_Blue.png"
+      "EF_BeamSaber_Blue.png": "shared/equipment/00587212c25e4162cf78a49d3409cbc2c71f718ff3a13424b86197f1e1344d2b.png"
     }
   },
   "mountType": "handheld",

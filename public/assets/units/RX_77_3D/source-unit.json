@@ -17,13 +17,13 @@
       "RX_77_3D_LegL_1.png": "textures/RX_77_3D_LegL_1.png",
       "RX_77_3D_LegR_1.png": "textures/RX_77_3D_LegR_1.png",
       "EF_RX_77_2_BR.png": "textures/EF_RX_77_2_BR.png",
-      "EF_BalzacBazooka.png": "textures/EF_BalzacBazooka.png",
+      "EF_BalzacBazooka.png": "../../shared/equipment/67b4708020fb92b76f692f48a8632a62c30182393786cb85683e65fe42bd0e95.png",
       "EF_90mmMG.png": "textures/EF_90mmMG.png",
       "EF_GroundTypeShield_SW_B.png": "textures/EF_GroundTypeShield_SW_B.png",
       "RX_77_3D_Cannon_1.png": "textures/RX_77_3D_Cannon_1.png",
       "RX_77_3D.png": "textures/RX_77_3D.png",
-      "Boost_1.png": "textures/Boost_1.png",
-      "BoostReversing_1.png": "textures/BoostReversing_1.png"
+      "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+      "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
     },
     "icon": "RX_77_3D.png"
   },

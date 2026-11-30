@@ -1,0 +1,105 @@
+{
+  "unit": "MagellanClass_Green",
+  "wip": true,
+  "allowedWeapons": [
+    "MagellanClass_Turret_BeamCannon@MagellanClass_Green"
+  ],
+  "handheldSlots": {
+    "1": "MagellanClass_Turret_BeamCannon@MagellanClass_Green"
+  },
+  "fixedSlots": {
+    "0": "Empty",
+    "2": "MagellanClass_Turret_AA@MagellanClass_Green",
+    "3": "MagellanClass_Turret_AMS@MagellanClass_Green"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "standard",
+      "name": "标准装备",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      1
+    ]
+  },
+  "kitSecondarySlots": {
+    "standard": [
+      2,
+      3
+    ]
+  },
+  "actions": [],
+  "attributes": {
+    "name": "麦哲伦级[指挥舰]",
+    "stats": {
+      "hp": 151000,
+      "en": 11250,
+      "cost": 1250,
+      "adaptability": {
+        "ground": 10,
+        "space": 100,
+        "water": 75,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "defenses": {
+      "shell": {
+        "percent": 17.5,
+        "flat": 75
+      },
+      "beam": {
+        "percent": 15,
+        "flat": 50
+      },
+      "melee": {
+        "percent": 10,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 50,
+        "flat": 5
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 10
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general",
+    "duel": {
+      "boostRecoverSpeed": 25,
+      "boostOverHeatRecoverSpeed": 35
+    },
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
+  },
+  "mobility": {
+    "moveSpeed": 0.55,
+    "boostSpeed": 0.7,
+    "moveRotateSpeed": 20.05352282957881,
+    "boostRotateSpeed": 20.05352282957881,
+    "moveAccelerationTime": 0.1,
+    "moveFrontSpeedModifier": 1,
+    "moveSideSpeedModifier": 1,
+    "moveBackSpeedModifier": 1,
+    "boostFrontSpeedModifier": 1,
+    "boostSideSpeedModifier": 1,
+    "boostBackSpeedModifier": 1,
+    "boostStartForceSpeed": 1.8666666666666665,
+    "boostStartForceFromRest": 0,
+    "boostStartForceAccelerationTime": 0.1,
+    "boostStartForceHoldTime": 0.25,
+    "boostStartForceDecelerationTime": 0.1,
+    "worldScale": 240,
+    "shield": {},
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+  }
+}

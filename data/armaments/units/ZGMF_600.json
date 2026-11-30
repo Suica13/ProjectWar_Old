@@ -3,11 +3,13 @@
   "wip": true,
   "allowedWeapons": [
     "EF_BeamSaber_AL",
-    "ZAFT_ZGMF_600_BR"
+    "ZAFT_ZGMF_600_BR",
+    "EF_BeamSaber_AL_Lv2"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_AL",
-    "1": "ZAFT_ZGMF_600_BR"
+    "1": "ZAFT_ZGMF_600_BR",
+    "3": "EF_BeamSaber_AL_Lv2"
   },
   "fixedSlots": {
     "2": "none@ZGMF_600"
@@ -30,7 +32,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@ZGMF_600"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "盖茨",
@@ -41,7 +43,7 @@
       "adaptability": {
         "ground": 100,
         "space": 100,
-        "water": 50,
+        "water": 75,
         "air": 10,
         "atmosphere": 0
       }
@@ -124,5 +126,11 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "Common_Push_A",
+      "EF_BeamSaber_AL_Lv2"
+    ]
   }
 }

@@ -17,17 +17,17 @@
       "EMS_10_LegL_1.png": "textures/EMS_10_LegL_1.png",
       "EMS_10_LegR_1.png": "textures/EMS_10_LegR_1.png",
       "ZN_120mmMG.png": "textures/ZN_120mmMG.png",
-      "ZN_270mmBazooka.png": "textures/ZN_270mmBazooka.png",
+      "ZN_270mmBazooka.png": "../../shared/equipment/05b0e64f3bc0b8511dcfc42d261c789fd3df3e8ca46963fb03323a52d2814375.png",
       "ZN_Panzerfaust_Orange.png": "textures/ZN_Panzerfaust_Orange.png",
       "ZN_Panzerfaust_Orange_B.png": "textures/ZN_Panzerfaust_Orange_B.png",
       "ZN_HeatHawk.png": "textures/ZN_HeatHawk.png",
       "ZN_EMS_10_Shield.png": "textures/ZN_EMS_10_Shield.png",
       "ZN_EMS_10_Shield_WithPanzerfaust.png": "textures/ZN_EMS_10_Shield_WithPanzerfaust.png",
       "EMS_10.png": "textures/EMS_10.png",
-      "Boost_1.png": "textures/Boost_1.png",
-      "BoostReversing_1.png": "textures/BoostReversing_1.png",
-      "Boost_1_Red.png": "textures/Boost_1_Red.png",
-      "BoostReversing_1_Red.png": "textures/BoostReversing_1_Red.png"
+      "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+      "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png",
+      "Boost_1_Red.png": "../../shared/equipment/fe9274720a2bbe33cffbfd57bdb3b21157166be8bfad787a44fd4e630bf9ce5b.png",
+      "BoostReversing_1_Red.png": "../../shared/equipment/c9c5dbb4ce17c88d669f49c789c3bc8fc6037021a11c7294a095fb84390b957f.png"
     },
     "icon": "EMS_10.png"
   },

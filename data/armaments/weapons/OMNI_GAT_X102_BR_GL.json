@@ -120,7 +120,7 @@
       "en": 0
     },
     "icon": "ui/weapon-icons/Ciws_1.png",
-    "switchAnimation": false,
+    "switchAnimation": true,
     "template": "head_vulcan_burst",
     "balanceTemplate": "head_vulcan_burst",
     "balanceStatus": "placeholder",
@@ -210,7 +210,7 @@
       "windup": 0,
       "speed": 1200,
       "range": 1500,
-      "switchTime": 0.1,
+      "switchTime": 0.2,
       "projectileSpeedMultiplier": 8,
       "lifetime": 1
     },
@@ -244,7 +244,7 @@
       "spread": 5,
       "magazine": 0,
       "reload": 0,
-      "switchTime": 0.1,
+      "switchTime": 0.2,
       "reloadEN": 0,
       "shotEN": 0,
       "hold": 2,
@@ -940,7 +940,7 @@
       }
     },
     "textures": {
-      "OMNI_GAT_X102_BR.png": "weapons/OMNI_GAT_X102_BR_GL/OMNI_GAT_X102_BR.png"
+      "OMNI_GAT_X102_BR.png": "shared/equipment/e7539e6ff6c1d3d1187924b2ae4731609a5e8bb60d9a4668a579e09639f68815.png"
     }
   }
 }

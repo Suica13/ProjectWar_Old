@@ -5,20 +5,22 @@
     "OMNI_GAT_X103_BR_HyperSniper",
     "OMNI_GAT_X103_AntiArmorShotgun",
     "OMNI_GAT_X103_BR",
-    "OMNI_GAT_X103_Railgun"
+    "OMNI_GAT_X103_Railgun",
+    "CloseCombat_A"
   ],
   "handheldSlots": {
+    "0": "CloseCombat_A",
     "1": "OMNI_GAT_X103_BR_HyperSniper",
     "3": "OMNI_GAT_X103_AntiArmorShotgun",
     "6": "OMNI_GAT_X103_BR",
     "7": "OMNI_GAT_X103_Railgun"
   },
   "fixedSlots": {
-    "0": "Common_Cqb_A@GAT_X103",
     "2": "none@GAT_X103",
     "4": "OMNI_GAT_X103_MS",
     "5": "OMNI_GAT_X103_MS_L",
-    "8": "Common_DoubleVulcan_MS@GAT_X103"
+    "8": "Common_DoubleVulcan_MS@GAT_X103",
+    "9": "PhaseShiftSwitch"
   },
   "kitMelee": {},
   "kits": [
@@ -42,7 +44,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@GAT_X103"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "暴风高达",
@@ -136,5 +138,55 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "CloseCombat_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "OMNI_GAT_X103_BR_HyperSniper",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "OMNI_GAT_X103_AntiArmorShotgun",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "OMNI_GAT_X103_BR",
+        "role": "primary",
+        "order": 4
+      },
+      {
+        "key": "OMNI_GAT_X103_MS",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "PhaseShiftSwitch",
+        "role": "secondary",
+        "order": 3
+      }
+    ]
+  },
+  "secondaryWeaponSlots": {
+    "2": [
+      "PhaseShiftSwitch"
+    ]
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "Common_Push_A",
+      "CloseCombat_A"
+    ]
   }
 }

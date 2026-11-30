@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 2,
+  "id": "MTank",
+  "code": "MTank",
+  "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MTank/MTank.ini",
+  "materials": {
+    "textures": {
+      "Mtank_Body_1.png": "textures/Mtank_Body_1.png",
+      "Mtank_Turret_1.png": "textures/Mtank_Turret_1.png",
+      "MTank.png": "textures/MTank.png",
+      "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+      "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
+    },
+    "icon": "MTank.png"
+  },
+  "skeleton": {
+    "Pelvis": {
+      "x": 0,
+      "y": 0
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftArm": {
+      "x": -9,
+      "y": 0
+    },
+    "RightArm": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftShoulder": {
+      "x": -9,
+      "y": 0
+    },
+    "RightShoulder": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "RightWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment12": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment13": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment15": {
+      "x": 0,
+      "y": 0
+    },
+    "Head": {
+      "x": 0,
+      "y": 0
+    },
+    "Eye": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftFoot": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "LeftLeg": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "RightFoot": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    },
+    "RightLeg": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    }
+  },
+  "layers": [
+    {
+      "name": "BoostReversing",
+      "texture": "BoostReversing_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "scaleX": 1,
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "offset": {
+        "x": -2.5,
+        "y": -12
+      },
+      "frames": 3,
+      "frame": 0,
+      "frameFps": 12,
+      "visibleWhen": {
+        "sustainedThrust": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Body",
+      "texture": "Mtank_Body_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 0.55,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "Body_Turret",
+      "texture": "Mtank_Turret_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 0.55,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    }
+  ],
+  "animations": {
+    "OnMoving": "../../animations/OnMoving.json",
+    "OnMovingReversing": "../../animations/OnMovingReversing.json",
+    "Common_Dead": "../../animations/Common_Dead__AMX_002.json",
+    "Common_Stun": "../../animations/Common_Stun__AMX_002.json",
+    "Common_Idle": "../../animations/Common_Idle__AntiZakuTank.json",
+    "ImportedIdle": "../../animations/ImportedIdle.json"
+  },
+  "stats": {
+    "hp": 9500,
+    "en": 450,
+    "move": 4,
+    "mobility": 50,
+    "cost": 100,
+    "counterLimit": 1,
+    "accuracy": 110,
+    "partStructuralStrength": 100,
+    "partsBreakable": false,
+    "movementType": "ground",
+    "adaptability": {
+      "ground": 100,
+      "space": 50,
+      "water": 10,
+      "air": 10,
+      "atmosphere": 0,
+      "mountain": 100,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "ship": false,
+    "actionPoints": 10,
+    "sensors": {
+      "sight": 7,
+      "radar": 8.5,
+      "antiDetection": 0,
+      "revealOnDetection": false,
+      "antiDetect": false,
+      "stealth": false,
+      "stealthAqua": false,
+      "antiDetectAqua": false
+    },
+    "speed": 55
+  },
+  "attackBonuses": {
+    "melee": 0,
+    "shooting": 15,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 5,
+      "flat": 0
+    },
+    "shell": {
+      "percent": 10,
+      "flat": 0
+    },
+    "melee": {
+      "percent": 5,
+      "flat": 0
+    },
+    "dp": {
+      "percent": 5,
+      "flat": 0
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 0,
+    "blockChance": 0,
+    "coverage": 0,
+    "defenses": {
+      "beam": {
+        "percent": 1,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 1,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 1,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 1,
+        "flat": 0
+      }
+    }
+  },
+  "sourceStats": {
+    "enBeforeReduction": 450,
+    "enCapacityMultiplier": 1,
+    "hp": 7500,
+    "walkSpeed": 0.45,
+    "boostSpeed": 0.75,
+    "turnSpeed": 0.65,
+    "reaction": 50,
+    "shooting": 115,
+    "melee": 100,
+    "nativeTags": [
+      "MTank",
+      "Unit",
+      "Tank",
+      "ZEON",
+      "0079",
+      "UC"
+    ],
+    "nativeSkills": [
+      "ExitUnit"
+    ],
+    "balanceStatus": "native-level",
+    "accuracy": 110,
+    "unitLevel": 350,
+    "tacticalMoveBeforeBonus": 3,
+    "adaptability": {
+      "ground": 100,
+      "space": 10,
+      "water": 10,
+      "air": 10,
+      "mountain": 100,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 17,
+      "radar": 306,
+      "antiDetection": 0
+    },
+    "v17BaseHp": 7500,
+    "technologyEra": "0079T1",
+    "actionTurnSpeed": 0.65,
+    "mobilityMoveTarget": 4
+  },
+  "presentation": {
+    "shield": false,
+    "mapScale": 1,
+    "battleScale": 1,
+    "idle": "Common_Idle",
+    "move": "ImportedIdle",
+    "stagger": "ImportedIdle",
+    "dodge": "ImportedIdle",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "ImportedIdle",
+    "movement": "walk",
+    "moveSoundKey": "tankMoveSound"
+  },
+  "name": "马哲兰坦克",
+  "faction": "ZEON",
+  "tags": [
+    "ZEON",
+    "0079T1"
+  ],
+  "localization": {
+    "zh": {
+      "name": "马哲兰坦克",
+      "description": "吉翁军陆战用主力支援车辆"
+    },
+    "en": {
+      "name": "MTank",
+      "description": "Zeon main ground support vehicle"
+    },
+    "ja": {}
+  },
+  "weapons": {
+    "Common_DoubleVulcan_MTank": {
+      "ref": "Common_DoubleVulcan_MTank__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MTank.gw",
+          "barrels": [
+            {
+              "id": "Common_DoubleVulcan_MTank",
+              "x": 0,
+              "y": 15
+            }
+          ],
+          "muzzleNote": "Native weapon has no standalone muzzle flash"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 0,
+                "y": 15
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ZN_MTank_Cannon": {
+      "ref": "ZN_MTank_Cannon__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/ZN_MTank_Cannon.gw",
+          "barrels": [
+            {
+              "id": "ZN_MTank_Cannon",
+              "x": 0,
+              "y": 18
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 0,
+                "y": 18
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "mechanics": [
+    {
+      "id": "movement",
+      "name": "地面移动",
+      "status": "implemented"
+    },
+    {
+      "id": "ExitUnit",
+      "source": "Template/Unit/Skill/ExitUnit.gw",
+      "status": "adapted",
+      "name": "脱出：原生形态转换，资源与部位规则使用显式配置"
+    }
+  ],
+  "weaponKits": [
+    {
+      "id": "standard",
+      "name": "标准套件",
+      "cost": 0,
+      "weapons": [
+        "Common_DoubleVulcan_MTank",
+        "ZN_MTank_Cannon"
+      ]
+    }
+  ],
+  "description": "吉翁军陆战用主力支援车辆",
+  "costBalance": {
+    "nativeLevel": 350,
+    "levelMultiplier": 0.25,
+    "published": 100
+  },
+  "nativeLayoutRevision": 1,
+  "deferredWeapons": [],
+  "skills": [
+    {
+      "id": "ExitUnit",
+      "type": "escape",
+      "name": "脱出",
+      "localization": {
+        "zh": {
+          "name": "脱出"
+        },
+        "en": {
+          "name": "Eject"
+        },
+        "ja": {
+          "name": "脱出"
+        }
+      },
+      "range": 1,
+      "minRange": 1,
+      "maxUses": 1,
+      "consumeAction": false,
+      "effect": "Light_75_NotAttached",
+      "sound": {
+        "file": "../../sounds/Transform_4.ogg",
+        "volume": 0.6
+      },
+      "nativeAction": "action_ExitUnit",
+      "source": {
+        "mode": "transform",
+        "unitId": "MTank_Chassis",
+        "kitId": "standard",
+        "kitMap": {
+          "standard": "standard"
+        },
+        "inheritResources": false,
+        "hpRecoveryPercent": 100,
+        "enRecoveryPercent": 100,
+        "shieldRecoveryPercent": 0,
+        "repairAllParts": true
+      },
+      "spawn": {
+        "unitId": "MTank_Top",
+        "kitId": "standard",
+        "kitMap": {
+          "standard": "standard"
+        },
+        "inheritResources": false,
+        "hpRecoveryPercent": 100,
+        "enRecoveryPercent": 100,
+        "shieldRecoveryPercent": 0,
+        "repairAllParts": true
+      },
+      "actionCost": 1
+    }
+  ],
+  "nativeCombatRevision": 1,
+  "unitTags": [
+    "Tank",
+    "Vehicle"
+  ],
+  "transport": {
+    "slotCost": 1,
+    "loadTags": [
+      "CanLoadInto"
+    ]
+  },
+  "hangars": [],
+  "refits": [],
+  "pilotForms": [],
+  "production": {
+    "enabled": true,
+    "refitFrom": []
+  }
+}

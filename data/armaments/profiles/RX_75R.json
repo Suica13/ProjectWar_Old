@@ -193,10 +193,10 @@
     "RX_75R_LegL_1.png": "textures/RX_75R_LegL_1.png",
     "RX_75R_LegR_1.png": "textures/RX_75R_LegR_1.png",
     "RX_75R_Chassis_1.png": "textures/RX_75R_Chassis_1.png",
-    "GuntankM.png": "textures/GuntankM.png",
-    "Boost_1.png": "textures/Boost_1.png",
-    "BoostReversing_1.png": "textures/BoostReversing_1.png",
-    "RX_75R_Cannon_1.png": "textures/RX_75R_Cannon_1.png"
+    "GuntankM.png": "../../shared/equipment/2930ddba0cc137796f948285d64c849f376c2e3a88cd73d075c92812c5101006.png",
+    "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+    "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png",
+    "RX_75R_Cannon_1.png": "../../shared/equipment/5d694d6c4ea24e7824ab4571c15dadfdbc6377714d440e359e969f95f6bd30fe.png"
   },
   "animations": {
     "OnMoving": {

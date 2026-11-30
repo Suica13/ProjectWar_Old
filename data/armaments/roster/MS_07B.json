@@ -18,11 +18,11 @@
         "MS_07B_LegL_1.png": "textures/MS_07B_LegL_1.png",
         "MS_07B_FootR_1.png": "textures/MS_07B_FootR_1.png",
         "MS_07B_LegR_1.png": "textures/MS_07B_LegR_1.png",
-        "ZN_HeatSword.png": "textures/ZN_HeatSword.png",
+        "ZN_HeatSword.png": "../../shared/equipment/31f4d2292c5f7b6fa60ba8d8b3c2dd9ecc0398a6ac65dd9029d313b94b6f703e.png",
         "ZN_MS_07B_Shield_B.png": "textures/ZN_MS_07B_Shield_B.png",
         "MS_07B.png": "textures/MS_07B.png",
-        "Boost_1.png": "textures/Boost_1.png",
-        "BoostReversing_1.png": "textures/BoostReversing_1.png"
+        "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+        "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
       },
       "icon": "MS_07B.png"
     },

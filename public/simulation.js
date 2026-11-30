@@ -1,3 +1,4 @@
+import {initPhase,phaseActive,phaseRatio,absorbPhase,togglePhase,updateCloak} from './phase-shift.js';
 import {steerVehicle,vehicleFireAngle,beginTurretSweep,bombRelease,noMovementCollision,shipCanFire} from './vehicle-controller.js';
 import {muzzlePosition} from './skeleton.js';
 import {reducedTurnSpeed} from './equipment-penalties.js';
@@ -221,6 +222,7 @@ export class World {
       spawnY: y,
       angle: spawn.angle ?? -Math.PI / 2,
       hp: u.stats.hp,
+      psHp:u.abilities?.find(s=>s.type==='phase_shift')?.hp||0,psRequested:true,psEnergySpent:0,psEnergySeen:0,opticalCloaked:false,
       shield: u.shield.hp,
       en: u.stats.en,
       slot: 1,
@@ -440,7 +442,8 @@ export class World {
     const counterGuard=weapon.type==='melee'&&!weapon.actionWeapon&&!owner?.attack?.skill&&counterStance(unitData(this.data,target),target);
     const attackerData = unitData(this.data, owner);
     const data = unitData(this.data, target);
-    let damage = 0;
+    const psWasActive=phaseActive(data.unit,target);
+    let damage = 0,phaseDamage=0;
     const bonus =
       attackerData.unit.attackBonuses[
         weapon.type === "melee" ? "melee" : "shooting"
@@ -482,7 +485,7 @@ export class World {
                 : "defenseModeShootFinalDefPower"
             ]
           : 0;
-      damage +=
+      const partDamage =
         Math.max(
           0,
           amount *
@@ -492,8 +495,11 @@ export class World {
         ) *
         (1 - (typeDefense || 0) / 100) *
         (1 - (finalDefense || 0) / 100);
+      damage+=partDamage;phaseDamage+=partDamage*phaseRatio(data.unit,kind);
     }
     damage = weapon.trueDamage??Math.round(damage * (target.guarding ? .75 : 1) * (counterGuard ? .25 : 1));
+    if(!shield&&weapon.trueDamage==null)damage-=absorbPhase(data.unit,target,phaseDamage*(target.guarding?.75:1)*(counterGuard?.25:1));
+    if(target.opticalCloaked&&damage>data.unit.stats.hp*.015){target.opticalCloaked=false;target.cloakBrokenAt=this.time;}
     if (owner) owner.damageDealt += Math.min(Math.max(0,target.hp), damage);
     if (shield) {
       const absorbed = Math.min(target.shield, damage);
@@ -532,7 +538,7 @@ export class World {
       target.dp = Math.min(
         max,
         target.dp +
-          dp *
+          dp * (psWasActive&&phaseDamage>0?.6:1) *
             (target.guarding && stats
               ? 1 - stats.defenseModeDpFinalDefPower / 100
               : 1) * (target.guarding ? .75 : 1) * (counterGuard ? .25 : 1),
@@ -667,7 +673,7 @@ export class World {
     const locked=this.actors.get(a.lock)||this.predictionTargets?.get(a.lock);
     const point=locked||{x:input.aimX??a.x+Math.cos(input.aim)*700,y:input.aimY??a.y+Math.sin(input.aim)*700};
     const radius=110/(input.aimZoom||.5);
-    const valid=b=>this.enemy(a,b)&&b.hp>0&&(a.bot?distance(a,b)<=weapon.tuning.range:true)&&distance(point,b)<=radius&&(a.bot||inLockView(a,b,{x:input.viewX,y:input.viewY}))&&mapRayHit(this.map,a.x,a.y,b.x,b.y)===Infinity;
+    const valid=b=>this.enemy(a,b)&&!b.opticalCloaked&&b.hp>0&&(a.bot?distance(a,b)<=weapon.tuning.range:true)&&distance(point,b)<=radius&&(a.bot||inLockView(a,b,{x:input.viewX,y:input.viewY}))&&mapRayHit(this.map,a.x,a.y,b.x,b.y)===Infinity;
     const target=locked&&valid(locked)?locked:[...this.actors.values(),...(this.predictionTargets?.values()||[])].filter(valid).sort((b,c)=>distance(point,b)-distance(point,c))[0];
     if(!target){a[targetKey]=null;a[progress]=0;return;}
     if(a[targetKey]!==target.id)a[progress]=0;
@@ -868,7 +874,7 @@ export class World {
       this.freezeMotion(a,false);a.entryHeight=ENTRY_STYLES.slide.height;a.attack=null;a.charging=false;a.chargeElapsed=0;
       a.entryAnimationStart=this.time-(t-11);
       Object.assign(a,entryPose(a,t-11));
-      if(previous<11+ENTRY_STYLES.slide.duration&&t>=11+ENTRY_STYLES.slide.duration&&a.hp>0){a.entryLandedAt=this.time;if(data.unit.vehicleController?.type==='aircraft'){a.elevation=data.unit.vehicleController.flightHeight;a.flying=true;}else this.event("landing",{actor:a.id,unitId:a.unitId,x:a.x,y:a.y});}
+      if(previous<11+ENTRY_STYLES.slide.duration&&t>=11+ENTRY_STYLES.slide.duration&&a.hp>0){a.entryLandedAt=this.time;const data=unitData(this.data,a);if(data.unit.vehicleController?.type==='aircraft'){a.elevation=data.unit.vehicleController.flightHeight;a.flying=true;}else this.event("landing",{actor:a.id,unitId:a.unitId,x:a.x,y:a.y});}
       if(t>=16.5){a.spawnProtectedUntil=this.time+3;a.input=cleanInput({slot:a.slot});}
     }
   }
@@ -938,6 +944,7 @@ export class World {
       if (a.hp <= 0) {
         a.artillery=null;
         updateBurn(this,a,data,dt);
+      updateCloak(data.unit,a,this.time,dt,!a.clientControlled||!!this.localPilotId);
       updateAbilities(this,a,data,dt,false);
         if(a.deathPending&&!a.exploded&&this.time>=a.explosionAt)this.explode(a);
         a.secondaryCharging=false;a.secondaryChargeElapsed=0;a.secondaryLockProgress=0;a.secondaryLockTarget=null;a.charging=false;a.chargeElapsed=0;a.missileLockProgress=0;a.missileLockTarget=null;
@@ -998,6 +1005,7 @@ export class World {
         if(data.unit.vehicleController?.type==='aircraft'){a.elevation=data.unit.vehicleController.flightHeight;a.flying=true;}else this.event("landing",{actor:a.id,unitId:a.unitId,x:a.x,y:a.y});
       }
       updateBurn(this,a,data,dt);
+      updateCloak(data.unit,a,this.time,dt,!a.clientControlled||!!this.localPilotId);
       updateAbilities(this,a,data,dt,!a.clientControlled||!!this.localPilotId);
       if(data.unit.vehicleController?.type==='aircraft')a.flying=true;
       if ((!a.clientControlled||this.localPilotId||!a.stun)&&advanceHeight(this.map,a,dt,data.unit.vehicleController?.flightHeight||flightAbility(data.unit)?.height||30)) {
@@ -1106,7 +1114,7 @@ export class World {
       if (
         !target ||
         target.hp <= 0 ||
-        !this.enemy(a, target) ||
+        !this.enemy(a, target) || target.opticalCloaked ||
         (a.bot ? distance(a, target) >
           (data.weapons[a.slot].lockSeconds?data.weapons[a.slot].tuning.range:(data.unit.duel?.lockRange * data.unit.duel?.worldScale || TUNING.lockRange)) :
           !inLockView(a,target,{x:i.viewX,y:i.viewY}))
@@ -1200,6 +1208,7 @@ export class World {
         const volley=data.weapons[a.primaryBurstSlot].volley,index=volley.count-a.primaryRemaining;
         a.primaryNext += volley.schedule ? (volley.schedule[index]?.time??0)-(volley.schedule[index-1]?.time??0) : volley.interval;
       }
+      if(a.secondaryPending&&data.weapons[a.secondarySlot]?.utility==='phase_shift'){a.secondaryPending=false;togglePhase(data.unit,a,this.time);}
       if(a.secondaryPending&&secondaryFireBlocked(data,a,data.weapons[a.secondarySlot]))a.secondaryPending=false;
       if(a.secondaryPending&&data.weapons[a.secondarySlot]?.actionWeapon){a.secondaryPending=false;if(a.secondaryEnabled!==false)a.skillPending=true;}
       if (a.skillPending) {

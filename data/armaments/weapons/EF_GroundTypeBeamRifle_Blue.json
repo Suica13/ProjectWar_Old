@@ -1,6 +1,6 @@
 {
   "id": "EF_GroundTypeBeamRifle_Blue",
-  "name": "光束步枪_[A动画] Lv1",
+  "name": "光束步枪_[A动画]",
   "sourceUnit": "RX_79_BD_1",
   "mountType": "handheld",
   "weapon": {
@@ -721,7 +721,7 @@
       }
     },
     "textures": {
-      "EF_GroundTypeBeamRifle_Blue.png": "weapons/EF_GroundTypeBeamRifle_Blue/EF_GroundTypeBeamRifle_Blue.png"
+      "EF_GroundTypeBeamRifle_Blue.png": "shared/equipment/b46b858cb6340d4edd9bbee4efb2d38068da8cf34f3f014ddbd263e0a77f498b.png"
     }
   },
   "nativeBalanceSource": {

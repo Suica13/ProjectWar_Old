@@ -793,7 +793,7 @@
       }
     },
     "textures": {
-      "EF_75mmMG.png": "weapons/EF_75mmMG_Double_L/EF_75mmMG.png"
+      "EF_75mmMG.png": "shared/equipment/c2a8dbe6dc6c4e4d4c5223bb41c10077e789084a48d62d8edd6a0d2aefb50d25.png"
     }
   },
   "nativeBalanceSource": {

@@ -1,11 +1,11 @@
 {
   "id": "EF_BeamDagger_Double_AALDF",
-  "name": "光束短剑_双持_AALDoubleF Lv1",
+  "name": "光束短剑_双持_AALDoubleF",
   "sourceUnit": "RX_78XX",
   "mountType": "handheld",
   "weapon": {
     "id": "EF_BeamDagger_Double_AALDF",
-    "name": "光束短剑_双持_AALDoubleF Lv1",
+    "name": "光束短剑_双持_AALDoubleF",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -182,7 +182,7 @@
     },
     "localization": {
       "zh": {
-        "name": "光束短剑_双持_AALDoubleF Lv1"
+        "name": "光束短剑_双持_AALDoubleF"
       }
     },
     "requiredParts": [],
@@ -3065,7 +3065,7 @@
       }
     },
     "textures": {
-      "EF_BeamDagger.png": "weapons/EF_BeamDagger_Double_AALDF/EF_BeamDagger.png"
+      "EF_BeamDagger.png": "shared/equipment/176d640d5078b108a452aced54e68e6ea64de3e66148212b3fc0a8aeaa7f400a.png"
     }
   },
   "nativeBalanceSource": {

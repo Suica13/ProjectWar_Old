@@ -20,10 +20,10 @@ test('four-unit roster is preserved over deployment and rejects unselected units
 test('kill score and opposing gauge use victim COST, capturing awards 200 once per participant',()=>{
  const w=new World(data,false,data.battleMap),a=w.add('a',false,1000,1000),b=w.add('b',false,1500,1000,'RX_78_1');b.team=1;b.hp=1;
  w.damage(b,a,data.weapons[0],0);w.damage(b,a,data.weapons[0],0);
- assert.equal(a.score,600);assert.equal(w.match.gauge[1],4400);
+ assert.equal(a.score,625);assert.equal(w.match.gauge[1],4375);
  const p=w.points[0];a.x=p.x;a.y=p.y;p.capturing=a.team;p.progress=.99;
  const c=w.add('c',false,p.x+70,p.y);tick(w,10);
- assert.equal(a.score,800);assert.equal(c.score,200);tick(w,60);assert.equal(c.score,200);
+ assert.equal(a.score,825);assert.equal(c.score,200);tick(w,60);assert.equal(c.score,200);
  assert.equal(w.events.filter(e=>e.type==='capture').length,0);
 });
 test('all melee kits hit a nearby building edge and emit native hit feedback exactly once per swing',()=>{
@@ -36,10 +36,10 @@ test('all melee kits hit a nearby building edge and emit native hit feedback exa
   const hp=house.hp;tick(w,5);assert.equal(house.hp,hp,id);
  }
 });
-test('Dom boost uses all 150 capacity and effect draws add colored glow',()=>{
+test('Dom boost uses authored capacity and effect draws add colored glow',()=>{
  const w=new World(data,false),a=w.add('dom',false,1600,1600,'MS_09');a.heat=105;
  w.input(a.id,{x:1,boost:true});tick(w,1);assert.equal(a.boosting,true);assert.ok(a.heat>100);
- assert.equal(unitData(data,a).unit.boostCapacity,150);
+ assert.equal(unitData(data,a).unit.boostCapacity,145);
  const calls=[];const ctx={globalAlpha:1,save(){},restore(){},translate(){},rotate(){},scale(){},drawImage(){calls.push([this.shadowColor,this.shadowBlur,this.globalCompositeOperation])}};
  for(const id of ['Cqb_Hit_1','Cqb_Fire_1_Pink_R','Beam_Fire_1_Pink','MG_Fire_1']){
   const e=data.effects[id];drawEffect(ctx,data,{['effects/'+e.texture]:{width:500,height:100}},id,0,0,.05);

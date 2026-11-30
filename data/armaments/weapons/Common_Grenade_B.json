@@ -208,9 +208,6 @@
       "switchAnimation": true,
       "tuning.switchTime": 0.5
     },
-    "parameters": {
-      "switchTime": 0.5
-    },
     "boostSpeedPenalty": 0,
     "turnSpeedPenalty": 0,
     "mobilityModifierVersion": 1

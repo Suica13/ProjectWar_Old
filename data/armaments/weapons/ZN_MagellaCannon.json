@@ -1,6 +1,6 @@
 {
   "id": "ZN_MagellaCannon",
-  "name": "马哲拉顶炮_[Two_Handed_A动画] Lv1",
+  "name": "马哲拉顶炮_[Two_Handed_A动画]",
   "sourceUnit": "MS_06J",
   "mountType": "handheld",
   "weapon": {
@@ -616,7 +616,7 @@
       }
     },
     "textures": {
-      "ZN_MagellaCannon.png": "weapons/ZN_MagellaCannon/ZN_MagellaCannon.png"
+      "ZN_MagellaCannon.png": "shared/equipment/fe3279254f8c4937a25ef74541106b5e282a97fbccf7bed3d44f8d02975ce74f.png"
     }
   },
   "nativeBalanceSource": {

@@ -10,7 +10,8 @@
     "3": "Common_DoubleCannon_TFA_2_L",
     "4": "ZAFT_TFA_2_MG",
     "5": "ZAFT_TFA_2_DMG_L",
-    "6": "Common_DoubleVulcan_MS_TFA_2"
+    "6": "Common_DoubleVulcan_MS_TFA_2",
+    "7": "Common_Push_A"
   },
   "kitMelee": {},
   "kits": [
@@ -44,7 +45,7 @@
       "adaptability": {
         "ground": 100,
         "space": 50,
-        "water": 50,
+        "water": 75,
         "air": 10,
         "atmosphere": 0
       }
@@ -127,5 +128,10 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "Common_Push_A"
+    ]
   }
 }

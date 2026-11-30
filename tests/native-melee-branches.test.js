@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import {readArmory,compileArmaments} from '../tools/build-armaments.mjs';import {unitData,mainSlots} from '../public/catalog.js';import {World} from '../public/simulation.js';import {actorLocalPose} from '../public/skeleton.js';import {pilotState,receivePilot} from '../public/pilot-sync.js';
 const raw=JSON.parse(fs.readFileSync('public/assets/rgm79.json')),armory=readArmory();
-const branches=Object.values(armory.weapons).filter(e=>e.nativeMeleeSource);
+const branches=Object.values(armory.weapons).filter(e=>e.nativeMeleeSource&&e.sharedMelee);
 function setup(){const world=new World(raw,false),a=world.add('a',false,1500,1500),b=world.add('b',false,1570,1500);a.team=0;b.team=1;a.angle=0;b.angle=Math.PI;a.input={x:0,y:0,aim:0,slot:0};a.attack={slot:0,skill:true,endAt:world.time+1,hitIds:[]};a.clipStart=world.time;b.attack={slot:0,comboIndex:0,angle:Math.PI,endAt:world.time+1,hitStart:.2,hitEnd:.4,hitIds:[]};b.clipStart=world.time;return{world,a,b};}
 test('all generic branches have original animation curves and independently selectable entries',()=>{
  assert.ok(branches.length>=31);for(const e of branches){assert.ok(e.sharedMelee);const t=armory.templates[e.weapon.template];assert.ok(t.stages.length);for(const stage of t.stages){const clip=e.presentation.animations[stage.clip];assert.ok(clip?.duration>0,e.id);assert.ok(Object.keys(clip.curves).length>4,e.id);assert.ok(!Object.keys(clip.curves).some(b=>/^arm\d/.test(b)));}if(/TwoHanded/.test(e.id)&&e.id.startsWith('EF_'))assert.equal(e.presentation.layers.length,armory.weapons.EF_BeamSaber_A.presentation.layers.length);}

@@ -1,3 +1,4 @@
+import {phaseActive} from './phase-shift.js';
 import {exhaustMounts} from './propulsion-mounts.js';
 import {transform,actorLocalPose} from './skeleton.js';
 import {elevationScale} from './elevation-presentation.js';
@@ -56,6 +57,7 @@ export async function loadEffects(data) {
   ))
     if (w.projectile) {
       files.add(w.projectile.texture.replace("../../", ""));
+      if(w.projectile.phaseTexture)files.add(w.projectile.phaseTexture.replace("../../", ""));
       if (w.projectile.trail) files.add(w.projectile.trail.texture);
     }
   for(const file of SYSTEM_FILTER_FRAMES)files.add(file);
@@ -184,7 +186,7 @@ export function drawProjectile(ctx, data, images, p, elapsed = 0, crowded = fals
   const distance = Math.min(elapsed, p.life) * p.speed + (config.forwardOffset || 0) * TUNING.scale;
   ctx.save();
   ctx.translate(p.x + Math.cos(p.angle) * distance,p.y + Math.sin(p.angle) * distance-(p.artillery?Math.max(0,p.flightRemaining||0)*700:p.elevation||0));
-  ctx.rotate(p.angle + Math.PI / 2 + ((config.rotation || 0) * Math.PI) / 180);
+  ctx.rotate(p.angle + Math.PI / 2 + (((config.rotation || 0)+(config.spinDegreesPerSecond||0)*((p.maxLife??data.weapons[p.slot].tuning.lifetime??0)-p.life+elapsed)) * Math.PI) / 180);
   if (config.trail?.kind === "beam") {
     ctx.shadowColor = config.trail.color + "66";
     ctx.shadowBlur = config.trail.glow * 0.4;
@@ -204,7 +206,8 @@ export function drawProjectile(ctx, data, images, p, elapsed = 0, crowded = fals
   ctx.scale(TUNING.scale * config.scale, TUNING.scale * config.scale * (config.lengthScale ?? 1));
   ctx.imageSmoothingEnabled = false;
   ctx.globalAlpha *= config.alpha ?? 1;
-  ctx.drawImage(img, -img.width / 2, -img.height / 2);
+  const frames=config.frames||1,fw=img.width/frames,frame=Math.floor(Math.max(0,(data.weapons[p.slot].tuning.lifetime||0)-p.life+elapsed)*(config.frameFps||0))%frames;
+  ctx.drawImage(img,frame*fw,0,fw,img.height,-fw/2,-img.height/2,fw,img.height);
   ctx.restore();
 }
 export class CombatEffects {
@@ -316,7 +319,7 @@ export class CombatEffects {
         const reach=tetherWeapon.tuning.range*Math.min(1,age/extension)*Math.min(1,(extension+tether.hold+tether.retract-age)/tether.retract);
         const x=e.x+Math.cos(e.angle)*reach,y=e.y-(e.elevation||0)+Math.sin(e.angle)*reach;
         ctx.save();ctx.strokeStyle=tether.color;ctx.lineWidth=tether.width*TUNING.scale;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(start.x,start.y);ctx.lineTo(x,y);ctx.stroke();
-        const tip=this.images[tetherWeapon.projectile.texture.replace('../../','')];if(tip){ctx.translate(x,y);ctx.rotate(e.angle+Math.PI/2);ctx.scale(TUNING.scale*(tetherWeapon.projectile.scale||1),TUNING.scale*(tetherWeapon.projectile.scale||1));ctx.drawImage(tip,-tip.width/2,-tip.height/2);}ctx.restore();
+        const tip=this.images[(tetherWeapon.projectile.phaseTexture&&phaseActive(unitData(this.data,owner).unit,owner)?tetherWeapon.projectile.phaseTexture:tetherWeapon.projectile.texture).replace('../../','')];if(tip){ctx.translate(x,y);ctx.rotate(e.angle+Math.PI/2);ctx.scale(TUNING.scale*(tetherWeapon.projectile.scale||1),TUNING.scale*(tetherWeapon.projectile.scale||1));ctx.drawImage(tip,-tip.width/2,-tip.height/2);}ctx.restore();
       }
       if(!tetherActive&&!ids.some(id=>this.data.effects[id]&&age<effectDuration(this.data.effects[id]))){this.events.delete(e.id);continue;}
       if (!e.soundPlayed) {

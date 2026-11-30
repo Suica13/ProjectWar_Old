@@ -1,0 +1,234 @@
+{
+  "id": "Common_Mortar_Type61_SPG",
+  "name": "迫击炮",
+  "sourceUnit": "Type61_SPG",
+  "mountType": "handheld",
+  "compatibleUnits": [
+    "Type61_SPG"
+  ],
+  "weapon": {
+    "name": "迫击炮",
+    "type": "shell",
+    "min": 5,
+    "max": 8,
+    "hit": 65,
+    "en": 150,
+    "sourceName": "Common_Mortar_Type61_SPG",
+    "sourceHit": 65,
+    "hitMultiplier": 1,
+    "hitBonus": 0,
+    "slot": "primary",
+    "clip": null,
+    "damagePerShot": 3500,
+    "damageComponents": {
+      "shell": 3500
+    },
+    "hitsPerShot": 1,
+    "attack": {
+      "steps": [
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 0.5,
+          "requiredParts": [],
+          "delay": 2.25
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 0.5,
+          "requiredParts": [],
+          "delay": 1.25
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 0.5,
+          "requiredParts": [],
+          "delay": 1.25
+        },
+        {
+          "delay": 2
+        }
+      ],
+      "startAnimation": null
+    },
+    "partBreakModifier": 0.5,
+    "changeHeldWeapon": false,
+    "projectile": {
+      "texture": "../../projectiles/Cannon_1.png",
+      "scale": 0.75,
+      "speed": 25,
+      "forwardOffset": -5,
+      "rotation": 0,
+      "motion": "mortar",
+      "spreadDegrees": 25,
+      "spreadAngle": 25
+    },
+    "hitEffect": "Explosion_Hit_1_XL",
+    "sound": {
+      "file": "../../sounds/ShellCannon_1.ogg",
+      "volume": 0.6
+    },
+    "targetModifiers": {
+      "air": 0.5,
+      "water": 0.75,
+      "ground": 1,
+      "space": 1
+    },
+    "muzzleEffects": [
+      "BZ_Fire_1"
+    ],
+    "nativePayload": {
+      "offsetRandomXY": 100,
+      "ShellDamage": 3500,
+      "DpDamage": 200,
+      "WeaponAccuracy": 65,
+      "PartBreakModifier": 0.5,
+      "CockpitBreakModifier": 0.5,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiBuilding": 2,
+      "AntiAqua": 0.75,
+      "AntiAir": 0.5,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "ProjectileSpeed": 25,
+      "ProjectileSpread": 25,
+      "ProjectileExplosionRange": 80,
+      "ProjectileLife": 200
+    },
+    "antiSize": {
+      "small": {
+        "damage": 1,
+        "accuracy": 1
+      },
+      "large": {
+        "damage": 1,
+        "accuracy": 1
+      }
+    },
+    "nativeTiming": {
+      "source": "Units/BattleUnits/Weapon/Shell/Common_Mortar_Type61_SPG.gw",
+      "barrel": "Common_Mortar_Type61_SPG",
+      "entry": "action_Common_Mortar_Type61_SPG_Trigger",
+      "cooldown": 120,
+      "duration": 6.75,
+      "firstShot": 2.25,
+      "lastShot": 4.75,
+      "firingEvents": 3,
+      "projectiles": 3,
+      "declaredEnergy": 150,
+      "energyMode": "perVolley",
+      "energyPerEmission": 0,
+      "energy": 150,
+      "actions": [
+        "action_Common_Mortar_Type61_SPG_Trigger",
+        "hiddenAction_SetOnSkillOn",
+        "hiddenAction_PlayCommon_Cannon_Shoot_A_Step_1",
+        "hiddenAction_PlayCommon_Cannon_Shoot_A_Step_2",
+        "hiddenAction_Common_Mortar_Type61_SPG_SetWeaponIndex",
+        "hiddenAction_Common_Mortar_Type61_SPG_B3_Step_1",
+        "hiddenAction_Common_Mortar_Type61_SPG_Fire_Step_1",
+        "hiddenAction_Common_Mortar_Type61_SPG_Fire_Step_2",
+        "hiddenAction_Common_Mortar_Type61_SPG_Fire_Step_3",
+        "hiddenAction_Common_Mortar_Type61_SPG_Fire_Step_4",
+        "hiddenAction_Common_Mortar_Type61_SPG_Fire_Step_Final",
+        "hiddenAction_SetOnSkillOff"
+      ]
+    },
+    "category": "mortar",
+    "noCounter": true,
+    "special": {
+      "type": "blast",
+      "radius": 0
+    },
+    "description": "迫击炮技能：攻击目标单元格，每回合一次，使用后本回合不能普通攻击。",
+    "actionCost": 5,
+    "level": 1,
+    "levelSource": "Units/BattleUnits/Weapon/Shell/Common_Mortar_Type61_SPG.gw",
+    "localization": {
+      "zh": {
+        "name": "迫击炮"
+      },
+      "en": {
+        "name": "Mortar"
+      },
+      "ja": {
+        "name": "迫撃砲"
+      }
+    },
+    "requiredParts": [],
+    "source": {
+      "file": "Units/BattleUnits/Weapon/Shell/Common_Mortar_Type61_SPG.gw",
+      "barrels": [
+        {
+          "id": "Common_Mortar_Type61_SPG",
+          "x": 0,
+          "y": 15
+        }
+      ]
+    },
+    "muzzle": {
+      "mounts": [
+        {
+          "bone": "Body",
+          "offset": {
+            "x": 0,
+            "y": 15
+          }
+        }
+      ]
+    },
+    "maxUsesPerTurn": 1,
+    "id": "Common_Mortar_Type61_SPG",
+    "balanceTemplate": "native_vehicle",
+    "balanceStatus": "native",
+    "switchAnimation": false,
+    "continuousFirePose": false,
+    "fireCycle": [
+      {
+        "time": 2.25,
+        "barrel": 0
+      },
+      {
+        "time": 3.5,
+        "barrel": 0
+      },
+      {
+        "time": 4.75,
+        "barrel": 0
+      }
+    ],
+    "volley": {
+      "count": 3,
+      "interval": 0.1
+    },
+    "burst": {
+      "count": 3,
+      "interval": 0.1,
+      "cooldown": 120
+    },
+    "energyMode": "free",
+    "energyCost": 0,
+    "infiniteAmmo": true,
+    "explicitLifetime": true,
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "windup": 0,
+      "switchTime": 0.1,
+      "interval": 120,
+      "speed": 500,
+      "range": 10000,
+      "lifetime": 20
+    },
+    "icon": "ui/weapon-icons/Bazooka_1.png",
+    "accuracyDefaultsVersion": 1
+  },
+  "presentation": {
+    "layers": [],
+    "textures": {},
+    "animations": {}
+  }
+}

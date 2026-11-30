@@ -704,7 +704,7 @@
       }
     },
     "textures": {
-      "EF_GroundTypeBazooka.png": "weapons/EF_GroundTypeBazooka/EF_GroundTypeBazooka.png"
+      "EF_GroundTypeBazooka.png": "shared/equipment/c3c7df4d7fc769c85be04aed377c02cc15feea6be5ca458edd44e1c2967a8b8f.png"
     }
   },
   "mountType": "handheld",

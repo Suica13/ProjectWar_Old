@@ -3,14 +3,15 @@
   "wip": true,
   "allowedWeapons": [
     "ZAFT_ZGMF_1017M_MG",
-    "ZAFT_ZGMF_1017_BZ@ZGMF_1017M"
+    "ZAFT_ZGMF_1017_BZ@ZGMF_1017M",
+    "ZAFT_ZGMF_1017_SB_BF_B"
   ],
   "handheldSlots": {
+    "0": "ZAFT_ZGMF_1017_SB_BF_B",
     "1": "ZAFT_ZGMF_1017M_MG",
     "3": "ZAFT_ZGMF_1017_BZ@ZGMF_1017M"
   },
   "fixedSlots": {
-    "0": "ZAFT_ZGMF_1017_SB_BF_B@ZGMF_1017M",
     "2": "none@ZGMF_1017M"
   },
   "kitMelee": {},
@@ -41,7 +42,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@ZGMF_1017M"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "高机动型金恩",
@@ -52,7 +53,7 @@
       "adaptability": {
         "ground": 100,
         "space": 100,
-        "water": 50,
+        "water": 75,
         "air": 10,
         "atmosphere": 0
       }
@@ -135,5 +136,11 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "Common_Push_A",
+      "ZAFT_ZGMF_1017_SB_BF_B"
+    ]
   }
 }

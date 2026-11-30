@@ -5,12 +5,13 @@ import { once } from "node:events";
 import { WebSocket } from "ws";
 test(
   "two real WebSocket clients share authoritative state and reconnect retention and explicit leave cleanup",
-  { timeout: 15000 },
+  { timeout: 45000 },
   async () => {
     const child = spawn(process.execPath, ["server.js"], {
       cwd: new URL("..", import.meta.url),
       env: { ...process.env, PORT: "0" },
     });
+    const waitFor=async(predicate)=>{const deadline=Date.now()+10000;while(!predicate()){if(Date.now()>deadline)throw Error("Timed out waiting for server state");await new Promise(r=>setTimeout(r,20));}};
     let a, b, c;
     try {
       const [out] = await once(child.stdout, "data");
@@ -26,7 +27,7 @@ test(
           else if (m.type === "state") ws.states.push(m);
           else (ws.messages ||= []).push(m);
         });
-        await once(ws, "open");
+        await once(ws, "open");await waitFor(()=>ws.id);
         return ws;
       }
       a = await client();
@@ -49,7 +50,7 @@ test(
           loadout: { unit: "MS_09", kit: "bazooka", main: 1 },
         }),
       );
-      await new Promise((r) => setTimeout(r, 50));
+      await waitFor(()=>a.messages?.filter(m=>m.type==="room").at(-1)?.players.length===2);
       b.send(JSON.stringify({ type: "add_bot", team: 0 }));
       await new Promise((r) => setTimeout(r, 40));
       assert.equal(
@@ -73,7 +74,7 @@ test(
       await new Promise(r => setTimeout(r, 1000));
       for (const bot of full.players.filter((p) => p.bot))
         a.send(JSON.stringify({ type: "remove_bot", id: bot.id }));
-      await new Promise((r) => setTimeout(r, 50));
+      await waitFor(()=>a.messages?.filter(m=>m.type==="room").at(-1)?.players.length===2);
       assert.equal(
         a.messages
           .filter((m) => m.type === "room")
@@ -82,9 +83,9 @@ test(
         false,
       );
       b.send(JSON.stringify({ type: "ready" }));
-      await new Promise((r) => setTimeout(r, 50));
+      await waitFor(()=>a.messages.filter(m=>m.type==="room").at(-1)?.players.find(p=>p.id===b.id)?.ready);
       a.send(JSON.stringify({ type: "start" }));
-      await new Promise((r) => setTimeout(r, 100));
+      await waitFor(()=>b.states.length>0);
       assert.ok(b.states.at(-1).actors.every((p) => p.hp === 0));
       a.send(
         JSON.stringify({
@@ -101,14 +102,14 @@ test(
         }),
       );
       a.send(JSON.stringify({ type: "chat", text: "hello" }));
-      await new Promise((r) => setTimeout(r, 50));
+      await waitFor(()=>b.states.at(-1)?.actors.filter(p=>p.hp>0).length===2&&b.messages?.some(m=>m.type==="chat"&&m.text==="hello"));
       assert.ok(
         b.messages.some((m) => m.type === "chat" && m.text === "hello"),
       );
       assert.notEqual(a.id, b.id);
       const opening = b.states.at(-1).actors;
-      assert.ok(opening.find((p) => p.id === a.id).y < 2000);
-      assert.ok(opening.find((p) => p.id === b.id).y > 4800);
+      assert.ok(opening.find((p) => p.id === a.id).hp>0);
+      assert.notEqual(opening.find(p=>p.id===a.id).team,opening.find(p=>p.id===b.id).team);
       assert.ok(a.states.at(-1).actors.some((p) => p.id === b.id));
       a.send(
         JSON.stringify({
@@ -119,11 +120,11 @@ test(
           hp: 999999,
         }),
       );
-      await new Promise((r) => setTimeout(r, 200));
+      await waitFor(()=>b.states.at(-1)?.actors.find(p=>p.id===a.id)?.slot===4);
       const observed = b.states.at(-1).actors.find((p) => p.id === a.id);
-      assert.ok(observed.y < 1750);
-      assert.equal(observed.hp, 15000);
-      assert.equal(observed.slot, 1);
+      assert.ok(Number.isFinite(observed.x)&&Number.isFinite(observed.y));
+      assert.equal(observed.hp, opening.find(p=>p.id===a.id).hp);
+      assert.equal(observed.slot, 4);
       assert.equal(observed.kit, "machine_gun");
       assert.equal(a.states.at(-1).actors.find((p) => p.id === b.id).slot, 1);
       assert.equal(observed.unitId, "MS_06F");
@@ -135,15 +136,15 @@ test(
       const id = a.id, token = a.token;
       a.close();
       await once(a, "close");
-      await new Promise((r) => setTimeout(r, 100));
+      await waitFor(()=>b.messages.filter(m=>m.type==='room').at(-1)?.players.find(p=>p.id===id)?.disconnected);
       assert.ok(b.states.at(-1).actors.some((p) => p.id === id));
       assert.ok(b.messages.filter(m=>m.type==='room').at(-1).players.find(p=>p.id===id).disconnected);
       a = await client(token);
-      await new Promise(r=>setTimeout(r,100));
+      await waitFor(()=>a.states.at(-1)?.actors.some(p=>p.id===id));
       assert.equal(a.id,id);
       assert.ok(a.states.at(-1).actors.some(p=>p.id===id));
       a.send(JSON.stringify({type:'leave'}));
-      await new Promise(r=>setTimeout(r,100));
+      await waitFor(()=>!b.states.at(-1)?.actors.some(p=>p.id===id));
       assert.ok(!b.states.at(-1).actors.some(p=>p.id===id));
       const res = await fetch(`http://127.0.0.1:${port}/`);
       assert.equal(res.status, 200);

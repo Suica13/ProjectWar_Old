@@ -2,15 +2,17 @@
   "unit": "GAT_X105",
   "wip": true,
   "allowedWeapons": [
-    "OMNI_GAT_X105_BR"
+    "OMNI_GAT_X105_BR",
+    "OMNI_GAT_X105_Dagger_Double_DBDF"
   ],
   "handheldSlots": {
+    "0": "OMNI_GAT_X105_Dagger_Double_DBDF",
     "1": "OMNI_GAT_X105_BR"
   },
   "fixedSlots": {
-    "0": "OMNI_GAT_X105_Dagger_Double_DBDF@GAT_X105",
     "2": "none@GAT_X105",
-    "3": "Common_DoubleVulcan_MS@GAT_X105"
+    "3": "Common_DoubleVulcan_MS@GAT_X105",
+    "4": "PhaseShiftSwitch"
   },
   "kitMelee": {},
   "kits": [
@@ -31,7 +33,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@GAT_X105"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "强袭高达",
@@ -125,5 +127,45 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "OMNI_GAT_X105_Dagger_Double_DBDF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "OMNI_GAT_X105_BR",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS@GAT_X105",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "PhaseShiftSwitch",
+        "role": "secondary",
+        "order": 3
+      }
+    ]
+  },
+  "secondaryWeaponSlots": {
+    "2": [
+      "PhaseShiftSwitch"
+    ]
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "Common_Push_A",
+      "OMNI_GAT_X105_Dagger_Double_DBDF"
+    ]
   }
 }

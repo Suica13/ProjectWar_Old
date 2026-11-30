@@ -35,7 +35,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@GAT_01"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "强袭短剑",
@@ -46,7 +46,7 @@
       "adaptability": {
         "ground": 100,
         "space": 100,
-        "water": 50,
+        "water": 75,
         "air": 10,
         "atmosphere": 0
       }
@@ -129,5 +129,11 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "Common_Push_A",
+      "EF_BeamSaber_A_Yellow"
+    ]
   }
 }

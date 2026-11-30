@@ -1,0 +1,103 @@
+{
+  "unit": "GwazineClass",
+  "wip": true,
+  "allowedWeapons": [
+    "GwazineClass_Turret_MegaBeamCannon"
+  ],
+  "handheldSlots": {
+    "1": "GwazineClass_Turret_MegaBeamCannon"
+  },
+  "fixedSlots": {
+    "0": "Empty",
+    "2": "GwazineClass_Turret_AA"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "standard",
+      "name": "标准装备",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      1
+    ]
+  },
+  "kitSecondarySlots": {
+    "standard": [
+      2
+    ]
+  },
+  "actions": [],
+  "attributes": {
+    "name": "格瓦金级",
+    "stats": {
+      "hp": 226000,
+      "en": 27000,
+      "cost": 1500,
+      "adaptability": {
+        "ground": 10,
+        "space": 100,
+        "water": 10,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "defenses": {
+      "shell": {
+        "percent": 17.5,
+        "flat": 100
+      },
+      "beam": {
+        "percent": 15,
+        "flat": 62.5
+      },
+      "melee": {
+        "percent": 12.5,
+        "flat": 100
+      },
+      "dp": {
+        "percent": 50,
+        "flat": 5
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 10
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general",
+    "duel": {
+      "boostRecoverSpeed": 25,
+      "boostOverHeatRecoverSpeed": 35
+    },
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
+  },
+  "mobility": {
+    "moveSpeed": 0.55,
+    "boostSpeed": 0.7,
+    "moveRotateSpeed": 20.05352282957881,
+    "boostRotateSpeed": 20.05352282957881,
+    "moveAccelerationTime": 0.1,
+    "moveFrontSpeedModifier": 1,
+    "moveSideSpeedModifier": 1,
+    "moveBackSpeedModifier": 1,
+    "boostFrontSpeedModifier": 1,
+    "boostSideSpeedModifier": 1,
+    "boostBackSpeedModifier": 1,
+    "boostStartForceSpeed": 1.8666666666666665,
+    "boostStartForceFromRest": 0,
+    "boostStartForceAccelerationTime": 0.1,
+    "boostStartForceHoldTime": 0.25,
+    "boostStartForceDecelerationTime": 0.1,
+    "worldScale": 240,
+    "shield": {},
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+  }
+}

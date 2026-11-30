@@ -3186,3 +3186,29 @@ header .mission {
 .ship-turret-state{padding:3px 5px;border:1px solid #44616c;color:#96a7ae;background:#21343c}
 .ship-turret-state.ready{color:#a1f6be;border-color:#429e6b}.ship-turret-state.turning{color:#ffe09a;border-color:#a98a41}.ship-turret-state.cooldown{color:#9cd9fc;border-color:#497c9c}
 @media(max-width:760px){.ship-fire-control{max-height:140px;font-size:10px}}
+
+/* Resource text remains inside the existing telemetry frame. */
+.telemetry .meter>.hp-track{height:64px;position:relative;overflow:hidden;}
+.telemetry .hp-track>label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;margin:0;z-index:2;font-size:14px;}
+.telemetry .has-ps .hp-track>label{bottom:25%;}
+.telemetry #hpText{font-size:24px;line-height:1;}
+.telemetry .unit-energy{margin-top:8px;}
+.telemetry .unit-energy>.energy-track{height:28px;position:relative;overflow:hidden;}
+.telemetry #hpBar,.telemetry #weaponEnergyBar{position:absolute;inset:0 auto 0 0;height:100%;}
+.telemetry #energyState{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;color:#effcff;z-index:2;}
+#psTrack{position:absolute;bottom:0;left:0;right:0;height:25%;background:#34272c;z-index:3;}
+#psTrack[hidden]{display:none;}#psFill{position:absolute;inset:0 auto 0 0;background:#ad737b;height:100%;}#psText{position:absolute;inset:0;text-align:center;font-size:12px;line-height:16px;color:#fff0f1;}#psTrack.inactive #psFill{background:#68535a;}
+.telemetry #supplyNotice{position:absolute;right:5px;bottom:2px;z-index:3;}
+.system-active{border-color:#ad737b;}
+
+/* Paired combat panels share a footprint; ship fire control may extend below. */
+.telemetry,.weapons{box-sizing:border-box;width:470px;height:172px;}
+.weapons:has(.ship-fire-control:not([hidden])){height:auto;min-height:172px;}
+.telemetry{padding:36px 24px;}
+.telemetry .meter{margin-top:0;}
+.telemetry .vital-bar{clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);box-shadow:inset 0 0 0 1px #8bd5df70;background:linear-gradient(110deg,#173844,#10242e);}
+.telemetry .vital-bar::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(115deg,transparent 0 27px,#071b2420 28px 29px);border-top:1px solid #a0e4ed88;border-bottom:1px solid #85c6d866;}
+.telemetry .meter:first-of-type .hp-track>label{justify-content:center;font-variant-numeric:tabular-nums;}
+.telemetry #hpText{letter-spacing:1px;text-shadow:0 2px 3px #061923;}
+.telemetry #hpBar{background:linear-gradient(110deg,#2b899d,#69c7d4);}
+.telemetry .energy-track{clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);}

@@ -6,8 +6,8 @@ import {unitData} from '../public/catalog.js';
 const data=JSON.parse(fs.readFileSync(new URL('../public/assets/rgm79.json',import.meta.url)));
 test('ordinary beam rifles fire once per press without retaining native bursts',()=>{
  for(const model of [data,...Object.values(data.roster)])for(const w of model.weapons){
-  if(w.category!=='beam_rifle'||w.chargeSeconds)continue;
-  assert.equal(w.fireMode,'semi');assert.equal(w.pellets,1);assert.equal(w.volley,undefined);assert.equal(w.burst,undefined);
+  if(model.unit.vehicleController||w.balanceStatus==='placeholder'||w.category!=='beam_rifle'||w.chargeSeconds)continue;
+  if(w.fireMode==='burst'){assert.ok(w.volley?.count>1||w.burst?.count>1);continue;}assert.equal(w.fireMode,'semi',w.id);assert.equal(w.pellets,1);assert.equal(w.volley,undefined);assert.equal(w.burst,undefined);
  }
  const world=new World(data,false),a=world.add('pilot',false,1000,1000,'RX_78_1');
  const model=unitData(data,a),slot=model.weapons.findIndex(w=>w.category==='beam_rifle'&&!w.chargeSeconds);

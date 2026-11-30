@@ -216,7 +216,7 @@
     "id": "ZAFT_UWMF_S_1_MSL",
     "balanceTemplate": "native_vehicle",
     "balanceStatus": "placeholder",
-    "switchAnimation": false,
+    "switchAnimation": true,
     "continuousFirePose": true,
     "fireCycle": [
       {
@@ -269,7 +269,7 @@
       "magazine": 3,
       "reload": 2,
       "windup": 0,
-      "switchTime": 0.1,
+      "switchTime": 0.2,
       "interval": 1,
       "speed": 1200,
       "range": 1500,

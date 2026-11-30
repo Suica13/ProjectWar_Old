@@ -334,14 +334,14 @@
     "RGM_79L_Foot_1.png": "textures/RGM_79L_Foot_1.png",
     "RGM_79L_LegL_1.png": "textures/RGM_79L_LegL_1.png",
     "RGM_79L_LegR_1.png": "textures/RGM_79L_LegR_1.png",
-    "EF_BOWA_BeamGun.png": "textures/EF_BOWA_BeamGun.png",
+    "EF_BOWA_BeamGun.png": "../../shared/equipment/e51d5e693c049399d308141bd1418c5591a4352912dd085e6b15658330f9e8d7.png",
     "EF_90mmMG.png": "textures/EF_90mmMG.png",
-    "EF_BeamSaber.png": "textures/EF_BeamSaber.png",
+    "EF_BeamSaber.png": "../../shared/equipment/0d860d2e854d968a73445abe34d99c8cb8747c71babfc47c86cfe4d279b02435.png",
     "RGM_79L_Body_BeamSaberL_1.png": "textures/RGM_79L_Body_BeamSaberL_1.png",
     "EF_GroundTypeShield_Orange_B.png": "textures/EF_GroundTypeShield_Orange_B.png",
     "RGM_79L.png": "textures/RGM_79L.png",
-    "Boost_1.png": "textures/Boost_1.png",
-    "BoostReversing_1.png": "textures/BoostReversing_1.png"
+    "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+    "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
   },
   "animations": {
     "EnterPilot": {
@@ -10765,7 +10765,7 @@
           }
         },
         "textures": {
-          "EF_90mmMG.png": "weapons/EF_90mmMG@RGM_79L/EF_90mmMG.png"
+          "EF_90mmMG.png": "shared/equipment/faefe38d7baa1f58e6a4fee252597fbe9c5fc0449806fd48d0085528e5ab6a29.png"
         }
       }
     },
@@ -11599,7 +11599,7 @@
           }
         },
         "textures": {
-          "EF_90mmMG.png": "weapons/EF_90mmMG@RGM_79L/EF_90mmMG.png"
+          "EF_90mmMG.png": "shared/equipment/faefe38d7baa1f58e6a4fee252597fbe9c5fc0449806fd48d0085528e5ab6a29.png"
         }
       }
     },

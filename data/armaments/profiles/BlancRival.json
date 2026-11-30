@@ -1,0 +1,454 @@
+{
+  "layers": [
+    {
+      "name": "Boost",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 1,
+      "scale": 1,
+      "offset": {
+        "x": -2.5,
+        "y": -9
+      },
+      "scaleX": 0.75,
+      "scaleY": 1.15,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Boost_L1",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 1,
+      "scale": 4,
+      "offset": {
+        "x": -52,
+        "y": -170
+      },
+      "scaleX": -0.75,
+      "scaleY": 1.15,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Boost_R1",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 1,
+      "scale": 4,
+      "offset": {
+        "x": 52,
+        "y": -170
+      },
+      "scaleX": 0.75,
+      "scaleY": 1.15,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "PegasusClass_Turret_AA_B_L1",
+      "bone": "Turret_PegasusClass_Turret_AA_B_L1",
+      "moduleId": "PegasusClass_Turret_AA_B_L1",
+      "texture": "PegasusClass_Turret_AA_2.png",
+      "order": 3.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "PegasusClass_Turret_AA_B_R1",
+      "bone": "Turret_PegasusClass_Turret_AA_B_R1",
+      "moduleId": "PegasusClass_Turret_AA_B_R1",
+      "texture": "PegasusClass_Turret_AA_2.png",
+      "order": 3.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "PegasusClass_Turret_AA_B_L2",
+      "bone": "Turret_PegasusClass_Turret_AA_B_L2",
+      "moduleId": "PegasusClass_Turret_AA_B_L2",
+      "texture": "PegasusClass_Turret_AA_2.png",
+      "order": 3.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "PegasusClass_Turret_AA_B_R2",
+      "bone": "Turret_PegasusClass_Turret_AA_B_R2",
+      "moduleId": "PegasusClass_Turret_AA_B_R2",
+      "texture": "PegasusClass_Turret_AA_2.png",
+      "order": 3.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "PegasusClass_Turret_AA_B_L3",
+      "bone": "Turret_PegasusClass_Turret_AA_B_L3",
+      "moduleId": "PegasusClass_Turret_AA_B_L3",
+      "texture": "PegasusClass_Turret_AA_2.png",
+      "order": 3.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "PegasusClass_Turret_AA_B_R3",
+      "bone": "Turret_PegasusClass_Turret_AA_B_R3",
+      "moduleId": "PegasusClass_Turret_AA_B_R3",
+      "texture": "PegasusClass_Turret_AA_2.png",
+      "order": 3.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "PegasusClass_Turret_AA_B_L4",
+      "bone": "Turret_PegasusClass_Turret_AA_B_L4",
+      "moduleId": "PegasusClass_Turret_AA_B_L4",
+      "texture": "PegasusClass_Turret_AA_2.png",
+      "order": 3.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "PegasusClass_Turret_AA_B_R4",
+      "bone": "Turret_PegasusClass_Turret_AA_B_R4",
+      "moduleId": "PegasusClass_Turret_AA_B_R4",
+      "texture": "PegasusClass_Turret_AA_2.png",
+      "order": 3.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "PegasusClass_Turret_AA_B_L5",
+      "bone": "Turret_PegasusClass_Turret_AA_B_L5",
+      "moduleId": "PegasusClass_Turret_AA_B_L5",
+      "texture": "PegasusClass_Turret_AA_2.png",
+      "order": 3.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "PegasusClass_Turret_AA_B_R5",
+      "bone": "Turret_PegasusClass_Turret_AA_B_R5",
+      "moduleId": "PegasusClass_Turret_AA_B_R5",
+      "texture": "PegasusClass_Turret_AA_2.png",
+      "order": 3.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "PegasusClass_Turret_Cannon_M1",
+      "bone": "Turret_PegasusClass_Turret_Cannon_M1",
+      "moduleId": "PegasusClass_Turret_Cannon_M1",
+      "texture": "PegasusClass_Turret_Cannon_1.png",
+      "order": 3.005,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "PegasusClass_Turret_Cannon_M2",
+      "bone": "Turret_PegasusClass_Turret_Cannon_M2",
+      "moduleId": "PegasusClass_Turret_Cannon_M2",
+      "texture": "PegasusClass_Turret_Cannon_1.png",
+      "order": 3.005,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "Body",
+      "texture": "BlancRival_Body_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 1.35,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "PegasusClass_Turret_MegaBeamCannon_L1",
+      "bone": "Turret_PegasusClass_Turret_MegaBeamCannon_L1",
+      "moduleId": "PegasusClass_Turret_MegaBeamCannon_L1",
+      "texture": "PegasusClass_Turret_MegaBeamCannon_1.png",
+      "order": 5.001,
+      "scale": 0.65,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "PegasusClass_Turret_MegaBeamCannon_R1",
+      "bone": "Turret_PegasusClass_Turret_MegaBeamCannon_R1",
+      "moduleId": "PegasusClass_Turret_MegaBeamCannon_R1",
+      "texture": "PegasusClass_Turret_MegaBeamCannon_1.png",
+      "order": 5.001,
+      "scale": 0.65,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "PegasusClass_Turret_AA_L1",
+      "bone": "Turret_PegasusClass_Turret_AA_L1",
+      "moduleId": "PegasusClass_Turret_AA_L1",
+      "texture": "PegasusClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "PegasusClass_Turret_AA_R1",
+      "bone": "Turret_PegasusClass_Turret_AA_R1",
+      "moduleId": "PegasusClass_Turret_AA_R1",
+      "texture": "PegasusClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "PegasusClass_Turret_AA_L2",
+      "bone": "Turret_PegasusClass_Turret_AA_L2",
+      "moduleId": "PegasusClass_Turret_AA_L2",
+      "texture": "PegasusClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "PegasusClass_Turret_AA_R2",
+      "bone": "Turret_PegasusClass_Turret_AA_R2",
+      "moduleId": "PegasusClass_Turret_AA_R2",
+      "texture": "PegasusClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "PegasusClass_Turret_AA_L3",
+      "bone": "Turret_PegasusClass_Turret_AA_L3",
+      "moduleId": "PegasusClass_Turret_AA_L3",
+      "texture": "PegasusClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "PegasusClass_Turret_AA_R3",
+      "bone": "Turret_PegasusClass_Turret_AA_R3",
+      "moduleId": "PegasusClass_Turret_AA_R3",
+      "texture": "PegasusClass_Turret_AA_1.png",
+      "order": 5.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  ],
+  "materials": {
+    "BlancRival.png": "textures/BlancRival.png",
+    "BlancRival_Body_1.png": "textures/BlancRival_Body_1.png",
+    "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+    "PegasusClass_Turret_Cannon_1.png": "../../shared/equipment/d56376f2aef8c93d28be43fb2b356e71dbc50e7ddf0c974ff1f36098592925bd.png",
+    "PegasusClass_Turret_MegaBeamCannon_1.png": "../../shared/equipment/751ffe265e16aeb4fabe0592977edde6446ab2c794118221851a68ead0c43cd6.png",
+    "PegasusClass_Turret_AA_1.png": "textures/PegasusClass_Turret_AA_1.png",
+    "PegasusClass_Turret_AA_2.png": "textures/PegasusClass_Turret_AA_2.png"
+  },
+  "animations": {
+    "ImportedIdle": {
+      "duration": 1,
+      "curves": {}
+    },
+    "Common_Idle": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMoving": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMovingWalk": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMovingReversing": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Guard": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Dead": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Stun": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Daze": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Stagger": {
+      "duration": 1,
+      "bones": {}
+    }
+  },
+  "originalSlots": {
+    "1": "PegasusClass_Turret_Cannon@BlancRival",
+    "3": "PegasusClass_Turret_MegaBeamCannon_S"
+  },
+  "originalKitMelee": {},
+  "originalKitSlots": {
+    "standard": 1
+  },
+  "originalKitMainSlots": {
+    "standard": [
+      1,
+      3
+    ]
+  },
+  "originalKits": [
+    {
+      "id": "standard",
+      "name": "标准装备",
+      "cost": 0
+    }
+  ]
+}

@@ -412,15 +412,15 @@
     "RX_80PR_LegL_2.png": "textures/RX_80PR_LegL_2.png",
     "RX_80PR_LegR_2.png": "textures/RX_80PR_LegR_2.png",
     "EF_90mmMG.png": "textures/EF_90mmMG.png",
-    "EF_GroundTypeBeamRifle_PR.png": "textures/EF_GroundTypeBeamRifle_PR.png",
-    "EF_GroundTypeBazooka.png": "textures/EF_GroundTypeBazooka.png",
-    "EF_180mmCannon.png": "textures/EF_180mmCannon.png",
-    "EF_BeamSaber.png": "textures/EF_BeamSaber.png",
-    "RX_80PR_Backpack_180mmCannon_1.png": "textures/RX_80PR_Backpack_180mmCannon_1.png",
-    "EF_GroundTypeShieldKai_PR.png": "textures/EF_GroundTypeShieldKai_PR.png",
+    "EF_GroundTypeBeamRifle_PR.png": "../../shared/equipment/9f93064b5639850275e157bbcc3e4a94b173b658bb7e4c8796cee8e3a3408ef9.png",
+    "EF_GroundTypeBazooka.png": "../../shared/equipment/c3c7df4d7fc769c85be04aed377c02cc15feea6be5ca458edd44e1c2967a8b8f.png",
+    "EF_180mmCannon.png": "../../shared/equipment/1dd4ba51a6f60e5c789b1bba71ac2c94995644543dd460c9662d72e963ab7b94.png",
+    "EF_BeamSaber.png": "../../shared/equipment/0d860d2e854d968a73445abe34d99c8cb8747c71babfc47c86cfe4d279b02435.png",
+    "RX_80PR_Backpack_180mmCannon_1.png": "../../shared/equipment/33c1cb1210c6cea10abd4b54c4f78b820ddf91d3b40039955b7c1e28b2d71d55.png",
+    "EF_GroundTypeShieldKai_PR.png": "../../shared/equipment/1ed8f220d1aa34fd5ea9c33108866660c65d11e2df03cfc131cafbf03a982c51.png",
     "RX_80PR_GroundType.png": "textures/RX_80PR_GroundType.png",
-    "Boost_1.png": "textures/Boost_1.png",
-    "BoostReversing_1.png": "textures/BoostReversing_1.png"
+    "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+    "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
   },
   "animations": {
     "EnterPilot": {
@@ -13424,7 +13424,7 @@
           }
         },
         "textures": {
-          "EF_90mmMG.png": "weapons/EF_90mmMG@RX_80PR_GroundType/EF_90mmMG.png"
+          "EF_90mmMG.png": "shared/equipment/faefe38d7baa1f58e6a4fee252597fbe9c5fc0449806fd48d0085528e5ab6a29.png"
         }
       }
     },
@@ -13945,7 +13945,7 @@
           }
         },
         "textures": {
-          "EF_GroundTypeBeamRifle_PR.png": "weapons/EF_GroundTypeBeamRifle@RX_80PR_GroundType/EF_GroundTypeBeamRifle_PR.png"
+          "EF_GroundTypeBeamRifle_PR.png": "shared/equipment/9f93064b5639850275e157bbcc3e4a94b173b658bb7e4c8796cee8e3a3408ef9.png"
         }
       }
     },
@@ -14467,7 +14467,7 @@
           }
         },
         "textures": {
-          "EF_GroundTypeBazooka.png": "weapons/EF_GroundTypeBazooka@RX_80PR_GroundType/EF_GroundTypeBazooka.png"
+          "EF_GroundTypeBazooka.png": "shared/equipment/c3c7df4d7fc769c85be04aed377c02cc15feea6be5ca458edd44e1c2967a8b8f.png"
         }
       }
     },
@@ -15345,7 +15345,7 @@
           }
         },
         "textures": {
-          "EF_90mmMG.png": "weapons/EF_90mmMG@RX_80PR_GroundType/EF_90mmMG.png"
+          "EF_90mmMG.png": "shared/equipment/faefe38d7baa1f58e6a4fee252597fbe9c5fc0449806fd48d0085528e5ab6a29.png"
         }
       }
     },

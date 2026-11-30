@@ -1,6 +1,6 @@
 {
   "id": "ZN_120mmMG_Burst3_Common_Shoot_A",
-  "name": "120mm机枪_[A动画] Lv1 [三连发]",
+  "name": "120mm机枪_[A动画] [三连发]",
   "sourceUnit": "MS_06G",
   "mountType": "handheld",
   "weapon": {
@@ -886,7 +886,7 @@
       }
     },
     "textures": {
-      "ZN_120mmMG.png": "weapons/ZN_120mmMG@MS_06G/ZN_120mmMG.png"
+      "ZN_120mmMG.png": "shared/equipment/72ff468788104e4bd48141a0116ecc8408739c79388acb5581abfd74be4e3643.png"
     }
   },
   "nativeBalanceSource": {

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="application-version" content="0.3.28" />
+    <meta name="application-version" content="0.3.30" />
     <title>ProjectWar 0.3.28</title>
     <style id="boot-style">
       html[data-boot] { background:#080f17; }
@@ -51,16 +51,8 @@
         <span></span>
       </header>
       <section class="telemetry">
-        <div class="meter">
-          <label>耐久 <b id="hpText"></b></label>
-          <div><i id="hpBar"></i></div>
-        </div>
-        <div class="unit-energy">
-          <label
-            >EN <b id="energyState"></b><span id="supplyNotice"></span
-          ></label>
-          <div><i id="weaponEnergyBar"></i></div>
-        </div>
+        <div class="meter"><div class="vital-bar hp-track"><i id="hpBar"></i><label><b id="hpText"></b></label><div id="psTrack" hidden><i id="psFill"></i><b id="psText"></b></div></div></div>
+        <div class="unit-energy"><div class="vital-bar energy-track"><i id="weaponEnergyBar"></i><b id="energyState"></b><span id="supplyNotice"></span></div></div>
       </section>
       <section class="heat meter boost faded" aria-label="BOOST">
         <div><i id="enBar"></i></div>

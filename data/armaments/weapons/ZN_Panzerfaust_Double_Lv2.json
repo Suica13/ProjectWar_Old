@@ -291,7 +291,7 @@
       }
     ],
     "textures": {
-      "ZN_Panzerfaust.png": "weapons/ZN_Panzerfaust_Double/ZN_Panzerfaust.png"
+      "ZN_Panzerfaust.png": "shared/equipment/245aac8cfedbc95973961be8709860453459039f7f1c8a10f47b76003587b8f8.png"
     },
     "animations": {
       "Common_DoubleShoot_A_R": {

@@ -13,9 +13,11 @@ test('wreck retains collider and hitbox, explodes at minus 25 percent and scores
 test('untouched wreck follows normal explosion deadline and broadcasts state',()=>{
  const w=new World(data,false),a=w.add('a');a.hp=1;w.damage(a,null,{...data.weapons[1],damageComponents:{beam:100}},0);tick(w,data.presentation.deathDelay-.1);assert.equal(a.exploded,false);tick(w,.2);assert.equal(a.exploded,true);assert.equal(w.snapshot().actors[0].exploded,true);assert.ok(w.events.some(e=>e.type==='destroy'&&e.immediate));
 });
-test('projectile lifetime increases except chest spread, full charge speed increases',()=>{
- for(const id of ['RGM_79','MS_09','RX_77_2']){const w=new World(data,false),a=w.add('a',false,1000,1000,id),d=unitData(data,a);for(let slot=1;slot<d.weapons.length;slot++){const weapon=d.weapons[slot];a.attack={chargeMultiplier:weapon.chargeSeconds?1.5:1};w.emit(a,slot);const p=w.projectiles.at(-1),t=weaponTuning(d,slot);assert.equal(p.life,(t.lifetime??t.range/t.speed)*(weapon.id==='ZN_MS_09_ChestBeam'?1:1.25)*(weapon.category==='cannon'?1.25:1));assert.equal(p.speed,t.speed*(weapon.chargeSeconds?1.25:1));}}
+test('explicit editable projectile lifetime and speed reach emitted rounds',()=>{
+ const d=structuredClone(data),w=new World(d,false),a=w.add('a',false,1000,1000),model=unitData(d,a),slot=1,weapon=model.weapons[slot];
+ weapon.explicitLifetime=true;weapon.tuning.lifetime=2.75;weapon.tuning.speed=987;a.attack=null;w.emit(a,slot);const p=w.projectiles.at(-1);assert.ok(p);assert.equal(p.life,2.75);assert.equal(p.speed,987);
 });
+
 test('team strength scales to participants including AI and stays fixed after match begins',()=>{
  const w=new World(data,false);for(let i=0;i<30;i++){const a=w.add(String(i),i>1,500+i*100,1000);a.team=i%2;}w.beginIntro();assert.deepEqual(w.match.gauge,[30000,30000]);assert.deepEqual(w.match.maxGauge,[30000,30000]);w.actors.delete('0');assert.deepEqual(w.match.maxGauge,[30000,30000]);
 });

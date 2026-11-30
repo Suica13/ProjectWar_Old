@@ -1,0 +1,214 @@
+{
+  "unit": "RX_79_G_Ez8_WithBackpack",
+  "wip": true,
+  "allowedWeapons": [
+    "EF_BeamSaber_A",
+    "EF_GroundTypeBazooka@RX_79_G_Ez8_WithBackpack",
+    "EF_100mmMG@RX_79_G_Ez8_WithBackpack",
+    "EF_GroundTypeBeamRifle",
+    "EF_180mmCannon@RX_79_G_Ez8_WithBackpack",
+    "EF_GroundTypeMissileLauncher@RX_79_G_Ez8_WithBackpack"
+  ],
+  "handheldSlots": {
+    "0": "EF_BeamSaber_A",
+    "1": "EF_GroundTypeBazooka@RX_79_G_Ez8_WithBackpack",
+    "3": "EF_100mmMG@RX_79_G_Ez8_WithBackpack",
+    "4": "EF_GroundTypeBeamRifle",
+    "5": "EF_180mmCannon@RX_79_G_Ez8_WithBackpack",
+    "6": "EF_GroundTypeMissileLauncher@RX_79_G_Ez8_WithBackpack"
+  },
+  "fixedSlots": {
+    "2": "Empty",
+    "7": "Common_SingleVulcan_RX_79_G",
+    "8": "Common_DoubleVulcan_MS"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_1",
+      "name": "100mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "100mm机枪套件"
+        },
+        "en": {
+          "name": "100mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "100mmマシンガン装備"
+        }
+      }
+    },
+    {
+      "id": "kit_0",
+      "name": "陆战型火箭筒套件",
+      "cost": 0
+    },
+    {
+      "id": "kit_2",
+      "name": "光束步枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "光束步枪套件"
+        },
+        "en": {
+          "name": "Beam Rifle Kit"
+        },
+        "ja": {
+          "name": "ビーム・ライフル装備"
+        }
+      }
+    },
+    {
+      "id": "kit_3",
+      "name": "180mm加农炮套件",
+      "cost": 0
+    },
+    {
+      "id": "kit_4",
+      "name": "陆战型导弹发射器套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "kit_1": 3,
+    "kit_0": 1,
+    "kit_2": 4,
+    "kit_3": 5,
+    "kit_4": 6
+  },
+  "kitMainSlots": {
+    "kit_1": [
+      0,
+      3,
+      7,
+      8
+    ],
+    "kit_0": [
+      0,
+      1,
+      7,
+      8
+    ],
+    "kit_2": [
+      0,
+      4,
+      7,
+      8
+    ],
+    "kit_3": [
+      0,
+      5,
+      7,
+      8
+    ],
+    "kit_4": [
+      0,
+      6,
+      7,
+      8
+    ]
+  },
+  "actions": [
+    "Common_Push_A@RX_79_G_Ez8_WithBackpack"
+  ],
+  "attributes": {
+    "name": "高达Ez8[武器货柜]",
+    "stats": {
+      "hp": 57300,
+      "en": 2250,
+      "cost": 575,
+      "adaptability": {
+        "ground": 100,
+        "space": 50,
+        "water": 75,
+        "air": 50,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 35,
+      "melee": 10,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 7.5,
+        "flat": 175
+      },
+      "beam": {
+        "percent": 2.5,
+        "flat": 25
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 75
+      },
+      "dp": {
+        "percent": 5,
+        "flat": 12.5
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 5,
+          "flat": 12.5
+        },
+        "beam": {
+          "percent": 0,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 2.5,
+          "flat": 75
+        },
+        "dp": {
+          "percent": 5,
+          "flat": 12.5
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1,
+    "duel": {
+      "boostRecoverSpeed": 25,
+      "boostOverHeatRecoverSpeed": 35
+    }
+  },
+  "mobility": {
+    "moveSpeed": 0.7541666666666667,
+    "boostSpeed": 1.2583333333333333,
+    "moveRotateSpeed": 99.48451336700703,
+    "boostRotateSpeed": 99.48451336700703,
+    "moveAccelerationTime": 0.1,
+    "moveFrontSpeedModifier": 1,
+    "moveSideSpeedModifier": 0.9,
+    "moveBackSpeedModifier": 0.8,
+    "boostFrontSpeedModifier": 1,
+    "boostSideSpeedModifier": 0.85,
+    "boostBackSpeedModifier": 0.7,
+    "boostStartForceSpeed": 1.8666666666666665,
+    "boostStartForceFromRest": 0,
+    "boostStartForceAccelerationTime": 0.1,
+    "boostStartForceHoldTime": 0.25,
+    "boostStartForceDecelerationTime": 0.1,
+    "worldScale": 240,
+    "shield": {
+      "shieldMoveSpeedPerBuff": 0.95,
+      "shieldBoostSpeedPerBuff": 0.95
+    },
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_79_G_Ez8/RX_79_G_Ez8_WithBackpack.ini"
+  }
+}

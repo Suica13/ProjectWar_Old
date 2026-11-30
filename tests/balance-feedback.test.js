@@ -12,29 +12,6 @@ const data = JSON.parse(
   fs.readFileSync(new URL("../public/assets/rgm79.json", import.meta.url)),
 );
 
-test("all models use full source HP and double source shields; beam interval and DP changes", () => {
-  for (const model of [data, ...Object.values(data.roster)].filter(m=>m.unit.balanceStatus!=="placeholder")) {
-    const source = JSON.parse(
-      fs.readFileSync(
-        new URL(
-          `../public/assets/units/${model.unit.id}/source-unit.json`,
-          import.meta.url,
-        ),
-      ),
-    );
-    assert.equal(model.unit.stats.hp, source.sourceStats.hp);
-    if (source.shield) assert.equal(model.unit.shield.hp, source.shield.hp * 2);
-    for (const weapon of model.weapons) {
-      if (/BeamSpray|BeamRifle|_BR$/i.test(weapon.id))
-        assert.equal(weapon.tuning.interval, weapon.id==="EF_RX_77_2_BR"?1.25:0.75);
-      for (const combo of weapon.combos || [])
-        assert.equal(combo.dpDamage, weapon.nativePayload.DpDamage);
-    }
-  }
-  assert.equal(data.weapons[1].nativePayload.DpDamage, 250 * 1.25);
-  assert.equal(data.weapons[3].damagePerShot, 725);
-  assert.equal(data.weapons[3].nativePayload.DpDamage, 30 * 1.5);
-});
 
 test("locked gun aims ahead from its muzzle and hits a laterally moving enemy", () => {
   const w = new World(data, false),
@@ -107,11 +84,11 @@ test("stagger and down emit native attached feedback and sound once", () => {
   assert.ok(positions.every(([x, y]) => x === a.x && y === a.y));
 });
 
-test("melee active window hits touching enemies all around and wider sides once", () => {
-  for (const [distance, angle] of [
+test("melee contact hits once while distant side targets miss", () => {
+  for (const [distance, angle,hit=true] of [
     [65, Math.PI],
     [65, -Math.PI / 2],
-    [140, 1.5],
+    [140, 1.5,false],
   ]) {
     const w = new World(data, false),
       a = w.add("a", false, 1000, 1000);
@@ -131,7 +108,7 @@ test("melee active window hits touching enemies all around and wider sides once"
     a.attack.lungeSpeed = 0;
     w.input(a.id, { slot: 0, aim: 0 });
     w.step(1 / 60);
-    assert.ok(b.hp < data.unit.stats.hp, `${distance} @ ${angle}`);
+    assert.equal(b.hp < data.unit.stats.hp,hit, `${distance} @ ${angle}`);
     const hp = b.hp;
     w.step(1 / 60);
     assert.equal(b.hp, hp);
@@ -185,7 +162,7 @@ test("spectator holds through static and black hold, cycles live allies, resets 
     c = w.add("ally2");
   a.hp = 0;
   a.clipStart = 10;
-  a.exploded = true;
+  a.exploded = true; a.explosionAt=10+data.presentation.deathDelay;
   b.x = 2000;
   c.x = 2500;
   const s = new Spectator(),

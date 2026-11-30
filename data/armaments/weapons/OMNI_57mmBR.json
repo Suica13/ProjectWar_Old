@@ -751,7 +751,7 @@
       }
     },
     "textures": {
-      "OMNI_57mmBR.png": "weapons/OMNI_57mmBR/OMNI_57mmBR.png"
+      "OMNI_57mmBR.png": "shared/equipment/ccd042ef7d9f4e76abc72f5ac5b24df684261a0f2776fa65386edce5f5aad929.png"
     }
   }
 }

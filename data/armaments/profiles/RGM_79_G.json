@@ -438,16 +438,16 @@
     "RGM_79_G_Foot_1.png": "textures/RGM_79_G_Foot_1.png",
     "RGM_79_G_LegL_1.png": "textures/RGM_79_G_LegL_1.png",
     "RGM_79_G_LegR_1.png": "textures/RGM_79_G_LegR_1.png",
-    "EF_GroundTypeBazooka.png": "textures/EF_GroundTypeBazooka.png",
+    "EF_GroundTypeBazooka.png": "../../shared/equipment/c3c7df4d7fc769c85be04aed377c02cc15feea6be5ca458edd44e1c2967a8b8f.png",
     "EF_100mmMG.png": "textures/EF_100mmMG.png",
-    "EF_GroundTypeBeamRifle.png": "textures/EF_GroundTypeBeamRifle.png",
-    "EF_180mmCannon.png": "textures/EF_180mmCannon.png",
+    "EF_GroundTypeBeamRifle.png": "../../shared/equipment/78956986b31af4ebc16fbccf870ccf12d957152fc09a826d499b7e1266869ca2.png",
+    "EF_180mmCannon.png": "../../shared/equipment/1dd4ba51a6f60e5c789b1bba71ac2c94995644543dd460c9662d72e963ab7b94.png",
     "EF_GroundTypeMissileLauncher.png": "textures/EF_GroundTypeMissileLauncher.png",
-    "EF_BeamSaber.png": "textures/EF_BeamSaber.png",
-    "EF_GroundTypeShield_Brown_B.png": "textures/EF_GroundTypeShield_Brown_B.png",
+    "EF_BeamSaber.png": "../../shared/equipment/0d860d2e854d968a73445abe34d99c8cb8747c71babfc47c86cfe4d279b02435.png",
+    "EF_GroundTypeShield_Brown_B.png": "../../shared/equipment/d2bd51cd6ad8eac287cbe4e2dc73a923433b288e8eb3896bc3481a5eaf3ec476.png",
     "RGM_79_G.png": "textures/RGM_79_G.png",
-    "Boost_1.png": "textures/Boost_1.png",
-    "BoostReversing_1.png": "textures/BoostReversing_1.png"
+    "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+    "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
   },
   "animations": {
     "EnterPilot": {

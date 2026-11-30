@@ -1,0 +1,670 @@
+{
+  "schemaVersion": 2,
+  "id": "G_Fighter",
+  "code": "G-Fighter",
+  "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/G_Fighter/G_Fighter.ini",
+  "materials": {
+    "textures": {
+      "G_Fighter_Head_1.png": "textures/G_Fighter_Head_1.png",
+      "G_Fighter_Body_1.png": "textures/G_Fighter_Body_1.png",
+      "G_Fighter_BeamGun.png": "../../shared/equipment/139e49664d589d268092b282ef22d4b889762632dca5c2a2e8a11f4c5af3a3c9.png",
+      "G_Fighter.png": "textures/G_Fighter.png",
+      "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+      "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
+    },
+    "icon": "G_Fighter.png"
+  },
+  "skeleton": {
+    "Pelvis": {
+      "x": 0,
+      "y": 0
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftArm": {
+      "x": -9,
+      "y": 0
+    },
+    "RightArm": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftShoulder": {
+      "x": -9,
+      "y": 0
+    },
+    "RightShoulder": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "RightWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment12": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment13": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment15": {
+      "x": 0,
+      "y": 0
+    },
+    "Head": {
+      "x": 0,
+      "y": 0
+    },
+    "Eye": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftFoot": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "LeftLeg": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "RightFoot": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    },
+    "RightLeg": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    }
+  },
+  "layers": [
+    {
+      "name": "Boost_R1",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 1,
+      "scale": 1,
+      "offset": {
+        "x": 4,
+        "y": -28
+      },
+      "scaleX": 1,
+      "scaleY": 2,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Boost_L1",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 1,
+      "scale": 1,
+      "offset": {
+        "x": -4,
+        "y": -28
+      },
+      "scaleX": -1,
+      "scaleY": 2,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "BoostReversing",
+      "texture": "BoostReversing_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "scaleX": 1,
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "offset": {
+        "x": -2.5,
+        "y": -12
+      },
+      "frames": 3,
+      "frame": 0,
+      "frameFps": 12,
+      "visibleWhen": {
+        "sustainedThrust": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Body",
+      "texture": "G_Fighter_Head_1.png",
+      "bone": "Body",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "Body_2",
+      "texture": "G_Fighter_Body_1.png",
+      "bone": "Body",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "Body_3",
+      "texture": "G_Fighter_BeamGun.png",
+      "bone": "Body",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    }
+  ],
+  "animations": {
+    "OnMoving": "../../animations/OnMoving.json",
+    "OnMovingReversing": "../../animations/OnMovingReversing.json",
+    "Common_Dead": "../../animations/Common_Dead__AMX_002.json",
+    "Common_Stun": "../../animations/Common_Stun__AMX_002.json",
+    "Common_Idle": "../../animations/Common_Idle__AntiZakuTank.json",
+    "ImportedIdle": "../../animations/ImportedIdle.json"
+  },
+  "stats": {
+    "hp": 19000,
+    "en": 750,
+    "move": 9,
+    "mobility": 145,
+    "cost": 500,
+    "counterLimit": 1,
+    "accuracy": 125,
+    "partStructuralStrength": 100,
+    "partsBreakable": false,
+    "movementType": "air",
+    "adaptability": {
+      "ground": 100,
+      "space": 100,
+      "water": 10,
+      "air": 100,
+      "atmosphere": 0,
+      "mountain": 10,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "ship": false,
+    "sensors": {
+      "sight": 10,
+      "radar": 15.277777777777779,
+      "antiDetection": 0,
+      "revealOnDetection": false,
+      "antiDetect": false,
+      "stealth": false,
+      "stealthAqua": false,
+      "antiDetectAqua": false
+    },
+    "actionPoints": 11,
+    "speed": 180
+  },
+  "attackBonuses": {
+    "melee": 0,
+    "shooting": 35,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 5,
+      "flat": 150
+    },
+    "shell": {
+      "percent": 15,
+      "flat": 150
+    },
+    "melee": {
+      "percent": 10,
+      "flat": 100
+    },
+    "dp": {
+      "percent": 10,
+      "flat": 20
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 0,
+    "blockChance": 0,
+    "coverage": 0,
+    "defenses": {
+      "beam": {
+        "percent": 1,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 1,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 1,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 1,
+        "flat": 0
+      }
+    }
+  },
+  "sourceStats": {
+    "hp": 15000,
+    "walkSpeed": 1.55,
+    "boostSpeed": 2.5,
+    "turnSpeed": 2.35,
+    "reaction": 145,
+    "shooting": 135,
+    "melee": 100,
+    "nativeTags": [
+      "G_Fighter",
+      "Unit",
+      "Aircraft",
+      "EFSF",
+      "0079",
+      "UC"
+    ],
+    "nativeSkills": [
+      "Fighter",
+      "DogFight_A",
+      "SFS",
+      "FuseUnit_A"
+    ],
+    "balanceStatus": "native-level",
+    "accuracy": 125,
+    "unitLevel": 2000,
+    "enBeforeReduction": 750,
+    "enCapacityMultiplier": 1,
+    "tacticalMoveBeforeBonus": 9,
+    "adaptability": {
+      "ground": 10,
+      "space": 100,
+      "water": 10,
+      "air": 100,
+      "mountain": 10,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 24,
+      "radar": 550,
+      "antiDetection": 0
+    },
+    "v17BaseHp": 15000,
+    "technologyEra": "0079T1",
+    "actionTurnSpeed": 2.35,
+    "mobilityMoveTarget": 10
+  },
+  "presentation": {
+    "shield": false,
+    "mapScale": 1,
+    "battleScale": 1,
+    "idle": "Common_Idle",
+    "move": "OnMoving",
+    "stagger": "ImportedIdle",
+    "dodge": "ImportedIdle",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "ImportedIdle",
+    "movement": "boost",
+    "moveSoundKey": "moveSound"
+  },
+  "name": "G战机",
+  "faction": "EFSF",
+  "tags": [
+    "EFSF",
+    "0079T1"
+  ],
+  "localization": {
+    "zh": {
+      "name": "G战机",
+      "description": "作为高达的强化组件而被开发的战斗机"
+    },
+    "en": {
+      "name": "G-Fighter",
+      "description": "A fighter developed as an enhancement unit for the Gundam"
+    },
+    "ja": {}
+  },
+  "weapons": {
+    "Common_DoubleMS_G_Fighter": {
+      "ref": "Common_DoubleMS_G_Fighter__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/Common_DoubleMS_G_Fighter.gw",
+          "barrels": [
+            {
+              "id": "Common_DoubleMS_G_Fighter",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "Common_DoubleMS_G_Fighter_L",
+              "x": -3,
+              "y": 0
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 3,
+                "y": 0
+              }
+            },
+            {
+              "bone": "Body",
+              "offset": {
+                "x": -3,
+                "y": 0
+              }
+            }
+          ]
+        }
+      }
+    },
+    "Common_DoubleMS_G_Fighter_L": {
+      "ref": "Common_DoubleMS_G_Fighter_L__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/Common_DoubleMS_G_Fighter.gw",
+          "barrels": [
+            {
+              "id": "Common_DoubleMS_G_Fighter",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "Common_DoubleMS_G_Fighter_L",
+              "x": -3,
+              "y": 0
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 3,
+                "y": 0
+              }
+            },
+            {
+              "bone": "Body",
+              "offset": {
+                "x": -3,
+                "y": 0
+              }
+            }
+          ]
+        },
+        "availability": {
+          "hidden": true,
+          "reasons": [
+            "paired_weapon"
+          ],
+          "mergedInto": "Common_DoubleMS_G_Fighter"
+        }
+      }
+    },
+    "EF_G_Fighter_BR": {
+      "ref": "EF_G_Fighter_BR__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Beam/EF_G_Fighter_BR.gw",
+          "barrels": [
+            {
+              "id": "EF_G_Fighter_BR",
+              "x": -3,
+              "y": 10
+            },
+            {
+              "id": "EF_G_Fighter_BR_R",
+              "x": 3,
+              "y": 10
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": -3,
+                "y": 10
+              }
+            },
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 3,
+                "y": 10
+              }
+            }
+          ]
+        }
+      }
+    },
+    "EF_G_Fighter_BR_R": {
+      "ref": "EF_G_Fighter_BR_R__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Beam/EF_G_Fighter_BR.gw",
+          "barrels": [
+            {
+              "id": "EF_G_Fighter_BR",
+              "x": -3,
+              "y": 10
+            },
+            {
+              "id": "EF_G_Fighter_BR_R",
+              "x": 3,
+              "y": 10
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": -3,
+                "y": 10
+              }
+            },
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 3,
+                "y": 10
+              }
+            }
+          ]
+        },
+        "availability": {
+          "hidden": true,
+          "reasons": [
+            "paired_weapon"
+          ],
+          "mergedInto": "EF_G_Fighter_BR"
+        }
+      }
+    }
+  },
+  "mechanics": [
+    {
+      "id": "movement",
+      "name": "空中移动：可跨越山岩与水域",
+      "status": "implemented"
+    },
+    {
+      "id": "Fighter",
+      "source": "Template/Unit/Skill/Fighter.gw",
+      "status": "adapted",
+      "name": "战斗机特性"
+    },
+    {
+      "id": "DogFight_A",
+      "source": "Template/Unit/Skill/DogFight_A.gw",
+      "status": "review",
+      "name": "空中缠斗"
+    },
+    {
+      "id": "SFS",
+      "source": "Template/Unit/Skill/SFS.gw",
+      "status": "adapted",
+      "name": "SFS：可见MS搭载槽，平台与乘员独立攻击和受击，移动离机"
+    },
+    {
+      "id": "FuseUnit_A",
+      "source": "Template/Unit/Skill/FuseUnit_A.gw",
+      "status": "review",
+      "name": "FuseUnit_A"
+    },
+    {
+      "id": "special_Common_Fuse_A",
+      "name": "special_Common_Fuse_A",
+      "source": "Units/BattleUnits/Weapon/Sp/Common_Fuse_A.gw",
+      "status": "review"
+    }
+  ],
+  "weaponKits": [
+    {
+      "id": "standard",
+      "name": "标准套件",
+      "cost": 0,
+      "weapons": [
+        "Common_DoubleMS_G_Fighter",
+        "EF_G_Fighter_BR"
+      ]
+    }
+  ],
+  "description": "作为高达的强化组件而被开发的战斗机",
+  "nativeLayoutRevision": 1,
+  "deferredWeapons": [],
+  "costBalance": {
+    "nativeLevel": 2000,
+    "levelMultiplier": 0.25,
+    "published": 500
+  },
+  "skills": [],
+  "nativeCombatRevision": 1,
+  "unitTags": [
+    "Aircraft",
+    "Transport"
+  ],
+  "transport": {
+    "slotCost": 2,
+    "loadTags": [
+      "CanLoadIntoAir"
+    ]
+  },
+  "hangars": [
+    {
+      "id": "SFS01",
+      "name": "SFS",
+      "kind": "sfs",
+      "capacity": 1,
+      "allowedTags": [
+        "CanUseSFS"
+      ],
+      "launchRange": 1,
+      "emergencyRange": 3,
+      "offset": {
+        "x": 0,
+        "y": -7.5,
+        "height": 1
+      },
+      "source": "Template/Unit/Transport_SFS.ini",
+      "sourceUnit": "SFS_X1"
+    }
+  ],
+  "refits": [],
+  "pilotForms": [],
+  "production": {
+    "enabled": true,
+    "refitFrom": []
+  },
+  "pairedWeapons": [
+    {
+      "id": "Common_DoubleMS_G_Fighter",
+      "channels": [
+        {
+          "id": "Common_DoubleMS_G_Fighter",
+          "weaponId": "Common_DoubleMS_G_Fighter",
+          "muzzleIndex": 0,
+          "requiredParts": [],
+          "limb": null
+        },
+        {
+          "id": "Common_DoubleMS_G_Fighter_L",
+          "weaponId": "Common_DoubleMS_G_Fighter_L",
+          "muzzleIndex": 1,
+          "requiredParts": [],
+          "limb": null
+        }
+      ]
+    },
+    {
+      "id": "EF_G_Fighter_BR",
+      "channels": [
+        {
+          "id": "EF_G_Fighter_BR",
+          "weaponId": "EF_G_Fighter_BR",
+          "muzzleIndex": 0,
+          "requiredParts": [],
+          "limb": null
+        },
+        {
+          "id": "EF_G_Fighter_BR_R",
+          "weaponId": "EF_G_Fighter_BR_R",
+          "muzzleIndex": 1,
+          "requiredParts": [],
+          "limb": null
+        }
+      ]
+    }
+  ]
+}

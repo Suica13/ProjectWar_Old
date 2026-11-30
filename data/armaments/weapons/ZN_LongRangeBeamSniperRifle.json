@@ -1,6 +1,6 @@
 {
   "id": "ZN_LongRangeBeamSniperRifle",
-  "name": "光束狙击枪_[Two_Handed_A动画] Lv1",
+  "name": "光束狙击枪_[Two_Handed_A动画]",
   "sourceUnit": "MS_05SP",
   "mountType": "handheld",
   "weapon": {
@@ -626,7 +626,7 @@
       }
     },
     "textures": {
-      "ZN_LongRangeBeamSniperRifle.png": "weapons/ZN_LongRangeBeamSniperRifle/ZN_LongRangeBeamSniperRifle.png"
+      "ZN_LongRangeBeamSniperRifle.png": "shared/equipment/9e72af4a7bed10f5f8e6cf6a7849dc9fe60041b3d076ed2af8ff34447ed9a843.png"
     }
   },
   "nativeBalanceSource": {

@@ -1,0 +1,420 @@
+{
+  "unit": {
+    "schemaVersion": 2,
+    "id": "FF_X7Bst_II",
+    "code": "FF-X7Bst-II",
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/FF_X7Bst_II/FF_X7Bst_II.ini",
+    "materials": {
+      "textures": {
+        "FF_X7Bst_II_Body_1.png": "textures/FF_X7Bst_II_Body_1.png",
+        "FF_X7Bst_II.png": "textures/FF_X7Bst_II.png",
+        "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+        "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
+      },
+      "icon": "FF_X7Bst_II.png"
+    },
+    "skeleton": {
+      "Pelvis": {
+        "x": 0,
+        "y": 0
+      },
+      "Body": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftArm": {
+        "x": -9,
+        "y": 0
+      },
+      "RightArm": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftShoulder": {
+        "x": -9,
+        "y": 0
+      },
+      "RightShoulder": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "RightWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment12": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment13": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment15": {
+        "x": 0,
+        "y": 0
+      },
+      "Head": {
+        "x": 0,
+        "y": 0
+      },
+      "Eye": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftFoot": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "LeftLeg": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "RightFoot": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      },
+      "RightLeg": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      }
+    },
+    "layers": [
+      {
+        "name": "Boost_M1",
+        "texture": "Boost_1.png",
+        "bone": "Body",
+        "order": 1,
+        "scale": 1,
+        "offset": {
+          "x": -1,
+          "y": -20
+        },
+        "scaleX": 2,
+        "scaleY": 2,
+        "rotation": 0,
+        "alpha": 0.75,
+        "frames": 3,
+        "frameFps": 12,
+        "frame": 0,
+        "visibleWhen": {
+          "thrustActive": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "Boost_R1",
+        "texture": "Boost_1.png",
+        "bone": "Body",
+        "order": 1,
+        "scale": 1,
+        "offset": {
+          "x": 12,
+          "y": -20
+        },
+        "scaleX": 0.75,
+        "scaleY": 2,
+        "rotation": 0,
+        "alpha": 0.75,
+        "frames": 3,
+        "frameFps": 12,
+        "frame": 0,
+        "visibleWhen": {
+          "thrustActive": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "Boost_L1",
+        "texture": "Boost_1.png",
+        "bone": "Body",
+        "order": 1,
+        "scale": 1,
+        "offset": {
+          "x": -12,
+          "y": -20
+        },
+        "scaleX": -0.75,
+        "scaleY": 2,
+        "rotation": 0,
+        "alpha": 0.75,
+        "frames": 3,
+        "frameFps": 12,
+        "frame": 0,
+        "visibleWhen": {
+          "thrustActive": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "BoostReversing",
+        "texture": "BoostReversing_1.png",
+        "bone": "Body",
+        "order": 4,
+        "scale": 2,
+        "scaleX": 1,
+        "scaleY": 1.5,
+        "rotation": 0,
+        "alpha": 0.75,
+        "offset": {
+          "x": -2.5,
+          "y": -12
+        },
+        "frames": 3,
+        "frame": 0,
+        "frameFps": 12,
+        "visibleWhen": {
+          "sustainedThrust": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "Body",
+        "texture": "FF_X7Bst_II_Body_1.png",
+        "bone": "Body",
+        "order": 5,
+        "scale": 0.65,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {}
+      }
+    ],
+    "animations": {
+      "OnMoving": "../../animations/OnMoving.json",
+      "OnMovingReversing": "../../animations/OnMovingReversing.json",
+      "Common_Dead": "../../animations/Common_Dead__AMX_002.json",
+      "Common_Stun": "../../animations/Common_Stun__AMX_002.json",
+      "Common_Idle": "../../animations/Common_Idle__AntiZakuTank.json",
+      "ImportedIdle": "../../animations/ImportedIdle.json"
+    },
+    "stats": {
+      "hp": 15500,
+      "en": 750,
+      "cost": 250,
+      "adaptability": {
+        "ground": 10,
+        "space": 100,
+        "water": 10,
+        "air": 100,
+        "mountain": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "melee": 0,
+      "shooting": 35,
+      "beam": 0,
+      "shell": 0
+    },
+    "defenses": {
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 15,
+        "flat": 150
+      },
+      "melee": {
+        "percent": 10,
+        "flat": 100
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 20
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 0
+    },
+    "sourceStats": {
+      "hp": 15500,
+      "walkSpeed": 1.75,
+      "boostSpeed": 2.75,
+      "turnSpeed": 2.25,
+      "reaction": 145,
+      "shooting": 135,
+      "melee": 100,
+      "nativeTags": [
+        "FF_X7Bst_II",
+        "Unit",
+        "Aircraft",
+        "EFSF",
+        "0079",
+        "UC"
+      ],
+      "nativeSkills": [
+        "Fighter",
+        "DogFight_A"
+      ],
+      "balanceStatus": "native-level",
+      "accuracy": 125,
+      "unitLevel": 1000,
+      "enBeforeReduction": 750,
+      "enCapacityMultiplier": 1,
+      "tacticalMoveBeforeBonus": 9,
+      "adaptability": {
+        "ground": 10,
+        "space": 100,
+        "water": 10,
+        "air": 100,
+        "mountain": 10,
+        "atmosphere": 0
+      },
+      "sensors": {
+        "sight": 24,
+        "radar": 550,
+        "antiDetection": 0
+      },
+      "v17BaseHp": 15500,
+      "technologyEra": "0079T1",
+      "actionTurnSpeed": 2.25,
+      "mobilityMoveTarget": 10
+    },
+    "presentation": {
+      "shield": false,
+      "mapScale": 1,
+      "battleScale": 1,
+      "idle": "Common_Idle",
+      "move": "OnMoving",
+      "stagger": "ImportedIdle",
+      "dodge": "ImportedIdle",
+      "deathEffect": "Explosion_Ground_1",
+      "walk": "ImportedIdle",
+      "movement": "aircraft",
+      "moveSoundKey": "moveSound"
+    },
+    "name": "核心推进器",
+    "faction": "EFSF",
+    "tags": [
+      "EFSF",
+      "0079T1"
+    ],
+    "localization": {
+      "zh": {
+        "name": "核心推进器",
+        "description": "加装辅助推进器的核心战斗机,战斗力有所强化"
+      },
+      "en": {
+        "name": "Core Booster",
+        "description": "Core Fighter with additional booster units, enhancing its combat power"
+      },
+      "ja": {}
+    },
+    "weapons": {},
+    "mechanics": [
+      {
+        "id": "movement",
+        "name": "空中移动：可跨越山岩与水域",
+        "status": "implemented"
+      },
+      {
+        "id": "Fighter",
+        "source": "Template/Unit/Skill/Fighter.gw",
+        "status": "adapted",
+        "name": "战斗机特性"
+      },
+      {
+        "id": "DogFight_A",
+        "source": "Template/Unit/Skill/DogFight_A.gw",
+        "status": "review",
+        "name": "空中缠斗"
+      }
+    ],
+    "weaponKits": [
+      {
+        "id": "standard",
+        "name": "标准装备",
+        "cost": 0
+      }
+    ],
+    "description": "加装辅助推进器的核心战斗机,战斗力有所强化",
+    "nativeLayoutRevision": 1,
+    "deferredWeapons": [],
+    "costBalance": {
+      "nativeLevel": 1000,
+      "levelMultiplier": 0.25,
+      "published": 250
+    },
+    "skills": [],
+    "nativeCombatRevision": 1,
+    "unitTags": [
+      "Aircraft"
+    ],
+    "transport": {
+      "slotCost": 1,
+      "loadTags": [
+        "CanLoadIntoAir"
+      ]
+    },
+    "hangars": [],
+    "refits": [],
+    "pilotForms": [],
+    "production": {
+      "enabled": false,
+      "refitFrom": []
+    },
+    "vehicleController": {
+      "type": "aircraft",
+      "turrets": [],
+      "flightHeight": 30,
+      "inertia": 0.25
+    },
+    "boostCapacity": 115,
+    "mobility": {
+      "moveSpeed": 1.75,
+      "boostSpeed": 2.75,
+      "moveRotateSpeed": 128.91550390443524,
+      "boostRotateSpeed": 128.91550390443524,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 1,
+      "moveBackSpeedModifier": 1,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 1,
+      "boostBackSpeedModifier": 1,
+      "boostStartForceSpeed": 1.8666666666666665,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "worldScale": 240,
+      "shield": {},
+      "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+    },
+    "combatRole": "general",
+    "balanceSource": "BattleUniverse",
+    "balanceStatus": "native",
+    "rig": {
+      "version": 1,
+      "space": "legacy-model",
+      "animationSpace": "legacy-model"
+    }
+  },
+  "animations": {},
+  "weapons": [],
+  "skills": [],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      1
+    ]
+  },
+  "kitMelee": {}
+}

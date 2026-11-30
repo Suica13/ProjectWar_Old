@@ -1,6 +1,6 @@
 {
   "id": "ZN_Shotgun",
-  "name": "实弹霰弹枪_[A/Common_Reload_B动画] Lv1",
+  "name": "实弹霰弹枪_[A/Common_Reload_B动画]",
   "sourceUnit": "MS_08TX",
   "mountType": "handheld",
   "weapon": {
@@ -1509,7 +1509,7 @@
       }
     },
     "textures": {
-      "ZN_Shotgun.png": "weapons/ZN_Shotgun/ZN_Shotgun.png"
+      "ZN_Shotgun.png": "shared/equipment/d630b1b0ae83c8066f7586a9a0029cb7b9baf1a770ff7005fbff2a3006c7327c.png"
     }
   },
   "nativeBalanceSource": {

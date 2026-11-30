@@ -1,6 +1,6 @@
 {
   "id": "GBO2_EF_BeamSaber_Double_DBDF",
-  "name": "双GN光束军刀_[双持动画] Lv1",
+  "name": "双GN光束军刀_[双持动画]",
   "sourceUnit": "RGM_79",
   "weapon": {
     "id": "GBO2_EF_BeamSaber_Double_DBDF",
@@ -243,7 +243,7 @@
       }
     ],
     "textures": {
-      "EF_BeamSaber.png": "weapons/shared-melee/EF_BeamSaber.png"
+      "EF_BeamSaber.png": "shared/equipment/0d860d2e854d968a73445abe34d99c8cb8747c71babfc47c86cfe4d279b02435.png"
     },
     "animations": {
       "Common_Melee_Double_B": {

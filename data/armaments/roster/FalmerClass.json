@@ -1,0 +1,788 @@
+{
+  "unit": {
+    "schemaVersion": 2,
+    "id": "FalmerClass",
+    "code": "FalmerClass",
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/FalmerClass/FalmerClass.ini",
+    "materials": {
+      "textures": {
+        "FalmerClass.png": "textures/FalmerClass.png",
+        "FalmerClass_Body_1.png": "textures/FalmerClass_Body_1.png",
+        "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+        "FalmerClass_Turret_BeamCannon_1.png": "../../shared/equipment/f83423814156a89cc3b1dd9d7c2418784502b396c48ac3e3e18140750db6936c.png",
+        "FalmerClass_Turret_BeamCannon_2.png": "../../shared/equipment/ee3c5e376f0b04afe9e7fbd0fdb88cbf84be0983908ac6202820eab9c035bca4.png",
+        "FalmerClass_Turret_BeamCannon_3.png": "../../shared/equipment/44c804b61e0215d31bae3e0f3b3fa0cf618407d5625145d15fa31742cb379058.png"
+      },
+      "icon": "FalmerClass.png"
+    },
+    "skeleton": {
+      "Turret_FalmerClass_Turret_BeamCannon_M1": {
+        "x": 0,
+        "y": -45,
+        "endDirOffset": 0
+      },
+      "Turret_FalmerClass_Turret_BeamCannon_M2": {
+        "x": 0,
+        "y": -62.5,
+        "endDirOffset": 0
+      },
+      "Turret_FalmerClass_Turret_BeamCannon_M3": {
+        "x": 0,
+        "y": -80,
+        "endDirOffset": 0
+      },
+      "Turret_FalmerClass_Turret_AMS_L1": {
+        "x": -15,
+        "y": 25,
+        "endDirOffset": 0
+      },
+      "Turret_FalmerClass_Turret_AMS_R1": {
+        "x": 15,
+        "y": 25,
+        "endDirOffset": 0
+      },
+      "Turret_FalmerClass_Turret_MS_M1": {
+        "x": 0,
+        "y": 40,
+        "endDirOffset": 0
+      },
+      "Turret_FalmerClass_Turret_MS_M2": {
+        "x": 0,
+        "y": 20,
+        "endDirOffset": 0
+      },
+      "Turret_FalmerClass_Turret_MS_M3": {
+        "x": 0,
+        "y": 0,
+        "endDirOffset": 0
+      },
+      "Body": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "layers": [
+      {
+        "name": "Boost",
+        "texture": "Boost_1.png",
+        "bone": "Body",
+        "order": 1,
+        "scale": 1,
+        "offset": {
+          "x": -2.5,
+          "y": -9
+        },
+        "scaleX": 0.65,
+        "scaleY": 1,
+        "rotation": 0,
+        "alpha": 0.75,
+        "frames": 3,
+        "frameFps": 12,
+        "frame": 0,
+        "visibleWhen": {
+          "thrustActive": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "Boost_L1",
+        "texture": "Boost_1.png",
+        "bone": "Body",
+        "order": 1,
+        "scale": 4,
+        "offset": {
+          "x": -45,
+          "y": -100
+        },
+        "scaleX": -0.65,
+        "scaleY": 1,
+        "rotation": 0,
+        "alpha": 0.75,
+        "frames": 3,
+        "frameFps": 12,
+        "frame": 0,
+        "visibleWhen": {
+          "thrustActive": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "Boost_R1",
+        "texture": "Boost_1.png",
+        "bone": "Body",
+        "order": 1,
+        "scale": 4,
+        "offset": {
+          "x": 45,
+          "y": -100
+        },
+        "scaleX": 0.65,
+        "scaleY": 1,
+        "rotation": 0,
+        "alpha": 0.75,
+        "frames": 3,
+        "frameFps": 12,
+        "frame": 0,
+        "visibleWhen": {
+          "thrustActive": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "Body",
+        "texture": "FalmerClass_Body_1.png",
+        "bone": "Body",
+        "order": 4,
+        "scale": 1.25,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {}
+      },
+      {
+        "name": "FalmerClass_Turret_BeamCannon_M1",
+        "bone": "Turret_FalmerClass_Turret_BeamCannon_M1",
+        "moduleId": "FalmerClass_Turret_BeamCannon_M1",
+        "texture": "FalmerClass_Turret_BeamCannon_1.png",
+        "order": 5.001,
+        "scale": 1.15,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "FalmerClass_Turret_BeamCannon_M2",
+        "bone": "Turret_FalmerClass_Turret_BeamCannon_M2",
+        "moduleId": "FalmerClass_Turret_BeamCannon_M2",
+        "texture": "FalmerClass_Turret_BeamCannon_2.png",
+        "order": 5.001,
+        "scale": 1.15,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "FalmerClass_Turret_BeamCannon_M3",
+        "bone": "Turret_FalmerClass_Turret_BeamCannon_M3",
+        "moduleId": "FalmerClass_Turret_BeamCannon_M3",
+        "texture": "FalmerClass_Turret_BeamCannon_3.png",
+        "order": 5.001,
+        "scale": 1.15,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    ],
+    "animations": {
+      "ImportedIdle": "../../animations/ImportedIdle.json"
+    },
+    "stats": {
+      "hp": 65000,
+      "en": 5000,
+      "cost": 625,
+      "adaptability": {
+        "ground": 10,
+        "space": 100,
+        "water": 10,
+        "air": 10,
+        "mountain": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "melee": 0,
+      "shooting": 10,
+      "beam": 0,
+      "shell": 0
+    },
+    "defenses": {
+      "beam": {
+        "percent": 25,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 30,
+        "flat": 100
+      },
+      "melee": {
+        "percent": 20,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 100,
+        "flat": 0
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 0
+    },
+    "sourceStats": {
+      "enBeforeReduction": 5000,
+      "enCapacityMultiplier": 1,
+      "hp": 65000,
+      "walkSpeed": 0.6,
+      "boostSpeed": 1.15,
+      "turnSpeed": 0.45,
+      "reaction": 55,
+      "shooting": 110,
+      "melee": 100,
+      "nativeTags": [
+        "FalmerClass",
+        "Unit",
+        "Ship",
+        "CmdUnit",
+        "ZEON",
+        "0079",
+        "UC",
+        "LargeUnit",
+        "MpUpUnit_X6"
+      ],
+      "nativeSkills": [
+        "AutoRepair",
+        "LaunchAllUnits",
+        "CmdCom",
+        "SupplyPoint",
+        "SupplyPoint_UseEN"
+      ],
+      "balanceStatus": "native-level",
+      "accuracy": 110,
+      "unitLevel": 2500,
+      "tacticalMoveBeforeBonus": 4,
+      "adaptability": {
+        "ground": 10,
+        "space": 100,
+        "water": 10,
+        "air": 10,
+        "mountain": 10,
+        "atmosphere": 0
+      },
+      "sensors": {
+        "sight": 20,
+        "radar": 500,
+        "antiDetection": -200
+      },
+      "shipHullBeforeReduction": 65000,
+      "shipBalanceMultiplier": 0.7,
+      "technologyEra": "0079T1",
+      "actionTurnSpeed": 0.45,
+      "mobilityMoveTarget": 7,
+      "shipFactionHullMultiplier": 1,
+      "shipFactionAccuracyMultiplier": 1,
+      "shipFactionEvasionMultiplier": 1,
+      "shipFootprintBeforeCompaction": {
+        "width": 1,
+        "height": 3
+      }
+    },
+    "presentation": {
+      "shield": false,
+      "mapScale": 1,
+      "battleScale": 0.9,
+      "idle": "ImportedIdle",
+      "move": "ImportedIdle",
+      "stagger": "ImportedIdle",
+      "dodge": "ImportedIdle",
+      "deathEffect": "Explosion_Ground_1",
+      "walk": "ImportedIdle",
+      "movement": "ship",
+      "deathType": "large",
+      "moveSoundKey": "moveSound"
+    },
+    "name": "法梅尔级",
+    "faction": "ZEON",
+    "tags": [
+      "ZEON",
+      "0079T1"
+    ],
+    "localization": {
+      "zh": {
+        "name": "法梅尔级",
+        "description": "姆塞级的指挥官型号"
+      },
+      "en": {
+        "name": "Falmer Class",
+        "description": "Commander-type variant of the Musai-class"
+      },
+      "ja": {}
+    },
+    "weapons": {
+      "FalmerClass_Turret_BeamCannon": {
+        "ref": "FalmerClass_Turret_BeamCannon__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/FalmerClass/FalmerClass_Turret_BeamCannon.ini",
+            "barrels": [
+              {
+                "id": "FalmerClass_Turret_BeamCannon",
+                "x": 3,
+                "y": 12
+              },
+              {
+                "id": "FalmerClass_Turret_BeamCannon",
+                "x": 3,
+                "y": 12
+              },
+              {
+                "id": "FalmerClass_Turret_BeamCannon",
+                "x": 3,
+                "y": 12
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Turret_FalmerClass_Turret_BeamCannon_M1",
+                "offset": {
+                  "x": 3,
+                  "y": 12
+                },
+                "alternatingOffsetX": -6
+              },
+              {
+                "bone": "Turret_FalmerClass_Turret_BeamCannon_M2",
+                "offset": {
+                  "x": 3,
+                  "y": 12
+                },
+                "alternatingOffsetX": -6
+              },
+              {
+                "bone": "Turret_FalmerClass_Turret_BeamCannon_M3",
+                "offset": {
+                  "x": 3,
+                  "y": 12
+                },
+                "alternatingOffsetX": -6
+              }
+            ]
+          }
+        }
+      },
+      "FalmerClass_Turret_AMS": {
+        "ref": "FalmerClass_Turret_AMS__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/FalmerClass/FalmerClass_Turret_AMS.ini",
+            "barrels": [
+              {
+                "id": "FalmerClass_Turret_AMS",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "FalmerClass_Turret_AMS",
+                "x": 0,
+                "y": 0
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Turret_FalmerClass_Turret_AMS_L1",
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              {
+                "bone": "Turret_FalmerClass_Turret_AMS_R1",
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        }
+      },
+      "FalmerClass_Turret_MS": {
+        "ref": "FalmerClass_Turret_MS__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/FalmerClass/FalmerClass_Turret_MS.ini",
+            "barrels": [
+              {
+                "id": "FalmerClass_Turret_MS",
+                "x": 25,
+                "y": 0
+              },
+              {
+                "id": "FalmerClass_Turret_MS",
+                "x": 25,
+                "y": 0
+              },
+              {
+                "id": "FalmerClass_Turret_MS",
+                "x": 25,
+                "y": 0
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Turret_FalmerClass_Turret_MS_M1",
+                "offset": {
+                  "x": 25,
+                  "y": 0
+                },
+                "alternatingOffsetX": -50
+              },
+              {
+                "bone": "Turret_FalmerClass_Turret_MS_M2",
+                "offset": {
+                  "x": 25,
+                  "y": 0
+                },
+                "alternatingOffsetX": -50
+              },
+              {
+                "bone": "Turret_FalmerClass_Turret_MS_M3",
+                "offset": {
+                  "x": 25,
+                  "y": 0
+                },
+                "alternatingOffsetX": -50
+              }
+            ]
+          }
+        }
+      }
+    },
+    "mechanics": [
+      {
+        "id": "movement",
+        "name": "地面移动",
+        "status": "implemented"
+      },
+      {
+        "id": "LaunchAllUnits",
+        "source": "Template/Unit/Skill/LaunchAllUnits.gw",
+        "status": "adapted",
+        "name": "格纳库：搭载、逐台出击、舰毁紧急退出；搭载中每回合恢复25%耐久、50% EN并修复两个随机受损部位"
+      },
+      {
+        "id": "CmdCom",
+        "source": "Template/Unit/Skill/CmdCom.gw",
+        "status": "adapted",
+        "name": "通信指挥：范围与效果随驾驶员领导力变化"
+      },
+      {
+        "id": "Common_MinovskyParticle_M",
+        "name": "米诺夫斯基粒子散布：格子区域内防守回避、反侦测与制导干扰",
+        "status": "adapted",
+        "source": "Units/BattleUnits/Weapon/Sp/Common_MinovskyParticle_M.gw"
+      }
+    ],
+    "weaponKits": [
+      {
+        "id": "standard",
+        "name": "标准装备",
+        "cost": 0
+      }
+    ],
+    "skills": [
+      {
+        "id": "Common_MinovskyParticle_M",
+        "type": "minovsky",
+        "name": "米诺夫斯基粒子散布[M]",
+        "radius": 9,
+        "enCost": 450,
+        "actionCost": 2,
+        "durationRounds": 4,
+        "cooldownTurns": 3,
+        "maxUses": 99,
+        "consumeAction": false,
+        "effect": "Light_75_NotAttached",
+        "sound": {
+          "file": "../../sounds/Detect_3.ogg",
+          "volume": 0.5
+        },
+        "localization": {
+          "zh": {
+            "name": "米诺夫斯基粒子散布[M]"
+          },
+          "en": {
+            "name": "Minovsky Particle Dispersal [M]"
+          },
+          "ja": {
+            "name": "ミノフスキー粒子散布[M]"
+          }
+        }
+      },
+      {
+        "id": "Common_FullBoost",
+        "type": "fullboost",
+        "name": "全力推进",
+        "actionCost": 0,
+        "enCost": 250,
+        "consumeAction": false,
+        "range": 0,
+        "effect": "Flash_1_N",
+        "sound": {
+          "file": "../../sounds/Action_8.ogg",
+          "volume": 0.5
+        },
+        "duration": 2,
+        "cooldownTurns": 1,
+        "moveBonus": 2,
+        "mobilityMultiplier": 1.1,
+        "description": "消耗250 EN，在2个己方回合内移动力+2、反应系数×1.10；效果结束后冷却1个己方回合。搭载中仍会持续与计时。"
+      }
+    ],
+    "description": "姆塞级的指挥官型号",
+    "costBalance": {
+      "nativeLevel": 2500,
+      "levelMultiplier": 0.25,
+      "published": 625
+    },
+    "nativeLayoutRevision": 1,
+    "deferredWeapons": [],
+    "nativeCombatRevision": 1,
+    "unitTags": [
+      "Ship",
+      "Support",
+      "Transport"
+    ],
+    "transport": {
+      "slotCost": 1,
+      "loadTags": []
+    },
+    "hangars": [
+      {
+        "id": "Hangar_1",
+        "name": "格纳库 1",
+        "capacity": 6,
+        "allowedTags": [
+          "CanLoadInto",
+          "CanLoadIntoSpace",
+          "CanLoadIntoAir"
+        ],
+        "launchRange": 1,
+        "emergencyRange": 3,
+        "source": "Units/CommonUnit/Hangar/Hangar_X6.ini",
+        "sourceUnit": "Hangar_X6"
+      }
+    ],
+    "refits": [],
+    "pilotForms": [],
+    "production": {
+      "enabled": true,
+      "refitFrom": []
+    },
+    "vehicleController": {
+      "type": "ship",
+      "turrets": [
+        {
+          "id": "FalmerClass_Turret_BeamCannon_M1",
+          "name": "FalmerClass_Turret_BeamCannon_M1",
+          "hp": 7500,
+          "bone": "Turret_FalmerClass_Turret_BeamCannon_M1",
+          "x": 0,
+          "y": -45,
+          "idleDir": 0,
+          "arc": 95,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/FalmerClass/FalmerClass_Turret_BeamCannon.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_FalmerClass_Turret_BeamCannon"
+            ]
+          }
+        },
+        {
+          "id": "FalmerClass_Turret_BeamCannon_M2",
+          "name": "FalmerClass_Turret_BeamCannon_M2",
+          "hp": 7500,
+          "bone": "Turret_FalmerClass_Turret_BeamCannon_M2",
+          "x": 0,
+          "y": -62.5,
+          "idleDir": 0,
+          "arc": 95,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/FalmerClass/FalmerClass_Turret_BeamCannon_2.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_FalmerClass_Turret_BeamCannon"
+            ]
+          }
+        },
+        {
+          "id": "FalmerClass_Turret_BeamCannon_M3",
+          "name": "FalmerClass_Turret_BeamCannon_M3",
+          "hp": 7500,
+          "bone": "Turret_FalmerClass_Turret_BeamCannon_M3",
+          "x": 0,
+          "y": -80,
+          "idleDir": 0,
+          "arc": 95,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/FalmerClass/FalmerClass_Turret_BeamCannon_3.ini",
+            "separateSprite": true,
+            "belowHull": false,
+            "decals": [
+              "decal_FalmerClass_Turret_BeamCannon"
+            ]
+          }
+        },
+        {
+          "id": "FalmerClass_Turret_AMS_L1",
+          "name": "FalmerClass_Turret_AMS_L1",
+          "hp": 7500,
+          "bone": "Turret_FalmerClass_Turret_AMS_L1",
+          "x": -15,
+          "y": 25,
+          "idleDir": 0,
+          "arc": 180,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/FalmerClass/FalmerClass_Turret_AMS.ini",
+            "separateSprite": false,
+            "belowHull": false,
+            "decals": []
+          }
+        },
+        {
+          "id": "FalmerClass_Turret_AMS_R1",
+          "name": "FalmerClass_Turret_AMS_R1",
+          "hp": 7500,
+          "bone": "Turret_FalmerClass_Turret_AMS_R1",
+          "x": 15,
+          "y": 25,
+          "idleDir": 0,
+          "arc": 180,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/FalmerClass/FalmerClass_Turret_AMS.ini",
+            "separateSprite": false,
+            "belowHull": false,
+            "decals": []
+          }
+        },
+        {
+          "id": "FalmerClass_Turret_MS_M1",
+          "name": "FalmerClass_Turret_MS_M1",
+          "hp": 7500,
+          "bone": "Turret_FalmerClass_Turret_MS_M1",
+          "x": 0,
+          "y": 40,
+          "idleDir": 0,
+          "arc": 180,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/FalmerClass/FalmerClass_Turret_MS.ini",
+            "separateSprite": false,
+            "belowHull": false,
+            "decals": []
+          }
+        },
+        {
+          "id": "FalmerClass_Turret_MS_M2",
+          "name": "FalmerClass_Turret_MS_M2",
+          "hp": 7500,
+          "bone": "Turret_FalmerClass_Turret_MS_M2",
+          "x": 0,
+          "y": 20,
+          "idleDir": 0,
+          "arc": 180,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/FalmerClass/FalmerClass_Turret_MS.ini",
+            "separateSprite": false,
+            "belowHull": false,
+            "decals": []
+          }
+        },
+        {
+          "id": "FalmerClass_Turret_MS_M3",
+          "name": "FalmerClass_Turret_MS_M3",
+          "hp": 7500,
+          "bone": "Turret_FalmerClass_Turret_MS_M3",
+          "x": 0,
+          "y": 0,
+          "idleDir": 0,
+          "arc": 180,
+          "damageToHull": 1,
+          "visual": {
+            "source": "Units/BattleUnits/FalmerClass/FalmerClass_Turret_MS.ini",
+            "separateSprite": false,
+            "belowHull": false,
+            "decals": []
+          }
+        }
+      ],
+      "flightHeight": 0,
+      "inertia": 1.2
+    },
+    "boostCapacity": 115,
+    "mobility": {
+      "moveSpeed": 0.6,
+      "boostSpeed": 1.15,
+      "moveRotateSpeed": 25.783100780887047,
+      "boostRotateSpeed": 25.783100780887047,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 1,
+      "moveBackSpeedModifier": 1,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 1,
+      "boostBackSpeedModifier": 1,
+      "boostStartForceSpeed": 1.8666666666666665,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "worldScale": 240,
+      "shield": {},
+      "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+    },
+    "combatRole": "general",
+    "balanceSource": "BattleUniverse",
+    "balanceStatus": "native",
+    "rig": {
+      "version": 1,
+      "space": "legacy-model",
+      "animationSpace": "legacy-model"
+    }
+  },
+  "animations": {},
+  "weapons": [],
+  "skills": [],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      1,
+      3
+    ]
+  },
+  "kitMelee": {}
+}

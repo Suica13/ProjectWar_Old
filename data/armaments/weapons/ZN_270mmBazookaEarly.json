@@ -1,11 +1,11 @@
 {
   "id": "ZN_270mmBazookaEarly",
-  "name": "270mm火箭筒前期型_[A动画] Lv1",
+  "name": "270mm火箭筒前期型_[A动画]",
   "sourceUnit": "MS_05",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_270mmBazookaEarly",
-    "name": "270mm火箭筒前期型 Lv1",
+    "name": "270mm火箭筒前期型",
     "sourceName": "ZN_270mmBazookaEarly",
     "slot": "primary",
     "clip": "Common_Shoot_A",
@@ -86,7 +86,7 @@
     },
     "localization": {
       "zh": {
-        "name": "270mm火箭筒前期型 Lv1"
+        "name": "270mm火箭筒前期型"
       },
       "ja": {
         "name": "ハイパー・バズーカ (前期型)"
@@ -785,7 +785,7 @@
       }
     },
     "textures": {
-      "ZN_270mmBazookaEarly.png": "weapons/ZN_270mmBazookaEarly/ZN_270mmBazookaEarly.png"
+      "ZN_270mmBazookaEarly.png": "shared/equipment/0b7e989bd08ad9e0858db095ba45cf7847e8ebee9316c128d9e112e3247778b0.png"
     }
   },
   "nativeBalanceSource": {

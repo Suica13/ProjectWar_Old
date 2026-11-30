@@ -1,6 +1,6 @@
 {
   "id": "EF_SHM_ACE",
-  "name": "近身格斗_[B动画] Lv1",
+  "name": "近身格斗_[B动画]",
   "sourceUnit": "RX_78_2",
   "mountType": "handheld",
   "weapon": {
@@ -234,7 +234,7 @@
       }
     ],
     "textures": {
-      "EF_SHM.png": "weapons/EF_SHM_ACE/EF_SHM.png"
+      "EF_SHM.png": "shared/equipment/c8eb1a5caffd1040e28728ff0bef2dafa149d0aa84520736b164f8d63885358f.png"
     },
     "animations": {
       "Common_Melee_B": {

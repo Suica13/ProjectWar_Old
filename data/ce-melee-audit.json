@@ -1,0 +1,69 @@
+{
+  "repaired": [
+    "OMNI_GAT_X207_RocketAnchor",
+    "Common_ArmBeamSaber_BF_B",
+    "OMNI_GAT_X105_Dagger_Double_DBDF",
+    "OMNI_GAT_X105_S_ThrowBoomerang",
+    "OMNI_GAT_X105_S_RocketAnchor",
+    "OMNI_GAT_X105_AntiShipSword_BF_B",
+    "ZAFT_ZGMF_1017_SB_A",
+    "ZAFT_ZGMF_1017_SB_BF_B",
+    "EF_BeamSaber_BF_B"
+  ],
+  "merged": {
+    "Common_Push_A@GAT_01D": "Common_Push_A",
+    "Common_Push_A@GAT_X102": "Common_Push_A",
+    "Common_Push_A@GAT_X103": "Common_Push_A",
+    "Common_Cqb_A@GAT_X103": "CloseCombat_A",
+    "Common_Push_A@GAT_X207": "Common_Push_A",
+    "Common_Push_A@GAT_01D_AS": "Common_Push_A",
+    "Common_Push_A@GAT_01": "Common_Push_A",
+    "Common_Push_A@GAT_X303": "Common_Push_A",
+    "Common_Push_A@GAT_X105": "Common_Push_A",
+    "OMNI_GAT_X105_Dagger_Double_DBDF@GAT_X105": "OMNI_GAT_X105_Dagger_Double_DBDF",
+    "Common_Push_A@GAT_X105_A": "Common_Push_A",
+    "Common_Push_A@GAT_X105_L": "Common_Push_A",
+    "OMNI_GAT_X105_Dagger_Double_DBDF@GAT_X105_L": "OMNI_GAT_X105_Dagger_Double_DBDF",
+    "Common_Push_A@GAT_X105_S": "Common_Push_A",
+    "Common_Push_A@GAT_01D1_AS": "Common_Push_A",
+    "Common_Push_A@GAT_01D1": "Common_Push_A",
+    "Common_Push_A@ZGMT_01": "Common_Push_A",
+    "Common_Push_A@ZGMF_1017": "Common_Push_A",
+    "ZAFT_ZGMF_1017_SB_A@ZGMF_1017": "ZAFT_ZGMF_1017_SB_A",
+    "Common_Push_A@ZGMF_1017_H": "Common_Push_A",
+    "ZAFT_ZGMF_1017_SB_A@ZGMF_1017_H": "ZAFT_ZGMF_1017_SB_A",
+    "Common_Push_A@ZGMF_1017_D": "Common_Push_A",
+    "Common_Cqb_A@ZGMF_1017_D": "CloseCombat_A",
+    "Common_Push_A@ZGMF_515": "Common_Push_A",
+    "Common_Push_A@ZGMF_1017M": "Common_Push_A",
+    "ZAFT_ZGMF_1017_SB_BF_B@ZGMF_1017M": "ZAFT_ZGMF_1017_SB_BF_B",
+    "Common_Push_A@ZGMF_LRR704B": "Common_Push_A",
+    "Common_Cqb_A@ZGMF_LRR704B": "CloseCombat_A",
+    "Common_Push_A@TMF_A_802": "Common_Push_A",
+    "Common_Push_A@UWMF_S_1": "Common_Push_A",
+    "Common_Cqb_B@UWMF_S_1": "CloseCombat_B",
+    "Common_Push_A@GAT_X102_AS": "Common_Push_A",
+    "Common_Push_A@ZGMF_600": "Common_Push_A",
+    "Common_Push_A@AMF_101": "Common_Push_A",
+    "Common_Cqb_B@AMF_101": "CloseCombat_B",
+    "Common_Push_A@AMF_101C": "Common_Push_A",
+    "Common_Cqb_B@AMF_101C": "CloseCombat_B",
+    "Common_Push_A@UMF_4A": "Common_Push_A",
+    "Common_Push_A@UMF_5": "Common_Push_A",
+    "Common_Cqb_Double_A@UMF_5": "CloseCombat_Double_A"
+  },
+  "pixy": [
+    {
+      "id": "EF_BeamDagger_Double_AALDE",
+      "status": "restored native small pink blade trails and spin"
+    },
+    {
+      "id": "EF_BeamDagger_Double_AALDF",
+      "status": "present"
+    },
+    {
+      "id": "EF_BeamDagger_Double_DG",
+      "status": "present"
+    }
+  ]
+}

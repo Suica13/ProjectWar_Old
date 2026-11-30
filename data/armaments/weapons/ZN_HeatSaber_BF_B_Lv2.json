@@ -225,7 +225,7 @@
       }
     ],
     "textures": {
-      "ZN_HeatSaber.png": "weapons/ZN_HeatSaber_BF_B/ZN_HeatSaber.png"
+      "ZN_HeatSaber.png": "shared/equipment/45e162e226912484b2c89d24c32d70b43ad7bb5cdb1587f890b1aca88b4709b3.png"
     },
     "animations": {
       "Common_Melee_B": {

@@ -1,6 +1,6 @@
 {
   "id": "MeleeCounter_unarmedTackle_Lv1",
-  "name": "格斗反击 · 徒手（冲撞） Lv1",
+  "name": "格斗反击 · 徒手（冲撞）",
   "sourceUnit": "RFF_06",
   "mountType": "handheld",
   "compatibleUnits": [
@@ -8,7 +8,7 @@
   ],
   "weapon": {
     "id": "MeleeCounter_unarmedTackle_Lv1",
-    "name": "格斗反击 · 徒手（冲撞） Lv1",
+    "name": "格斗反击 · 徒手（冲撞）",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -124,7 +124,7 @@
     },
     "localization": {
       "zh": {
-        "name": "格斗反击 · 徒手（冲撞） Lv1"
+        "name": "格斗反击 · 徒手（冲撞）"
       }
     },
     "requiredParts": [

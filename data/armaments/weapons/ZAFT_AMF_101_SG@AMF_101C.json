@@ -746,7 +746,7 @@
       }
     },
     "textures": {
-      "ZAFT_AMF_101_SG.png": "weapons/ZAFT_AMF_101_SG@AMF_101C/ZAFT_AMF_101_SG.png"
+      "ZAFT_AMF_101_SG.png": "shared/equipment/89f7684501e1e8c50a4c4d8cb450b0ed7bc4edffb8ef50fb933929f0191cfb02.png"
     }
   }
 }

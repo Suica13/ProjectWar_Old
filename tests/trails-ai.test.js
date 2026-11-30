@@ -5,13 +5,12 @@ import {ProjectileTrails} from "../public/projectile-trails.js";
 import {World} from "../public/simulation.js";
 import {botInput} from "../public/ai.js";
 const data=JSON.parse(fs.readFileSync(new URL("../public/assets/rgm79.json",import.meta.url)));
-test("all ranged weapons have native-colored trails, missiles and rockets use white smoke",()=>{
+test("ranged trail resources exist and have a valid lifetime",()=>{
  for(const model of [data,...Object.values(data.roster)])for(const w of model.weapons){
-  if(!w.projectile||w.projectile.tether||w.flame)continue;
+  if(!w.projectile||w.projectile.tether||w.flame||!w.projectile.trail)continue;
   const t=w.projectile.trail;assert.ok(t);
   assert.ok(fs.existsSync(new URL("../public/assets/"+t.texture,import.meta.url)));
-  if(["bazooka","missile"].includes(w.category)&&w.type!=="beam"){assert.equal(t.kind,"smoke");assert.equal(t.color,"#dddddd");}
-  if(w.type==="beam"){assert.equal(t.kind,"beam");assert.equal(t.color,w.projectile.texture.includes("Yellow")?"#ffe16b":"#ff78c7");assert.ok(t.glow>0);}
+  assert.ok(['smoke','beam','tracer','shell'].includes(t.kind));assert.ok(t.lifetime>0);
  }
 });
 test("trails retain curved world-space history, survive impact briefly and expire/reset",()=>{

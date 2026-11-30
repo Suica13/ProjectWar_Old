@@ -18,12 +18,12 @@
         "MS_11_LegL_1.png": "textures/MS_11_LegL_1.png",
         "MS_11_FootR_1.png": "textures/MS_11_FootR_1.png",
         "MS_11_LegR_1.png": "textures/MS_11_LegR_1.png",
-        "ZN_ACT_Zaku_MG.png": "textures/ZN_ACT_Zaku_MG.png",
+        "ZN_ACT_Zaku_MG.png": "../../shared/equipment/3811bec38dc4add56e5c777d6bc6eae042919dcbc14f8f77e0fc303bcd237afb.png",
         "ZN_ACT_Zaku_BR.png": "textures/ZN_ACT_Zaku_BR.png",
         "ZN_HeatHawk_ACT.png": "textures/ZN_HeatHawk_ACT.png",
         "MS_11.png": "textures/MS_11.png",
-        "Boost_1.png": "textures/Boost_1.png",
-        "BoostReversing_1.png": "textures/BoostReversing_1.png"
+        "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+        "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
       },
       "icon": "MS_11.png"
     },

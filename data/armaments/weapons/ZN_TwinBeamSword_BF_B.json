@@ -1,6 +1,6 @@
 {
   "id": "ZN_TwinBeamSword_BF_B",
-  "name": "近身格斗_[B / F动画] Lv1",
+  "name": "近身格斗_[B / F动画]",
   "sourceUnit": "MS_14A",
   "weapon": {
     "id": "ZN_TwinBeamSword_BF_B",
@@ -225,7 +225,7 @@
       }
     ],
     "textures": {
-      "ZN_TwinBeamSword.png": "weapons/ZN_TwinBeamSword_BF_B/ZN_TwinBeamSword.png"
+      "ZN_TwinBeamSword.png": "shared/equipment/abd409652bf2492ffb837dc9cb811c7932fed6672046be5989b5190ddc91546f.png"
     },
     "animations": {
       "Common_Melee_B": {

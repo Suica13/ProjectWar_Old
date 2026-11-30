@@ -579,16 +579,16 @@
     "PS__GAT_X105_LegL_1.png": "textures/PS__GAT_X105_LegL_1.png",
     "PS__GAT_X105_FootR_1.png": "textures/PS__GAT_X105_FootR_1.png",
     "PS__GAT_X105_LegR_1.png": "textures/PS__GAT_X105_LegR_1.png",
-    "OMNI_GAT_X105_AntiShipSword_1.png": "textures/OMNI_GAT_X105_AntiShipSword_1.png",
-    "GAT_X105_BackPack_Sword.png": "textures/GAT_X105_BackPack_Sword.png",
-    "GAT_X105_BackPack_Sword_AntiShipSword.png": "textures/GAT_X105_BackPack_Sword_AntiShipSword.png",
-    "GAT_X105_Sword_Shield_1.png": "textures/GAT_X105_Sword_Shield_1.png",
-    "GAT_X105_Sword_Shield_2.png": "textures/GAT_X105_Sword_Shield_2.png",
-    "GAT_X105_ShoulderL_Sword_1.png": "textures/GAT_X105_ShoulderL_Sword_1.png",
+    "OMNI_GAT_X105_AntiShipSword_1.png": "../../shared/equipment/9a40154b162e6a8efe3206a214f8eabafd7c049ada0ca5a6165790653489d802.png",
+    "GAT_X105_BackPack_Sword.png": "../../shared/equipment/49db8cddd8452c47b5d79599fdb9ebeb347e723cd9537cf001cff295241f0c42.png",
+    "GAT_X105_BackPack_Sword_AntiShipSword.png": "../../shared/equipment/2be99065eff10a61592c0c5a7f76eb0fbb626b6c422a4d5a35d804b88333bf94.png",
+    "GAT_X105_Sword_Shield_1.png": "../../shared/equipment/23c3af56a165f4ec06665bc67cc3c7a4387a14a2ec6de0b4709bba805c75e21b.png",
+    "GAT_X105_Sword_Shield_2.png": "../../shared/equipment/8796c5bf7396d80511255cbd8ec3f1ecd30a5de063c2de08713586a1757e60d2.png",
+    "GAT_X105_ShoulderL_Sword_1.png": "../../shared/equipment/1f6f3caf872f63915db926c8d730f171bc8f917bb303bd6e17c21ff7a3e2175f.png",
     "GAT_X105_ShoulderL_Boomerang_1.png": "textures/GAT_X105_ShoulderL_Boomerang_1.png",
     "GAT_X105_S.png": "textures/GAT_X105_S.png",
-    "Boost_1.png": "textures/Boost_1.png",
-    "BoostReversing_1.png": "textures/BoostReversing_1.png"
+    "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+    "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
   },
   "animations": {
     "EnterPilot": {
@@ -10687,7 +10687,8 @@
     }
   },
   "originalSlots": {
-    "0": "OMNI_GAT_X105_S_ThrowBoomerang"
+    "0": "OMNI_GAT_X105_S_ThrowBoomerang",
+    "1": "OMNI_GAT_X105_AntiShipSword_BF_B"
   },
   "originalKitMelee": {},
   "originalKitSlots": {

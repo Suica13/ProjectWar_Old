@@ -1,10 +1,10 @@
 {
   "id": "EF_BeamJavelin_BF_Green",
-  "name": "光束标枪_BF_Green Lv1",
+  "name": "光束标枪_BF_Green",
   "sourceUnit": "RX_78_1",
   "weapon": {
     "id": "EF_BeamJavelin_BF_Green",
-    "name": "光束标枪_BF_Green Lv1",
+    "name": "光束标枪_BF_Green",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -136,7 +136,7 @@
     "levelSource": "Units/BattleUnits/Weapon/Cqb/EF_BeamJavelin_BF.gw",
     "localization": {
       "zh": {
-        "name": "光束标枪_BF_Green Lv1"
+        "name": "光束标枪_BF_Green"
       }
     },
     "requiredParts": [

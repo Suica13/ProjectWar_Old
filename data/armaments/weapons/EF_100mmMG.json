@@ -1,6 +1,6 @@
 {
   "id": "EF_100mmMG",
-  "name": "100mm机枪_[A动画] Lv1",
+  "name": "100mm机枪_[A动画]",
   "sourceUnit": "RGM_79_G",
   "weapon": {
     "id": "EF_100mmMG",
@@ -827,7 +827,7 @@
       }
     },
     "textures": {
-      "EF_100mmMG.png": "weapons/EF_100mmMG/EF_100mmMG.png"
+      "EF_100mmMG.png": "shared/equipment/80c54ecbec41b5c0da23a82b0537c57b64a78aad1b16caa30036feb5cdef1069.png"
     }
   },
   "mountType": "handheld",

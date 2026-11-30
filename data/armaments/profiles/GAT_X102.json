@@ -627,14 +627,14 @@
     "PS__GAT_X102_FootR_1.png": "textures/PS__GAT_X102_FootR_1.png",
     "PS__GAT_X102_LegR_1.png": "textures/PS__GAT_X102_LegR_1.png",
     "OMNI_GAT_X102_BR.png": "textures/OMNI_GAT_X102_BR.png",
-    "OMNI_GAT_X102_RailBazooka.png": "textures/OMNI_GAT_X102_RailBazooka.png",
-    "EF_BeamSaber.png": "textures/EF_BeamSaber.png",
-    "NoPS__GAT_X102_Body_BeamSaberL_1.png": "textures/NoPS__GAT_X102_Body_BeamSaberL_1.png",
-    "NoPS__GAT_X102_Body_BeamSaberR_1.png": "textures/NoPS__GAT_X102_Body_BeamSaberR_1.png",
-    "OMNI_GAT-X102_Shield.png": "textures/OMNI_GAT-X102_Shield.png",
+    "OMNI_GAT_X102_RailBazooka.png": "../../shared/equipment/ce6c1105c58e3e808e36ef7145427f326d68859fbb65cc7e810fcf2bfabb6264.png",
+    "EF_BeamSaber.png": "../../shared/equipment/0d860d2e854d968a73445abe34d99c8cb8747c71babfc47c86cfe4d279b02435.png",
+    "NoPS__GAT_X102_Body_BeamSaberL_1.png": "../../shared/equipment/b5300a8293e216e2bcd1c733c3cbed5b13d0f7137c81f3dc67b45c3e6d1019bf.png",
+    "NoPS__GAT_X102_Body_BeamSaberR_1.png": "../../shared/equipment/c81bd6e1148899ed83012701491554967cccbc9032ad55f83ea6dfd5c8af5c3e.png",
+    "OMNI_GAT-X102_Shield.png": "../../shared/equipment/4dc2ef2af3ec5108f9177f4d04371eabfa711e982522466b1fc77ec87f2c8030.png",
     "GAT_X102.png": "textures/GAT_X102.png",
-    "Boost_1.png": "textures/Boost_1.png",
-    "BoostReversing_1.png": "textures/BoostReversing_1.png"
+    "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+    "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
   },
   "animations": {
     "EnterPilot": {

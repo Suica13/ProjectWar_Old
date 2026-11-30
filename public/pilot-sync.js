@@ -4,7 +4,7 @@ import {recoverSystemHp,systemAbility} from "./unit-abilities.js";
 import { unitData } from "./catalog.js";
 
 // These fields belong to the pilot. Damage, deployment and match state do not.
-export const PILOT_FIELDS = (`shipAimMode shipAimPoint shipAimHeld turretTargets vehicleAim turretAngles vehicleSweep x y angle vx vy moveVX moveVY moveAngle moving walkStart walkSpeed restPoseUntil
+export const PILOT_FIELDS = (`psRequested psToggleReady opticalCloaked opticalReady opticalHeld cloakStartedAt psEnergySeen shipAimMode shipAimPoint shipAimHeld turretTargets vehicleAim turretAngles vehicleSweep x y angle vx vy moveVX moveVY moveAngle moving walkStart walkSpeed restPoseUntil
 systemId systemStartedAt systemUntil systemReady systemCharge systemHeld flying flightHeld flightReady boosting boostHeld boostAge boostCooldown heat overheated elevation verticalSpeed guarding
 artillery artilleryNonce secondaryClip secondaryClipStart secondaryClipUntil secondarySlot transformed transformReady slot switchSlot switchStart switchUntil clip clipStart clipOnce animationEnd locomotion locomotionStart
 formSelections sharedWeaponState scoped secondaryReload secondaryReloadSlot secondaryReloadStart lastMeleeSlot attack comboIndex meleeTransition lastMeleeEnd lastMeleeCombo lastMeleeCounter counterStance lastAttackSkill
@@ -12,7 +12,7 @@ shotBarrels ammo en spareMagazines weaponHeat weaponHeatLocked weaponCooling wea
 cooldown reload reloadSlot reloadStart secondaryReady secondaryRemaining secondaryNext secondaryBarrel
 primaryRemaining primaryNext primaryBurstSlot primaryGuidanceTarget primaryBarrel
 secondaryLockTarget secondaryLockProgress secondaryLockSlot secondaryCharging secondaryChargeElapsed secondaryChargeSlot secondaryChargeFullAt secondaryChargeMultiplier lock missileLockTarget missileLockProgress charging chargeElapsed chargeFullAt lastEnergyUse skillReady`).split(/\s+/);
-const TIMES = new Set(`restPoseUntil secondaryReloadStart secondaryClipStart secondaryClipUntil systemStartedAt systemUntil systemReady flightReady transformReady walkStart switchStart switchUntil clipStart animationEnd locomotionStart lastMeleeEnd reloadStart secondaryReady secondaryNext primaryNext secondaryChargeFullAt chargeFullAt lastEnergyUse skillReady`.split(' '));
+const TIMES = new Set(`psToggleReady opticalReady cloakStartedAt restPoseUntil secondaryReloadStart secondaryClipStart secondaryClipUntil systemStartedAt systemUntil systemReady flightReady transformReady walkStart switchStart switchUntil clipStart animationEnd locomotionStart lastMeleeEnd reloadStart secondaryReady secondaryNext primaryNext secondaryChargeFullAt chargeFullAt lastEnergyUse skillReady`.split(' '));
 export const PILOT_EVENTS = new Set(['meleeStart','transformToggle','systemStart','systemEnd','flightToggle','fire','boostStart','landing','dryFire','reloadStart','reloadEnd','switchMelee','switchRanged','chargeStart','chargeReady','missileLockReady']);
 export function pilotState(actor, offset=0) {
  const out={};
@@ -54,6 +54,8 @@ export function receivePilot(world,id,packet) {
   shifted.attack.hitIds=key===a.pilotAttackKey?(a.attack?.hitIds||[]):[];
   shifted.attack.hitBuildings=key===a.pilotAttackKey?(a.attack?.hitBuildings||[]):[];
  }
+ shifted.en=Math.max(0,shifted.en-Math.max(0,(a.psEnergySpent||0)-(shifted.psEnergySeen||0)));
+ if(a.cloakBrokenAt>=(shifted.cloakStartedAt??-Infinity))shifted.opticalCloaked=false;
  Object.assign(a,shifted);a.pilotAttackKey=key;a.pilotSeq=packet.seq;a.clientControlled=true;
  const model=unitData(world.data,a);
  for(const p of packet.shots||[]){

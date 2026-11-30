@@ -20,7 +20,7 @@ test('typed direct, area and charged damage and DP survive template compilation'
 });
 test('player acquisition defaults and AI groups are independent and preserve saved legacy equipment',()=>{
  const a=readArmory(),c=a.units.RGM_79,old=c.kits[0].id,rows=equipmentFor(a,'RGM_79',old);
- const defaults=structuredClone(rows);defaults.find(r=>r.role==='primary'&&r.order===2).key='EF_HypeBazooka';
+ c.wip=false;const defaults=structuredClone(rows);defaults.find(r=>r.role==='primary'&&r.order===2).key='EF_HypeBazooka';
  c.acquisitionPreset=defaults;c.aiPresets=[{name:'光束',rows},{name:'火箭筒',rows:defaults}];
  const out=compileArmaments(source,a);
  assert.equal(normalizeLoadout(out,{unit:'RGM_79'}).kit,'__preset_player');

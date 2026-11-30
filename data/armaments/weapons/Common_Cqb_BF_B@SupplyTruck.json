@@ -213,7 +213,7 @@
     "reloadEnergy": 0,
     "infiniteAmmo": true,
     "icon": "ui/weapon-icons/Cqb_1.png",
-    "template": "melee_B_F",
+    "template": "native_import_Common_Cqb_BF_B@SupplyTruck",
     "costIncrement": 0,
     "meleeEffects": [
       [

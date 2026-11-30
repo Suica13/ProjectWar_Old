@@ -1,10 +1,10 @@
 {
   "id": "EF_GroundTypeBazooka_LateType",
-  "name": "陆战型火箭筒后期型_[A动画] Lv1",
+  "name": "陆战型火箭筒后期型_[A动画]",
   "sourceUnit": "RGM_79_G",
   "weapon": {
     "id": "EF_GroundTypeBazooka_LateType",
-    "name": "陆战型火箭筒后期型 Lv1",
+    "name": "陆战型火箭筒后期型",
     "sourceName": "EF_GroundTypeBazooka",
     "slot": "primary",
     "clip": "Common_Shoot_A",
@@ -64,7 +64,7 @@
     "levelSource": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeBazooka.gw",
     "localization": {
       "zh": {
-        "name": "陆战型火箭筒后期型 Lv1"
+        "name": "陆战型火箭筒后期型"
       },
       "en": {
         "name": "Ground Type Bazooka (Late Type)"
@@ -766,7 +766,7 @@
       }
     },
     "textures": {
-      "EF_GroundTypeBazooka.png": "weapons/EF_GroundTypeBazooka/EF_GroundTypeBazooka.png"
+      "EF_GroundTypeBazooka.png": "shared/equipment/c3c7df4d7fc769c85be04aed377c02cc15feea6be5ca458edd44e1c2967a8b8f.png"
     }
   },
   "mountType": "handheld",

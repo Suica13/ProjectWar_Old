@@ -4,16 +4,19 @@
   "allowedWeapons": [
     "EF_BeamSaber_AF_Fast_A",
     "OMNI_GAT_X105_BR@GAT_X105_A",
-    "ORB_MBF_P03_Bazooka"
+    "ORB_MBF_P03_Bazooka",
+    "EF_BeamSaber_AF_Fast_A_Lv2"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_AF_Fast_A",
     "1": "OMNI_GAT_X105_BR@GAT_X105_A",
-    "3": "ORB_MBF_P03_Bazooka"
+    "3": "ORB_MBF_P03_Bazooka",
+    "6": "EF_BeamSaber_AF_Fast_A_Lv2"
   },
   "fixedSlots": {
     "2": "none@GAT_X105_A",
-    "4": "Common_DoubleVulcan_MS@GAT_X105_A"
+    "4": "Common_DoubleVulcan_MS@GAT_X105_A",
+    "5": "PhaseShiftSwitch"
   },
   "kitMelee": {},
   "kits": [
@@ -56,7 +59,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@GAT_X105_A"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "强袭高达[A]",
@@ -150,5 +153,72 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "kit_0": [
+      {
+        "key": "EF_BeamSaber_AF_Fast_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "OMNI_GAT_X105_BR@GAT_X105_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS@GAT_X105_A",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "PhaseShiftSwitch",
+        "role": "secondary",
+        "order": 3
+      }
+    ],
+    "kit_1": [
+      {
+        "key": "EF_BeamSaber_AF_Fast_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ORB_MBF_P03_Bazooka",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS@GAT_X105_A",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "PhaseShiftSwitch",
+        "role": "secondary",
+        "order": 3
+      }
+    ]
+  },
+  "secondaryWeaponSlots": {
+    "2": [
+      "PhaseShiftSwitch"
+    ]
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "Common_Push_A",
+      "EF_BeamSaber_AF_Fast_A_Lv2"
+    ]
   }
 }

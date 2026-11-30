@@ -793,7 +793,7 @@
       }
     },
     "textures": {
-      "OMNI_GAT_X102_RailBazooka.png": "weapons/OMNI_GAT_X102_RailBazooka/OMNI_GAT_X102_RailBazooka.png"
+      "OMNI_GAT_X102_RailBazooka.png": "shared/equipment/ce6c1105c58e3e808e36ef7145427f326d68859fbb65cc7e810fcf2bfabb6264.png"
     }
   }
 }

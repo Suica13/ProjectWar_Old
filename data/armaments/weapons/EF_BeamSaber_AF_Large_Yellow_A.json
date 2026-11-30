@@ -1,6 +1,6 @@
 {
   "id": "EF_BeamSaber_AF_Large_Yellow_A",
-  "name": "光束军刀_[A / F动画] Lv1",
+  "name": "光束军刀_[A / F动画]",
   "sourceUnit": "RGM_79",
   "weapon": {
     "id": "EF_BeamSaber_AF_Large_Yellow_A",
@@ -236,7 +236,7 @@
       }
     ],
     "textures": {
-      "EF_BeamSaber_Yellow.png": "weapons/EF_BeamSaber_AF_Large_Yellow_A/EF_BeamSaber_Yellow.png"
+      "EF_BeamSaber_Yellow.png": "shared/equipment/e26a9b7c4a3fd27da448de1be302f04b872d3c493b7108d63ed9fa7d02195d52.png"
     },
     "animations": {
       "Common_Melee_A": {

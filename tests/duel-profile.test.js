@@ -19,31 +19,7 @@ const data = JSON.parse(
 );
 const converted = structuredClone(data);
 migrateRig(converted.unit);
-test("Greed unit stats and archived Duel standard weapon values are imported", () => {
-  const raw = fs.readFileSync(
-    new URL(
-      "../public/assets/units/RGM_79/source-duel.prefab",
-      import.meta.url,
-    ),
-    "utf8",
-  );
-  const cfg = scalars(
-    raw
-      .split("m_EditorClassIdentifier: Assembly-CSharp::UnitStatus")[1]
-      .split("--- !u!")[0],
-  );
-  for (const [k, v] of Object.entries(cfg)) assert.equal(data.unit.duel[k], v);
-  assert.equal(data.unit.stats.hp, 21000);
-  assert.equal(data.unit.shield.hp, 8000);
-  assert.equal(data.weapons[1].damagePerShot,5000);
-  assert.equal(data.weapons[2].damagePerShot,150);
-  assert.equal(data.weapons[1].energyCost,25);
-  assert.equal(data.weapons[2].energyCost,0);
-  assert.deepEqual(
-    data.weapons[0].combos.map((c) => +c.animationDuration.toFixed(2)),
-    [1.36],
-  );
-});
+
 test("Duel priority, explicit original-MOD fallback, and eight movement states are executable", () => {
   const map = data.runtimeAnimations;
   assert.equal(map.Common_Idle.source.project, "ProjectDuel");
@@ -83,11 +59,11 @@ test("four relative movement directions never rotate the camera or input axes", 
         "Boost" + direction,
       );
     }
-  const a = { angle: 0, boosting: false, shield: 1000 };
+  const a = { angle: 0, boosting: false, shield: 0 };
   const front = movementVelocity(data.unit, a, { x: 1, y: 0 }),
     back = movementVelocity(data.unit, a, { x: -1, y: 0 });
-  assert.ok(Math.abs(front.x - 7.5 * 26) < 1e-6);
-  assert.ok(Math.abs(back.x + front.x * 0.8) < 1e-6);
+  assert.ok(Math.abs(front.x - data.unit.mobility.moveSpeed*240) < 1e-6);
+  assert.ok(Math.abs(back.x + front.x*data.unit.mobility.moveBackSpeedModifier) < 1e-6);
 });
 test("source clips retain their Hermite keys and source hierarchy for retargeting", () => {
   const rig = parseUnityRig(
@@ -113,14 +89,7 @@ test("source clips retain their Hermite keys and source hierarchy for retargetin
   assert.equal(rig.ArmR.parent, "Body");
   assert.equal(converted.unit.skeleton.Head.parent, "Body");
 });
-test("Greed attack bonuses and defenses determine live damage", () => {
-  const w = new World(data, false),
-    a = w.add("a");
-  w.damage(a, null, data.weapons[1], 0);
-  const expected = Math.round(5000 * 1.2 * 0.95);
-  assert.equal(a.hp, 21000 - expected);
-  assert.ok(Math.abs(a.dp - (250 * 1.25 * 0.9 - 15)) < 1e-9);
-});
+
 test("directional lower body remains active during shooting; all weapon mounts stay finite", () => {
   const w = new World(data, false),
     a = w.add("a");

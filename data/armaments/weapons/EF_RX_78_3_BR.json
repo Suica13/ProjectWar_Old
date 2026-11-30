@@ -1,6 +1,6 @@
 {
   "id": "EF_RX_78_3_BR",
-  "name": "光束步枪_[A动画] Lv1",
+  "name": "光束步枪_[A动画]",
   "sourceUnit": "RX_78_2",
   "mountType": "handheld",
   "weapon": {
@@ -224,7 +224,7 @@
       }
     ],
     "textures": {
-      "EF_RX_78_2_BR.png": "weapons/EF_RX_78_3_BR/EF_RX_78_2_BR.png"
+      "EF_RX_78_2_BR.png": "shared/equipment/6c06453e0c2f877604bf5ca4fc409cfe6e2ae331df2159386832a4bab743ed9c.png"
     },
     "animations": {
       "Common_Shoot_A": {

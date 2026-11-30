@@ -30,7 +30,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@ZGMT_01"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "训练型金恩",
@@ -41,7 +41,7 @@
       "adaptability": {
         "ground": 100,
         "space": 100,
-        "water": 50,
+        "water": 75,
         "air": 10,
         "atmosphere": 0
       }
@@ -124,5 +124,11 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "Common_Push_A",
+      "ZAFT_ZGMF_1017_SB_A"
+    ]
   }
 }

@@ -2,11 +2,12 @@
   "unit": "ZGMF_1017_H",
   "wip": true,
   "allowedWeapons": [
-    "ZAFT_ZGMF_1017_SB_A@ZGMF_1017_H",
-    "ZAFT_ZGMF_1017_LBR"
+    "ZAFT_ZGMF_1017_SB_A",
+    "ZAFT_ZGMF_1017_LBR",
+    "ZAFT_ZGMF_1017_SB_A"
   ],
   "handheldSlots": {
-    "0": "ZAFT_ZGMF_1017_SB_A@ZGMF_1017_H",
+    "0": "ZAFT_ZGMF_1017_SB_A",
     "1": "ZAFT_ZGMF_1017_LBR"
   },
   "fixedSlots": {
@@ -30,7 +31,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@ZGMF_1017_H"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "金恩[H型]",
@@ -41,7 +42,7 @@
       "adaptability": {
         "ground": 100,
         "space": 100,
-        "water": 50,
+        "water": 75,
         "air": 10,
         "atmosphere": 0
       }
@@ -124,5 +125,11 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "Common_Push_A",
+      "ZAFT_ZGMF_1017_SB_A"
+    ]
   }
 }

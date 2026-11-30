@@ -17,13 +17,13 @@
         "RGM_79_G_SP_Foot_1.png": "textures/RGM_79_G_SP_Foot_1.png",
         "RGM_79_G_SP_LegL_1.png": "textures/RGM_79_G_SP_LegL_1.png",
         "RGM_79_G_SP_LegR_1.png": "textures/RGM_79_G_SP_LegR_1.png",
-        "EF_LongRangeBeamSniperRifle.png": "textures/EF_LongRangeBeamSniperRifle.png",
+        "EF_LongRangeBeamSniperRifle.png": "../../shared/equipment/1845e44cfefb8c3b947be8dcd1c03ead20d7fe9354b675085d4d511a3bbf84fe.png",
         "EF_100mmMG.png": "textures/EF_100mmMG.png",
-        "EF_BeamSaber.png": "textures/EF_BeamSaber.png",
+        "EF_BeamSaber.png": "../../shared/equipment/0d860d2e854d968a73445abe34d99c8cb8747c71babfc47c86cfe4d279b02435.png",
         "EF_GroundTypeShield_Green_B.png": "textures/EF_GroundTypeShield_Green_B.png",
         "RGM_79_G_SP.png": "textures/RGM_79_G_SP.png",
-        "Boost_1.png": "textures/Boost_1.png",
-        "BoostReversing_1.png": "textures/BoostReversing_1.png"
+        "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+        "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
       },
       "icon": "RGM_79_G_SP.png"
     },

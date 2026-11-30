@@ -832,7 +832,7 @@
       }
     },
     "textures": {
-      "ZN_120mmMG_AntiAir.png": "weapons/ZN_120mmMG_AntiAir/ZN_120mmMG_AntiAir.png"
+      "ZN_120mmMG_AntiAir.png": "shared/equipment/6efa678e780d349f8af80fab4ff2dae876c1df8d46b70bf8cbc501adcb0398b8.png"
     }
   },
   "nativeBalanceSource": {

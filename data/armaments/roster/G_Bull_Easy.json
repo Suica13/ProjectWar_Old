@@ -1,0 +1,403 @@
+{
+  "unit": {
+    "schemaVersion": 2,
+    "id": "G_Bull_Easy",
+    "code": "G-Bull-Easy",
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/G_Fighter/G_Bull_Easy.ini",
+    "materials": {
+      "textures": {
+        "G_BullEasy_Head_1.png": "textures/G_BullEasy_Head_1.png",
+        "G_Bull_Easy.png": "textures/G_Bull_Easy.png",
+        "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+        "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png",
+        "G_Fighter_BeamGun.png": "../../shared/equipment/139e49664d589d268092b282ef22d4b889762632dca5c2a2e8a11f4c5af3a3c9.png"
+      },
+      "icon": "G_Bull_Easy.png"
+    },
+    "skeleton": {
+      "Pelvis": {
+        "x": 0,
+        "y": 0
+      },
+      "Body": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftArm": {
+        "x": -9,
+        "y": 0
+      },
+      "RightArm": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftShoulder": {
+        "x": -9,
+        "y": 0
+      },
+      "RightShoulder": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "RightWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment12": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment13": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment15": {
+        "x": 0,
+        "y": 0
+      },
+      "Head": {
+        "x": 0,
+        "y": 0
+      },
+      "Eye": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftFoot": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "LeftLeg": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "RightFoot": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      },
+      "RightLeg": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      },
+      "Turret_EF_G_Bull_Easy_BeamGun": {
+        "x": 0,
+        "y": 0,
+        "endDirOffset": 0
+      }
+    },
+    "layers": [
+      {
+        "name": "BoostReversing",
+        "texture": "BoostReversing_1.png",
+        "bone": "Body",
+        "order": 4,
+        "scale": 2,
+        "scaleX": 1,
+        "scaleY": 1.5,
+        "rotation": 0,
+        "alpha": 0.75,
+        "offset": {
+          "x": -2.5,
+          "y": -12
+        },
+        "frames": 3,
+        "frame": 0,
+        "frameFps": 12,
+        "visibleWhen": {
+          "sustainedThrust": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "Body",
+        "texture": "G_BullEasy_Head_1.png",
+        "bone": "Body",
+        "order": 5,
+        "scale": 0.65,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {}
+      },
+      {
+        "name": "Turret",
+        "bone": "Turret_EF_G_Bull_Easy_BeamGun",
+        "texture": "G_Fighter_BeamGun.png",
+        "order": 5,
+        "scale": 0.6,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "rotation": 0,
+        "visibleWhen": {}
+      }
+    ],
+    "animations": {
+      "OnMoving": "../../animations/OnMoving.json",
+      "OnMovingReversing": "../../animations/OnMovingReversing.json",
+      "Common_Dead": "../../animations/Common_Dead__AMX_002.json",
+      "Common_Stun": "../../animations/Common_Stun__AMX_002.json",
+      "Common_Idle": "../../animations/Common_Idle__AntiZakuTank.json",
+      "ImportedIdle": "../../animations/ImportedIdle.json"
+    },
+    "stats": {
+      "hp": 8500,
+      "en": 650,
+      "cost": 375,
+      "adaptability": {
+        "ground": 100,
+        "space": 10,
+        "water": 25,
+        "air": 10,
+        "mountain": 75,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "melee": 0,
+      "shooting": 35,
+      "beam": 0,
+      "shell": 0
+    },
+    "defenses": {
+      "beam": {
+        "percent": 5,
+        "flat": 150
+      },
+      "shell": {
+        "percent": 15,
+        "flat": 150
+      },
+      "melee": {
+        "percent": 10,
+        "flat": 100
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 20
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 0
+    },
+    "sourceStats": {
+      "hp": 8500,
+      "walkSpeed": 0.6,
+      "boostSpeed": 1.2,
+      "turnSpeed": 1.5,
+      "reaction": 100,
+      "shooting": 135,
+      "melee": 100,
+      "nativeTags": [
+        "G_Bull_Easy",
+        "Unit",
+        "Tank",
+        "EFSF",
+        "0079",
+        "UC"
+      ],
+      "nativeSkills": [
+        "CantDeconstruct"
+      ],
+      "balanceStatus": "native-level",
+      "accuracy": 130,
+      "unitLevel": 1500,
+      "enBeforeReduction": 650,
+      "enCapacityMultiplier": 1,
+      "tacticalMoveBeforeBonus": 4,
+      "adaptability": {
+        "ground": 100,
+        "space": 10,
+        "water": 25,
+        "air": 10,
+        "mountain": 75,
+        "atmosphere": 0
+      },
+      "sensors": {
+        "sight": 20,
+        "radar": 360,
+        "antiDetection": 0
+      },
+      "v17BaseHp": 8500,
+      "technologyEra": "0079T1",
+      "actionTurnSpeed": 1.5,
+      "mobilityMoveTarget": 5
+    },
+    "presentation": {
+      "shield": false,
+      "mapScale": 1,
+      "battleScale": 1,
+      "idle": "Common_Idle",
+      "move": "ImportedIdle",
+      "stagger": "ImportedIdle",
+      "dodge": "ImportedIdle",
+      "deathEffect": "Explosion_Ground_1",
+      "walk": "ImportedIdle",
+      "movement": "tank",
+      "moveSoundKey": "tankMoveSound"
+    },
+    "name": "G公牛简易型",
+    "faction": "EFSF",
+    "tags": [
+      "EFSF",
+      "0079T1"
+    ],
+    "localization": {
+      "zh": {
+        "name": "G公牛简易型",
+        "description": "G公牛简易型"
+      },
+      "en": {
+        "name": "G-Bull Easy",
+        "description": "G-Bull Easy"
+      },
+      "ja": {}
+    },
+    "weapons": {
+      "EF_G_Bull_Easy_BeamGun": {
+        "ref": "EF_G_Bull_Easy_BeamGun__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Beam/EF_G_Bull_Easy_BeamGun.gw",
+            "barrels": [
+              {
+                "id": "EF_G_Bull_Easy_BeamGun",
+                "x": 3,
+                "y": 10
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Turret_EF_G_Bull_Easy_BeamGun",
+                "offset": {
+                  "x": 3,
+                  "y": 10
+                },
+                "alternatingOffsetX": -6
+              }
+            ]
+          }
+        }
+      }
+    },
+    "mechanics": [
+      {
+        "id": "movement",
+        "name": "地面移动",
+        "status": "implemented"
+      },
+      {
+        "id": "CantDeconstruct",
+        "source": "Template/Unit/Skill/CantDeconstruct.gw",
+        "status": "not_applicable",
+        "name": "CantDeconstruct"
+      }
+    ],
+    "weaponKits": [
+      {
+        "id": "standard",
+        "name": "标准装备",
+        "cost": 0
+      }
+    ],
+    "description": "G公牛简易型",
+    "nativeLayoutRevision": 1,
+    "deferredWeapons": [],
+    "costBalance": {
+      "nativeLevel": 1500,
+      "levelMultiplier": 0.25,
+      "published": 375
+    },
+    "skills": [],
+    "nativeCombatRevision": 1,
+    "unitTags": [
+      "Tank",
+      "Vehicle"
+    ],
+    "transport": {
+      "slotCost": 1,
+      "loadTags": [
+        "CanLoadInto"
+      ]
+    },
+    "hangars": [],
+    "refits": [],
+    "pilotForms": [],
+    "production": {
+      "enabled": false,
+      "refitFrom": []
+    },
+    "vehicleController": {
+      "type": "tank",
+      "turrets": [
+        {
+          "id": "EF_G_Bull_Easy_BeamGun",
+          "bone": "Turret_EF_G_Bull_Easy_BeamGun",
+          "idleDir": 0,
+          "arc": 180
+        }
+      ],
+      "flightHeight": 0,
+      "inertia": 0.15
+    },
+    "boostCapacity": 115,
+    "mobility": {
+      "moveSpeed": 0.6,
+      "boostSpeed": 1.2,
+      "moveRotateSpeed": 85.94366926962348,
+      "boostRotateSpeed": 85.94366926962348,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 1,
+      "moveBackSpeedModifier": 1,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 1,
+      "boostBackSpeedModifier": 1,
+      "boostStartForceSpeed": 1.8666666666666665,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "worldScale": 240,
+      "shield": {},
+      "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+    },
+    "combatRole": "general",
+    "balanceSource": "BattleUniverse",
+    "balanceStatus": "native",
+    "rig": {
+      "version": 1,
+      "space": "legacy-model",
+      "animationSpace": "legacy-model"
+    }
+  },
+  "animations": {},
+  "weapons": [],
+  "skills": [],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      1
+    ]
+  },
+  "kitMelee": {}
+}

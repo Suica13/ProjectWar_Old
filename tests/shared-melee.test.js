@@ -3,18 +3,20 @@ import {readArmory,compileArmaments} from '../tools/build-armaments.mjs';
 import {resolveWeaponTemplates} from '../public/weapon-templates.js';
 import {World} from '../public/simulation.js';import {unitData} from '../public/catalog.js';import {visible,actorLocalPose,transform} from '../public/skeleton.js';
 const armory=readArmory(),data=JSON.parse(fs.readFileSync('public/assets/rgm79.json'));
-test('all melee weapons are Lv1 and handheld melee references are shared',()=>{
- for(const c of Object.values(armory.units))for(const key of [...Object.values(c.handheldSlots),...Object.values(c.kitMelee)])if(armory.weapons[key].weapon.type==='melee')assert.equal(armory.weapons[key].weapon.level,1,key);
- for(const c of Object.values(armory.units))for(const key of [...c.allowedWeapons,...Object.values(c.handheldSlots),...Object.values(c.kitMelee)]){const e=armory.weapons[key];assert.ok(e,key);if(e.weapon.type==='melee'&&!e.weapon.projectile?.tether){assert.ok(e.sharedMelee,key);assert.ok(!key.includes('@'),key);}}
- assert.equal(armory.units.RGM_79.handheldSlots[0],armory.units.RGM_79_G.handheldSlots[0]);
+test('melee candidates resolve independently and Lv1 is omitted from display names',()=>{
+ for(const c of Object.values(armory.units))for(const key of [...Object.values(c.handheldSlots),...Object.values(c.kitMelee)]){
+  const e=armory.weapons[key];assert.ok(e,key);if(e.weapon.type==='melee'){assert.ok(e.weapon.level>=1,key);assert.doesNotMatch(e.name||e.weapon.name||'',/\bLv1\b/);}
+ }
+ assert.ok(Object.values(armory.weapons).some(e=>e.weapon.type==='melee'&&e.weapon.level===2));
 });
+
 test('generic melee variants contain real clips, colored effects and visible hand attachments at every strike',()=>{
  const compiled=resolveWeaponTemplates(structuredClone(armory));let checked=0;
  for(const e of Object.values(compiled.weapons).filter(e=>e.sharedMelee)){
-  const model=structuredClone(data);model.roster={};model.kitMelee={};model.weapons[0]=e.weapon;model.unit.layers=e.presentation.layers;Object.assign(model.animations,e.presentation.animations);const world=new World(model,false),a=world.add('test',false,0,0);a.slot=0;a.kit=null;
+  const model={unit:{...data.unit,layers:e.presentation.layers},animations:{...data.animations,...e.presentation.animations},effects:data.effects,weapons:[e.weapon],kitMelee:{},skills:data.skills};const a={hp:100,slot:0,kit:null,clipStart:0,lastShot:[],angle:0};
   for(const [i,stage]of e.weapon.combos.entries()){
    assert.ok(e.presentation.animations[stage.clip],e.id+'/'+stage.clip);a.clip=stage.clip;a.attack={slot:0,comboIndex:i};let pose;try{pose=actorLocalPose(model,a,.3);}catch(err){throw new Error(e.id+'/'+i,{cause:err});}
-   const layers=e.presentation.layers.filter(l=>visible(l,a,model));if(e.presentation.layers.length)assert.ok(layers.length,e.id+'/'+i);else assert.match(e.id,/^(CloseCombat|Common_Cqb)/);
+   const layers=e.presentation.layers.filter(l=>visible(l,a,model));if(e.presentation.layers.length)assert.ok(layers.length,e.id+'/'+i);else assert.match(e.id,/^(CloseCombat|Common_Cqb|GBO2_Common_Kick|MeleeCounter_unarmedTackle)/);
    for(const l of layers)assert.ok(Object.values(transform(model.unit,l,0,pose)).every(Number.isFinite));
    for(const fx of stage.swingEffects){assert.ok(data.effects[fx],fx);if(e.meleeVariant?.color)assert.ok(fx.includes(e.meleeVariant?.color),e.id+'/'+fx);}
    checked++;

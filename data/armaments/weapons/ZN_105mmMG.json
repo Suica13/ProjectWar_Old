@@ -1,6 +1,6 @@
 {
   "id": "ZN_105mmMG",
-  "name": "105mm机枪_[A动画] Lv1",
+  "name": "105mm机枪_[A动画]",
   "sourceUnit": "MS_05",
   "mountType": "handheld",
   "weapon": {
@@ -859,7 +859,7 @@
       }
     },
     "textures": {
-      "ZN_105mmMG.png": "weapons/ZN_105mmMG/ZN_105mmMG.png"
+      "ZN_105mmMG.png": "shared/equipment/f39e6062e3b5b3805d35330abeb7a4948c2790a31ae9263958ee7589acea7d74.png"
     }
   },
   "nativeBalanceSource": {

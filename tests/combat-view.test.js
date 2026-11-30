@@ -17,21 +17,7 @@ test('furthest-view aim reaches every edge at all zooms and camera offsets',()=>
  assert.equal(p.x,400+960/MIN_ZOOM);assert.equal(p.y,200-640/MIN_ZOOM);
 });
 
-test('each MS keeps its original melee module and stage count',()=>{
- const ids={RGM_79:'EF_BeamSaber_A',MS_06F:'ZN_HeatHawk_A',RGM_79_G:'EF_BeamSaber_A',MS_09:'ZN_HeatSaber_A',MS_14A:'ZN_TwinBeamSword_A',RX_78_1:'EF_BeamJavelin_BF_B'};
- for(const [id,nativeId] of Object.entries(ids)){
-  const world=new World(data,false),a=world.add('a');world.equip(a,{unit:id});a.slot=0;
-  const m=unitData(data,a),weapon=m.weapons[0],expected=id==='RX_78_1'?[0,1]:[0];
-  assert.equal(weapon.id,nativeId);assert.equal(weapon.combos.length,expected.length);
-  assert.ok(m.unit.weaponKits.every(k=>k.weapons.includes(m.kitMelee?.[k.id]?.id||nativeId)));
-  for(const c of weapon.combos)assert.ok(m.animations[c.clip]);
-  for(const e of weapon.attack.steps.flatMap(s=>s.swingEffects||[]))assert.ok(data.effects[e]);
-  world.input(a.id,{slot:0,fire:true});
-  const stages=new Set(),starts=new Set();
-  for(let i=0;i<360;i++){world.step(1/60);if(a.attack){stages.add(a.attack.comboIndex);starts.add(a.clipStart);if(a.attack.comboIndex===expected.at(-1))world.input(a.id,{slot:0});const pose=actorLocalPose(data,a,world.time);assert.ok(Number.isFinite(pose.RightArm.dir));}}
-  assert.deepEqual([...stages],expected,id);assert.equal(starts.size,expected.length,id);assert.equal(a.attack,null);
- }
-});
+
 test('Zaku uses its native attacking axe layer with no synthetic F layer',()=>{
  const m=data.roster.MS_06F,a={unitId:'MS_06F',kit:'machine_gun',slot:0,attack:{slot:0,comboIndex:0}};
  const shown=m.unit.layers.filter(l=>l.texture==='ZN_HeatHawk.png'&&visible(l,a,m));

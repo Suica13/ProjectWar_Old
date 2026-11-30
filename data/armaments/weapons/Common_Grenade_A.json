@@ -1,6 +1,6 @@
 {
   "id": "Common_Grenade_A",
-  "name": "手雷_[Common_Throw_A动画] Lv1",
+  "name": "手雷_[Common_Throw_A动画]",
   "sourceUnit": "MS_06S",
   "mountType": "handheld",
   "weapon": {

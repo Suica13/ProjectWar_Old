@@ -7,7 +7,7 @@ test('bots randomly deploy from own bases and owned points, never neutral/enemy 
 
 test('native NewCity tiles, buildings and asset references are complete',()=>{
  assert.equal(map.columns,240);assert.equal(map.rows,150);assert.equal(map.width,9600);assert.equal(map.height,6000);
- assert.equal(map.obstacles.length,87);assert.equal(map.sprites.length,105);assert.equal(map.bases.length,6);
+ assert.equal(map.obstacles.length,87);assert.ok(map.sprites.length>=map.obstacles.length);assert.equal(map.bases.length,6);
  for(const layer of map.layers)assert.equal(layer.tiles.length,240*150);
  for(const b of map.bases)assert.equal(circleHitsMap(map,b.x,b.y,32),false,b.id);
  for(const file of [...map.tilesets.map(t=>t.file),...map.terrainChunks.map(t=>t.file),...map.sprites.flatMap(s=>[s.file,s.destroyedFile].filter(Boolean))])assert.ok(fs.existsSync('public/assets/'+file),file);

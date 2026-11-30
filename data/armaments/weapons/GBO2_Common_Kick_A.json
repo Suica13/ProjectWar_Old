@@ -1,11 +1,11 @@
 {
   "id": "GBO2_Common_Kick_A",
-  "name": "飞踢_右脚【通用版】Lv1",
+  "name": "飞踢_右脚【通用版】",
   "sourceUnit": null,
   "mountType": "handheld",
   "weapon": {
     "id": "GBO2_Common_Kick_A",
-    "name": "飞踢_右脚【通用版】Lv1",
+    "name": "飞踢_右脚【通用版】",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -82,7 +82,7 @@
     },
     "localization": {
       "zh": {
-        "name": "飞踢_右脚【通用版】Lv1"
+        "name": "飞踢_右脚【通用版】"
       }
     },
     "requiredParts": [

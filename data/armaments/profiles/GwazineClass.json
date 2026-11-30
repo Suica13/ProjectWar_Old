@@ -1,0 +1,348 @@
+{
+  "layers": [
+    {
+      "name": "Boost",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 1,
+      "scale": 1,
+      "offset": {
+        "x": -2.5,
+        "y": -9
+      },
+      "scaleX": 0.65,
+      "scaleY": 1,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Boost_L1",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 1,
+      "scale": 5,
+      "offset": {
+        "x": -14,
+        "y": -155
+      },
+      "scaleX": -0.65,
+      "scaleY": 1,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Boost_R1",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 1,
+      "scale": 5,
+      "offset": {
+        "x": 14,
+        "y": -155
+      },
+      "scaleX": 0.65,
+      "scaleY": 1,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "GwazineClass_Turret_AA_L1",
+      "bone": "Turret_GwazineClass_Turret_AA_L1",
+      "moduleId": "GwazineClass_Turret_AA_L1",
+      "texture": "GwazineClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "GwazineClass_Turret_AA_R1",
+      "bone": "Turret_GwazineClass_Turret_AA_R1",
+      "moduleId": "GwazineClass_Turret_AA_R1",
+      "texture": "GwazineClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "GwazineClass_Turret_AA_L2",
+      "bone": "Turret_GwazineClass_Turret_AA_L2",
+      "moduleId": "GwazineClass_Turret_AA_L2",
+      "texture": "GwazineClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "GwazineClass_Turret_AA_R2",
+      "bone": "Turret_GwazineClass_Turret_AA_R2",
+      "moduleId": "GwazineClass_Turret_AA_R2",
+      "texture": "GwazineClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "GwazineClass_Turret_AA_L3",
+      "bone": "Turret_GwazineClass_Turret_AA_L3",
+      "moduleId": "GwazineClass_Turret_AA_L3",
+      "texture": "GwazineClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "GwazineClass_Turret_AA_R3",
+      "bone": "Turret_GwazineClass_Turret_AA_R3",
+      "moduleId": "GwazineClass_Turret_AA_R3",
+      "texture": "GwazineClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "GwazineClass_Turret_AA_L4",
+      "bone": "Turret_GwazineClass_Turret_AA_L4",
+      "moduleId": "GwazineClass_Turret_AA_L4",
+      "texture": "GwazineClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "GwazineClass_Turret_AA_R4",
+      "bone": "Turret_GwazineClass_Turret_AA_R4",
+      "moduleId": "GwazineClass_Turret_AA_R4",
+      "texture": "GwazineClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "GwazineClass_Turret_AA_L5",
+      "bone": "Turret_GwazineClass_Turret_AA_L5",
+      "moduleId": "GwazineClass_Turret_AA_L5",
+      "texture": "GwazineClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "GwazineClass_Turret_AA_R5",
+      "bone": "Turret_GwazineClass_Turret_AA_R5",
+      "moduleId": "GwazineClass_Turret_AA_R5",
+      "texture": "GwazineClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "Body",
+      "texture": "GwazineClass_Body_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 1.25,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "GwazineClass_Turret_MegaBeamCannon_M1",
+      "bone": "Turret_GwazineClass_Turret_MegaBeamCannon_M1",
+      "moduleId": "GwazineClass_Turret_MegaBeamCannon_M1",
+      "texture": "GwazineClass_Turret_MegaBeamCannon_1.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "GwazineClass_Turret_MegaBeamCannon_M2",
+      "bone": "Turret_GwazineClass_Turret_MegaBeamCannon_M2",
+      "moduleId": "GwazineClass_Turret_MegaBeamCannon_M2",
+      "texture": "GwazineClass_Turret_MegaBeamCannon_2.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "GwazineClass_Turret_MegaBeamCannon_M3",
+      "bone": "Turret_GwazineClass_Turret_MegaBeamCannon_M3",
+      "moduleId": "GwazineClass_Turret_MegaBeamCannon_M3",
+      "texture": "GwazineClass_Turret_MegaBeamCannon_3.png",
+      "order": 5.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  ],
+  "materials": {
+    "GwazineClass.png": "textures/GwazineClass.png",
+    "GwazineClass_Body_1.png": "textures/GwazineClass_Body_1.png",
+    "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+    "RooketBooster.png": "../../shared/equipment/dfc5c84a8a0893e680572dc04aa8e4a4ec7fd4129a8639a574ab3112e8919c68.png",
+    "GwazineClass_Turret_MegaBeamCannon_1.png": "textures/GwazineClass_Turret_MegaBeamCannon_1.png",
+    "GwazineClass_Turret_MegaBeamCannon_2.png": "textures/GwazineClass_Turret_MegaBeamCannon_2.png",
+    "GwazineClass_Turret_MegaBeamCannon_3.png": "textures/GwazineClass_Turret_MegaBeamCannon_3.png",
+    "GwazineClass_Turret_AA_1.png": "textures/GwazineClass_Turret_AA_1.png"
+  },
+  "animations": {
+    "ImportedIdle": {
+      "duration": 1,
+      "curves": {}
+    },
+    "Common_Idle": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMoving": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMovingWalk": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMovingReversing": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Guard": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Dead": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Stun": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Daze": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Stagger": {
+      "duration": 1,
+      "bones": {}
+    }
+  },
+  "originalSlots": {
+    "1": "GwazineClass_Turret_MegaBeamCannon"
+  },
+  "originalKitMelee": {},
+  "originalKitSlots": {
+    "standard": 1
+  },
+  "originalKitMainSlots": {
+    "standard": [
+      1
+    ]
+  },
+  "originalKits": [
+    {
+      "id": "standard",
+      "name": "标准装备",
+      "cost": 0
+    }
+  ]
+}

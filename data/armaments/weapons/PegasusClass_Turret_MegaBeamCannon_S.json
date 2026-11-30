@@ -1,0 +1,416 @@
+{
+  "id": "PegasusClass_Turret_MegaBeamCannon_S",
+  "name": "舰载光束炮",
+  "sourceUnit": "BlancRival",
+  "mountType": "handheld",
+  "compatibleUnits": [
+    "BlancRival"
+  ],
+  "weapon": {
+    "name": "舰载光束炮",
+    "type": "beam",
+    "min": 3,
+    "max": 8,
+    "hit": 60,
+    "en": 720,
+    "sourceName": "PegasusClass_Turret_MegaBeamCannon_S",
+    "sourceHit": 75,
+    "hitMultiplier": 1,
+    "hitBonus": 0,
+    "slot": "primary",
+    "clip": null,
+    "damagePerShot": 7500,
+    "damageComponents": {
+      "beam": 7500
+    },
+    "hitsPerShot": 1,
+    "attack": {
+      "steps": [
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "PegasusClass_Turret_MegaBeamCannon_L1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "PegasusClass_Turret_MegaBeamCannon_L1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "PegasusClass_Turret_MegaBeamCannon_L1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "PegasusClass_Turret_MegaBeamCannon_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "PegasusClass_Turret_MegaBeamCannon_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "PegasusClass_Turret_MegaBeamCannon_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "PegasusClass_Turret_MegaBeamCannon_L1",
+          "delay": 2,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "PegasusClass_Turret_MegaBeamCannon_L1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "PegasusClass_Turret_MegaBeamCannon_L1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "PegasusClass_Turret_MegaBeamCannon_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "PegasusClass_Turret_MegaBeamCannon_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "PegasusClass_Turret_MegaBeamCannon_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        }
+      ],
+      "startAnimation": null
+    },
+    "partBreakModifier": 1,
+    "changeHeldWeapon": false,
+    "projectile": {
+      "texture": "../../projectiles/Beam_3.png",
+      "scale": 1,
+      "speed": 35,
+      "forwardOffset": -15,
+      "rotation": 0,
+      "spreadDegrees": 4,
+      "spreadAngle": 4
+    },
+    "hitEffect": "Beam_Exp_1_Pink",
+    "sound": {
+      "file": "../../sounds/BeamCannon_2.ogg",
+      "volume": 0.5
+    },
+    "targetModifiers": {
+      "air": 0.75,
+      "water": 0.5,
+      "ground": 1,
+      "space": 1
+    },
+    "moduleIds": [
+      "PegasusClass_Turret_MegaBeamCannon_L1",
+      "PegasusClass_Turret_MegaBeamCannon_R1"
+    ],
+    "muzzleEffects": [
+      "Beam_Charge_3_Pink",
+      "Beam_Charge_3_Pink",
+      "Beam_Charge_3_Pink",
+      "Beam_Charge_3_Pink",
+      "Beam_Charge_3_Pink",
+      "Beam_Charge_3_Pink"
+    ],
+    "mergedPositions": [
+      "PegasusClass_Turret_MegaBeamCannon_S",
+      "PegasusClass_Turret_MegaBeamCannon_S_L",
+      "PegasusClass_Turret_MegaBeamCannon_S_R"
+    ],
+    "nativePayload": {
+      "BeamDamage": 7500,
+      "DpDamage": 250,
+      "WeaponAccuracy": 75,
+      "PartBreakModifier": 1,
+      "CockpitBreakModifier": 1,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiSizeLargeDamage": 1.25,
+      "AntiSizeSmallDamage": 0.5,
+      "AntiSizeLargeAccuracy": 1.25,
+      "AntiSizeSmallAccuracy": 0.5,
+      "AntiBuilding": 1,
+      "AntiAqua": 0.5,
+      "AntiAir": 0.75,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "HeightChangeSpeed": 2,
+      "HeightHitRange": 25,
+      "ProjectileSpeed": 35,
+      "ProjectileSpread": 4,
+      "ProjectileExplosionRange": 35,
+      "ProjectileLife": 55,
+      "ProjectileBlastRange": 75,
+      "ProjectileBlastDamageModifier": 0.2,
+      "ProjectileBlastDpModifier": 1
+    },
+    "antiSize": {
+      "small": {
+        "damage": 0.5,
+        "accuracy": 0.5
+      },
+      "large": {
+        "damage": 1.25,
+        "accuracy": 1.25
+      },
+      "medium": {
+        "damage": 1,
+        "accuracy": 0.75
+      }
+    },
+    "nativeTiming": {
+      "source": "Units/BattleUnits/PegasusClass/PegasusClass_Turret_MegaBeamCannon_S.ini",
+      "barrel": "PegasusClass_Turret_MegaBeamCannon_S",
+      "entry": "automatic_turret",
+      "cooldown": 8,
+      "duration": 2,
+      "firstShot": 0,
+      "lastShot": 2,
+      "firingEvents": 12,
+      "projectiles": 12,
+      "declaredEnergy": 60,
+      "energyMode": "perShot",
+      "energyPerEmission": 60,
+      "energy": 720,
+      "actions": []
+    },
+    "category": "cannon",
+    "actionCost": 3,
+    "shipExplosiveAccuracyMultiplier": 0.8,
+    "shipDamageBeforeReduction": {
+      "damagePerShot": 7500,
+      "damageComponents": {
+        "beam": 7500
+      }
+    },
+    "shipDamageMultiplier": 0.75,
+    "level": 1,
+    "levelSource": "Units/BattleUnits/PegasusClass/PegasusClass_Turret_MegaBeamCannon_S.ini",
+    "requiredParts": [],
+    "source": {
+      "file": "Units/BattleUnits/PegasusClass/PegasusClass_Turret_MegaBeamCannon_S.ini",
+      "barrels": [
+        {
+          "id": "PegasusClass_Turret_MegaBeamCannon_S",
+          "x": 0,
+          "y": 18
+        },
+        {
+          "id": "PegasusClass_Turret_MegaBeamCannon_S_L",
+          "x": 0,
+          "y": 18
+        },
+        {
+          "id": "PegasusClass_Turret_MegaBeamCannon_S_R",
+          "x": 0,
+          "y": 18
+        },
+        {
+          "id": "PegasusClass_Turret_MegaBeamCannon_S",
+          "x": 0,
+          "y": 18
+        },
+        {
+          "id": "PegasusClass_Turret_MegaBeamCannon_S_L",
+          "x": 0,
+          "y": 18
+        },
+        {
+          "id": "PegasusClass_Turret_MegaBeamCannon_S_R",
+          "x": 0,
+          "y": 18
+        }
+      ]
+    },
+    "muzzle": {
+      "mounts": [
+        {
+          "bone": "Turret_PegasusClass_Turret_MegaBeamCannon_L1",
+          "offset": {
+            "x": 0,
+            "y": 18
+          }
+        },
+        {
+          "bone": "Turret_PegasusClass_Turret_MegaBeamCannon_L1",
+          "offset": {
+            "x": 0,
+            "y": 18
+          }
+        },
+        {
+          "bone": "Turret_PegasusClass_Turret_MegaBeamCannon_L1",
+          "offset": {
+            "x": 0,
+            "y": 18
+          }
+        },
+        {
+          "bone": "Turret_PegasusClass_Turret_MegaBeamCannon_R1",
+          "offset": {
+            "x": 0,
+            "y": 18
+          }
+        },
+        {
+          "bone": "Turret_PegasusClass_Turret_MegaBeamCannon_R1",
+          "offset": {
+            "x": 0,
+            "y": 18
+          }
+        },
+        {
+          "bone": "Turret_PegasusClass_Turret_MegaBeamCannon_R1",
+          "offset": {
+            "x": 0,
+            "y": 18
+          }
+        }
+      ]
+    },
+    "id": "PegasusClass_Turret_MegaBeamCannon_S",
+    "balanceTemplate": "native_vehicle",
+    "balanceStatus": "native",
+    "switchAnimation": false,
+    "continuousFirePose": false,
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0,
+        "barrel": 1
+      },
+      {
+        "time": 0,
+        "barrel": 1
+      },
+      {
+        "time": 0,
+        "barrel": 1
+      },
+      {
+        "time": 2,
+        "barrel": 0
+      },
+      {
+        "time": 2,
+        "barrel": 0
+      },
+      {
+        "time": 2,
+        "barrel": 0
+      },
+      {
+        "time": 2,
+        "barrel": 1
+      },
+      {
+        "time": 2,
+        "barrel": 1
+      },
+      {
+        "time": 2,
+        "barrel": 1
+      }
+    ],
+    "volley": {
+      "count": 12,
+      "interval": 0.1
+    },
+    "burst": {
+      "count": 12,
+      "interval": 0.1,
+      "cooldown": 8
+    },
+    "energyMode": "free",
+    "energyCost": 60,
+    "infiniteAmmo": true,
+    "explicitLifetime": true,
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "windup": 0,
+      "switchTime": 0.1,
+      "interval": 8,
+      "speed": 700,
+      "range": 3850,
+      "lifetime": 5.5
+    },
+    "icon": "ui/weapon-icons/Bazooka_1.png",
+    "accuracyDefaultsVersion": 1
+  },
+  "presentation": {
+    "layers": [],
+    "textures": {},
+    "animations": {}
+  }
+}

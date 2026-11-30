@@ -33,7 +33,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@ZGMF_515"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "希古",
@@ -44,7 +44,7 @@
       "adaptability": {
         "ground": 100,
         "space": 100,
-        "water": 50,
+        "water": 75,
         "air": 10,
         "atmosphere": 0
       }
@@ -127,5 +127,11 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "Common_Push_A",
+      "ZAFT_ZGMF_1017_SB_BF_B"
+    ]
   }
 }

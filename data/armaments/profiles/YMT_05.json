@@ -234,10 +234,10 @@
     "YMT_05_Chassis_1.png": "textures/YMT_05_Chassis_1.png",
     "YMT_05_ArmL_1.png": "textures/YMT_05_ArmL_1.png",
     "YMT_05_ArmR_1.png": "textures/YMT_05_ArmR_1.png",
-    "YMT_05_Cannon_1.png": "textures/YMT_05_Cannon_1.png",
+    "YMT_05_Cannon_1.png": "../../shared/equipment/b4fac1e8440f82ed3e749cbd8dd8d6d5fc774a98cf87cf1df5444d4444dc264e.png",
     "YMT_05.png": "textures/YMT_05.png",
-    "Boost_1.png": "textures/Boost_1.png",
-    "BoostReversing_1.png": "textures/BoostReversing_1.png",
+    "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+    "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png",
     "HoverMove_1.png": "textures/HoverMove_1.png"
   },
   "animations": {

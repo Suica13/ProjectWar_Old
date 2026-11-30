@@ -2094,7 +2094,7 @@
       }
     },
     "textures": {
-      "ZN_HeatHawk.png": "weapons/ZN_HeatHawk_A/ZN_HeatHawk.png"
+      "ZN_HeatHawk.png": "shared/equipment/3115c3555cdd4421d13c7a33d1c8eb619de7bd57a71c03d11f6a2ba75b77959a.png"
     }
   },
   "mountType": "handheld",

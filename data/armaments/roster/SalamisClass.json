@@ -27,7 +27,7 @@
       "textures": {
         "SalamisClass.png": "textures/SalamisClass.png",
         "SalamisClass_Body_1.png": "textures/SalamisClass_Body_1.png",
-        "Boost_1.png": "textures/Boost_1.png",
+        "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
         "SalamisClass_Turret_BeamCannon_1.png": "textures/SalamisClass_Turret_BeamCannon_1.png",
         "SalamisClass_Turret_BeamCannon_2.png": "textures/SalamisClass_Turret_BeamCannon_2.png",
         "SalamisClass_Turret_MS_1.png": "textures/SalamisClass_Turret_MS_1.png",

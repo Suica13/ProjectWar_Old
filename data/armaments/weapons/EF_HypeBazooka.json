@@ -1,10 +1,10 @@
 {
   "id": "EF_HypeBazooka",
-  "name": "超级火箭筒前期型_[A动画] Lv1",
+  "name": "超级火箭筒前期型_[A动画]",
   "sourceUnit": "RGM_79",
   "weapon": {
     "id": "EF_HypeBazooka",
-    "name": "超级火箭筒前期型 Lv1",
+    "name": "超级火箭筒前期型",
     "sourceName": "EF_HypeBazooka",
     "slot": "primary",
     "clip": "Common_Shoot_A",
@@ -83,7 +83,7 @@
     },
     "localization": {
       "zh": {
-        "name": "超级火箭筒前期型 Lv1"
+        "name": "超级火箭筒前期型"
       },
       "ja": {
         "name": "ハイパー・バズーカ (前期型)"
@@ -762,7 +762,7 @@
       }
     },
     "textures": {
-      "EF_HypeBazooka.png": "weapons/EF_HypeBazooka/EF_HypeBazooka.png"
+      "EF_HypeBazooka.png": "shared/equipment/eadec392c5adaa7206c2167b7064a61604ed59ca780e76246c946fc9e80892f4.png"
     }
   },
   "mountType": "handheld",

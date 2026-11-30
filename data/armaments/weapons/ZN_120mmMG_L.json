@@ -1,6 +1,6 @@
 {
   "id": "ZN_120mmMG_L",
-  "name": "120mm机枪_[左手动画] Lv1",
+  "name": "120mm机枪_[左手动画]",
   "sourceUnit": "MS_06F",
   "weapon": {
     "id": "ZN_120mmMG_L",
@@ -320,7 +320,7 @@
       }
     ],
     "textures": {
-      "ZN_120mmMG.png": "weapons/ZN_120mmMG_L/ZN_120mmMG.png"
+      "ZN_120mmMG.png": "shared/equipment/72ff468788104e4bd48141a0116ecc8408739c79388acb5581abfd74be4e3643.png"
     },
     "animations": {
       "Common_Shoot_A_L": {

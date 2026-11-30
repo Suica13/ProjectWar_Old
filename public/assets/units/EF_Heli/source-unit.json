@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 2,
+  "id": "EF_Heli",
+  "code": "EF-Heli",
+  "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/EF_Heli/EF_Heli.ini",
+  "materials": {
+    "textures": {
+      "EF_Heli_Body_1.png": "textures/EF_Heli_Body_1.png",
+      "EF_Heli_Top_1.png": "textures/EF_Heli_Top_1.png",
+      "EF_Heli_Top_2.png": "textures/EF_Heli_Top_2.png",
+      "EF_Heli.png": "textures/EF_Heli.png",
+      "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+      "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
+    },
+    "icon": "EF_Heli.png"
+  },
+  "skeleton": {
+    "Pelvis": {
+      "x": 0,
+      "y": 0
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftArm": {
+      "x": 0,
+      "y": 3
+    },
+    "RightArm": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftShoulder": {
+      "x": -9,
+      "y": 0
+    },
+    "RightShoulder": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "RightWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment12": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment13": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment15": {
+      "x": 0,
+      "y": 0
+    },
+    "Head": {
+      "x": 0,
+      "y": 0
+    },
+    "Eye": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftFoot": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "LeftLeg": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "RightFoot": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    },
+    "RightLeg": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    }
+  },
+  "layers": [
+    {
+      "name": "Body",
+      "texture": "EF_Heli_Body_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 0.5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "Top_1",
+      "bone": "LeftArm",
+      "texture": "EF_Heli_Top_1.png",
+      "order": 6,
+      "scale": 0.5,
+      "rotationSpeed": 300,
+      "visibleWhen": {}
+    }
+  ],
+  "animations": {
+    "OnMoving": "../../animations/OnMoving.json",
+    "OnMovingReversing": "../../animations/OnMovingReversing.json",
+    "Common_Dead": "../../animations/Common_Dead__AMX_002.json",
+    "Common_Stun": "../../animations/Common_Stun__AMX_002.json",
+    "Common_Idle": "../../animations/Common_Idle__AntiZakuTank.json",
+    "ImportedIdle": "../../animations/ImportedIdle.json"
+  },
+  "stats": {
+    "hp": 4500,
+    "en": 300,
+    "move": 7,
+    "mobility": 110,
+    "cost": 75,
+    "counterLimit": 1,
+    "accuracy": 100,
+    "partStructuralStrength": 100,
+    "partsBreakable": false,
+    "movementType": "air",
+    "adaptability": {
+      "ground": 100,
+      "space": 50,
+      "water": 10,
+      "air": 100,
+      "atmosphere": 0,
+      "mountain": 10,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "ship": false,
+    "actionPoints": 10,
+    "sensors": {
+      "sight": 8,
+      "radar": 12.5,
+      "antiDetection": 0,
+      "revealOnDetection": false,
+      "antiDetect": false,
+      "stealth": false,
+      "stealthAqua": false,
+      "antiDetectAqua": false
+    },
+    "speed": 125
+  },
+  "attackBonuses": {
+    "melee": 0,
+    "shooting": 10,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 5,
+      "flat": 0
+    },
+    "shell": {
+      "percent": 5,
+      "flat": 0
+    },
+    "melee": {
+      "percent": 5,
+      "flat": 0
+    },
+    "dp": {
+      "percent": 5,
+      "flat": 0
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 0,
+    "blockChance": 0,
+    "coverage": 0,
+    "defenses": {
+      "beam": {
+        "percent": 1,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 1,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 1,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 1,
+        "flat": 0
+      }
+    }
+  },
+  "sourceStats": {
+    "enBeforeReduction": 300,
+    "enCapacityMultiplier": 1,
+    "hp": 3750,
+    "walkSpeed": 1,
+    "boostSpeed": 1.75,
+    "turnSpeed": 1.65,
+    "reaction": 110,
+    "shooting": 110,
+    "melee": 100,
+    "nativeTags": [
+      "EF_Heli",
+      "Unit",
+      "Aircraft",
+      "EFSF",
+      "0079",
+      "UC"
+    ],
+    "nativeSkills": [],
+    "balanceStatus": "native-level",
+    "accuracy": 100,
+    "unitLevel": 250,
+    "tacticalMoveBeforeBonus": 6,
+    "adaptability": {
+      "ground": 10,
+      "space": 10,
+      "water": 10,
+      "air": 100,
+      "mountain": 10,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 20,
+      "radar": 450,
+      "antiDetection": 0
+    },
+    "v17BaseHp": 3750,
+    "technologyEra": "0079T1",
+    "actionTurnSpeed": 1.65,
+    "mobilityMoveTarget": 7
+  },
+  "presentation": {
+    "shield": false,
+    "mapScale": 1,
+    "battleScale": 1,
+    "idle": "Common_Idle",
+    "move": "ImportedIdle",
+    "stagger": "ImportedIdle",
+    "dodge": "ImportedIdle",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "ImportedIdle",
+    "movement": "walk",
+    "thrusters": false,
+    "moveSoundKey": null
+  },
+  "name": "战斗直升机[EFSF][0079]",
+  "faction": "EFSF",
+  "tags": [
+    "EFSF",
+    "0079T1"
+  ],
+  "localization": {
+    "zh": {
+      "name": "战斗直升机[EFSF][0079]",
+      "description": "联邦军对地直升机"
+    },
+    "en": {
+      "name": "Battle Helicopter[EFSF][0079]",
+      "description": "Federation ground-attack helicopter"
+    },
+    "ja": {}
+  },
+  "weapons": {
+    "Common_DoubleMS_EF_Heli": {
+      "ref": "Common_DoubleMS_EF_Heli__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/Common_DoubleMS_EF_Heli.gw",
+          "barrels": [
+            {
+              "id": "Common_DoubleMS_EF_Heli",
+              "x": 4,
+              "y": -15
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 4,
+                "y": -15
+              },
+              "alternatingOffsetX": -8
+            }
+          ]
+        }
+      }
+    },
+    "Common_Vulcan_EF_Heli": {
+      "ref": "Common_Vulcan_EF_Heli__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/Common_Vulcan_EF_Heli.gw",
+          "barrels": [
+            {
+              "id": "Common_Vulcan_EF_Heli",
+              "x": 0,
+              "y": 10
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 0,
+                "y": 10
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "mechanics": [
+    {
+      "id": "movement",
+      "name": "空中移动：可跨越山岩与水域",
+      "status": "implemented"
+    }
+  ],
+  "weaponKits": [
+    {
+      "id": "standard",
+      "name": "标准套件",
+      "cost": 0,
+      "weapons": [
+        "Common_DoubleMS_EF_Heli",
+        "Common_Vulcan_EF_Heli"
+      ]
+    }
+  ],
+  "description": "联邦军对地直升机",
+  "costBalance": {
+    "nativeLevel": 250,
+    "levelMultiplier": 0.25,
+    "published": 75
+  },
+  "nativeLayoutRevision": 1,
+  "deferredWeapons": [],
+  "skills": [],
+  "nativeCombatRevision": 1,
+  "unitTags": [
+    "Helicopter",
+    "Aircraft"
+  ],
+  "transport": {
+    "slotCost": 1,
+    "loadTags": [
+      "CanLoadIntoAir"
+    ]
+  },
+  "hangars": [],
+  "refits": [],
+  "pilotForms": [],
+  "production": {
+    "enabled": true,
+    "refitFrom": []
+  }
+}

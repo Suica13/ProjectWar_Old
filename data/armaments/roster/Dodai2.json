@@ -1,0 +1,395 @@
+{
+  "unit": {
+    "schemaVersion": 2,
+    "id": "Dodai2",
+    "code": "Dodai2",
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/Dodai/Dodai2.ini",
+    "materials": {
+      "textures": {
+        "Dodai2_Body_1.png": "textures/Dodai2_Body_1.png",
+        "Dodai2.png": "textures/Dodai2.png",
+        "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+        "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
+      },
+      "icon": "Dodai2.png"
+    },
+    "skeleton": {
+      "Pelvis": {
+        "x": 0,
+        "y": 0
+      },
+      "Body": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftArm": {
+        "x": -9,
+        "y": 0
+      },
+      "RightArm": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftShoulder": {
+        "x": -9,
+        "y": 0
+      },
+      "RightShoulder": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "RightWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment12": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment13": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment15": {
+        "x": 0,
+        "y": 0
+      },
+      "Head": {
+        "x": 0,
+        "y": 0
+      },
+      "Eye": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftFoot": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "LeftLeg": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "RightFoot": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      },
+      "RightLeg": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      }
+    },
+    "layers": [
+      {
+        "name": "BoostReversing",
+        "texture": "BoostReversing_1.png",
+        "bone": "Body",
+        "order": 4,
+        "scale": 2,
+        "scaleX": 1,
+        "scaleY": 1.5,
+        "rotation": 0,
+        "alpha": 0.75,
+        "offset": {
+          "x": -2.5,
+          "y": -12
+        },
+        "frames": 3,
+        "frame": 0,
+        "frameFps": 12,
+        "visibleWhen": {
+          "sustainedThrust": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "Boost",
+        "texture": "Boost_1.png",
+        "bone": "Body",
+        "order": 4.1,
+        "scale": 2,
+        "offset": {
+          "x": -2.5,
+          "y": -7
+        },
+        "scaleY": 1.5,
+        "rotation": 0,
+        "alpha": 0.75,
+        "frames": 3,
+        "frameFps": 12,
+        "frame": 0,
+        "visibleWhen": {
+          "thrustActive": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "Body",
+        "texture": "Dodai2_Body_1.png",
+        "bone": "Body",
+        "order": 5,
+        "scale": 0.85,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {}
+      }
+    ],
+    "animations": {
+      "OnMoving": "../../animations/OnMoving.json",
+      "OnMovingReversing": "../../animations/OnMovingReversing.json",
+      "Common_Dead": "../../animations/Common_Dead__AMX_002.json",
+      "Common_Stun": "../../animations/Common_Stun__AMX_002.json",
+      "Common_Idle": "../../animations/Common_Idle__AntiZakuTank.json",
+      "ImportedIdle": "../../animations/ImportedIdle.json"
+    },
+    "stats": {
+      "hp": 6000,
+      "en": 600,
+      "cost": 100,
+      "adaptability": {
+        "ground": 10,
+        "space": 10,
+        "water": 10,
+        "air": 100,
+        "mountain": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "melee": 0,
+      "shooting": 0,
+      "beam": 0,
+      "shell": 0
+    },
+    "defenses": {
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 10,
+        "flat": 25
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 5,
+        "flat": 0
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 0
+    },
+    "sourceStats": {
+      "hp": 6000,
+      "walkSpeed": 1.75,
+      "boostSpeed": 2.5,
+      "turnSpeed": 2.25,
+      "reaction": 125,
+      "shooting": 100,
+      "melee": 100,
+      "nativeTags": [
+        "Dodai2",
+        "Unit",
+        "Aircraft",
+        "ZEON",
+        "0079",
+        "UC"
+      ],
+      "nativeSkills": [
+        "DogFight_A",
+        "SFS"
+      ],
+      "balanceStatus": "native-level",
+      "accuracy": 105,
+      "unitLevel": 400,
+      "enBeforeReduction": 600,
+      "enCapacityMultiplier": 1,
+      "tacticalMoveBeforeBonus": 9,
+      "adaptability": {
+        "ground": 10,
+        "space": 10,
+        "water": 10,
+        "air": 100,
+        "mountain": 10,
+        "atmosphere": 0
+      },
+      "sensors": {
+        "sight": 22,
+        "radar": 500,
+        "antiDetection": 0
+      },
+      "v17BaseHp": 6000,
+      "technologyEra": "0079T1",
+      "actionTurnSpeed": 2.25,
+      "mobilityMoveTarget": 10
+    },
+    "presentation": {
+      "shield": false,
+      "mapScale": 1,
+      "battleScale": 1,
+      "idle": "Common_Idle",
+      "move": "OnMoving",
+      "stagger": "ImportedIdle",
+      "dodge": "ImportedIdle",
+      "deathEffect": "Explosion_Ground_1",
+      "walk": "ImportedIdle",
+      "movement": "aircraft",
+      "moveSoundKey": "moveSound"
+    },
+    "name": "德戴 II",
+    "faction": "ZEON",
+    "tags": [
+      "ZEON",
+      "0079T1"
+    ],
+    "localization": {
+      "zh": {
+        "name": "德戴 II",
+        "description": "德戴的改进型,移除了轰炸机的机能"
+      },
+      "en": {
+        "name": "Dodai II",
+        "description": "Improved version of the Dodai, bomber functions removed"
+      },
+      "ja": {}
+    },
+    "weapons": {},
+    "mechanics": [
+      {
+        "id": "movement",
+        "name": "空中移动：可跨越山岩与水域",
+        "status": "implemented"
+      },
+      {
+        "id": "DogFight_A",
+        "source": "Template/Unit/Skill/DogFight_A.gw",
+        "status": "review",
+        "name": "空中缠斗"
+      },
+      {
+        "id": "SFS",
+        "source": "Template/Unit/Skill/SFS.gw",
+        "status": "adapted",
+        "name": "SFS：可见MS搭载槽，平台与乘员独立攻击和受击，移动离机"
+      }
+    ],
+    "weaponKits": [
+      {
+        "id": "standard",
+        "name": "标准装备",
+        "cost": 0
+      }
+    ],
+    "description": "德戴的改进型,移除了轰炸机的机能",
+    "nativeLayoutRevision": 1,
+    "deferredWeapons": [],
+    "costBalance": {
+      "nativeLevel": 400,
+      "levelMultiplier": 0.25,
+      "published": 100
+    },
+    "skills": [],
+    "nativeCombatRevision": 1,
+    "unitTags": [
+      "Aircraft",
+      "Transport"
+    ],
+    "transport": {
+      "slotCost": 2,
+      "loadTags": [
+        "CanLoadIntoAir"
+      ]
+    },
+    "hangars": [
+      {
+        "id": "SFS01",
+        "name": "SFS",
+        "kind": "sfs",
+        "capacity": 1,
+        "allowedTags": [
+          "CanUseSFS"
+        ],
+        "launchRange": 1,
+        "emergencyRange": 3,
+        "offset": {
+          "x": 0,
+          "y": -7.5,
+          "height": 1
+        },
+        "source": "Template/Unit/Transport_SFS.ini",
+        "sourceUnit": "SFS_X1"
+      }
+    ],
+    "refits": [],
+    "pilotForms": [],
+    "production": {
+      "enabled": true,
+      "refitFrom": []
+    },
+    "vehicleController": {
+      "type": "aircraft",
+      "turrets": [],
+      "flightHeight": 30,
+      "inertia": 0.25
+    },
+    "boostCapacity": 115,
+    "mobility": {
+      "moveSpeed": 1.75,
+      "boostSpeed": 2.5,
+      "moveRotateSpeed": 128.91550390443524,
+      "boostRotateSpeed": 128.91550390443524,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 1,
+      "moveBackSpeedModifier": 1,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 1,
+      "boostBackSpeedModifier": 1,
+      "boostStartForceSpeed": 1.8666666666666665,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "worldScale": 240,
+      "shield": {},
+      "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+    },
+    "combatRole": "general",
+    "balanceSource": "BattleUniverse",
+    "balanceStatus": "native",
+    "rig": {
+      "version": 1,
+      "space": "legacy-model",
+      "animationSpace": "legacy-model"
+    }
+  },
+  "animations": {},
+  "weapons": [],
+  "skills": [],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      1
+    ]
+  },
+  "kitMelee": {}
+}

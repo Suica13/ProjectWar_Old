@@ -837,7 +837,7 @@
       }
     },
     "textures": {
-      "ZN_MMP80MG.png": "weapons/ZN_MMP80MG/ZN_MMP80MG.png"
+      "ZN_MMP80MG.png": "shared/equipment/7fa48b792c7351324cd0c93a44c1a8ea36ba571477fb9bb23d1c7b2b5c5873dd.png"
     }
   },
   "mountType": "handheld",

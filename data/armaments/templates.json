@@ -262,7 +262,10 @@
         "hitEnd": 0.4,
         "playbackRate": 1.25,
         "animationDuration": 1.704,
-        "strikes": 2
+        "strikes": 2,
+        "spinDegrees": -360,
+        "spinStart": 0.25,
+        "spinDuration": 0.36
       },
       {
         "clip": "Common_Pose_A",
@@ -4515,6 +4518,2384 @@
         "spinDegrees": -360,
         "spinStart": 0.25,
         "spinDuration": 0.36
+      }
+    ]
+  },
+  "melee_native_OMNI_GAT_X207_RocketAnchor": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_B_L",
+        "sourceWindup": 0.5,
+        "hitStart": 0.5,
+        "hitEnd": 0.7,
+        "playbackRate": 1,
+        "animationDuration": 1.4,
+        "strikes": 1,
+        "displayIndex": 1
+      }
+    ]
+  },
+  "melee_native_Common_ArmBeamSaber_BF_B": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_B",
+        "sourceWindup": 0.4,
+        "hitStart": 0.4,
+        "hitEnd": 0.6000000000000001,
+        "playbackRate": 1,
+        "animationDuration": 1.4,
+        "strikes": 1,
+        "displayIndex": 2
+      },
+      {
+        "clip": "Common_Melee_F",
+        "sourceWindup": 0.30000000000000004,
+        "hitStart": 0.30000000000000004,
+        "hitEnd": 0.5,
+        "playbackRate": 1,
+        "animationDuration": 2,
+        "strikes": 1,
+        "displayIndex": 2
+      }
+    ]
+  },
+  "melee_native_OMNI_GAT_X105_Dagger_Double_DBDF": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_Double_B",
+        "sourceWindup": 0.6,
+        "hitStart": 0.6,
+        "hitEnd": 0.8,
+        "playbackRate": 1,
+        "animationDuration": 2,
+        "strikes": 2,
+        "displayIndex": 1
+      },
+      {
+        "clip": "Common_Melee_Double_F",
+        "sourceWindup": 0.30000000000000004,
+        "hitStart": 0.30000000000000004,
+        "hitEnd": 0.5,
+        "playbackRate": 1,
+        "animationDuration": 2,
+        "strikes": 2,
+        "displayIndex": 1
+      }
+    ]
+  },
+  "melee_native_OMNI_GAT_X105_S_ThrowBoomerang": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_F",
+        "sourceWindup": 0.35,
+        "hitStart": 0.35,
+        "hitEnd": 0.55,
+        "playbackRate": 1,
+        "animationDuration": 2,
+        "strikes": 1,
+        "displayIndex": 0
+      }
+    ]
+  },
+  "melee_native_OMNI_GAT_X105_S_RocketAnchor": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_B_L",
+        "sourceWindup": 0.5,
+        "hitStart": 0.5,
+        "hitEnd": 0.7,
+        "playbackRate": 1,
+        "animationDuration": 1.4,
+        "strikes": 1,
+        "displayIndex": 1
+      }
+    ]
+  },
+  "melee_native_OMNI_GAT_X105_AntiShipSword_BF_B": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_B",
+        "sourceWindup": 0.4,
+        "hitStart": 0.4,
+        "hitEnd": 0.6000000000000001,
+        "playbackRate": 1,
+        "animationDuration": 1.4,
+        "strikes": 1,
+        "displayIndex": 1
+      },
+      {
+        "clip": "Common_Melee_F",
+        "sourceWindup": 0.30000000000000004,
+        "hitStart": 0.30000000000000004,
+        "hitEnd": 0.5,
+        "playbackRate": 1,
+        "animationDuration": 2,
+        "strikes": 1,
+        "displayIndex": 1
+      }
+    ]
+  },
+  "melee_native_ZAFT_ZGMF_1017_SB_A": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.6,
+        "hitEnd": 0.8,
+        "playbackRate": 1,
+        "animationDuration": 2,
+        "strikes": 1,
+        "displayIndex": 1
+      }
+    ]
+  },
+  "melee_native_ZAFT_ZGMF_1017_SB_BF_B": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_B",
+        "sourceWindup": 0.4,
+        "hitStart": 0.4,
+        "hitEnd": 0.6000000000000001,
+        "playbackRate": 1,
+        "animationDuration": 1.4,
+        "strikes": 1,
+        "displayIndex": 1
+      },
+      {
+        "clip": "Common_Melee_F",
+        "sourceWindup": 0.30000000000000004,
+        "hitStart": 0.30000000000000004,
+        "hitEnd": 0.5,
+        "playbackRate": 1,
+        "animationDuration": 2,
+        "strikes": 1,
+        "displayIndex": 1
+      }
+    ]
+  },
+  "melee_native_EF_BeamSaber_BF_B": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_B",
+        "sourceWindup": 0.4,
+        "hitStart": 0.4,
+        "hitEnd": 0.6000000000000001,
+        "playbackRate": 1,
+        "animationDuration": 1.4,
+        "strikes": 1,
+        "displayIndex": 1
+      },
+      {
+        "clip": "Common_Melee_F",
+        "sourceWindup": 0.30000000000000004,
+        "hitStart": 0.30000000000000004,
+        "hitEnd": 0.5,
+        "playbackRate": 1,
+        "animationDuration": 2,
+        "strikes": 1,
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BBB_EMS_05M": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Melee_B",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 5000,
+        "dpDamage": 300,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@ACV": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@AgamemnonClass": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@Agile": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@ArchangelClass": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@Army_Squad_OMNI_CE71_N_G_A": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@Army_Squad_ZAFT_CE71_N_G_A": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@ConnectedArmoredVehicle": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@DrakeClass": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@F_7D": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@Guul": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@Infestus": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@LaurasiaClass": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@LinearArtillery": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@LinearGunTank": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@MarseilleIIIClass": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@MissileCar_CE": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@NazcaClass": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@NelsonClass": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@OMNI_MinigunAPC": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@PatrolAircraft": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@PowerCar": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@SupplyTruck": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@TFA_2": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@TS_MA2": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@TS_MA2_H": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@UMF_4A": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@VoLPHAU": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@VTOLFighter": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Cqb_BF_B@VTOLTransport": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Idle",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 6250,
+        "dpDamage": 750,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Push_A@EMS_05M": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Push_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 5000,
+        "dpDamage": 300,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Push_A@MS_05S": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Push_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 5000,
+        "dpDamage": 300,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Push_A@MS_06E3": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Push_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 5000,
+        "dpDamage": 300,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Push_A@MS_06F_EFSF": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Push_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 5000,
+        "dpDamage": 300,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Push_A@MS_06RD_4": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Push_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 5000,
+        "dpDamage": 300,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Push_A@MS_06R_3S": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Push_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 5000,
+        "dpDamage": 300,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Push_A@MS_06S_CharCustom": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Push_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 5000,
+        "dpDamage": 300,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Push_A@MS_06S_DozleCustom": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Push_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 5000,
+        "dpDamage": 300,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Push_A@MS_09R_CharCustom": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Push_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 5000,
+        "dpDamage": 300,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Push_A@RGM_79F": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Push_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 5000,
+        "dpDamage": 300,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Push_A@RGM_79U": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Push_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 5000,
+        "dpDamage": 300,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Push_A@RX_78_2_ACE": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Push_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 5000,
+        "dpDamage": 300,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Push_A@RX_78_4": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Push_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 5000,
+        "dpDamage": 300,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Push_A@RX_78_5": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Push_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 5000,
+        "dpDamage": 300,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Push_A@RX_79_BD_2_NMBS": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Push_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 5000,
+        "dpDamage": 300,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Push_A@RX_79_BD_3": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Push_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 5000,
+        "dpDamage": 300,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Push_A@RX_79_G_Ez8": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Push_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 5000,
+        "dpDamage": 300,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Push_A@RX_79_G_Ez8_WithBackpack": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Push_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 5000,
+        "dpDamage": 300,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_Common_Push_A@YMS_09": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Push_A",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 5000,
+        "dpDamage": 300,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_EF_BeamSaber_BF_B@RX_79_BD_3": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Melee_B",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 5000,
+        "dpDamage": 300,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
+      }
+    ]
+  },
+  "native_import_EF_HarpoonGun_Cqb_B": {
+    "type": "melee",
+    "stages": [
+      {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Melee_B",
+        "sourceWindup": 0.6,
+        "hitStart": 0.24,
+        "hitEnd": 0.44,
+        "playbackRate": 1.25,
+        "animationDuration": 1.3599999999999999,
+        "strikes": 1,
+        "beamDamage": 0,
+        "shellDamage": 0,
+        "cqbDamage": 5000,
+        "dpDamage": 300,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ],
+        "displayIndex": 1
       }
     ]
   }

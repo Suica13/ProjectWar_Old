@@ -15,7 +15,7 @@ test('slide entry starts at height 75 and finishes at the unchanged landing anch
 test('AI captures instead of tracking unseen enemies and loses targets behind buildings',()=>{
  const w=new World(data,false),a=w.add('a',true,1000,1000),b=w.add('b',false,5000,1000);a.team=0;b.team=1;w.aiSeed=123;w.points=[{id:'near',x:1300,y:1000,radius:200,owner:null}];let input=botInput(w,a,data);assert.equal(a.aiTarget,undefined);assert.equal(a.aiObjective,'near');assert.ok(input.x>0);assert.equal(input.fire,false);
  b.x=1700;w.time=4;a.aiStyle.personality='ranged';a.aiStyle.phase=-3.9;input=botInput(w,a,data);assert.equal(a.aiTarget,b.id);assert.equal(input.aimX,b.x);assert.equal(input.fire,true);a.x=1300;input=botInput(w,a,data);
- w.map={width:6000,height:6000,obstacles:[{id:'wall',x:1500,y:1000,width:100,height:800,angle:0,hp:20000}],points:[]};input=botInput(w,a,data);assert.equal(a.aiTarget,undefined);assert.equal(input.fire,false);assert.equal(input.x,0);assert.equal(input.y,0);
+ w.map={width:6000,height:6000,obstacles:[{id:'wall',x:1500,y:1000,width:100,height:800,angle:0,hp:20000}],points:[]};w.time+=.5;input=botInput(w,a,data);assert.equal(a.aiTarget,undefined);assert.equal(input.fire,false);assert.equal(input.x,0);assert.equal(input.y,0);
  const other=new World(data,false);other.aiSeed=124;const c=other.add('a',true);botInput(other,c,data);assert.notEqual(a.aiStyle.phase,c.aiStyle.phase);
 });
 

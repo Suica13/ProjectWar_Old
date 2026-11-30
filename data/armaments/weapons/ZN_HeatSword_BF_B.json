@@ -1,6 +1,6 @@
 {
   "id": "ZN_HeatSword_BF_B",
-  "name": "近身格斗_[B / F动画] Lv1",
+  "name": "近身格斗_[B / F动画]",
   "sourceUnit": "MS_07B",
   "mountType": "handheld",
   "weapon": {
@@ -251,7 +251,7 @@
       }
     ],
     "textures": {
-      "ZN_HeatSword.png": "weapons/ZN_HeatSword_BF_B/ZN_HeatSword.png"
+      "ZN_HeatSword.png": "shared/equipment/31f4d2292c5f7b6fa60ba8d8b3c2dd9ecc0398a6ac65dd9029d313b94b6f703e.png"
     },
     "animations": {
       "Common_Melee_B": {

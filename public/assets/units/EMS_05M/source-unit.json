@@ -1,0 +1,801 @@
+{
+  "schemaVersion": 2,
+  "id": "EMS_05M",
+  "code": "EMS-05M",
+  "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/EMS_05M/EMS_05M.ini",
+  "materials": {
+    "textures": {
+      "EMS_05M_Body_1.png": "textures/EMS_05M_Body_1.png",
+      "EMS_05M_ArmL_1.png": "textures/EMS_05M_ArmL_1.png",
+      "EMS_05M_ArmR_1.png": "textures/EMS_05M_ArmR_1.png",
+      "EMS_05M_LegL_1.png": "textures/EMS_05M_LegL_1.png",
+      "EMS_05M_LegR_1.png": "textures/EMS_05M_LegR_1.png",
+      "EMS_05M_TopMS_1.png": "textures/EMS_05M_TopMS_1.png",
+      "EMS_05M.png": "textures/EMS_05M.png",
+      "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+      "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png",
+      "HoverMove_1.png": "textures/HoverMove_1.png"
+    },
+    "icon": "EMS_05M.png"
+  },
+  "skeleton": {
+    "Pelvis": {
+      "x": 0,
+      "y": 0
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftArm": {
+      "x": -9,
+      "y": 0
+    },
+    "RightArm": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftShoulder": {
+      "x": -9,
+      "y": 0
+    },
+    "RightShoulder": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "RightWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment12": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment13": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment15": {
+      "x": 0,
+      "y": 0
+    },
+    "Head": {
+      "x": 0,
+      "y": 0
+    },
+    "Eye": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftFoot": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "LeftLeg": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "RightFoot": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    },
+    "RightLeg": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    }
+  },
+  "layers": [
+    {
+      "name": "Hover",
+      "texture": "HoverMove_1.png",
+      "bone": "Pelvis",
+      "order": 0,
+      "scale": 0.35,
+      "offset": {
+        "x": 0,
+        "y": -5
+      },
+      "alpha": 0.5,
+      "frames": 6,
+      "frameFps": 10,
+      "frame": 0,
+      "visibleWhen": {
+        "moving": true,
+        "onLand": true
+      }
+    },
+    {
+      "name": "LeftFoot",
+      "texture": "EMS_05M_LegL_1.png",
+      "bone": "LeftFoot",
+      "order": 1,
+      "scale": 0.6,
+      "offset": {
+        "x": -1.5,
+        "y": 3.5
+      },
+      "requiredParts": [
+        "leftLeg"
+      ],
+      "visibleWhen": {}
+    },
+    {
+      "name": "RightFoot",
+      "texture": "EMS_05M_LegR_1.png",
+      "bone": "RightFoot",
+      "order": 1,
+      "scale": 0.6,
+      "offset": {
+        "x": 1.5,
+        "y": 3.5
+      },
+      "requiredParts": [
+        "rightLeg"
+      ],
+      "visibleWhen": {}
+    },
+    {
+      "name": "ArmL",
+      "texture": "EMS_05M_ArmL_1.png",
+      "bone": "LeftArm",
+      "order": 4,
+      "scale": 0.6,
+      "offset": {
+        "x": -7,
+        "y": 2
+      },
+      "requiredParts": [
+        "leftArm"
+      ],
+      "visibleWhen": {}
+    },
+    {
+      "name": "ArmR",
+      "texture": "EMS_05M_ArmR_1.png",
+      "bone": "RightArm",
+      "order": 4,
+      "scale": 0.6,
+      "offset": {
+        "x": 7,
+        "y": 2
+      },
+      "requiredParts": [
+        "rightArm"
+      ],
+      "visibleWhen": {}
+    },
+    {
+      "name": "BoostReversing",
+      "texture": "BoostReversing_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "offset": {
+        "x": -2.5,
+        "y": -12
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "sustainedThrust": true
+      },
+      "scaleX": 1,
+      "independentClock": true
+    },
+    {
+      "name": "Boost",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 4.1,
+      "scale": 2,
+      "offset": {
+        "x": -2.5,
+        "y": -7
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Body",
+      "texture": "EMS_05M_Body_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 0.6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "Body_TopMS",
+      "texture": "EMS_05M_TopMS_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 0.6,
+      "offset": {
+        "x": 0,
+        "y": -8
+      },
+      "visibleWhen": {}
+    }
+  ],
+  "animations": {
+    "EnterPilot": "../../animations/EnterPilot__MAM_07.json",
+    "QuitPilot": "../../animations/QuitPilot.json",
+    "NoPilotIdle": "../../animations/NoPilotIdle.json",
+    "Common_Idle": "../../animations/Common_Idle__EMS_10.json",
+    "Common_Dodge_L": "../../animations/Common_Dodge_L.json",
+    "Common_Dodge_R": "../../animations/Common_Dodge_R.json",
+    "OnMoving": "../../animations/OnMoving.json",
+    "OnMovingReversing": "../../animations/OnMovingReversing.json",
+    "OnMovingWalk": "../../animations/OnMovingWalk.json",
+    "Guard": "../../animations/Guard__AMX_002.json",
+    "Common_Dead": "../../animations/Common_Dead__AMX_002.json",
+    "Common_Stun": "../../animations/Common_Stun__AMX_002.json",
+    "Common_Daze": "../../animations/Common_Daze__AMX_002.json",
+    "Common_Stagger": "../../animations/Common_Stagger__AMX_002.json",
+    "Common_Push_A": "../../animations/Common_Push_A__ApsarasII.json",
+    "Common_Cannon_Shoot_A": "../../animations/Common_Cannon_Shoot_A__AMX_002.json",
+    "Common_Shoot_A_L": "../../animations/Common_Shoot_A_L.json",
+    "Common_Melee_B": "../../animations/Common_Melee_B__MSM_04.json",
+    "ImportedIdle": "../../animations/ImportedIdle.json"
+  },
+  "stats": {
+    "hp": 19000,
+    "en": 500,
+    "move": 6,
+    "mobility": 105,
+    "cost": 225,
+    "counterLimit": 1,
+    "accuracy": 115,
+    "partStructuralStrength": 120,
+    "partsBreakable": true,
+    "movementType": "amphibious",
+    "adaptability": {
+      "ground": 100,
+      "space": 50,
+      "water": 100,
+      "air": 10,
+      "atmosphere": 0,
+      "mountain": 100,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "ship": false,
+    "sensors": {
+      "sight": 8,
+      "radar": 10,
+      "antiDetection": 3.4722222222222223,
+      "revealOnDetection": false,
+      "antiDetect": false,
+      "stealth": false,
+      "stealthAqua": true,
+      "antiDetectAqua": true
+    },
+    "stealth": {
+      "waterOnly": true
+    },
+    "actionPoints": 10,
+    "speed": 105
+  },
+  "attackBonuses": {
+    "melee": 15,
+    "shooting": 15,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 5,
+      "flat": 0
+    },
+    "shell": {
+      "percent": 10,
+      "flat": 100
+    },
+    "melee": {
+      "percent": 5,
+      "flat": 100
+    },
+    "dp": {
+      "percent": 5,
+      "flat": 5
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 0,
+    "blockChance": 0,
+    "coverage": 0,
+    "defenses": {
+      "beam": {
+        "percent": 1,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 1,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 1,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 1,
+        "flat": 0
+      }
+    },
+    "requiredParts": []
+  },
+  "sourceStats": {
+    "hp": 15000,
+    "walkSpeed": 0.65,
+    "boostSpeed": 1.5,
+    "turnSpeed": 1.5,
+    "reaction": 105,
+    "shooting": 115,
+    "melee": 115,
+    "nativeTags": [
+      "EMS_05M",
+      "Unit",
+      "MS",
+      "ZEON",
+      "0079",
+      "UC"
+    ],
+    "nativeSkills": [
+      "AntiDetect_Aqua",
+      "Stealth_Aqua",
+      "Sonar",
+      "Hover"
+    ],
+    "accuracy": 115,
+    "partStructuralStrength": 120,
+    "enBeforeReduction": 500,
+    "enCapacityMultiplier": 1,
+    "adaptability": {
+      "ground": 100,
+      "space": 25,
+      "water": 100,
+      "air": 10,
+      "mountain": 100,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 20,
+      "radar": 360,
+      "antiDetection": 100
+    },
+    "balanceStatus": "native-level",
+    "unitLevel": 900,
+    "tacticalMoveBeforeBonus": 5,
+    "v17BaseHp": 15000,
+    "technologyEra": "0079T1",
+    "actionTurnSpeed": 1.5,
+    "mobilityMoveTarget": 6
+  },
+  "presentation": {
+    "shield": false,
+    "mapScale": 1,
+    "battleScale": 1,
+    "idle": "Common_Idle",
+    "move": "OnMoving",
+    "stagger": "Common_Stagger",
+    "dodge": "Common_Dodge_L",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "OnMovingWalk",
+    "movement": "boost",
+    "moveSoundKey": "moveSound"
+  },
+  "name": "阿格武装型",
+  "faction": "ZEON",
+  "tags": [
+    "ZEON",
+    "0079T1"
+  ],
+  "localization": {
+    "zh": {
+      "name": "阿格武装型",
+      "description": "吉翁为了进行加布罗攻略战而开发出一款特殊工作用的试作型机体"
+    },
+    "en": {
+      "name": "Agg[MS]",
+      "description": "A prototype unit specially developed by Zeon for the assault on Jaburo"
+    },
+    "ja": {}
+  },
+  "weapons": {
+    "Common_Push_A": {
+      "ref": "Common_Push_A__lv1",
+      "overrides": {
+        "attack": {
+          "steps": [
+            {
+              "animation": "Common_Push_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 0.75,
+              "requiredParts": [],
+              "swingEffects": [
+                "Cqb_Fire_2_Kick_White_R"
+              ],
+              "delay": 0.45
+            },
+            {
+              "delay": 1.0
+            }
+          ],
+          "startAnimation": "Common_Push_A"
+        },
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Cqb/Common_Push_A.gw",
+          "barrelX": 0,
+          "barrelY": 0,
+          "cooldownSeconds": 3,
+          "barrels": [
+            {
+              "id": "Common_Push_A",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "muzzle": {
+          "bone": "Body",
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "remove": [
+        "swingEffects"
+      ]
+    },
+    "ZN_EMS_05M_TMS": {
+      "ref": "ZN_EMS_05M_TMS__lv1",
+      "overrides": {
+        "requiredParts": [
+          "backpack"
+        ],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/ZN_EMS_05M_TMS.gw",
+          "barrels": [
+            {
+              "id": "ZN_EMS_05M_TMS",
+              "x": 3,
+              "y": -5
+            },
+            {
+              "id": "ZN_EMS_05M_TMS_L",
+              "x": -3,
+              "y": -5
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 3,
+                "y": -5
+              }
+            },
+            {
+              "bone": "Body",
+              "offset": {
+                "x": -3,
+                "y": -5
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ZN_EMS_05M_TMS_L": {
+      "ref": "ZN_EMS_05M_TMS_L__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/ZN_EMS_05M_TMS.gw",
+          "barrels": [
+            {
+              "id": "ZN_EMS_05M_TMS",
+              "x": 3,
+              "y": -5
+            },
+            {
+              "id": "ZN_EMS_05M_TMS_L",
+              "x": -3,
+              "y": -5
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 3,
+                "y": -5
+              }
+            },
+            {
+              "bone": "Body",
+              "offset": {
+                "x": -3,
+                "y": -5
+              }
+            }
+          ]
+        },
+        "availability": {
+          "hidden": true,
+          "reasons": [
+            "paired_weapon"
+          ],
+          "mergedInto": "ZN_EMS_05M_TMS"
+        },
+        "anyParts": [
+          "leftArm",
+          "rightArm"
+        ]
+      }
+    },
+    "ZN_EMS_05M_MS": {
+      "ref": "ZN_EMS_05M_MS__lv1",
+      "overrides": {
+        "requiredParts": [
+          "rightArm"
+        ],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/ZN_EMS_05M_MS.gw",
+          "barrels": [
+            {
+              "id": "ZN_EMS_05M_MS",
+              "x": -14,
+              "y": 7
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": -14,
+                "y": 7
+              }
+            }
+          ]
+        }
+      }
+    },
+    "Common_Cqb_BBB_EMS_05M": {
+      "ref": "Common_Cqb_BBB_EMS_05M__lv1",
+      "overrides": {
+        "attack": {
+          "steps": [
+            {
+              "animation": "Common_Melee_B",
+              "delay": 0
+            },
+            {
+              "weaponDisplayIndex": 1,
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 0.5,
+              "requiredParts": [],
+              "swingEffects": [
+                "Cqb_Fire_2_White_R_S"
+              ],
+              "delay": 0.4
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 0.5,
+              "requiredParts": [],
+              "swingEffects": [
+                "Cqb_Fire_2_White_R_S"
+              ],
+              "delay": 0.15
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 0.5,
+              "requiredParts": [],
+              "swingEffects": [
+                "Cqb_Fire_2_White_R_S"
+              ],
+              "delay": 0.15
+            },
+            {
+              "delay": 1.0
+            }
+          ],
+          "startAnimation": "Common_Melee_B"
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Cqb/Common_Cqb_BBB_EMS_05M.gw",
+          "barrels": [
+            {
+              "id": "Common_Cqb_BBB_EMS_05M",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "muzzle": {
+          "bone": "Body",
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "remove": [
+        "swingEffects"
+      ]
+    }
+  },
+  "mechanics": [
+    {
+      "id": "movement",
+      "name": "气垫移动：可横越水域；仅在地面移动时循环气垫特效",
+      "status": "implemented"
+    },
+    {
+      "id": "AntiDetect_Aqua",
+      "source": "Template/Unit/Skill/AntiDetect_Aqua.gw",
+      "status": "adapted",
+      "name": "水下反侦测：位于水中时雷达与主动索敌距离减半"
+    },
+    {
+      "id": "Stealth_Aqua",
+      "source": "Template/Unit/Skill/Stealth_Aqua.gw",
+      "status": "adapted",
+      "name": "水下隐蔽：位于水中时降低敌方雷达有效距离"
+    },
+    {
+      "id": "Sonar",
+      "source": "Template/Unit/Skill/Sonar.gw",
+      "status": "adapted",
+      "name": "声呐"
+    },
+    {
+      "id": "SonarScan",
+      "name": "SonarScan",
+      "status": "adapted"
+    }
+  ],
+  "weaponKits": [
+    {
+      "id": "standard",
+      "name": "标准套件",
+      "cost": 0,
+      "weapons": [
+        "ZN_EMS_05M_TMS",
+        "ZN_EMS_05M_MS",
+        "Common_Cqb_BBB_EMS_05M",
+        "Common_Push_A"
+      ]
+    }
+  ],
+  "description": "吉翁为了进行加布罗攻略战而开发出一款特殊工作用的试作型机体",
+  "skills": [
+    {
+      "id": "SonarScan",
+      "type": "recon",
+      "name": "声呐搜索",
+      "range": 6,
+      "maxUses": 99,
+      "consumeAction": true,
+      "enCost": 15,
+      "waterOnly": true,
+      "effect": "Light_75_NotAttached",
+      "sound": {
+        "file": "../../sounds/Transform_4.ogg",
+        "volume": 0.3
+      }
+    }
+  ],
+  "kitAliases": {
+    "kit_0": "standard",
+    "kit_1": "standard",
+    "kit_2": "standard"
+  },
+  "nativeLayoutRevision": 1,
+  "deferredWeapons": [],
+  "costBalance": {
+    "nativeLevel": 900,
+    "levelMultiplier": 0.25,
+    "published": 225
+  },
+  "nativeCombatRevision": 1,
+  "unitTags": [
+    "MS",
+    "Amphibious",
+    "Recon"
+  ],
+  "transport": {
+    "slotCost": 2,
+    "loadTags": [
+      "CanLoadInto",
+      "CanUseSFS"
+    ]
+  },
+  "hangars": [],
+  "refits": [],
+  "pilotForms": [],
+  "production": {
+    "enabled": true,
+    "refitFrom": []
+  },
+  "pairedWeapons": [
+    {
+      "id": "ZN_EMS_05M_TMS",
+      "channels": [
+        {
+          "id": "ZN_EMS_05M_TMS",
+          "weaponId": "ZN_EMS_05M_TMS",
+          "muzzleIndex": 0,
+          "requiredParts": [
+            "backpack",
+            "rightArm"
+          ],
+          "limb": "rightArm"
+        },
+        {
+          "id": "ZN_EMS_05M_TMS_L",
+          "weaponId": "ZN_EMS_05M_TMS_L",
+          "muzzleIndex": 1,
+          "requiredParts": [
+            "backpack",
+            "leftArm"
+          ],
+          "limb": "leftArm"
+        }
+      ],
+      "fireMode": "simultaneous"
+    }
+  ]
+}

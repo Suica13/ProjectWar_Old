@@ -1,10 +1,10 @@
 {
   "id": "EF_BeamSaber_Double_B",
-  "name": "光束军刀_Double_B Lv1",
+  "name": "光束军刀_Double_B",
   "sourceUnit": "RX_78_1",
   "weapon": {
     "id": "EF_BeamSaber_Double_B",
-    "name": "光束军刀_Double_B Lv1",
+    "name": "光束军刀_Double_B",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -119,7 +119,7 @@
     "levelSource": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_Double_AALDF.gw",
     "localization": {
       "zh": {
-        "name": "光束军刀_Double_B Lv1"
+        "name": "光束军刀_Double_B"
       }
     },
     "requiredParts": [],
@@ -1207,7 +1207,7 @@
       }
     },
     "textures": {
-      "EF_BeamSaber.png": "weapons/shared-melee/EF_BeamSaber.png"
+      "EF_BeamSaber.png": "shared/equipment/0d860d2e854d968a73445abe34d99c8cb8747c71babfc47c86cfe4d279b02435.png"
     }
   },
   "mountType": "handheld",

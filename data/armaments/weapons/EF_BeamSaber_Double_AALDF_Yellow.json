@@ -1,10 +1,10 @@
 {
   "id": "EF_BeamSaber_Double_AALDF_Yellow",
-  "name": "光束军刀_双持_AALDoubleF_Yellow Lv1",
+  "name": "光束军刀_双持_AALDoubleF_Yellow",
   "sourceUnit": "RX_78_1",
   "weapon": {
     "id": "EF_BeamSaber_Double_AALDF_Yellow",
-    "name": "光束军刀_双持_AALDoubleF_Yellow Lv1",
+    "name": "光束军刀_双持_AALDoubleF_Yellow",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -171,7 +171,7 @@
     "levelSource": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_Double_AALDF.gw",
     "localization": {
       "zh": {
-        "name": "光束军刀_双持_AALDoubleF_Yellow Lv1"
+        "name": "光束军刀_双持_AALDoubleF_Yellow"
       }
     },
     "requiredParts": [],
@@ -3090,7 +3090,7 @@
       }
     },
     "textures": {
-      "EF_BeamSaber_Yellow.png": "weapons/shared-melee/EF_BeamSaber_Yellow.png"
+      "EF_BeamSaber_Yellow.png": "shared/equipment/e26a9b7c4a3fd27da448de1be302f04b872d3c493b7108d63ed9fa7d02195d52.png"
     }
   },
   "mountType": "handheld",

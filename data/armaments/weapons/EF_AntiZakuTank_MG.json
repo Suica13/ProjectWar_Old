@@ -1,0 +1,303 @@
+{
+  "id": "EF_AntiZakuTank_MG",
+  "name": "机枪",
+  "sourceUnit": "AntiZakuTank",
+  "mountType": "handheld",
+  "compatibleUnits": [
+    "AntiZakuTank"
+  ],
+  "weapon": {
+    "name": "机枪",
+    "type": "shell",
+    "min": 2,
+    "max": 3,
+    "hit": 125,
+    "en": 6,
+    "sourceName": "EF_AntiZakuTank_MG",
+    "sourceHit": 125,
+    "hitMultiplier": 1,
+    "hitBonus": 0,
+    "slot": "primary",
+    "clip": null,
+    "damagePerShot": 100,
+    "damageComponents": {
+      "shell": 100
+    },
+    "hitsPerShot": 1,
+    "attack": {
+      "steps": [
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.1
+        }
+      ],
+      "startAnimation": null
+    },
+    "partBreakModifier": 1,
+    "changeHeldWeapon": false,
+    "projectile": {
+      "texture": "../../projectiles/MG_1.png",
+      "scale": 0.25,
+      "speed": 95,
+      "forwardOffset": -10,
+      "rotation": 0,
+      "spreadDegrees": 7,
+      "spreadAngle": 7
+    },
+    "hitEffect": "MG_Hit_1_S",
+    "sound": {
+      "file": "../../sounds/MachineGun_2.ogg",
+      "volume": 0.3
+    },
+    "targetModifiers": {
+      "air": 3,
+      "water": 0.75,
+      "ground": 1,
+      "space": 1
+    },
+    "muzzleEffects": [
+      "MG_Fire_1"
+    ],
+    "category": "machine_gun",
+    "nativePayload": {
+      "ShellDamage": 100,
+      "DpDamage": 10,
+      "WeaponAccuracy": 125,
+      "PartBreakModifier": 1,
+      "CockpitBreakModifier": 0.5,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiSizeLargeDamage": 1,
+      "AntiSizeSmallDamage": 1,
+      "AntiSizeLargeAccuracy": 1,
+      "AntiSizeSmallAccuracy": 1,
+      "AntiBuilding": 1,
+      "AntiAqua": 0.75,
+      "AntiAir": 3,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "HeightChangeSpeed": 2,
+      "HeightHitRange": 25,
+      "ProjectileSpeed": 95,
+      "ProjectileSpread": 7,
+      "ProjectileLife": 7
+    },
+    "antiSize": {
+      "small": {
+        "damage": 1,
+        "accuracy": 1
+      },
+      "large": {
+        "damage": 1,
+        "accuracy": 1
+      }
+    },
+    "nativeTiming": {
+      "source": "Units/BattleUnits/Weapon/Shell/EF_AntiZakuTank_MG.gw",
+      "barrel": "EF_AntiZakuTank_MG",
+      "entry": "automatic_turret",
+      "cooldown": 2,
+      "duration": 1.1,
+      "firstShot": 0,
+      "lastShot": 1.1,
+      "firingEvents": 12,
+      "projectiles": 12,
+      "declaredEnergy": 0.5,
+      "energyMode": "perShot",
+      "energyPerEmission": 0.5,
+      "energy": 6,
+      "actions": []
+    },
+    "actionCost": 3,
+    "level": 1,
+    "levelSource": "Units/BattleUnits/Weapon/Shell/EF_AntiZakuTank_MG.gw",
+    "requiredParts": [],
+    "source": {
+      "file": "Units/BattleUnits/Weapon/Shell/EF_AntiZakuTank_MG.gw",
+      "barrels": [
+        {
+          "id": "EF_AntiZakuTank_MG",
+          "x": 2,
+          "y": 5
+        }
+      ]
+    },
+    "muzzle": {
+      "mounts": [
+        {
+          "bone": "Turret_EF_AntiZakuTank_MG",
+          "offset": {
+            "x": 2,
+            "y": 2
+          },
+          "alternatingOffsetX": -4
+        }
+      ]
+    },
+    "id": "EF_AntiZakuTank_MG",
+    "balanceTemplate": "native_vehicle",
+    "balanceStatus": "native",
+    "switchAnimation": false,
+    "continuousFirePose": false,
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0.1,
+        "barrel": 1
+      },
+      {
+        "time": 0.2,
+        "barrel": 0
+      },
+      {
+        "time": 0.30000000000000004,
+        "barrel": 1
+      },
+      {
+        "time": 0.4,
+        "barrel": 0
+      },
+      {
+        "time": 0.5,
+        "barrel": 1
+      },
+      {
+        "time": 0.6,
+        "barrel": 0
+      },
+      {
+        "time": 0.7,
+        "barrel": 1
+      },
+      {
+        "time": 0.7999999999999999,
+        "barrel": 0
+      },
+      {
+        "time": 0.8999999999999999,
+        "barrel": 1
+      },
+      {
+        "time": 0.9999999999999999,
+        "barrel": 0
+      },
+      {
+        "time": 1.0999999999999999,
+        "barrel": 1
+      }
+    ],
+    "volley": {
+      "count": 12,
+      "interval": 0.1
+    },
+    "burst": {
+      "count": 12,
+      "interval": 0.1,
+      "cooldown": 2
+    },
+    "energyMode": "free",
+    "energyCost": 0.5,
+    "infiniteAmmo": true,
+    "explicitLifetime": true,
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "windup": 0,
+      "switchTime": 0.1,
+      "interval": 2,
+      "speed": 1900,
+      "range": 1330,
+      "lifetime": 0.7
+    },
+    "icon": "ui/weapon-icons/Grenade_2.png",
+    "accuracyDefaultsVersion": 1
+  },
+  "presentation": {
+    "layers": [],
+    "textures": {},
+    "animations": {}
+  }
+}

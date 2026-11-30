@@ -1,6 +1,6 @@
 {
   "id": "ZN_MS_06C_Bombing_Nuke",
-  "name": "核弹轰炸_[A_LongTime/A动画] Lv1",
+  "name": "核弹轰炸_[A_LongTime/A动画]",
   "sourceUnit": "MS_06C",
   "mountType": "handheld",
   "weapon": {
@@ -1220,7 +1220,7 @@
       }
     },
     "textures": {
-      "ZN_270mmBazookaEarly.png": "weapons/ZN_MS_06C_Bombing_Nuke/ZN_270mmBazookaEarly.png"
+      "ZN_270mmBazookaEarly.png": "shared/equipment/0b7e989bd08ad9e0858db095ba45cf7847e8ebee9316c128d9e112e3247778b0.png"
     }
   },
   "nativeBalanceSource": {

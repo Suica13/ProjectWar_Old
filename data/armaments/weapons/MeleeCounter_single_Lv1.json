@@ -1,10 +1,10 @@
 {
   "id": "MeleeCounter_single_Lv1",
-  "name": "格斗反击 · 单手 Lv1",
+  "name": "格斗反击 · 单手",
   "sourceUnit": "RGM_79",
   "weapon": {
     "id": "MeleeCounter_single_Lv1",
-    "name": "格斗反击 · 单手 Lv1",
+    "name": "格斗反击 · 单手",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -124,7 +124,7 @@
     },
     "localization": {
       "zh": {
-        "name": "格斗反击 · 单手 Lv1"
+        "name": "格斗反击 · 单手"
       }
     },
     "requiredParts": [
@@ -1181,7 +1181,7 @@
       }
     },
     "textures": {
-      "EF_BeamSaber.png": "weapons/shared-melee/EF_BeamSaber.png"
+      "EF_BeamSaber.png": "shared/equipment/0d860d2e854d968a73445abe34d99c8cb8747c71babfc47c86cfe4d279b02435.png"
     }
   },
   "mountType": "handheld",

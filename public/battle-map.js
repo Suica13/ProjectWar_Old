@@ -5,9 +5,9 @@ import {mapBases} from './deployment-points.js';
 import {createChunkedMap,drawChunkedMap} from './map-chunks.js';
 import {mapCandidates} from './spatial-grid.js';
 ﻿import { assetUrl } from "./assets.js";
-export function circleHitsMap(map, x, y, radius = 32) {
+export function circleHitsMap(map, x, y, radius = 32, accepts = null) {
   return !!mapCandidates(map,x-radius,y-radius,x+radius,y+radius).some((o) => {
-    if (o.hp === 0 || o.nonBlocking) return false;
+    if (o.hp === 0 || o.nonBlocking || (accepts && !accepts(o))) return false;
     const c = Math.cos(o.angle),
       s = Math.sin(o.angle),
       dx = x - o.x,

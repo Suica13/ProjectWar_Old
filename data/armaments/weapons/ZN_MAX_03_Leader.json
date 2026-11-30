@@ -1,0 +1,203 @@
+{
+  "id": "ZN_MAX_03_Leader",
+  "name": "ZN MAX 03 Leader",
+  "sourceUnit": "MAX_03",
+  "mountType": "handheld",
+  "compatibleUnits": [
+    "MAX_03"
+  ],
+  "weapon": {
+    "name": "ZN MAX 03 Leader",
+    "type": "shell",
+    "min": 1,
+    "max": 3,
+    "hit": 75,
+    "en": 150,
+    "sourceName": "ZN_MAX_03_Leader",
+    "sourceHit": 75,
+    "hitMultiplier": 1,
+    "hitBonus": 0,
+    "slot": "primary",
+    "clip": null,
+    "damagePerShot": 1500,
+    "damageComponents": {
+      "shell": 1500
+    },
+    "hitsPerShot": 1,
+    "attack": {
+      "steps": [
+        {
+          "animation": "Common_Cannon_Shoot_A",
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 0.5,
+          "requiredParts": [],
+          "delay": 1.25
+        },
+        {
+          "delay": 2
+        }
+      ],
+      "startAnimation": null
+    },
+    "partBreakModifier": 0.5,
+    "changeHeldWeapon": false,
+    "projectile": {
+      "texture": "../../projectiles/ZN_MAX_03_Leader_A.png",
+      "scale": 1.5,
+      "speed": 20,
+      "forwardOffset": 0,
+      "rotation": 0,
+      "spreadDegrees": 0,
+      "spreadAngle": 0
+    },
+    "hitEffect": "Flash_1_N",
+    "sound": {
+      "file": "../../sounds/Bomb_1.ogg",
+      "volume": 0.2
+    },
+    "targetModifiers": {
+      "air": 0.5,
+      "water": 0.75,
+      "ground": 1,
+      "space": 1
+    },
+    "category": "other",
+    "nativePayload": {
+      "ShellDamage": 1500,
+      "DpDamage": 250,
+      "WeaponAccuracy": 75,
+      "PartBreakModifier": 0.5,
+      "CockpitBreakModifier": 0.5,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiSizeLargeDamage": 0.75,
+      "AntiSizeSmallDamage": 1,
+      "AntiSizeLargeAccuracy": 0.75,
+      "AntiSizeSmallAccuracy": 1,
+      "AntiBuilding": 1.5,
+      "AntiAqua": 0.75,
+      "AntiAir": 0.5,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "HeightChangeSpeed": 0.5,
+      "HeightHitRange": 10,
+      "ProjectileSpeed": 20,
+      "ProjectileSpread": 0,
+      "ProjectileExplosionRange": 55,
+      "ProjectileLife": 50
+    },
+    "antiSize": {
+      "small": {
+        "damage": 1,
+        "accuracy": 1
+      },
+      "large": {
+        "damage": 0.75,
+        "accuracy": 0.75
+      }
+    },
+    "nativeTiming": {
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_MAX_03_Leader.gw",
+      "barrel": "ZN_MAX_03_Leader",
+      "entry": "action_ZN_MAX_03_Leader_Trigger",
+      "cooldown": 90,
+      "duration": 3.25,
+      "firstShot": 1.25,
+      "lastShot": 1.25,
+      "firingEvents": 1,
+      "projectiles": 1,
+      "declaredEnergy": 150,
+      "energyMode": "perVolley",
+      "energyPerEmission": 0,
+      "energy": 150,
+      "actions": [
+        "action_ZN_MAX_03_Leader_Trigger",
+        "hiddenAction_SetAttackingCantAimOn",
+        "hiddenAction_SetAttackingCantTurnOn",
+        "hiddenAction_SetAttackingOn",
+        "hiddenAction_SetOnSkillOn",
+        "hiddenAction_ZN_MAX_03_Leader_SetWeaponIndex",
+        "hiddenAction_ZN_MAX_03_Leader_B1_Step_1",
+        "hiddenAction_ZN_MAX_03_Leader_Fire_Step_1",
+        "hiddenAction_ZN_MAX_03_Leader_Fire_Step_2",
+        "hiddenAction_ZN_MAX_03_Leader_Fire_Step_3",
+        "hiddenAction_ZN_MAX_03_Leader_Fire_Step_Final",
+        "hiddenAction_SetAttackingOff",
+        "hiddenAction_SetOnSkillOff",
+        "hiddenAction_SetAttackingCantAimOff",
+        "hiddenAction_SetAttackingCantTurnOff"
+      ]
+    },
+    "actionCost": 2,
+    "level": 1,
+    "levelSource": "Units/BattleUnits/Weapon/Shell/ZN_MAX_03_Leader.gw",
+    "requiredParts": [],
+    "source": {
+      "file": "Units/BattleUnits/Weapon/Shell/ZN_MAX_03_Leader.gw",
+      "barrels": [
+        {
+          "id": "ZN_MAX_03_Leader",
+          "x": 7,
+          "y": 0
+        }
+      ],
+      "muzzleNote": "Native weapon has no standalone muzzle flash"
+    },
+    "muzzle": {
+      "mounts": [
+        {
+          "bone": "Body",
+          "offset": {
+            "x": 7,
+            "y": 0
+          }
+        }
+      ]
+    },
+    "id": "ZN_MAX_03_Leader",
+    "balanceTemplate": "native_vehicle",
+    "balanceStatus": "native",
+    "switchAnimation": false,
+    "continuousFirePose": false,
+    "fireCycle": [
+      {
+        "time": 1.25,
+        "barrel": 0
+      }
+    ],
+    "volley": {
+      "count": 1,
+      "interval": 0.1
+    },
+    "burst": {
+      "count": 1,
+      "interval": 0.1,
+      "cooldown": 90
+    },
+    "energyMode": "free",
+    "energyCost": 0,
+    "infiniteAmmo": true,
+    "explicitLifetime": true,
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "windup": 0,
+      "switchTime": 0.1,
+      "interval": 90,
+      "speed": 400,
+      "range": 2000,
+      "lifetime": 5
+    },
+    "icon": "ui/weapon-icons/Bazooka_1.png",
+    "accuracyDefaultsVersion": 1
+  },
+  "presentation": {
+    "layers": [],
+    "textures": {},
+    "animations": {}
+  }
+}

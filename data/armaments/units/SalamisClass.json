@@ -49,7 +49,7 @@
       "adaptability": {
         "ground": 10,
         "space": 100,
-        "water": 50,
+        "water": 75,
         "air": 10,
         "atmosphere": 0
       }

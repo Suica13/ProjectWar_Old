@@ -1,10 +1,10 @@
 {
   "id": "ZN_HeatHawk_AFB",
-  "name": "热能斧_AFB Lv1",
+  "name": "热能斧_AFB",
   "sourceUnit": "MS_06F",
   "weapon": {
     "id": "ZN_HeatHawk_AFB",
-    "name": "热能斧_AFB Lv1",
+    "name": "热能斧_AFB",
     "type": "melee",
     "min": 1,
     "max": 1,
@@ -143,7 +143,7 @@
     "levelSource": "Units/BattleUnits/Weapon/Cqb/ZN_HeatHawk_A.gw",
     "localization": {
       "zh": {
-        "name": "热能斧_AFB Lv1"
+        "name": "热能斧_AFB"
       }
     },
     "source": {
@@ -3077,7 +3077,7 @@
       }
     },
     "textures": {
-      "ZN_HeatHawk.png": "weapons/ZN_HeatHawk_A/ZN_HeatHawk.png"
+      "ZN_HeatHawk.png": "shared/equipment/3115c3555cdd4421d13c7a33d1c8eb619de7bd57a71c03d11f6a2ba75b77959a.png"
     }
   },
   "mountType": "handheld",

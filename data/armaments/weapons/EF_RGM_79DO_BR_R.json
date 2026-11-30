@@ -1,6 +1,6 @@
 {
   "id": "EF_RGM_79DO_BR_R",
-  "name": "光束步枪_[A动画] Lv1",
+  "name": "光束步枪_[A动画]",
   "sourceUnit": "RGM_79DO",
   "mountType": "handheld",
   "weapon": {
@@ -721,7 +721,7 @@
       }
     },
     "textures": {
-      "EF_RGM_79DO_BR.png": "weapons/EF_RGM_79DO_BR_R/EF_RGM_79DO_BR.png"
+      "EF_RGM_79DO_BR.png": "shared/equipment/667194a4d8c4b50dbadd18e0e45b6836140b94235074fbe9b6ec89ff27698100.png"
     }
   },
   "nativeBalanceSource": {

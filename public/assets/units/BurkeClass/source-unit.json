@@ -1,0 +1,606 @@
+{
+  "schemaVersion": 2,
+  "id": "BurkeClass",
+  "code": "BurkeClass",
+  "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/BurkeClass/BurkeClass.ini",
+  "materials": {
+    "textures": {
+      "BurkeClass.png": "textures/BurkeClass.png",
+      "BurkeClass_Body_1.png": "textures/BurkeClass_Body_1.png",
+      "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+      "BurkeClass_Turret_CN_1.png": "textures/BurkeClass_Turret_CN_1.png",
+      "BurkeClass_Turret_MG_1.png": "textures/BurkeClass_Turret_MG_1.png"
+    },
+    "icon": "BurkeClass.png"
+  },
+  "skeleton": {
+    "Turret_BurkeClass_Turret_AMS_M1": {
+      "x": 0.5,
+      "y": 75,
+      "endDirOffset": 0
+    },
+    "Turret_BurkeClass_Turret_MS_M1": {
+      "x": 0.5,
+      "y": 50,
+      "endDirOffset": 0
+    },
+    "Turret_BurkeClass_Turret_CN_M1": {
+      "x": 0.5,
+      "y": 73,
+      "endDirOffset": 0
+    },
+    "Turret_BurkeClass_Turret_MG_M1": {
+      "x": 0.5,
+      "y": 47.5,
+      "endDirOffset": 0
+    },
+    "Turret_BurkeClass_Turret_MG_M2": {
+      "x": 0.5,
+      "y": -47.5,
+      "endDirOffset": 180
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "layers": [
+    {
+      "name": "Body",
+      "texture": "BurkeClass_Body_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 1.25,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "BurkeClass_Turret_CN_M1",
+      "bone": "Turret_BurkeClass_Turret_CN_M1",
+      "moduleId": "BurkeClass_Turret_CN_M1",
+      "texture": "BurkeClass_Turret_CN_1.png",
+      "order": 5.005,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "BurkeClass_Turret_MG_M1",
+      "bone": "Turret_BurkeClass_Turret_MG_M1",
+      "moduleId": "BurkeClass_Turret_MG_M1",
+      "texture": "BurkeClass_Turret_MG_1.png",
+      "order": 5.005,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "BurkeClass_Turret_MG_M2",
+      "bone": "Turret_BurkeClass_Turret_MG_M2",
+      "moduleId": "BurkeClass_Turret_MG_M2",
+      "texture": "BurkeClass_Turret_MG_1.png",
+      "order": 5.005,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  ],
+  "animations": {
+    "ImportedIdle": "../../animations/ImportedIdle.json"
+  },
+  "stats": {
+    "hp": 23000,
+    "en": 2000,
+    "move": 7,
+    "mobility": 86.25,
+    "cost": 250,
+    "counterLimit": 1,
+    "accuracy": 78.65,
+    "partStructuralStrength": 100,
+    "partsBreakable": false,
+    "movementType": "naval",
+    "adaptability": {
+      "ground": 100,
+      "space": 0,
+      "water": 100,
+      "air": 10,
+      "atmosphere": 0,
+      "mountain": 10,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "ship": true,
+    "footprint": {
+      "width": 1,
+      "height": 2
+    },
+    "modules": [
+      {
+        "id": "BurkeClass_Turret_AMS_M1",
+        "name": "BurkeClass_Turret_AMS_M1",
+        "hp": 6000,
+        "bone": "Turret_BurkeClass_Turret_AMS_M1",
+        "x": 0.5,
+        "y": 75,
+        "idleDir": 0,
+        "arc": 180,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/BurkeClass/BurkeClass_Turret_AMS.ini",
+          "separateSprite": false,
+          "belowHull": false,
+          "decals": []
+        }
+      },
+      {
+        "id": "BurkeClass_Turret_MS_M1",
+        "name": "BurkeClass_Turret_MS_M1",
+        "hp": 5000,
+        "bone": "Turret_BurkeClass_Turret_MS_M1",
+        "x": 0.5,
+        "y": 50,
+        "idleDir": 0,
+        "arc": 180,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/BurkeClass/BurkeClass_Turret_MS.ini",
+          "separateSprite": false,
+          "belowHull": false,
+          "decals": []
+        }
+      },
+      {
+        "id": "BurkeClass_Turret_CN_M1",
+        "name": "BurkeClass_Turret_CN_M1",
+        "hp": 6000,
+        "bone": "Turret_BurkeClass_Turret_CN_M1",
+        "x": 0.5,
+        "y": 73,
+        "idleDir": 0,
+        "arc": 90,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/BurkeClass/BurkeClass_Turret_CN.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_BurkeClass_Turret_MG"
+          ]
+        }
+      },
+      {
+        "id": "BurkeClass_Turret_MG_M1",
+        "name": "BurkeClass_Turret_MG_M1",
+        "hp": 5000,
+        "bone": "Turret_BurkeClass_Turret_MG_M1",
+        "x": 0.5,
+        "y": 47.5,
+        "idleDir": 0,
+        "arc": 180,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/BurkeClass/BurkeClass_Turret_MG.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_BurkeClass_Turret_MG"
+          ]
+        }
+      },
+      {
+        "id": "BurkeClass_Turret_MG_M2",
+        "name": "BurkeClass_Turret_MG_M2",
+        "hp": 5000,
+        "bone": "Turret_BurkeClass_Turret_MG_M2",
+        "x": 0.5,
+        "y": -47.5,
+        "idleDir": 180,
+        "arc": 180,
+        "damageToHull": 1,
+        "visual": {
+          "source": "Units/BattleUnits/BurkeClass/BurkeClass_Turret_MG.ini",
+          "separateSprite": true,
+          "belowHull": false,
+          "decals": [
+            "decal_BurkeClass_Turret_MG"
+          ]
+        }
+      }
+    ],
+    "autoRepair": {
+      "hpPercent": 10,
+      "enCost": 10
+    },
+    "actionPoints": 10,
+    "sensors": {
+      "sight": 9,
+      "radar": 13.88888888888889,
+      "antiDetection": -6.944444444444445,
+      "revealOnDetection": true,
+      "antiDetect": false,
+      "stealth": false,
+      "stealthAqua": false,
+      "antiDetectAqua": false
+    },
+    "speed": 90,
+    "accuracyMultiplier": 0.65
+  },
+  "attackBonuses": {
+    "melee": 0,
+    "shooting": 15,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 30,
+      "flat": 0
+    },
+    "shell": {
+      "percent": 25,
+      "flat": 50
+    },
+    "melee": {
+      "percent": 20,
+      "flat": 0
+    },
+    "dp": {
+      "percent": 100,
+      "flat": 0
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 0,
+    "blockChance": 0,
+    "coverage": 0,
+    "defenses": {
+      "beam": {
+        "percent": 1,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 1,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 1,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 1,
+        "flat": 0
+      }
+    }
+  },
+  "sourceStats": {
+    "enBeforeReduction": 2000,
+    "enCapacityMultiplier": 1,
+    "hp": 30000,
+    "walkSpeed": 0.55,
+    "boostSpeed": 1.25,
+    "turnSpeed": 0.5,
+    "reaction": 75,
+    "shooting": 115,
+    "melee": 100,
+    "nativeTags": [
+      "BurkeClass",
+      "Unit",
+      "Ship",
+      "CmdUnit",
+      "EFSF",
+      "0079",
+      "UC",
+      "LargeUnit",
+      "NavyUnit"
+    ],
+    "nativeSkills": [
+      "AutoRepair",
+      "LaunchAllUnits",
+      "Sonar"
+    ],
+    "balanceStatus": "native-level",
+    "accuracy": 110,
+    "unitLevel": 1000,
+    "tacticalMoveBeforeBonus": 4,
+    "adaptability": {
+      "ground": 100,
+      "space": 10,
+      "water": 100,
+      "air": 10,
+      "mountain": 10,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 22,
+      "radar": 500,
+      "antiDetection": -200
+    },
+    "technologyEra": "0079T1",
+    "actionTurnSpeed": 0.5,
+    "mobilityMoveTarget": 7,
+    "shipHullBeforeReduction": 30000,
+    "shipBalanceMultiplier": 0.7,
+    "shipFactionHullMultiplier": 1.1,
+    "shipFactionAccuracyMultiplier": 1.1,
+    "shipFactionEvasionMultiplier": 1.15,
+    "shipFootprintBeforeCompaction": {
+      "width": 1,
+      "height": 3
+    }
+  },
+  "presentation": {
+    "shield": false,
+    "mapScale": 1,
+    "battleScale": 0.9,
+    "idle": "ImportedIdle",
+    "move": "ImportedIdle",
+    "stagger": "ImportedIdle",
+    "dodge": "ImportedIdle",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "ImportedIdle",
+    "movement": "walk",
+    "deathType": "large",
+    "moveSoundKey": null
+  },
+  "name": "伯克级驱逐舰",
+  "faction": "EFSF",
+  "tags": [
+    "EFSF",
+    "0079T1"
+  ],
+  "localization": {
+    "zh": {
+      "name": "伯克级驱逐舰",
+      "description": "联邦军主力驱逐舰"
+    },
+    "en": {
+      "name": "Burke Class",
+      "description": "Federation Navy Mainline Destroyer"
+    },
+    "ja": {}
+  },
+  "weapons": {
+    "BurkeClass_Turret_AMS": {
+      "ref": "BurkeClass_Turret_AMS__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/BurkeClass/BurkeClass_Turret_AMS.ini",
+          "barrels": [
+            {
+              "id": "BurkeClass_Turret_AMS",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_BurkeClass_Turret_AMS_M1",
+              "offset": {
+                "x": 0,
+                "y": 0
+              }
+            }
+          ]
+        }
+      }
+    },
+    "BurkeClass_Turret_MS": {
+      "ref": "BurkeClass_Turret_MS__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/BurkeClass/BurkeClass_Turret_MS.ini",
+          "barrels": [
+            {
+              "id": "BurkeClass_Turret_MS",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_BurkeClass_Turret_MS_M1",
+              "offset": {
+                "x": 0,
+                "y": 0
+              }
+            }
+          ]
+        }
+      }
+    },
+    "BurkeClass_Turret_CN": {
+      "ref": "BurkeClass_Turret_CN__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/BurkeClass/BurkeClass_Turret_CN.ini",
+          "barrels": [
+            {
+              "id": "BurkeClass_Turret_CN",
+              "x": 0,
+              "y": 8
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_BurkeClass_Turret_CN_M1",
+              "offset": {
+                "x": 0,
+                "y": 8
+              }
+            }
+          ]
+        }
+      }
+    },
+    "BurkeClass_Turret_MG": {
+      "ref": "BurkeClass_Turret_MG__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/BurkeClass/BurkeClass_Turret_MG.ini",
+          "barrels": [
+            {
+              "id": "BurkeClass_Turret_MG",
+              "x": 0,
+              "y": 2
+            },
+            {
+              "id": "BurkeClass_Turret_MG",
+              "x": 0,
+              "y": 2
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_BurkeClass_Turret_MG_M1",
+              "offset": {
+                "x": 0,
+                "y": 2
+              }
+            },
+            {
+              "bone": "Turret_BurkeClass_Turret_MG_M2",
+              "offset": {
+                "x": 0,
+                "y": 2
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "mechanics": [
+    {
+      "id": "movement",
+      "name": "海军：只能在水域移动和部署",
+      "status": "implemented"
+    },
+    {
+      "id": "AutoRepair",
+      "source": "Template/Unit/Skill/AutoRepair.gw",
+      "status": "adapted",
+      "name": "自动修复：己方行动开始时消耗10 EN恢复10%HP"
+    },
+    {
+      "id": "LaunchAllUnits",
+      "source": "Template/Unit/Skill/LaunchAllUnits.gw",
+      "status": "adapted",
+      "name": "格纳库：搭载、逐台出击、舰毁紧急退出；搭载中每回合恢复25%耐久、50% EN并修复两个随机受损部位"
+    },
+    {
+      "id": "Sonar",
+      "source": "Template/Unit/Skill/Sonar.gw",
+      "status": "adapted",
+      "name": "声呐"
+    },
+    {
+      "id": "SonarScan",
+      "name": "SonarScan",
+      "status": "adapted"
+    }
+  ],
+  "weaponKits": [
+    {
+      "id": "standard",
+      "name": "标准套件",
+      "cost": 0,
+      "weapons": [
+        "BurkeClass_Turret_AMS",
+        "BurkeClass_Turret_MS",
+        "BurkeClass_Turret_CN",
+        "BurkeClass_Turret_MG"
+      ]
+    }
+  ],
+  "description": "联邦军主力驱逐舰",
+  "skills": [
+    {
+      "id": "SonarScan",
+      "type": "recon",
+      "name": "声呐搜索",
+      "range": 6,
+      "maxUses": 99,
+      "consumeAction": true,
+      "enCost": 15,
+      "waterOnly": true,
+      "effect": "Light_75_NotAttached",
+      "sound": {
+        "file": "../../sounds/Transform_4.ogg",
+        "volume": 0.3
+      }
+    }
+  ],
+  "costBalance": {
+    "nativeLevel": 1000,
+    "levelMultiplier": 0.25,
+    "published": 250
+  },
+  "nativeLayoutRevision": 1,
+  "deferredWeapons": [],
+  "nativeCombatRevision": 1,
+  "unitTags": [
+    "Ship",
+    "Recon",
+    "Transport"
+  ],
+  "transport": {
+    "slotCost": 1,
+    "loadTags": []
+  },
+  "hangars": [
+    {
+      "id": "Hangar_1",
+      "name": "格纳库 1",
+      "capacity": 1,
+      "allowedTags": [
+        "CanLoadIntoAir"
+      ],
+      "launchRange": 1,
+      "emergencyRange": 3,
+      "source": "Units/CommonUnit/Hangar/Hangar_X1_Aircraft_UseEN_Show.ini",
+      "sourceUnit": "Hangar_X1_Aircraft_UseEN_Show"
+    }
+  ],
+  "refits": [],
+  "pilotForms": [],
+  "production": {
+    "enabled": true,
+    "refitFrom": []
+  }
+}

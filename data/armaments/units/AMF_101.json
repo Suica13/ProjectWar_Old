@@ -3,14 +3,15 @@
   "wip": true,
   "allowedWeapons": [
     "ZAFT_AMF_101_MG",
-    "ZAFT_AMF_101_SG"
+    "ZAFT_AMF_101_SG",
+    "CloseCombat_B"
   ],
   "handheldSlots": {
+    "0": "CloseCombat_B",
     "1": "ZAFT_AMF_101_MG",
     "3": "ZAFT_AMF_101_SG"
   },
   "fixedSlots": {
-    "0": "Common_Cqb_B@AMF_101",
     "2": "none@AMF_101"
   },
   "kitMelee": {},
@@ -32,7 +33,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@AMF_101"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "迪恩",
@@ -43,7 +44,7 @@
       "adaptability": {
         "ground": 100,
         "space": 100,
-        "water": 50,
+        "water": 75,
         "air": 75,
         "atmosphere": 0
       }
@@ -126,5 +127,11 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "Common_Push_A",
+      "CloseCombat_B"
+    ]
   }
 }

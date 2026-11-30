@@ -1,0 +1,416 @@
+{
+  "id": "ZanzibarClass_Turret_MegaBeamCannon",
+  "name": "舰载光束炮",
+  "sourceUnit": "ZanzibarClass",
+  "mountType": "handheld",
+  "compatibleUnits": [
+    "ZanzibarClass"
+  ],
+  "weapon": {
+    "name": "舰载光束炮",
+    "type": "beam",
+    "min": 3,
+    "max": 8,
+    "hit": 60,
+    "en": 720,
+    "sourceName": "ZanzibarClass_Turret_MegaBeamCannon",
+    "sourceHit": 75,
+    "hitMultiplier": 1,
+    "hitBonus": 0,
+    "slot": "primary",
+    "clip": null,
+    "damagePerShot": 8000,
+    "damageComponents": {
+      "beam": 8000
+    },
+    "hitsPerShot": 1,
+    "attack": {
+      "steps": [
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "ZanzibarClass_Turret_MegaBeamCannon_L1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "ZanzibarClass_Turret_MegaBeamCannon_L1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "ZanzibarClass_Turret_MegaBeamCannon_L1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "ZanzibarClass_Turret_MegaBeamCannon_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "ZanzibarClass_Turret_MegaBeamCannon_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "ZanzibarClass_Turret_MegaBeamCannon_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "ZanzibarClass_Turret_MegaBeamCannon_L1",
+          "delay": 2,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "ZanzibarClass_Turret_MegaBeamCannon_L1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "ZanzibarClass_Turret_MegaBeamCannon_L1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "ZanzibarClass_Turret_MegaBeamCannon_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "ZanzibarClass_Turret_MegaBeamCannon_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "ZanzibarClass_Turret_MegaBeamCannon_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        }
+      ],
+      "startAnimation": null
+    },
+    "partBreakModifier": 1,
+    "changeHeldWeapon": false,
+    "projectile": {
+      "texture": "../../projectiles/Beam_3_Yellow.png",
+      "scale": 1,
+      "speed": 35,
+      "forwardOffset": -15,
+      "rotation": 0,
+      "spreadDegrees": 4,
+      "spreadAngle": 4
+    },
+    "hitEffect": "Beam_Exp_1_Yellow",
+    "sound": {
+      "file": "../../sounds/BeamCannon_2.ogg",
+      "volume": 0.5
+    },
+    "targetModifiers": {
+      "air": 0.75,
+      "water": 0.5,
+      "ground": 1,
+      "space": 1
+    },
+    "moduleIds": [
+      "ZanzibarClass_Turret_MegaBeamCannon_L1",
+      "ZanzibarClass_Turret_MegaBeamCannon_R1"
+    ],
+    "muzzleEffects": [
+      "Beam_Charge_3_Yellow",
+      "Beam_Charge_3_Yellow",
+      "Beam_Charge_3_Yellow",
+      "Beam_Charge_3_Yellow",
+      "Beam_Charge_3_Yellow",
+      "Beam_Charge_3_Yellow"
+    ],
+    "mergedPositions": [
+      "ZanzibarClass_Turret_MegaBeamCannon",
+      "ZanzibarClass_Turret_MegaBeamCannon_L",
+      "ZanzibarClass_Turret_MegaBeamCannon_R"
+    ],
+    "category": "cannon",
+    "nativePayload": {
+      "BeamDamage": 8000,
+      "DpDamage": 450,
+      "WeaponAccuracy": 75,
+      "PartBreakModifier": 1,
+      "CockpitBreakModifier": 1,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiSizeLargeDamage": 1.25,
+      "AntiSizeSmallDamage": 0.5,
+      "AntiSizeLargeAccuracy": 1.25,
+      "AntiSizeSmallAccuracy": 0.5,
+      "AntiBuilding": 1,
+      "AntiAqua": 0.5,
+      "AntiAir": 0.75,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "HeightChangeSpeed": 2,
+      "HeightHitRange": 25,
+      "ProjectileSpeed": 35,
+      "ProjectileSpread": 4,
+      "ProjectileExplosionRange": 35,
+      "ProjectileLife": 55,
+      "ProjectileBlastRange": 75,
+      "ProjectileBlastDamageModifier": 0.2,
+      "ProjectileBlastDpModifier": 1
+    },
+    "antiSize": {
+      "small": {
+        "damage": 0.5,
+        "accuracy": 0.5
+      },
+      "large": {
+        "damage": 1.25,
+        "accuracy": 1.25
+      },
+      "medium": {
+        "damage": 1,
+        "accuracy": 0.75
+      }
+    },
+    "nativeTiming": {
+      "source": "Units/BattleUnits/ZanzibarClass/ZanzibarClass_Turret_MegaBeamCannon.ini",
+      "barrel": "ZanzibarClass_Turret_MegaBeamCannon",
+      "entry": "automatic_turret",
+      "cooldown": 8,
+      "duration": 2,
+      "firstShot": 0,
+      "lastShot": 2,
+      "firingEvents": 12,
+      "projectiles": 12,
+      "declaredEnergy": 60,
+      "energyMode": "perShot",
+      "energyPerEmission": 60,
+      "energy": 720,
+      "actions": []
+    },
+    "actionCost": 3,
+    "shipExplosiveAccuracyMultiplier": 0.8,
+    "shipDamageBeforeReduction": {
+      "damagePerShot": 8000,
+      "damageComponents": {
+        "beam": 8000
+      }
+    },
+    "shipDamageMultiplier": 0.75,
+    "level": 1,
+    "levelSource": "Units/BattleUnits/ZanzibarClass/ZanzibarClass_Turret_MegaBeamCannon.ini",
+    "requiredParts": [],
+    "source": {
+      "file": "Units/BattleUnits/ZanzibarClass/ZanzibarClass_Turret_MegaBeamCannon.ini",
+      "barrels": [
+        {
+          "id": "ZanzibarClass_Turret_MegaBeamCannon",
+          "x": 0,
+          "y": 25
+        },
+        {
+          "id": "ZanzibarClass_Turret_MegaBeamCannon_L",
+          "x": 0,
+          "y": 25
+        },
+        {
+          "id": "ZanzibarClass_Turret_MegaBeamCannon_R",
+          "x": 0,
+          "y": 25
+        },
+        {
+          "id": "ZanzibarClass_Turret_MegaBeamCannon",
+          "x": 0,
+          "y": 25
+        },
+        {
+          "id": "ZanzibarClass_Turret_MegaBeamCannon_L",
+          "x": 0,
+          "y": 25
+        },
+        {
+          "id": "ZanzibarClass_Turret_MegaBeamCannon_R",
+          "x": 0,
+          "y": 25
+        }
+      ]
+    },
+    "muzzle": {
+      "mounts": [
+        {
+          "bone": "Turret_ZanzibarClass_Turret_MegaBeamCannon_L1",
+          "offset": {
+            "x": 0,
+            "y": 25
+          }
+        },
+        {
+          "bone": "Turret_ZanzibarClass_Turret_MegaBeamCannon_L1",
+          "offset": {
+            "x": 0,
+            "y": 25
+          }
+        },
+        {
+          "bone": "Turret_ZanzibarClass_Turret_MegaBeamCannon_L1",
+          "offset": {
+            "x": 0,
+            "y": 25
+          }
+        },
+        {
+          "bone": "Turret_ZanzibarClass_Turret_MegaBeamCannon_R1",
+          "offset": {
+            "x": 0,
+            "y": 25
+          }
+        },
+        {
+          "bone": "Turret_ZanzibarClass_Turret_MegaBeamCannon_R1",
+          "offset": {
+            "x": 0,
+            "y": 25
+          }
+        },
+        {
+          "bone": "Turret_ZanzibarClass_Turret_MegaBeamCannon_R1",
+          "offset": {
+            "x": 0,
+            "y": 25
+          }
+        }
+      ]
+    },
+    "id": "ZanzibarClass_Turret_MegaBeamCannon",
+    "balanceTemplate": "native_vehicle",
+    "balanceStatus": "native",
+    "switchAnimation": false,
+    "continuousFirePose": false,
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0,
+        "barrel": 1
+      },
+      {
+        "time": 0,
+        "barrel": 1
+      },
+      {
+        "time": 0,
+        "barrel": 1
+      },
+      {
+        "time": 2,
+        "barrel": 0
+      },
+      {
+        "time": 2,
+        "barrel": 0
+      },
+      {
+        "time": 2,
+        "barrel": 0
+      },
+      {
+        "time": 2,
+        "barrel": 1
+      },
+      {
+        "time": 2,
+        "barrel": 1
+      },
+      {
+        "time": 2,
+        "barrel": 1
+      }
+    ],
+    "volley": {
+      "count": 12,
+      "interval": 0.1
+    },
+    "burst": {
+      "count": 12,
+      "interval": 0.1,
+      "cooldown": 8
+    },
+    "energyMode": "free",
+    "energyCost": 60,
+    "infiniteAmmo": true,
+    "explicitLifetime": true,
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "windup": 0,
+      "switchTime": 0.1,
+      "interval": 8,
+      "speed": 700,
+      "range": 3850,
+      "lifetime": 5.5
+    },
+    "icon": "ui/weapon-icons/Bazooka_1.png",
+    "accuracyDefaultsVersion": 1
+  },
+  "presentation": {
+    "layers": [],
+    "textures": {},
+    "animations": {}
+  }
+}

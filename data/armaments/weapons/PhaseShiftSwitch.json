@@ -1,0 +1,52 @@
+{
+  "id": "PhaseShiftSwitch",
+  "name": "PS装甲开关",
+  "mountType": "fixed",
+  "compatibleUnits": [
+    "GAT_X102",
+    "GAT_X102_AS",
+    "GAT_X103",
+    "GAT_X105",
+    "GAT_X105_A",
+    "GAT_X105_L",
+    "GAT_X105_S",
+    "GAT_X207",
+    "GAT_X303"
+  ],
+  "weapon": {
+    "id": "PhaseShiftSwitch",
+    "name": "PS装甲开关",
+    "disabled": false,
+    "en": 0,
+    "type": "system",
+    "damageComponents": {
+      "shell": 0
+    },
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "interval": 3,
+      "windup": 0,
+      "switchTime": 0,
+      "speed": 0,
+      "range": 0
+    },
+    "template": "disabled",
+    "costIncrement": 0,
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0,
+    "mobilityModifierVersion": 1,
+    "category": "system",
+    "slot": "secondary",
+    "utility": "phase_shift",
+    "energyMode": "none",
+    "infiniteAmmo": true,
+    "icon": "ui/skills/PhaseShiftArmor.png",
+    "description": "按副武器键开启或关闭PS装甲。隐身时防护暂停。"
+  },
+  "presentation": {
+    "layers": [],
+    "textures": {},
+    "animations": {}
+  }
+}

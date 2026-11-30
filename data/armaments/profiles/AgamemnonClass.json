@@ -112,7 +112,7 @@
   "materials": {
     "AgamemnonClass.png": "textures/AgamemnonClass.png",
     "AgamemnonClass_Body_1.png": "textures/AgamemnonClass_Body_1.png",
-    "Boost_1.png": "textures/Boost_1.png",
+    "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
     "RooketBoosterX3.png": "textures/RooketBoosterX3.png",
     "AgamemnonClass_Turret_BeamCannon_1.png": "textures/AgamemnonClass_Turret_BeamCannon_1.png"
   },

@@ -2,13 +2,14 @@
   "unit": "UWMF_S_1",
   "wip": true,
   "allowedWeapons": [
-    "ZAFT_UWMF_S_1_MSL"
+    "ZAFT_UWMF_S_1_MSL",
+    "CloseCombat_B"
   ],
   "handheldSlots": {
+    "0": "CloseCombat_B",
     "1": "ZAFT_UWMF_S_1_MSL"
   },
   "fixedSlots": {
-    "0": "Common_Cqb_B@UWMF_S_1",
     "2": "none@UWMF_S_1"
   },
   "kitMelee": {},
@@ -29,7 +30,7 @@
     ]
   },
   "actions": [
-    "Common_Push_A@UWMF_S_1"
+    "Common_Push_A"
   ],
   "attributes": {
     "name": "水中用型金恩",
@@ -123,5 +124,11 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "Common_Push_A",
+      "CloseCombat_B"
+    ]
   }
 }

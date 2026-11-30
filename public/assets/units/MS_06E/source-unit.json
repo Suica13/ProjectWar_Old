@@ -17,12 +17,12 @@
       "MS_06E_LegL_1.png": "textures/MS_06E_LegL_1.png",
       "MS_06E_FootR_1.png": "textures/MS_06E_FootR_1.png",
       "MS_06E_LegR_1.png": "textures/MS_06E_LegR_1.png",
-      "CameraGun.png": "textures/CameraGun.png",
+      "CameraGun.png": "../../shared/equipment/b528bae833de20972cda88dd0bff80ba78a41b40a7b815f00d1895c7da30761a.png",
       "ZN_105mmMG.png": "textures/ZN_105mmMG.png",
       "ZN_HeatHawk.png": "textures/ZN_HeatHawk.png",
       "MS_06E.png": "textures/MS_06E.png",
-      "Boost_1.png": "textures/Boost_1.png",
-      "BoostReversing_1.png": "textures/BoostReversing_1.png"
+      "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+      "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
     },
     "icon": "MS_06E.png"
   },

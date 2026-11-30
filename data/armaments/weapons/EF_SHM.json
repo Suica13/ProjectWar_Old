@@ -1213,7 +1213,7 @@
       }
     },
     "textures": {
-      "EF_SHM.png": "weapons/EF_SHM/EF_SHM.png"
+      "EF_SHM.png": "shared/equipment/c8eb1a5caffd1040e28728ff0bef2dafa149d0aa84520736b164f8d63885358f.png"
     }
   },
   "nativeBalanceSource": {

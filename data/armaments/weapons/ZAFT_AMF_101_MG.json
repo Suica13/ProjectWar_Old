@@ -196,7 +196,7 @@
       "en": 0
     },
     "icon": "ui/weapon-icons/Ciws_1.png",
-    "switchAnimation": false,
+    "switchAnimation": true,
     "template": "head_vulcan_burst",
     "balanceTemplate": "head_vulcan_burst",
     "balanceStatus": "placeholder",
@@ -283,7 +283,7 @@
       "windup": 0,
       "speed": 1200,
       "range": 1500,
-      "switchTime": 0.1,
+      "switchTime": 0.2,
       "projectileSpeedMultiplier": 8,
       "lifetime": 1
     },
@@ -317,7 +317,7 @@
       "spread": 5,
       "magazine": 0,
       "reload": 0,
-      "switchTime": 0.1,
+      "switchTime": 0.2,
       "reloadEN": 0,
       "shotEN": 0,
       "hold": 2,
@@ -989,7 +989,7 @@
       }
     },
     "textures": {
-      "ZAFT_AMF_101_MG.png": "weapons/ZAFT_AMF_101_MG/ZAFT_AMF_101_MG.png"
+      "ZAFT_AMF_101_MG.png": "shared/equipment/2f44052d45e6f7abd8b82a5a048012c6e1a70713f661d0aaa7367b74d90afdda.png"
     }
   }
 }

@@ -761,7 +761,7 @@
       }
     },
     "textures": {
-      "OMNI_GAT_X102_BR.png": "weapons/OMNI_GAT_X102_BR@GAT_X102/OMNI_GAT_X102_BR.png"
+      "OMNI_GAT_X102_BR.png": "shared/equipment/e7539e6ff6c1d3d1187924b2ae4731609a5e8bb60d9a4668a579e09639f68815.png"
     }
   }
 }

@@ -7,7 +7,7 @@ export const WEAPON_TEMPLATE_CATALOG = {
  cannon_handheld:'Handheld ground-target cannon',cannon_mounted:'Mounted ground-target cannon',
  mortar_barrage:'Tactical-map artillery barrage',shell_shotgun:'Shell shotgun',beam_shotgun:'Beam spread weapon',
  sniper_single:'Single-shot sniper',sniper_charge:'Charged sniper',grenade:'Grenade',flamethrower:'Flamethrower',nuke:'Nuclear projectile',
- tether_melee:'Heat rod / tether',intrinsic_melee:'Intrinsic melee',action_tackle:'Boost tackle',disabled:'Empty slot'
+ utility_toggle:'Equipment toggle',projectile_generic:'Native projectile',tether_melee:'Heat rod / tether',intrinsic_melee:'Intrinsic melee',action_tackle:'Boost tackle',disabled:'Empty slot'
 };
 export function weaponTemplateName(entry){
  const w=entry.weapon;if(w.disabled||entry.mountType==='empty')return 'disabled';
@@ -15,11 +15,16 @@ export function weaponTemplateName(entry){
  if(w.projectile?.tether)return 'tether_melee';
  if(w.type==='melee')return w.id.startsWith('Common_Push')?'action_tackle':w.template?.startsWith('melee_')?w.template:'intrinsic_melee';
  if(w.mortar||w.category==='mortar')return 'mortar_barrage';
- if(w.category==='bazooka')return w.type==='beam'?'beam_bazooka':w.volley?.count>1?'bazooka_volley':'bazooka_single';
+ if(w.category==='bazooka')return w.type==='beam'?'beam_bazooka':(w.volley?.count>1||w.fireCycle?.length>1||(w.attack?.steps||[]).reduce((n,s)=>n+(s.shots||0),0)>1)?'bazooka_volley':'bazooka_single';
  if(w.category==='beam_gun')return 'beam_gun_single';
  if(w.category==='sniper')return w.chargeSeconds?'sniper_charge':'sniper_single';
  if(w.category==='grenade')return 'grenade';
- if(w.category==='other')return /Flamethrower/.test(w.id)?'flamethrower':/Grenade/.test(w.id)?'grenade':w.template;
+ if(w.utility)return 'utility_toggle';
+ if(w.category==='machine_gun')return w.template||'machine_gun_auto';
+ if(w.category==='beam_rifle')return w.chargeSeconds?'beam_rifle_charge':'beam_rifle_single';
+ if(['cannon','missile'].includes(w.category))return w.category+'_'+(entry.mountType==='handheld'?'handheld':'mounted');
+ if(w.category==='shell_shotgun')return 'shell_shotgun';
+ if(w.category==='other')return /Flamethrower/.test(w.id)?'flamethrower':/Grenade/.test(w.id)?'grenade':w.template||'projectile_generic';
  if(['beam_shotgun','nuke'].includes(w.category))return w.category;
- return w.template;
+ return w.template||(w.projectile?'projectile_generic':undefined);
 }

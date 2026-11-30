@@ -1,0 +1,171 @@
+{
+  "unit": "MS_09R_CharCustom",
+  "wip": true,
+  "allowedWeapons": [
+    "ZN_HeatSaber_A",
+    "ZN_120mmMG",
+    "ZN_360mmBazooka_Common_Shoot_A",
+    "ZN_BeamBazooka"
+  ],
+  "handheldSlots": {
+    "0": "ZN_HeatSaber_A",
+    "1": "ZN_120mmMG",
+    "3": "ZN_360mmBazooka_Common_Shoot_A",
+    "4": "ZN_BeamBazooka"
+  },
+  "fixedSlots": {
+    "2": "Empty",
+    "5": "ZN_MS_09_ChestBeam"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_1",
+      "name": "360mm火箭筒套件",
+      "cost": 0
+    },
+    {
+      "id": "kit_0",
+      "name": "120mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "120mm机枪套件"
+        },
+        "en": {
+          "name": "120mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "120mmマシンガン装備"
+        }
+      }
+    },
+    {
+      "id": "kit_2",
+      "name": "火箭筒套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "kit_1": 3,
+    "kit_0": 1,
+    "kit_2": 4
+  },
+  "kitMainSlots": {
+    "kit_1": [
+      0,
+      3,
+      5
+    ],
+    "kit_0": [
+      0,
+      1,
+      5
+    ],
+    "kit_2": [
+      0,
+      4,
+      5
+    ]
+  },
+  "actions": [
+    "Common_Push_A@MS_09R_CharCustom"
+  ],
+  "attributes": {
+    "name": "力克大魔[夏亚专用机]",
+    "stats": {
+      "hp": 49000,
+      "en": 1425,
+      "cost": 450,
+      "adaptability": {
+        "ground": 25,
+        "space": 100,
+        "water": 25,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 40,
+      "melee": 25,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 7.5,
+        "flat": 62.5
+      },
+      "beam": {
+        "percent": 2.5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 25
+      },
+      "dp": {
+        "percent": 5,
+        "flat": 0
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 0.5,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1,
+    "duel": {
+      "boostRecoverSpeed": 25,
+      "boostOverHeatRecoverSpeed": 35
+    }
+  },
+  "mobility": {
+    "moveSpeed": 0.7541666666666667,
+    "boostSpeed": 1.7083333333333333,
+    "moveRotateSpeed": 102.34930234266115,
+    "boostRotateSpeed": 102.34930234266115,
+    "moveAccelerationTime": 0.1,
+    "moveFrontSpeedModifier": 1,
+    "moveSideSpeedModifier": 0.9,
+    "moveBackSpeedModifier": 0.8,
+    "boostFrontSpeedModifier": 1,
+    "boostSideSpeedModifier": 0.85,
+    "boostBackSpeedModifier": 0.7,
+    "boostStartForceSpeed": 1.8666666666666665,
+    "boostStartForceFromRest": 0,
+    "boostStartForceAccelerationTime": 0.1,
+    "boostStartForceHoldTime": 0.25,
+    "boostStartForceDecelerationTime": 0.1,
+    "worldScale": 240,
+    "shield": {
+      "shieldMoveSpeedPerBuff": 0.95,
+      "shieldBoostSpeedPerBuff": 0.95
+    },
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_09R_CharCustom/MS_09R_CharCustom.ini"
+  }
+}

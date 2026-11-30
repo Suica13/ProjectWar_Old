@@ -1,0 +1,515 @@
+{
+  "unit": {
+    "schemaVersion": 2,
+    "id": "RB_79N",
+    "code": "RB-79N",
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RB_79N/RB_79N.ini",
+    "materials": {
+      "textures": {
+        "RB_79N_Body_1.png": "textures/RB_79N_Body_1.png",
+        "RB_79N_ArmL_1.png": "textures/RB_79N_ArmL_1.png",
+        "RB_79N_ArmR_1.png": "textures/RB_79N_ArmR_1.png",
+        "RB_79N_Cannon.png": "textures/RB_79N_Cannon.png",
+        "RB_79N.png": "textures/RB_79N.png",
+        "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+        "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
+      },
+      "icon": "RB_79N.png"
+    },
+    "skeleton": {
+      "Pelvis": {
+        "x": 0,
+        "y": 0
+      },
+      "Body": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftArm": {
+        "x": -9,
+        "y": 0
+      },
+      "RightArm": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftShoulder": {
+        "x": -9,
+        "y": 0
+      },
+      "RightShoulder": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "RightWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment12": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment13": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment15": {
+        "x": 0,
+        "y": 0
+      },
+      "Head": {
+        "x": 0,
+        "y": 0
+      },
+      "Eye": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftFoot": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "LeftLeg": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "RightFoot": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      },
+      "RightLeg": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      }
+    },
+    "layers": [
+      {
+        "name": "ArmL",
+        "texture": "RB_79N_ArmL_1.png",
+        "bone": "LeftArm",
+        "order": 4,
+        "scale": 0.35,
+        "offset": {
+          "x": 7.5,
+          "y": 0
+        },
+        "visibleWhen": {}
+      },
+      {
+        "name": "ArmR",
+        "texture": "RB_79N_ArmR_1.png",
+        "bone": "RightArm",
+        "order": 4,
+        "scale": 0.35,
+        "offset": {
+          "x": -7.5,
+          "y": 0
+        },
+        "visibleWhen": {}
+      },
+      {
+        "name": "BoostReversing",
+        "texture": "BoostReversing_1.png",
+        "bone": "Body",
+        "order": 4,
+        "scale": 1,
+        "offset": {
+          "x": -1,
+          "y": -20
+        },
+        "scaleY": 1.5,
+        "rotation": 0,
+        "alpha": 0.75,
+        "frames": 3,
+        "frameFps": 12,
+        "frame": 0,
+        "visibleWhen": {
+          "sustainedThrust": true
+        },
+        "scaleX": 1,
+        "independentClock": true
+      },
+      {
+        "name": "Boost",
+        "texture": "Boost_1.png",
+        "bone": "Body",
+        "order": 4.1,
+        "scale": 1,
+        "offset": {
+          "x": -1,
+          "y": -15
+        },
+        "scaleY": 1.5,
+        "rotation": 0,
+        "alpha": 0.75,
+        "frames": 3,
+        "frameFps": 12,
+        "frame": 0,
+        "visibleWhen": {
+          "thrustActive": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "Body",
+        "texture": "RB_79N_Body_1.png",
+        "bone": "Body",
+        "order": 5,
+        "scale": 0.35,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {}
+      },
+      {
+        "name": "Body_Turret",
+        "texture": "RB_79N_Cannon.png",
+        "bone": "Body",
+        "order": 5,
+        "scale": 0.35,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {}
+      }
+    ],
+    "animations": {
+      "EnterPilot": "../../animations/EnterPilot__AMX_002.json",
+      "QuitPilot": "../../animations/QuitPilot.json",
+      "NoPilotIdle": "../../animations/NoPilotIdle.json",
+      "Common_Idle": "../../animations/Common_Idle__EMS_10.json",
+      "Common_Dodge_L": "../../animations/Common_Dodge_L.json",
+      "Common_Dodge_R": "../../animations/Common_Dodge_R.json",
+      "OnMoving": "../../animations/OnMoving.json",
+      "OnMovingReversing": "../../animations/OnMovingReversing.json",
+      "OnMovingWalk": "../../animations/OnMovingWalk.json",
+      "Guard": "../../animations/Guard__AMX_002.json",
+      "Common_Dead": "../../animations/Common_Dead__AMX_002.json",
+      "Common_Stun": "../../animations/Common_Stun__AMX_002.json",
+      "Common_Daze": "../../animations/Common_Daze__AMX_002.json",
+      "Common_Stagger": "../../animations/Common_Stagger__AMX_002.json",
+      "Common_Cannon_Shoot_A": "../../animations/Common_Cannon_Shoot_A__AMX_002.json",
+      "Common_Melee_B": "../../animations/Common_Melee_B__MSM_04.json",
+      "ImportedIdle": "../../animations/ImportedIdle.json"
+    },
+    "stats": {
+      "hp": 6000,
+      "en": 450,
+      "cost": 100,
+      "adaptability": {
+        "ground": 100,
+        "space": 10,
+        "water": 100,
+        "air": 10,
+        "mountain": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "melee": 25,
+      "shooting": 0,
+      "beam": 0,
+      "shell": 0
+    },
+    "defenses": {
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 10,
+        "flat": 50
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 7.5,
+        "flat": 0
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 0
+    },
+    "sourceStats": {
+      "enBeforeReduction": 450,
+      "enCapacityMultiplier": 1,
+      "hp": 6000,
+      "walkSpeed": 0.5,
+      "boostSpeed": 1,
+      "turnSpeed": 0.75,
+      "reaction": 90,
+      "shooting": 100,
+      "melee": 125,
+      "nativeTags": [
+        "RB_79N",
+        "Unit",
+        "MP",
+        "EFSF",
+        "0079",
+        "UC",
+        "NavyUnit"
+      ],
+      "nativeSkills": [
+        "Sonar"
+      ],
+      "balanceStatus": "native-level",
+      "accuracy": 110,
+      "unitLevel": 350,
+      "tacticalMoveBeforeBonus": 4,
+      "adaptability": {
+        "ground": 100,
+        "space": 10,
+        "water": 100,
+        "air": 10,
+        "mountain": 10,
+        "atmosphere": 0
+      },
+      "sensors": {
+        "sight": 18,
+        "radar": 324,
+        "antiDetection": 0
+      },
+      "v17BaseHp": 6000,
+      "technologyEra": "0079T1",
+      "actionTurnSpeed": 0.75,
+      "mobilityMoveTarget": 5
+    },
+    "presentation": {
+      "shield": false,
+      "mapScale": 1,
+      "battleScale": 1,
+      "idle": "Common_Idle",
+      "move": "OnMoving",
+      "stagger": "Common_Stagger",
+      "dodge": "Common_Dodge_L",
+      "deathEffect": "Explosion_Ground_1",
+      "walk": "OnMovingWalk",
+      "movement": null,
+      "moveSoundKey": "moveSound"
+    },
+    "name": "鱼眼",
+    "faction": "EFSF",
+    "tags": [
+      "EFSF",
+      "0079T1"
+    ],
+    "localization": {
+      "zh": {
+        "name": "鱼眼",
+        "description": "进行水中用改修的铁球,配备磁轨炮与巨型钳"
+      },
+      "en": {
+        "name": "Fisheye",
+        "description": "A Ball unit modified for underwater use, equipped with a railgun and giant pincers"
+      },
+      "ja": {}
+    },
+    "weapons": {
+      "EF_RB_79N_Cannon": {
+        "ref": "EF_RB_79N_Cannon__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Shell/EF_RB_79N_Cannon.gw",
+            "barrels": [
+              {
+                "id": "EF_RB_79N_Cannon",
+                "x": 0,
+                "y": 16
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Body",
+                "offset": {
+                  "x": 0,
+                  "y": 16
+                }
+              }
+            ]
+          }
+        }
+      },
+      "Common_Cqb_B": {
+        "ref": "Common_Cqb_B__lv1",
+        "overrides": {
+          "attack": {
+            "steps": [
+              {
+                "animation": "Common_Melee_B",
+                "delay": 0
+              },
+              {
+                "weaponDisplayIndex": 1,
+                "delay": 0
+              },
+              {
+                "shots": 1,
+                "muzzleIndex": 0,
+                "partBreakModifier": 0.5,
+                "requiredParts": [],
+                "swingEffects": [
+                  "Cqb_Fire_2_White_R_S"
+                ],
+                "delay": 0.4
+              },
+              {
+                "delay": 1
+              }
+            ],
+            "startAnimation": "Common_Melee_B"
+          },
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Cqb/Common_Cqb_B.gw",
+            "barrels": [
+              {
+                "id": "Common_Cqb_B",
+                "x": 0,
+                "y": 0
+              }
+            ]
+          },
+          "muzzle": {
+            "bone": "Body",
+            "offset": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        },
+        "remove": [
+          "swingEffects"
+        ]
+      }
+    },
+    "mechanics": [
+      {
+        "id": "movement",
+        "name": "海军：只能在水域移动和部署",
+        "status": "implemented"
+      },
+      {
+        "id": "Sonar",
+        "source": "Template/Unit/Skill/Sonar.gw",
+        "status": "adapted",
+        "name": "声呐"
+      },
+      {
+        "id": "SonarScan",
+        "name": "SonarScan",
+        "status": "adapted"
+      }
+    ],
+    "weaponKits": [
+      {
+        "id": "standard",
+        "name": "标准装备",
+        "cost": 0
+      }
+    ],
+    "description": "进行水中用改修的铁球,配备磁轨炮与巨型钳",
+    "skills": [
+      {
+        "id": "SonarScan",
+        "type": "recon",
+        "name": "声呐搜索",
+        "range": 6,
+        "maxUses": 99,
+        "consumeAction": true,
+        "enCost": 15,
+        "waterOnly": true,
+        "effect": "Light_75_NotAttached",
+        "sound": {
+          "file": "../../sounds/Transform_4.ogg",
+          "volume": 0.3
+        }
+      }
+    ],
+    "costBalance": {
+      "nativeLevel": 350,
+      "levelMultiplier": 0.25,
+      "published": 100
+    },
+    "nativeLayoutRevision": 1,
+    "deferredWeapons": [],
+    "nativeCombatRevision": 1,
+    "unitTags": [
+      "MobilePod",
+      "Recon"
+    ],
+    "transport": {
+      "slotCost": 1,
+      "loadTags": [
+        "CanLoadInto"
+      ]
+    },
+    "hangars": [],
+    "refits": [],
+    "pilotForms": [],
+    "production": {
+      "enabled": true,
+      "refitFrom": []
+    },
+    "boostCapacity": 115,
+    "mobility": {
+      "moveSpeed": 0.5,
+      "boostSpeed": 1,
+      "moveRotateSpeed": 42.97183463481174,
+      "boostRotateSpeed": 42.97183463481174,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 1,
+      "moveBackSpeedModifier": 1,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 1,
+      "boostBackSpeedModifier": 1,
+      "boostStartForceSpeed": 1.8666666666666665,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "worldScale": 240,
+      "shield": {},
+      "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+    },
+    "combatRole": "general",
+    "balanceSource": "BattleUniverse",
+    "balanceStatus": "native",
+    "rig": {
+      "version": 1,
+      "space": "legacy-model",
+      "animationSpace": "legacy-model"
+    }
+  },
+  "animations": {},
+  "weapons": [],
+  "skills": [],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      1
+    ]
+  },
+  "kitMelee": {}
+}

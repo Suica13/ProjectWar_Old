@@ -16,9 +16,9 @@
         "MS_06V_Eye_1.png": "textures/MS_06V_Eye_1.png",
         "ZN_105mmMG.png": "textures/ZN_105mmMG.png",
         "MS_06V.png": "textures/MS_06V.png",
-        "Boost_1.png": "textures/Boost_1.png",
-        "BoostReversing_1.png": "textures/BoostReversing_1.png",
-        "MS_06V_Cannon_1.png": "textures/MS_06V_Cannon_1.png"
+        "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+        "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png",
+        "MS_06V_Cannon_1.png": "../../shared/equipment/53b1a64159eefdc87dade3003fc9d29726d6bc5a33e99076c69e44c2036a4e20.png"
       },
       "icon": "MS_06V.png"
     },

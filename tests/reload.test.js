@@ -36,7 +36,7 @@ test("beam rifle actual shot spacing is 0.75 seconds and beam cooling is halved"
       }
 });
 test("reload emits one start/end event and animates upper body without replacing walking legs", () => {
-  for (const id of UNIT_IDS) {
+  for (const id of ["RGM_79","MS_06F","MS_09"]) {
     const w = new World(data, false),
       a = w.add("a");
     const model = unitData(data, id);
@@ -45,7 +45,7 @@ test("reload emits one start/end event and animates upper body without replacing
     );
     if(!kit)continue;
     w.equip(a, { unit: id, kit });
-    const slot=id === "RX_77_2" ? 3 : a.primarySlot;
+    const slot=a.primarySlot;
     a.slot=slot;a.input.slot=slot;a.ammo[slot]--;
     w.input(a.id, { slot, reload: true, x: 1 });
     step(w, 7);

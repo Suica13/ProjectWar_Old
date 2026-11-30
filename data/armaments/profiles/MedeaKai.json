@@ -1,0 +1,279 @@
+{
+  "layers": [
+    {
+      "name": "BoostReversing",
+      "texture": "BoostReversing_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "scaleX": 1,
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "offset": {
+        "x": -2.5,
+        "y": -12
+      },
+      "frames": 3,
+      "frame": 0,
+      "frameFps": 12,
+      "visibleWhen": {
+        "sustainedThrust": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Body",
+      "texture": "MedeaKai_Body_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 0.75,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "Boost_R1",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 1,
+      "offset": {
+        "x": 10,
+        "y": -2
+      },
+      "scaleX": 0.65,
+      "scaleY": 1,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Boost_R2",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 1,
+      "offset": {
+        "x": 20,
+        "y": -4
+      },
+      "scaleX": 0.65,
+      "scaleY": 1,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Boost_R3",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 1,
+      "offset": {
+        "x": 45,
+        "y": -8
+      },
+      "scaleX": 0.65,
+      "scaleY": 2,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Boost_R4",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 1,
+      "offset": {
+        "x": 54,
+        "y": -7
+      },
+      "scaleX": 0.65,
+      "scaleY": 2,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Boost_L1",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 1,
+      "offset": {
+        "x": -10,
+        "y": -2
+      },
+      "scaleX": -0.65,
+      "scaleY": 1,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Boost_L2",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 1,
+      "offset": {
+        "x": -20,
+        "y": -4
+      },
+      "scaleX": -0.65,
+      "scaleY": 1,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Boost_L3",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 1,
+      "offset": {
+        "x": -45,
+        "y": -8
+      },
+      "scaleX": -0.65,
+      "scaleY": 2,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Boost_L4",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 1,
+      "offset": {
+        "x": -56,
+        "y": -7
+      },
+      "scaleX": 0.65,
+      "scaleY": 2,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    }
+  ],
+  "materials": {
+    "MedeaKai_Body_1.png": "textures/MedeaKai_Body_1.png",
+    "MedeaKai.png": "textures/MedeaKai.png",
+    "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+    "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png"
+  },
+  "animations": {
+    "ImportedIdle": {
+      "duration": 1,
+      "curves": {}
+    },
+    "Common_Idle": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMoving": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMovingWalk": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMovingReversing": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Guard": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Dead": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Stun": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Daze": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Stagger": {
+      "duration": 1,
+      "bones": {}
+    }
+  },
+  "originalSlots": {},
+  "originalKitMelee": {},
+  "originalKitSlots": {
+    "standard": 1
+  },
+  "originalKitMainSlots": {
+    "standard": [
+      1
+    ]
+  },
+  "originalKits": [
+    {
+      "id": "standard",
+      "name": "标准装备",
+      "cost": 0
+    }
+  ]
+}

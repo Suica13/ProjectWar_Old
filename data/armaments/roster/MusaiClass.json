@@ -8,11 +8,11 @@
       "textures": {
         "MusaiClass.png": "textures/MusaiClass.png",
         "MusaiClass_Body_1.png": "textures/MusaiClass_Body_1.png",
-        "Boost_1.png": "textures/Boost_1.png",
-        "RooketBooster.png": "textures/RooketBooster.png",
-        "MusaiClass_Turret_BeamCannon_1.png": "textures/MusaiClass_Turret_BeamCannon_1.png",
-        "MusaiClass_Turret_BeamCannon_2.png": "textures/MusaiClass_Turret_BeamCannon_2.png",
-        "MusaiClass_Turret_BeamCannon_3.png": "textures/MusaiClass_Turret_BeamCannon_3.png"
+        "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+        "RooketBooster.png": "../../shared/equipment/dfc5c84a8a0893e680572dc04aa8e4a4ec7fd4129a8639a574ab3112e8919c68.png",
+        "MusaiClass_Turret_BeamCannon_1.png": "../../shared/equipment/f83423814156a89cc3b1dd9d7c2418784502b396c48ac3e3e18140750db6936c.png",
+        "MusaiClass_Turret_BeamCannon_2.png": "../../shared/equipment/ee3c5e376f0b04afe9e7fbd0fdb88cbf84be0983908ac6202820eab9c035bca4.png",
+        "MusaiClass_Turret_BeamCannon_3.png": "../../shared/equipment/44c804b61e0215d31bae3e0f3b3fa0cf618407d5625145d15fa31742cb379058.png"
       },
       "icon": "MusaiClass.png"
     },

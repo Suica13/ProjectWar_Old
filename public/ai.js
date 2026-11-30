@@ -74,15 +74,18 @@ function findRoute(world, a, goal) {
     rows = Math.ceil(map.height / size);
   let grid = grids.get(map);
   if (!grid || grid.version !== world.navigationVersion) {grid={version:world.navigationVersion,blocked:new Map(),edges:new Map()};grids.set(map,grid);}
-  const blocked=k=>{if(!grid.blocked.has(k))grid.blocked.set(k,circleHitsMap(map,(k%cols)*size+50,Math.floor(k/cols)*size+50,42));return grid.blocked.get(k);};
-  const blockedEdge=(a,b)=>{const key=Math.min(a,b)*cols*rows+Math.max(a,b);if(!grid.edges.has(key))grid.edges.set(key,mapMovementRayHit(map,(a%cols)*size+50,Math.floor(a/cols)*size+50,(b%cols)*size+50,Math.floor(b/cols)*size+50,36)!==Infinity);return grid.edges.get(key);};
+  // HQ occupancy is checked on directed edges: a deployment inside HQ may leave,
+  // while a route approaching from outside must not enter. Cache ordinary solids only.
+  const blocked=k=>{if(!grid.blocked.has(k))grid.blocked.set(k,circleHitsMap(map,(k%cols)*size+50,Math.floor(k/cols)*size+50,42,o=>!o.headquarters));return grid.blocked.get(k);};
+  const blockedEdge=(a,b)=>{const key=a*cols*rows+b;if(!grid.edges.has(key))grid.edges.set(key,mapMovementRayHit(map,(a%cols)*size+50,Math.floor(a/cols)*size+50,(b%cols)*size+50,Math.floor(b/cols)*size+50,36)!==Infinity);return grid.edges.get(key);};
   if(world.aiPathBudget!=null&&world.aiPathBudget--<=0)return null;
   const cell = (p) =>
     Math.max(0, Math.min(rows - 1, Math.floor(p.y / size))) * cols +
     Math.max(0, Math.min(cols - 1, Math.floor(p.x / size)));
   const start = cell(a);
   let end = cell(goal);
-  if(blocked(end)){const origin=end;let best=Infinity;for(let dy=-8;dy<=8;dy++)for(let dx=-8;dx<=8;dx++){const x=origin%cols+dx,y=Math.floor(origin/cols)+dy;if(x<0||y<0||x>=cols||y>=rows)continue;const k=y*cols+x,d=dx*dx+dy*dy;if(d<best&&!blocked(k)){best=d;end=k;}}}
+  const blockedGoal=k=>circleHitsMap(map,(k%cols)*size+50,Math.floor(k/cols)*size+50,42);
+  if(blockedGoal(end)){const origin=end;let best=Infinity;for(let dy=-8;dy<=8;dy++)for(let dx=-8;dx<=8;dx++){const x=origin%cols+dx,y=Math.floor(origin/cols)+dy;if(x<0||y<0||x>=cols||y>=rows)continue;const k=y*cols+x,d=dx*dx+dy*dy;if(d<best&&!blockedGoal(k)){best=d;end=k;}}}
   const h = (i) =>
     Math.abs((i % cols) - (end % cols)) +
     Math.abs(Math.floor(i / cols) - Math.floor(end / cols));
@@ -171,7 +174,7 @@ function decideBotInput(world, a, model) {
   const style = a.aiStyle,
     clock = world.time + style.phase;
   const distance = (b) => Math.hypot(b.x - a.x, b.y - a.y);
-  const aliveEnemy=b=>b&&b.hp>0&&!b.entryActive&&world.enemy(a,b)&&distance(b)<=(style.sight||1800);
+  const aliveEnemy=b=>b&&!b.opticalCloaked&&b.hp>0&&!b.entryActive&&world.enemy(a,b)&&distance(b)<=(style.sight||1800);
   const perceived=b=>aliveEnemy(b)&&mapRayHit(world.map,a.x,a.y,b.x,b.y)===Infinity;
   let target = world.actors.get(a.aiTarget);
   if(!aliveEnemy(target)){target=null;a.aiTarget=null;}

@@ -1,0 +1,519 @@
+{
+  "schemaVersion": 2,
+  "id": "AMS_Squad",
+  "code": "AMS-Squad",
+  "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/AMS_Squad/AMS_Squad.ini",
+  "materials": {
+    "textures": {
+      "AMS_Squad_Body_1.png": "textures/AMS_Squad_Body_1.png",
+      "EFSF_0079_GroundArmy_Standard_8.png": "textures/EFSF_0079_GroundArmy_Standard_8.png",
+      "EFSF_0079_GroundArmy_Standard_1.png": "textures/EFSF_0079_GroundArmy_Standard_1.png",
+      "AMS_Squad_AMS_1.png": "textures/AMS_Squad_AMS_1.png",
+      "AMS_Squad.png": "textures/AMS_Squad.png",
+      "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+      "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png",
+      "AMS_Squad_Turret_1.png": "textures/AMS_Squad_Turret_1.png"
+    },
+    "icon": "AMS_Squad.png"
+  },
+  "skeleton": {
+    "Pelvis": {
+      "x": 0,
+      "y": 0
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftArm": {
+      "x": -9,
+      "y": 0
+    },
+    "RightArm": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftShoulder": {
+      "x": -9,
+      "y": 0
+    },
+    "RightShoulder": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "RightWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment12": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment13": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment15": {
+      "x": 0,
+      "y": 0
+    },
+    "Head": {
+      "x": 0,
+      "y": 0
+    },
+    "Eye": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftFoot": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "LeftLeg": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "RightFoot": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    },
+    "RightLeg": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    },
+    "Turret_EF_AMS_Squad_MG": {
+      "x": 3.5,
+      "y": 7,
+      "endDirOffset": 0
+    }
+  },
+  "layers": [
+    {
+      "name": "BoostReversing",
+      "texture": "BoostReversing_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "scaleX": 1,
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "offset": {
+        "x": -2.5,
+        "y": -12
+      },
+      "frames": 3,
+      "frame": 0,
+      "frameFps": 12,
+      "visibleWhen": {
+        "sustainedThrust": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Body",
+      "texture": "AMS_Squad_Body_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 0.45,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "Pilot_0",
+      "texture": "EFSF_0079_GroundArmy_Standard_8.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 0.5,
+      "rotation": -90,
+      "offset": {
+        "x": 3,
+        "y": -1.5
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "Pilot_1",
+      "texture": "EFSF_0079_GroundArmy_Standard_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 0.5,
+      "rotation": -90,
+      "offset": {
+        "x": 3,
+        "y": -6.5
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "Pilot_2",
+      "texture": "EFSF_0079_GroundArmy_Standard_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 0.5,
+      "rotation": 90,
+      "offset": {
+        "x": -3,
+        "y": -1.5
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "Pilot_3",
+      "texture": "EFSF_0079_GroundArmy_Standard_8.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 0.5,
+      "rotation": 90,
+      "offset": {
+        "x": -3,
+        "y": -6.5
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "AMS",
+      "texture": "AMS_Squad_AMS_1.png",
+      "bone": "Body",
+      "order": 5,
+      "scale": 0.4,
+      "rotation": 180,
+      "offset": {
+        "x": 0,
+        "y": -15
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "Turret_1",
+      "bone": "Turret_EF_AMS_Squad_MG",
+      "texture": "AMS_Squad_Turret_1.png",
+      "order": 5,
+      "scale": 0.45,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "rotation": 0,
+      "visibleWhen": {}
+    }
+  ],
+  "animations": {
+    "OnMoving": "../../animations/OnMoving.json",
+    "OnMovingReversing": "../../animations/OnMovingReversing.json",
+    "Common_Dead": "../../animations/Common_Dead__AMX_002.json",
+    "Common_Stun": "../../animations/Common_Stun__AMX_002.json",
+    "Common_Idle": "../../animations/Common_Idle__AntiZakuTank.json",
+    "ImportedIdle": "../../animations/ImportedIdle.json"
+  },
+  "stats": {
+    "hp": 4000,
+    "en": 300,
+    "move": 6,
+    "mobility": 100,
+    "cost": 50,
+    "counterLimit": 1,
+    "accuracy": 100,
+    "partStructuralStrength": 100,
+    "partsBreakable": false,
+    "movementType": "ground",
+    "adaptability": {
+      "ground": 100,
+      "space": 50,
+      "water": 50,
+      "air": 10,
+      "atmosphere": 0,
+      "mountain": 100,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "ship": false,
+    "stealth": {
+      "waterOnly": false
+    },
+    "visualTurrets": [
+      {
+        "id": "EF_AMS_Squad_MG",
+        "bone": "Turret_EF_AMS_Squad_MG",
+        "idleDir": 0,
+        "arc": 180
+      }
+    ],
+    "sensors": {
+      "sight": 7,
+      "radar": 8.5,
+      "antiDetection": 0,
+      "revealOnDetection": false,
+      "antiDetect": false,
+      "stealth": true,
+      "stealthAqua": false,
+      "antiDetectAqua": false
+    },
+    "actionPoints": 10,
+    "deployed": false,
+    "speed": 105
+  },
+  "attackBonuses": {
+    "melee": 0,
+    "shooting": 0,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 5,
+      "flat": 0
+    },
+    "shell": {
+      "percent": 5,
+      "flat": 0
+    },
+    "melee": {
+      "percent": 5,
+      "flat": 0
+    },
+    "dp": {
+      "percent": 5,
+      "flat": 0
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 0,
+    "blockChance": 0,
+    "coverage": 0,
+    "defenses": {
+      "beam": {
+        "percent": 1,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 1,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 1,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 1,
+        "flat": 0
+      }
+    }
+  },
+  "sourceStats": {
+    "hp": 3000,
+    "walkSpeed": 0.65,
+    "boostSpeed": 1.5,
+    "turnSpeed": 2,
+    "reaction": 100,
+    "shooting": 100,
+    "melee": 100,
+    "nativeTags": [
+      "AMS_Squad",
+      "Unit",
+      "Tank",
+      "EFSF",
+      "0079",
+      "UC"
+    ],
+    "nativeSkills": [
+      "Deploy",
+      "Stealth"
+    ],
+    "balanceStatus": "native-level",
+    "accuracy": 100,
+    "unitLevel": 200,
+    "enBeforeReduction": 300,
+    "enCapacityMultiplier": 1,
+    "tacticalMoveBeforeBonus": 5,
+    "adaptability": {
+      "ground": 100,
+      "space": 10,
+      "water": 50,
+      "air": 10,
+      "mountain": 100,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 17,
+      "radar": 306,
+      "antiDetection": 0
+    },
+    "v17BaseHp": 3000,
+    "technologyEra": "0079T1",
+    "actionTurnSpeed": 2,
+    "mobilityMoveTarget": 6
+  },
+  "presentation": {
+    "shield": false,
+    "mapScale": 1,
+    "battleScale": 1,
+    "idle": "Common_Idle",
+    "move": "ImportedIdle",
+    "stagger": "ImportedIdle",
+    "dodge": "ImportedIdle",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "ImportedIdle",
+    "movement": "walk",
+    "moveSoundKey": "tankMoveSound"
+  },
+  "name": "对MS特技兵",
+  "faction": "EFSF",
+  "tags": [
+    "EFSF",
+    "0079T1"
+  ],
+  "localization": {
+    "zh": {
+      "name": "对MS特技兵",
+      "description": "联邦军对MS特技兵,携带AMS发射器"
+    },
+    "en": {
+      "name": "AMS Squad",
+      "description": "Federation special forces unit for anti-MS operations, equipped with AMS launcher"
+    },
+    "ja": {}
+  },
+  "weapons": {
+    "EF_AMS_Squad_MG": {
+      "ref": "EF_AMS_Squad_MG__lv1",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/EF_AMS_Squad_MG.gw",
+          "barrels": [
+            {
+              "id": "EF_AMS_Squad_MG",
+              "x": 0.5,
+              "y": 3
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_EF_AMS_Squad_MG",
+              "offset": {
+                "x": -3,
+                "y": -4
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "mechanics": [
+    {
+      "id": "movement",
+      "name": "地面移动",
+      "status": "implemented"
+    },
+    {
+      "id": "Deploy",
+      "source": "Template/Unit/Skill/Deploy.gw",
+      "status": "adapted",
+      "name": "部署：切换原生形态，部署期间禁止移动"
+    },
+    {
+      "id": "Stealth",
+      "source": "Template/Unit/Skill/Stealth.gw",
+      "status": "adapted",
+      "name": "隐蔽：降低敌方雷达的有效侦测距离"
+    }
+  ],
+  "weaponKits": [
+    {
+      "id": "standard",
+      "name": "标准套件",
+      "cost": 0,
+      "weapons": [
+        "EF_AMS_Squad_MG"
+      ]
+    }
+  ],
+  "description": "联邦军对MS特技兵,携带AMS发射器",
+  "nativeLayoutRevision": 1,
+  "deferredWeapons": [],
+  "costBalance": {
+    "nativeLevel": 200,
+    "levelMultiplier": 0.25,
+    "published": 50
+  },
+  "skills": [
+    {
+      "id": "EnterDeployMode",
+      "type": "transform",
+      "deploymentMode": true,
+      "name": "部署",
+      "range": 0,
+      "maxUses": 99,
+      "consumeAction": true,
+      "source": {
+        "mode": "transform",
+        "unitId": "AMS_Squad_Deploy",
+        "kitId": "standard",
+        "kitMap": {
+          "standard": "standard"
+        },
+        "inheritResources": true,
+        "hpRecoveryPercent": 0,
+        "enRecoveryPercent": 0,
+        "shieldRecoveryPercent": 0,
+        "repairAllParts": false
+      },
+      "effect": "Light_75_NotAttached",
+      "sound": {
+        "file": "../../sounds/Transform_4.ogg",
+        "volume": 0.6
+      },
+      "nativeAction": "action_EnterDeployMode",
+      "localization": {
+        "zh": {
+          "name": "部署"
+        },
+        "en": {
+          "name": "Deploy"
+        },
+        "ja": {
+          "name": "展開"
+        }
+      }
+    }
+  ],
+  "nativeCombatRevision": 1,
+  "unitTags": [
+    "Tank",
+    "Vehicle"
+  ],
+  "transport": {
+    "slotCost": 1,
+    "loadTags": [
+      "CanLoadInto"
+    ]
+  },
+  "hangars": [],
+  "refits": [],
+  "pilotForms": [],
+  "production": {
+    "enabled": true,
+    "refitFrom": []
+  }
+}

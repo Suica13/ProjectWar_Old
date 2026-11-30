@@ -1,6 +1,6 @@
 {
   "id": "EF_GroundTypeMissileLauncher",
-  "name": "陆战型导弹发射器_[A动画] Lv1",
+  "name": "陆战型导弹发射器_[A动画]",
   "sourceUnit": "RGM_79_G",
   "weapon": {
     "id": "EF_GroundTypeMissileLauncher",
@@ -806,7 +806,7 @@
       }
     },
     "textures": {
-      "EF_GroundTypeMissileLauncher.png": "weapons/EF_GroundTypeMissileLauncher/EF_GroundTypeMissileLauncher.png"
+      "EF_GroundTypeMissileLauncher.png": "shared/equipment/2e97ebd26193480534632e26f30f8d859354d9524a26a47d150826ee2dc5514c.png"
     }
   },
   "mountType": "handheld",

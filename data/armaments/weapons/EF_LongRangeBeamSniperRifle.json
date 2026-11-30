@@ -1,6 +1,6 @@
 {
   "id": "EF_LongRangeBeamSniperRifle",
-  "name": "光束狙击枪_[Two_Handed_A动画] Lv1",
+  "name": "光束狙击枪_[Two_Handed_A动画]",
   "sourceUnit": "RGM_79_G_SP",
   "mountType": "handheld",
   "weapon": {
@@ -693,7 +693,7 @@
       }
     },
     "textures": {
-      "EF_LongRangeBeamSniperRifle.png": "weapons/EF_LongRangeBeamSniperRifle/EF_LongRangeBeamSniperRifle.png"
+      "EF_LongRangeBeamSniperRifle.png": "shared/equipment/1845e44cfefb8c3b947be8dcd1c03ead20d7fe9354b675085d4d511a3bbf84fe.png"
     }
   },
   "nativeBalanceSource": {

@@ -704,7 +704,7 @@
       }
     },
     "textures": {
-      "ZN_270mmBazooka.png": "weapons/ZN_270mmBazooka/ZN_270mmBazooka.png"
+      "ZN_270mmBazooka.png": "shared/equipment/05b0e64f3bc0b8511dcfc42d261c789fd3df3e8ca46963fb03323a52d2814375.png"
     }
   },
   "mountType": "handheld",

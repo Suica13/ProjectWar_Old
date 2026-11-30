@@ -1,6 +1,6 @@
 {
   "id": "ZN_ACT_Zaku_MG",
-  "name": "机枪_[A动画] Lv1",
+  "name": "机枪_[A动画]",
   "sourceUnit": "MS_11",
   "mountType": "handheld",
   "weapon": {
@@ -807,7 +807,7 @@
       }
     },
     "textures": {
-      "ZN_ACT_Zaku_MG.png": "weapons/ZN_ACT_Zaku_MG/ZN_ACT_Zaku_MG.png"
+      "ZN_ACT_Zaku_MG.png": "shared/equipment/3811bec38dc4add56e5c777d6bc6eae042919dcbc14f8f77e0fc303bcd237afb.png"
     }
   },
   "nativeBalanceSource": {

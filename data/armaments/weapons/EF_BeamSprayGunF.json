@@ -1,0 +1,758 @@
+{
+  "id": "EF_BeamSprayGunF",
+  "name": "光束炮",
+  "sourceUnit": "RGM_79F",
+  "mountType": "handheld",
+  "weapon": {
+    "id": "EF_BeamSprayGunF",
+    "name": "光束炮",
+    "clip": "Common_Shoot_A",
+    "slot": "primary",
+    "sourceName": "EF_BeamSprayGunF",
+    "attack": {
+      "steps": [
+        {
+          "weaponDisplayIndex": 2,
+          "delay": 0
+        },
+        {
+          "animation": "Common_Shoot_A",
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.25
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.25
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "delay": 0.25
+        },
+        {
+          "delay": 0.25
+        }
+      ],
+      "startAnimation": null
+    },
+    "category": "beam_gun",
+    "nativeTiming": {
+      "source": "Units/BattleUnits/Weapon/Beam/EF_BeamSprayGunF.gw",
+      "barrel": "EF_BeamSprayGunF",
+      "entry": "hiddenAction_EF_BeamSprayGunF_Fire",
+      "cooldown": 5,
+      "duration": 1,
+      "firstShot": 0.25,
+      "lastShot": 0.75,
+      "firingEvents": 3,
+      "projectiles": 3,
+      "declaredEnergy": 45,
+      "energyMode": "perVolley",
+      "energyPerEmission": 0,
+      "energy": 45,
+      "actions": [
+        "hiddenAction_EF_BeamSprayGunF_Fire",
+        "hiddenAction_SetAttackingOn",
+        "hiddenAction_SendEnemyTryAttack_Shoot",
+        "hiddenAction_EF_BeamSprayGunF_SetWeaponIndex",
+        "hiddenAction_EF_BeamSprayGunF_B3_Step_1",
+        "hiddenAction_EF_BeamSprayGunF_Fire_Step_1",
+        "hiddenAction_EF_BeamSprayGunF_Fire_Step_2",
+        "hiddenAction_EF_BeamSprayGunF_Fire_Step_3",
+        "hiddenAction_EF_BeamSprayGunF_Fire_Step_Final",
+        "hiddenAction_SetAttackingOff"
+      ]
+    },
+    "changeHeldWeapon": true,
+    "displayIndex": 2,
+    "level": 1,
+    "levelSource": "Units/BattleUnits/Weapon/Beam/EF_BeamSprayGunF.gw",
+    "localization": {
+      "zh": {
+        "name": "光束喷枪"
+      },
+      "ja": {
+        "name": "ビーム・スプレーガン"
+      },
+      "en": {
+        "name": "Beam Spray Gun"
+      }
+    },
+    "source": {
+      "file": "Units/BattleUnits/Weapon/Beam/EF_BeamSprayGunF.gw",
+      "barrels": [
+        {
+          "id": "EF_BeamSprayGunF",
+          "x": 9,
+          "y": 8
+        }
+      ]
+    },
+    "muzzle": {
+      "mounts": [
+        {
+          "layer": "EF_BeamSprayGunF",
+          "point": {
+            "x": -1.0000000000000002,
+            "y": 4
+          }
+        }
+      ]
+    },
+    "requiredParts": [
+      "rightArm"
+    ],
+    "legacyBalance": {
+      "damageComponents": {
+        "beam": 5000
+      },
+      "damagePerShot": 5000,
+      "en": 25
+    },
+    "icon": "ui/weapon-icons/BeamGun_1.png",
+    "template": "beam_gun_single",
+    "type": "beam",
+    "min": 2,
+    "max": 3,
+    "en": 10,
+    "damagePerShot": 1500,
+    "damageComponents": {
+      "beam": 1500
+    },
+    "hitsPerShot": 1,
+    "partBreakModifier": 1,
+    "projectile": {
+      "texture": "../../projectiles/Beam_1.png",
+      "scale": 1,
+      "speed": 75,
+      "forwardOffset": -7.5,
+      "rotation": 0,
+      "trail": {
+        "kind": "beam",
+        "texture": "effects/trails/Beam_TrailLine_1_S_Pink.png",
+        "color": "#ff78c7",
+        "lifetime": 0.08333333333333333,
+        "alpha": 0.35,
+        "width": 7,
+        "glow": 10
+      }
+    },
+    "hitEffect": "Beam_Hit_1_S_Pink",
+    "sound": {
+      "file": "../../sounds/BeamSprayGun_1.ogg",
+      "volume": 0.6
+    },
+    "targetModifiers": {
+      "air": 0.75,
+      "water": 0.5,
+      "ground": 1,
+      "space": 1
+    },
+    "muzzleEffects": [
+      "Beam_Fire_1_Pink_S"
+    ],
+    "nativePayload": {
+      "BeamDamage": 2500,
+      "DpDamage": 300,
+      "WeaponAccuracy": 85,
+      "PartBreakModifier": 1,
+      "CockpitBreakModifier": 1,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiSizeLargeDamage": 1,
+      "AntiSizeSmallDamage": 0.75,
+      "AntiSizeLargeAccuracy": 1,
+      "AntiSizeSmallAccuracy": 0.75,
+      "AntiBuilding": 1,
+      "AntiAqua": 0.5,
+      "AntiAir": 0.75,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "HeightChangeSpeed": 2,
+      "HeightHitRange": 20,
+      "ProjectileSpeed": 75,
+      "ProjectileSpread": 1,
+      "ProjectileLife": 25
+    },
+    "antiSize": {
+      "small": {
+        "damage": 0.75,
+        "accuracy": 0.75
+      },
+      "large": {
+        "damage": 1,
+        "accuracy": 1
+      }
+    },
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "interval": 1,
+      "windup": 0,
+      "speed": 1200,
+      "range": 1500,
+      "switchTime": 0.5,
+      "lifetime": 1.3020833333333335
+    },
+    "energyMode": "heat",
+    "energyCost": 10,
+    "reloadEnergy": 0,
+    "infiniteAmmo": true,
+    "heat": {
+      "perShot": 30,
+      "recovery": 7.5,
+      "overheatRecovery": 10
+    },
+    "fireMode": "semi",
+    "pellets": 1,
+    "presentationFamily": "beam",
+    "balanceTemplate": "EF_GroundTypeBeamRifle",
+    "balanceStatus": "placeholder",
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 75,
+    "explicitLifetime": true,
+    "editorOverrides": {
+      "tuning.lifetime": 1.3020833333333335,
+      "explicitLifetime": true
+    },
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0,
+    "mobilityModifierVersion": 1,
+    "continuousFirePose": false,
+    "readyDisplayIndex": 0,
+    "hit": 85,
+    "sourceHit": 85,
+    "hitMultiplier": 1,
+    "hitBonus": 0,
+    "actionCost": 2
+  },
+  "presentation": {
+    "layers": [
+      {
+        "name": "EF_BeamSprayGunF_NotUsing",
+        "texture": "EF_BeamSprayGunF.png",
+        "bone": "Pelvis",
+        "order": 3,
+        "scale": 0.9,
+        "rotation": -90,
+        "offset": {
+          "x": 1,
+          "y": -8.5
+        },
+        "visibleWhen": {
+          "kit": [
+            "standard"
+          ],
+          "weaponDisplayIndex": {
+            "not": 2
+          }
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      },
+      {
+        "name": "EF_BeamSprayGunF",
+        "texture": "EF_BeamSprayGunF.png",
+        "bone": "RightArm",
+        "order": 5.5,
+        "scale": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 1,
+          "y": 12
+        },
+        "visibleWhen": {
+          "kit": [
+            "standard"
+          ],
+          "weaponDisplayIndex": 2
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      }
+    ],
+    "animations": {
+      "Common_Shoot_A": {
+        "duration": 2,
+        "curves": {
+          "Head": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Eye": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Pelvis": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Body": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -30
+              ],
+              [
+                2,
+                -30
+              ]
+            ]
+          },
+          "LeftArm": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -4.5
+              ],
+              [
+                2,
+                -4.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -30
+              ],
+              [
+                2,
+                -30
+              ]
+            ]
+          },
+          "RightArm": {
+            "x": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                0.2,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "y": [
+              [
+                0,
+                2
+              ],
+              [
+                0.2,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                0.2,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "LeftShoulder": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -4.5
+              ],
+              [
+                2,
+                -4.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -30
+              ],
+              [
+                2,
+                -30
+              ]
+            ]
+          },
+          "RightShoulder": {
+            "x": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "y": [
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -5
+              ],
+              [
+                2,
+                -5
+              ]
+            ]
+          },
+          "LeftWeapon": {
+            "x": [
+              [
+                0,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -1.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -30
+              ]
+            ]
+          },
+          "RightWeapon": {
+            "x": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                0.2,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "y": [
+              [
+                0,
+                2
+              ],
+              [
+                0.2,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                0.2,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Attachment12": {
+            "x": [
+              [
+                0,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -1.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -30
+              ]
+            ]
+          },
+          "LeftFoot": {
+            "x": [
+              [
+                0,
+                -1
+              ],
+              [
+                2,
+                -1
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -3
+              ],
+              [
+                2,
+                -3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -12
+              ],
+              [
+                2,
+                -12
+              ]
+            ]
+          },
+          "LeftLeg": {
+            "x": [
+              [
+                0,
+                -1
+              ],
+              [
+                2,
+                -1
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -3
+              ],
+              [
+                2,
+                -3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -12
+              ],
+              [
+                2,
+                -12
+              ]
+            ]
+          },
+          "RightFoot": {
+            "y": [
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                4
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          },
+          "RightLeg": {
+            "y": [
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                4
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "textures": {
+      "EF_BeamSprayGunF.png": "shared/equipment/cbcc6bd42def99e1d0ffa2c300502e3bf64b8743622ec30c472b720a67349a2a.png"
+    }
+  }
+}

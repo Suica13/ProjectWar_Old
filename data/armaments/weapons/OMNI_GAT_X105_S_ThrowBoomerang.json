@@ -1,21 +1,22 @@
 {
   "id": "OMNI_GAT_X105_S_ThrowBoomerang",
-  "name": "近身格斗",
+  "name": "剑装强袭光束回旋镖",
   "sourceUnit": "GAT_X105_S",
-  "mountType": "handheld",
+  "mountType": "fixed",
   "weapon": {
     "id": "OMNI_GAT_X105_S_ThrowBoomerang",
-    "name": "近身格斗",
+    "name": "剑装强袭光束回旋镖",
     "type": "melee",
     "min": 1,
     "max": 1,
-    "en": 10,
+    "en": 0,
     "sourceName": "OMNI_GAT_X105_S_ThrowBoomerang",
-    "slot": "secondary",
+    "slot": "primary",
     "clip": "Common_Melee_F",
-    "damagePerShot": 5000,
+    "damagePerShot": 15000,
     "damageComponents": {
-      "melee": 5000
+      "melee": 7500,
+      "meleeBeam": 7500
     },
     "hitsPerShot": 1,
     "attack": {
@@ -60,7 +61,7 @@
     "nativePayload": {
       "CqbDamage": 3000,
       "CqbBeamDamage": 3000,
-      "DpDamage": 300,
+      "DpDamage": 350,
       "WeaponAccuracy": 75,
       "PartBreakModifier": 1.25,
       "CockpitBreakModifier": 0.75,
@@ -137,7 +138,7 @@
     },
     "localization": {
       "zh": {
-        "name": "光束军刀_A Lv1"
+        "name": "剑装强袭光束回旋镖"
       }
     },
     "requiredParts": [
@@ -162,103 +163,51 @@
     "tuning": {
       "magazine": 0,
       "reload": 0,
-      "interval": 1,
-      "windup": 0,
-      "range": 140,
-      "speed": 0,
-      "switchTime": 0.35
+      "interval": 4.5,
+      "windup": 0.35,
+      "range": 1200,
+      "speed": 600,
+      "switchTime": 0.2,
+      "lifetime": 2
     },
-    "energyMode": "none",
-    "energyCost": 0,
+    "energyMode": "free",
+    "energyCost": 55,
     "reloadEnergy": 0,
     "infiniteAmmo": true,
     "icon": "ui/weapon-icons/Cqb_1.png",
-    "template": "melee_A",
-    "meleeEffects": [
-      [
-        "Cqb_Fire_1_Pink_R"
-      ]
-    ],
+    "template": "projectile_melee",
+    "meleeEffects": [],
     "costIncrement": 25,
-    "damageProfile": {
-      "direct": {
-        "components": {
-          "melee": 6250,
-          "meleeBeam": 6250
-        },
-        "dp": 750
-      }
-    },
     "boostLungeSpeedPercent": 50,
     "boostLungeHeat": 10,
     "boostSpeedPenalty": -15,
     "turnSpeedPenalty": -5,
     "mobilityModifierVersion": 1,
-    "continuousFirePose": false,
-    "combos": [
-      {
-        "playOnFullBodyLayer": 0,
-        "attackSoundVolume": 0.15,
-        "effectStart": 0,
-        "effectPlaybackSpeed": 1,
-        "effectSkipSound": 0,
-        "hitEffectSkipSound": 0,
-        "hitFeedbackStrength": 1,
-        "hitboxStartFrame": 7,
-        "hitboxEndFrame": 23,
-        "comboAcceptStart": 0.5,
-        "comboHoldTime": 0.5,
-        "partBreakMultiplierPercent": 100,
-        "maxTargets": 2,
-        "damageFalloffRate": 1,
-        "additionalMovementStart": 0,
-        "additionalMovementEnd": 0.25,
-        "additionalMovementDirection": 0,
-        "additionalMovementBaseDistance": 2,
-        "additionalMovementMaxDistance": 4,
-        "additionalMovementSpeedFactor": 0.15,
-        "playBoostStartEffect": 0,
-        "clip": "Common_Melee_F",
-        "sourceWindup": 0.6,
-        "hitStart": 0.24,
-        "hitEnd": 0.44,
-        "playbackRate": 1.25,
-        "animationDuration": 1.3599999999999999,
-        "strikes": 1,
-        "beamDamage": 0,
-        "shellDamage": 0,
-        "cqbDamage": 5000,
-        "dpDamage": 300,
-        "swingEffects": [
-          "Cqb_Fire_1_Pink_R"
-        ],
-        "displayIndex": 1
-      }
-    ],
     "hit": 75,
     "sourceHit": 75,
     "hitMultiplier": 1,
     "hitBonus": 0,
     "actionCost": 2,
-    "balanceStatus": "placeholder"
+    "swingAnchor": "weapon",
+    "explicitLifetime": true,
+    "projectile": {
+      "texture": "../../projectiles/EF_BeamSaber_Throw_Bot.png",
+      "scale": 0.5,
+      "rotation": 0,
+      "frames": 3,
+      "frameFps": 15,
+      "spinDegreesPerSecond": 900
+    },
+    "fireMode": "semi",
+    "burst": {
+      "count": 1,
+      "interval": 0,
+      "cooldown": 4.5
+    }
   },
   "presentation": {
-    "layers": [
-      {
-        "name": "Backpack_Sword_AntiShipSword",
-        "texture": "GAT_X105_BackPack_Sword_AntiShipSword.png",
-        "bone": "Body",
-        "order": 5,
-        "scale": 0.85,
-        "offset": {
-          "x": 0,
-          "y": 0
-        },
-        "visibleWhen": {
-          "weaponDisplayIndex": 0
-        }
-      }
-    ],
+    "layers": [],
+    "textures": {},
     "animations": {
       "Common_Melee_F": {
         "duration": 2,
@@ -1225,9 +1174,14 @@
           }
         }
       }
-    },
-    "textures": {
-      "GAT_X105_BackPack_Sword_AntiShipSword.png": "weapons/OMNI_GAT_X105_S_ThrowBoomerang/GAT_X105_BackPack_Sword_AntiShipSword.png"
     }
-  }
+  },
+  "nativeMeleeSource": {
+    "mod": "BattleUniverseSEED",
+    "source": "Units/BattleUnits/Weapon/Cqb/OMNI_GAT_X105_S_ThrowBoomerang.gw",
+    "adaptation": "Native stages, timing and effects; damage x2.5"
+  },
+  "compatibleUnits": [
+    "GAT_X105_S"
+  ]
 }

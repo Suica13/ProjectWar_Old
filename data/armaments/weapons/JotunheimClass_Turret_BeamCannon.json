@@ -1,0 +1,197 @@
+{
+  "id": "JotunheimClass_Turret_BeamCannon",
+  "name": "舰载光束炮",
+  "sourceUnit": "JotunheimClass",
+  "mountType": "handheld",
+  "compatibleUnits": [
+    "JotunheimClass"
+  ],
+  "weapon": {
+    "name": "舰载光束炮",
+    "type": "beam",
+    "min": 3,
+    "max": 8,
+    "hit": 75,
+    "en": 40,
+    "sourceName": "JotunheimClass_Turret_BeamCannon",
+    "sourceHit": 75,
+    "hitMultiplier": 1,
+    "hitBonus": 0,
+    "slot": "primary",
+    "clip": null,
+    "damagePerShot": 2750,
+    "damageComponents": {
+      "beam": 2750
+    },
+    "hitsPerShot": 1,
+    "attack": {
+      "steps": [
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "JotunheimClass_Turret_BeamCannon_M1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        }
+      ],
+      "startAnimation": null
+    },
+    "partBreakModifier": 1,
+    "changeHeldWeapon": false,
+    "projectile": {
+      "texture": "../../projectiles/Beam_2_Yellow.png",
+      "scale": 1,
+      "speed": 45,
+      "forwardOffset": -7.5,
+      "rotation": 0,
+      "spreadDegrees": 3,
+      "spreadAngle": 3
+    },
+    "hitEffect": "Beam_Hit_2_Yellow",
+    "sound": {
+      "file": "../../sounds/BeamCannon_1.ogg",
+      "volume": 0.5
+    },
+    "targetModifiers": {
+      "air": 0.75,
+      "water": 0.5,
+      "ground": 1,
+      "space": 1
+    },
+    "moduleIds": [
+      "JotunheimClass_Turret_BeamCannon_M1"
+    ],
+    "muzzleEffects": [
+      "Beam_Fire_1_Yellow"
+    ],
+    "category": "cannon",
+    "nativePayload": {
+      "BeamDamage": 2750,
+      "DpDamage": 150,
+      "WeaponAccuracy": 75,
+      "PartBreakModifier": 1,
+      "CockpitBreakModifier": 1,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiSizeLargeDamage": 1.25,
+      "AntiSizeSmallDamage": 0.5,
+      "AntiSizeLargeAccuracy": 1.25,
+      "AntiSizeSmallAccuracy": 0.5,
+      "AntiBuilding": 1,
+      "AntiAqua": 0.5,
+      "AntiAir": 0.75,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "HeightChangeSpeed": 2,
+      "HeightHitRange": 25,
+      "ProjectileSpeed": 45,
+      "ProjectileSpread": 3,
+      "ProjectileLife": 50
+    },
+    "antiSize": {
+      "small": {
+        "damage": 0.5,
+        "accuracy": 0.5
+      },
+      "large": {
+        "damage": 1.25,
+        "accuracy": 1.25
+      },
+      "medium": {
+        "damage": 1,
+        "accuracy": 0.75
+      }
+    },
+    "nativeTiming": {
+      "source": "Units/BattleUnits/JotunheimClass/JotunheimClass_Turret_BeamCannon.ini",
+      "barrel": "JotunheimClass_Turret_BeamCannon",
+      "entry": "automatic_turret",
+      "cooldown": 7,
+      "duration": 0,
+      "firstShot": 0,
+      "lastShot": 0,
+      "firingEvents": 1,
+      "projectiles": 1,
+      "declaredEnergy": 40,
+      "energyMode": "perShot",
+      "energyPerEmission": 40,
+      "energy": 40,
+      "actions": []
+    },
+    "actionCost": 3,
+    "shipDamageBeforeReduction": {
+      "damagePerShot": 2750,
+      "damageComponents": {
+        "beam": 2750
+      }
+    },
+    "shipDamageMultiplier": 0.75,
+    "level": 1,
+    "levelSource": "Units/BattleUnits/JotunheimClass/JotunheimClass_Turret_BeamCannon.ini",
+    "requiredParts": [],
+    "source": {
+      "file": "Units/BattleUnits/JotunheimClass/JotunheimClass_Turret_BeamCannon.ini",
+      "barrels": [
+        {
+          "id": "JotunheimClass_Turret_BeamCannon",
+          "x": 0,
+          "y": 6
+        }
+      ]
+    },
+    "muzzle": {
+      "mounts": [
+        {
+          "bone": "Turret_JotunheimClass_Turret_BeamCannon_M1",
+          "offset": {
+            "x": 0,
+            "y": 6
+          }
+        }
+      ]
+    },
+    "id": "JotunheimClass_Turret_BeamCannon",
+    "balanceTemplate": "native_vehicle",
+    "balanceStatus": "native",
+    "switchAnimation": false,
+    "continuousFirePose": false,
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      }
+    ],
+    "volley": {
+      "count": 1,
+      "interval": 0.1
+    },
+    "burst": {
+      "count": 1,
+      "interval": 0.1,
+      "cooldown": 7
+    },
+    "energyMode": "free",
+    "energyCost": 40,
+    "infiniteAmmo": true,
+    "explicitLifetime": true,
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "windup": 0,
+      "switchTime": 0.1,
+      "interval": 7,
+      "speed": 900,
+      "range": 4500,
+      "lifetime": 5
+    },
+    "icon": "ui/weapon-icons/Bazooka_1.png",
+    "accuracyDefaultsVersion": 1
+  },
+  "presentation": {
+    "layers": [],
+    "textures": {},
+    "animations": {}
+  }
+}
