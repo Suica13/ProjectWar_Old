@@ -1,0 +1,285 @@
+{
+  "id": "ArchangelClass_Turret_BeamCannon",
+  "name": "舰载光束炮",
+  "sourceUnit": "ArchangelClass",
+  "mountType": "fixed",
+  "compatibleUnits": [
+    "ArchangelClass"
+  ],
+  "weapon": {
+    "name": "舰载光束炮",
+    "type": "beam",
+    "min": 3,
+    "max": 8,
+    "en": 10,
+    "sourceName": "ArchangelClass_Turret_BeamCannon",
+    "slot": "primary",
+    "clip": null,
+    "damagePerShot": 1500,
+    "damageComponents": {
+      "beam": 1500
+    },
+    "hitsPerShot": 1,
+    "attack": {
+      "steps": [
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "penetrationCount": 2,
+          "moduleId": "ArchangelClass_Turret_BeamCannon_L1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "penetrationCount": 2,
+          "moduleId": "ArchangelClass_Turret_BeamCannon_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "penetrationCount": 2,
+          "moduleId": "ArchangelClass_Turret_BeamCannon_L1",
+          "delay": 0.5,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "penetrationCount": 2,
+          "moduleId": "ArchangelClass_Turret_BeamCannon_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        }
+      ],
+      "startAnimation": null
+    },
+    "partBreakModifier": 1,
+    "changeHeldWeapon": false,
+    "projectile": {
+      "texture": "../../projectiles/Beam_2_Green.png",
+      "scale": 1,
+      "speed": 45,
+      "forwardOffset": -7.5,
+      "rotation": 0,
+      "trail": {
+        "kind": "tracer",
+        "texture": "projectiles/MG_1.png",
+        "color": "#ffe4a0",
+        "lifetime": 0.065,
+        "alpha": 1,
+        "width": 3,
+        "glow": 4,
+        "opaque": true
+      }
+    },
+    "hitEffect": "Beam_Hit_2_Green",
+    "sound": {
+      "file": "../../sounds/BeamCannon_1.ogg",
+      "volume": 0.5
+    },
+    "targetModifiers": {
+      "air": 0.75,
+      "water": 0.5,
+      "ground": 1,
+      "space": 1
+    },
+    "moduleIds": [
+      "ArchangelClass_Turret_BeamCannon_L1",
+      "ArchangelClass_Turret_BeamCannon_R1"
+    ],
+    "muzzleEffects": [
+      "Beam_Fire_1_Green",
+      "Beam_Fire_1_Green"
+    ],
+    "category": "cannon",
+    "nativePayload": {
+      "BeamDamage": 6000,
+      "DpDamage": 300,
+      "WeaponAccuracy": 75,
+      "PartBreakModifier": 1,
+      "CockpitBreakModifier": 1,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiSizeLargeDamage": 1.5,
+      "AntiSizeSmallDamage": 0.5,
+      "AntiSizeLargeAccuracy": 1.5,
+      "AntiSizeSmallAccuracy": 0.5,
+      "AntiBuilding": 1,
+      "AntiAqua": 0.5,
+      "AntiAir": 0.75,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "HeightChangeSpeed": 2,
+      "HeightHitRange": 25,
+      "ProjectileSpeed": 45,
+      "ProjectileSpread": 4,
+      "ProjectileLife": 50,
+      "ProjectileAttackTimes": 2,
+      "ProjectileAttackTimesDamageModifier": 0.5
+    },
+    "antiSize": {
+      "small": {
+        "damage": 0.5,
+        "accuracy": 0.5
+      },
+      "large": {
+        "damage": 1.5,
+        "accuracy": 1.5
+      },
+      "medium": {
+        "damage": 1,
+        "accuracy": 0.75
+      }
+    },
+    "nativeTiming": {
+      "source": "Units/BattleUnits/ArchangelClass/ArchangelClass_Turret_BeamCannon.ini",
+      "barrel": "ArchangelClass_Turret_BeamCannon",
+      "entry": "automatic_turret",
+      "cooldown": 4.5,
+      "duration": 0.5,
+      "firstShot": 0,
+      "lastShot": 0.5,
+      "firingEvents": 4,
+      "projectiles": 4,
+      "secondaryProjectiles": 0,
+      "declaredEnergy": 60,
+      "energyMode": "perShot",
+      "energyPerEmission": 60,
+      "energy": 240,
+      "actions": []
+    },
+    "shipDamageBeforeReduction": {
+      "damagePerShot": 6000,
+      "damageComponents": {
+        "beam": 6000
+      }
+    },
+    "shipDamageMultiplier": 0.75,
+    "level": 1,
+    "levelSource": "Units/BattleUnits/ArchangelClass/ArchangelClass_Turret_BeamCannon.ini",
+    "requiredParts": [],
+    "source": {
+      "file": "Units/BattleUnits/ArchangelClass/ArchangelClass_Turret_BeamCannon.ini",
+      "barrels": [
+        {
+          "id": "ArchangelClass_Turret_BeamCannon",
+          "x": 8,
+          "y": 25
+        },
+        {
+          "id": "ArchangelClass_Turret_BeamCannon",
+          "x": 8,
+          "y": 25
+        }
+      ]
+    },
+    "muzzle": {
+      "mounts": [
+        {
+          "bone": "Turret_ArchangelClass_Turret_BeamCannon_L1",
+          "offset": {
+            "x": 8,
+            "y": 25
+          },
+          "alternatingOffsetX": -16
+        },
+        {
+          "bone": "Turret_ArchangelClass_Turret_BeamCannon_R1",
+          "offset": {
+            "x": 8,
+            "y": 25
+          },
+          "alternatingOffsetX": -16
+        }
+      ]
+    },
+    "id": "ArchangelClass_Turret_BeamCannon",
+    "balanceTemplate": "native_vehicle",
+    "balanceStatus": "placeholder",
+    "switchAnimation": false,
+    "continuousFirePose": false,
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0,
+        "barrel": 3
+      },
+      {
+        "time": 0,
+        "barrel": 1
+      },
+      {
+        "time": 0,
+        "barrel": 4
+      },
+      {
+        "time": 0,
+        "barrel": 2
+      },
+      {
+        "time": 0,
+        "barrel": 5
+      }
+    ],
+    "volley": {
+      "count": 6,
+      "interval": 0.1
+    },
+    "burst": {
+      "count": 6,
+      "interval": 0.1,
+      "cooldown": 7
+    },
+    "energyMode": "heat",
+    "energyCost": 10,
+    "infiniteAmmo": true,
+    "explicitLifetime": true,
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "windup": 0,
+      "switchTime": 0.1,
+      "interval": 1,
+      "speed": 1200,
+      "range": 1500,
+      "lifetime": 5
+    },
+    "icon": "ui/weapon-icons/Bazooka_1.png",
+    "accuracyDefaultsVersion": 1,
+    "readyDisplayIndex": 0,
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0,
+    "mobilityModifierVersion": 1,
+    "hit": 75,
+    "sourceHit": 75,
+    "hitMultiplier": 1,
+    "hitBonus": 0,
+    "actionCost": 3,
+    "reloadEnergy": 0,
+    "heat": {
+      "perShot": 30,
+      "recovery": 7.5,
+      "overheatRecovery": 10
+    }
+  },
+  "presentation": {
+    "layers": [],
+    "animations": {},
+    "textures": {}
+  }
+}

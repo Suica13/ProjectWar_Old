@@ -1,0 +1,349 @@
+{
+  "id": "SalamisClass_Turret_BeamCannon",
+  "name": "舰载光束炮",
+  "sourceUnit": "SalamisClass",
+  "mountType": "handheld",
+  "compatibleUnits": [
+    "SalamisClass"
+  ],
+  "weapon": {
+    "name": "舰载光束炮",
+    "type": "beam",
+    "slot": "primary",
+    "min": 3,
+    "max": 8,
+    "hit": 75,
+    "en": 240,
+    "clip": null,
+    "changeHeldWeapon": false,
+    "sourceName": "SalamisClass_Turret_BeamCannon",
+    "sourceHit": 75,
+    "hitMultiplier": 1,
+    "hitBonus": 0,
+    "damagePerShot": 4000,
+    "damageComponents": {
+      "beam": 4000
+    },
+    "hitsPerShot": 1,
+    "partBreakModifier": 1,
+    "attack": {
+      "steps": [
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "SalamisClass_Turret_BeamCannon_M1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "SalamisClass_Turret_BeamCannon_M2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 2,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "SalamisClass_Turret_BeamCannon_R1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 3,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "SalamisClass_Turret_BeamCannon_L1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 4,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "SalamisClass_Turret_BeamCannon_R2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 5,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "SalamisClass_Turret_BeamCannon_L2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        }
+      ],
+      "startAnimation": null
+    },
+    "moduleIds": [
+      "SalamisClass_Turret_BeamCannon_M1",
+      "SalamisClass_Turret_BeamCannon_M2",
+      "SalamisClass_Turret_BeamCannon_R1",
+      "SalamisClass_Turret_BeamCannon_L1",
+      "SalamisClass_Turret_BeamCannon_R2",
+      "SalamisClass_Turret_BeamCannon_L2"
+    ],
+    "projectile": {
+      "texture": "../../projectiles/Beam_2.png",
+      "scale": 1,
+      "speed": 45,
+      "forwardOffset": 0,
+      "rotation": 0,
+      "spreadDegrees": 3,
+      "spreadAngle": 3
+    },
+    "hitEffect": "Beam_Hit_2_Pink",
+    "sound": {
+      "file": "../../sounds/BeamCannon_1.ogg",
+      "volume": 0.5
+    },
+    "antiSize": {
+      "small": {
+        "damage": 0.5,
+        "accuracy": 0.5
+      },
+      "large": {
+        "damage": 1.25,
+        "accuracy": 1.25
+      },
+      "medium": {
+        "damage": 1,
+        "accuracy": 0.75
+      }
+    },
+    "muzzleEffects": [
+      "Beam_Fire_1_Pink",
+      "Beam_Fire_1_Pink",
+      "Beam_Fire_1_Pink",
+      "Beam_Fire_1_Pink",
+      "Beam_Fire_1_Pink",
+      "Beam_Fire_1_Pink"
+    ],
+    "category": "cannon",
+    "nativePayload": {
+      "BeamDamage": 4000,
+      "DpDamage": 150,
+      "WeaponAccuracy": 75,
+      "PartBreakModifier": 1,
+      "CockpitBreakModifier": 1,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiSizeLargeDamage": 1.25,
+      "AntiSizeSmallDamage": 0.5,
+      "AntiSizeLargeAccuracy": 1.25,
+      "AntiSizeSmallAccuracy": 0.5,
+      "AntiBuilding": 1,
+      "AntiAqua": 0.5,
+      "AntiAir": 0.75,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "HeightChangeSpeed": 2,
+      "HeightHitRange": 25,
+      "ProjectileSpeed": 45,
+      "ProjectileSpread": 3,
+      "ProjectileLife": 50
+    },
+    "targetModifiers": {
+      "air": 0.75,
+      "water": 0.5,
+      "ground": 1,
+      "space": 1
+    },
+    "nativeTiming": {
+      "source": "Units/BattleUnits/SalamisClass/SalamisClass_Turret_BeamCannon.ini",
+      "barrel": "SalamisClass_Turret_BeamCannon",
+      "entry": "automatic_turret",
+      "cooldown": 7,
+      "duration": 0,
+      "firstShot": 0,
+      "lastShot": 0,
+      "firingEvents": 6,
+      "projectiles": 6,
+      "declaredEnergy": 40,
+      "energyMode": "perShot",
+      "energyPerEmission": 40,
+      "energy": 240,
+      "actions": []
+    },
+    "actionCost": 3,
+    "shipDamageBeforeReduction": {
+      "damagePerShot": 4000,
+      "damageComponents": {
+        "beam": 4000
+      }
+    },
+    "shipDamageMultiplier": 0.75,
+    "level": 1,
+    "levelSource": "Units/BattleUnits/SalamisClass/SalamisClass_Turret_BeamCannon.ini",
+    "localization": {
+      "zh": {
+        "name": "舰载光束炮"
+      },
+      "en": {
+        "name": "Beam Cannon"
+      },
+      "ja": {
+        "name": "艦載ビーム砲"
+      }
+    },
+    "requiredParts": [],
+    "muzzle": {
+      "mounts": [
+        {
+          "bone": "BeamCannon_M1",
+          "offset": {
+            "x": 0,
+            "y": 6
+          },
+          "alternatingOffsetX": 0
+        },
+        {
+          "bone": "BeamCannon_M2",
+          "offset": {
+            "x": 0,
+            "y": 6
+          },
+          "alternatingOffsetX": 0
+        },
+        {
+          "bone": "BeamCannon_R1",
+          "offset": {
+            "x": 0,
+            "y": 6
+          },
+          "alternatingOffsetX": 0
+        },
+        {
+          "bone": "BeamCannon_L1",
+          "offset": {
+            "x": 0,
+            "y": 6
+          },
+          "alternatingOffsetX": 0
+        },
+        {
+          "bone": "BeamCannon_R2",
+          "offset": {
+            "x": 0,
+            "y": 6
+          },
+          "alternatingOffsetX": 0
+        },
+        {
+          "bone": "BeamCannon_L2",
+          "offset": {
+            "x": 0,
+            "y": 6
+          },
+          "alternatingOffsetX": 0
+        }
+      ]
+    },
+    "source": {
+      "file": "Units/BattleUnits/SalamisClass/SalamisClass_Turret_BeamCannon.ini",
+      "barrels": [
+        {
+          "id": "SalamisClass_Turret_BeamCannon",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "id": "SalamisClass_Turret_BeamCannon",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "id": "SalamisClass_Turret_BeamCannon",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "id": "SalamisClass_Turret_BeamCannon",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "id": "SalamisClass_Turret_BeamCannon",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "id": "SalamisClass_Turret_BeamCannon",
+          "x": 0,
+          "y": 6
+        }
+      ]
+    },
+    "id": "SalamisClass_Turret_BeamCannon",
+    "balanceTemplate": "native_vehicle",
+    "balanceStatus": "native",
+    "switchAnimation": false,
+    "continuousFirePose": false,
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0,
+        "barrel": 1
+      },
+      {
+        "time": 0,
+        "barrel": 2
+      },
+      {
+        "time": 0,
+        "barrel": 3
+      },
+      {
+        "time": 0,
+        "barrel": 4
+      },
+      {
+        "time": 0,
+        "barrel": 5
+      }
+    ],
+    "volley": {
+      "count": 6,
+      "interval": 0.1
+    },
+    "burst": {
+      "count": 6,
+      "interval": 0.1,
+      "cooldown": 7
+    },
+    "energyMode": "free",
+    "energyCost": 40,
+    "infiniteAmmo": true,
+    "explicitLifetime": true,
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "windup": 0,
+      "switchTime": 0.1,
+      "interval": 7,
+      "speed": 900,
+      "range": 4500,
+      "lifetime": 5
+    },
+    "icon": "ui/weapon-icons/Bazooka_1.png",
+    "accuracyDefaultsVersion": 1
+  },
+  "presentation": {
+    "layers": [],
+    "textures": {},
+    "animations": {}
+  }
+}

@@ -67,7 +67,7 @@
         "ground": 100,
         "space": 50,
         "water": 75,
-        "air": 10,
+        "air": 100,
         "atmosphere": 0
       }
     },
@@ -120,7 +120,11 @@
     "combatRole": "general",
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
-    "energyImportVersion": 1
+    "energyImportVersion": 1,
+    "duel": {
+      "boostRecoverSpeed": 25,
+      "boostOverHeatRecoverSpeed": 35
+    }
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_07H/MS_07H.ini",

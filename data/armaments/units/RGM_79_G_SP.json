@@ -95,7 +95,11 @@
     "combatRole": "support",
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
-    "energyImportVersion": 1
+    "energyImportVersion": 1,
+    "duel": {
+      "boostRecoverSpeed": 25,
+      "boostOverHeatRecoverSpeed": 35
+    }
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79_G_SP/RGM_79_G_SP.ini",

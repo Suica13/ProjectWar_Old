@@ -1,0 +1,162 @@
+{
+  "unit": "TS_MA2_H",
+  "wip": true,
+  "allowedWeapons": [],
+  "handheldSlots": {},
+  "fixedSlots": {
+    "0": "Common_Cqb_BF_B@TS_MA2_H",
+    "1": "OMNI_TS_MA2_H_AntiShipMS",
+    "2": "none@TS_MA2_H",
+    "3": "OMNI_TS_MA2_H_NukeMS",
+    "4": "OMNI_TS_MA2_H_BeamCannon",
+    "5": "Common_DoubleVulcan_FF_6@TS_MA2_H",
+    "6": "Common_DoubleVulcan_FF_6_L@TS_MA2_H",
+    "7": "Common_DoubleMS_TS_MA2@TS_MA2_H",
+    "8": "Common_DoubleMS_TS_MA2_L@TS_MA2_H"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "main_0",
+      "name": "普通导弹套件",
+      "nativeEquipmentIndex": 1,
+      "cost": 0,
+      "localization": {
+        "en": {
+          "name": "Missile Loadout"
+        },
+        "ja": {
+          "name": "通常ミサイル装備"
+        }
+      }
+    },
+    {
+      "id": "nuclear",
+      "name": "核弹套件",
+      "nativeEquipmentIndex": 2,
+      "cost": 0,
+      "localization": {
+        "en": {
+          "name": "Nuclear Missile Loadout"
+        },
+        "ja": {
+          "name": "核ミサイル装備"
+        }
+      }
+    }
+  ],
+  "kitSlots": {
+    "main_0": 1,
+    "nuclear": 3
+  },
+  "kitMainSlots": {
+    "main_0": [
+      0,
+      1,
+      5,
+      7
+    ],
+    "nuclear": [
+      0,
+      3,
+      5,
+      7
+    ]
+  },
+  "actions": [
+    "Common_Push_A@TS_MA2_H"
+  ],
+  "attributes": {
+    "name": "莫比乌斯[H]",
+    "stats": {
+      "hp": 10000,
+      "en": 825,
+      "cost": 100,
+      "adaptability": {
+        "ground": 10,
+        "space": 100,
+        "water": 10,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 15,
+      "melee": 0,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 2.5,
+        "flat": 17.5
+      },
+      "beam": {
+        "percent": 2.5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 2.5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 2.5,
+        "flat": 10
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 0.5,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "mobility": {
+      "moveSpeed": 0.7541666666666667,
+      "boostSpeed": 1.6083333333333332,
+      "moveRotateSpeed": 125.26761414789407,
+      "boostRotateSpeed": 125.26761414789407,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 0.9,
+      "moveBackSpeedModifier": 0.8,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 0.85,
+      "boostBackSpeedModifier": 0.7,
+      "boostStartForceSpeed": 1.8666666666666665,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "worldScale": 240,
+      "shield": {
+        "shieldMoveSpeedPerBuff": 0.95,
+        "shieldBoostSpeedPerBuff": 0.95
+      },
+      "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+    },
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
+  }
+}

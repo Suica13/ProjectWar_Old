@@ -1202,5 +1202,6 @@
       "Template/Unit/Animation/Cqb/Common_Melee_I.gw"
     ],
     "adaptation": "Native animation and payload; melee damage x2.5"
-  }
+  },
+  "libraryNumber": 290
 }

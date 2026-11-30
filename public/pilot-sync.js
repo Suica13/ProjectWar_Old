@@ -4,7 +4,7 @@ import {recoverSystemHp,systemAbility} from "./unit-abilities.js";
 import { unitData } from "./catalog.js";
 
 // These fields belong to the pilot. Damage, deployment and match state do not.
-export const PILOT_FIELDS = (`x y angle vx vy moveVX moveVY moveAngle moving walkStart walkSpeed restPoseUntil
+export const PILOT_FIELDS = (`shipAimMode shipAimPoint shipAimHeld turretTargets vehicleAim turretAngles vehicleSweep x y angle vx vy moveVX moveVY moveAngle moving walkStart walkSpeed restPoseUntil
 systemId systemStartedAt systemUntil systemReady systemCharge systemHeld flying flightHeld flightReady boosting boostHeld boostAge boostCooldown heat overheated elevation verticalSpeed guarding
 artillery artilleryNonce secondaryClip secondaryClipStart secondaryClipUntil secondarySlot transformed transformReady slot switchSlot switchStart switchUntil clip clipStart clipOnce animationEnd locomotion locomotionStart
 formSelections sharedWeaponState scoped secondaryReload secondaryReloadSlot secondaryReloadStart lastMeleeSlot attack comboIndex meleeTransition lastMeleeEnd lastMeleeCombo lastMeleeCounter counterStance lastAttackSkill
@@ -13,12 +13,13 @@ cooldown reload reloadSlot reloadStart secondaryReady secondaryRemaining seconda
 primaryRemaining primaryNext primaryBurstSlot primaryGuidanceTarget primaryBarrel
 secondaryLockTarget secondaryLockProgress secondaryLockSlot secondaryCharging secondaryChargeElapsed secondaryChargeSlot secondaryChargeFullAt secondaryChargeMultiplier lock missileLockTarget missileLockProgress charging chargeElapsed chargeFullAt lastEnergyUse skillReady`).split(/\s+/);
 const TIMES = new Set(`restPoseUntil secondaryReloadStart secondaryClipStart secondaryClipUntil systemStartedAt systemUntil systemReady flightReady transformReady walkStart switchStart switchUntil clipStart animationEnd locomotionStart lastMeleeEnd reloadStart secondaryReady secondaryNext primaryNext secondaryChargeFullAt chargeFullAt lastEnergyUse skillReady`.split(' '));
-export const PILOT_EVENTS = new Set(['transformToggle','systemStart','systemEnd','flightToggle','fire','boostStart','landing','dryFire','reloadStart','reloadEnd','switchMelee','switchRanged','chargeStart','chargeReady','missileLockReady']);
+export const PILOT_EVENTS = new Set(['meleeStart','transformToggle','systemStart','systemEnd','flightToggle','fire','boostStart','landing','dryFire','reloadStart','reloadEnd','switchMelee','switchRanged','chargeStart','chargeReady','missileLockReady']);
 export function pilotState(actor, offset=0) {
  const out={};
  for(const key of PILOT_FIELDS) if(actor[key]!==undefined) out[key]=structuredClone(actor[key]);
  for(const key of TIMES) if(Number.isFinite(out[key])&&out[key]>0)out[key]+=offset;
  for(const key of ['weaponReady','lastShot','firePoseStart'])if(out[key])out[key]=out[key].map(t=>t>0?t+offset:t);
+ if(out.vehicleSweep){out.vehicleSweep.start+=offset;out.vehicleSweep.until+=offset;}
  if(out.artillery){out.artillery.startedAt+=offset;out.artillery.next+=offset;out.artillery.until+=offset;}
  if(out.attack)for(const key of ['hitAt','endAt'])out.attack[key]+=offset;
  if(out.meleeTransition)out.meleeTransition.start+=offset;

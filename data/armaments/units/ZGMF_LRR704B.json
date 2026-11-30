@@ -1,0 +1,128 @@
+{
+  "unit": "ZGMF_LRR704B",
+  "wip": true,
+  "allowedWeapons": [
+    "ZGMF_LRR704B_LBR"
+  ],
+  "handheldSlots": {
+    "1": "ZGMF_LRR704B_LBR"
+  },
+  "fixedSlots": {
+    "0": "Common_Cqb_A@ZGMF_LRR704B",
+    "2": "none@ZGMF_LRR704B"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "standard",
+      "name": "标准套件",
+      "cost": 0,
+      "conversionBaseCost": 0
+    }
+  ],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      0,
+      1
+    ]
+  },
+  "actions": [
+    "Common_Push_A@ZGMF_LRR704B"
+  ],
+  "attributes": {
+    "name": "长距离强行侦察型金恩",
+    "stats": {
+      "hp": 21300,
+      "en": 1500,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 15,
+      "melee": 5,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 5,
+        "flat": 17.5
+      },
+      "beam": {
+        "percent": 2.5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 2.5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 2.5,
+        "flat": 0
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 0.5,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "mobility": {
+      "moveSpeed": 0.7541666666666667,
+      "boostSpeed": 1.6083333333333332,
+      "moveRotateSpeed": 125.26761414789407,
+      "boostRotateSpeed": 125.26761414789407,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 0.9,
+      "moveBackSpeedModifier": 0.8,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 0.85,
+      "boostBackSpeedModifier": 0.7,
+      "boostStartForceSpeed": 1.8666666666666665,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "worldScale": 240,
+      "shield": {
+        "shieldMoveSpeedPerBuff": 0.95,
+        "shieldBoostSpeedPerBuff": 0.95
+      },
+      "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+    },
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
+  }
+}

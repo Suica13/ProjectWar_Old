@@ -1,3 +1,4 @@
+import {updateShipPanel} from './ship-fire-control-ui.js';
 import {organizeSettings} from './settings-panel.js';
 import {drawWeaponAimRings} from './weapon-aim-rings.js';
 import {MeleeTrails} from './melee-trails.js';
@@ -337,6 +338,7 @@ function send() {
   const active = !blocked()&&!tacticalMap?.open;
   const input = {
     type: "input",
+    vehicleKeyboard:!touch.x&&!touch.y,
     view:cameraAnchor?{x:cameraAnchor.x+cameraPan.x,y:cameraAnchor.y+cameraPan.y,width:W/cameraZoom,height:H/cameraZoom}:null,
     artillery:artilleryRequest,
     boostSystem:active&&(touch.boostSystem||keys.has("KeyH")),
@@ -937,8 +939,7 @@ function toggleLock() {
     .map((a) => ({
       a,
       score:
-        Math.abs(wrap(Math.atan2(a.y - me.y, a.x - me.x) - me.angle)) * 500 +
-        Math.hypot(a.x - me.x, a.y - me.y) * 0.2,
+        Math.hypot(screen(a, me).x - cursor.x, screen(a, me).y - cursor.y),
     }))
     .sort((a, b) => a.score - b.score);
   lock = candidates[0]?.a.id || null;
@@ -973,9 +974,11 @@ function screen(a, me) {
 }
 function updateHud(me) {
   const model = unitData(data, me);
+  updateShipPanel(model,me,me.renderTime??state.time);
   const sub=me.secondarySlot??2;
   const hasSecondary=secondarySlots(model,me.kit).length>0&&!!model.weapons[sub];
   $('skillPad').hidden=true;
+  $('boostPad').disabled=model.unit.boostCapacity===0;
   $('secondaryPad').hidden=!hasSecondary;
   $('trainingPad').hidden=!localWorld?.training;
   $('boostSystemPad').hidden=!model.unit.abilities?.some(s=>['fullboost','overboost'].includes(s.type));
@@ -984,7 +987,7 @@ function updateHud(me) {
   $('cycleMainPad').hidden=mainSlots(model,me.kit).length<2;
 
   $('transformPad').hidden=!transformAbility(model.unit);$('cycleSecondaryPad').hidden=secondarySlots(model,me.kit).length<2;
-  $('systemPad').hidden=!systemAbility(model.unit);$('flightPad').hidden=!flightAbility(model.unit);
+  $('systemPad').hidden=!systemAbility(model.unit)&&model.unit.vehicleController?.type!=='ship';$('systemPad').textContent=model.unit.vehicleController?.type==='ship'?'瞄准模式':'系统';$('flightPad').hidden=!flightAbility(model.unit);
   const shownPrimary=me.slot>0?me.slot:me.primarySlot??1;
   const equippedMain=mainSlots(model,me.kit);
   document.querySelector('[data-slot="0"]').hidden=!equippedMain.includes(0);
@@ -1007,8 +1010,8 @@ function updateHud(me) {
   $("hpText").closest(".meter").classList.toggle("low", me.hp / model.unit.stats.hp < 0.25);
   document.querySelector(".unit-energy").classList.toggle("low", me.en / model.unit.stats.en < 0.25);
   document.querySelector(".heat.meter.boost").classList.toggle("faded", !me.boosting && !me.overheated && me.heat <= 0);
-  $("enBar").style.width = `${me.heat / (unitData(data, me).unit.boostCapacity ?? 100) * 100}%`;
-  $("enBar").style.background = me.overheated ? "#ff785b" : me.heat / (model.unit.boostCapacity ?? 100) >= 0.75 ? "#e7c875" : "#58bfff";
+  $("enBar").style.width = `${me.heat / Math.max(1,model.unit.boostCapacity ?? 100) * 100}%`;
+  $("enBar").style.background = me.overheated ? "#ff785b" : me.heat / Math.max(1,model.unit.boostCapacity ?? 100) >= 0.75 ? "#e7c875" : "#58bfff";
   const match = state.match;
   if (match) {
     const secs = Math.ceil(match.remaining);
@@ -1184,8 +1187,9 @@ function drawWorld(me, actors, time) {
   const visibleActors=renderInterest(actors,me,bounds,time).filter(a=>!(a.hp<=0&&(a.exploded||time-a.clipStart>=data.presentation.deathDelay)));
   if(battleGL)battleGL.crowdShadowLOD=fps<45;
   const gpuShadows=settings.shadows&&drawEnvironmentShadows(ctx,data,images,visibleActors,time,TUNING.scale,crowded,me);
+  const visibleProjectiles = [...state.projectiles,...(!localWorld?localMotion?.world?.projectiles||[]:[])].filter(visible);
   for(const airborne of [false,true]) {
-  if(airborne)drawTreeCanopies(ctx,data.battleMap,mapCanvas,bounds);
+  if(airborne){drawTreeCanopies(ctx,data.battleMap,mapCanvas,bounds);for(const p of visibleProjectiles.filter(p=>p.bomb))drawProjectile(ctx,data,effectImages,p,typeof p.id==='string'?0:Math.max(0,time-state.time),crowded);}
   for (const a of visibleActors) {
     if(aboveTreeCanopy(a)!==airborne)continue;
     const viewportPoint = screen(a, me);
@@ -1197,7 +1201,7 @@ function drawWorld(me, actors, time) {
     ctx.save();ctx.globalAlpha=isSubmerged(data.battleMap,a)?.64:1;drawSpawnProtection(ctx, data, effectImages, a, a.renderTime ?? time);ctx.restore();
   }
   }
-  const visibleProjectiles = [...state.projectiles,...(!localWorld?localMotion?.world?.projectiles||[]:[])].filter(visible);
+
   projectileTrails.draw(
     ctx,
     visibleProjectiles,
@@ -1205,6 +1209,7 @@ function drawWorld(me, actors, time) {
     Math.max(0, time - state.time), crowded,
   );
   for (const p of visibleProjectiles) {
+    if(p.bomb)continue;
     const wire=unitData(data,p).weapons[p.slot]?.projectile?.wireSeconds;
     if(wire&&time-p.t<wire){const owner=actors.find(a=>a.id===p.owner);if(owner){const start=muzzlePosition(data,owner,p.slot,time);ctx.save();ctx.strokeStyle='#aab6c3aa';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(start.x,start.y-(owner.elevation||0));ctx.lineTo(p.x,p.y-(p.elevation||0));ctx.stroke();ctx.restore();}}
     ctx.save();ctx.globalAlpha=isSubmerged(data.battleMap,p)?.64:1;drawProjectile(ctx, data, effectImages, p, typeof p.id==="string"?0:Math.max(0, time - state.time), crowded);ctx.restore();
@@ -1245,7 +1250,7 @@ function drawWorld(me, actors, time) {
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   const target = actors.find((a) => a.id === me.lock);
-  const lead = target && !unitData(data,me).weapons[me.slot].projectile?.groundTarget
+  const lead = target && unitData(data,me).unit.vehicleController?.type!=='ship' && !unitData(data,me).weapons[me.slot].projectile?.groundTarget
     ? lockAimPoint(
         unitData(data, me),
         me,

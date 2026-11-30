@@ -91,11 +91,15 @@
         }
       }
     },
-    "boostCapacity": 115,
+    "boostCapacity": 0,
     "combatRole": "general",
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
-    "energyImportVersion": 1
+    "energyImportVersion": 1,
+    "duel": {
+      "boostRecoverSpeed": 25,
+      "boostOverHeatRecoverSpeed": 35
+    }
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_75/RX_75.ini",

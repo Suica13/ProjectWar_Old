@@ -26,6 +26,7 @@ export function updateAbilities(world,a,data,dt,input=true){
  if(a.stun||a.entryActive){a.transformPending=false;a.systemCharge=0;a.flying=false;return;}
  if(!input)return;
  const i=a.input;
+ if(unit.vehicleController?.type==='ship'){if(a.shipAimPending||i.system&&!a.shipAimHeld)a.shipAimMode=a.shipAimMode==='direction'?'point':'direction';a.shipAimPending=false;a.shipAimHeld=!!i.system;}
  if(a.transformPending){
   a.transformPending=false;const transform=transformAbility(unit);
   if(transform&&time>=(a.transformReady||0)&&!a.artillery&&!a.attack&&!a.reload){saveFormEquipment(a,data);a.transformed=!a.transformed;const next=unitData(world.data,a);restoreFormEquipment(a,next);if(a.transformed&&transform.deploymentMode)world.moveDisabled(a);a.transformReady=time+(transform.cooldown||.5);a.secondaryClipUntil=0;a.charging=false;a.chargeElapsed=0;a.chargeReleasePending=false;a.missileLockProgress=0;a.missileLockTarget=null;a.clip='Common_Idle';a.clipStart=time;a.primaryRemaining=a.secondaryRemaining=0;world.event('transformToggle',{actor:a.id,unitId:a.unitId,x:a.x,y:a.y,active:a.transformed});}
@@ -45,7 +46,7 @@ export function updateAbilities(world,a,data,dt,input=true){
   if(a.flying||!a.overheated){a.flying=!a.flying;a.flightReady=time+(flight.cooldown||.5);world.event('flightToggle',{actor:a.id,unitId:a.unitId,x:a.x,y:a.y,active:a.flying});}
  }
  a.flightPending=false;a.flightHeld=!!i.flight;
- if(a.flying){
+ if(a.flying&&unit.vehicleController?.type!=='aircraft'){
   a.heat=Math.min(unit.boostCapacity,a.heat+(flight?.heatPerSecond||12)*dt);
   if(a.heat>=unit.boostCapacity||a.overheated){a.flying=false;a.overheated=true;}
  }

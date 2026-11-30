@@ -1,0 +1,742 @@
+{
+  "id": "OMNI_GAT_X103_Railgun",
+  "name": "磁轨炮",
+  "sourceUnit": "GAT_X103",
+  "mountType": "handheld",
+  "weapon": {
+    "id": "OMNI_GAT_X103_Railgun",
+    "name": "磁轨炮",
+    "sourceName": "OMNI_GAT_X103_Railgun",
+    "slot": "primary",
+    "clip": "Common_Shoot_A",
+    "attack": {
+      "steps": [
+        {
+          "animation": "Common_Shoot_A",
+          "delay": 0
+        },
+        {
+          "weaponDisplayIndex": 0,
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 0.75,
+          "requiredParts": [],
+          "delay": 0.3
+        },
+        {
+          "delay": 0.3
+        }
+      ],
+      "startAnimation": null
+    },
+    "changeHeldWeapon": true,
+    "nativeTiming": {
+      "source": "Units/BattleUnits/Weapon/Shell/OMNI_GAT_X103_Railgun.gw",
+      "barrel": "OMNI_GAT_X103_Railgun",
+      "entry": "hiddenAction_OMNI_GAT_X103_Railgun_Fire",
+      "cooldown": 4,
+      "duration": 0.6,
+      "firstShot": 0.3,
+      "lastShot": 0.3,
+      "firingEvents": 1,
+      "projectiles": 1,
+      "secondaryProjectiles": 0,
+      "declaredEnergy": 45,
+      "energyMode": "perVolley",
+      "energyPerEmission": 0,
+      "energy": 45,
+      "actions": [
+        "hiddenAction_OMNI_GAT_X103_Railgun_Fire",
+        "hiddenAction_SetAttackingOn",
+        "hiddenAction_SendEnemyTryAttack_Shoot",
+        "hiddenAction_OMNI_GAT_X103_Railgun_SetWeaponIndex",
+        "hiddenAction_OMNI_GAT_X103_Railgun_B1_Step_1",
+        "hiddenAction_OMNI_GAT_X103_Railgun_Fire_Step_1",
+        "hiddenAction_OMNI_GAT_X103_Railgun_Fire_Step_2",
+        "hiddenAction_OMNI_GAT_X103_Railgun_Fire_Step_Final",
+        "hiddenAction_SetAttackingOff"
+      ]
+    },
+    "category": "other",
+    "rangeRole": "short_secondary",
+    "level": 1,
+    "levelSource": "Units/BattleUnits/Weapon/Shell/OMNI_GAT_X103_Railgun.gw",
+    "source": {
+      "file": "Units/BattleUnits/Weapon/Shell/OMNI_GAT_X103_Railgun.gw",
+      "barrels": [
+        {
+          "id": "OMNI_GAT_X103_Railgun",
+          "x": 11,
+          "y": 40
+        }
+      ]
+    },
+    "muzzle": {
+      "mounts": [
+        {
+          "layer": "OMNI_GAT_X103_Railgun",
+          "point": {
+            "x": -1.3333333333333306,
+            "y": -44
+          }
+        }
+      ]
+    },
+    "localization": {
+      "zh": {
+        "name": "磁轨炮"
+      },
+      "en": {
+        "name": "Railgun"
+      },
+      "ja": {
+        "name": "レールガン"
+      }
+    },
+    "requiredParts": [
+      "rightArm"
+    ],
+    "legacyBalance": {
+      "damageComponents": {
+        "shell": 150
+      },
+      "damagePerShot": 150,
+      "en": 0
+    },
+    "icon": "ui/weapon-icons/ArmGun_1.png",
+    "switchAnimation": false,
+    "balanceStatus": "placeholder",
+    "template": "machine_gun_auto",
+    "type": "shell",
+    "min": 1,
+    "max": 2,
+    "en": 10,
+    "damagePerShot": 1500,
+    "damageComponents": {
+      "shell": 1500
+    },
+    "hitsPerShot": 1,
+    "partBreakModifier": 0.75,
+    "projectile": {
+      "texture": "../../projectiles/RailShell_1.png",
+      "scale": 0.85,
+      "speed": 80,
+      "forwardOffset": -2.5,
+      "rotation": 0,
+      "trail": {
+        "kind": "smoke",
+        "texture": "effects/trails/RocketTrailLine_1.png",
+        "color": "#dddddd",
+        "lifetime": 0.357,
+        "alpha": 0.45,
+        "width": 15.2,
+        "glow": 0
+      }
+    },
+    "hitEffect": "Explosion_Hit_2_XS",
+    "sound": {
+      "file": "../../sounds/RailGun_1.ogg",
+      "volume": 0.85
+    },
+    "targetModifiers": {
+      "air": 0.75,
+      "water": 1,
+      "ground": 1,
+      "space": 1
+    },
+    "muzzleEffects": [
+      "Railgun_Fire_1"
+    ],
+    "nativePayload": {
+      "ShellAPDamage": 7500,
+      "ShellDamage": 2500,
+      "DpDamage": 300,
+      "WeaponAccuracy": 85,
+      "PartBreakModifier": 0.75,
+      "CockpitBreakModifier": 1.25,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiAqua": 1,
+      "AntiAir": 0.75,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "AntiSizeLargeDamage": 1.25,
+      "AntiSizeSmallDamage": 0.75,
+      "AntiSizeLargeAccuracy": 1.25,
+      "AntiSizeSmallAccuracy": 0.75,
+      "AntiBuilding": 0.5,
+      "HeightChangeSpeed": 2,
+      "HeightHitRange": 20,
+      "ProjectileSpeed": 80,
+      "ProjectileSpread": 1,
+      "ProjectileExplosionRange": 30,
+      "ProjectileLife": 25
+    },
+    "antiSize": {
+      "small": {
+        "damage": 0.75,
+        "accuracy": 0.75
+      },
+      "large": {
+        "damage": 1.25,
+        "accuracy": 1.25
+      }
+    },
+    "tuning": {
+      "magazine": 5,
+      "reload": 2,
+      "interval": 1,
+      "windup": 0,
+      "speed": 1200,
+      "range": 1500,
+      "switchTime": 0.1
+    },
+    "energyMode": "magazine",
+    "energyCost": 0,
+    "reloadEnergy": 30,
+    "infiniteAmmo": false,
+    "fireMode": "burst",
+    "presentationFamily": "bazooka",
+    "balanceTemplate": "arm_grenade",
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 0,
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0.2,
+        "barrel": 0
+      }
+    ],
+    "volley": {
+      "count": 2,
+      "interval": 0.2,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        },
+        {
+          "time": 0.2,
+          "barrel": 0
+        }
+      ]
+    },
+    "burst": {
+      "count": 2,
+      "interval": 0.2,
+      "cooldown": 0.13
+    },
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0,
+    "mobilityModifierVersion": 1,
+    "continuousFirePose": false,
+    "readyDisplayIndex": 0,
+    "hit": 85,
+    "sourceHit": 85,
+    "hitMultiplier": 1,
+    "hitBonus": 0,
+    "displayIndex": 0,
+    "actionCost": 2
+  },
+  "presentation": {
+    "layers": [
+      {
+        "name": "OMNI_GAT_X103_Railgun",
+        "texture": "OMNI_GAT_X103_RailGun.png",
+        "bone": "RightArm",
+        "order": 4.5,
+        "scale": 0.75,
+        "rotation": 0,
+        "offset": {
+          "x": 3,
+          "y": 7
+        },
+        "visibleWhen": {
+          "kit": [
+            "standard"
+          ],
+          "weaponDisplayIndex": 0
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      }
+    ],
+    "animations": {
+      "Common_Shoot_A": {
+        "duration": 2,
+        "curves": {
+          "Head": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Eye": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Pelvis": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Body": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -30
+              ],
+              [
+                2,
+                -30
+              ]
+            ]
+          },
+          "LeftArm": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -4.5
+              ],
+              [
+                2,
+                -4.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -30
+              ],
+              [
+                2,
+                -30
+              ]
+            ]
+          },
+          "RightArm": {
+            "x": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                0.2,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "y": [
+              [
+                0,
+                2
+              ],
+              [
+                0.2,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                0.2,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "LeftShoulder": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -4.5
+              ],
+              [
+                2,
+                -4.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -30
+              ],
+              [
+                2,
+                -30
+              ]
+            ]
+          },
+          "RightShoulder": {
+            "x": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "y": [
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -5
+              ],
+              [
+                2,
+                -5
+              ]
+            ]
+          },
+          "LeftWeapon": {
+            "x": [
+              [
+                0,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -1.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -30
+              ]
+            ]
+          },
+          "RightWeapon": {
+            "x": [
+              [
+                0,
+                -0.5
+              ],
+              [
+                0.2,
+                -0.5
+              ],
+              [
+                2,
+                -0.5
+              ]
+            ],
+            "y": [
+              [
+                0,
+                2
+              ],
+              [
+                0.2,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                0.2,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "Attachment12": {
+            "x": [
+              [
+                0,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -1.5
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -30
+              ]
+            ]
+          },
+          "LeftFoot": {
+            "x": [
+              [
+                0,
+                -1
+              ],
+              [
+                2,
+                -1
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -3
+              ],
+              [
+                2,
+                -3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -12
+              ],
+              [
+                2,
+                -12
+              ]
+            ]
+          },
+          "LeftLeg": {
+            "x": [
+              [
+                0,
+                -1
+              ],
+              [
+                2,
+                -1
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -3
+              ],
+              [
+                2,
+                -3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -12
+              ],
+              [
+                2,
+                -12
+              ]
+            ]
+          },
+          "RightFoot": {
+            "y": [
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                4
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          },
+          "RightLeg": {
+            "y": [
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                4
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "textures": {
+      "OMNI_GAT_X103_RailGun.png": "weapons/OMNI_GAT_X103_Railgun/OMNI_GAT_X103_RailGun.png"
+    }
+  }
+}

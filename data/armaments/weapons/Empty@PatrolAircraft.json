@@ -1,0 +1,38 @@
+{
+  "id": "Empty@PatrolAircraft",
+  "name": "无固定副武器",
+  "sourceUnit": "PatrolAircraft",
+  "mountType": "empty",
+  "compatibleUnits": [
+    "PatrolAircraft"
+  ],
+  "weapon": {
+    "id": "Empty",
+    "name": "无固定副武器",
+    "disabled": true,
+    "en": 0,
+    "type": "shell",
+    "damageComponents": {
+      "shell": 0
+    },
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "interval": 1,
+      "windup": 0,
+      "speed": 1,
+      "range": 1
+    },
+    "template": "disabled",
+    "costIncrement": 0,
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0,
+    "mobilityModifierVersion": 1,
+    "slot": "primary"
+  },
+  "presentation": {
+    "layers": [],
+    "animations": {},
+    "textures": {}
+  }
+}

@@ -1,3 +1,5 @@
+import {exhaustMounts,permanentExhaust} from './propulsion-mounts.js';
+import {vehiclePose} from './vehicle-controller.js';
 import {meleeTexture} from './melee-texture.js';
 import {drawBladeGlow,beamMelee,meleeLayer} from './melee-blade.js';
 import {waterAt} from './water-map.js';
@@ -122,6 +124,7 @@ export function runtimePose(data, key, elapsed, loop = false) {
 export function actorLocalPose(data, a, time) {
   if(a.counterStance&&!a.attack&&!a.stun&&a.hp>0)return actorLocalPose(data,{...a,counterStance:null,guarding:true},time);
   data = unitData(data, a);
+  if(data.unit.vehicleController)return vehiclePose(data.unit,a);
   if(a.attack?.skill&&a.hp>0){
     const clip=data.animations[data.skills[0].clip],age=Math.max(0,time-a.clipStart);
     const pose=sample(clip,Math.min(clip.duration,Math.min(age,.24)*1.25));
@@ -558,14 +561,14 @@ function visibilityVariables(a,data,time){
     weaponDisplayIndex:weaponDisplayIndex(a,data,time),
     shieldVisible: a.shield > 0,
     visorClosed: false,
-    thrustActive: false,
+    thrustActive: !!data.unit.vehicleController&&data.unit.vehicleController.type!=='tank'&&a.hp>0&&a.moving&&a.boosting,
     moving: !!a.moving && a.hp > 0,
     onLand,
-    sustainedThrust: a.unitId === "MS_09" && onLand && a.moving && a.hp > 0,
+    sustainedThrust: !!data.unit.vehicleController&&data.unit.vehicleController.type!=='tank'&&a.hp>0&&a.moving&&!a.boosting || a.unitId === "MS_09" && onLand && a.moving && a.hp > 0,
   };
 }
 export function visible(layer, a, data, time, vars) {
-  if(layer.hidden)return false;
+  if(layer.hidden||data?.unit.vehicleController&&/Boost|Thrust/.test(layer.name))return false;
   if((a.inSpace||data?.battleMap?.environment==="space")&&/HoverMove/i.test(layer.texture||""))return false;
   if(layer.tetherWeapon&&data){
     const slot=data.weapons.findIndex(w=>w.id===layer.tetherWeapon),w=data.weapons[slot],tether=w?.projectile?.tether;
@@ -624,7 +627,7 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
   if (!sortedLayers.has(layers)) sortedLayers.set(layers, [...layers].sort((a,b) => a.order-b.order));
   const visibility=visibilityVariables(a,data,time);
   const held=data.weapons[a.attack?.slot??a.slot],glowing=!shadowPass&&a.hp>0&&beamMelee(held);
-  const bodyOrder=data.unit.layers.find(l=>l.name==="Body")?.order??5;
+  const bodyOrder=data.unit.vehicleController?Math.min(...layers.map(l=>l.order||0)):(data.unit.layers.find(l=>l.name==="Body")?.order??5);
   for (const layer of sortedLayers.get(layers)) {
     if (
       !thrustDrawn &&
@@ -632,7 +635,7 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
         bodyOrder
     ) {
       thrustDrawn = true;
-      if (!shadowPass && ((a.inSpace||data.battleMap?.environment==="space") ? a.moving : (a.boosting||a.flying)) && (a.inSpace||data.battleMap?.environment==="space"||!a.overheated || a.attack?.skill || a.systemId&&data.unit.abilities?.find(s=>s.id===a.systemId)?.type==="overboost") && a.hp > 0) drawThrusters(ctx, data, pose, a, time, crowded);
+      if (!shadowPass && data.unit.vehicleController?.type!=='tank' && (permanentExhaust(data.unit)||((a.inSpace||data.battleMap?.environment==="space") ? a.moving : (a.boosting||a.flying))) && (permanentExhaust(data.unit)||a.inSpace||data.battleMap?.environment==="space"||!a.overheated || a.attack?.skill || a.systemId&&data.unit.abilities?.find(s=>s.id===a.systemId)?.type==="overboost") && a.hp > 0) drawThrusters(ctx, data, pose, a, time, crowded);
     }
     if (!visible(layer, a, data, time,visibility)||shadowPass&&(layer.shadowCaster===false||layer.visibleWhen?.sustainedThrust||layer.visibleWhen?.moving||layer.frameFps)) continue;
     const img = images[meleeTexture(layer,a,data)] || images[layer.texture],
@@ -676,13 +679,14 @@ function drawThrusters(ctx, data, pose, a, time, crowded) {
   ctx.rotate(mount.rotation - Math.PI / 2);
   if (!crowded) ctx.globalCompositeOperation = "lighter";
   ctx.globalAlpha *= (a.inSpace||data.battleMap?.environment==="space")?.4:.62;
-  ctx.scale(1.12,1.10);
+
   const pulse = 1 + 0.05 * Math.sin(time * 39) + 0.03 * Math.sin(time * 67);
-  for (const side of [-5, 5]) {
+  for (const nozzle of exhaustMounts(data.unit)) {
     const reversing = Math.cos((a.moveAngle ?? a.angle) - a.angle) < -0.25;
-    const length = 17 * pulse * (reversing ? 0.5 : 1) * ((a.inSpace||data.battleMap?.environment==="space")&&!a.boosting ? .6 : 1);
+    const length = 17 * pulse * (reversing ? 0.5 : 1) * ((permanentExhaust(data.unit)||a.inSpace||data.battleMap?.environment==="space")&&!a.boosting ? .6 : 1);
     ctx.save();
-    ctx.translate(-7, side);
+    ctx.translate(nozzle.y, nozzle.x);
+    ctx.scale(1.12*(nozzle.size||1),1.10*(nozzle.size||1));
     if (crowded) {
       ctx.fillStyle = red?"#ff6476":"#71caff";
       ctx.beginPath();ctx.moveTo(0,-2);ctx.lineTo(-length,0);ctx.lineTo(0,2);ctx.fill();

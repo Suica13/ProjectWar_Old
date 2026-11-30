@@ -1,3 +1,7 @@
+import {exhaustMounts} from './propulsion-mounts.js';
+import {transform,actorLocalPose} from './skeleton.js';
+import {elevationScale} from './elevation-presentation.js';
+import {vehicleFireAngle} from './vehicle-controller.js';
 import {meleeEffectPlacement} from './melee-effect-anchor.js';
 import {SYSTEM_FILTER_FRAMES} from './system-screen-filter.js';
 import {isSubmerged} from './water-map.js';
@@ -276,7 +280,7 @@ export class CombatEffects {
       if(a.systemId&&unitData(this.data,a).unit.abilities?.find(s=>s.id===a.systemId)?.type==='overdrive'){
         const e=this.data.effects.System_Red_Bot;drawEffect(ctx,this.data,this.images,'System_Red_Bot',a.x,a.y-(a.elevation||0),(time-a.systemStartedAt)%e.duration,a.angle);
       }
-      if(a.flying){const e=this.data.effects.Flight_Hover;drawEffect(ctx,this.data,this.images,'Flight_Hover',a.x,a.y,time%e.duration,a.angle);}ctx.restore();
+      if(a.flying&&['MS_07H','MS_07H8'].includes(a.unitId)){const e=this.data.effects.Flight_Hover;drawEffect(ctx,this.data,this.images,'Flight_Hover',a.x,a.y,time%e.duration,a.angle);}ctx.restore();
     }
   }
   draw(ctx, actors, time, listener, enabled, visible = () => true, crowded = false) {
@@ -336,6 +340,14 @@ export class CombatEffects {
         const effect = this.data.effects[id];
         if (!effect || age >= effectDuration(effect)) continue;
         expired = false;
+        if(e.type==='boostStart'&&actor&&['aircraft','ship'].includes(unitData(this.data,actor).unit.vehicleController?.type))continue;
+        if(e.type==='boostStart'&&actor&&unitData(this.data,actor).unit.vehicleController){
+          const model=unitData(this.data,actor),pose=actorLocalPose(model,actor,time),size=TUNING.scale*elevationScale(actor);
+          for(const nozzle of exhaustMounts(model.unit)){
+            const mount=transform(model.unit,{bone:'Body',offset:nozzle},actor.angle,pose);
+            drawEffect(ctx,this.data,this.images,id,actor.x+mount.x*size,actor.y+mount.y*size-(actor.elevation||0),age,mount.rotation-Math.PI/2,size*(nozzle.size||1),crowded,true);
+          }continue;
+        }
         let point = e,
           angle = e.angle || 0,anchorScale=TUNING.scale,anchored=false;
 
@@ -356,7 +368,7 @@ export class CombatEffects {
         if (e.type === "fire" && !e.skill && !isMeleeSlot(unitData(this.data,e),e.slot) && actor?.hp > 0) {
           if (!e.secondary && e.slot !== 2 && actor.slot !== e.slot) continue;
           point = fireMuzzle(actor,e);
-          angle = actor.angle;
+          const model=unitData(this.data,actor);angle = vehicleFireAngle(model.unit,{...actor,shotBarrels:{...actor.shotBarrels,[e.slot]:e.primaryBarrel}},model.weapons[e.slot],e.slot);
         }
         ctx.save();ctx.globalAlpha*=isSubmerged(this.data.battleMap,actor||e)?.64:1;
         if (
@@ -389,7 +401,7 @@ export class CombatEffects {
        if(charging&&a.hp>0&&!a.stun&&weapon?.chargeEffect){
         const point=muzzlePosition(this.data,a,slot,a.renderTime??time),full=elapsed>=weapon.chargeSeconds&&weapon.chargeFullEffect,effect=full?weapon.chargeFullEffect:weapon.chargeEffect;
         const age=full?Math.max(0,time-(fullAt??time))%effectDuration(this.data.effects[effect]):Math.min(2.999,(elapsed||0)/weapon.chargeSeconds*3);
-        drawEffect(ctx,this.data,this.images,effect,point.x,point.y-(a.elevation||0),age,a.angle);
+        drawEffect(ctx,this.data,this.images,effect,point.x,point.y-(a.elevation||0),age,vehicleFireAngle(model.unit,a,weapon,slot));
        }
       }
 

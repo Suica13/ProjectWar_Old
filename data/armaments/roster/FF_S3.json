@@ -1,0 +1,576 @@
+{
+  "unit": {
+    "schemaVersion": 2,
+    "id": "FF_S3",
+    "code": "FF-S3",
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/FF_S3/FF_S3.ini",
+    "materials": {
+      "textures": {
+        "FF_S3_Body_1.png": "textures/FF_S3_Body_1.png",
+        "FF_S3.png": "textures/FF_S3.png",
+        "Boost_1.png": "textures/Boost_1.png",
+        "BoostReversing_1.png": "textures/BoostReversing_1.png"
+      },
+      "icon": "FF_S3.png"
+    },
+    "skeleton": {
+      "Pelvis": {
+        "x": 0,
+        "y": 0
+      },
+      "Body": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftArm": {
+        "x": -9,
+        "y": 0
+      },
+      "RightArm": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftShoulder": {
+        "x": -9,
+        "y": 0
+      },
+      "RightShoulder": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "RightWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment12": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment13": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment15": {
+        "x": 0,
+        "y": 0
+      },
+      "Head": {
+        "x": 0,
+        "y": 0
+      },
+      "Eye": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftFoot": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "LeftLeg": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "RightFoot": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      },
+      "RightLeg": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      }
+    },
+    "layers": [
+      {
+        "name": "BoostReversing",
+        "texture": "BoostReversing_1.png",
+        "bone": "Body",
+        "order": 4,
+        "scale": 2,
+        "scaleX": 1,
+        "scaleY": 1.5,
+        "rotation": 0,
+        "alpha": 0.75,
+        "offset": {
+          "x": -2.5,
+          "y": -12
+        },
+        "frames": 3,
+        "frame": 0,
+        "frameFps": 12,
+        "visibleWhen": {
+          "sustainedThrust": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "Boost",
+        "texture": "Boost_1.png",
+        "bone": "Body",
+        "order": 4.1,
+        "scale": 2,
+        "offset": {
+          "x": -2.5,
+          "y": -15
+        },
+        "scaleY": 1.5,
+        "rotation": 0,
+        "alpha": 0.75,
+        "frames": 3,
+        "frameFps": 12,
+        "frame": 0,
+        "visibleWhen": {
+          "thrustActive": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "Body",
+        "texture": "FF_S3_Body_1.png",
+        "bone": "Body",
+        "order": 5,
+        "scale": 0.5,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {}
+      }
+    ],
+    "animations": {
+      "OnMoving": "../../animations/OnMoving.json",
+      "OnMovingReversing": "../../animations/OnMovingReversing.json",
+      "Common_Dead": "../../animations/Common_Dead__AMX_002.json",
+      "Common_Stun": "../../animations/Common_Stun__AMX_002.json",
+      "Common_Idle": "../../animations/Common_Idle__AntiZakuTank.json",
+      "ImportedIdle": "../../animations/ImportedIdle.json"
+    },
+    "stats": {
+      "hp": 4500,
+      "en": 500,
+      "cost": 100,
+      "adaptability": {
+        "ground": 10,
+        "space": 100,
+        "water": 10,
+        "air": 100,
+        "mountain": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "melee": 0,
+      "shooting": 10,
+      "beam": 0,
+      "shell": 0
+    },
+    "defenses": {
+      "beam": {
+        "percent": 5,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 10,
+        "flat": 50
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 5,
+        "flat": 0
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 0
+    },
+    "sourceStats": {
+      "enBeforeReduction": 500,
+      "enCapacityMultiplier": 1,
+      "hp": 4500,
+      "walkSpeed": 2,
+      "boostSpeed": 3,
+      "turnSpeed": 2.5,
+      "reaction": 135,
+      "shooting": 110,
+      "melee": 100,
+      "nativeTags": [
+        "FF_S3",
+        "Unit",
+        "Aircraft",
+        "EFSF",
+        "0079",
+        "UC"
+      ],
+      "nativeSkills": [
+        "Fighter",
+        "DogFight_A"
+      ],
+      "balanceStatus": "native-level",
+      "accuracy": 115,
+      "unitLevel": 350,
+      "tacticalMoveBeforeBonus": 9,
+      "adaptability": {
+        "ground": 10,
+        "space": 100,
+        "water": 10,
+        "air": 100,
+        "mountain": 10,
+        "atmosphere": 0
+      },
+      "sensors": {
+        "sight": 22,
+        "radar": 550,
+        "antiDetection": 0
+      },
+      "v17BaseHp": 4500,
+      "technologyEra": "0079T1",
+      "actionTurnSpeed": 2.5,
+      "mobilityMoveTarget": 10
+    },
+    "presentation": {
+      "shield": false,
+      "mapScale": 1,
+      "battleScale": 1,
+      "idle": "Common_Idle",
+      "move": "OnMoving",
+      "stagger": "ImportedIdle",
+      "dodge": "ImportedIdle",
+      "deathEffect": "Explosion_Ground_1",
+      "walk": "ImportedIdle",
+      "movement": "aircraft",
+      "moveSoundKey": "moveSound"
+    },
+    "name": "剑鱼",
+    "faction": "EFSF",
+    "tags": [
+      "EFSF",
+      "0079T1"
+    ],
+    "localization": {
+      "zh": {
+        "name": "剑鱼",
+        "description": "联邦军先进地宇战斗机"
+      },
+      "en": {
+        "name": "SaberFish",
+        "description": "Advanced EFSF space-ground fighter"
+      },
+      "ja": {}
+    },
+    "weapons": {
+      "Common_DoubleVulcan_FF_S3": {
+        "ref": "Common_DoubleVulcan_FF_S3__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_FF_S3.gw",
+            "barrels": [
+              {
+                "id": "Common_DoubleVulcan_FF_S3",
+                "x": 1,
+                "y": 6
+              },
+              {
+                "id": "Common_DoubleVulcan_FF_S3_L",
+                "x": -1,
+                "y": 6
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Body",
+                "offset": {
+                  "x": 1,
+                  "y": 6
+                }
+              },
+              {
+                "bone": "Body",
+                "offset": {
+                  "x": -1,
+                  "y": 6
+                }
+              }
+            ]
+          }
+        }
+      },
+      "Common_DoubleVulcan_FF_S3_L": {
+        "ref": "Common_DoubleVulcan_FF_S3_L__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_FF_S3.gw",
+            "barrels": [
+              {
+                "id": "Common_DoubleVulcan_FF_S3",
+                "x": 1,
+                "y": 6
+              },
+              {
+                "id": "Common_DoubleVulcan_FF_S3_L",
+                "x": -1,
+                "y": 6
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Body",
+                "offset": {
+                  "x": 1,
+                  "y": 6
+                }
+              },
+              {
+                "bone": "Body",
+                "offset": {
+                  "x": -1,
+                  "y": 6
+                }
+              }
+            ]
+          },
+          "availability": {
+            "hidden": true,
+            "reasons": [
+              "paired_weapon"
+            ],
+            "mergedInto": "Common_DoubleVulcan_FF_S3"
+          }
+        }
+      },
+      "Common_DoubleMS_FF_S3": {
+        "ref": "Common_DoubleMS_FF_S3__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Shell/Common_DoubleMS_FF_S3.gw",
+            "barrels": [
+              {
+                "id": "Common_DoubleMS_FF_S3",
+                "x": 3,
+                "y": -5
+              },
+              {
+                "id": "Common_DoubleMS_FF_S3_L",
+                "x": -3,
+                "y": -5
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Body",
+                "offset": {
+                  "x": 3,
+                  "y": -5
+                }
+              },
+              {
+                "bone": "Body",
+                "offset": {
+                  "x": -3,
+                  "y": -5
+                }
+              }
+            ]
+          }
+        }
+      },
+      "Common_DoubleMS_FF_S3_L": {
+        "ref": "Common_DoubleMS_FF_S3_L__lv1",
+        "overrides": {
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Shell/Common_DoubleMS_FF_S3.gw",
+            "barrels": [
+              {
+                "id": "Common_DoubleMS_FF_S3",
+                "x": 3,
+                "y": -5
+              },
+              {
+                "id": "Common_DoubleMS_FF_S3_L",
+                "x": -3,
+                "y": -5
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Body",
+                "offset": {
+                  "x": 3,
+                  "y": -5
+                }
+              },
+              {
+                "bone": "Body",
+                "offset": {
+                  "x": -3,
+                  "y": -5
+                }
+              }
+            ]
+          },
+          "availability": {
+            "hidden": true,
+            "reasons": [
+              "paired_weapon"
+            ],
+            "mergedInto": "Common_DoubleMS_FF_S3"
+          }
+        }
+      }
+    },
+    "mechanics": [
+      {
+        "id": "movement",
+        "name": "空中移动：可跨越山岩与水域",
+        "status": "implemented"
+      },
+      {
+        "id": "Fighter",
+        "source": "Template/Unit/Skill/Fighter.gw",
+        "status": "adapted",
+        "name": "战斗机特性"
+      },
+      {
+        "id": "DogFight_A",
+        "source": "Template/Unit/Skill/DogFight_A.gw",
+        "status": "review",
+        "name": "空中缠斗"
+      }
+    ],
+    "weaponKits": [
+      {
+        "id": "standard",
+        "name": "标准装备",
+        "cost": 0
+      }
+    ],
+    "description": "联邦军先进地宇战斗机",
+    "kitAliases": {
+      "standard": "main_0"
+    },
+    "costBalance": {
+      "nativeLevel": 350,
+      "levelMultiplier": 0.25,
+      "published": 100
+    },
+    "nativeLayoutRevision": 1,
+    "deferredWeapons": [],
+    "skills": [],
+    "nativeCombatRevision": 1,
+    "unitTags": [
+      "Aircraft"
+    ],
+    "transport": {
+      "slotCost": 1,
+      "loadTags": [
+        "CanLoadIntoAir"
+      ]
+    },
+    "hangars": [],
+    "refits": [],
+    "pilotForms": [],
+    "production": {
+      "enabled": true,
+      "refitFrom": []
+    },
+    "pairedWeapons": [
+      {
+        "id": "Common_DoubleVulcan_FF_S3",
+        "channels": [
+          {
+            "id": "Common_DoubleVulcan_FF_S3",
+            "weaponId": "Common_DoubleVulcan_FF_S3",
+            "muzzleIndex": 0,
+            "requiredParts": [],
+            "limb": null
+          },
+          {
+            "id": "Common_DoubleVulcan_FF_S3_L",
+            "weaponId": "Common_DoubleVulcan_FF_S3_L",
+            "muzzleIndex": 1,
+            "requiredParts": [],
+            "limb": null
+          }
+        ]
+      }
+    ],
+    "availableFactions": [
+      "EFSF",
+      "AEUG",
+      "TITANS"
+    ],
+    "vehicleController": {
+      "type": "aircraft",
+      "turrets": [],
+      "flightHeight": 30,
+      "inertia": 0.25
+    },
+    "boostCapacity": 115,
+    "mobility": {
+      "moveSpeed": 2,
+      "boostSpeed": 3,
+      "moveRotateSpeed": 143.2394487827058,
+      "boostRotateSpeed": 143.2394487827058,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 1,
+      "moveBackSpeedModifier": 1,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 1,
+      "boostBackSpeedModifier": 1,
+      "boostStartForceSpeed": 1.8666666666666665,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "worldScale": 240,
+      "shield": {},
+      "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+    },
+    "combatRole": "general",
+    "balanceSource": "BattleUniverse",
+    "balanceStatus": "native",
+    "rig": {
+      "version": 1,
+      "space": "legacy-model",
+      "animationSpace": "legacy-model"
+    }
+  },
+  "animations": {},
+  "weapons": [],
+  "skills": [],
+  "kitSlots": {
+    "standard": 1
+  },
+  "kitMainSlots": {
+    "standard": [
+      1,
+      3
+    ]
+  },
+  "kitMelee": {}
+}

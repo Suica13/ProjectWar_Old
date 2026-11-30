@@ -4396,5 +4396,126 @@
         "strikes": 1
       }
     ]
+  },
+  "melee_gbo2_double_DA": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_Double_A",
+        "sourceWindup": 0.25,
+        "hitStart": 0.25,
+        "hitEnd": 0.55,
+        "playbackRate": 1,
+        "animationDuration": 2,
+        "strikes": 2
+      }
+    ]
+  },
+  "melee_gbo2_double_BBLDG": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_B",
+        "sourceWindup": 0.25,
+        "hitStart": 0.25,
+        "hitEnd": 0.55,
+        "playbackRate": 1,
+        "animationDuration": 1.4,
+        "strikes": 2
+      },
+      {
+        "clip": "Common_Melee_B_L",
+        "sourceWindup": 0.25,
+        "hitStart": 0.25,
+        "hitEnd": 0.55,
+        "playbackRate": 1,
+        "animationDuration": 1.4,
+        "strikes": 2
+      },
+      {
+        "clip": "Common_Melee_Double_G",
+        "sourceWindup": 0.25,
+        "hitStart": 0.25,
+        "hitEnd": 0.61,
+        "playbackRate": 1,
+        "animationDuration": 2,
+        "strikes": 8,
+        "spinDegrees": -360,
+        "spinStart": 0.25,
+        "spinDuration": 0.36
+      }
+    ]
+  },
+  "melee_gbo2_double_DHDHL": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_Double_H",
+        "sourceWindup": 0.35,
+        "hitStart": 0.35,
+        "hitEnd": 0.6499999999999999,
+        "playbackRate": 1,
+        "animationDuration": 1.4874999999999998,
+        "strikes": 3
+      },
+      {
+        "clip": "Common_Melee_Double_H_L",
+        "sourceWindup": 0.3,
+        "hitStart": 0.3,
+        "hitEnd": 0.6,
+        "playbackRate": 1,
+        "animationDuration": 1.4874999999999998,
+        "strikes": 3
+      }
+    ]
+  },
+  "melee_gbo2_double_DHDHLDB": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_Double_H",
+        "sourceWindup": 0.35,
+        "hitStart": 0.35,
+        "hitEnd": 0.6499999999999999,
+        "playbackRate": 1,
+        "animationDuration": 1.4874999999999998,
+        "strikes": 3
+      },
+      {
+        "clip": "Common_Melee_Double_H_L",
+        "sourceWindup": 0.3,
+        "hitStart": 0.3,
+        "hitEnd": 0.6,
+        "playbackRate": 1,
+        "animationDuration": 1.4874999999999998,
+        "strikes": 3
+      },
+      {
+        "clip": "Common_Melee_Double_B",
+        "sourceWindup": 0.3,
+        "hitStart": 0.3,
+        "hitEnd": 0.6,
+        "playbackRate": 1,
+        "animationDuration": 2,
+        "strikes": 4
+      }
+    ]
+  },
+  "melee_gbo2_double_DG": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_Double_G",
+        "sourceWindup": 0.25,
+        "hitStart": 0.25,
+        "hitEnd": 0.61,
+        "playbackRate": 1,
+        "animationDuration": 2,
+        "strikes": 8,
+        "spinDegrees": -360,
+        "spinStart": 0.25,
+        "spinDuration": 0.36
+      }
+    ]
   }
 }

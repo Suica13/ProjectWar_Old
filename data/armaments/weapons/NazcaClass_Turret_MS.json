@@ -1,0 +1,428 @@
+{
+  "id": "NazcaClass_Turret_MS",
+  "name": "舰载导弹发射器",
+  "sourceUnit": "NazcaClass",
+  "mountType": "fixed",
+  "compatibleUnits": [
+    "NazcaClass"
+  ],
+  "weapon": {
+    "name": "舰载导弹发射器",
+    "type": "shell",
+    "min": 3,
+    "max": 4,
+    "en": 10,
+    "sourceName": "NazcaClass_Turret_MS",
+    "slot": "primary",
+    "clip": null,
+    "damagePerShot": 1500,
+    "damageComponents": {
+      "shell": 1500
+    },
+    "hitsPerShot": 1,
+    "attack": {
+      "steps": [
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "NazcaClass_Turret_MS_M1",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "NazcaClass_Turret_MS_M2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "NazcaClass_Turret_MS_M1",
+          "delay": 0.75,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "NazcaClass_Turret_MS_M2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "NazcaClass_Turret_MS_M1",
+          "delay": 0.75,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "NazcaClass_Turret_MS_M2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "NazcaClass_Turret_MS_M1",
+          "delay": 0.75,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "NazcaClass_Turret_MS_M2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "NazcaClass_Turret_MS_M1",
+          "delay": 0.75,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "NazcaClass_Turret_MS_M2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "NazcaClass_Turret_MS_M1",
+          "delay": 0.75,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "NazcaClass_Turret_MS_M2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "NazcaClass_Turret_MS_M1",
+          "delay": 0.75,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "NazcaClass_Turret_MS_M2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "NazcaClass_Turret_MS_M1",
+          "delay": 0.75,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "NazcaClass_Turret_MS_M2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "NazcaClass_Turret_MS_M1",
+          "delay": 0.75,
+          "shipDamageBeforeReduction": {}
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 1,
+          "partBreakModifier": 1,
+          "requiredParts": [],
+          "moduleId": "NazcaClass_Turret_MS_M2",
+          "delay": 0,
+          "shipDamageBeforeReduction": {}
+        }
+      ],
+      "startAnimation": null
+    },
+    "partBreakModifier": 1,
+    "changeHeldWeapon": false,
+    "projectile": {
+      "texture": "../../projectiles/Missile_3.png",
+      "scale": 0.35,
+      "speed": 35,
+      "forwardOffset": -5,
+      "rotation": 0,
+      "trail": {
+        "kind": "tracer",
+        "texture": "projectiles/MG_1.png",
+        "color": "#ffe4a0",
+        "lifetime": 0.065,
+        "alpha": 1,
+        "width": 3,
+        "glow": 4,
+        "opaque": true
+      },
+      "homingTurnRate": 2.8
+    },
+    "hitEffect": "Explosion_Hit_1_XS",
+    "sound": {
+      "file": "../../sounds/Missile_1.ogg",
+      "volume": 0.2
+    },
+    "targetModifiers": {
+      "air": 1,
+      "water": 1,
+      "ground": 1,
+      "space": 1
+    },
+    "muzzleEffects": [
+      "BZ_Fire_1_S",
+      "BZ_Fire_1_S"
+    ],
+    "mergedPositions": [
+      "Common_DoubleMS_FF_B2",
+      "Common_DoubleMS_FF_B2_L"
+    ],
+    "category": "missile",
+    "nativePayload": {
+      "ShellDamage": 1500,
+      "DpDamage": 300,
+      "WeaponAccuracy": 100,
+      "PartBreakModifier": 1,
+      "CockpitBreakModifier": 0.5,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiSizeLargeDamage": 1,
+      "AntiSizeSmallDamage": 0.75,
+      "AntiSizeLargeAccuracy": 1,
+      "AntiSizeSmallAccuracy": 0.75,
+      "AntiBuilding": 1,
+      "AntiAqua": 1,
+      "AntiAir": 1,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "HeightHitRange": 20,
+      "HeightChangeSpeed": 2,
+      "ProjectileSpeed": 35,
+      "ProjectileTurnspeed": 1.25,
+      "ProjectileSpread": 0,
+      "ProjectileExplosionRange": 35,
+      "ProjectileLife": 45
+    },
+    "antiSize": {
+      "small": {
+        "damage": 0.75,
+        "accuracy": 0.75
+      },
+      "large": {
+        "damage": 1,
+        "accuracy": 1
+      },
+      "medium": {
+        "damage": 1,
+        "accuracy": 0.75
+      }
+    },
+    "nativeTiming": {
+      "source": "Units/BattleUnits/NazcaClass/NazcaClass_Turret_MS.ini",
+      "barrel": "NazcaClass_Turret_MS",
+      "entry": "automatic_turret",
+      "cooldown": 12,
+      "duration": 6,
+      "firstShot": 0,
+      "lastShot": 6,
+      "firingEvents": 18,
+      "projectiles": 18,
+      "secondaryProjectiles": 0,
+      "declaredEnergy": 12,
+      "energyMode": "perShot",
+      "energyPerEmission": 12,
+      "energy": 216,
+      "actions": []
+    },
+    "displayIndex": 0,
+    "level": 1,
+    "levelSource": "Units/BattleUnits/NazcaClass/NazcaClass_Turret_MS.ini",
+    "localization": {
+      "zh": {
+        "name": "双重导弹发射器"
+      },
+      "en": {
+        "name": "Double Missile Launcher"
+      },
+      "ja": {
+        "name": "二連装ミサイルランチャー"
+      }
+    },
+    "requiredParts": [],
+    "source": {
+      "file": "Units/BattleUnits/NazcaClass/NazcaClass_Turret_MS.ini",
+      "barrels": [
+        {
+          "id": "NazcaClass_Turret_MS",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "id": "NazcaClass_Turret_MS",
+          "x": 3,
+          "y": 0
+        }
+      ]
+    },
+    "muzzle": {
+      "mounts": [
+        {
+          "bone": "Turret_NazcaClass_Turret_MS_M1",
+          "offset": {
+            "x": 3,
+            "y": 0
+          },
+          "alternatingOffsetX": -6
+        },
+        {
+          "bone": "Turret_NazcaClass_Turret_MS_M2",
+          "offset": {
+            "x": 3,
+            "y": 0
+          },
+          "alternatingOffsetX": -6
+        }
+      ]
+    },
+    "id": "NazcaClass_Turret_MS",
+    "balanceTemplate": "native_vehicle",
+    "balanceStatus": "placeholder",
+    "switchAnimation": false,
+    "continuousFirePose": true,
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0.1,
+        "barrel": 0
+      },
+      {
+        "time": 0.2,
+        "barrel": 1
+      },
+      {
+        "time": 0.30000000000000004,
+        "barrel": 0
+      },
+      {
+        "time": 0.4,
+        "barrel": 1
+      },
+      {
+        "time": 0.5,
+        "barrel": 0
+      },
+      {
+        "time": 0.8,
+        "barrel": 0
+      }
+    ],
+    "volley": {
+      "count": 8,
+      "interval": 0.1
+    },
+    "burst": {
+      "count": 8,
+      "interval": 0.1,
+      "cooldown": 3
+    },
+    "energyMode": "magazine",
+    "energyCost": 0,
+    "infiniteAmmo": false,
+    "explicitLifetime": true,
+    "tuning": {
+      "magazine": 3,
+      "reload": 2,
+      "windup": 0,
+      "switchTime": 0.1,
+      "interval": 1,
+      "speed": 1200,
+      "range": 1500,
+      "lifetime": 2
+    },
+    "icon": "ui/weapon-icons/Missile_1.png",
+    "accuracyDefaultsVersion": 1,
+    "lockSeconds": 2,
+    "readyDisplayIndex": 0,
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0,
+    "mobilityModifierVersion": 1,
+    "hit": 100,
+    "sourceHit": 100,
+    "hitMultiplier": 1,
+    "hitBonus": 0,
+    "moduleIds": [
+      "NazcaClass_Turret_MS_M1",
+      "NazcaClass_Turret_MS_M2"
+    ],
+    "actionCost": 2,
+    "shipDamageBeforeReduction": {
+      "damagePerShot": 1500,
+      "damageComponents": {
+        "shell": 1500
+      }
+    },
+    "shipDamageMultiplier": 0.75,
+    "reloadEnergy": 30
+  },
+  "presentation": {
+    "layers": [],
+    "animations": {},
+    "textures": {}
+  }
+}

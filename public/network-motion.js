@@ -61,6 +61,7 @@ export class SnapshotTimeline {
       }
       return Object.assign(view(fraction<1?b:a),{x:b.x+(a.x-b.x)*fraction,y:b.y+(a.y-b.y)*fraction,
         angle:b.angle+wrap(a.angle-b.angle)*fraction,
+        turretAngles:a.turretAngles?Object.fromEntries(Object.entries(a.turretAngles).map(([k,v])=>[k,(b.turretAngles?.[k]??v)+wrap(v-(b.turretAngles?.[k]??v))*fraction])):undefined,
         moveAngle:(b.moveAngle||0)+wrap((a.moveAngle||0)-(b.moveAngle||0))*fraction,
         boostAge:b.boosting&&a.boosting?(b.boostAge||0)+((a.boostAge||0)-(b.boostAge||0))*fraction:(fraction<1?b:a).boostAge,
         elevation:(b.elevation||0)+((a.elevation||0)-(b.elevation||0))*fraction});
@@ -100,7 +101,7 @@ export class LocalMotion {
    const oldClip=old.clip,oldClipStart=old.clipStart;
    if(disabled)own.disabledMotion=wasDisabled?structuredClone(old.disabledMotion):{x:old.vx||0,y:old.vy||0};
    // Preserve local action edge state along with pilot-owned fields.
-   for(const k of ['secondarySwitchPending','transformPending','firePressPending','flightPending','reloadPending','secondaryHeld','secondaryPending','skillPending','meleeBuffered','chargeReleasePending'])own[k]=old[k];
+   for(const k of ['shipAimPending','secondarySwitchPending','transformPending','firePressPending','flightPending','reloadPending','secondaryHeld','secondaryPending','skillPending','meleeBuffered','chargeReleasePending'])own[k]=old[k];
    if(a.entryActive){for(const k of ['entryActive','entryStartedAt','entryLandedAt','entryOffsetX','entryOffsetY'])own[k]=old[k];}
    if((a.counterRevision||0)!==(this.author?.counterRevision||0)){
      const offset=this.world.time-state.time,server=pilotState(a,offset);

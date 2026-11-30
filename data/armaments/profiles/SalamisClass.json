@@ -1,0 +1,313 @@
+{
+  "layers": [
+    {
+      "name": "BoostLoop",
+      "bone": "Body",
+      "texture": "Boost_1.png",
+      "order": 0,
+      "frames": 3,
+      "frameFps": 12,
+      "scale": 5,
+      "scaleX": 0.65,
+      "offset": {
+        "x": -2.5,
+        "y": -140
+      },
+      "alpha": 0.75,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "SalamisClass_Turret_BeamCannon_R1",
+      "bone": "BeamCannon_R1",
+      "moduleId": "SalamisClass_Turret_BeamCannon_R1",
+      "texture": "SalamisClass_Turret_BeamCannon_2.png",
+      "order": 1.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "SalamisClass_Turret_BeamCannon_L1",
+      "bone": "BeamCannon_L1",
+      "moduleId": "SalamisClass_Turret_BeamCannon_L1",
+      "texture": "SalamisClass_Turret_BeamCannon_2.png",
+      "order": 1.001,
+      "scale": 1.25,
+      "scaleX": -1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "SalamisClass_Turret_BeamCannon_R2",
+      "bone": "BeamCannon_R2",
+      "moduleId": "SalamisClass_Turret_BeamCannon_R2",
+      "texture": "SalamisClass_Turret_BeamCannon_2.png",
+      "order": 1.001,
+      "scale": 1.25,
+      "scaleX": -1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "SalamisClass_Turret_BeamCannon_L2",
+      "bone": "BeamCannon_L2",
+      "moduleId": "SalamisClass_Turret_BeamCannon_L2",
+      "texture": "SalamisClass_Turret_BeamCannon_2.png",
+      "order": 1.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "Hull",
+      "bone": "Body",
+      "texture": "SalamisClass_Body_1.png",
+      "order": 2,
+      "scale": 1.25
+    },
+    {
+      "name": "SalamisClass_Turret_BeamCannon_M1",
+      "bone": "BeamCannon_M1",
+      "moduleId": "SalamisClass_Turret_BeamCannon_M1",
+      "texture": "SalamisClass_Turret_BeamCannon_1.png",
+      "order": 3.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "SalamisClass_Turret_BeamCannon_M2",
+      "bone": "BeamCannon_M2",
+      "moduleId": "SalamisClass_Turret_BeamCannon_M2",
+      "texture": "SalamisClass_Turret_BeamCannon_1.png",
+      "order": 3.001,
+      "scale": 1.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "SalamisClass_Turret_AA_L1",
+      "bone": "AA_L1",
+      "moduleId": "SalamisClass_Turret_AA_L1",
+      "texture": "SalamisClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "SalamisClass_Turret_AA_R1",
+      "bone": "AA_R1",
+      "moduleId": "SalamisClass_Turret_AA_R1",
+      "texture": "SalamisClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "SalamisClass_Turret_AA_L2",
+      "bone": "AA_L2",
+      "moduleId": "SalamisClass_Turret_AA_L2",
+      "texture": "SalamisClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "SalamisClass_Turret_AA_R2",
+      "bone": "AA_R2",
+      "moduleId": "SalamisClass_Turret_AA_R2",
+      "texture": "SalamisClass_Turret_AA_1.png",
+      "order": 3.001,
+      "scale": 0.85,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "SalamisClass_Turret_MG_L1",
+      "bone": "MG_L1",
+      "moduleId": "SalamisClass_Turret_MG_L1",
+      "texture": "SalamisClass_Turret_MG_1.png",
+      "order": 3.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "SalamisClass_Turret_MG_R1",
+      "bone": "MG_R1",
+      "moduleId": "SalamisClass_Turret_MG_R1",
+      "texture": "SalamisClass_Turret_MG_1.png",
+      "order": 3.001,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "SalamisClass_Turret_MS_L1",
+      "bone": "MS_L1",
+      "moduleId": "SalamisClass_Turret_MS_L1",
+      "texture": "SalamisClass_Turret_MS_1.png",
+      "order": 3.005,
+      "scale": 1,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rotation": -45,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "SalamisClass_Turret_MS_R1",
+      "bone": "MS_R1",
+      "moduleId": "SalamisClass_Turret_MS_R1",
+      "texture": "SalamisClass_Turret_MS_1.png",
+      "order": 3.005,
+      "scale": 1,
+      "scaleX": -1,
+      "scaleY": 1,
+      "rotation": 45,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  ],
+  "materials": {
+    "SalamisClass.png": "textures/SalamisClass.png",
+    "SalamisClass_Body_1.png": "textures/SalamisClass_Body_1.png",
+    "Boost_1.png": "textures/Boost_1.png",
+    "SalamisClass_Turret_BeamCannon_1.png": "textures/SalamisClass_Turret_BeamCannon_1.png",
+    "SalamisClass_Turret_BeamCannon_2.png": "textures/SalamisClass_Turret_BeamCannon_2.png",
+    "SalamisClass_Turret_MS_1.png": "textures/SalamisClass_Turret_MS_1.png",
+    "SalamisClass_Turret_AA_1.png": "textures/SalamisClass_Turret_AA_1.png",
+    "SalamisClass_Turret_MG_1.png": "textures/SalamisClass_Turret_MG_1.png"
+  },
+  "animations": {
+    "ShipIdle": {
+      "duration": 1,
+      "curves": {}
+    },
+    "Common_Idle": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMoving": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMovingWalk": {
+      "duration": 1,
+      "bones": {}
+    },
+    "OnMovingReversing": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Guard": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Dead": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Stun": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Daze": {
+      "duration": 1,
+      "bones": {}
+    },
+    "Common_Stagger": {
+      "duration": 1,
+      "bones": {}
+    }
+  },
+  "originalSlots": {
+    "1": "SalamisClass_Turret_BeamCannon",
+    "3": "SalamisClass_Turret_MS"
+  },
+  "originalKitMelee": {},
+  "originalKitSlots": {
+    "standard": 1
+  },
+  "originalKitMainSlots": {
+    "standard": [
+      1,
+      3
+    ]
+  },
+  "originalKits": [
+    {
+      "id": "standard",
+      "name": "标准装备",
+      "cost": 0
+    }
+  ]
+}

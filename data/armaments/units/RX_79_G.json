@@ -178,7 +178,11 @@
     "combatRole": "general",
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
-    "energyImportVersion": 1
+    "energyImportVersion": 1,
+    "duel": {
+      "boostRecoverSpeed": 25,
+      "boostOverHeatRecoverSpeed": 35
+    }
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_79_G/RX_79_G.ini",

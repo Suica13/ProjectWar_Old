@@ -1,0 +1,240 @@
+{
+  "id": "TMF_A_802_Turret_Railgun",
+  "name": "磁轨炮",
+  "sourceUnit": "TMF_A_802",
+  "mountType": "fixed",
+  "compatibleUnits": [
+    "TMF_A_802"
+  ],
+  "weapon": {
+    "id": "TMF_A_802_Turret_Railgun",
+    "name": "磁轨炮",
+    "sourceName": "TMF_A_802_Turret_Railgun",
+    "slot": "primary",
+    "clip": null,
+    "attack": {
+      "steps": [
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 0.75,
+          "requiredParts": [],
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "muzzleIndex": 0,
+          "partBreakModifier": 0.75,
+          "requiredParts": [],
+          "delay": 0.2
+        }
+      ],
+      "startAnimation": null
+    },
+    "changeHeldWeapon": false,
+    "nativeTiming": {
+      "source": "Units/BattleUnits/TMF_A_802/TMF_A_802_Turret_Railgun.ini",
+      "barrel": "TMF_A_802_Turret_Railgun",
+      "entry": "automatic_turret",
+      "cooldown": 2.5,
+      "duration": 0.2,
+      "firstShot": 0,
+      "lastShot": 0.2,
+      "firingEvents": 2,
+      "projectiles": 2,
+      "secondaryProjectiles": 0,
+      "declaredEnergy": 25,
+      "energyMode": "perShot",
+      "energyPerEmission": 25,
+      "energy": 50,
+      "actions": []
+    },
+    "category": "other",
+    "rangeRole": "short_secondary",
+    "level": 1,
+    "levelSource": "Units/BattleUnits/TMF_A_802/TMF_A_802_Turret_Railgun.ini",
+    "source": {
+      "file": "Units/BattleUnits/TMF_A_802/TMF_A_802_Turret_Railgun.ini",
+      "barrels": [
+        {
+          "id": "TMF_A_802_Turret_Railgun",
+          "x": 8,
+          "y": 11
+        }
+      ]
+    },
+    "muzzle": {
+      "mounts": [
+        {
+          "bone": "BackTurret0",
+          "offset": {
+            "x": 8,
+            "y": 11
+          },
+          "alternatingOffsetX": -16
+        }
+      ]
+    },
+    "localization": {
+      "zh": {
+        "name": "磁轨炮"
+      },
+      "en": {
+        "name": "Railgun"
+      },
+      "ja": {
+        "name": "レールガン"
+      }
+    },
+    "requiredParts": [],
+    "legacyBalance": {
+      "damageComponents": {
+        "shell": 150
+      },
+      "damagePerShot": 150,
+      "en": 0
+    },
+    "icon": "ui/weapon-icons/ArmGun_1.png",
+    "switchAnimation": false,
+    "balanceStatus": "placeholder",
+    "template": "machine_gun_auto",
+    "type": "shell",
+    "min": 1,
+    "max": 4,
+    "en": 10,
+    "damagePerShot": 1500,
+    "damageComponents": {
+      "shell": 1500
+    },
+    "hitsPerShot": 1,
+    "partBreakModifier": 0.75,
+    "projectile": {
+      "texture": "../../projectiles/RailShell_1.png",
+      "scale": 0.85,
+      "speed": 80,
+      "forwardOffset": -2.5,
+      "rotation": 0,
+      "trail": {
+        "kind": "smoke",
+        "texture": "effects/trails/RocketTrailLine_1.png",
+        "color": "#dddddd",
+        "lifetime": 0.357,
+        "alpha": 0.45,
+        "width": 15.2,
+        "glow": 0
+      }
+    },
+    "hitEffect": "Explosion_Hit_2_XS",
+    "sound": {
+      "file": "../../sounds/RailGun_1.ogg",
+      "volume": 0.5
+    },
+    "targetModifiers": {
+      "air": 0.75,
+      "water": 1,
+      "ground": 1,
+      "space": 1
+    },
+    "muzzleEffects": [
+      "Railgun_Fire_1"
+    ],
+    "nativePayload": {
+      "ShellAPDamage": 1000,
+      "ShellDamage": 2500,
+      "DpDamage": 300,
+      "WeaponAccuracy": 85,
+      "PartBreakModifier": 0.75,
+      "CockpitBreakModifier": 1.25,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiAqua": 1,
+      "AntiAir": 0.75,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "AntiSizeLargeDamage": 1.25,
+      "AntiSizeSmallDamage": 0.75,
+      "AntiSizeLargeAccuracy": 1.25,
+      "AntiSizeSmallAccuracy": 0.75,
+      "AntiBuilding": 0.5,
+      "HeightChangeSpeed": 2,
+      "HeightHitRange": 20,
+      "ProjectileSpeed": 80,
+      "ProjectileSpread": 1,
+      "ProjectileExplosionRange": 30,
+      "ProjectileLife": 25
+    },
+    "antiSize": {
+      "small": {
+        "damage": 0.75,
+        "accuracy": 0.75
+      },
+      "large": {
+        "damage": 1.25,
+        "accuracy": 1.25
+      }
+    },
+    "tuning": {
+      "magazine": 5,
+      "reload": 2,
+      "interval": 1,
+      "windup": 0,
+      "speed": 1200,
+      "range": 1500,
+      "switchTime": 0.1
+    },
+    "energyMode": "magazine",
+    "energyCost": 0,
+    "reloadEnergy": 30,
+    "infiniteAmmo": false,
+    "fireMode": "burst",
+    "presentationFamily": "bazooka",
+    "balanceTemplate": "arm_grenade",
+    "accuracyDefaultsVersion": 1,
+    "costIncrement": 0,
+    "fireCycle": [
+      {
+        "time": 0,
+        "barrel": 0
+      },
+      {
+        "time": 0.2,
+        "barrel": 0
+      }
+    ],
+    "volley": {
+      "count": 2,
+      "interval": 0.2,
+      "schedule": [
+        {
+          "time": 0,
+          "barrel": 0
+        },
+        {
+          "time": 0.2,
+          "barrel": 0
+        }
+      ]
+    },
+    "burst": {
+      "count": 2,
+      "interval": 0.2,
+      "cooldown": 0.13
+    },
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0,
+    "mobilityModifierVersion": 1,
+    "continuousFirePose": false,
+    "readyDisplayIndex": 0,
+    "hit": 85,
+    "sourceHit": 85,
+    "hitMultiplier": 1,
+    "hitBonus": 0,
+    "attackRounds": 1,
+    "actionCost": 2
+  },
+  "presentation": {
+    "layers": [],
+    "animations": {},
+    "textures": {}
+  }
+}

@@ -250,7 +250,7 @@ export class BaseUI {
       ["\u653b\u51fb",v=>rating(v,[[x=>100+x.attackBonuses.shooting,.35],[x=>100+x.attackBonuses.beam,.075],[x=>100+x.attackBonuses.shell,.075],[x=>100+x.attackBonuses.melee,.5]])],
       ["\u7eed\u822a",v=>rating(v,[[x=>x.stats.en,1]])],
       ["\u9632\u5fa1",v=>rating(v,[[x=>['shell','beam','melee','dp'].reduce((n,k)=>n+(x.defenses[k]?.percent??0),0),.7],[x=>['shell','beam','melee','dp'].reduce((n,k)=>n+(x.defenses[k]?.flat??0),0),.3]])],
-      ["\u63a8\u8fdb",v=>rating(v,[[boost,.4],[x=>x.boostCapacity??100,.4],[x=>x.duel?.boostRecoverSpeed??20,.2]])],
+      ["\u63a8\u8fdb",v=>rating(v,[[boost,.4],[x=>x.boostCapacity??100,.4],[x=>x.duel?.boostRecoverSpeed??25,.2]])],
     ];
     const point=(i,r)=>[200+Math.cos(-Math.PI/2+i*Math.PI/3)*r,160+Math.sin(-Math.PI/2+i*Math.PI/3)*r];
     const polygon=r=>axes.map((_,i)=>point(i,r).join(",")).join(" ");
@@ -300,8 +300,8 @@ export class BaseUI {
       ["\u63a8\u8fdb\u8f6c\u5411",Math.round(reducedTurnSpeed(u,u.mobility?.boostRotateSpeed??u.sourceStats.turnSpeed*180/Math.PI)),360,"\u00b0/s"],
       ["\u63a8\u8fdb\u5668\u5bb9\u91cf",u.boostCapacity??100,200,""],
       ["\u63a8\u8fdb\u6d88\u8017",u.duel?.boostFuelUsePerSecond??10,100,"/s"],
-      ["\u63a8\u8fdb\u6062\u590d",u.duel?.boostRecoverSpeed??20,100,"/s"],
-      ["\u8fc7\u70ed\u6062\u590d",u.duel?.boostOverHeatRecoverSpeed??30,100,"/s"],
+      ["\u63a8\u8fdb\u6062\u590d",u.duel?.boostRecoverSpeed??25,100,"/s"],
+      ["\u8fc7\u70ed\u6062\u590d",u.duel?.boostOverHeatRecoverSpeed??35,100,"/s"],
     ])addBar(performance,label,value,max,suffix);
     const bonuses=document.createElement("div");bonuses.className="custom-performance unit-bonuses";
     for(const [key,label] of Object.entries({shooting:"\u5c04\u51fb\u52a0\u6210",melee:"\u683c\u6597\u52a0\u6210",beam:"\u5149\u675f\u52a0\u6210",shell:"\u5b9e\u5f39\u52a0\u6210"}))addBar(bonuses,label,u.attackBonuses[key]??0,100,"%");
@@ -556,7 +556,7 @@ export class BaseUI {
       const metrics=document.createElement('span');metrics.className='custom-card-metrics';metrics.innerHTML='<span class="formation-cost" title="COST"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg><b></b></span><span class="formation-cd" title="CD"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 5V2m0 6v5l3 2"/></svg><b></b></span>';
       metrics.querySelector('.formation-cost b').textContent=`${loadoutCost(this.data,id,kit)}C`;metrics.querySelector('.formation-cd b').textContent=`${respawnSeconds(this.data,id,kit)}S`;
       const terrain=document.createElement('span');terrain.className='custom-card-terrain';
-      for(const [key,label] of [['ground','\u5730\u9762'],['space','\u5b87\u5b99']]){const tag=document.createElement('span');tag.className=key;tag.textContent=label;tag.classList.toggle('inactive',!(u.stats.adaptability?.[key]>=90));terrain.append(tag);}
+      for(const [key,label] of [['ground','\u5730\u9762'],['space','\u5b87\u5b99']]){const tag=document.createElement('span');tag.className=key;tag.textContent=label;tag.classList.toggle('inactive',!((u.stats.adaptability?.[key]>=90||key==='ground'&&u.stats.adaptability?.air>=90)));terrain.append(tag);}
       const equipment=document.createElement('span');equipment.className='custom-card-equipment';
       const parts=document.createElement('span');parts.className='custom-card-parts';parts.setAttribute('aria-label','\u96f6\u4ef6');for(let i=0;i<4;i++){const slot=document.createElement('i');slot.title=`\u96f6\u4ef6 ${i+1} / \u672a\u88c5\u5907`;parts.append(slot);}equipment.append(parts);
       const loadout=document.createElement("span");loadout.className="custom-card-kit";loadout.title=equipmentName(unitData(this.data,id),kit);const kitText=document.createElement("span");kitText.textContent=loadout.title;loadout.append(kitText);

@@ -3178,3 +3178,11 @@ header .mission {
 
 @media(min-width:651px){.settings-section:first-child{grid-row:span 3}.settings-section:not(:first-child){grid-column:2}}
 #settingsStorage button{max-width:100%;white-space:normal;overflow-wrap:anywhere}.settings-actions{flex-shrink:0}
+
+.ship-fire-control{padding:8px;border:1px solid #43818b;background:#102730eF;max-height:220px;overflow:auto;min-width:0;font-size:12px}
+.ship-fire-control[hidden]{display:none}.ship-fire-control>strong{display:block;color:#8ee8ed;margin-bottom:7px}
+.ship-turret-group{display:flex;flex-wrap:wrap;gap:4px;padding:5px 0;border-top:1px solid #34515b}
+.ship-turret-group>span:first-child{width:100%;color:#dcebf0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ship-turret-state{padding:3px 5px;border:1px solid #44616c;color:#96a7ae;background:#21343c}
+.ship-turret-state.ready{color:#a1f6be;border-color:#429e6b}.ship-turret-state.turning{color:#ffe09a;border-color:#a98a41}.ship-turret-state.cooldown{color:#9cd9fc;border-color:#497c9c}
+@media(max-width:760px){.ship-fire-control{max-height:140px;font-size:10px}}

@@ -1,0 +1,137 @@
+{
+  "unit": "TMF_A_802",
+  "wip": true,
+  "allowedWeapons": [],
+  "handheldSlots": {},
+  "fixedSlots": {
+    "0": "EF_BeamSaber_BF_B",
+    "1": "TMF_A_802_Turret_Railgun",
+    "2": "none@TMF_A_802",
+    "3": "TMF_A_802_Turret_MS"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "standard",
+      "nativeEquipmentIndex": 0,
+      "name": "磁轨炮套件",
+      "cost": 0
+    },
+    {
+      "id": "missile",
+      "nativeEquipmentIndex": 1,
+      "name": "导弹发射器套件",
+      "cost": 0
+    }
+  ],
+  "kitSlots": {
+    "standard": 1,
+    "missile": 3
+  },
+  "kitMainSlots": {
+    "standard": [
+      0,
+      1
+    ],
+    "missile": [
+      0,
+      3
+    ]
+  },
+  "actions": [
+    "Common_Push_A@TMF_A_802"
+  ],
+  "attributes": {
+    "name": "巴库",
+    "stats": {
+      "hp": 25000,
+      "en": 1125,
+      "cost": 200,
+      "adaptability": {
+        "ground": 100,
+        "space": 50,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 20,
+      "melee": 20,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 5,
+        "flat": 37.5
+      },
+      "beam": {
+        "percent": 5,
+        "flat": 25
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 25
+      },
+      "dp": {
+        "percent": 5,
+        "flat": 7.5
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 0.5,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "mobility": {
+      "moveSpeed": 0.7541666666666667,
+      "boostSpeed": 1.6083333333333332,
+      "moveRotateSpeed": 125.26761414789407,
+      "boostRotateSpeed": 125.26761414789407,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 0.9,
+      "moveBackSpeedModifier": 0.8,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 0.85,
+      "boostBackSpeedModifier": 0.7,
+      "boostStartForceSpeed": 1.8666666666666665,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "worldScale": 240,
+      "shield": {
+        "shieldMoveSpeedPerBuff": 0.95,
+        "shieldBoostSpeedPerBuff": 0.95
+      },
+      "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+    },
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
+  }
+}

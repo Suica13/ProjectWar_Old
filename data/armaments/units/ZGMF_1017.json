@@ -1,0 +1,163 @@
+{
+  "unit": "ZGMF_1017",
+  "wip": true,
+  "allowedWeapons": [
+    "ZAFT_ZGMF_1017_SB_A@ZGMF_1017",
+    "ZAFT_ZGMF_1017_MG@ZGMF_1017",
+    "ZAFT_ZGMF_1017_BZ"
+  ],
+  "handheldSlots": {
+    "0": "ZAFT_ZGMF_1017_SB_A@ZGMF_1017",
+    "4": "ZAFT_ZGMF_1017_MG@ZGMF_1017",
+    "5": "ZAFT_ZGMF_1017_BZ"
+  },
+  "fixedSlots": {
+    "1": "ZAFT_ZGMF_1017_LegMS",
+    "2": "none@ZGMF_1017",
+    "3": "ZAFT_ZGMF_1017_LegMS_L"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "kit_2",
+      "name": "机枪套件",
+      "cost": 0
+    },
+    {
+      "id": "kit_3",
+      "name": "ZAFT ZGMF 1017 BZ套件",
+      "cost": 0
+    },
+    {
+      "id": "kit_0",
+      "name": "腿部导弹发射器套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "腿部导弹发射器套件"
+        },
+        "en": {
+          "name": "Leg Missile Launcher Kit"
+        },
+        "ja": {
+          "name": "脚部ミサイルランチャー装備"
+        }
+      }
+    }
+  ],
+  "kitSlots": {
+    "kit_2": 4,
+    "kit_3": 5,
+    "kit_0": 1
+  },
+  "kitMainSlots": {
+    "kit_2": [
+      0,
+      4
+    ],
+    "kit_3": [
+      0,
+      5
+    ],
+    "kit_0": [
+      0,
+      1
+    ]
+  },
+  "actions": [
+    "Common_Push_A@ZGMF_1017"
+  ],
+  "attributes": {
+    "name": "金恩",
+    "stats": {
+      "hp": 21300,
+      "en": 750,
+      "cost": 125,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 50,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 10,
+      "melee": 5,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 5,
+        "flat": 17.5
+      },
+      "beam": {
+        "percent": 2.5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 2.5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 2.5,
+        "flat": 0
+      },
+      "sp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 0.5,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 115,
+    "mobility": {
+      "moveSpeed": 0.7541666666666667,
+      "boostSpeed": 1.6083333333333332,
+      "moveRotateSpeed": 125.26761414789407,
+      "boostRotateSpeed": 125.26761414789407,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 0.9,
+      "moveBackSpeedModifier": 0.8,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 0.85,
+      "boostBackSpeedModifier": 0.7,
+      "boostStartForceSpeed": 1.8666666666666665,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "worldScale": 240,
+      "shield": {
+        "shieldMoveSpeedPerBuff": 0.95,
+        "shieldBoostSpeedPerBuff": 0.95
+      },
+      "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+    },
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
+  }
+}

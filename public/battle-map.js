@@ -28,7 +28,7 @@ function hqExitState(map,actor,radius){
  return state.allowed;
 }
 export function resolveMapCollision(map, actor, radius = 32) {
-  if(actor.flying&&(actor.elevation||0)>48)return;
+  if(map?.environment!=='space'&&actor.flying&&(actor.elevation||0)>48)return;
   if (!map) return;
   const exits=hqExitState(map,actor,radius);
   for (let pass = 0; pass < 3; pass++)

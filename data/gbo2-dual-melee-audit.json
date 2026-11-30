@@ -1,0 +1,22 @@
+{
+  "source": "GundamWars_BattleOperation2_V5",
+  "unitSource": "MSZ-006A1_TestColor",
+  "added": [
+    "GBO2_EF_BeamSaber_Double_DA",
+    "GBO2_EF_BeamSaber_Double_DA_Lv2",
+    "GBO2_EF_BeamSaber_Double_BBLDG",
+    "GBO2_EF_BeamSaber_Double_BBLDG_Lv2",
+    "GBO2_EF_BeamSaber_Double_DHDHL",
+    "GBO2_EF_BeamSaber_Double_DHDHL_Lv2",
+    "GBO2_EF_BeamSaber_Double_DHDHLDB",
+    "GBO2_EF_BeamSaber_Double_DHDHLDB_Lv2",
+    "EF_BeamDagger_Double_DG",
+    "EF_BeamDagger_Double_DG_Lv2",
+    "GBO2_EF_BeamSaber_Double_DHDHLDB_Blue",
+    "GBO2_EF_BeamSaber_Double_DHDHLDB_Blue_Lv2"
+  ],
+  "existing": [],
+  "notes": [
+    "Double_DE already uses Double_G; do not duplicate that saber variant."
+  ]
+}

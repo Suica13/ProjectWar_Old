@@ -1,0 +1,39 @@
+{
+  "id": "none@GAT_01D1",
+  "name": "无固定副武器",
+  "sourceUnit": "GAT_01D1",
+  "mountType": "empty",
+  "compatibleUnits": [
+    "GAT_01D1"
+  ],
+  "weapon": {
+    "id": "none",
+    "name": "无固定副武器",
+    "disabled": true,
+    "en": 0,
+    "type": "shell",
+    "damageComponents": {
+      "shell": 0
+    },
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "interval": 1,
+      "windup": 0,
+      "speed": 1,
+      "range": 1
+    },
+    "template": "disabled",
+    "costIncrement": 0,
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0,
+    "mobilityModifierVersion": 1,
+    "continuousFirePose": false,
+    "readyDisplayIndex": 0
+  },
+  "presentation": {
+    "layers": [],
+    "animations": {},
+    "textures": {}
+  }
+}
