@@ -1,5 +1,6 @@
+import {presentationPose} from './presentation-pose.js';
 import {unitData} from './catalog.js';
-import {actorLocalPose,transform,visible} from './skeleton.js';
+import {transform,visible} from './skeleton.js';
 import {elevationScale} from './elevation-presentation.js';
 import {isSubmerged} from './water-map.js';
 
@@ -20,7 +21,7 @@ export class MeleeTrails{
   if(!record){record={identity,time,tracks:new Map()};this.actors.set(a.id,record);if(this.actors.size>64)this.actors.delete(this.actors.keys().next().value);}
   record.time=time;
   if(active){
-   const pose=actorLocalPose(data,a,time),textures=images.units?.[data.unit.id]||images,size=scale*elevationScale(a);
+   const pose=presentationPose(root,a,time),textures=images.units?.[data.unit.id]||images,size=scale*elevationScale(a);
    for(const layer of data.unit.layers){
     if(!meleeLayer(layer,w)||!visible(layer,a,data,time))continue;
     const image=textures[layer.texture];if(!image)continue;const beam=beamMelee(w),spec=blade(image,layer,beam);if(!spec)continue;

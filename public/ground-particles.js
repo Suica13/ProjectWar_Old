@@ -52,7 +52,7 @@ export class GroundParticles {
           const vx=distance>1?a.x-dustX:a.vx,vy=distance>1?a.y-dustY:a.vy;
           for(let i=1;i<=count;i++){
             const t=i/count;
-            this.emitDust({...a,x:dustX+(a.x-dustX)*t,y:dustY+(a.y-dustY)*t,vx,vy},dustAt+elapsed*t);
+            this.emitDust({angle:a.angle,submerged:a.submerged,overWater:a.overWater,x:dustX+(a.x-dustX)*t,y:dustY+(a.y-dustY)*t,vx,vy},dustAt+elapsed*t);
           }
           dustAt=time;dustX=a.x;dustY=a.y;
         }

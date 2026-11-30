@@ -266,7 +266,7 @@ export class CombatEffects {
   updateMotion(actors,time,visible=()=>true){this.particles.update(actors,time,settings.particles,visible);}
   drawGround(ctx,actors,time,visible=()=>true){
     this.updateMotion(actors,time,visible);this.particles.draw(ctx,time);this.boostTrails.update(this.data,actors,time,settings.particles,visible);this.boostTrails.draw(ctx,time);
-    for(const a of actors)if(a.hp>0&&visible(a)){ctx.save();ctx.globalAlpha*=isSubmerged(this.data.battleMap,a)?.64:1;
+    for(const a of actors)if(a.hp>0&&(a.flying||a.systemId&&unitData(this.data,a).unit.abilities?.some(s=>s.id===a.systemId&&s.type==='overdrive'))&&visible(a)){ctx.save();ctx.globalAlpha*=isSubmerged(this.data.battleMap,a)?.64:1;
       if(a.systemId&&unitData(this.data,a).unit.abilities?.find(s=>s.id===a.systemId)?.type==='overdrive'){
         const e=this.data.effects.System_Red_Bot;drawEffect(ctx,this.data,this.images,'System_Red_Bot',a.x,a.y-(a.elevation||0),(time-a.systemStartedAt)%e.duration,a.angle);
       }
@@ -365,8 +365,12 @@ export class CombatEffects {
     }
     for (const a of actors) {
       if (!visible(a)) continue;
+      const model=unitData(this.data,a),low=this.data.presentation.lowHp;
+      const electric=a.hp<=0&&!a.exploded&&time-a.clipStart<this.data.presentation.deathDelay;
+      const lowEffect=a.hp>0&&a.hp<model.unit.stats.hp*low.threshold;
+      const overboost=a.systemId&&model.unit.abilities?.find(s=>s.id===a.systemId)?.type==='overboost';
+      if(!electric&&!lowEffect&&!(a.hp>0&&(a.charging||a.secondaryCharging||a.burnUntil>time||overboost||a.stun==='stun')))continue;
       ctx.save();ctx.globalAlpha*=isSubmerged(this.data.battleMap,a)?.64:1;
-      const model=unitData(this.data,a);
       for(const secondary of [false,true]){
        const slot=secondary?a.secondarySlot:a.slot,weapon=model.weapons[slot],charging=secondary?a.secondaryCharging:a.charging,elapsed=secondary?a.secondaryChargeElapsed:a.chargeElapsed,fullAt=secondary?a.secondaryChargeFullAt:a.chargeFullAt;
        if(charging&&a.hp>0&&!a.stun&&weapon?.chargeEffect){
@@ -375,18 +379,10 @@ export class CombatEffects {
         drawEffect(ctx,this.data,this.images,effect,point.x,point.y-(a.elevation||0),age,a.angle);
        }
       }
-      const overboost=a.systemId&&model.unit.abilities?.find(s=>s.id===a.systemId)?.type==='overboost';
+
       if(a.hp>0&&(a.burnUntil>time||overboost))drawEffect(ctx,this.data,this.images,'Burned_1',a.x,a.y-(a.elevation||0),(time*.5)%effectDuration(this.data.effects.Burned_1));
       if(a.hp>0&&a.stun==='stun')drawEffect(ctx,this.data,this.images,'Stun_1',a.x,a.y-(a.elevation||0),time%effectDuration(this.data.effects.Stun_1));
-      const low = this.data.presentation.lowHp;
-      const deadAge = time - a.clipStart;
-      const effect =
-        a.hp <= 0 && !a.exploded && deadAge < this.data.presentation.deathDelay
-          ? this.data.presentation.deathElectricEffect
-          : a.hp > 0 &&
-              a.hp < unitData(this.data, a).unit.stats.hp * low.threshold
-            ? low.effect
-            : null;
+      const effect=electric?this.data.presentation.deathElectricEffect:lowEffect?low.effect:null;
       if (effect) {
         drawEffect(
           ctx,

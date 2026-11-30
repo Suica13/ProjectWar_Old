@@ -1,0 +1,952 @@
+{
+  "version": "0.3.26",
+  "baselineCommit": "2b371ffdc6727de1d11a8769626104144adf32aa",
+  "environment": "Edge headless, RTX 3060 Ti, 1920x1080, mobile renderer path, 4x CPU throttle, 49 AI + 1 actor",
+  "limitations": [
+    "Desktop CPU throttling is not a physical phone benchmark.",
+    "300 frames, first 60 omitted, one simulation step per frame; no real-time catch-up or full UI.",
+    "Animation and AI timings are nested, not additive.",
+    "Fixture visibility stage includes dynamic import overhead.",
+    "GPU timer spans CPU submission gaps and is excluded from conclusions.",
+    "Network fixture excludes transport, jitter and local prediction.",
+    "CPU profile instrumentation adds overhead; run-to-run variation is substantial."
+  ],
+  "comparisons": [
+    {
+      "tag": "ab-baseline-1",
+      "rows": [
+        {
+          "mobile": true,
+          "throttle": 4,
+          "gpu": {
+            "uploads": {
+              "mean": 0.13,
+              "p95": 1,
+              "max": 2
+            },
+            "drawCalls": {
+              "mean": 47.83,
+              "p95": 127,
+              "max": 137
+            },
+            "quads": {
+              "mean": 1492.92,
+              "p95": 1836,
+              "max": 1903
+            }
+          },
+          "map": "city",
+          "ai": 49,
+          "frames": 300,
+          "aiProfile": {
+            "pathMs": 5.200000762939453,
+            "paths": 18,
+            "totalMs": 717.7999920845032,
+            "decisions": 6753
+          },
+          "simulationMs": {
+            "mean": 10.1,
+            "p95": 16.6,
+            "max": 26.9
+          },
+          "renderMs": {
+            "mean": 34.66,
+            "p95": 48.6,
+            "max": 60.6
+          },
+          "cpuMs": {
+            "mean": 44.75,
+            "p95": 65.1,
+            "max": 80.8
+          },
+          "frameMs": {
+            "mean": 45.24,
+            "p95": 65.7,
+            "max": 81.1
+          }
+        }
+      ],
+      "stages": {
+        "AI decisions": {
+          "mean": 2.11,
+          "p95": 3.6,
+          "max": 10.5
+        },
+        "simulation animation": {
+          "mean": 0.67,
+          "p95": 2,
+          "max": 6.9
+        },
+        "snapshot/setup": {
+          "mean": 2.14,
+          "p95": 2.8,
+          "max": 7.2
+        },
+        "ingest": {
+          "mean": 0.12,
+          "p95": 0.3,
+          "max": 2.2
+        },
+        "map": {
+          "mean": 1.62,
+          "p95": 2.2,
+          "max": 21.8
+        },
+        "ground effects": {
+          "mean": 5.42,
+          "p95": 10.8,
+          "max": 15.7
+        },
+        "visibility": {
+          "mean": 1.72,
+          "p95": 2.2,
+          "max": 3.5
+        },
+        "shadows": {
+          "mean": 3.59,
+          "p95": 4.9,
+          "max": 9.9
+        },
+        "unit bodies": {
+          "mean": 14.83,
+          "p95": 18.6,
+          "max": 35.5
+        },
+        "projectiles": {
+          "mean": 0.58,
+          "p95": 1,
+          "max": 1.3
+        },
+        "combat effects": {
+          "mean": 4.49,
+          "p95": 8.8,
+          "max": 15.2
+        },
+        "flush": {
+          "mean": 0.12,
+          "p95": 0.3,
+          "max": 0.6
+        },
+        "render animation": {
+          "mean": 4.9,
+          "p95": 9.2,
+          "max": 23.1
+        },
+        "render transforms": {
+          "mean": 2.21,
+          "p95": 3.3,
+          "max": 8.2
+        }
+      }
+    },
+    {
+      "tag": "ab-current-1",
+      "rows": [
+        {
+          "mobile": true,
+          "throttle": 4,
+          "gpu": {
+            "uploads": {
+              "mean": 0.13,
+              "p95": 1,
+              "max": 2
+            },
+            "drawCalls": {
+              "mean": 47.83,
+              "p95": 127,
+              "max": 137
+            },
+            "quads": {
+              "mean": 1492.92,
+              "p95": 1836,
+              "max": 1903
+            }
+          },
+          "map": "city",
+          "ai": 49,
+          "frames": 300,
+          "aiProfile": {
+            "pathMs": 5.099999904632568,
+            "paths": 18,
+            "totalMs": 643.5000066757202,
+            "decisions": 6753
+          },
+          "simulationMs": {
+            "mean": 10.13,
+            "p95": 15.7,
+            "max": 24.7
+          },
+          "renderMs": {
+            "mean": 31.42,
+            "p95": 43.8,
+            "max": 56.8
+          },
+          "cpuMs": {
+            "mean": 41.55,
+            "p95": 58.3,
+            "max": 80.9
+          },
+          "frameMs": {
+            "mean": 41.99,
+            "p95": 58.8,
+            "max": 81.3
+          }
+        }
+      ],
+      "stages": {
+        "AI decisions": {
+          "mean": 1.96,
+          "p95": 3.5,
+          "max": 8.4
+        },
+        "simulation animation": {
+          "mean": 0.67,
+          "p95": 2,
+          "max": 4
+        },
+        "snapshot/setup": {
+          "mean": 1.99,
+          "p95": 2.6,
+          "max": 5.2
+        },
+        "ingest": {
+          "mean": 0.12,
+          "p95": 0.2,
+          "max": 0.4
+        },
+        "map": {
+          "mean": 1.68,
+          "p95": 2.4,
+          "max": 22.6
+        },
+        "ground effects": {
+          "mean": 5.01,
+          "p95": 9.6,
+          "max": 17.1
+        },
+        "visibility": {
+          "mean": 1.55,
+          "p95": 2.1,
+          "max": 3.2
+        },
+        "shadows": {
+          "mean": 3.29,
+          "p95": 4.9,
+          "max": 10.7
+        },
+        "unit bodies": {
+          "mean": 12.93,
+          "p95": 18,
+          "max": 25.5
+        },
+        "projectiles": {
+          "mean": 0.59,
+          "p95": 0.9,
+          "max": 2.8
+        },
+        "combat effects": {
+          "mean": 4.15,
+          "p95": 8.9,
+          "max": 15
+        },
+        "flush": {
+          "mean": 0.11,
+          "p95": 0.3,
+          "max": 0.5
+        },
+        "render animation": {
+          "mean": 4.18,
+          "p95": 8,
+          "max": 17.5
+        },
+        "render transforms": {
+          "mean": 2.2,
+          "p95": 3.3,
+          "max": 4.2
+        }
+      }
+    },
+    {
+      "tag": "ab-current-2",
+      "rows": [
+        {
+          "mobile": true,
+          "throttle": 4,
+          "gpu": {
+            "uploads": {
+              "mean": 0.13,
+              "p95": 1,
+              "max": 2
+            },
+            "drawCalls": {
+              "mean": 47.83,
+              "p95": 127,
+              "max": 137
+            },
+            "quads": {
+              "mean": 1492.92,
+              "p95": 1836,
+              "max": 1903
+            }
+          },
+          "map": "city",
+          "ai": 49,
+          "frames": 300,
+          "aiProfile": {
+            "pathMs": 8.100000858306885,
+            "paths": 18,
+            "totalMs": 847.9999952316284,
+            "decisions": 6753
+          },
+          "simulationMs": {
+            "mean": 12.77,
+            "p95": 21.5,
+            "max": 32
+          },
+          "renderMs": {
+            "mean": 39.5,
+            "p95": 62.2,
+            "max": 82.8
+          },
+          "cpuMs": {
+            "mean": 52.28,
+            "p95": 83.9,
+            "max": 101.9
+          },
+          "frameMs": {
+            "mean": 52.89,
+            "p95": 84.3,
+            "max": 103
+          }
+        }
+      ],
+      "stages": {
+        "AI decisions": {
+          "mean": 2.57,
+          "p95": 5.1,
+          "max": 13.4
+        },
+        "simulation animation": {
+          "mean": 0.81,
+          "p95": 2.4,
+          "max": 4.6
+        },
+        "snapshot/setup": {
+          "mean": 2.46,
+          "p95": 3.6,
+          "max": 9.1
+        },
+        "ingest": {
+          "mean": 0.16,
+          "p95": 0.3,
+          "max": 2
+        },
+        "map": {
+          "mean": 1.89,
+          "p95": 2.9,
+          "max": 23.1
+        },
+        "ground effects": {
+          "mean": 6.23,
+          "p95": 12.5,
+          "max": 24.6
+        },
+        "visibility": {
+          "mean": 2.02,
+          "p95": 2.7,
+          "max": 8.6
+        },
+        "shadows": {
+          "mean": 4.26,
+          "p95": 7,
+          "max": 17.9
+        },
+        "unit bodies": {
+          "mean": 16.37,
+          "p95": 24.1,
+          "max": 45.2
+        },
+        "projectiles": {
+          "mean": 0.7,
+          "p95": 1.1,
+          "max": 1.5
+        },
+        "combat effects": {
+          "mean": 5.25,
+          "p95": 12.4,
+          "max": 16.6
+        },
+        "flush": {
+          "mean": 0.16,
+          "p95": 0.4,
+          "max": 0.7
+        },
+        "render animation": {
+          "mean": 5.29,
+          "p95": 9.2,
+          "max": 20.9
+        },
+        "render transforms": {
+          "mean": 2.7,
+          "p95": 4.3,
+          "max": 6.6
+        }
+      }
+    },
+    {
+      "tag": "ab-baseline-2",
+      "rows": [
+        {
+          "mobile": true,
+          "throttle": 4,
+          "gpu": {
+            "uploads": {
+              "mean": 0.13,
+              "p95": 1,
+              "max": 2
+            },
+            "drawCalls": {
+              "mean": 47.83,
+              "p95": 127,
+              "max": 137
+            },
+            "quads": {
+              "mean": 1492.92,
+              "p95": 1836,
+              "max": 1903
+            }
+          },
+          "map": "city",
+          "ai": 49,
+          "frames": 300,
+          "aiProfile": {
+            "pathMs": 6.09999942779541,
+            "paths": 18,
+            "totalMs": 978.2999997138977,
+            "decisions": 6753
+          },
+          "simulationMs": {
+            "mean": 13.49,
+            "p95": 22.5,
+            "max": 31.5
+          },
+          "renderMs": {
+            "mean": 46.3,
+            "p95": 67.2,
+            "max": 114.4
+          },
+          "cpuMs": {
+            "mean": 59.79,
+            "p95": 85.1,
+            "max": 135
+          },
+          "frameMs": {
+            "mean": 60.5,
+            "p95": 85.7,
+            "max": 135.2
+          }
+        }
+      ],
+      "stages": {
+        "AI decisions": {
+          "mean": 2.93,
+          "p95": 5.1,
+          "max": 15.9
+        },
+        "simulation animation": {
+          "mean": 0.91,
+          "p95": 2.7,
+          "max": 6.2
+        },
+        "snapshot/setup": {
+          "mean": 2.83,
+          "p95": 4.2,
+          "max": 9.2
+        },
+        "ingest": {
+          "mean": 0.16,
+          "p95": 0.4,
+          "max": 0.8
+        },
+        "map": {
+          "mean": 2.02,
+          "p95": 2.9,
+          "max": 24.6
+        },
+        "ground effects": {
+          "mean": 6.78,
+          "p95": 13.5,
+          "max": 18.4
+        },
+        "visibility": {
+          "mean": 2.32,
+          "p95": 3,
+          "max": 9.2
+        },
+        "shadows": {
+          "mean": 4.8,
+          "p95": 7.1,
+          "max": 11.4
+        },
+        "unit bodies": {
+          "mean": 20.53,
+          "p95": 30.2,
+          "max": 58.8
+        },
+        "projectiles": {
+          "mean": 0.74,
+          "p95": 1.2,
+          "max": 3
+        },
+        "combat effects": {
+          "mean": 5.94,
+          "p95": 13.2,
+          "max": 20.2
+        },
+        "flush": {
+          "mean": 0.17,
+          "p95": 0.4,
+          "max": 0.5
+        },
+        "render animation": {
+          "mean": 6.56,
+          "p95": 11.9,
+          "max": 32
+        },
+        "render transforms": {
+          "mean": 2.91,
+          "p95": 4.4,
+          "max": 5.9
+        }
+      }
+    },
+    {
+      "tag": "costs-normal",
+      "rows": [
+        {
+          "mobile": true,
+          "throttle": 4,
+          "gpu": {
+            "uploads": {
+              "mean": 0.13,
+              "p95": 1,
+              "max": 2
+            },
+            "drawCalls": {
+              "mean": 47.83,
+              "p95": 127,
+              "max": 137
+            },
+            "quads": {
+              "mean": 1492.92,
+              "p95": 1836,
+              "max": 1903
+            }
+          },
+          "map": "city",
+          "ai": 49,
+          "frames": 300,
+          "aiProfile": {
+            "pathMs": 5.900000095367432,
+            "paths": 18,
+            "totalMs": 701.1000008583069,
+            "decisions": 6753
+          },
+          "simulationMs": {
+            "mean": 9.89,
+            "p95": 16.3,
+            "max": 25.4
+          },
+          "renderMs": {
+            "mean": 34.26,
+            "p95": 46.1,
+            "max": 57.9
+          },
+          "cpuMs": {
+            "mean": 44.15,
+            "p95": 61.2,
+            "max": 77.6
+          },
+          "frameMs": {
+            "mean": 44.63,
+            "p95": 61.7,
+            "max": 78.2
+          }
+        }
+      ],
+      "stages": {
+        "AI decisions": {
+          "mean": 2.09,
+          "p95": 3.5,
+          "max": 10
+        },
+        "simulation animation": {
+          "mean": 0.69,
+          "p95": 2.1,
+          "max": 4.2
+        },
+        "snapshot/setup": {
+          "mean": 2.1,
+          "p95": 2.8,
+          "max": 10.1
+        },
+        "ingest": {
+          "mean": 0.1,
+          "p95": 0.3,
+          "max": 0.4
+        },
+        "map": {
+          "mean": 1.67,
+          "p95": 2.3,
+          "max": 21.8
+        },
+        "ground effects": {
+          "mean": 5.4,
+          "p95": 10.6,
+          "max": 14.3
+        },
+        "visibility": {
+          "mean": 1.66,
+          "p95": 2.2,
+          "max": 6
+        },
+        "shadows": {
+          "mean": 3.55,
+          "p95": 4.9,
+          "max": 9.6
+        },
+        "unit bodies": {
+          "mean": 14.65,
+          "p95": 20,
+          "max": 27.5
+        },
+        "projectiles": {
+          "mean": 0.57,
+          "p95": 1,
+          "max": 1.3
+        },
+        "combat effects": {
+          "mean": 4.47,
+          "p95": 8.6,
+          "max": 15.2
+        },
+        "flush": {
+          "mean": 0.07,
+          "p95": 0.2,
+          "max": 0.4
+        },
+        "render animation": {
+          "mean": 4.82,
+          "p95": 8.9,
+          "max": 21.1
+        },
+        "render transforms": {
+          "mean": 2.11,
+          "p95": 3,
+          "max": 4
+        }
+      }
+    },
+    {
+      "tag": "costs-crop",
+      "rows": [
+        {
+          "mobile": true,
+          "throttle": 4,
+          "gpu": {
+            "uploads": {
+              "mean": 0.13,
+              "p95": 1,
+              "max": 2
+            },
+            "drawCalls": {
+              "mean": 47.33,
+              "p95": 127,
+              "max": 137
+            },
+            "quads": {
+              "mean": 1472.66,
+              "p95": 1821,
+              "max": 1890
+            }
+          },
+          "map": "city",
+          "ai": 49,
+          "frames": 300,
+          "aiProfile": {
+            "pathMs": 5.400000095367432,
+            "paths": 18,
+            "totalMs": 688.4000086784363,
+            "decisions": 6753
+          },
+          "simulationMs": {
+            "mean": 9.81,
+            "p95": 16.2,
+            "max": 24
+          },
+          "renderMs": {
+            "mean": 34.37,
+            "p95": 46.4,
+            "max": 59.1
+          },
+          "cpuMs": {
+            "mean": 44.18,
+            "p95": 62.1,
+            "max": 74.3
+          },
+          "frameMs": {
+            "mean": 44.66,
+            "p95": 62.5,
+            "max": 75.1
+          }
+        }
+      ],
+      "stages": {
+        "AI decisions": {
+          "mean": 2.07,
+          "p95": 3.5,
+          "max": 10.5
+        },
+        "simulation animation": {
+          "mean": 0.63,
+          "p95": 2,
+          "max": 3.8
+        },
+        "snapshot/setup": {
+          "mean": 2.04,
+          "p95": 2.8,
+          "max": 8.1
+        },
+        "ingest": {
+          "mean": 0.11,
+          "p95": 0.3,
+          "max": 0.5
+        },
+        "map": {
+          "mean": 1.68,
+          "p95": 2.2,
+          "max": 21
+        },
+        "ground effects": {
+          "mean": 5.37,
+          "p95": 10.5,
+          "max": 15
+        },
+        "visibility": {
+          "mean": 1.63,
+          "p95": 2.2,
+          "max": 7.5
+        },
+        "shadows": {
+          "mean": 3.56,
+          "p95": 4.7,
+          "max": 9.5
+        },
+        "unit bodies": {
+          "mean": 14.82,
+          "p95": 19.9,
+          "max": 33.9
+        },
+        "projectiles": {
+          "mean": 0.59,
+          "p95": 1,
+          "max": 1.4
+        },
+        "combat effects": {
+          "mean": 4.46,
+          "p95": 8.8,
+          "max": 14.6
+        },
+        "flush": {
+          "mean": 0.08,
+          "p95": 0.2,
+          "max": 1
+        },
+        "render animation": {
+          "mean": 4.67,
+          "p95": 8.1,
+          "max": 20.7
+        },
+        "render transforms": {
+          "mean": 2.12,
+          "p95": 3.1,
+          "max": 3.9
+        }
+      }
+    },
+    {
+      "tag": "costs-no-effects",
+      "rows": [
+        {
+          "mobile": true,
+          "throttle": 4,
+          "gpu": {
+            "uploads": {
+              "mean": 0.02,
+              "p95": 0,
+              "max": 2
+            },
+            "drawCalls": {
+              "mean": 9.28,
+              "p95": 13,
+              "max": 13
+            },
+            "quads": {
+              "mean": 906.49,
+              "p95": 1107,
+              "max": 1125
+            }
+          },
+          "map": "city",
+          "ai": 49,
+          "frames": 300,
+          "aiProfile": {
+            "pathMs": 4.800000190734863,
+            "paths": 18,
+            "totalMs": 659.5000023841858,
+            "decisions": 6753
+          },
+          "simulationMs": {
+            "mean": 9.53,
+            "p95": 15,
+            "max": 26.8
+          },
+          "renderMs": {
+            "mean": 23.09,
+            "p95": 29.5,
+            "max": 48.1
+          },
+          "cpuMs": {
+            "mean": 32.62,
+            "p95": 41.6,
+            "max": 68
+          },
+          "frameMs": {
+            "mean": 33.1,
+            "p95": 42.2,
+            "max": 68.5
+          }
+        }
+      ],
+      "stages": {
+        "AI decisions": {
+          "mean": 1.93,
+          "p95": 3.2,
+          "max": 10.2
+        },
+        "simulation animation": {
+          "mean": 0.71,
+          "p95": 2.1,
+          "max": 7.3
+        },
+        "snapshot/setup": {
+          "mean": 2.09,
+          "p95": 2.8,
+          "max": 22.7
+        },
+        "ingest": {
+          "mean": 0.16,
+          "p95": 0.3,
+          "max": 0.4
+        },
+        "map": {
+          "mean": 1.59,
+          "p95": 2.1,
+          "max": 21
+        },
+        "ground effects": {
+          "mean": 0,
+          "p95": 0,
+          "max": 0.2
+        },
+        "visibility": {
+          "mean": 1.52,
+          "p95": 2,
+          "max": 5
+        },
+        "shadows": {
+          "mean": 3.32,
+          "p95": 4.5,
+          "max": 9.3
+        },
+        "unit bodies": {
+          "mean": 14.1,
+          "p95": 18.7,
+          "max": 27.7
+        },
+        "projectiles": {
+          "mean": 0.11,
+          "p95": 0.3,
+          "max": 0.4
+        },
+        "combat effects": {
+          "mean": 0,
+          "p95": 0,
+          "max": 0.3
+        },
+        "flush": {
+          "mean": 0.18,
+          "p95": 0.3,
+          "max": 0.5
+        },
+        "render animation": {
+          "mean": 3.7,
+          "p95": 6.1,
+          "max": 13.8
+        },
+        "render transforms": {
+          "mean": 2.06,
+          "p95": 3.1,
+          "max": 6.9
+        }
+      }
+    }
+  ],
+  "textureAudit": {
+    "files": 1279,
+    "pixels": 5890934,
+    "boundedPixels": 3670652,
+    "note": "Whole-image alpha bounding boxes; not PNG package size or allocated atlas VRAM."
+  },
+  "network": {
+    "mode": "network",
+    "rows": [],
+    "stages": {
+      "serverSnapshot": {
+        "mean": 10.237373713291053,
+        "p95": 15.100000381469727
+      },
+      "serverDelta": {
+        "mean": 5.8232323232323235,
+        "p95": 7.5
+      },
+      "parse": {
+        "mean": 0.5858585954916598,
+        "p95": 1
+      },
+      "restore": {
+        "mean": 1.9161616190515383,
+        "p95": 3.6999998092651367
+      },
+      "interpolate": {
+        "mean": 0.8730639753116908,
+        "p95": 1.4666666984558105
+      },
+      "bytes": {
+        "mean": 10713.646464646465,
+        "p95": 18101
+      }
+    }
+  },
+  "changes": [
+    "Share presentation pose between body, shadow, boost trail and melee trail; hit testing remains independent.",
+    "Use direct presentation options instead of prototype actor wrappers in body and shadow paths.",
+    "Copy only required fields for dust interpolation.",
+    "Skip actor effect work when no relevant effect is active."
+  ],
+  "validationKnownBaselineFailures": [
+    "Ranged trail assertion includes projectile types without trails.",
+    "Two water-environment Node assertions fail identically on baseline.",
+    "Water browser old exact map count updated to allow current map catalog."
+  ]
+}

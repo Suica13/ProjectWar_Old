@@ -597,13 +597,14 @@ export async function loadImages(data) {
 const renderTransforms=new WeakMap();
 function renderTransform(unit,layer,angle,pose){let entry=renderTransforms.get(pose);if(!entry||entry.unit!==unit||entry.angle!==angle){entry={unit,angle,layers:new Map()};renderTransforms.set(pose,entry);}let t=entry.layers.get(layer);if(!t){t=transform(unit,layer,angle,pose);entry.layers.set(layer,t);}return t;}
 const sortedLayers = new WeakMap();
-export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = false) {
-  scale*=elevationScale(a);
+export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = false, presentation = null) {
+  scale*=presentation?.heightScale??elevationScale(a);
+  const shadowPass=presentation?.shadowPass??a.shadowPass;
   data = unitData(data, a);
   images = images.units?.[data.unit.id] || images;
-  const pose = a.staticPose ? {} : a.renderPoseOverride ?? actorLocalPose(data, a, time);
+  const pose = a.staticPose ? {} : presentation?.pose ?? a.renderPoseOverride ?? actorLocalPose(data, a, time);
   ctx.save();
-  ctx.translate(a.x+(a.entryOffsetX||0), a.y+(a.entryOffsetY||0) - (a.elevation || 0));
+  ctx.translate((presentation?.x??a.x)+(presentation?.entryOffsetX??a.entryOffsetX??0), (presentation?.y??a.y)+(presentation?.entryOffsetY??a.entryOffsetY??0) - (presentation?.elevation??a.elevation??0));
   ctx.scale(scale, scale);
   let thrustDrawn = false;
   ctx.imageSmoothingEnabled = false;
@@ -615,7 +616,7 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
   }
   if (!sortedLayers.has(layers)) sortedLayers.set(layers, [...layers].sort((a,b) => a.order-b.order));
   const visibility=visibilityVariables(a,data,time);
-  const held=data.weapons[a.attack?.slot??a.slot],glowing=!a.shadowPass&&a.hp>0&&beamMelee(held);
+  const held=data.weapons[a.attack?.slot??a.slot],glowing=!shadowPass&&a.hp>0&&beamMelee(held);
   const bodyOrder=data.unit.layers.find(l=>l.name==="Body")?.order??5;
   for (const layer of sortedLayers.get(layers)) {
     if (
@@ -624,9 +625,9 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
         bodyOrder
     ) {
       thrustDrawn = true;
-      if (!a.shadowPass && ((a.inSpace||data.battleMap?.environment==="space") ? a.moving : (a.boosting||a.flying)) && (a.inSpace||data.battleMap?.environment==="space"||!a.overheated || a.attack?.skill || a.systemId&&data.unit.abilities?.find(s=>s.id===a.systemId)?.type==="overboost") && a.hp > 0) drawThrusters(ctx, data, pose, a, time, crowded);
+      if (!shadowPass && ((a.inSpace||data.battleMap?.environment==="space") ? a.moving : (a.boosting||a.flying)) && (a.inSpace||data.battleMap?.environment==="space"||!a.overheated || a.attack?.skill || a.systemId&&data.unit.abilities?.find(s=>s.id===a.systemId)?.type==="overboost") && a.hp > 0) drawThrusters(ctx, data, pose, a, time, crowded);
     }
-    if (!visible(layer, a, data, time,visibility)||a.shadowPass&&(layer.shadowCaster===false||layer.visibleWhen?.sustainedThrust||layer.visibleWhen?.moving||layer.frameFps)) continue;
+    if (!visible(layer, a, data, time,visibility)||shadowPass&&(layer.shadowCaster===false||layer.visibleWhen?.sustainedThrust||layer.visibleWhen?.moving||layer.frameFps)) continue;
     const img = images[layer.texture],
       t = renderTransform(data.unit, layer, a.angle, pose),
       frames = layer.frames || 1,

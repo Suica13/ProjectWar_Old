@@ -1,5 +1,6 @@
+import {presentationPose} from './presentation-pose.js';
 import {elevationScale} from './elevation-presentation.js';
-import {actorLocalPose,transform} from './skeleton.js';import {unitData} from './catalog.js';
+import {transform} from './skeleton.js';import {unitData} from './catalog.js';
 export class BoostTrails{
  constructor(){this.clear();}clear(){this.points=[];this.last=new Map();this.mounts=new Map();this.time=0;}
  update(data,actors,time,enabled,visible){
@@ -8,7 +9,7 @@ export class BoostTrails{
   for(const a of actors){if(!enabled||a.hp<=0||!((a.inSpace||data.battleMap?.environment==='space')?a.moving:(a.boosting||a.flying))||!visible(a))continue;
    const model=unitData(data,a),type=model.unit.abilities?.find(s=>s.id===a.systemId)?.type;
    if(!a.inSpace&&a.overheated&&!a.attack?.skill&&type!=='overboost')continue;active.add(a.id);if(time-(this.last.get(a.id)??-Infinity)<.045)continue;this.last.set(a.id,time);
-   const mount=transform(model.unit,{bone:'Body'},a.angle,actorLocalPose(model,a,a.renderTime??time)),angle=mount.rotation-Math.PI/2,c=Math.cos(angle),s=Math.sin(angle);
+   const mount=transform(model.unit,{bone:'Body'},a.angle,presentationPose(data,a,a.renderTime??time)),angle=mount.rotation-Math.PI/2,c=Math.cos(angle),s=Math.sin(angle);
    const scale=2.6*elevationScale(a);
    for(const side of [-5,5]){
     const key=a.id+':'+side,x=a.x+(mount.x-8*c-side*s)*scale,y=a.y-(a.elevation||0)+(mount.y-8*s+side*c)*scale,previous=this.mounts.get(key);
