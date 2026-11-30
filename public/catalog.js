@@ -141,8 +141,12 @@ export function orderedInventory(root,profile){
 }
 export function inventoryNumber(root,profile,id,occurrence=0){const list=orderedInventory(root,profile);return list.findIndex((unit,i)=>unit===id&&list.slice(0,i).filter(x=>x===id).length===occurrence)+1;}
 
+export const hasFiniteMagazine=weapon=>weapon.energyMode==='magazine'&&!weapon.infiniteAmmo&&(weapon.tuning?.magazine??1)>0;
+export function weaponNeedsReload(actor,weapon,slot){
+ return hasFiniteMagazine(weapon)&&(actor.ammo?.[slot]??0)<=0&&weapon.tuning?.reload>0&&actor.en>=(weapon.reloadEnergy||0)&&!(actor.reload>0&&actor.reloadSlot===slot)&&!(actor.secondaryReload>0&&actor.secondaryReloadSlot===slot);
+}
 export function weaponEnergyBlocked(actor,weapon,slot){
-  if(weapon.energyMode==="magazine")return (actor.ammo?.[slot]??0)<=0 && !(actor.reload>0&&actor.reloadSlot===slot) && actor.en<(weapon.reloadEnergy||0);
+  if(hasFiniteMagazine(weapon))return (actor.ammo?.[slot]??0)<=0 && !(actor.reload>0&&actor.reloadSlot===slot) && !(actor.secondaryReload>0&&actor.secondaryReloadSlot===slot) && actor.en<(weapon.reloadEnergy||0);
   return actor.en<(weapon.energyCost||0);
 }
 

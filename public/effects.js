@@ -366,13 +366,14 @@ export class CombatEffects {
     for (const a of actors) {
       if (!visible(a)) continue;
       ctx.save();ctx.globalAlpha*=isSubmerged(this.data.battleMap,a)?.64:1;
-      const model=unitData(this.data,a),weapon=model.weapons[a.slot];
-      if(a.charging&&a.hp>0&&!a.stun&&weapon.chargeEffect){
-        const point=muzzlePosition(this.data,a,a.slot,a.renderTime??time);
-        const full=a.chargeElapsed>=weapon.chargeSeconds&&weapon.chargeFullEffect;
-        const effect=full?weapon.chargeFullEffect:weapon.chargeEffect;
-        const age=full?Math.max(0,time-(a.chargeFullAt??time))%effectDuration(this.data.effects[effect]):Math.min(2.999,(a.chargeElapsed||0)/weapon.chargeSeconds*3);
+      const model=unitData(this.data,a);
+      for(const secondary of [false,true]){
+       const slot=secondary?a.secondarySlot:a.slot,weapon=model.weapons[slot],charging=secondary?a.secondaryCharging:a.charging,elapsed=secondary?a.secondaryChargeElapsed:a.chargeElapsed,fullAt=secondary?a.secondaryChargeFullAt:a.chargeFullAt;
+       if(charging&&a.hp>0&&!a.stun&&weapon?.chargeEffect){
+        const point=muzzlePosition(this.data,a,slot,a.renderTime??time),full=elapsed>=weapon.chargeSeconds&&weapon.chargeFullEffect,effect=full?weapon.chargeFullEffect:weapon.chargeEffect;
+        const age=full?Math.max(0,time-(fullAt??time))%effectDuration(this.data.effects[effect]):Math.min(2.999,(elapsed||0)/weapon.chargeSeconds*3);
         drawEffect(ctx,this.data,this.images,effect,point.x,point.y-(a.elevation||0),age,a.angle);
+       }
       }
       const overboost=a.systemId&&model.unit.abilities?.find(s=>s.id===a.systemId)?.type==='overboost';
       if(a.hp>0&&(a.burnUntil>time||overboost))drawEffect(ctx,this.data,this.images,'Burned_1',a.x,a.y-(a.elevation||0),(time*.5)%effectDuration(this.data.effects.Burned_1));

@@ -1,3 +1,4 @@
+import {drawBladeGlow,beamMelee,meleeLayer} from './melee-blade.js';
 import {waterAt} from './water-map.js';
 import {elevationScale} from './elevation-presentation.js';
 import {isSubmerged} from './water-map.js';
@@ -661,7 +662,10 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
     ctx.scale(t.scaleX * hoverScale, t.scaleY * hoverScale);
     ctx.globalAlpha = (layer.alpha ?? 1);
     if(layer.hueRotate)ctx.filter = `hue-rotate(${layer.hueRotate}deg)`;
+    const held=data.weapons[a.attack?.slot??a.slot];
+    if(!a.shadowPass&&a.hp>0&&beamMelee(held)&&meleeLayer(layer,held))drawBladeGlow(ctx,img,{...layer,frame},time);
     ctx.drawImage(img, frame * fw, 0, fw, fh, -fw / 2, -fh / 2, fw, fh);
+    if(!a.shadowPass&&a.hp>0&&beamMelee(held)&&meleeLayer(layer,held))drawBladeGlow(ctx,img,{...layer,frame},time,true);
     ctx.restore();
   }
 

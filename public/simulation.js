@@ -645,19 +645,21 @@ export class World {
       });
     }
   }
-  updateMissileLock(a,weapon,input,dt){
-    if(!weapon.lockSeconds||a.guarding||a.reload||a.switchUntil||a.hp<=0||a.stun){a.missileLockTarget=null;a.missileLockProgress=0;return;}
+  updateMissileLock(a,weapon,input,dt,secondary=false){
+    const progress=secondary?"secondaryLockProgress":"missileLockProgress",targetKey=secondary?"secondaryLockTarget":"missileLockTarget";
+    if(secondary&&a.secondaryLockSlot!==a.secondarySlot){a[progress]=0;a[targetKey]=null;a.secondaryLockSlot=a.secondarySlot;}
+    if(!weapon.lockSeconds||a.guarding||(secondary?a.secondaryReload:a.reload)||(!secondary&&a.switchUntil)||a.hp<=0||a.stun){a[targetKey]=null;a[progress]=0;return;}
     const locked=this.actors.get(a.lock)||this.predictionTargets?.get(a.lock);
     const point=locked||{x:input.aimX??a.x+Math.cos(input.aim)*700,y:input.aimY??a.y+Math.sin(input.aim)*700};
     const radius=110/(input.aimZoom||.5);
     const valid=b=>this.enemy(a,b)&&b.hp>0&&(a.bot?distance(a,b)<=weapon.tuning.range:true)&&distance(point,b)<=radius&&(a.bot||inLockView(a,b,{x:input.viewX,y:input.viewY}))&&mapRayHit(this.map,a.x,a.y,b.x,b.y)===Infinity;
     const target=locked&&valid(locked)?locked:[...this.actors.values(),...(this.predictionTargets?.values()||[])].filter(valid).sort((b,c)=>distance(point,b)-distance(point,c))[0];
-    if(!target){a.missileLockTarget=null;a.missileLockProgress=0;return;}
-    if(a.missileLockTarget!==target.id)a.missileLockProgress=0;
-    a.missileLockTarget=target.id;
-    const before=a.missileLockProgress||0;
-    a.missileLockProgress=Math.min(1,before+dt/weapon.lockSeconds);
-    if(before<1&&a.missileLockProgress>=1&&a.ammo[unitData(this.data,a).weapons.indexOf(weapon)]>0)this.event("missileLockReady",{actor:a.id,unitId:a.unitId,x:a.x,y:a.y});
+    if(!target){a[targetKey]=null;a[progress]=0;return;}
+    if(a[targetKey]!==target.id)a[progress]=0;
+    a[targetKey]=target.id;
+    const before=a[progress]||0;
+    a[progress]=Math.min(1,before+dt/weapon.lockSeconds);
+    if(before<1&&a[progress]>=1&&a.ammo[unitData(this.data,a).weapons.indexOf(weapon)]>0)this.event("missileLockReady",{actor:a.id,unitId:a.unitId,x:a.x,y:a.y});
   }
   emit(a, slot, secondary = false, followup = false) {
     a.spawnProtectedUntil = 0;
@@ -677,7 +679,7 @@ export class World {
       }
       if (!w.infiniteAmmo) a.ammo[slot]--;
       if (w.heat) {
-        a.weaponHeat[slot] = Math.min(100, a.weaponHeat[slot] + (!secondary&&a.attack?.chargeMultiplier>1?(w.heat.fullCharge??w.heat.perShot):w.heat.perShot));
+        a.weaponHeat[slot] = Math.min(100, a.weaponHeat[slot] + ((secondary?a.secondaryChargeMultiplier>1:a.attack?.chargeMultiplier>1)?(w.heat.fullCharge??w.heat.perShot):w.heat.perShot));
         a.weaponHeatLocked[slot] = a.weaponHeat[slot] >= 100;
       }
       a.firePoseStart??=[];
@@ -723,9 +725,9 @@ export class World {
     });
     if (isMeleeSlot(data,slot) || a.attack?.skill && !secondary) return;
     if(w.flame){this.projectiles.push({id:++this.serial,owner:a.id,unitId:a.unitId,kit:a.kit,slot,team:a.team,x:muzzle.x,y:muzzle.y,angle:a.angle,speed:0,life:w.flame.duration,t:this.time,flame:true,elevation:a.elevation,pulses:0,hits:{}});return;}
-    const full=!secondary&&a.attack?.chargeMultiplier>1;
+    const full=(secondary?a.secondaryChargeMultiplier>1:a.attack?.chargeMultiplier>1);
     const shotSpeed=full?(w.fullCharge?.speed??t.speed*(w.chargeSeconds?1.25:1)):t.speed;
-    const guidanceTarget=w.projectile?.homingTurnRate ? (secondary?(a.missileLockProgress>=1?a.missileLockTarget:null):followup?a.primaryGuidanceTarget:a.attack?.guidanceTarget)||null : null;
+    const guidanceTarget=w.projectile?.homingTurnRate ? (secondary?(a.secondaryLockProgress>=1?a.secondaryLockTarget:null):followup?a.primaryGuidanceTarget:a.attack?.guidanceTarget)||null : null;
     const spread=shotSpreadDegrees(w,{full,scoped:!!a.input.scoped&&slot===a.slot,guided:!!guidanceTarget})*Math.PI/180;
     let shotAngle=a.angle+(seededUnit(this.serial+1)*2-1)*spread;
     let groundTarget=null,flightTime=null;
@@ -748,7 +750,7 @@ export class World {
         target: guidanceTarget,
         unitId: a.unitId,
         transformed:!!a.transformed,kit:a.kit,elevation:a.elevation||0,initialElevation:a.elevation||0,
-        chargeMultiplier:secondary?1:a.attack?.chargeMultiplier||1,
+        chargeMultiplier:secondary?(a.secondaryChargeMultiplier||1):a.attack?.chargeMultiplier||1,
         slot,
         x: muzzle.x,
         y: muzzle.y,
@@ -931,7 +933,7 @@ export class World {
         updateBurn(this,a,data,dt);
       updateAbilities(this,a,data,dt,false);
         if(a.deathPending&&!a.exploded&&this.time>=a.explosionAt)this.explode(a);
-        a.charging=false;a.chargeElapsed=0;a.missileLockProgress=0;a.missileLockTarget=null;
+        a.secondaryCharging=false;a.secondaryChargeElapsed=0;a.secondaryLockProgress=0;a.secondaryLockTarget=null;a.charging=false;a.chargeElapsed=0;a.missileLockProgress=0;a.missileLockTarget=null;
         advanceHeight(this.map,a,dt);
         if (a.dead > 0) this.moveDisabled(a, Math.min(dt, a.dead));
         else {
@@ -1012,7 +1014,7 @@ export class World {
       }
       if (a.stun) {
         a.artillery=null;
-        a.firePressPending=false;a.charging=false;a.chargeElapsed=0;a.chargeReleasePending=false;a.missileLockProgress=0;a.missileLockTarget=null;
+        a.secondaryCharging=false;a.secondaryChargeElapsed=0;a.secondaryLockProgress=0;a.secondaryLockTarget=null;a.firePressPending=false;a.charging=false;a.chargeElapsed=0;a.chargeReleasePending=false;a.missileLockProgress=0;a.missileLockTarget=null;
         a.primaryRemaining = 0;
         a.skillPending = false;
         a.secondaryRemaining = 0;
@@ -1240,6 +1242,20 @@ export class World {
         cooldown: data.weapons[sub].tuning.interval,
       };
       const secondaryReloadPressed=a.secondaryPending&&a.ammo[sub]===0;
+      const subWeapon=data.weapons[sub];
+      if(a.secondaryChargeSlot!==sub){a.secondaryCharging=false;a.secondaryChargeElapsed=0;a.secondaryChargeSlot=sub;}
+      if(subWeapon.chargeSeconds){
+        const available=a.secondaryEnabled!==false&&availableSecondary.includes(sub)&&!a.guarding&&!a.stun&&this.time>=a.secondaryReady&&!a.secondaryRemaining&&!a.secondaryReload&&!a.weaponHeatLocked[sub]&&a.en>=(subWeapon.energyCost||0);
+        const release=available&&a.secondaryCharging&&!i.secondary;
+        a.secondaryPending=release;
+        if(release)a.secondaryChargeMultiplier=a.secondaryChargeElapsed>=subWeapon.chargeSeconds?1.5:1;
+        if(available&&i.secondary){
+          if(!a.secondaryCharging)this.event('chargeStart',{actor:a.id,unitId:a.unitId,x:a.x,y:a.y,slot:sub});
+          const previous=a.secondaryChargeElapsed||0;a.secondaryCharging=true;a.secondaryChargeElapsed=Math.min(subWeapon.chargeSeconds,previous+dt);
+          if(previous<subWeapon.chargeSeconds&&a.secondaryChargeElapsed>=subWeapon.chargeSeconds){a.secondaryChargeFullAt=this.time;this.event('chargeReady',{actor:a.id,unitId:a.unitId,x:a.x,y:a.y,slot:sub});}
+        }else{a.secondaryCharging=false;a.secondaryChargeElapsed=0;}
+      }else{a.secondaryCharging=false;a.secondaryChargeElapsed=0;a.secondaryChargeMultiplier=1;}
+      this.updateMissileLock(a,subWeapon,i,dt,true);
       if (a.secondaryPending) {
         if (
           (data.weapons[sub].infiniteAmmo||a.ammo[sub]>0) && !data.weapons[sub].actionWeapon && !data.weapons[sub].mortar && a.secondaryEnabled !== false && availableSecondary.length>0 &&
@@ -1448,7 +1464,7 @@ export class World {
       }
       if (!t.magazine || a.ammo[a.slot] === t.magazine) a.reloadPending = false;
       const currentWeapon=data.weapons[a.slot];
-      this.updateMissileLock(a,currentWeapon.category==='missile'?currentWeapon:data.weapons[sub].category==='missile'?data.weapons[sub]:currentWeapon,i,dt);
+      this.updateMissileLock(a,currentWeapon,i,dt);
       let wantsFire=(pressBurst(currentWeapon)||currentWeapon.fireMode==='semi')?!!a.firePressPending:i.fire,chargeMultiplier=1;
       a.firePressPending=false;
       if(currentWeapon.chargeSeconds){

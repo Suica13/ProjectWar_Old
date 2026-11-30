@@ -65,7 +65,7 @@ export function compileArmaments(source,armory){
   stripTurnBasedStats(model.unit.stats);
   const fixedWeapon=key=>{
    const e=unitWeaponEntry(armory,key,id);
-   if(!e||e.mountType==='handheld'||!e.compatibleUnits?.includes(id))throw Error(`${id}: invalid fixed weapon binding ${key}`);
+   if(!e||e.mountType==='handheld')throw Error(`${id}: invalid fixed weapon binding ${key}`);
    Object.assign(model.animations,clone(e.presentation.animations));
    return clone(e.weapon);
   };
@@ -74,6 +74,7 @@ export function compileArmaments(source,armory){
   for(const key of allowed)if(!armory.weapons[key]||armory.weapons[key].mountType!=='handheld')throw Error(`${id}: unknown handheld weapon ${key} (fixed weapons cannot be shared)`);
   const slots=new Map([...Object.entries(c.fixedSlots).map(([slot,w])=>[Number(slot),fixedWeapon(w)])]);
   const keys=new Map(),used=new Set();
+  for(const [slot,key]of Object.entries(c.fixedSlots)){const e=armory.weapons[key];if(e&&!e.compatibleUnits?.includes(id)){keys.set(Number(slot),key);used.add(key);}}
   for(const [slot,key] of Object.entries(c.handheldSlots)){
    if(slots.has(Number(slot))&&!(Number(slot)===0&&slots.get(0).id.startsWith('Common_Cqb')))throw Error(`${id}: slot ${slot} is occupied by a fixed weapon`);
    if(!allowed.has(key)||!armory.weapons[key])throw Error(`${id}: weapon not allowed: ${key}`);
@@ -158,7 +159,7 @@ export function compileArmaments(source,armory){
  for(const m of [output,...Object.values(output.roster)]){
   const c=armory.units[m.unit.id],profile=armory.profiles[m.unit.id],native=new Set([...Object.values(profile.originalSlots),...Object.values(profile.originalKitMelee)]),bindings={...c.fixedSlots,...c.handheldSlots};
   m.loadoutLibrary={};m.weaponLoadouts={};m.weaponReplacements=clone(c.mainWeaponSlots||{});
-  const add=(key,w,slot=null)=>{const e=unitWeaponEntry(armory,key,m.unit.id);if(!e||!w)return;const prefix=`Armory_${key.replace(/[^a-zA-Z0-9_]/g,'_')}`;m.loadoutLibrary[key]={weapon:clone(w),slot,portable:e.mountType==='handheld',layers:e.presentation.layers.map(l=>native.has(key)?l.name:`${prefix}_${l.name}`)};};
+  const add=(key,w,slot=null)=>{const e=unitWeaponEntry(armory,key,m.unit.id);if(!e||!w)return;const prefix=`Armory_${key.replace(/[^a-zA-Z0-9_]/g,'_')}`;m.loadoutLibrary[key]={weapon:clone(w),slot,portable:e.mountType==='handheld',replaceable:!w.actionWeapon&&!/^Common_Push/.test(w.id),layers:e.presentation.layers.map(l=>native.has(key)?l.name:`${prefix}_${l.name}`)};};
   for(const[slot,key]of Object.entries(bindings))add(key,m.weapons[Number(slot)],Number(slot));
   for(const[kit,key]of Object.entries(c.kitMelee))add(key,m.kitMelee?.[kit]||m.weapons[0],m.weapons[0]?.id===m.kitMelee?.[kit]?.id?0:null);
   for(const key of new Set([...(c.actions||[]),...Object.values(c.kitEquipment||{}).flat().filter(r=>/^Common_Push/.test(armory.weapons[r.key].weapon.id)).map(r=>r.key)])){const slot=m.weapons.findIndex(w=>w.actionWeapon&&w.id===armory.weapons[key].weapon.id);add(key,slot>=0?m.weapons[slot]:armory.weapons[key].weapon,slot>=0?slot:null);}

@@ -25,7 +25,7 @@ export function validateEquipment(a,id,rows){
  for(const r of rows){const e=a.weapons[r.key];if(!e)throw Error('Unknown weapon: '+r.key);
  if(!(r.role in counts)||!Number.isInteger(r.order)||r.order<1||r.order>99)throw Error('Invalid equipment order');
  if(seen.has(r.role+':'+r.order))throw Error('Duplicate equipment order: '+r.order);seen.add(r.role+':'+r.order);counts[r.role]++;
- if(e.mountType==='fixed'&&!e.compatibleUnits?.includes(id))throw Error('Fixed weapon belongs to another unit: '+r.key);
+
  if(!e.weapon.placeholder&&(e.mountType==='empty'||e.weapon.disabled||e.weapon.availability?.mergedInto))throw Error('Unavailable weapon: '+r.key);
  if(/^Common_Push/.test(e.weapon.id)&&r.role!=='secondary')throw Error('Tackle requires a secondary slot');
  if(r.role==='secondary'&&!e.weapon.placeholder&&!/^Common_Push/.test(e.weapon.id)&&!e.weapon.projectile)throw Error('This melee weapon requires a primary slot');}

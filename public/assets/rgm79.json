@@ -57430,6 +57430,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatHawk_F"
           ]
@@ -57743,6 +57744,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_120mmMG_NotUsing",
             "ZN_120mmMG"
@@ -57774,6 +57776,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_270mmBazooka": {
@@ -58046,6 +58049,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_270mmBazooka_NotUsing",
             "ZN_270mmBazooka"
@@ -58245,6 +58249,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_120mmMG_Lv2_Burst3_Common_Shoot_A": {
@@ -58585,6 +58590,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_120mmMG_Lv2_Burst3_Common_Shoot_A_ZN_120mmMG_NotUsing",
             "Armory_ZN_120mmMG_Lv2_Burst3_Common_Shoot_A_ZN_120mmMG"
@@ -58755,6 +58761,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -74938,6 +74945,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatHawk_F"
           ]
@@ -75251,6 +75259,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_120mmMG_NotUsing",
             "ZN_120mmMG"
@@ -75282,6 +75291,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_270mmBazooka": {
@@ -75554,6 +75564,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_270mmBazooka_NotUsing",
             "ZN_270mmBazooka"
@@ -75788,6 +75799,7 @@
           },
           "slot": 6,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_135mmAntiShipSniper_NotUsing",
             "ZN_135mmAntiShipSniper_Attack",
@@ -75988,6 +76000,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_120mmMG_Lv2_Burst3_Common_Shoot_A": {
@@ -76328,6 +76341,7 @@
           },
           "slot": 7,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_120mmMG_Lv2_Burst3_Common_Shoot_A_ZN_120mmMG_NotUsing",
             "Armory_ZN_120mmMG_Lv2_Burst3_Common_Shoot_A_ZN_120mmMG"
@@ -76498,6 +76512,7 @@
           },
           "slot": 8,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -89063,6 +89078,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MSM_03_ChestBeam": {
@@ -89314,6 +89330,7 @@
           },
           "slot": 1,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "none": {
@@ -89342,6 +89359,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MSM_03_ChestBeam_L": {
@@ -89597,6 +89615,7 @@
           },
           "slot": 3,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MSM_03_SMS": {
@@ -89911,6 +89930,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MSM_03_SMS_L": {
@@ -90229,6 +90249,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -90396,6 +90417,7 @@
           },
           "slot": 7,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -102911,6 +102933,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_DoubleVulcan_MS": {
@@ -103392,6 +103415,7 @@
           },
           "slot": 1,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "none": {
@@ -103420,6 +103444,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MSM_04_BG": {
@@ -103634,6 +103659,7 @@
           },
           "slot": 3,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MSM_04_MS": {
@@ -103895,6 +103921,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -104062,6 +104089,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -119979,6 +120007,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatHawk_A",
             "ZN_HeatHawk_A_Step2"
@@ -120327,6 +120356,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_105mmMG_NotUsing",
             "ZN_105mmMG"
@@ -120358,6 +120388,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_270mmBazookaEarly": {
@@ -120628,6 +120659,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_270mmBazookaEarly_NotUsing",
             "ZN_270mmBazookaEarly"
@@ -120909,6 +120941,7 @@
           },
           "slot": null,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_HeatHawk_AF_ZN_HeatHawk_A",
             "Armory_ZN_HeatHawk_AF_ZN_HeatHawk_A_Step2"
@@ -121079,6 +121112,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -134031,6 +134065,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatHawk_A",
             "ZN_HeatHawk_A_Step2"
@@ -134277,6 +134312,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_LongRangeBeamSniperRifle_NotUsing",
             "ZN_LongRangeBeamSniperRifle"
@@ -134308,6 +134344,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_105mmMG": {
@@ -134653,6 +134690,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_105mmMG_NotUsing",
             "ZN_105mmMG"
@@ -134823,6 +134861,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -147192,6 +147231,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatHawk_A",
             "ZN_HeatHawk_A_Step2"
@@ -147435,6 +147475,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_MS_06C_Bombing_Nuke_NotUsing",
             "ZN_MS_06C_Bombing_Nuke"
@@ -147466,6 +147507,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -147633,6 +147675,7 @@
           },
           "slot": 3,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -162828,6 +162871,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatHawk_A",
             "ZN_HeatHawk_A_Step2"
@@ -163186,6 +163230,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_120mmMGShortVer_NotUsing",
             "ZN_120mmMGShortVer"
@@ -163217,6 +163262,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MS_06K_BigGun": {
@@ -163491,6 +163537,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_MS_06K_BigGun_R_NotUsing",
             "ZN_MS_06K_BigGun_L_NotUsing",
@@ -163772,6 +163819,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_MS_06K_BigGun_R_NotUsing",
             "ZN_MS_06K_BigGun_L_NotUsing",
@@ -164034,6 +164082,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_DoubleVulcan_MS": {
@@ -164515,6 +164564,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_120mmMGShortVer_Burst3": {
@@ -164899,6 +164949,7 @@
           },
           "slot": 7,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_120mmMGShortVer_Burst3_ZN_120mmMGShortVer_NotUsing",
             "Armory_ZN_120mmMGShortVer_Burst3_ZN_120mmMGShortVer"
@@ -165069,6 +165120,7 @@
           },
           "slot": 8,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -176773,6 +176825,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatHawk_A",
             "ZN_HeatHawk_A_Step2"
@@ -177121,6 +177174,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_105mmMG_NotUsing",
             "ZN_105mmMG"
@@ -177152,6 +177206,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -177319,6 +177374,7 @@
           },
           "slot": 3,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -192084,6 +192140,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatHawk_A",
             "ZN_HeatHawk_A_Step2"
@@ -192398,6 +192455,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_120mmMG_NotUsing",
             "ZN_120mmMG"
@@ -192606,6 +192664,7 @@
           },
           "slot": 2,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_Panzerfaust_NotUsing",
             "ZN_Panzerfaust"
@@ -192881,6 +192940,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_360mmBazooka_NotUsing",
             "ZN_360mmBazooka"
@@ -193173,6 +193233,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_120mmMG_AntiAir_NotUsing",
             "ZN_120mmMG_AntiAir"
@@ -193516,6 +193577,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_120mmMG_Lv2_Burst3_Common_Shoot_A_ZN_120mmMG_NotUsing",
             "Armory_ZN_120mmMG_Lv2_Burst3_Common_Shoot_A_ZN_120mmMG"
@@ -193837,6 +193899,7 @@
           },
           "slot": 6,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_120mmMG_AntiAir_Burst3_ZN_120mmMG_AntiAir_NotUsing",
             "Armory_ZN_120mmMG_AntiAir_Burst3_ZN_120mmMG_AntiAir"
@@ -194007,6 +194070,7 @@
           },
           "slot": 7,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -210213,6 +210277,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatHawk_F"
           ]
@@ -210473,6 +210538,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": []
         },
         "none": {
@@ -210501,6 +210567,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_Panzerfaust": {
@@ -210706,6 +210773,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_Panzerfaust_NotUsing",
             "ZN_Panzerfaust"
@@ -211046,6 +211114,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_MMP80MG_Kai_NotUsing",
             "ZN_MMP80MG_Kai"
@@ -211321,6 +211390,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_360mmBazooka_NotUsing",
             "ZN_360mmBazooka"
@@ -211613,6 +211683,7 @@
           },
           "slot": 6,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_120mmMG_AntiAir_NotUsing",
             "ZN_120mmMG_AntiAir"
@@ -211982,6 +212053,7 @@
           },
           "slot": 7,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_MMP80MG_Kai_Burst3_ZN_MMP80MG_Kai_NotUsing",
             "Armory_ZN_MMP80MG_Kai_Burst3_ZN_MMP80MG_Kai"
@@ -212303,6 +212375,7 @@
           },
           "slot": 8,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_120mmMG_AntiAir_Burst3_ZN_120mmMG_AntiAir_NotUsing",
             "Armory_ZN_120mmMG_AntiAir_Burst3_ZN_120mmMG_AntiAir"
@@ -212473,6 +212546,7 @@
           },
           "slot": 9,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -226694,6 +226768,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatHawk_A",
             "ZN_HeatHawk_A_Step2"
@@ -227031,6 +227106,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_120mmMG_NotUsing",
             "ZN_120mmMG"
@@ -227062,6 +227138,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_270mmBazooka": {
@@ -227334,6 +227411,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_270mmBazooka_NotUsing",
             "ZN_270mmBazooka"
@@ -227698,6 +227776,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_120mmMG_Burst3_ZN_120mmMG_NotUsing",
             "Armory_ZN_120mmMG_Burst3_ZN_120mmMG"
@@ -227868,6 +227947,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -247746,6 +247826,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatHawk_A",
             "ZN_HeatHawk_A_Step2"
@@ -248094,6 +248175,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_120mmMG_NotUsing",
             "ZN_120mmMG"
@@ -248125,6 +248207,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_360mmBazooka_Common_Shoot_A": {
@@ -248397,6 +248480,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_360mmBazooka_NotUsing",
             "ZN_360mmBazooka"
@@ -248709,6 +248793,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_4XMSL"
           ]
@@ -249083,6 +249168,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_120mmMG_Burst3_Common_Shoot_A_ZN_120mmMG_NotUsing",
             "Armory_ZN_120mmMG_Burst3_Common_Shoot_A_ZN_120mmMG"
@@ -249364,6 +249450,7 @@
           },
           "slot": null,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_HeatHawk_AF_ZN_HeatHawk_A",
             "Armory_ZN_HeatHawk_AF_ZN_HeatHawk_A_Step2"
@@ -249625,6 +249712,7 @@
           },
           "slot": 7,
           "portable": true,
+          "replaceable": true,
           "layers": []
         },
         "Reserved_primary_3": {
@@ -249654,6 +249742,7 @@
           },
           "slot": 8,
           "portable": true,
+          "replaceable": true,
           "layers": []
         },
         "ZN_270mmBazooka": {
@@ -249926,6 +250015,7 @@
           },
           "slot": 9,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_270mmBazooka_ZN_270mmBazooka_NotUsing",
             "Armory_ZN_270mmBazooka_ZN_270mmBazooka"
@@ -250096,6 +250186,7 @@
           },
           "slot": 10,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -266946,6 +267037,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatHawk_A",
             "ZN_HeatHawk_A_Step2"
@@ -267294,6 +267386,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_120mmMG_NotUsing",
             "ZN_120mmMG"
@@ -267627,6 +267720,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_270mmBazooka": {
@@ -267899,6 +267993,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_270mmBazooka_NotUsing",
             "ZN_270mmBazooka"
@@ -268171,6 +268266,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_MagellaCannon"
           ]
@@ -268545,6 +268641,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_120mmMG_Burst3_Common_Shoot_A_ZN_120mmMG_NotUsing",
             "Armory_ZN_120mmMG_Burst3_Common_Shoot_A_ZN_120mmMG"
@@ -268715,6 +268812,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -283658,6 +283756,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatHawk_A",
             "ZN_HeatHawk_A_Step2"
@@ -283950,6 +284049,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_120mmMG_AntiAir_NotUsing",
             "ZN_120mmMG_AntiAir"
@@ -283981,6 +284081,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MS_06K_BigGun": {
@@ -284255,6 +284356,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_MS_06K_BigGun_R_NotUsing",
             "ZN_MS_06K_BigGun_L_NotUsing",
@@ -284536,6 +284638,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_MS_06K_BigGun_R_NotUsing",
             "ZN_MS_06K_BigGun_L_NotUsing",
@@ -284841,6 +284944,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_120mmMG_AntiAir_Burst3": {
@@ -285159,6 +285263,7 @@
           },
           "slot": 6,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_120mmMG_AntiAir_Burst3_ZN_120mmMG_AntiAir_NotUsing",
             "Armory_ZN_120mmMG_AntiAir_Burst3_ZN_120mmMG_AntiAir"
@@ -285329,6 +285434,7 @@
           },
           "slot": 7,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -299314,6 +299420,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_120mmMG_Common_Shoot_A": {
@@ -299659,6 +299766,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_120mmMG_NotUsing",
             "ZN_120mmMG"
@@ -299917,6 +300025,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MS_06K_BigGun": {
@@ -300191,6 +300300,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_MS_06K_BigGun_R_NotUsing",
             "ZN_MS_06K_BigGun_L_NotUsing",
@@ -300568,6 +300678,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_120mmMG_Burst3_Common_Shoot_A_ZN_120mmMG_NotUsing",
             "Armory_ZN_120mmMG_Burst3_Common_Shoot_A_ZN_120mmMG"
@@ -300738,6 +300849,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -313573,6 +313685,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MS_06M_MSL": {
@@ -313852,6 +313965,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_MS_06M_MSL_NotUsing",
             "ZN_MS_06M_MSL"
@@ -313883,6 +313997,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MS_06M_SMS": {
@@ -314173,6 +314288,7 @@
           },
           "slot": 3,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MS_06M_SMS_L": {
@@ -314467,6 +314583,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -314634,6 +314751,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -327857,6 +327975,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatHawk_A",
             "ZN_HeatHawk_A_Step2"
@@ -328205,6 +328324,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_120mmMG_NotUsing",
             "ZN_120mmMG"
@@ -328236,6 +328356,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_270mmBazooka": {
@@ -328508,6 +328629,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_270mmBazooka_NotUsing",
             "ZN_270mmBazooka"
@@ -328883,6 +329005,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_120mmMG_Burst3_Common_Shoot_A_ZN_120mmMG_NotUsing",
             "Armory_ZN_120mmMG_Burst3_Common_Shoot_A_ZN_120mmMG"
@@ -329053,6 +329176,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -342287,6 +342411,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatHawk_A",
             "ZN_HeatHawk_A_Step2"
@@ -342635,6 +342760,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_120mmMG_NotUsing",
             "ZN_120mmMG"
@@ -342666,6 +342792,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_270mmBazooka": {
@@ -342938,6 +343065,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_270mmBazooka_NotUsing",
             "ZN_270mmBazooka"
@@ -343313,6 +343441,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_120mmMG_Burst3_Common_Shoot_A_ZN_120mmMG_NotUsing",
             "Armory_ZN_120mmMG_Burst3_Common_Shoot_A_ZN_120mmMG"
@@ -343483,6 +343612,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -358199,6 +358329,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatHawk_A",
             "ZN_HeatHawk_A_Step2"
@@ -358460,6 +358591,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": []
         },
         "none": {
@@ -358488,6 +358620,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_120mmMG": {
@@ -358822,6 +358955,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_120mmMG_NotUsing",
             "ZN_120mmMG"
@@ -359097,6 +359231,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_270mmBazooka_NotUsing",
             "ZN_270mmBazooka"
@@ -359461,6 +359596,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_120mmMG_Burst3_ZN_120mmMG_NotUsing",
             "Armory_ZN_120mmMG_Burst3_ZN_120mmMG"
@@ -359631,6 +359767,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -374020,6 +374157,7 @@
           },
           "slot": 7,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MS_06V_Cannon": {
@@ -374277,6 +374415,7 @@
           },
           "slot": 1,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "none": {
@@ -374305,6 +374444,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MS_06V_Cannon_Fake": {
@@ -374563,6 +374703,7 @@
           },
           "slot": 3,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_DoubleVulcan_MTank": {
@@ -374838,6 +374979,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MS_06V_MG": {
@@ -375112,6 +375254,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_Mortar_Common_Cannon_Shoot_A": {
@@ -375412,6 +375555,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -375579,6 +375723,7 @@
           },
           "slot": 8,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -390396,6 +390541,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatHawk_A",
             "ZN_HeatHawk_A_Step2"
@@ -390744,6 +390890,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_120mmMG_NotUsing",
             "ZN_120mmMG"
@@ -390775,6 +390922,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_270mmBazooka": {
@@ -391047,6 +391195,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_270mmBazooka_NotUsing",
             "ZN_270mmBazooka"
@@ -391339,6 +391488,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_120mmMG_AntiAir_NotUsing",
             "ZN_120mmMG_AntiAir"
@@ -391714,6 +391864,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_120mmMG_Burst3_Common_Shoot_A_ZN_120mmMG_NotUsing",
             "Armory_ZN_120mmMG_Burst3_Common_Shoot_A_ZN_120mmMG"
@@ -392035,6 +392186,7 @@
           },
           "slot": 6,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_120mmMG_AntiAir_Burst3_ZN_120mmMG_AntiAir_NotUsing",
             "Armory_ZN_120mmMG_AntiAir_Burst3_ZN_120mmMG_AntiAir"
@@ -392205,6 +392357,7 @@
           },
           "slot": 7,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -404609,6 +404762,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatSword_A",
             "ZN_HeatSword_A_Step2"
@@ -404905,6 +405059,7 @@
           },
           "slot": 1,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "none": {
@@ -404933,6 +405088,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MS_07B_HeatRod": {
@@ -405151,6 +405307,7 @@
           },
           "slot": 3,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -405318,6 +405475,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -418301,6 +418459,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatSword_MS_07B3_BF"
           ]
@@ -418600,6 +418759,7 @@
           },
           "slot": 1,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "none": {
@@ -418628,6 +418788,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MS_07B3_Minigun": {
@@ -418998,6 +419159,7 @@
           },
           "slot": 3,
           "portable": false,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_MS_07B3_Minigun_ZN_MS_07B3_Minigun"
           ]
@@ -419218,6 +419380,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -419385,6 +419548,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -433126,6 +433290,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MS_07B_HandMG": {
@@ -433419,6 +433584,7 @@
           },
           "slot": 1,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "none": {
@@ -433447,6 +433613,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_120mmMG_Common_Shoot_A": {
@@ -433792,6 +433959,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_120mmMG_NotUsing",
             "ZN_120mmMG"
@@ -434067,6 +434235,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_270mmBazooka_NotUsing",
             "ZN_270mmBazooka"
@@ -434442,6 +434611,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_120mmMG_Burst3_Common_Shoot_A_ZN_120mmMG_NotUsing",
             "Armory_ZN_120mmMG_Burst3_Common_Shoot_A_ZN_120mmMG"
@@ -434612,6 +434782,7 @@
           },
           "slot": 7,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -446239,6 +446410,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatSword_MS_07H8_A",
             "ZN_HeatSword_MS_07H8_A_Step2"
@@ -446539,6 +446711,7 @@
           },
           "slot": 1,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "none": {
@@ -446567,6 +446740,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MS_07B3_Minigun_Common_Shoot_A_L": {
@@ -446942,6 +447116,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_MS_07B3_Minigun"
           ]
@@ -447111,6 +447286,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -466632,6 +466808,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatSword_AF",
             "ZN_HeatSword_AF_Step2"
@@ -466909,6 +467086,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_Shotgun_NotUsing",
             "ZN_Shotgun"
@@ -466940,6 +467118,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MMP80MG_Common_Shoot_A": {
@@ -467296,6 +467475,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_MMP80MG_NotUsing",
             "ZN_MMP80MG"
@@ -467571,6 +467751,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_360mmBazooka_NotUsing",
             "ZN_360mmBazooka"
@@ -468055,6 +468236,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MMP80MG_Burst3_Common_Shoot_A": {
@@ -468438,6 +468620,7 @@
           },
           "slot": 6,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_MMP80MG_Burst3_Common_Shoot_A_ZN_MMP80MG_NotUsing",
             "Armory_ZN_MMP80MG_Burst3_Common_Shoot_A_ZN_MMP80MG"
@@ -468781,6 +468964,7 @@
           },
           "slot": 7,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_MMP80MG_Burst3_ZN_MMP80MG_NotUsing",
             "Armory_ZN_MMP80MG_Burst3_ZN_MMP80MG"
@@ -469042,6 +469226,7 @@
           },
           "slot": 8,
           "portable": true,
+          "replaceable": true,
           "layers": []
         },
         "Reserved_primary_3": {
@@ -469071,6 +469256,7 @@
           },
           "slot": 9,
           "portable": true,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -469238,6 +469424,7 @@
           },
           "slot": 10,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -485942,6 +486129,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatSword_Double_DBDF",
             "ZN_HeatSword_Double_DBDF_L"
@@ -486219,6 +486407,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_Shotgun_NotUsing",
             "ZN_Shotgun"
@@ -486250,6 +486439,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_ArmGL": {
@@ -486492,6 +486682,7 @@
           },
           "slot": 3,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MS_08TX_Kai_LegMS": {
@@ -486814,6 +487005,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MS_08TX_Kai_LegMS_L": {
@@ -487140,6 +487332,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -487307,6 +487500,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -502691,6 +502885,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatSaber_AF"
           ]
@@ -503049,6 +503244,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_MMP80MG_NotUsing",
             "ZN_MMP80MG"
@@ -503080,6 +503276,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_360mmBazooka_Common_Shoot_A": {
@@ -503352,6 +503549,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_360mmBazooka_NotUsing",
             "ZN_360mmBazooka"
@@ -503571,6 +503769,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_Panzerfaust_Common_Shoot_A_L": {
@@ -503767,6 +503966,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MMP80MG_Burst3_Common_Shoot_A": {
@@ -504150,6 +504350,7 @@
           },
           "slot": 6,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_MMP80MG_Burst3_Common_Shoot_A_ZN_MMP80MG_NotUsing",
             "Armory_ZN_MMP80MG_Burst3_Common_Shoot_A_ZN_MMP80MG"
@@ -504320,6 +504521,7 @@
           },
           "slot": 7,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -517516,6 +517718,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatSaber_A"
           ]
@@ -517863,6 +518066,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_120mmMG_NotUsing",
             "ZN_120mmMG"
@@ -518084,6 +518288,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_380mmBazooka": {
@@ -518356,6 +518561,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_380mmBazooka"
           ]
@@ -518730,6 +518936,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_120mmMG_Burst3_Common_Shoot_A_ZN_120mmMG_NotUsing",
             "Armory_ZN_120mmMG_Burst3_Common_Shoot_A_ZN_120mmMG"
@@ -518900,6 +519107,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -533023,6 +533231,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatSaber_F"
           ]
@@ -533297,6 +533506,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_360mmBazooka_NotUsing",
             "ZN_360mmBazooka"
@@ -533328,6 +533538,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_BeamBazooka": {
@@ -533546,6 +533757,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_BeamBazooka_NotUsing",
             "ZN_BeamBazooka"
@@ -533802,6 +534014,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MS_10_MS_AMS_R": {
@@ -534059,6 +534272,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MS_10_MS_MS": {
@@ -534402,6 +534616,7 @@
           },
           "slot": 6,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_MS_10_MS_MS"
           ]
@@ -534751,6 +534966,7 @@
           },
           "slot": 7,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_MS_10_MS_MS"
           ]
@@ -534969,6 +535185,7 @@
           },
           "slot": 8,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -535136,6 +535353,7 @@
           },
           "slot": 9,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -547549,6 +547767,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatHawk_ACT_A_Fast",
             "ZN_HeatHawk_ACT_A_Fast_Step2"
@@ -547855,6 +548074,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_ACT_Zaku_MG_NotUsing",
             "ZN_ACT_Zaku_MG"
@@ -547886,6 +548106,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_ACT_Zaku_BR": {
@@ -548097,6 +548318,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_ACT_Zaku_BR_NotUsing",
             "ZN_ACT_Zaku_BR"
@@ -548267,6 +548489,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -561755,6 +561978,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_BeamSaber_F_Yellow"
           ]
@@ -562060,6 +562284,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_ACT_Zaku_MG_NotUsing",
             "ZN_ACT_Zaku_MG"
@@ -562091,6 +562316,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_ACT_Zaku_BR": {
@@ -562302,6 +562528,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_ACT_Zaku_BR_NotUsing",
             "ZN_ACT_Zaku_BR"
@@ -562472,6 +562699,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -572443,6 +572671,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MS_12_Cannon": {
@@ -572674,6 +572903,7 @@
           },
           "slot": 1,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "none": {
@@ -572702,6 +572932,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_MS_12_MG": {
@@ -572976,6 +573207,7 @@
           },
           "slot": 3,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_Mortar_Common_Cannon_Shoot_A": {
@@ -573276,6 +573508,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -573442,6 +573675,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -587872,6 +588106,7 @@
           },
           "slot": 8,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_100mmMG": {
@@ -588206,6 +588441,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_100mmMG_NotUsing",
             "EF_100mmMG"
@@ -588237,6 +588473,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RFF_06_Cannon": {
@@ -588472,6 +588709,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_RFF_06_Cannon_NotUsing",
             "EF_RFF_06_Cannon"
@@ -588836,6 +589074,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_EF_100mmMG_Burst3_EF_100mmMG_NotUsing",
             "Armory_EF_100mmMG_Burst3_EF_100mmMG"
@@ -589109,6 +589348,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_EF_180mmCannon_EF_180mmCannon_NotUsing",
             "Armory_EF_180mmCannon_EF_180mmCannon"
@@ -589141,6 +589381,7 @@
           },
           "slot": 6,
           "portable": true,
+          "replaceable": true,
           "layers": []
         },
         "Reserved_primary_2": {
@@ -589170,6 +589411,7 @@
           },
           "slot": 7,
           "portable": true,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -589337,6 +589579,7 @@
           },
           "slot": 9,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -604802,6 +605045,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_BeamSaber_AF"
           ]
@@ -605035,6 +605279,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_RGM_79DO_BR"
           ]
@@ -605065,6 +605310,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RGM_79DO_BR_R": {
@@ -605300,6 +605546,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_RGM_79DO_BR"
           ]
@@ -605523,6 +605770,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_HypeBazooka_NotUsing",
             "EF_HypeBazooka"
@@ -605827,6 +606075,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_90mmMG_NotUsing",
             "EF_90mmMG"
@@ -606166,6 +606415,7 @@
           },
           "slot": 6,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_EF_90mmMG_Lv2_Burst3_EF_90mmMG_NotUsing",
             "Armory_EF_90mmMG_Lv2_Burst3_EF_90mmMG"
@@ -606336,6 +606586,7 @@
           },
           "slot": 7,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -621323,6 +621574,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_BeamSaber_BF"
           ]
@@ -621666,6 +621918,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_90mmMG_NotUsing",
             "EF_90mmMG"
@@ -622152,6 +622405,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_BOWA_BeamGun": {
@@ -622363,6 +622617,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_BOWA_BeamGun_NotUsing",
             "EF_BOWA_BeamGun"
@@ -622734,6 +622989,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_EF_90mmMG_Burst3_EF_90mmMG_NotUsing",
             "Armory_EF_90mmMG_Burst3_EF_90mmMG"
@@ -622904,6 +623160,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -639652,6 +639909,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_BeamSaber_A"
           ]
@@ -639867,6 +640125,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_BeamGun_NotUsing",
             "EF_BeamGun"
@@ -639898,6 +640157,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_HypeBazooka": {
@@ -640166,6 +640426,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_HypeBazooka_NotUsing",
             "EF_HypeBazooka"
@@ -640510,6 +640771,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_90mmMG_NotUsing",
             "EF_90mmMG"
@@ -640994,6 +641256,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_90mmMG_Burst3": {
@@ -641362,6 +641625,7 @@
           },
           "slot": 6,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_EF_90mmMG_Burst3_EF_90mmMG_NotUsing",
             "Armory_EF_90mmMG_Burst3_EF_90mmMG"
@@ -641532,6 +641796,7 @@
           },
           "slot": 7,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -657735,6 +658000,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_BeamSaber_A"
           ]
@@ -658078,6 +658344,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_90mmMG_NotUsing",
             "EF_90mmMG"
@@ -658109,6 +658376,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_HypeBazooka": {
@@ -658377,6 +658645,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_HypeBazooka_NotUsing",
             "EF_HypeBazooka"
@@ -658861,6 +659130,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_90mmMG_Burst3": {
@@ -659229,6 +659499,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_EF_90mmMG_Burst3_EF_90mmMG_NotUsing",
             "Armory_EF_90mmMG_Burst3_EF_90mmMG"
@@ -659518,6 +659789,7 @@
           },
           "slot": 6,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_EF_BeamSaber_AF_EF_BeamSaber_AF"
           ]
@@ -659687,6 +659959,7 @@
           },
           "slot": 7,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -677533,6 +677806,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_BeamSaber_A"
           ]
@@ -677811,6 +678085,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_LongRangeBeamSniperRifle_NotUsing",
             "EF_LongRangeBeamSniperRifle_Attack",
@@ -677843,6 +678118,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_100mmMG": {
@@ -678177,6 +678453,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_100mmMG_NotUsing",
             "EF_100mmMG"
@@ -678541,6 +678818,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_EF_100mmMG_Burst3_EF_100mmMG_NotUsing",
             "Armory_EF_100mmMG_Burst3_EF_100mmMG"
@@ -678830,6 +679108,7 @@
           },
           "slot": 6,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_EF_BeamSaber_AF_EF_BeamSaber_AF"
           ]
@@ -678861,6 +679140,7 @@
           },
           "slot": 7,
           "portable": true,
+          "replaceable": true,
           "layers": []
         },
         "Common_Grenade_A": {
@@ -679119,6 +679399,7 @@
           },
           "slot": 8,
           "portable": true,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -679286,6 +679567,7 @@
           },
           "slot": 9,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -695049,6 +695331,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_BeamSaber_A"
           ]
@@ -695323,6 +695606,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_GroundTypeBazooka_NotUsing",
             "EF_GroundTypeBazooka"
@@ -695354,6 +695638,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_100mmMG": {
@@ -695688,6 +695973,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_100mmMG_NotUsing",
             "EF_100mmMG"
@@ -695900,6 +696186,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_GroundTypeBeamRifle_NotUsing",
             "EF_GroundTypeBeamRifle"
@@ -696173,6 +696460,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_180mmCannon_NotUsing",
             "EF_180mmCannon"
@@ -696510,6 +696798,7 @@
           },
           "slot": 6,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_GroundTypeMissileLauncher"
           ]
@@ -696873,6 +697162,7 @@
           },
           "slot": 7,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_EF_100mmMG_Burst3_EF_100mmMG_NotUsing",
             "Armory_EF_100mmMG_Burst3_EF_100mmMG"
@@ -697043,6 +697333,7 @@
           },
           "slot": 8,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -714500,6 +714791,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_BeamSaber_A"
           ]
@@ -714774,6 +715066,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_GroundTypeBazooka_NotUsing",
             "EF_GroundTypeBazooka"
@@ -714805,6 +715098,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_100mmMG": {
@@ -715139,6 +715433,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_100mmMG_NotUsing",
             "EF_100mmMG"
@@ -715351,6 +715646,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_GroundTypeBeamRifle_NotUsing",
             "EF_GroundTypeBeamRifle"
@@ -715624,6 +715920,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_180mmCannon_NotUsing",
             "EF_180mmCannon"
@@ -715961,6 +716258,7 @@
           },
           "slot": 6,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_GroundTypeMissileLauncher"
           ]
@@ -716324,6 +716622,7 @@
           },
           "slot": 7,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_EF_100mmMG_Burst3_EF_100mmMG_NotUsing",
             "Armory_EF_100mmMG_Burst3_EF_100mmMG"
@@ -716356,6 +716655,7 @@
           },
           "slot": 8,
           "portable": true,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -716523,6 +716823,7 @@
           },
           "slot": 9,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -726859,6 +727160,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RMV_1_Cannon": {
@@ -727097,6 +727399,7 @@
           },
           "slot": 1,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "none": {
@@ -727125,6 +727428,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RMV_1_DoubleMS": {
@@ -727432,6 +727736,7 @@
           },
           "slot": 3,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_MortarDouble_Common_Cannon_Shoot_A": {
@@ -727783,6 +728088,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -727949,6 +728255,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -752690,6 +752997,7 @@
           },
           "slot": 9,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RTX_440_Rocket": {
@@ -753061,6 +753369,7 @@
           },
           "slot": 1,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "none": {
@@ -753089,6 +753398,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RTX_440_Rocket_L": {
@@ -753464,6 +753774,7 @@
           },
           "slot": 3,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_Cannon_NoStop": {
@@ -753712,6 +754023,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RTX_440_HandGun": {
@@ -754029,6 +754341,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RTX_440_HandGun_L": {
@@ -754350,6 +754663,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RTX_440_Flamethrower": {
@@ -754543,6 +754857,7 @@
           },
           "slot": 7,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_Mortar_Bombing_MS": {
@@ -754860,6 +755175,7 @@
           },
           "slot": 8,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -755027,6 +755343,7 @@
           },
           "slot": 10,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -769442,6 +769759,7 @@
           },
           "slot": 7,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RX_75_Cannon": {
@@ -769721,6 +770039,7 @@
           },
           "slot": 1,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "none": {
@@ -769749,6 +770068,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RX_75_Cannon_R": {
@@ -770032,6 +770352,7 @@
           },
           "slot": 3,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RX_75_MS": {
@@ -770403,6 +770724,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RX_75_MS_L": {
@@ -770778,6 +771100,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_MortarDouble_RX_75": {
@@ -771159,6 +771482,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -771326,6 +771650,7 @@
           },
           "slot": 8,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -784834,6 +785159,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RX_75R_Cannon": {
@@ -785093,6 +785419,7 @@
           },
           "slot": 1,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "none": {
@@ -785121,6 +785448,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RX_75R_Cannon_Fake": {
@@ -785388,6 +785716,7 @@
           },
           "slot": 3,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RX_75R_DoubleMG": {
@@ -785663,6 +785992,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_MortarDouble_RX_75R": {
@@ -786001,6 +786331,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -786168,6 +786499,7 @@
           },
           "slot": 7,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -801015,6 +801347,7 @@
           },
           "slot": 9,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_DoubleCannon_B2": {
@@ -801313,6 +801646,7 @@
           },
           "slot": 1,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "none": {
@@ -801341,6 +801675,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_DoubleCannon_B2_L": {
@@ -801643,6 +801978,7 @@
           },
           "slot": 3,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RX_77_4_BeamCannon": {
@@ -801855,6 +802191,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RX_77_2_BR": {
@@ -802138,6 +802475,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_RX_77_2_BR"
           ]
@@ -802357,6 +802695,7 @@
           },
           "slot": 6,
           "portable": true,
+          "replaceable": true,
           "layers": []
         },
         "Common_DoubleVulcan_MS_Lv2": {
@@ -802820,6 +803159,7 @@
           },
           "slot": 7,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_MortarDouble_B4_Lv2": {
@@ -803217,6 +803557,7 @@
           },
           "slot": 8,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -803384,6 +803725,7 @@
           },
           "slot": 10,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -822245,6 +822587,7 @@
           },
           "slot": 11,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_DoubleCannon": {
@@ -822554,6 +822897,7 @@
           },
           "slot": 1,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "none": {
@@ -822582,6 +822926,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_DoubleCannon_L": {
@@ -822866,6 +823211,7 @@
           },
           "slot": 3,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RX_77_2_BR": {
@@ -823149,6 +823495,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_RX_77_2_BR"
           ]
@@ -823380,6 +823727,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_BalzacBazooka_NotUsing",
             "EF_BalzacBazooka"
@@ -823684,6 +824032,7 @@
           },
           "slot": 6,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_90mmMG_NotUsing",
             "EF_90mmMG"
@@ -823904,6 +824253,7 @@
           },
           "slot": 7,
           "portable": true,
+          "replaceable": true,
           "layers": []
         },
         "Common_DoubleVulcan_MS_Lv2": {
@@ -824367,6 +824717,7 @@
           },
           "slot": 8,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_MortarDouble_Lv2": {
@@ -824774,6 +825125,7 @@
           },
           "slot": 9,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_90mmMG_Lv2_Burst3": {
@@ -825110,6 +825462,7 @@
           },
           "slot": 10,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_EF_90mmMG_Lv2_Burst3_EF_90mmMG_NotUsing",
             "Armory_EF_90mmMG_Lv2_Burst3_EF_90mmMG"
@@ -825280,6 +825633,7 @@
           },
           "slot": 12,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -845406,6 +845760,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_BeamDagger_Double_AALDF",
             "EF_BeamDagger_Double_AALDE_L"
@@ -845710,6 +846065,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_90mmMG_NotUsing",
             "EF_90mmMG"
@@ -845741,6 +846097,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_75mmMG_Double": {
@@ -846126,6 +846483,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_75mmMG_Double_NotUsing",
             "EF_75mmMG_Double_L_NotUsing",
@@ -846520,6 +846878,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_75mmMG_Double_NotUsing",
             "EF_75mmMG_Double_L_NotUsing",
@@ -846742,6 +847101,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": []
         },
         "Common_DoubleVulcan_MS_Lv2": {
@@ -847205,6 +847565,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_90mmMG_Lv2_Burst3": {
@@ -847541,6 +847902,7 @@
           },
           "slot": 7,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_EF_90mmMG_Lv2_Burst3_EF_90mmMG_NotUsing",
             "Armory_EF_90mmMG_Lv2_Burst3_EF_90mmMG"
@@ -847711,6 +848073,7 @@
           },
           "slot": 8,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -869416,6 +869779,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_EF_BeamSaber_AF_EF_BeamSaber_AF"
           ]
@@ -869639,6 +870003,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_HypeBazooka_NotUsing",
             "EF_HypeBazooka"
@@ -869670,6 +870035,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RX_78_2_BR": {
@@ -869877,6 +870243,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_RX_78_2_BR_NotUsing",
             "EF_RX_78_2_BR"
@@ -870343,6 +870710,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_SHM": {
@@ -870546,6 +870914,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_SHM_NotUsing",
             "EF_SHM"
@@ -870716,6 +871085,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -888918,6 +889288,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_BeamSaber_AF"
           ]
@@ -889243,6 +889614,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_100mmMG_Blue_NotUsing",
             "EF_100mmMG_Blue"
@@ -889274,6 +889646,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_GroundTypeBeamRifle_Blue": {
@@ -889481,6 +889854,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_GroundTypeBeamRifle_Blue_NotUsing",
             "EF_GroundTypeBeamRifle_Blue"
@@ -889735,6 +890109,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RX_79_BD_ChestMS_Line_R": {
@@ -889989,6 +890364,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RX_79_BD_ChestMG": {
@@ -890419,6 +890795,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RX_79_BD_ChestMG_L": {
@@ -890853,6 +891230,7 @@
           },
           "slot": 7,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_DoubleVulcan_MS_Lv2": {
@@ -891316,6 +891694,7 @@
           },
           "slot": 8,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_100mmMG_Blue_Burst3": {
@@ -891668,6 +892047,7 @@
           },
           "slot": 9,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_EF_100mmMG_Blue_Burst3_EF_100mmMG_Blue_NotUsing",
             "Armory_EF_100mmMG_Blue_Burst3_EF_100mmMG_Blue"
@@ -891838,6 +892218,7 @@
           },
           "slot": 10,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -908338,6 +908719,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_BeamSaber_AF"
           ]
@@ -908547,6 +908929,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_GroundTypeBeamRifle_Blue_NotUsing",
             "EF_GroundTypeBeamRifle_Blue"
@@ -908578,6 +908961,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RX_79_BD_ChestMS_Line": {
@@ -908829,6 +909213,7 @@
           },
           "slot": 3,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RX_79_BD_ChestMS_Line_R": {
@@ -909083,6 +909468,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RX_79_BD_ChestMG": {
@@ -909513,6 +909899,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RX_79_BD_ChestMG_L": {
@@ -909947,6 +910334,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_DoubleVulcan_MS_Lv2": {
@@ -910410,6 +910798,7 @@
           },
           "slot": 7,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -910577,6 +910966,7 @@
           },
           "slot": 8,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -928040,6 +928430,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_BeamSaber_A"
           ]
@@ -928267,6 +928658,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_GroundTypeBazooka_NotUsing",
             "EF_GroundTypeBazooka"
@@ -928558,6 +928950,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_100mmMG_Lv2": {
@@ -928852,6 +929245,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_100mmMG_NotUsing",
             "EF_100mmMG"
@@ -929064,6 +929458,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_GroundTypeBeamRifle_NotUsing",
             "EF_GroundTypeBeamRifle"
@@ -929298,6 +929693,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_180mmCannon_NotUsing",
             "EF_180mmCannon"
@@ -929557,6 +929953,7 @@
           },
           "slot": 6,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_GroundTypeMissileLauncher"
           ]
@@ -929888,6 +930285,7 @@
           },
           "slot": 7,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_EF_100mmMG_Lv2_Burst3_EF_100mmMG_NotUsing",
             "Armory_EF_100mmMG_Lv2_Burst3_EF_100mmMG"
@@ -930058,6 +930456,7 @@
           },
           "slot": 8,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -945965,6 +946364,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_BeamSaber_A"
           ]
@@ -946192,6 +946592,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_GroundTypeBazooka_NotUsing",
             "EF_GroundTypeBazooka"
@@ -946223,6 +946624,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_100mmMG_Lv2": {
@@ -946517,6 +946919,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_100mmMG_NotUsing",
             "EF_100mmMG"
@@ -946729,6 +947132,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_GroundTypeBeamRifle_NotUsing",
             "EF_GroundTypeBeamRifle"
@@ -946963,6 +947367,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_180mmCannon_NotUsing",
             "EF_180mmCannon"
@@ -947222,6 +947627,7 @@
           },
           "slot": 6,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_GroundTypeMissileLauncher"
           ]
@@ -947510,6 +947916,7 @@
           },
           "slot": 7,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_100mmMG_Lv2_Burst3": {
@@ -947839,6 +948246,7 @@
           },
           "slot": 8,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_EF_100mmMG_Lv2_Burst3_EF_100mmMG_NotUsing",
             "Armory_EF_100mmMG_Lv2_Burst3_EF_100mmMG"
@@ -948009,6 +948417,7 @@
           },
           "slot": 9,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -968679,6 +969088,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_BeamSaber_AF_Fast"
           ]
@@ -968982,6 +969392,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_90mmMG_NotUsing",
             "EF_90mmMG"
@@ -969013,6 +969424,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_GroundTypeBeamRifle": {
@@ -969222,6 +969634,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_GroundTypeBeamRifle_NotUsing",
             "EF_GroundTypeBeamRifle"
@@ -969450,6 +969863,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_GroundTypeBazooka_NotUsing",
             "EF_GroundTypeBazooka"
@@ -969717,6 +970131,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_ArmBR_Pink_L": {
@@ -969989,6 +970404,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RX_80PR_LegMS": {
@@ -970311,6 +970727,7 @@
           },
           "slot": 7,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RX_80PR_LegMS_L": {
@@ -970637,6 +971054,7 @@
           },
           "slot": 8,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_DoubleVulcan_MS_Lv2": {
@@ -971100,6 +971518,7 @@
           },
           "slot": 9,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_90mmMG_Lv2_Burst3": {
@@ -971436,6 +971855,7 @@
           },
           "slot": 10,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_EF_90mmMG_Lv2_Burst3_EF_90mmMG_NotUsing",
             "Armory_EF_90mmMG_Lv2_Burst3_EF_90mmMG"
@@ -971606,6 +972026,7 @@
           },
           "slot": 11,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -991578,6 +991999,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_BeamSaber_AF_Fast"
           ]
@@ -991881,6 +992303,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_90mmMG_NotUsing",
             "EF_90mmMG"
@@ -991912,6 +992335,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_GroundTypeBeamRifle": {
@@ -992121,6 +992545,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_GroundTypeBeamRifle_NotUsing",
             "EF_GroundTypeBeamRifle"
@@ -992349,6 +992774,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_GroundTypeBazooka_NotUsing",
             "EF_GroundTypeBazooka"
@@ -992616,6 +993042,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_ArmBR_Pink_L": {
@@ -992888,6 +993315,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_180mmCannon_PR": {
@@ -993123,6 +993551,7 @@
           },
           "slot": 7,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_180mmCannon_PR"
           ]
@@ -993447,6 +993876,7 @@
           },
           "slot": 8,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RX_80PR_LegMS_L": {
@@ -993773,6 +994203,7 @@
           },
           "slot": 9,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_DoubleVulcan_MS_Lv2": {
@@ -994236,6 +994667,7 @@
           },
           "slot": 10,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_90mmMG_Lv2_Burst3": {
@@ -994572,6 +995004,7 @@
           },
           "slot": 11,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_EF_90mmMG_Lv2_Burst3_EF_90mmMG_NotUsing",
             "Armory_EF_90mmMG_Lv2_Burst3_EF_90mmMG"
@@ -994742,6 +995175,7 @@
           },
           "slot": 12,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -1017114,6 +1017548,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_YMT_05_MainCannon_AP": {
@@ -1017361,6 +1017796,7 @@
           },
           "slot": 1,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "none": {
@@ -1017389,6 +1017825,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_YMT_05_MainCannon_HE": {
@@ -1017636,6 +1018073,7 @@
           },
           "slot": 3,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_105mmMG_L": {
@@ -1017933,6 +1018371,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_105mmMG_L_ZN_105mmMG_L"
           ]
@@ -1018244,6 +1018683,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -1018410,6 +1018850,7 @@
           },
           "slot": 7,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -1035850,6 +1036291,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatHawk_A",
             "ZN_HeatHawk_A_Step2"
@@ -1036187,6 +1036629,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_120mmMG_NotUsing",
             "ZN_120mmMG"
@@ -1036218,6 +1036661,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_270mmBazooka": {
@@ -1036490,6 +1036934,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_270mmBazooka_NotUsing",
             "ZN_270mmBazooka"
@@ -1036854,6 +1037299,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_120mmMG_Burst3_ZN_120mmMG_NotUsing",
             "Armory_ZN_120mmMG_Burst3_ZN_120mmMG"
@@ -1037241,6 +1037687,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_120mmMGShortVer_Burst3_ZN_120mmMGShortVer_NotUsing",
             "Armory_ZN_120mmMGShortVer_Burst3_ZN_120mmMGShortVer"
@@ -1037522,6 +1037969,7 @@
           },
           "slot": 6,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_HeatHawk_AF_ZN_HeatHawk_A",
             "Armory_ZN_HeatHawk_AF_ZN_HeatHawk_A_Step2"
@@ -1037691,6 +1038139,7 @@
           },
           "slot": 7,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -1059080,6 +1059529,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_BeamSaber_A"
           ]
@@ -1059416,6 +1059866,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_100mmMG_NotUsing",
             "EF_100mmMG"
@@ -1059447,6 +1059898,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_GroundTypeBazooka": {
@@ -1059719,6 +1060171,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_GroundTypeBazooka_NotUsing",
             "EF_GroundTypeBazooka"
@@ -1059931,6 +1060384,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_GroundTypeBeamRifle_NotUsing",
             "EF_GroundTypeBeamRifle"
@@ -1060204,6 +1060658,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_180mmCannon_NotUsing",
             "EF_180mmCannon"
@@ -1060541,6 +1060996,7 @@
           },
           "slot": 6,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_GroundTypeMissileLauncher"
           ]
@@ -1060904,6 +1061360,7 @@
           },
           "slot": 7,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_EF_100mmMG_Burst3_EF_100mmMG_NotUsing",
             "Armory_EF_100mmMG_Burst3_EF_100mmMG"
@@ -1061193,6 +1061650,7 @@
           },
           "slot": null,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_EF_BeamSaber_AF_EF_BeamSaber_AF"
           ]
@@ -1061224,6 +1061682,7 @@
           },
           "slot": 9,
           "portable": true,
+          "replaceable": true,
           "layers": []
         },
         "Common_Grenade_A": {
@@ -1061482,6 +1061941,7 @@
           },
           "slot": 10,
           "portable": true,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -1061648,6 +1062108,7 @@
           },
           "slot": 11,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -1076949,6 +1077410,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_HeatSaber_A"
           ]
@@ -1077223,6 +1077685,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_380mmBazooka"
           ]
@@ -1077443,6 +1077906,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_120mmMG_Common_Shoot_A": {
@@ -1077788,6 +1078252,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_120mmMG_NotUsing",
             "ZN_120mmMG"
@@ -1078163,6 +1078628,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_120mmMG_Burst3_Common_Shoot_A_ZN_120mmMG_NotUsing",
             "Armory_ZN_120mmMG_Burst3_Common_Shoot_A_ZN_120mmMG"
@@ -1078452,6 +1078918,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_HeatSaber_AF_ZN_HeatSaber_AF"
           ]
@@ -1078620,6 +1079087,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -1099080,6 +1099548,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_BeamJavelin_BF"
           ]
@@ -1099376,6 +1099845,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_100mmMG_NotUsing",
             "EF_100mmMG"
@@ -1099875,6 +1100345,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_HypeBazooka_Lv2": {
@@ -1100096,6 +1100567,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_HypeBazooka_NotUsing",
             "EF_HypeBazooka"
@@ -1100307,6 +1100779,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_RX_78_1_BR"
           ]
@@ -1100638,6 +1101111,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_EF_100mmMG_Lv2_Burst3_EF_100mmMG_NotUsing",
             "Armory_EF_100mmMG_Lv2_Burst3_EF_100mmMG"
@@ -1101030,6 +1101504,7 @@
           },
           "slot": null,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_BeamSaber_Double_AALDF",
             "EF_BeamSaber_Double_AALDF_L"
@@ -1101199,6 +1101674,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -1114650,6 +1115126,7 @@
           },
           "slot": 0,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_TwinBeamSword_A"
           ]
@@ -1114861,6 +1115338,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_MS_14_BR_NotUsing",
             "ZN_MS_14_BR"
@@ -1114892,6 +1115370,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "ZN_360mmBazooka": {
@@ -1115123,6 +1115602,7 @@
           },
           "slot": 3,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_360mmBazooka_NotUsing",
             "ZN_360mmBazooka"
@@ -1115437,6 +1115917,7 @@
           },
           "slot": 4,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "ZN_MMP80MG_NotUsing",
             "ZN_MMP80MG"
@@ -1115780,6 +1116261,7 @@
           },
           "slot": 5,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "Armory_ZN_MMP80MG_Burst3_ZN_MMP80MG_NotUsing",
             "Armory_ZN_MMP80MG_Burst3_ZN_MMP80MG"
@@ -1115949,6 +1116431,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -1130611,6 +1131094,7 @@
           },
           "slot": 6,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RX_77_2_BR": {
@@ -1130894,6 +1131378,7 @@
           },
           "slot": 1,
           "portable": true,
+          "replaceable": true,
           "layers": [
             "EF_RX_77_2_BR"
           ]
@@ -1131359,6 +1131844,7 @@
           },
           "slot": 2,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_DoubleCannon": {
@@ -1131667,6 +1132153,7 @@
           },
           "slot": 3,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "EF_RX_77_2_MS": {
@@ -1132026,6 +1132513,7 @@
           },
           "slot": 4,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_MortarDouble_Lv2": {
@@ -1132433,6 +1132921,7 @@
           },
           "slot": 5,
           "portable": false,
+          "replaceable": true,
           "layers": []
         },
         "Common_Push_A": {
@@ -1132599,6 +1133088,7 @@
           },
           "slot": 7,
           "portable": false,
+          "replaceable": false,
           "layers": []
         }
       },
@@ -1153355,6 +1153845,7 @@
       },
       "slot": 0,
       "portable": true,
+      "replaceable": true,
       "layers": [
         "EF_BeamSaber_A"
       ]
@@ -1153568,6 +1154059,7 @@
       },
       "slot": 1,
       "portable": true,
+      "replaceable": true,
       "layers": [
         "EF_BeamSprayGun_NotUsing",
         "EF_BeamSprayGun"
@@ -1154054,6 +1154546,7 @@
       },
       "slot": 2,
       "portable": false,
+      "replaceable": true,
       "layers": []
     },
     "EF_90mmMG": {
@@ -1154395,6 +1154888,7 @@
       },
       "slot": 3,
       "portable": true,
+      "replaceable": true,
       "layers": [
         "EF_90mmMG_NotUsing",
         "EF_90mmMG"
@@ -1154666,6 +1155160,7 @@
       },
       "slot": 4,
       "portable": true,
+      "replaceable": true,
       "layers": [
         "EF_HypeBazooka_NotUsing",
         "EF_HypeBazooka"
@@ -1155037,6 +1155532,7 @@
       },
       "slot": 5,
       "portable": true,
+      "replaceable": true,
       "layers": [
         "Armory_EF_90mmMG_Burst3_EF_90mmMG_NotUsing",
         "Armory_EF_90mmMG_Burst3_EF_90mmMG"
@@ -1155326,6 +1155822,7 @@
       },
       "slot": 6,
       "portable": true,
+      "replaceable": true,
       "layers": [
         "Armory_EF_BeamSaber_AF_EF_BeamSaber_AF"
       ]
@@ -1155628,6 +1156125,7 @@
       },
       "slot": 7,
       "portable": true,
+      "replaceable": true,
       "layers": [
         "Armory_GBO2_EF_BeamSaber_Double_DBDF_EF_BeamSaber_A"
       ]
@@ -1155936,6 +1156434,7 @@
       },
       "slot": 8,
       "portable": true,
+      "replaceable": true,
       "layers": [
         "Armory_EF_BeamSaber_Double_DBDF_EF_BeamSaber_Double_AALDF",
         "Armory_EF_BeamSaber_Double_DBDF_EF_BeamSaber_Double_AALDF_L"
@@ -1156105,6 +1156604,7 @@
       },
       "slot": 9,
       "portable": false,
+      "replaceable": false,
       "layers": []
     }
   },

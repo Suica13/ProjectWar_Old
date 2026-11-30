@@ -3093,6 +3093,11 @@ header .mission {
 
 .weapons button.needs-reload{background:#65501e;border-color:#f3ce61;color:#fff0ad}
 .weapons button>span{white-space:nowrap;overflow:hidden;overflow-wrap:normal;min-width:0}
-.weapons button>span>i{display:block;width:max-content;font-style:normal}
-.weapons .scrolling-name>i{animation:weaponNameScroll 7s ease-in-out infinite alternate}
+.weapons .weapon-name-text{display:block;width:max-content;font-style:normal}
+.weapons .scrolling-name>.weapon-name-text{animation:weaponNameScroll 7s ease-in-out infinite alternate}
 @keyframes weaponNameScroll{0%,20%{transform:translateX(0)}80%,100%{transform:translateX(var(--name-overflow))}}
+
+#meleeWeaponName,#primaryWeaponName,#secondaryWeaponName{display:block;min-width:0;max-width:100%;overflow:hidden;white-space:nowrap;font-style:normal}
+
+.heat.meter.boost{left:50%;right:auto;bottom:24px;transform:translateX(-50%);width:min(400px,35%);box-sizing:border-box}
+@media(pointer:coarse){.heat.meter.boost{transform:translateX(-50%);bottom:18px;width:30%}}

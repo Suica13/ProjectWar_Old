@@ -1,3 +1,6 @@
+import {drawWeaponAimRings} from './weapon-aim-rings.js';
+import {MeleeTrails} from './melee-trails.js';
+const meleeTrails=new MeleeTrails();
 import {drawShieldBoxes} from './shield-hitbox.js';
 import {renderInterest} from './render-interest.js';
 import {drawTreeCanopies,aboveTreeCanopy} from './map-chunks.js';
@@ -25,7 +28,7 @@ import {AbilityPresentation} from "./ability-presentation.js";
 import {systemAbility,flightAbility,transformAbility} from "./unit-abilities.js";
 import {drawDeathTransition} from "./death-transition.js";
 import { ENTRY_STYLES, LANDING_SETTLE, presentEntry } from "./entry-animation.js";
-import { weaponEnergyBlocked,secondarySlots } from "./catalog.js";
+import { weaponEnergyBlocked,weaponNeedsReload,hasFiniteMagazine,secondarySlots } from "./catalog.js";
 import { ROOM_CAPACITY, TEAM_CAPACITY } from "./room-limits.js";
 import { restoreState, restoreFlightState } from "./state-stream.js";
 import {drawMapMarker,mapMarkers,drawBaseZone,baseZoneRadius} from "./map-markers.js";
@@ -389,7 +392,7 @@ function resetBattlePresentation() {
   $("death").hidden = true;
   deathCanvas.hidden=true;deathContext.clearRect(0,0,1920,1080);effects?.clearMotion();
   effects?.events.clear(); effects?.smoke.clear(); effects?.seen.clear();
-  projectileTrails?.clear(); audio.silence();
+  projectileTrails?.clear(); meleeTrails.clear(); audio.silence();
   sortieUI?.close();
   lastHudState = lastEffectsState = undefined; hudAt = 0;
   spectator.target = spectator.death = cameraAnchor = null;
@@ -410,6 +413,7 @@ function begin(resuming = false) {
   useRasterSurface(false);
   rasterTried = false; rasterBaseline = 0; sampleStart = 0;
   sortieUI.selected = base.profile.unit;
+  meleeTrails.clear();
   sortieUI.close();
   sortieUI.selectedIndex = undefined;
 }
@@ -526,7 +530,7 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
       if(!m.resumed){reconnecting=false;reconnectPanel.hidden=true;}
       effects.events.clear();
   effects.smoke.clear();
-      projectileTrails?.clear();
+      projectileTrails?.clear(); meleeTrails.clear();
       effects.seen.clear();
       audio.silence();
     }
@@ -606,7 +610,7 @@ function leave(close = true) {
   playMenuMusic();
   effects.events.clear();
   effects.smoke.clear();
-  projectileTrails?.clear();
+  projectileTrails?.clear(); meleeTrails.clear();
   effects.seen.clear();
   $("start").hidden = false;
   $("death").hidden = true;
@@ -764,6 +768,7 @@ function returnToRoom(destination = "room") {
   timeline.reset();
   visualTime = 0;
   localMotion?.reset();
+  meleeTrails.clear();
   sortieUI.close();
   $("death").hidden = true;
   $("start").hidden = false;
@@ -1024,7 +1029,7 @@ function updateHud(me) {
     const w = model.weapons[slot];
     if (w.energyMode === "heat")
       return `${Math.round(me.weaponHeat?.[slot] || 0)}%`;
-    if (w.energyMode === "magazine")
+    if (hasFiniteMagazine(w))
       return `${me.ammo[slot]}/${w.tuning.magazine}`;
     return "∞";
   };
@@ -1086,7 +1091,7 @@ function updateHud(me) {
     if(button.id==="secondaryButton"&&!hasSecondary){button.style.setProperty("--action-fill","0%");button.classList.remove("reloading","cooling","needs-reload");button.dataset.actionProgress="0";continue;}
     const weapon = model.weapons[slotId];
     const reloadRemaining=me.reloadSlot===slotId?me.reload:me.secondaryReloadSlot===slotId?me.secondaryReload:0;
-    const reloading = reloadRemaining>0;
+    const reloading = hasFiniteMagazine(weapon)&&reloadRemaining>0;
     const remaining =
       slotId === sub
         ? Math.max(0, (me.secondaryReady || 0) - (me.renderTime??state.time))
@@ -1102,7 +1107,7 @@ function updateHud(me) {
     const heatLocked = !!me.weaponHeatLocked?.[slotId];
     const noEnergy = weaponEnergyBlocked(me,weapon,slotId);
     const redFill = noEnergy || heatLocked;
-    button.classList.toggle("needs-reload",weapon.energyMode==="magazine"&&me.ammo[slotId]<=0&&!reloading&&!redFill&&me.en>0);
+    button.classList.toggle("needs-reload",weaponNeedsReload(me,weapon,slotId)&&!redFill);
     const progress = redFill ? 1
       : reloading ? 1 - reloadRemaining / weapon.tuning.reload
       : remaining / duration;
@@ -1182,6 +1187,7 @@ function drawWorld(me, actors, time) {
     if (viewportPoint.x < -220 || viewportPoint.x > W + 220 || viewportPoint.y < -220 || viewportPoint.y > H + 220) continue;
     if (a.hp <= 0 && (a.exploded || time - a.clipStart >= data.presentation.deathDelay))
       continue;
+    meleeTrails.draw(ctx,data,images,a,a.renderTime??time,TUNING.scale,me);
     drawEnvironmentActor(ctx,data,images,a,a.renderTime??time,TUNING.scale,crowded,me,settings.shadows&&!gpuShadows);
     ctx.save();ctx.globalAlpha=isSubmerged(data.battleMap,a)?.64:1;drawSpawnProtection(ctx, data, effectImages, a, a.renderTime ?? time);ctx.restore();
   }
@@ -1277,17 +1283,8 @@ function drawWorld(me, actors, time) {
   ctx.restore();
   const weapon = unitData(data, me).weapons[me.slot],
     tune = weaponTuning(unitData(data, me), me.slot);
-  const secondaryAim=unitData(data,me).weapons[me.secondarySlot??2];
-  const showingCharge=weapon.chargeSeconds&&(me.charging||!secondaryAim.lockSeconds);
-  const lockWeapon=weapon.lockSeconds||showingCharge?weapon:secondaryAim;
-  if(lockWeapon.lockSeconds||showingCharge){
-    const progress=showingCharge?charge:me.missileLockProgress||0,empty=lockWeapon.lockSeconds&&me.ammo[lockWeapon===weapon?me.slot:me.secondarySlot??2]<=0;
-    ctx.save();ctx.lineWidth=progress>=1&&!empty?3:2;
-    ctx.strokeStyle=empty?"#ffffff":progress>=1?"#ff6262":me.missileLockTarget?"#f6d463":"#76e5a1";
-    if(progress<1||empty){ctx.setLineDash([12,9]);ctx.lineDashOffset=-state.time*45;}
-    ctx.beginPath();ctx.arc(reticle.x,reticle.y,110-65*progress,0,Math.PI*2);ctx.stroke();ctx.restore();
-  }
-  const reloading = me.reload > 0 && me.reloadSlot === me.slot;
+  drawWeaponAimRings(ctx,unitData(data,me),me,reticle,state.time);
+  const reloading = hasFiniteMagazine(weapon) && me.reload > 0 && me.reloadSlot === me.slot;
   const remaining = Math.max(
     0,
     weapon.category === "machine_gun" ? 0 : (me.weaponReady?.[me.slot] || 0) - (me.renderTime??state.time),
@@ -1298,7 +1295,7 @@ function drawWorld(me, actors, time) {
     me.hp <= 0 ||
     me.stun ||
     me.weaponHeatLocked?.[me.slot] ||
-    (tune.magazine && me.ammo[me.slot] <= 0) ||
+    (hasFiniteMagazine(weapon) && me.ammo[me.slot] <= 0) ||
     me.en < (weapon.energyCost || 0);
   const heatLocked = !!me.weaponHeatLocked?.[me.slot];
   const progress = heatLocked ? 1 - (me.weaponHeat?.[me.slot] || 0) / 100 : reloading
@@ -1769,7 +1766,7 @@ window.ProjectWar = {
 document.getElementById("clientVersion").textContent = "v" + (globalThis.ProjectWarPack?.version || document.querySelector('meta[name="application-version"]').content);
 
 function setWeaponName(el,name){
- if(el.dataset.name!==name){el.dataset.name=name;el.replaceChildren(Object.assign(document.createElement('i'),{textContent:name}));}
+ if(el.dataset.name!==name){el.dataset.name=name;el.replaceChildren(Object.assign(document.createElement('span'),{className:'weapon-name-text',textContent:name}));}
  const text=el.firstElementChild;if(!text)return;
  const overflow=Math.max(0,text.scrollWidth-el.clientWidth);
  el.classList.toggle('scrolling-name',overflow>1);el.style.setProperty('--name-overflow',-overflow+'px');

@@ -9,7 +9,7 @@ export function loadoutSpec(base,token){
  if(keys.some((key,i)=>!replacementKeys(base,defaults.main[i],i,defaults.mainOrders?.[i]).includes(key)))return null;
  return {legacy,keys,defaults};
 }
-export function replacementKeys(base,key,index,order=index+1){const entry=base.loadoutLibrary?.[key];if(!entry)return [];if(!entry.portable)return [key];const configured=base.weaponReplacements?.[order-1]||[];return [...new Set([key,...configured])].filter(k=>base.loadoutLibrary[k]?.portable);}
+export function replacementKeys(base,key,index,order=index+1){const entry=base.loadoutLibrary?.[key];if(!entry)return [];if(!entry.portable&&!entry.replaceable)return [key];const configured=base.weaponReplacements?.[order-1]||[];return [...new Set([key,...configured])].filter(k=>base.loadoutLibrary[k]?.portable||base.loadoutLibrary[k]?.replaceable);}
 export function replaceMainWeapon(base,token,index,key){const spec=loadoutSpec(base,token);if(!spec||!replacementKeys(base,spec.defaults.main[index],index,spec.defaults.mainOrders?.[index]).includes(key))throw Error('该槽位不能装备此武器');const keys=[...spec.keys];keys[index]=key;const value='slots:'+JSON.stringify([spec.legacy,keys]);if(!loadoutSpec(base,value))throw Error('不能重复装备同一武器');return value;}
 export function equipmentName(base,token){const spec=loadoutSpec(base,token);return spec?spec.keys.map(k=>base.loadoutLibrary[k].weapon.name).join(' / '):'主武器配置';}
 export function equipmentCost(base,token){const spec=loadoutSpec(base,token);if(!spec)return null;return [...spec.keys,...spec.defaults.secondary,...spec.defaults.actions].reduce((sum,k)=>sum+(base.loadoutLibrary[k]?.weapon.costIncrement||0),0);}
