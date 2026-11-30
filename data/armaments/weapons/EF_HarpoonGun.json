@@ -5,7 +5,7 @@
   "mountType": "handheld",
   "weapon": {
     "id": "EF_HarpoonGun",
-    "name": "EF HarpoonGun",
+    "name": "鱼叉枪",
     "sourceName": "EF_HarpoonGun",
     "slot": "primary",
     "clip": "Common_Shoot_Two_Handed_A",

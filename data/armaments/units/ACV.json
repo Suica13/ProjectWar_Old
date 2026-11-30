@@ -29,7 +29,7 @@
     "Common_Push_A@ACV"
   ],
   "attributes": {
-    "name": "ACV",
+    "name": "装甲战斗车",
     "stats": {
       "hp": 10800,
       "en": 15000,

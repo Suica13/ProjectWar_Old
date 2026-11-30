@@ -1,11 +1,11 @@
 {
   "id": "ZN_120mmMG_AntiAir_Lv2",
-  "name": "120mm机枪_[A动画] Lv2",
+  "name": "120mm机枪 · [A动画] 2 级",
   "sourceUnit": "MS_07A",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_120mmMG_AntiAir_Lv2",
-    "name": "120mm机枪 Lv2",
+    "name": "120mm机枪 2 级",
     "sourceName": "ZN_120mmMG_AntiAir",
     "slot": "primary",
     "clip": "Common_Shoot_A",

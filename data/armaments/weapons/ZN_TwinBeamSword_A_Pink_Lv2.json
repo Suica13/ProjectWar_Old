@@ -1,10 +1,10 @@
 {
   "id": "ZN_TwinBeamSword_A_Pink_Lv2",
-  "name": "双刃光束军刀_A_Pink_[A动画] Lv2",
+  "name": "双刃光束军刀 · A · 粉色 · [A动画] 2 级",
   "sourceUnit": "MS_14A",
   "weapon": {
     "id": "ZN_TwinBeamSword_A_Pink_Lv2",
-    "name": "双刃光束军刀_A_Pink Lv2",
+    "name": "双刃光束军刀 · A · 粉色 2 级",
     "type": "melee",
     "min": 1,
     "max": 1,

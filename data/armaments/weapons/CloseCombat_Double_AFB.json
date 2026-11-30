@@ -1,6 +1,6 @@
 {
   "id": "CloseCombat_Double_AFB",
-  "name": "近身格斗_Double_AFB",
+  "name": "近身格斗 · 双持 · AFB",
   "sourceUnit": "RFF_06",
   "mountType": "handheld",
   "compatibleUnits": [
@@ -8,7 +8,7 @@
   ],
   "weapon": {
     "id": "CloseCombat_Double_AFB",
-    "name": "近身格斗_Double_AFB",
+    "name": "近身格斗 · 双持 · AFB",
     "type": "melee",
     "min": 1,
     "max": 1,

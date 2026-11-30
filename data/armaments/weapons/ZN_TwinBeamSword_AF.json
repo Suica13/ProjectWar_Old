@@ -1,10 +1,10 @@
 {
   "id": "ZN_TwinBeamSword_AF",
-  "name": "双刃光束军刀_AF",
+  "name": "双刃光束军刀 · AF",
   "sourceUnit": "MS_14A",
   "weapon": {
     "id": "ZN_TwinBeamSword_AF",
-    "name": "双刃光束军刀_AF",
+    "name": "双刃光束军刀 · AF",
     "type": "melee",
     "min": 1,
     "max": 1,

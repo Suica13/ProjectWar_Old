@@ -1,11 +1,11 @@
 {
   "id": "EF_BeamSaber_F_Yellow",
-  "name": "光束军刀_F_Yellow",
+  "name": "光束军刀 · F · 黄色",
   "sourceUnit": "MS_11S",
   "mountType": "handheld",
   "weapon": {
     "id": "EF_BeamSaber_F_Yellow",
-    "name": "光束军刀_F_Yellow",
+    "name": "光束军刀 · F · 黄色",
     "type": "melee",
     "min": 1,
     "max": 1,

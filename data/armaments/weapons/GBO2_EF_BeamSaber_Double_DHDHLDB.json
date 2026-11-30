@@ -1,10 +1,10 @@
 {
   "id": "GBO2_EF_BeamSaber_Double_DHDHLDB",
-  "name": "光束军刀_双持_DHDHLDB",
+  "name": "光束军刀 · 双持 · DHDHLDB",
   "sourceUnit": null,
   "weapon": {
     "id": "GBO2_EF_BeamSaber_Double_DHDHLDB",
-    "name": "光束军刀_双持_DHDHLDB",
+    "name": "光束军刀 · 双持 · DHDHLDB",
     "type": "melee",
     "min": 1,
     "max": 1,

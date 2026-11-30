@@ -14,7 +14,7 @@ export function mountShieldSlot(base,editor=null){
  const candidates=editor?(c.shieldCandidates||[c.shieldId].filter(Boolean)):raw.shieldEquipment?.candidates||[];
  const card=el('button',null,'armament-card shield-slot');card.dataset.kind='weapons';card.dataset.weaponKey='shield';card.dataset.slotLabel='SHIELD';if(!editor&&!bindingAvailable(raw,selected,spec,true)){card.style.opacity='.4';card.title='缺少绑定装备：'+bindingLabel(raw,selected,true);}
  const image=el('img',null,'armament-icon');if(library[selected]?.art)image.src=assetUrl(library[selected].art);else image.hidden=true;
- card.append(image,el('h3',shieldName(library[selected])),el('p',selected?'耐久 '+(library[selected]?.hp||0)+' · COST +'+(library[selected]?.costIncrement||0):'类型：盾牌 · 独立装备槽'),el('b','盾牌','armament-slot'));
+ card.append(image,el('h3',shieldName(library[selected])),el('p',selected?'耐久 '+(library[selected]?.hp||0)+' · 费用 +'+(library[selected]?.costIncrement||0):'类型：盾牌 · 独立装备槽'),el('b','盾牌','armament-slot'));
  const host=document.getElementById('weaponDetailsBody'),panel=el('div',null,'editor-detail-panels shield-detail-panels');panel.hidden=true;
  if(editor)host.append(panel);
  const show=()=>{

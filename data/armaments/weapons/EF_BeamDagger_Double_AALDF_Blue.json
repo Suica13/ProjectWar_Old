@@ -1,11 +1,11 @@
 {
   "id": "EF_BeamDagger_Double_AALDF_Blue",
-  "name": "光束短剑_双持_AALDoubleF_Blue",
+  "name": "光束短剑 · 双持 · AALDF · 蓝色",
   "sourceUnit": "RX_78XX",
   "mountType": "handheld",
   "weapon": {
     "id": "EF_BeamDagger_Double_AALDF_Blue",
-    "name": "光束短剑_双持_AALDoubleF_Blue",
+    "name": "光束短剑 · 双持 · AALDF · 蓝色",
     "type": "melee",
     "min": 1,
     "max": 1,

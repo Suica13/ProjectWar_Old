@@ -1,10 +1,10 @@
 {
   "id": "ZN_HeatHawk_BF_Lv2",
-  "name": "热能斧_BF_[B / F动画] Lv2",
+  "name": "热能斧 · BF · [B / F动画] 2 级",
   "sourceUnit": "MS_06F",
   "weapon": {
     "id": "ZN_HeatHawk_BF_Lv2",
-    "name": "热能斧_BF Lv2",
+    "name": "热能斧 · BF 2 级",
     "type": "melee",
     "min": 1,
     "max": 1,

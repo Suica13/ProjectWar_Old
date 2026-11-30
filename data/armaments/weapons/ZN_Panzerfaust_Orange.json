@@ -1,6 +1,6 @@
 {
   "id": "ZN_Panzerfaust_Orange",
-  "name": "ZN Panzerfaust Orange",
+  "name": "ZN Panzerfaust 橙色",
   "sourceUnit": "EMS_10",
   "mountType": "fixed",
   "compatibleUnits": [
@@ -9,7 +9,7 @@
   ],
   "weapon": {
     "id": "ZN_Panzerfaust_Orange",
-    "name": "ZN Panzerfaust Orange",
+    "name": "铁拳火箭弹（橙色）",
     "sourceName": "ZN_Panzerfaust_Orange",
     "slot": "primary",
     "clip": "Common_Shoot_A_L",

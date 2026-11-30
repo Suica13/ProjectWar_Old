@@ -1,10 +1,10 @@
 {
   "id": "EF_BeamSaber_BLFL",
-  "name": "光束军刀_BLFL",
+  "name": "光束军刀 · BLFL",
   "sourceUnit": "RGM_79",
   "weapon": {
     "id": "EF_BeamSaber_BLFL",
-    "name": "光束军刀_BLFL",
+    "name": "光束军刀 · BLFL",
     "type": "melee",
     "min": 1,
     "max": 1,

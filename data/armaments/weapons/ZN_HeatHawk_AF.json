@@ -1,10 +1,10 @@
 {
   "id": "ZN_HeatHawk_AF",
-  "name": "热能斧_AF",
+  "name": "热能斧 · AF",
   "sourceUnit": "MS_06F",
   "weapon": {
     "id": "ZN_HeatHawk_AF",
-    "name": "热能斧_AF",
+    "name": "热能斧 · AF",
     "type": "melee",
     "min": 1,
     "max": 1,

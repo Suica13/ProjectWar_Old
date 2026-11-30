@@ -1,11 +1,11 @@
 {
   "id": "ZN_360mmBazooka_Lv2",
-  "name": "360mm火箭筒_[A动画] Lv2",
+  "name": "360mm火箭筒 · [A动画] 2 级",
   "sourceUnit": "MS_06F2_Commander",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_360mmBazooka_Lv2",
-    "name": "360mm火箭筒 Lv2",
+    "name": "360mm火箭筒 2 级",
     "sourceName": "ZN_360mmBazooka",
     "slot": "primary",
     "clip": "Common_Shoot_A",

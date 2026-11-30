@@ -1,11 +1,11 @@
 {
   "id": "ZN_HeatSword_Double_DBDF",
-  "name": "热能剑_双持_DoubleBDoubleF",
+  "name": "热能剑 · 双持 · DBDF",
   "sourceUnit": "MS_08TX_Kai",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_HeatSword_Double_DBDF",
-    "name": "热能剑_双持_DoubleBDoubleF",
+    "name": "热能剑 · 双持 · DBDF",
     "type": "melee",
     "min": 1,
     "max": 1,

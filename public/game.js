@@ -1,3 +1,4 @@
+import {serverMessage} from './player-labels.js';
 import {phaseSpec,phaseActive,cloakSpec} from './phase-shift.js';
 import {updateShipPanel} from './ship-fire-control-ui.js';
 import {organizeSettings} from './settings-panel.js';
@@ -282,7 +283,7 @@ particleLabel.textContent='\u7c92\u5b50\u7279\u6548';particleSwitch.type='checkb
 particleSwitch.onchange=()=>{settings.particles=particleSwitch.checked;saveSettings();if(!settings.particles)effects?.particles.clear();};
 particleRow.append(particleLabel,particleSwitch);$('dynamicShadows').closest('label').after(particleRow);
 const debugRow=document.createElement('label'),debugLabel=document.createElement('span'),debugSwitch=document.createElement('input');
- debugLabel.textContent='DEBUG · 盾牌实际防御判定盒';debugSwitch.type='checkbox';debugSwitch.id='debugHitboxes';debugSwitch.checked=settings.debug;debugSwitch.onchange=()=>{settings.debug=debugSwitch.checked;saveSettings();};debugRow.append(debugLabel,debugSwitch);particleRow.after(debugRow);
+ debugLabel.textContent='调试 · 盾牌实际防御判定盒';debugSwitch.type='checkbox';debugSwitch.id='debugHitboxes';debugSwitch.checked=settings.debug;debugSwitch.onchange=()=>{settings.debug=debugSwitch.checked;saveSettings();};debugRow.append(debugLabel,debugSwitch);particleRow.after(debugRow);
 installRotationLock($("battleMenu"));
 $("dynamicShadows").checked = settings.shadows;
 $("dynamicShadows").onchange = (e) => {
@@ -481,7 +482,7 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
     ws.onclose = null;
     ws.close();
   }
-  $("menuNotice").textContent = "CONNECTING...";
+  $("menuNotice").textContent = "正在连接…";
   try {
     const target=new URL(endpoint);
     target.searchParams.set("stream","2");
@@ -583,7 +584,7 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
     }
     if (m.type === "returned") { wireState = null; returnToRoom(m.destination || "room"); }
     if (m.type === "chat") chat(m.name, m.text);
-    if (m.type === "error") $("menuNotice").textContent = m.message;
+    if (m.type === "error") $("menuNotice").textContent = serverMessage(m.message);
   }).catch(error=>{console.error(error);$("menuNotice").textContent=error.message;});};
   ws.onclose = () => retryConnection(endpoint,presetName);
   ws.onerror = () =>
@@ -702,7 +703,7 @@ function renderRoom(m) {
 }
 function updateServerMetrics() {
   $("serverMetrics").textContent =
-    `在线玩家 ${onlinePlayers}　PING ${serverPing == null ? "—" : serverPing + " ms"}`;
+    `在线玩家 ${onlinePlayers}　延迟 ${serverPing == null ? "—" : serverPing + " ms"}`;
 }
 async function createOfflineRoom(name, botCount = 0) {
   leave();
@@ -757,7 +758,7 @@ async function startTraining(map=defaultBattleMap){
  const canvas=map===defaultBattleMap?defaultMapCanvas:await loadBattleMap(map);
  await warmBattleMap(battleGL,map,canvas);
  leave();setBattleMap(map,canvas);id='training-pilot';
- localWorld=new TrainingWorld(data,id,{unit:base.profile.unit,kit:base.profile.kit},$('pilotName').value||'Pilot');
+ localWorld=new TrainingWorld(data,id,{unit:base.profile.unit,kit:base.profile.kit},$('pilotName').value||'驾驶员');
  localWorld.actors.get(id).deploymentRoster=formationLoadouts(data,base.profile);
  localWorld.muzzle=(a,s)=>muzzlePosition(data,a,s,localWorld.time,TUNING.scale);
  localAccumulator=0;slot=localWorld.actors.get(id).slot;cameraZoom=.5;
@@ -1055,12 +1056,12 @@ function updateHud(me) {
     $(el).classList.toggle("overheat", !!me.weaponHeatLocked?.[slot]);
     $(el).dataset.mode =
       model.weapons[slot].energyMode === "heat"
-        ? "HEAT"
+        ? "热量"
         : model.weapons[slot].energyMode === "magazine"
-          ? "MAG"
-          : "READY";
+          ? "弹药"
+          : "就绪";
     $(el).title =
-      model.weapons[slot].energyMode === "heat" ? "HEAT" : "MAGAZINE";
+      model.weapons[slot].energyMode === "heat" ? "热量" : "弹匣";
   }
   $("weaponEnergyBar").style.width = `${energyPercent}%`;
   $("weaponEnergyBar").classList.toggle(
@@ -1325,9 +1326,9 @@ function drawWorld(me, actors, time) {
       ? "#e97676"
       : "#83eee3";
   ctx.fillRect(reticle.x - 45.0, reticle.y + 38.75, 90 * Math.max(0, progress), 8.75);
-  if (heatLocked) text("OVERHEAT", reticle.x, reticle.y + 66.25, 12, "#ff7777");
+  if (heatLocked) text("武器过热", reticle.x, reticle.y + 66.25, 12, "#ff7777");
   if (!blocked && !reloading && remaining <= 0)
-    text("OK", reticle.x, reticle.y + 66.25, 11, "#a4f6ed");
+    text("就绪", reticle.x, reticle.y + 66.25, 11, "#a4f6ed");
   }
   if (target && me.slot > 0 && lead !== target) {
     const center = screen(target, me);
@@ -1393,7 +1394,7 @@ function drawWorld(me, actors, time) {
     ctx.fill();
   }
   ctx.restore();
-  text("N / RADAR", 169, 309, 13);
+  text("北 / 雷达", 169, 309, 13);
   for (const enemy of actors.filter(
     (a) => a.hp > 0 && a.team !== me.team && a.lock === me.id,
   )) {

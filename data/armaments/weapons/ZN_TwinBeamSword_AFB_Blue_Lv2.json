@@ -1,10 +1,10 @@
 {
   "id": "ZN_TwinBeamSword_AFB_Blue_Lv2",
-  "name": "双刃光束军刀_AFB_Blue_[A / F / B动画] Lv2",
+  "name": "双刃光束军刀 · AFB · 蓝色 · [A / F / B动画] 2 级",
   "sourceUnit": "MS_14A",
   "weapon": {
     "id": "ZN_TwinBeamSword_AFB_Blue_Lv2",
-    "name": "双刃光束军刀_AFB_Blue Lv2",
+    "name": "双刃光束军刀 · AFB · 蓝色 2 级",
     "type": "melee",
     "min": 1,
     "max": 1,

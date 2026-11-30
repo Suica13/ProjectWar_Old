@@ -1,10 +1,10 @@
 {
   "id": "ZN_380mmBazooka_Lv2",
-  "name": "380mm火箭筒_[A动画] Lv2",
+  "name": "380mm火箭筒 · [A动画] 2 级",
   "sourceUnit": "MS_09",
   "weapon": {
     "id": "ZN_380mmBazooka_Lv2",
-    "name": "380mm火箭筒 Lv2",
+    "name": "380mm火箭筒 2 级",
     "clip": "Common_Shoot_A",
     "slot": "primary",
     "sourceName": "ZN_380mmBazooka",

@@ -1,10 +1,10 @@
 {
   "id": "EF_BeamSaber_Double_AFB",
-  "name": "光束军刀_Double_AFB",
+  "name": "光束军刀 · 双持 · AFB",
   "sourceUnit": "RX_78_1",
   "weapon": {
     "id": "EF_BeamSaber_Double_AFB",
-    "name": "光束军刀_Double_AFB",
+    "name": "光束军刀 · 双持 · AFB",
     "type": "melee",
     "min": 1,
     "max": 1,

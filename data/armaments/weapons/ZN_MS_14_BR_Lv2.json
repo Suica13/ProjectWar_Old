@@ -1,10 +1,10 @@
 {
   "id": "ZN_MS_14_BR_Lv2",
-  "name": "光束步枪_[A动画] Lv2",
+  "name": "光束步枪 · [A动画] 2 级",
   "sourceUnit": "MS_14A",
   "weapon": {
     "id": "ZN_MS_14_BR_Lv2",
-    "name": "光束步枪 Lv2",
+    "name": "光束步枪 2 级",
     "sourceName": "ZN_MS_14_BR",
     "slot": "primary",
     "clip": "Common_Shoot_A",

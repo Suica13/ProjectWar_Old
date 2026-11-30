@@ -1,10 +1,10 @@
 {
   "id": "EF_GroundTypeMissileLauncher_Lv2",
-  "name": "陆战型导弹发射器_[A动画] Lv2",
+  "name": "陆战型导弹发射器 · [A动画] 2 级",
   "sourceUnit": "RGM_79_G",
   "weapon": {
     "id": "EF_GroundTypeMissileLauncher_Lv2",
-    "name": "陆战型导弹发射器 Lv2",
+    "name": "陆战型导弹发射器 2 级",
     "sourceName": "EF_GroundTypeMissileLauncher",
     "slot": "primary",
     "clip": "Common_Shoot_A",

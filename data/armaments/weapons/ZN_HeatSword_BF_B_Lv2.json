@@ -1,11 +1,11 @@
 {
   "id": "ZN_HeatSword_BF_B_Lv2",
-  "name": "近身格斗_[B / F动画] Lv2",
+  "name": "近身格斗 · [B / F动画] 2 级",
   "sourceUnit": "MS_07B",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_HeatSword_BF_B_Lv2",
-    "name": "近身格斗 Lv2",
+    "name": "近身格斗 2 级",
     "type": "melee",
     "min": 1,
     "max": 1,

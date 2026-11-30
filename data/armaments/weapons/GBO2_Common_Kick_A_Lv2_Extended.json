@@ -1,11 +1,11 @@
 {
   "id": "GBO2_Common_Kick_A_Lv2_Extended",
-  "name": "椋炶涪_鍙宠剼銆愯吙閮ㄨ创鍥剧増銆慙v2",
+  "name": "椋炶涪 · 鍙宠剼銆愯吙閮ㄨ创鍥剧増銆慙v2",
   "sourceUnit": null,
   "mountType": "handheld",
   "weapon": {
     "id": "GBO2_Common_Kick_A_Lv2_Extended",
-    "name": "椋炶涪_鍙宠剼銆愯吙閮ㄨ创鍥剧増銆慙v2",
+    "name": "椋炶涪 · 鍙宠剼銆愯吙閮ㄨ创鍥剧増銆慙v2",
     "type": "melee",
     "min": 1,
     "max": 1,

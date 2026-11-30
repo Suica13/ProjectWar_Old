@@ -5,7 +5,7 @@
   "mountType": "handheld",
   "weapon": {
     "id": "ZAFT_ZGMF_1017_D_LMS",
-    "name": "ZAFT ZGMF 1017 D LMS",
+    "name": "金恩导弹发射器",
     "sourceName": "ZAFT_ZGMF_1017_D_LMS",
     "slot": "primary",
     "clip": "Common_StandShoot_A",

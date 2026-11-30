@@ -1,11 +1,11 @@
 {
   "id": "ZN_Panzerfaust_Double",
-  "name": "ZN Panzerfaust Double_[双持动画]",
+  "name": "ZN Panzerfaust 双持 · [双持动画]",
   "sourceUnit": "MS_06F2",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_Panzerfaust_Double",
-    "name": "ZN Panzerfaust Double",
+    "name": "双持铁拳火箭弹",
     "sourceName": "ZN_Panzerfaust_Double",
     "slot": "primary",
     "clip": "Common_DoubleShoot_A_R",

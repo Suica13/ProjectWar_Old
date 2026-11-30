@@ -8,7 +8,7 @@
   ],
   "weapon": {
     "id": "NazcaClass_Turret_Railgun_1",
-    "name": "NazcaClass Turret Railgun 1",
+    "name": "纳斯卡级电磁炮",
     "sourceName": "NazcaClass_Turret_Railgun_1",
     "slot": "primary",
     "clip": null,

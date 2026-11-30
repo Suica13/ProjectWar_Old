@@ -1,11 +1,11 @@
 {
   "id": "EF_BeamSaber_AF_Fast_A_Lv2",
-  "name": "光束军刀_AFastFFast_[A_Fast / F_Fast动画] Lv2",
+  "name": "光束军刀 · AF（快速） · [A · 快速 / F · 快速动画] 2 级",
   "sourceUnit": "RX_80PR",
   "mountType": "handheld",
   "weapon": {
     "id": "EF_BeamSaber_AF_Fast_A_Lv2",
-    "name": "光束军刀_AFastFFast Lv2",
+    "name": "光束军刀 · AF（快速） 2 级",
     "type": "melee",
     "min": 1,
     "max": 1,

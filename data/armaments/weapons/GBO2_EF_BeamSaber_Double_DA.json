@@ -1,10 +1,10 @@
 {
   "id": "GBO2_EF_BeamSaber_Double_DA",
-  "name": "光束军刀_双持_DA",
+  "name": "光束军刀 · 双持 · DA",
   "sourceUnit": null,
   "weapon": {
     "id": "GBO2_EF_BeamSaber_Double_DA",
-    "name": "光束军刀_双持_DA",
+    "name": "光束军刀 · 双持 · DA",
     "type": "melee",
     "min": 1,
     "max": 1,

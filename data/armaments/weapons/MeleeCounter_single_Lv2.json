@@ -1,10 +1,10 @@
 {
   "id": "MeleeCounter_single_Lv2",
-  "name": "格斗反击 · 单手 Lv2",
+  "name": "格斗反击 · 单手 2 级",
   "sourceUnit": "RGM_79",
   "weapon": {
     "id": "MeleeCounter_single_Lv2",
-    "name": "格斗反击 · 单手 Lv2",
+    "name": "格斗反击 · 单手 2 级",
     "type": "melee",
     "min": 1,
     "max": 1,

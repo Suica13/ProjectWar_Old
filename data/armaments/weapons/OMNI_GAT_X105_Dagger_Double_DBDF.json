@@ -1,11 +1,11 @@
 {
   "id": "OMNI_GAT_X105_Dagger_Double_DBDF",
-  "name": "强袭双短刀_DBDF",
+  "name": "强袭双短刀 · DBDF",
   "sourceUnit": "GAT_X105",
   "mountType": "handheld",
   "weapon": {
     "id": "OMNI_GAT_X105_Dagger_Double_DBDF",
-    "name": "强袭双短刀_DBDF",
+    "name": "强袭双短刀 · DBDF",
     "type": "melee",
     "min": 1,
     "max": 1,

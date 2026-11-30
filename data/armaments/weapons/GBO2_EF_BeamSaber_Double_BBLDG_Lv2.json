@@ -1,10 +1,10 @@
 {
   "id": "GBO2_EF_BeamSaber_Double_BBLDG_Lv2",
-  "name": "光束军刀_双持_BBLDG Lv2",
+  "name": "光束军刀 · 双持 · BBLDG 2 级",
   "sourceUnit": null,
   "weapon": {
     "id": "GBO2_EF_BeamSaber_Double_BBLDG_Lv2",
-    "name": "光束军刀_双持_BBLDG Lv2",
+    "name": "光束军刀 · 双持 · BBLDG 2 级",
     "type": "melee",
     "min": 1,
     "max": 1,

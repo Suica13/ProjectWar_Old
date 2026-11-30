@@ -271,7 +271,7 @@ wss.on("connection", (ws, req) => {
           room?.world ||
           (room?.clients.size || 0) + (room?.bots.length || 0) >= ROOM_CAPACITY
         ) {
-          send(ws, { type: "error", message: "Room in battle or full" });
+          send(ws, { type: "error", message: "房间正在作战或人数已满" });
           return;
         }
         if (!room) {
@@ -307,7 +307,7 @@ wss.on("connection", (ws, req) => {
       ) {
         const room = ws.room;
         if (![...room.clients].every((c) => c.readyState === WebSocket.OPEN && (c.id === room.host || c.ready))) {
-          send(ws, { type: "error", message: "All pilots must be ready" });
+          send(ws, { type: "error", message: "所有玩家准备后才能开始作战" });
           return;
         }
         const battleMap=pvpMapById(room.mapId)||NEWCITY_MAP;

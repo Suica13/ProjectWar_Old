@@ -1,10 +1,10 @@
 {
   "id": "ZN_HeatSaber_AFB",
-  "name": "热能军刀_AFB",
+  "name": "热能军刀 · AFB",
   "sourceUnit": "MS_09",
   "weapon": {
     "id": "ZN_HeatSaber_AFB",
-    "name": "热能军刀_AFB",
+    "name": "热能军刀 · AFB",
     "type": "melee",
     "min": 1,
     "max": 1,

@@ -57,7 +57,7 @@ export class LobbyUI {
       ? "创建离线房间"
       : "创建多人房间";
     $("roomName").value =
-      ($("pilotName").value || "PLAYER").slice(0, 24) + "的房间";
+      ($("pilotName").value || "玩家").slice(0, 24) + "的房间";
     $("roomCreate").showModal();
   }
   buildPresets() {
@@ -115,7 +115,7 @@ export class LobbyUI {
           const m = JSON.parse(e.data);
           if (m.type === "rooms")
             finish(
-              `在线　玩家 ${m.onlinePlayers ?? "—"}　PING ${Math.round(performance.now() - start)} ms`,
+              `在线　玩家 ${m.onlinePlayers ?? "—"}　延迟 ${Math.round(performance.now() - start)} ms`,
             );
         };
         peer.onerror = peer.onclose = () => finish("离线");

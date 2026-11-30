@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="application-version" content="0.3.30" />
-    <title>ProjectWar 0.3.28</title>
+    <meta name="application-version" content="0.3.31" />
+    <title>ProjectWar 0.3.31</title>
     <style id="boot-style">
       html[data-boot] { background:#080f17; }
       html[data-boot] #viewport { visibility:hidden!important; pointer-events:none!important; }
@@ -27,14 +27,14 @@
   <body>
     <div id="bootScreen" role="status" aria-live="polite"><strong>PROJECT WAR</strong><span id="bootStatus">&#27491;&#22312;&#21152;&#36733;...</span></div>
     <main id="viewport">
-      <span id="clientVersion" aria-label="Version"></span>
+      <span id="clientVersion" aria-label="版本"></span>
       <canvas id="game" width="1920" height="1080"></canvas>
       <header>
         <button id="menuButton">设置</button>
         <div class="mission">
           <div id="battleScore">
             <div class="score-clock">
-              <small>TIME</small><b id="matchTime">10:00</b>
+              <small>剩余时间</small><b id="matchTime">10:00</b>
             </div>
             <div class="score-teams">
               <div class="score-team">
@@ -54,7 +54,7 @@
         <div class="meter"><div class="vital-bar hp-track"><i id="hpBar"></i><label><b id="hpText"></b></label><div id="psTrack" hidden><i id="psFill"></i><b id="psText"></b></div></div></div>
         <div class="unit-energy"><div class="vital-bar energy-track"><i id="weaponEnergyBar"></i><b id="energyState"></b><span id="supplyNotice"></span></div></div>
       </section>
-      <section class="heat meter boost faded" aria-label="BOOST">
+      <section class="heat meter boost faded" aria-label="推进器热量">
         <div><i id="enBar"></i></div>
       </section>
       <section id="touchControls" aria-label="战斗操作" hidden>
@@ -75,7 +75,7 @@
           <button id="reloadPad" data-touch-action="reload">换弹</button>
           <button id="guardPad" data-touch-action="guard">防御</button>
           <button id="systemPad" data-touch-action="system" hidden>系统</button><button id="flightPad" data-touch-action="flight" hidden>飞行</button>
-          <button id="transformPad" data-touch-action="transform" hidden>变形</button><button id="cycleSecondaryPad" data-touch-action="cycleSecondary" hidden>Tab</button>
+          <button id="transformPad" data-touch-action="transform" hidden>变形</button><button id="cycleSecondaryPad" data-touch-action="cycleSecondary" hidden>切副武器</button>
           <button id="boostSystemPad" data-touch-action="boostSystem" hidden>超限推进</button>
           <button id="skillPad" data-touch-action="skill">技能</button>
           <button id="firePad" data-touch-action="fire">开火</button>
@@ -106,13 +106,13 @@
         </button>
       </section>
       <section id="chat">
-        <div class="eyebrow">ROOM / 房间通讯</div>
+        <div class="eyebrow">房间通讯</div>
         <div id="chatLog" aria-live="polite"></div>
         <form id="chatForm">
           <input
             id="chatInput"
             maxlength="180"
-            placeholder="Enter 输入消息"
+            placeholder="按回车输入消息"
           /><button>发送</button>
         </form>
       </section>
@@ -120,18 +120,18 @@
       <div id="death" hidden></div>
       <section id="start">
         <div class="menu-brand">
-          PROJECT WAR<small>TACTICAL OPERATIONS</small>
+          PROJECT WAR<small>战术作战</small>
         </div>
         <div class="shell-primary">
-          <button data-section="lobby" aria-pressed="true">大厅<small>LOBBY</small></button
-          ><button data-section="base" aria-pressed="false">基地<small>BASE</small></button>
-        <button data-section="contact" disabled aria-pressed="false" title="&#26242;&#26410;&#24320;&#25918;">&#32852;&#32476;<small>CONTACT</small></button><button data-section="catalog" aria-pressed="false">&#22270;&#37492;<small>CATALOG</small></button>
+          <button data-section="lobby" aria-pressed="true">大厅<small>作战大厅</small></button
+          ><button data-section="base" aria-pressed="false">基地<small>基地设施</small></button>
+        <button data-section="contact" disabled aria-pressed="false" title="&#26242;&#26410;&#24320;&#25918;">&#32852;&#32476;<small>联络中心</small></button><button data-section="catalog" aria-pressed="false">&#22270;&#37492;<small>单位图鉴</small></button>
         </div>
         <nav id="baseNav">
-          <button data-page="lobby" aria-pressed="true">作战大厅 <small>LOBBY</small></button>
-          <button data-page="room" aria-pressed="false">当前房间 <small>ROOM</small></button>
-          <button data-page="catalog" hidden aria-pressed="false">单位图鉴</button><button data-page="weapons" hidden aria-pressed="false">武器总览</button><button data-page="facilities" hidden aria-pressed="false">设施 <small>FACILITIES</small></button>
-          <button data-page="formation" hidden aria-pressed="false">编组 <small>FORMATION</small></button>
+          <button data-page="lobby" aria-pressed="true">作战大厅 <small>作战大厅</small></button>
+          <button data-page="room" aria-pressed="false">当前房间 <small>当前房间</small></button>
+          <button data-page="catalog" hidden aria-pressed="false">单位图鉴</button><button data-page="weapons" hidden aria-pressed="false">武器总览</button><button data-page="facilities" hidden aria-pressed="false">设施 <small>基地设施</small></button>
+          <button data-page="formation" hidden aria-pressed="false">编组 <small>出击编组</small></button>
         <button data-page="dorm" hidden aria-pressed="false">&#23487;&#33293;</button><button data-page="warehouse" hidden aria-pressed="false">&#20179;&#24211;</button>
         </nav>
         <div id="shellProfile">
@@ -140,7 +140,7 @@
           </div>
           <label
             >玩家名称
-            <input id="pilotName" placeholder="玩家 ID" maxlength="24"
+            <input id="pilotName" placeholder="玩家名称" maxlength="24"
           /></label>
         </div>
         <button id="shellSettings" aria-label="设置">设置</button>
@@ -150,7 +150,7 @@
         </div>
         <div class="lobby-page" id="lobbyView" data-base-page="lobby">
           <div id="battleEntry">
-            <div class="eyebrow">PROJECT WAR / OPERATIONS</div>
+            <div class="eyebrow">战术作战 / 指挥中心</div>
             <h2>作战大厅</h2>
             <button id="openBattle" class="primary">开始战斗</button>
           </div>
@@ -159,7 +159,7 @@
               <div>
                 <h2>房间列表</h2>
                 <span id="connectedServer"></span>
-                <p id="serverMetrics">在线玩家 —　PING —</p>
+                <p id="serverMetrics">在线玩家 —　延迟 —</p>
               </div>
               <button id="refreshRooms" disabled>刷新服务器列表</button>
             </div>
@@ -191,12 +191,12 @@
               <h3>作战设置</h3><label class="room-rule">游戏模式<strong>战力战</strong></label>
               <canvas id="roomMapPreview" width="560" height="360"></canvas>
               <div class="room-map-caption"><strong id="roomMapName">城市对战</strong><span>地图</span></div>
-              <dl><dt>COST 上限</dt><dd>不限</dd><dt>战斗时间</dt><dd>10 分钟</dd><dt>初始战力</dt><dd id="roomStrength">2000 × 参战人数</dd><dt>复活倍率</dt><dd>100%</dd></dl>
+              <dl><dt>费用 上限</dt><dd>不限</dd><dt>战斗时间</dt><dd>10 分钟</dd><dt>初始战力</dt><dd id="roomStrength">2000 × 参战人数</dd><dt>复活倍率</dt><dd>100%</dd></dl>
               <button id="roomDetails" type="button">⚙　详细设置</button>
-              <small class="room-rule-note">AI 普通 · 友军伤害 OFF</small>
+              <small class="room-rule-note">AI 普通 · 友军伤害关闭</small>
             </aside>
             <div class="roomActions"><button id="leaveRoom">退出房间</button><span id="roomFooterSummary">战力战 / 城市对战</span><button id="removeAllAI">移除全部 AI</button><button id="roomFormation">确认编组</button><button id="ready">准备</button><button id="sortie">开始作战</button></div>
-            <dialog id="roomRulesDialog"><h2>作战规则</h2><dl><dt>队伍容量</dt><dd>30 人 / 队</dd><dt>战斗时间</dt><dd>10 分钟</dd><dt>初始战力</dt><dd>2000 × 参战人数</dd><dt>单位复活</dt><dd>按机体 COST 计算</dd><dt>阵亡等待</dt><dd>10 秒</dd><dt>AI 难度</dt><dd>普通</dd></dl><button data-close="roomRulesDialog">关闭</button></dialog>
+            <dialog id="roomRulesDialog"><h2>作战规则</h2><dl><dt>队伍容量</dt><dd>25 人 / 队</dd><dt>战斗时间</dt><dd>10 分钟</dd><dt>初始战力</dt><dd>2000 × 参战人数</dd><dt>单位复活</dt><dd>按单位费用 × 0.2 秒计算</dd><dt>阵亡等待</dt><dd>10 秒</dd><dt>AI 难度</dt><dd>普通</dd></dl><button data-close="roomRulesDialog">关闭</button></dialog>
           </div>
         </section>
         <dialog id="battleChoice">
@@ -234,8 +234,8 @@
             ><button data-close="roomCreate">取消</button>
           </div>
         </dialog>
-        <section data-base-page="weapons" hidden class="base-panel" id="weaponLibraryPanel"></section><section data-base-page="catalog" hidden class="base-panel" id="encyclopediaPanel"></section><section data-base-page="formation" hidden class="base-panel"><header class="formation-header"><span>&#32534;&#32452;&#24635; COST</span><strong id="formationTotalCost">0C</strong><div class="formation-preset-controls"><button id="manageFormations" type="button">&#20999;&#25442;&#32534;&#32452;</button></div></header><div class="formation-layout"><div id="formationCards"></div><div id="formationInventory"></div></div></section>
-        <section id="formationPicker" hidden class="base-panel" role="dialog" aria-label="切换单位"><div class="formation-picker-header"><h2>格纳库</h2><button id="closeFormationPicker" type="button">返回</button></div><div class="formation-picker-tools"><input id="formationSearch" type="search" placeholder="搜索单位名称 / ID" aria-label="搜索单位"><select id="formationFilter" aria-label="属性筛选"><option value="">全部属性</option><option value="raid">突击</option><option value="general">泛用</option><option value="support">支援</option><option value="normal">一般</option></select><select id="formationSort" aria-label="排序"><option value="stock">库存顺序</option><option value="cost-up">COST 低到高</option><option value="cost-down">COST 高到低</option><option value="name">名称排序</option></select></div><div id="formationPickerCards"></div></section>
+        <section data-base-page="weapons" hidden class="base-panel" id="weaponLibraryPanel"></section><section data-base-page="catalog" hidden class="base-panel" id="encyclopediaPanel"></section><section data-base-page="formation" hidden class="base-panel"><header class="formation-header"><span>&#32534;&#32452;&#24635; 费用</span><strong id="formationTotalCost">0</strong><div class="formation-preset-controls"><button id="manageFormations" type="button">&#20999;&#25442;&#32534;&#32452;</button></div></header><div class="formation-layout"><div id="formationCards"></div><div id="formationInventory"></div></div></section>
+        <section id="formationPicker" hidden class="base-panel" role="dialog" aria-label="切换单位"><div class="formation-picker-header"><h2>格纳库</h2><button id="closeFormationPicker" type="button">返回</button></div><div class="formation-picker-tools"><input id="formationSearch" type="search" placeholder="搜索单位名称 / 型号" aria-label="搜索单位"><select id="formationFilter" aria-label="属性筛选"><option value="">全部属性</option><option value="raid">突击</option><option value="general">泛用</option><option value="support">支援</option><option value="normal">一般</option></select><select id="formationSort" aria-label="排序"><option value="stock">库存顺序</option><option value="cost-up">费用 低到高</option><option value="cost-down">费用 高到低</option><option value="name">名称排序</option></select></div><div id="formationPickerCards"></div></section>
         <section id="customizePanel" data-base-page="customize" hidden class="base-panel" aria-label="客制化">
           <button id="closeCustomize" type="button">← 返回</button>
           <div id="hangarContent"></div>
@@ -248,10 +248,10 @@
       </section>
       <dialog id="playerIdentity">
         <form id="identityForm">
-          <h2>输入玩家 ID</h2>
+          <h2>输入玩家名称</h2>
           <input
             id="identityInput"
-            aria-label="玩家 ID"
+            aria-label="玩家名称"
             maxlength="24"
             required
             autofocus
@@ -281,10 +281,10 @@
           ><input id="dynamicShadows" type="checkbox" checked
         /></label>
         <label
-          ><span>BGM</span
+          ><span>背景音乐</span
           ><select id="musicSelect">
-            <option value="0">BATTLE 01</option>
-            <option value="1">BATTLE 02</option>
+            <option value="0">战斗音乐 01</option>
+            <option value="1">战斗音乐 02</option>
           </select></label
         >
         <button id="inspect" hidden>

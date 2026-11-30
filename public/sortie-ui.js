@@ -93,9 +93,9 @@ export class SortieUI {
     document.getElementById("viewport").insertAdjacentHTML(
       "beforeend",
       `
-      <section id="sortieOverlay" hidden><h2>选择出击地点</h2><div class="sortie-layout"><div class="sortie-left"><section class="sortie-map-panel"><h3>战场地图</h3><div class="deployment-map-shell"><div class="deployment-map-scroll"><canvas id="deploymentMap" width="1100" height="820"></canvas></div></div><footer>⌖ 绿色准星：当前出击位置　 ▣ 主基地　 ○ 据点</footer></section><section class="sortie-wip" aria-label="待开发区域">WIP</section></div><div class="sortie-right"><section class="sortie-units"><h3>可选单位（4）</h3><div id="sortieCards"></div></section><section class="sortie-chat"><h3>房间通讯</h3><div id="sortieChatLog"></div><form id="sortieChatForm"><input maxlength="180" placeholder="输入房间消息…"><button>发送</button></form></section></div></div><button id="confirmDeployment">确认出击</button></section>
+      <section id="sortieOverlay" hidden><h2>选择出击地点</h2><div class="sortie-layout"><div class="sortie-left"><section class="sortie-map-panel"><h3>战场地图</h3><div class="deployment-map-shell"><div class="deployment-map-scroll"><canvas id="deploymentMap" width="1100" height="820"></canvas></div></div><footer>⌖ 绿色准星：当前出击位置　 ▣ 主基地　 ○ 据点</footer></section><section class="sortie-wip" aria-label="待开发区域">开发中</section></div><div class="sortie-right"><section class="sortie-units"><h3>可选单位（4）</h3><div id="sortieCards"></div></section><section class="sortie-chat"><h3>房间通讯</h3><div id="sortieChatLog"></div><form id="sortieChatForm"><input maxlength="180" placeholder="输入房间消息…"><button>发送</button></form></section></div></div><button id="confirmDeployment">确认出击</button></section>
       <button id="redeploy" hidden>打开重新出击面板</button><div id="killFeed"></div>
-      <div id="battleFade" hidden></div><div id="battleStartCutin" hidden>BATTLE START</div><div id="selectionCountdown" hidden></div><div id="resultCutin" hidden><strong></strong></div><div id="killToast" hidden></div>
+      <div id="battleFade" hidden></div><div id="battleStartCutin" hidden>开始作战</div><div id="selectionCountdown" hidden></div><div id="resultCutin" hidden><strong></strong></div><div id="killToast" hidden></div>
       <section id="resultsOverlay" hidden><h1>战斗结束</h1><div id="resultTeams"></div><table><thead><tr><th>队伍</th><th>玩家</th><th>击杀</th><th>死亡</th><th>助攻</th><th>积分</th></tr></thead><tbody></tbody></table><p id="returnCountdown"></p><button id="returnLobby" hidden>返回房间</button></section>`,
     );
     this.panelInfo=document.createElement('section');this.panelInfo.id='sortieUnitInfo';this.panelInfo.hidden=true;document.getElementById('viewport').append(this.panelInfo);
@@ -186,7 +186,7 @@ export class SortieUI {
       );
       const text = document.createElement("span");
       const title=document.createElement('strong');title.className='sortie-name';title.textContent=u.name;
-      const tags=document.createElement('span');tags.className='sortie-tags';tags.innerHTML=`<b title="COST">⬡ ${loadoutCost(this.data,id,this.kit(id,index))}C</b><b title="单位重新部署 CD">◷ ${respawnSeconds(this.data,id,this.kit(id,index))}S</b>`;
+      const tags=document.createElement('span');tags.className='sortie-tags';tags.innerHTML=`<b title="单位费用">⬡ ${loadoutCost(this.data,id,this.kit(id,index))}</b><b title="重新部署冷却">◷ ${respawnSeconds(this.data,id,this.kit(id,index))}秒</b>`;
       text.append(title,tags);
       const detail = document.createElement("small");
       detail.textContent = `${{ raid: "突击", general: "泛用", support: "支援", normal: "一般" }[u.combatRole]} · ${equipmentName(unitData(this.data,id),this.kit(id,index))}`;
@@ -208,7 +208,7 @@ export class SortieUI {
   showUnitInfo(model,kit){
     const box=this.panelInfo;box.replaceChildren();const close=document.createElement('button');close.textContent='关闭';close.onclick=()=>box.hidden=true;box.append(close);
     const title=document.createElement('h2');title.textContent=model.unit.name;box.append(title);
-    for(const line of [`COST ${loadoutCost(this.data,model.unit.id,kit)} · CD ${respawnSeconds(this.data,model.unit.id,kit)}S`,`耐久 ${model.unit.stats.hp} · EN ${model.unit.stats.en??model.unit.en??'—'}`,equipmentName(model,kit)]){const p=document.createElement('p');p.textContent=line;box.append(p);}box.hidden=false;
+    for(const line of [`费用 ${loadoutCost(this.data,model.unit.id,kit)} · CD ${respawnSeconds(this.data,model.unit.id,kit)}秒`,`耐久 ${model.unit.stats.hp} · EN ${model.unit.stats.en??model.unit.en??'—'}`,equipmentName(model,kit)]){const p=document.createElement('p');p.textContent=line;box.append(p);}box.hidden=false;
   }
   close() {
     this.panelInfo.hidden=true;
@@ -265,7 +265,7 @@ export class SortieUI {
     for(const card of document.querySelectorAll("#sortieCards button")){
       const index=Number(card.dataset.formationSlot),left=Math.max(0,(me.unitReadyAt?.[index]||0)-state.time);
       card.disabled=left>0;card.classList.toggle("selected",index===this.selectedIndex);
-      card.querySelector(".unit-ready-countdown").textContent=left>0?`\u6574\u5907\u4e2d ${Math.ceil(left)}S`:"";
+      card.querySelector(".unit-ready-countdown").textContent=left>0?`\u6574\u5907\u4e2d ${Math.ceil(left)}秒`:"";
     }
     if(!selection&&me.hp<=0&&me.dead<=0&&available&&this.readyDeath!==me.clipStart){this.readyDeath=me.clipStart;this.syncChoice();}
     confirm.disabled=selection||!available||me.dead>0;confirm.classList.toggle("opening",selection&&available);

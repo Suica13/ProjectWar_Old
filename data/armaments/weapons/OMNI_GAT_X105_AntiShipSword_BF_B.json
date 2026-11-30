@@ -1,10 +1,10 @@
 {
   "id": "OMNI_GAT_X105_AntiShipSword_BF_B",
-  "name": "强袭对舰刀_BF",
+  "name": "强袭对舰刀 · BF",
   "sourceUnit": "GAT_X105_S",
   "weapon": {
     "id": "OMNI_GAT_X105_AntiShipSword_BF_B",
-    "name": "强袭对舰刀_BF",
+    "name": "强袭对舰刀 · BF",
     "type": "melee",
     "min": 1,
     "max": 1,

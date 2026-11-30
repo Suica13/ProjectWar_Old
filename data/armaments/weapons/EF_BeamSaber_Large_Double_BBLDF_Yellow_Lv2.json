@@ -1,10 +1,10 @@
 {
   "id": "EF_BeamSaber_Large_Double_BBLDF_Yellow_Lv2",
-  "name": "光束军刀_[双持动画] Lv2",
+  "name": "光束军刀 · [双持动画] 2 级",
   "sourceUnit": "RGM_79",
   "weapon": {
     "id": "EF_BeamSaber_Large_Double_BBLDF_Yellow_Lv2",
-    "name": "光束军刀 Lv2",
+    "name": "光束军刀 2 级",
     "type": "melee",
     "min": 1,
     "max": 1,

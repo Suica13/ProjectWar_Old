@@ -1,10 +1,10 @@
 {
   "id": "ZN_120mmMG_Lv2_Burst3",
-  "name": "120mm机枪_[Two_Handed_A动画] Lv2 [三连发]",
+  "name": "120mm机枪 · [Two · Handed · A动画] 2 级 [三连发]",
   "sourceUnit": "MS_06F",
   "weapon": {
     "id": "ZN_120mmMG_Lv2_Burst3",
-    "name": "120mm机枪 Lv2（三连发）",
+    "name": "120mm机枪 2 级（三连发）",
     "sourceName": "ZN_120mmMG",
     "slot": "primary",
     "clip": "Common_Shoot_Two_Handed_A",

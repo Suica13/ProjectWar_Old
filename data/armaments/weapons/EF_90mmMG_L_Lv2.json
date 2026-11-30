@@ -1,10 +1,10 @@
 {
   "id": "EF_90mmMG_L_Lv2",
-  "name": "90mm机枪前期型_[A_L / A_FA动画] Lv2",
+  "name": "90mm机枪前期型 · [A · L / A · FA动画] 2 级",
   "sourceUnit": "RGM_79",
   "weapon": {
     "id": "EF_90mmMG_L_Lv2",
-    "name": "90mm机枪前期型 Lv2",
+    "name": "90mm机枪前期型 2 级",
     "clip": "Common_Shoot_A_L",
     "slot": "primary",
     "sourceName": "EF_90mmMG_L",

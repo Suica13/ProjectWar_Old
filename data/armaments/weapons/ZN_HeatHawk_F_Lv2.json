@@ -1,11 +1,11 @@
 {
   "id": "ZN_HeatHawk_F_Lv2",
-  "name": "热能斧_F_[F动画] Lv2",
+  "name": "热能斧 · F · [F动画] 2 级",
   "sourceUnit": "MS_06F2_Commander",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_HeatHawk_F_Lv2",
-    "name": "热能斧_F Lv2",
+    "name": "热能斧 · F 2 级",
     "type": "melee",
     "min": 1,
     "max": 1,

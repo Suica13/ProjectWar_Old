@@ -1,11 +1,11 @@
 {
   "id": "ZN_HeatSword_A",
-  "name": "热能剑_A",
+  "name": "热能剑 · A",
   "sourceUnit": "MS_07B",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_HeatSword_A",
-    "name": "热能剑_A",
+    "name": "热能剑 · A",
     "type": "melee",
     "min": 1,
     "max": 1,

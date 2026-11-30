@@ -1,10 +1,10 @@
 {
   "id": "ZN_270mmBazookaEarly_Lv2",
-  "name": "270mm火箭筒前期型_[A动画] Lv2",
+  "name": "270mm火箭筒前期型 · [A动画] 2 级",
   "sourceUnit": "MS_06F",
   "weapon": {
     "id": "ZN_270mmBazookaEarly_Lv2",
-    "name": "270mm火箭筒前期型 Lv2",
+    "name": "270mm火箭筒前期型 2 级",
     "sourceName": "ZN_270mmBazooka",
     "slot": "primary",
     "clip": "Common_Shoot_A",

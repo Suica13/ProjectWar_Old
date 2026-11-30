@@ -1,3 +1,4 @@
+import {tagLabel,slotLabel} from './player-labels.js';
 import {signedModifier,reducedTurnSpeed} from './equipment-penalties.js';
 import {shieldWeaponAvailable,shieldWeaponLabel} from './shield-weapons.js';
 import {COUNTER_BRANCHES} from './weapon-parameters.js';
@@ -113,7 +114,7 @@ export class BaseUI {
     this.profile.formation = normalizeFormation(this.profile.formation, this.profile.unit, this.profile.inventory);
     this.profile.formationKits = formationLoadouts(this.data,this.profile).map(c=>c.kit);
     const total=this.profile.formation.reduce((sum,id,index)=>sum+(id?loadoutCost(this.data,id,this.profile.formationKits[index]):0),0);
-    $('formationTotalCost').textContent=`${total}C`;
+    $('formationTotalCost').textContent=`${total}`;
     this.rememberFormation();
     // Inspecting one formation copy must preserve the model-wide kit preference.
     this.profile.loadouts = { [this.profile.unit]: this.profile.kit, ...this.profile.loadouts };
@@ -132,7 +133,7 @@ export class BaseUI {
     this.customizeReturnPage=returnPage;
     this.profile.formationKits = formationLoadouts(this.data,this.profile).map(c=>c.kit);
     const total=this.profile.formation.reduce((sum,id,index)=>sum+(id?loadoutCost(this.data,id,this.profile.formationKits[index]):0),0);
-    $('formationTotalCost').textContent=`${total}C`;
+    $('formationTotalCost').textContent=`${total}`;
     this.customizeSlot = slot;
     this.profile = {...this.profile, ...normalizeLoadout(this.data, {
       unit, kit: slot == null ? this.profile.loadouts?.[unit] || (unit === this.profile.unit ? this.profile.kit : undefined) : this.profile.formationKits[slot],
@@ -209,29 +210,29 @@ export class BaseUI {
     const data = unitData(this.data, {unitId:this.profile.unit,kit:this.profile.kit,transformed:!!this.customizeForm}),
       u = data.unit;
     $("hangarContent").innerHTML = `
-      <div class="custom-banner"><strong>Customize</strong><span id="customTarget"></span></div>
+      <div class="custom-banner"><strong>客制化</strong><span id="customTarget"></span></div>
       <div class="hangar-layout customize-workspace">
         <div class="custom-unit-list-panel"><div class="custom-panel-title">\u5355\u4f4d\u5217\u8868 <span id="customUnitCapacity">${inventoryUnits(this.profile).length}/${Math.max(20,inventoryUnits(this.profile).length)}</span></div><div id="customUnitList"></div></div>
-        <div class="custom-equipment"><div class="custom-panel-title">武器与技能 <span>ARMAMENTS</span></div><label class="custom-kit" hidden><select id="weaponKit"></select></label><div class="armament-tabs"><button data-armament="weapons">武器</button><button data-armament="skills">技能</button><button data-armament="parts">零件</button></div><div class="equipment-content"><div class="custom-armaments"><div id="armamentList"></div></div><div class="custom-weapon-details"><div id="weaponDetailsBody"></div></div></div></div>
+        <div class="custom-equipment"><div class="custom-panel-title">武器与技能 <span>装备配置</span></div><label class="custom-kit" hidden><select id="weaponKit"></select></label><div class="armament-tabs"><button data-armament="weapons">武器</button><button data-armament="skills">技能</button><button data-armament="parts">零件</button></div><div class="equipment-content"><div class="custom-armaments"><div id="armamentList"></div></div><div class="custom-weapon-details"><div id="weaponDetailsBody"></div></div></div></div>
         <div class="custom-right-column">
-          <div class="unit-stage"><div class="custom-panel-title">MS PREVIEW <span id="previewModel"></span></div><canvas id="hangarPreview" width="640" height="300"></canvas></div>
-          <div class="unit-config"><div class="custom-panel-title">\u5355\u4f4d\u4fe1\u606f <span>UNIT INFO</span></div><dl class="unit-stats"></dl><div class="custom-performance"></div></div>
+          <div class="unit-stage"><div class="custom-panel-title">机体预览 <span id="previewModel"></span></div><canvas id="hangarPreview" width="640" height="300"></canvas></div>
+          <div class="unit-config"><div class="custom-panel-title">\u5355\u4f4d\u4fe1\u606f <span>机体参数</span></div><dl class="unit-stats"></dl><div class="custom-performance"></div></div>
         </div>
       </div>`;
     const filters=this.unitFilters||={query:"",role:"",faction:"",era:"",sort:this.profile.unitSort||"stock"};
     const tools=document.createElement("div");tools.className="unit-list-tools";
-    tools.innerHTML='<input id="unitSearch" type="search" placeholder="\u641c\u7d22\u5355\u4f4d\u540d\u79f0 / ID"><select id="unitFaction" aria-label="Faction"></select><select id="unitEra" aria-label="Era"></select><select id="unitRole" aria-label="Role"></select><select id="unitSort" aria-label="Sort"></select>';
+    tools.innerHTML='<input id="unitSearch" type="search" placeholder="\u641c\u7d22\u5355\u4f4d\u540d\u79f0 / 编号"><select id="unitFaction" aria-label="阵营"></select><select id="unitEra" aria-label="年代"></select><select id="unitRole" aria-label="属性"></select><select id="unitSort" aria-label="排序"></select>';
     $("customUnitList").before(tools);
     const listTitle=document.querySelector(".custom-banner");if(back){listTitle.prepend(back);back.hidden=false;back.onclick=()=>this.closeCustomize();}
     const options=(id,values,value)=>{for(const [key,label] of values)$(id).add(new Option(label,key));$(id).value=value;};
     const tags=inventoryUnits(this.profile).flatMap(id=>unitData(this.data,id).unit.tags||[]);
-    options("unitFaction",[["","\u5168\u90e8\u9635\u8425"],...[...new Set(tags.filter(t=>['EFSF','ZEON','PMC','OMNI','ZAFT','ORB'].includes(t)))].map(t=>[t,{EFSF:'\u5730\u7403\u8054\u90a6',ZEON:'\u5409\u7fc1',PMC:'PMC',OMNI:'地球联合军',ZAFT:'扎夫特',ORB:'奥布'}[t]])],filters.faction);
-    options("unitEra",[["","\u5168\u90e8\u5e74\u4ee3"],...[...new Set(tags.filter(t=>/^(?:\d{4}T\d+|CE_\d{4}_T\d+)$/.test(t)))].sort().map(t=>[t,t.startsWith('CE_')?`C.E. ${t.slice(3,7)} / ${t.slice(8)}`:`U.C. ${t.slice(0,4)} / ${t.slice(4)}`])],filters.era);
+    options("unitFaction",[["","\u5168\u90e8\u9635\u8425"],...[...new Set(tags.filter(t=>['EFSF','ZEON','PMC','OMNI','ZAFT','ORB'].includes(t)))].map(t=>[t,{EFSF:'\u5730\u7403\u8054\u90a6',ZEON:'\u5409\u7fc1',PMC:'民间军事公司',OMNI:'地球联合军',ZAFT:'扎夫特',ORB:'奥布'}[t]])],filters.faction);
+    options("unitEra",[["","\u5168\u90e8\u5e74\u4ee3"],...[...new Set(tags.filter(t=>/^(?:\d{4}T\d+|(?:CE|UC)_\d{4}_T\d+)$/.test(t)))].sort().map(t=>[t,tagLabel(t)])],filters.era);
     options("unitRole",[["","\u5168\u90e8\u5c5e\u6027"],["raid","\u7a81\u51fb"],["general","\u6cdb\u7528"],["support","\u652f\u63f4"],["normal","\u4e00\u822c"]],filters.role);
-    options("unitSort",[["stock","\u5e93\u5b58\u987a\u5e8f"],["cost-up","COST \u4f4e\u5230\u9ad8"],["cost-down","COST \u9ad8\u5230\u4f4e"],["name","\u540d\u79f0\u6392\u5e8f"]],filters.sort);
+    options("unitSort",[["stock","\u5e93\u5b58\u987a\u5e8f"],["cost-up","费用 \u4f4e\u5230\u9ad8"],["cost-down","费用 \u9ad8\u5230\u4f4e"],["name","\u540d\u79f0\u6392\u5e8f"]],filters.sort);
     $("unitSearch").value=filters.query;
     for(const [id,key] of [["unitSearch","query"],["unitFaction","faction"],["unitEra","era"],["unitRole","role"],["unitSort","sort"]])$(id).addEventListener(id==="unitSearch"?"input":"change",()=>{filters[key]=$(id).value;if(key==="sort"){this.profile.unitSort=filters.sort;this.save();this.formation();}this.storage();});
-    $("customTarget").textContent = (this.customizeSlot == null ? "" : `MS ${String(this.customizeSlot+1).padStart(2,"0")} / `) + u.name;
+    $("customTarget").textContent = (this.customizeSlot == null ? "" : `单位 ${String(this.customizeSlot+1).padStart(2,"0")} / `) + u.name;
     $("previewModel").textContent = u.name;
     addPreviewLabels(document.querySelector('.unit-stage'),u);
     document.querySelector(".unit-stage").style.backgroundImage =
@@ -296,13 +297,13 @@ export class BaseUI {
       document.querySelector(".custom-performance").append(row);
     }
     for(const [label,value,max,suffix] of [
-      ["COST",loadoutCost(this.data,u.id,this.profile.kit),1000,""],
-      ["\u6b65\u884c\u8f6c\u5411",Math.round(reducedTurnSpeed(u,u.mobility?.moveRotateSpeed??u.sourceStats.turnSpeed*180/Math.PI)),360,"\u00b0/s"],
-      ["\u63a8\u8fdb\u8f6c\u5411",Math.round(reducedTurnSpeed(u,u.mobility?.boostRotateSpeed??u.sourceStats.turnSpeed*180/Math.PI)),360,"\u00b0/s"],
+      ["费用",loadoutCost(this.data,u.id,this.profile.kit),1000,""],
+      ["\u6b65\u884c\u8f6c\u5411",Math.round(reducedTurnSpeed(u,u.mobility?.moveRotateSpeed??u.sourceStats.turnSpeed*180/Math.PI)),360,"°/秒"],
+      ["\u63a8\u8fdb\u8f6c\u5411",Math.round(reducedTurnSpeed(u,u.mobility?.boostRotateSpeed??u.sourceStats.turnSpeed*180/Math.PI)),360,"°/秒"],
       ["\u63a8\u8fdb\u5668\u5bb9\u91cf",u.boostCapacity??100,200,""],
-      ["\u63a8\u8fdb\u6d88\u8017",u.duel?.boostFuelUsePerSecond??10,100,"/s"],
-      ["\u63a8\u8fdb\u6062\u590d",u.duel?.boostRecoverSpeed??25,100,"/s"],
-      ["\u8fc7\u70ed\u6062\u590d",u.duel?.boostOverHeatRecoverSpeed??35,100,"/s"],
+      ["\u63a8\u8fdb\u6d88\u8017",u.duel?.boostFuelUsePerSecond??10,100,"/秒"],
+      ["\u63a8\u8fdb\u6062\u590d",u.duel?.boostRecoverSpeed??25,100,"/秒"],
+      ["\u8fc7\u70ed\u6062\u590d",u.duel?.boostOverHeatRecoverSpeed??35,100,"/秒"],
     ])addBar(performance,label,value,max,suffix);
     const bonuses=document.createElement("div");bonuses.className="custom-performance unit-bonuses";
     for(const [key,label] of Object.entries({shooting:"\u5c04\u51fb\u52a0\u6210",melee:"\u683c\u6597\u52a0\u6210",beam:"\u5149\u675f\u52a0\u6210",shell:"\u5b9e\u5f39\u52a0\u6210"}))addBar(bonuses,label,u.attackBonuses[key]??0,100,"%");
@@ -369,12 +370,12 @@ export class BaseUI {
       const tag = document.createElement("small"),
         title = document.createElement("h3"),
         desc = document.createElement("p");
-      tag.textContent = w.slot === "skill" ? "\u884c\u52a8 / E" : slot;
+      tag.textContent = w.slot === "skill" ? "副武器" : slotLabel(slot);
       const slotBadge=document.createElement("b");slotBadge.className="armament-slot";
       slotBadge.textContent=secondarySlots(data,this.profile.kit).includes(data.weapons.indexOf(w))?"Q":String(weaponSlotNumber(data,this.profile.kit,data.weapons.indexOf(w)));
       slotBadge.title=tag.textContent;card.append(slotBadge);
       title.textContent = w.name;
-      desc.textContent = `伤害 ${w.damagePerShot || 0} · DP ${w.nativePayload?.DpDamage || 0} · COST +${w.costIncrement||0}`;
+      desc.textContent = `伤害 ${w.damagePerShot || 0} · DP ${w.nativePayload?.DpDamage || 0} · 费用 +${w.costIncrement||0}`;
       card.append(title, desc);
       const detail = document.createElement("p");
       detail.className = "armament-detail";
@@ -417,8 +418,8 @@ export class BaseUI {
       const parameters = document.createElement("p");
       parameters.className = "armament-detail";
       parameters.textContent = `射程 ${w.tuning?.range ?? "—"} · 弹速 ${w.tuning?.speed ?? 0} · 命中 ${w.hit ?? "—"} · 部位破坏 ${w.partBreakModifier ?? 1}×`;
-      if(w.chargeSeconds)parameters.textContent+=` / Charge ${w.chargeSeconds}s`;
-      if(w.lockSeconds)parameters.textContent+=` / Lock ${w.lockSeconds}s`;
+      if(w.chargeSeconds)parameters.textContent+=` / 蓄力 ${w.chargeSeconds}s`;
+      if(w.lockSeconds)parameters.textContent+=` / 锁定 ${w.lockSeconds}s`;
       more.append(parameters);
       const showDetails=()=>{
         this.selectedWeaponLabel=slot;const host=$("weaponDetailsBody");host.replaceChildren();
@@ -428,7 +429,7 @@ export class BaseUI {
         const stats=document.createElement('dl');stats.className='weapon-stat-grid';
         const stat=(label,value)=>{const item=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;item.append(dt,dd);stats.append(item);};
         stat('伤害',w.damagePerShot||0);stat('DP',w.nativePayload?.DpDamage||0);
-        stat('绑定装备',shieldWeaponLabel(unitData(this.data,u.id),w.armoryKey||Object.keys(unitData(this.data,u.id).loadoutLibrary||{}).find(k=>unitData(this.data,u.id).loadoutLibrary[k].weapon.id===w.id)));stat('副武器同时开火',w.blockWhilePrimaryFiring?'主武器开火时禁止':'允许');stat('推进速度修正',signedModifier(w.boostSpeedPenalty));stat('普通 / 推进转向修正',signedModifier(w.turnSpeedPenalty)+'°/秒');stat('装备槽位',tag.textContent);stat('COST 增加量','+'+(w.costIncrement||0));
+        stat('绑定装备',shieldWeaponLabel(unitData(this.data,u.id),w.armoryKey||Object.keys(unitData(this.data,u.id).loadoutLibrary||{}).find(k=>unitData(this.data,u.id).loadoutLibrary[k].weapon.id===w.id)));stat('副武器同时开火',w.blockWhilePrimaryFiring?'主武器开火时禁止':'允许');stat('推进速度修正',signedModifier(w.boostSpeedPenalty));stat('普通 / 推进转向修正',signedModifier(w.turnSpeedPenalty)+'°/秒');stat('装备槽位',tag.textContent);stat('费用增加量','+'+(w.costIncrement||0));
         if(w.type==='melee')stat('格斗段数',(w.combos?.length||1)+' 段');
         if(w.counter?.enabled){stat('反击分支',COUNTER_BRANCHES[w.counter.branch]||w.counter.branch);stat('反击架势','左键发动 / 再次左键取消');stat('架势移动速度','50%（防御姿态）');stat('受格斗伤害 / DP','25% / 25%');stat('反击伤害倍率',w.counter.damageMultiplier+'×');}
         if(w.meleeMotion){stat('突进距离',w.meleeMotion.lungeDistance);stat('突进时间',w.meleeMotion.lungeDuration+' 秒');stat('攻击半角',w.meleeMotion.halfAngleDegrees+'°');}
@@ -448,7 +449,7 @@ export class BaseUI {
         const replacements=document.createElement('section');replacements.className='weapon-replacement-panel';const heading=document.createElement('h3');heading.textContent='可替换武器';const list=document.createElement('div');list.className='weapon-replacement-list';replacements.append(heading,list);host.append(effect,replacements);
         const raw=unitData(this.data,u.id),spec=activeLoadoutSpec(raw,this.profile.kit,!!this.customizeForm),sub=slot.startsWith('SUB '),order=Number(slot.match(/(?:MAIN|SUB) (\d+)/)?.[1]),orders=sub?spec?.defaults.secondaryOrders:spec?.defaults.mainOrders,index=(orders||[]).indexOf(order),selectedKeys=sub?spec?.defaults.secondary:spec?.keys;
         const options=index>=0&&spec?(sub?secondaryReplacementKeys(raw,(this.customizeForm?raw.transformLoadouts:raw.weaponLoadouts)[spec.legacy].secondary[index],order,!!this.customizeForm):replacementKeys(raw,spec.defaults.main[index],index,order,!!this.customizeForm)):[];
-        for(const key of options){const entry=raw.loadoutLibrary[key],button=document.createElement('button');button.className='replacement-weapon';button.dataset.weaponKey=key;const img=new Image();if(entry.weapon.icon)img.src=assetUrl(entry.weapon.icon);const body=document.createElement('span'),name=document.createElement('strong'),cost=document.createElement('small'),state=document.createElement('b');name.textContent=entry.weapon.name;cost.textContent=`COST +${entry.weapon.costIncrement||0}`;const proposed={...spec,keys:sub?spec.keys:spec.keys.map((k,i)=>i===index?key:k),defaults:sub?{...spec.defaults,secondary:spec.defaults.secondary.map((k,i)=>i===index?key:k)}:spec.defaults};const locked=!shieldWeaponAvailable(raw,key,spec.shield,proposed);state.textContent=locked?'缺少绑定装备':selectedKeys[index]===key?'装备中':'选择';if(locked){button.style.opacity='.4';button.title='需要：'+shieldWeaponLabel(raw,key);}body.append(name,cost);button.append(img,body,state);button.disabled=locked||spec.keys.includes(key)||spec.defaults.secondary.includes(key);button.onclick=()=>{const token=(sub?replaceSecondaryWeapon:replaceMainWeapon)(raw,this.profile.kit,index,key,!!this.customizeForm);this.setUnitKit(u.id,token,this.customizeSlot);this.customize();this.storage();};list.append(button);}
+        for(const key of options){const entry=raw.loadoutLibrary[key],button=document.createElement('button');button.className='replacement-weapon';button.dataset.weaponKey=key;const img=new Image();if(entry.weapon.icon)img.src=assetUrl(entry.weapon.icon);const body=document.createElement('span'),name=document.createElement('strong'),cost=document.createElement('small'),state=document.createElement('b');name.textContent=entry.weapon.name;cost.textContent=`费用 +${entry.weapon.costIncrement||0}`;const proposed={...spec,keys:sub?spec.keys:spec.keys.map((k,i)=>i===index?key:k),defaults:sub?{...spec.defaults,secondary:spec.defaults.secondary.map((k,i)=>i===index?key:k)}:spec.defaults};const locked=!shieldWeaponAvailable(raw,key,spec.shield,proposed);state.textContent=locked?'缺少绑定装备':selectedKeys[index]===key?'装备中':'选择';if(locked){button.style.opacity='.4';button.title='需要：'+shieldWeaponLabel(raw,key);}body.append(name,cost);button.append(img,body,state);button.disabled=locked||spec.keys.includes(key)||spec.defaults.secondary.includes(key);button.onclick=()=>{const token=(sub?replaceSecondaryWeapon:replaceMainWeapon)(raw,this.profile.kit,index,key,!!this.customizeForm);this.setUnitKit(u.id,token,this.customizeSlot);this.customize();this.storage();};list.append(button);}
         if(options.length<=1){const note=document.createElement('p');note.textContent=index<0?'固定武装，不可替换':'此槽位暂无其他兼容武器';list.append(note);}
         document.querySelectorAll('#armamentList .armament-card').forEach(c=>c.classList.toggle('selected',c===card));
       };
@@ -538,9 +539,9 @@ export class BaseUI {
       const frame=document.createElement("span");frame.className="custom-card-portrait";
       const icon=document.createElement("img");icon.src=assetUrl(`units/${id}/${u.materials.textures[u.materials.icon]}`);icon.alt=u.name;frame.append(icon);
       const pilot=this.profile.unitPilots?.[id];
-      if(pilot?.portrait){const portrait=document.createElement("img");portrait.className="custom-card-pilot";portrait.alt=pilot.name||"Pilot";portrait.src=pilot.portrait.startsWith("data:")?pilot.portrait:assetUrl(pilot.portrait);frame.append(portrait);}
+      if(pilot?.portrait){const portrait=document.createElement("img");portrait.className="custom-card-pilot";portrait.alt=pilot.name||"驾驶员";portrait.src=pilot.portrait.startsWith("data:")?pilot.portrait:assetUrl(pilot.portrait);frame.append(portrait);}
       const body=document.createElement("span");body.className="custom-card-body";
-      const code=document.createElement("small");code.className="custom-card-id";code.textContent=u.name+(u.wip?" [WIP]":"");
+      const code=document.createElement("small");code.className="custom-card-id";code.textContent=u.name+(u.wip?" [开发中]":"");
       const heading=document.createElement("span");heading.className="custom-card-heading";
       const badge=document.createElement("canvas");badge.className="custom-card-role";badge.width=48;badge.height=48;
       badge.title={raid:'\u7a81\u51fb',general:'\u6cdb\u7528',support:'\u652f\u63f4',normal:'\u4e00\u822c'}[u.combatRole]||'';
@@ -549,15 +550,15 @@ export class BaseUI {
       heading.append(badge,code);
       const identity=document.createElement("span");identity.className="custom-card-identity";
       const faction=(u.tags||[]).find(t=>['EFSF','ZEON','PMC','OMNI','ZAFT','ORB'].includes(t))||"";
-      const era=(u.tags||[]).find(t=>/^(?:\d{4}T\d+|CE_\d{4}_T\d+)$/.test(t));
-      const factionTag=document.createElement("span");factionTag.dataset.faction=faction;factionTag.textContent={EFSF:'\u5730\u7403\u8054\u90a6\u519b',ZEON:'\u5409\u7fc1\u516c\u56fd\u519b',PMC:'PMC',OMNI:'地球联合军',ZAFT:'扎夫特',ORB:'奥布'}[faction]||faction;
-      const eraTag=document.createElement("span");eraTag.textContent=era?(era.startsWith('CE_')?`C.E. ${era.slice(3,7)} / ${era.slice(8)}`:`U.C. ${era.slice(0,4)} / ${era.slice(4)}`):"\u2014";identity.append(factionTag,eraTag);
+      const era=(u.tags||[]).find(t=>/^(?:\d{4}T\d+|(?:CE|UC)_\d{4}_T\d+)$/.test(t));
+      const factionTag=document.createElement("span");factionTag.dataset.faction=faction;factionTag.textContent={EFSF:'\u5730\u7403\u8054\u90a6\u519b',ZEON:'\u5409\u7fc1\u516c\u56fd\u519b',PMC:'民间军事公司',OMNI:'地球联合军',ZAFT:'扎夫特',ORB:'奥布'}[faction]||faction;
+      const eraTag=document.createElement("span");eraTag.textContent=era?tagLabel(era):"\u2014";identity.append(factionTag,eraTag);
       const tags=document.createElement("span");tags.className="custom-card-tags";
-      for(const label of [...(u.unitTags||[]),{raid:'\u7a81\u51fb',general:'\u6cdb\u7528',support:'\u652f\u63f4',normal:'\u4e00\u822c'}[u.combatRole]]){if(!label)continue;const tag=document.createElement("span");tag.textContent=label;tags.append(tag);}
-      const metrics=document.createElement('span');metrics.className='custom-card-metrics';metrics.innerHTML='<span class="formation-cost" title="COST"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg><b></b></span><span class="formation-cd" title="CD"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 5V2m0 6v5l3 2"/></svg><b></b></span>';
-      metrics.querySelector('.formation-cost b').textContent=`${loadoutCost(this.data,id,kit)}C`;metrics.querySelector('.formation-cd b').textContent=`${respawnSeconds(this.data,id,kit)}S`;
+      for(const label of [...(u.unitTags||[]),{raid:'\u7a81\u51fb',general:'\u6cdb\u7528',support:'\u652f\u63f4',normal:'\u4e00\u822c'}[u.combatRole]]){if(!label)continue;const tag=document.createElement("span");tag.textContent=tagLabel(label);tags.append(tag);}
+      const metrics=document.createElement('span');metrics.className='custom-card-metrics';metrics.innerHTML='<span class="formation-cost" title="单位费用"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg><b></b></span><span class="formation-cd" title="重新部署冷却"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 5V2m0 6v5l3 2"/></svg><b></b></span>';
+      metrics.querySelector('.formation-cost b').textContent=`${loadoutCost(this.data,id,kit)}`;metrics.querySelector('.formation-cd b').textContent=`${respawnSeconds(this.data,id,kit)}秒`;
       const terrain=document.createElement('span');terrain.className='custom-card-terrain';
-      for(const [key,label] of [['ground','\u5730\u9762'],['space','\u5b87\u5b99']]){const tag=document.createElement('span');tag.className=key;tag.textContent=label;tag.classList.toggle('inactive',!((u.stats.adaptability?.[key]>=90||key==='ground'&&u.stats.adaptability?.air>=90)));terrain.append(tag);}
+      for(const [key,label] of [['ground','\u5730\u9762'],['space','\u5b87\u5b99']]){const tag=document.createElement('span');tag.className=key;tag.textContent=tagLabel(label);tag.classList.toggle('inactive',!((u.stats.adaptability?.[key]>=90||key==='ground'&&u.stats.adaptability?.air>=90)));terrain.append(tag);}
       const equipment=document.createElement('span');equipment.className='custom-card-equipment';
       const parts=document.createElement('span');parts.className='custom-card-parts';parts.setAttribute('aria-label','\u96f6\u4ef6');for(let i=0;i<4;i++){const slot=document.createElement('i');slot.title=`\u96f6\u4ef6 ${i+1} / \u672a\u88c5\u5907`;parts.append(slot);}equipment.append(parts);
       const loadout=document.createElement("span");loadout.className="custom-card-kit";loadout.title=equipmentName(unitData(this.data,id),kit);const kitText=document.createElement("span");kitText.textContent=loadout.title;loadout.append(kitText);
@@ -643,7 +644,7 @@ export class BaseUI {
       const info=document.createElement('div'),name=document.createElement('strong'),details=document.createElement('small');name.textContent=f.name;
       const current=f.id===this.profile.activeFormation;row.classList.toggle('current',current);
       const total=f.formation.reduce((sum,id,i)=>sum+(id?loadoutCost(this.data,id,f.formationKits[i]):0),0);
-      details.textContent=`${f.formation.filter(Boolean).length}/4 MS ? ${total}C`;info.append(name,details);
+      details.textContent=`${f.formation.filter(Boolean).length}/4 单位 · 费用 ${total}`;info.append(name,details);
       const select=document.createElement('button');select.className='formation-preset-select';select.textContent=current?'\u5f53\u524d\u7f16\u7ec4':'\u5207\u6362';select.disabled=current;select.onclick=()=>{this.switchFormation(f.id);dialog.close();};
       const remove=document.createElement('button');remove.className='formation-preset-delete';remove.textContent='\u5220\u9664';remove.disabled=this.profile.formations.length<=1;
       remove.onclick=()=>{this.rememberFormation();this.profile.formations=this.profile.formations.filter(p=>p.id!==f.id);if(current){const next=this.profile.formations[0];this.profile.activeFormation=next.id;this.profile.formation=[...next.formation];this.profile.formationKits=[...next.formationKits];}this.save();this.formation();this.storage();render();};
@@ -679,7 +680,7 @@ export class BaseUI {
     this.profile.formation = normalizeFormation(this.profile.formation, this.profile.unit, this.profile.inventory);
     this.profile.formationKits = formationLoadouts(this.data,this.profile).map(c=>c.kit);
     const total=this.profile.formation.reduce((sum,id,index)=>sum+(id?loadoutCost(this.data,id,this.profile.formationKits[index]):0),0);
-    $('formationTotalCost').textContent=`${total}C`;
+    $('formationTotalCost').textContent=`${total}`;
     this.rememberFormation();
     $('manageFormations').title=this.profile.formations.find(f=>f.id===this.profile.activeFormation)?.name||'';
     host.replaceChildren();
@@ -712,15 +713,15 @@ export class BaseUI {
       const kitLabel=document.createElement('span');kitLabel.textContent=kitButton.textContent;kitButton.replaceChildren(kitLabel);this.formationKitObserver.observe(kitButton);
       card.querySelector('.formation-kit-name').onclick=()=>this.openCustomize(id,index);
 
-      card.querySelector('.formation-cost span').textContent=`${loadoutCost(this.data,id,kit)}C`;
-      card.querySelector('.formation-cd span').textContent=`${respawnSeconds(this.data,id,kit)}S`;
-      card.querySelector('.formation-cost').title='COST';card.querySelector('.formation-cd').title='CD';
+      card.querySelector('.formation-cost span').textContent=`${loadoutCost(this.data,id,kit)}`;
+      card.querySelector('.formation-cd span').textContent=`${respawnSeconds(this.data,id,kit)}秒`;
+      card.querySelector('.formation-cost').title='费用';card.querySelector('.formation-cd').title='重新部署冷却';
       const summary=card.querySelector('.formation-loadout-summary');
       const pilot=this.profile.unitPilots?.[id];
       const pilotRow=document.createElement('div');pilotRow.className='formation-pilot-row';
       const identity=document.createElement('div');identity.className='formation-pilot-identity';
       const portrait=document.createElement(pilot?.portrait?'img':'span');portrait.className='formation-pilot-portrait';
-      if(pilot?.portrait){portrait.src=pilot.portrait.startsWith('data:')?pilot.portrait:assetUrl(pilot.portrait);portrait.alt=pilot.name||'Pilot';}else portrait.textContent='+';
+      if(pilot?.portrait){portrait.src=pilot.portrait.startsWith('data:')?pilot.portrait:assetUrl(pilot.portrait);portrait.alt=pilot.name||'驾驶员';}else portrait.textContent='+';
       const pilotName=document.createElement('span');pilotName.className='formation-pilot-name';pilotName.textContent=pilot?.name||'\u672a\u914d\u5c5e';identity.append(portrait,pilotName);pilotRow.append(identity);
       const parts=document.createElement('div');parts.className='formation-part-slots';parts.setAttribute('aria-label','\u96f6\u4ef6\u69fd\u4f4d');
       for(let part=0;part<4;part++){const slot=document.createElement('span');slot.className='formation-part-slot';slot.setAttribute('aria-label',`\u96f6\u4ef6\u69fd ${part+1}`);parts.append(slot);}
@@ -751,7 +752,7 @@ export class BaseUI {
       card.className = "facility-card";
       card.innerHTML =
         '<h3></h3><canvas width="320" height="230"></canvas><p></p><button>信息</button><button>升级</button>';
-      card.querySelector("h3").textContent = name + " · Lv.1";
+      card.querySelector("h3").textContent = name + " · 1 级";
       card.querySelector("p").textContent = description;
       card.querySelectorAll("button").forEach((button, index) => {
         button.onclick = () =>
@@ -771,13 +772,13 @@ export class BaseUI {
     content.replaceChildren();
     const rows = upgrade
       ? [
-          ["当前等级", "Lv.1"],
-          ["目标等级", "Lv.2"],
-          ["等级上限", "Lv.5"],
+          ["当前等级", "1 级"],
+          ["目标等级", "2 级"],
+          ["等级上限", "5 级"],
           ["升级状态", "未开放"],
         ]
       : [
-          ["等级", "Lv.1"],
+          ["等级", "1 级"],
           ["功能", description],
           ...(id === "factory"
             ? [["已用容量", `${inventoryUnits(this.profile).length} / 20`]]

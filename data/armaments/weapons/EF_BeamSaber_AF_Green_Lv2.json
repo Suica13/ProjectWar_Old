@@ -1,11 +1,11 @@
 {
   "id": "EF_BeamSaber_AF_Green_Lv2",
-  "name": "光束军刀_AF_Green_[A / F动画] Lv2",
+  "name": "光束军刀 · AF · 绿色 · [A / F动画] 2 级",
   "sourceUnit": "RX_79_BD_1",
   "mountType": "handheld",
   "weapon": {
     "id": "EF_BeamSaber_AF_Green_Lv2",
-    "name": "光束军刀_AF_Green Lv2",
+    "name": "光束军刀 · AF · 绿色 2 级",
     "type": "melee",
     "min": 1,
     "max": 1,

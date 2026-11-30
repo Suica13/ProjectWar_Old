@@ -1,11 +1,11 @@
 {
   "id": "EF_BeamSaber_BF_Yellow_Lv2",
-  "name": "光束军刀_BF_Yellow_[B / F动画] Lv2",
+  "name": "光束军刀 · BF · 黄色 · [B / F动画] 2 级",
   "sourceUnit": "RGM_79L",
   "mountType": "handheld",
   "weapon": {
     "id": "EF_BeamSaber_BF_Yellow_Lv2",
-    "name": "光束军刀_BF_Yellow Lv2",
+    "name": "光束军刀 · BF · 黄色 2 级",
     "type": "melee",
     "min": 1,
     "max": 1,

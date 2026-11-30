@@ -1,10 +1,10 @@
 {
   "id": "EF_HypeBazooka_Double_Lv2",
-  "name": "超级火箭筒前期型_[双持动画] Lv2",
+  "name": "超级火箭筒前期型 · [双持动画] 2 级",
   "sourceUnit": "RGM_79",
   "weapon": {
     "id": "EF_HypeBazooka_Double_Lv2",
-    "name": "超级火箭筒前期型 Lv2",
+    "name": "超级火箭筒前期型 2 级",
     "sourceName": "EF_HypeBazooka_Double",
     "slot": "primary",
     "clip": "Common_DoubleShoot_A_R",

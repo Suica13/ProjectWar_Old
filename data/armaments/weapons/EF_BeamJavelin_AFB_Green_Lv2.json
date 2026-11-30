@@ -1,10 +1,10 @@
 {
   "id": "EF_BeamJavelin_AFB_Green_Lv2",
-  "name": "光束标枪_AFB_Green_[A / F / B动画] Lv2",
+  "name": "光束标枪 · AFB · 绿色 · [A / F / B动画] 2 级",
   "sourceUnit": "RX_78_1",
   "weapon": {
     "id": "EF_BeamJavelin_AFB_Green_Lv2",
-    "name": "光束标枪_AFB_Green Lv2",
+    "name": "光束标枪 · AFB · 绿色 2 级",
     "type": "melee",
     "min": 1,
     "max": 1,

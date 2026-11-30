@@ -8,7 +8,7 @@
   ],
   "weapon": {
     "id": "ZN_EMS_05M_TMS",
-    "name": "ZN EMS 05M TMS",
+    "name": "水中型阿格导弹",
     "sourceName": "ZN_EMS_05M_TMS",
     "slot": "primary",
     "clip": "Common_Cannon_Shoot_A",

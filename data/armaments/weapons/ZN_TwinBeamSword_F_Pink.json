@@ -1,10 +1,10 @@
 {
   "id": "ZN_TwinBeamSword_F_Pink",
-  "name": "双刃光束军刀_F_Pink",
+  "name": "双刃光束军刀 · F · 粉色",
   "sourceUnit": "MS_14A",
   "weapon": {
     "id": "ZN_TwinBeamSword_F_Pink",
-    "name": "双刃光束军刀_F_Pink",
+    "name": "双刃光束军刀 · F · 粉色",
     "type": "melee",
     "min": 1,
     "max": 1,

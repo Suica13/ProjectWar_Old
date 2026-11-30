@@ -1,11 +1,11 @@
 {
   "id": "ZN_MMP80MG_Kai_Lv2_Burst3",
-  "name": "MMP-80机枪后期型_[A动画] Lv2 [三连发]",
+  "name": "MMP-80机枪后期型 · [A动画] 2 级 [三连发]",
   "sourceUnit": "MS_06F2_Commander",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_MMP80MG_Kai_Lv2_Burst3",
-    "name": "MMP-80机枪后期型 Lv2（三连发）",
+    "name": "MMP-80机枪后期型 2 级（三连发）",
     "sourceName": "ZN_MMP80MG_Kai",
     "slot": "primary",
     "clip": "Common_Shoot_A",

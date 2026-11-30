@@ -16,7 +16,7 @@ test('server accepts enemies beyond the old lock radius inside the furthest came
 test('AI projectiles hit a stationary unshielded player using animated muzzle aiming',()=>{
  for(const id of ['aim-one','aim-two','aim-three']){
   const w=new World(data,false),a=w.add(id,true,800,1600),b=w.add('target',false,1600,1600);
-  b.team=1-a.team;b.shield=0;b.hp=1000000;botInput(w,a,data);a.aiStyle.personality='ranged';
+  w.aiSeed=12345;b.team=1-a.team;b.shield=0;b.hp=1000000;botInput(w,a,data);a.aiStyle.personality='ranged';
   w.muzzle=(actor,slot)=>muzzlePosition(data,actor,slot,w.time,TUNING.scale);
   const hits=new Set();
   for(let i=0;i<900;i++){w.step(1/60);for(const e of w.events)if(e.type==="hit"&&e.owner===a.id&&e.target===b.id&&e.effect!=="Cqb_Hit_1")hits.add(e.id);}

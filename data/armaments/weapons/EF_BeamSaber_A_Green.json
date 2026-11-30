@@ -1,10 +1,10 @@
 {
   "id": "EF_BeamSaber_A_Green",
-  "name": "光束军刀_A_Green",
+  "name": "光束军刀 · A · 绿色",
   "sourceUnit": "RGM_79",
   "weapon": {
     "id": "EF_BeamSaber_A_Green",
-    "name": "光束军刀_A_Green",
+    "name": "光束军刀 · A · 绿色",
     "type": "melee",
     "min": 1,
     "max": 1,

@@ -1,11 +1,11 @@
 {
   "id": "ZN_105mmMG_Lv2",
-  "name": "105mm机枪_[A动画] Lv2",
+  "name": "105mm机枪 · [A动画] 2 级",
   "sourceUnit": "MS_05",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_105mmMG_Lv2",
-    "name": "105mm机枪 Lv2",
+    "name": "105mm机枪 2 级",
     "sourceName": "ZN_105mmMG",
     "slot": "primary",
     "clip": "Common_Shoot_A",

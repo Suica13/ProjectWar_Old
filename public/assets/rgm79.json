@@ -41615,7 +41615,7 @@
   "weapons": [
     {
       "id": "EF_BeamSaber_A",
-      "name": "光束军刀_A",
+      "name": "光束军刀 · A",
       "type": "melee",
       "min": 1,
       "max": 1,
@@ -43497,7 +43497,7 @@
     },
     {
       "id": "EF_BeamSaber_AF_A",
-      "name": "光束军刀_AF",
+      "name": "光束军刀 · AF",
       "type": "melee",
       "min": 1,
       "max": 1,
@@ -44077,7 +44077,7 @@
     },
     {
       "id": "EF_BeamSaber_Double_DBDF",
-      "name": "光束军刀_双持_DBDF_Pink",
+      "name": "光束军刀 · 双持 · DBDF · 粉色",
       "type": "melee",
       "min": 1,
       "max": 1,
@@ -44380,7 +44380,7 @@
     },
     {
       "id": "EF_BeamSaber_Double_AALDF",
-      "name": "光束军刀_双持_AALDoubleF",
+      "name": "光束军刀 · 双持 · AALDF",
       "type": "melee",
       "min": 1,
       "max": 1,
@@ -47501,7 +47501,7 @@
           "movement": "tank",
           "moveSoundKey": "moveSound"
         },
-        "name": "ACV",
+        "name": "装甲战斗车",
         "faction": "OMNI",
         "tags": [
           "OMNI",
@@ -86258,7 +86258,7 @@
       "weapons": [
         {
           "id": "CloseCombat_B",
-          "name": "近身格斗_B",
+          "name": "近身格斗 · B",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -87599,7 +87599,7 @@
       "kitMelee": {
         "standard": {
           "id": "CloseCombat_B",
-          "name": "近身格斗_B",
+          "name": "近身格斗 · B",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -89071,7 +89071,7 @@
         "CloseCombat_B": {
           "weapon": {
             "id": "CloseCombat_B",
-            "name": "近身格斗_B",
+            "name": "近身格斗 · B",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -101378,7 +101378,7 @@
       "weapons": [
         {
           "id": "CloseCombat_B",
-          "name": "近身格斗_B",
+          "name": "近身格斗 · B",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -102719,7 +102719,7 @@
       "kitMelee": {
         "standard": {
           "id": "CloseCombat_B",
-          "name": "近身格斗_B",
+          "name": "近身格斗 · B",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -104191,7 +104191,7 @@
         "CloseCombat_B": {
           "weapon": {
             "id": "CloseCombat_B",
-            "name": "近身格斗_B",
+            "name": "近身格斗 · B",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -158538,7 +158538,7 @@
           "movement": null,
           "moveSoundKey": null
         },
-        "name": "步兵班[EFSF][0079]",
+        "name": "步兵班[联邦][0079]",
         "faction": "EFSF",
         "tags": [
           "EFSF",
@@ -163695,7 +163695,7 @@
           "movement": "walk",
           "moveSoundKey": null
         },
-        "name": "步兵班[OMNI][CE71]",
+        "name": "步兵班[联合][CE71]",
         "faction": "OMNI",
         "tags": [
           "OMNI",
@@ -173171,7 +173171,7 @@
           "movement": "walk",
           "moveSoundKey": null
         },
-        "name": "步兵班[ZAFT][CE71]",
+        "name": "步兵班[扎夫特][CE71]",
         "faction": "ZAFT",
         "tags": [
           "ZAFT",
@@ -182629,7 +182629,7 @@
           "movement": null,
           "moveSoundKey": null
         },
-        "name": "步兵班[ZEON][0079]",
+        "name": "步兵班[吉翁][0079]",
         "faction": "ZEON",
         "tags": [
           "ZEON",
@@ -238206,7 +238206,7 @@
           "readyDisplayIndex": 0
         },
         {
-          "name": "ZN Cui AA",
+          "name": "奎伊对空炮",
           "type": "shell",
           "min": 2,
           "max": 3,
@@ -239724,7 +239724,7 @@
         },
         "ZN_Cui_AA": {
           "weapon": {
-            "name": "ZN Cui AA",
+            "name": "奎伊对空炮",
             "type": "shell",
             "min": 2,
             "max": 3,
@@ -283555,7 +283555,7 @@
           "thrusters": false,
           "moveSoundKey": null
         },
-        "name": "战斗直升机[EFSF][0079]",
+        "name": "战斗直升机[联邦][0079]",
         "faction": "EFSF",
         "tags": [
           "EFSF",
@@ -294116,7 +294116,7 @@
           "mobilityModifierVersion": 1
         },
         {
-          "name": "EF TorpedoBoat AMS",
+          "name": "鱼雷艇导弹",
           "type": "shell",
           "min": 3,
           "max": 4,
@@ -295587,7 +295587,7 @@
         },
         "EF_TorpedoBoat_AMS": {
           "weapon": {
-            "name": "EF TorpedoBoat AMS",
+            "name": "鱼雷艇导弹",
             "type": "shell",
             "min": 3,
             "max": 4,
@@ -306309,7 +306309,7 @@
         },
         {
           "id": "ZN_EMS_05M_TMS",
-          "name": "ZN EMS 05M TMS",
+          "name": "水中型阿格导弹",
           "sourceName": "ZN_EMS_05M_TMS",
           "slot": "primary",
           "clip": "Common_Cannon_Shoot_A",
@@ -306618,7 +306618,7 @@
         },
         {
           "id": "ZN_EMS_05M_TMS_L",
-          "name": "ZN EMS 05M TMS L",
+          "name": "水中型阿格左侧导弹",
           "sourceName": "ZN_EMS_05M_TMS_L",
           "slot": "primary",
           "clip": "Common_Cannon_Shoot_A",
@@ -309464,7 +309464,7 @@
         "ZN_EMS_05M_TMS": {
           "weapon": {
             "id": "ZN_EMS_05M_TMS",
-            "name": "ZN EMS 05M TMS",
+            "name": "水中型阿格导弹",
             "sourceName": "ZN_EMS_05M_TMS",
             "slot": "primary",
             "clip": "Common_Cannon_Shoot_A",
@@ -309785,7 +309785,7 @@
         "ZN_EMS_05M_TMS_L": {
           "weapon": {
             "id": "ZN_EMS_05M_TMS_L",
-            "name": "ZN EMS 05M TMS L",
+            "name": "水中型阿格左侧导弹",
             "sourceName": "ZN_EMS_05M_TMS_L",
             "slot": "primary",
             "clip": "Common_Cannon_Shoot_A",
@@ -321785,7 +321785,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_F",
-          "name": "热能斧_F",
+          "name": "热能斧 · F",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -322613,7 +322613,7 @@
         },
         {
           "id": "ZN_Panzerfaust_Orange",
-          "name": "ZN Panzerfaust Orange",
+          "name": "铁拳火箭弹（橙色）",
           "sourceName": "ZN_Panzerfaust_Orange",
           "slot": "primary",
           "clip": "Common_Shoot_A_L",
@@ -323489,7 +323489,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "ZN_HeatHawk_F",
-          "name": "热能斧_F",
+          "name": "热能斧 · F",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -323715,7 +323715,7 @@
         },
         "kit_1": {
           "id": "ZN_HeatHawk_F",
-          "name": "热能斧_F",
+          "name": "热能斧 · F",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -324288,7 +324288,7 @@
         "ZN_HeatHawk_F": {
           "weapon": {
             "id": "ZN_HeatHawk_F",
-            "name": "热能斧_F",
+            "name": "热能斧 · F",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -325148,7 +325148,7 @@
         "ZN_Panzerfaust_Orange": {
           "weapon": {
             "id": "ZN_Panzerfaust_Orange",
-            "name": "ZN Panzerfaust Orange",
+            "name": "铁拳火箭弹（橙色）",
             "sourceName": "ZN_Panzerfaust_Orange",
             "slot": "primary",
             "clip": "Common_Shoot_A_L",
@@ -339607,7 +339607,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_F",
-          "name": "热能斧_F",
+          "name": "热能斧 · F",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -340663,7 +340663,7 @@
         },
         {
           "id": "ZN_Panzerfaust_Orange",
-          "name": "ZN Panzerfaust Orange",
+          "name": "铁拳火箭弹（橙色）",
           "sourceName": "ZN_Panzerfaust_Orange",
           "slot": "primary",
           "clip": "Common_Shoot_A_L",
@@ -341772,7 +341772,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "ZN_HeatHawk_F",
-          "name": "热能斧_F",
+          "name": "热能斧 · F",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -341998,7 +341998,7 @@
         },
         "kit_1": {
           "id": "ZN_HeatHawk_F",
-          "name": "热能斧_F",
+          "name": "热能斧 · F",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -342224,7 +342224,7 @@
         },
         "kit_2": {
           "id": "ZN_HeatHawk_F",
-          "name": "热能斧_F",
+          "name": "热能斧 · F",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -342967,7 +342967,7 @@
         "ZN_HeatHawk_F": {
           "weapon": {
             "id": "ZN_HeatHawk_F",
-            "name": "热能斧_F",
+            "name": "热能斧 · F",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -344065,7 +344065,7 @@
         "ZN_Panzerfaust_Orange": {
           "weapon": {
             "id": "ZN_Panzerfaust_Orange",
-            "name": "ZN Panzerfaust Orange",
+            "name": "铁拳火箭弹（橙色）",
             "sourceName": "ZN_Panzerfaust_Orange",
             "slot": "primary",
             "clip": "Common_Shoot_A_L",
@@ -404058,7 +404058,7 @@
         },
         {
           "id": "Common_DoubleGun_FX_550",
-          "name": "Common DoubleGun FX 550",
+          "name": "FX-550 双联机炮",
           "sourceName": "Common_DoubleGun_FX_550",
           "slot": "primary",
           "clip": null,
@@ -404335,7 +404335,7 @@
         },
         {
           "id": "Common_DoubleGun_FX_550_L",
-          "name": "Common DoubleGun FX 550 L",
+          "name": "FX-550 左侧机炮",
           "sourceName": "Common_DoubleGun_FX_550_L",
           "slot": "primary",
           "clip": null,
@@ -408161,7 +408161,7 @@
         "Common_DoubleGun_FX_550": {
           "weapon": {
             "id": "Common_DoubleGun_FX_550",
-            "name": "Common DoubleGun FX 550",
+            "name": "FX-550 双联机炮",
             "sourceName": "Common_DoubleGun_FX_550",
             "slot": "primary",
             "clip": null,
@@ -408444,7 +408444,7 @@
         "Common_DoubleGun_FX_550_L": {
           "weapon": {
             "id": "Common_DoubleGun_FX_550_L",
-            "name": "Common DoubleGun FX 550 L",
+            "name": "FX-550 左侧机炮",
             "sourceName": "Common_DoubleGun_FX_550_L",
             "slot": "primary",
             "clip": null,
@@ -439088,7 +439088,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_A_Yellow",
-          "name": "光束军刀_A_Yellow",
+          "name": "光束军刀 · A · 黄色",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -440796,7 +440796,7 @@
       "kitMelee": {
         "standard": {
           "id": "EF_BeamSaber_A_Yellow",
-          "name": "光束军刀_A_Yellow",
+          "name": "光束军刀 · A · 黄色",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -442270,7 +442270,7 @@
         "EF_BeamSaber_A_Yellow": {
           "weapon": {
             "id": "EF_BeamSaber_A_Yellow",
-            "name": "光束军刀_A_Yellow",
+            "name": "光束军刀 · A · 黄色",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -454262,7 +454262,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_F",
-          "name": "光束军刀_F",
+          "name": "光束军刀 · F",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -455964,7 +455964,7 @@
       "kitMelee": {
         "standard": {
           "id": "EF_BeamSaber_F",
-          "name": "光束军刀_F",
+          "name": "光束军刀 · F",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -457432,7 +457432,7 @@
         "EF_BeamSaber_F": {
           "weapon": {
             "id": "EF_BeamSaber_F",
-            "name": "光束军刀_F",
+            "name": "光束军刀 · F",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -469403,7 +469403,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_F",
-          "name": "光束军刀_F",
+          "name": "光束军刀 · F",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -471105,7 +471105,7 @@
       "kitMelee": {
         "standard": {
           "id": "EF_BeamSaber_F",
-          "name": "光束军刀_F",
+          "name": "光束军刀 · F",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -472573,7 +472573,7 @@
         "EF_BeamSaber_F": {
           "weapon": {
             "id": "EF_BeamSaber_F",
-            "name": "光束军刀_F",
+            "name": "光束军刀 · F",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -485233,7 +485233,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -487436,7 +487436,7 @@
       "kitMelee": {
         "standard": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -488911,7 +488911,7 @@
         "EF_BeamSaber_A": {
           "weapon": {
             "id": "EF_BeamSaber_A",
-            "name": "光束军刀_A",
+            "name": "光束军刀 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -502109,7 +502109,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -504312,7 +504312,7 @@
       "kitMelee": {
         "standard": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -505787,7 +505787,7 @@
         "EF_BeamSaber_A": {
           "weapon": {
             "id": "EF_BeamSaber_A",
-            "name": "光束军刀_A",
+            "name": "光束军刀 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -521401,7 +521401,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_AF_Fast_A",
-          "name": "光束军刀_AFastFFast",
+          "name": "光束军刀 · AF（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -522724,7 +522724,7 @@
         },
         {
           "id": "EF_BeamSaber_AF_Fast_A_Lv2",
-          "name": "光束军刀_AFastFFast Lv2",
+          "name": "光束军刀 · AF（快速） 2 级",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -523351,7 +523351,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "EF_BeamSaber_AF_Fast_A",
-          "name": "光束军刀_AFastFFast",
+          "name": "光束军刀 · AF（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -523634,7 +523634,7 @@
         },
         "kit_2": {
           "id": "EF_BeamSaber_AF_Fast_A",
-          "name": "光束军刀_AFastFFast",
+          "name": "光束军刀 · AF（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -525336,7 +525336,7 @@
         "EF_BeamSaber_AF_Fast_A": {
           "weapon": {
             "id": "EF_BeamSaber_AF_Fast_A",
-            "name": "光束军刀_AFastFFast",
+            "name": "光束军刀 · AF（快速）",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -526703,7 +526703,7 @@
         "EF_BeamSaber_AF_Fast_A_Lv2": {
           "weapon": {
             "id": "EF_BeamSaber_AF_Fast_A_Lv2",
-            "name": "光束军刀_AFastFFast Lv2",
+            "name": "光束军刀 · AF（快速） 2 级",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -539336,7 +539336,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -540838,7 +540838,7 @@
         },
         {
           "id": "EF_BeamSaber_A_Lv2",
-          "name": "光束军刀_A Lv2",
+          "name": "光束军刀 · A 2 级",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -541241,7 +541241,7 @@
       "kitMelee": {
         "standard": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -542552,7 +542552,7 @@
         "EF_BeamSaber_A": {
           "weapon": {
             "id": "EF_BeamSaber_A",
-            "name": "光束军刀_A",
+            "name": "光束军刀 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -544101,7 +544101,7 @@
         "EF_BeamSaber_A_Lv2": {
           "weapon": {
             "id": "EF_BeamSaber_A_Lv2",
-            "name": "光束军刀_A Lv2",
+            "name": "光束军刀 · A 2 级",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -557884,7 +557884,7 @@
       "weapons": [
         {
           "id": "CloseCombat_A",
-          "name": "近身格斗_A",
+          "name": "近身格斗 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -560732,7 +560732,7 @@
       "kitMelee": {
         "standard": {
           "id": "CloseCombat_A",
-          "name": "近身格斗_A",
+          "name": "近身格斗 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -562195,7 +562195,7 @@
         "CloseCombat_A": {
           "weapon": {
             "id": "CloseCombat_A",
-            "name": "近身格斗_A",
+            "name": "近身格斗 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -576483,7 +576483,7 @@
       "weapons": [
         {
           "id": "OMNI_GAT_X105_Dagger_Double_DBDF",
-          "name": "强袭双短刀_DBDF",
+          "name": "强袭双短刀 · DBDF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -577877,7 +577877,7 @@
       "kitMelee": {
         "standard": {
           "id": "OMNI_GAT_X105_Dagger_Double_DBDF",
-          "name": "强袭双短刀_DBDF",
+          "name": "强袭双短刀 · DBDF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -579433,7 +579433,7 @@
         "OMNI_GAT_X105_Dagger_Double_DBDF": {
           "weapon": {
             "id": "OMNI_GAT_X105_Dagger_Double_DBDF",
-            "name": "强袭双短刀_DBDF",
+            "name": "强袭双短刀 · DBDF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -594318,7 +594318,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_AF_Fast_A",
-          "name": "光束军刀_AFastFFast",
+          "name": "光束军刀 · AF（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -595617,7 +595617,7 @@
         },
         {
           "id": "EF_BeamSaber_AF_Fast_A_Lv2",
-          "name": "光束军刀_AFastFFast Lv2",
+          "name": "光束军刀 · AF（快速） 2 级",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -596244,7 +596244,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "EF_BeamSaber_AF_Fast_A",
-          "name": "光束军刀_AFastFFast",
+          "name": "光束军刀 · AF（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -596527,7 +596527,7 @@
         },
         "kit_1": {
           "id": "EF_BeamSaber_AF_Fast_A",
-          "name": "光束军刀_AFastFFast",
+          "name": "光束军刀 · AF（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -598229,7 +598229,7 @@
         "EF_BeamSaber_AF_Fast_A": {
           "weapon": {
             "id": "EF_BeamSaber_AF_Fast_A",
-            "name": "光束军刀_AFastFFast",
+            "name": "光束军刀 · AF（快速）",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -599572,7 +599572,7 @@
         "EF_BeamSaber_AF_Fast_A_Lv2": {
           "weapon": {
             "id": "EF_BeamSaber_AF_Fast_A_Lv2",
-            "name": "光束军刀_AFastFFast Lv2",
+            "name": "光束军刀 · AF（快速） 2 级",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -612198,7 +612198,7 @@
       "weapons": [
         {
           "id": "OMNI_GAT_X105_Dagger_Double_DBDF",
-          "name": "强袭双短刀_DBDF",
+          "name": "强袭双短刀 · DBDF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -614261,7 +614261,7 @@
       "kitMelee": {
         "standard": {
           "id": "OMNI_GAT_X105_Dagger_Double_DBDF",
-          "name": "强袭双短刀_DBDF",
+          "name": "强袭双短刀 · DBDF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -615653,7 +615653,7 @@
         "OMNI_GAT_X105_Dagger_Double_DBDF": {
           "weapon": {
             "id": "OMNI_GAT_X105_Dagger_Double_DBDF",
-            "name": "强袭双短刀_DBDF",
+            "name": "强袭双短刀 · DBDF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -629322,7 +629322,7 @@
       "weapons": [
         {
           "id": "OMNI_GAT_X105_AntiShipSword_BF_B",
-          "name": "强袭对舰刀_BF",
+          "name": "强袭对舰刀 · BF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -630862,7 +630862,7 @@
       "kitMelee": {
         "standard": {
           "id": "OMNI_GAT_X105_AntiShipSword_BF_B",
-          "name": "强袭对舰刀_BF",
+          "name": "强袭对舰刀 · BF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -632389,7 +632389,7 @@
         "OMNI_GAT_X105_AntiShipSword_BF_B": {
           "weapon": {
             "id": "OMNI_GAT_X105_AntiShipSword_BF_B",
-            "name": "强袭对舰刀_BF",
+            "name": "强袭对舰刀 · BF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -647437,7 +647437,7 @@
         },
         {
           "id": "Common_ArmBeamSaber_BF_B",
-          "name": "Common_ArmBeamSaber_BF_B",
+          "name": "腕部光束军刀 BF 型",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -650747,7 +650747,7 @@
         "Common_ArmBeamSaber_BF_B": {
           "weapon": {
             "id": "Common_ArmBeamSaber_BF_B",
-            "name": "Common_ArmBeamSaber_BF_B",
+            "name": "腕部光束军刀 BF 型",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -662793,7 +662793,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_Double_DBDF_Yellow",
-          "name": "光束军刀_双持_DBDF_Yellow",
+          "name": "光束军刀 · 双持 · DBDF · 黄色",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -664183,7 +664183,7 @@
       "kitMelee": {
         "standard": {
           "id": "EF_BeamSaber_Double_DBDF_Yellow",
-          "name": "光束军刀_双持_DBDF_Yellow",
+          "name": "光束军刀 · 双持 · DBDF · 黄色",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -665735,7 +665735,7 @@
         "EF_BeamSaber_Double_DBDF_Yellow": {
           "weapon": {
             "id": "EF_BeamSaber_Double_DBDF_Yellow",
-            "name": "光束军刀_双持_DBDF_Yellow",
+            "name": "光束军刀 · 双持 · DBDF · 黄色",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -744407,7 +744407,7 @@
         },
         {
           "id": "LaurasiaClass_Turret_Railgun_1",
-          "name": "LaurasiaClass Turret Railgun 1",
+          "name": "劳拉西亚级电磁炮 1",
           "sourceName": "LaurasiaClass_Turret_Railgun_1",
           "slot": "primary",
           "clip": null,
@@ -744671,7 +744671,7 @@
         },
         {
           "id": "LaurasiaClass_Turret_Railgun_2",
-          "name": "LaurasiaClass Turret Railgun 2",
+          "name": "劳拉西亚级电磁炮 2",
           "sourceName": "LaurasiaClass_Turret_Railgun_2",
           "slot": "primary",
           "clip": null,
@@ -749754,7 +749754,7 @@
         "LaurasiaClass_Turret_Railgun_1": {
           "weapon": {
             "id": "LaurasiaClass_Turret_Railgun_1",
-            "name": "LaurasiaClass Turret Railgun 1",
+            "name": "劳拉西亚级电磁炮 1",
             "sourceName": "LaurasiaClass_Turret_Railgun_1",
             "slot": "primary",
             "clip": null,
@@ -750024,7 +750024,7 @@
         "LaurasiaClass_Turret_Railgun_2": {
           "weapon": {
             "id": "LaurasiaClass_Turret_Railgun_2",
-            "name": "LaurasiaClass Turret Railgun 2",
+            "name": "劳拉西亚级电磁炮 2",
             "sourceName": "LaurasiaClass_Turret_Railgun_2",
             "slot": "primary",
             "clip": null,
@@ -804350,7 +804350,7 @@
           "readyDisplayIndex": 0
         },
         {
-          "name": "ZN MAX 03 Leader",
+          "name": "阿萨姆电击导线",
           "type": "shell",
           "min": 1,
           "max": 3,
@@ -805681,7 +805681,7 @@
         },
         "ZN_MAX_03_Leader": {
           "weapon": {
-            "name": "ZN MAX 03 Leader",
+            "name": "阿萨姆电击导线",
             "type": "shell",
             "min": 1,
             "max": 3,
@@ -889144,7 +889144,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -890008,7 +890008,7 @@
         },
         {
           "id": "ZN_HeatHawk_AF",
-          "name": "热能斧_AF",
+          "name": "热能斧 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -890644,7 +890644,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "ZN_HeatHawk_AF",
-          "name": "热能斧_AF",
+          "name": "热能斧 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -890919,7 +890919,7 @@
         },
         "__preset_player": {
           "id": "ZN_HeatHawk_AF",
-          "name": "热能斧_AF",
+          "name": "热能斧 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -891194,7 +891194,7 @@
         },
         "__preset_ai_0": {
           "id": "ZN_HeatHawk_AF",
-          "name": "热能斧_AF",
+          "name": "热能斧 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -891469,7 +891469,7 @@
         },
         "__preset_ai_1": {
           "id": "ZN_HeatHawk_AF",
-          "name": "热能斧_AF",
+          "name": "热能斧 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -891744,7 +891744,7 @@
         },
         "kit_1": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -892826,7 +892826,7 @@
         "ZN_HeatHawk_A": {
           "weapon": {
             "id": "ZN_HeatHawk_A",
-            "name": "热能斧_A",
+            "name": "热能斧 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -893723,7 +893723,7 @@
         "ZN_HeatHawk_AF": {
           "weapon": {
             "id": "ZN_HeatHawk_AF",
-            "name": "热能斧_AF",
+            "name": "热能斧 · AF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -905458,7 +905458,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -906799,7 +906799,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -907029,7 +907029,7 @@
         },
         "kit_1": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -908808,7 +908808,7 @@
         "ZN_HeatHawk_A": {
           "weapon": {
             "id": "ZN_HeatHawk_A",
-            "name": "热能斧_A",
+            "name": "热能斧 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -920318,7 +920318,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -921742,7 +921742,7 @@
       "kitMelee": {
         "kit_2": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -921972,7 +921972,7 @@
         },
         "special_ZN_LongRangeBeamSniperRifle_Sniper_Aim": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -922547,7 +922547,7 @@
         "ZN_HeatHawk_A": {
           "weapon": {
             "id": "ZN_HeatHawk_A",
-            "name": "热能斧_A",
+            "name": "热能斧 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -935596,7 +935596,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -936429,7 +936429,7 @@
       "kitMelee": {
         "standard": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -936835,7 +936835,7 @@
         "ZN_HeatHawk_A": {
           "weapon": {
             "id": "ZN_HeatHawk_A",
-            "name": "热能斧_A",
+            "name": "热能斧 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -950200,7 +950200,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -952811,7 +952811,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -953041,7 +953041,7 @@
         },
         "kit_1": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -953620,7 +953620,7 @@
         "ZN_HeatHawk_A": {
           "weapon": {
             "id": "ZN_HeatHawk_A",
-            "name": "热能斧_A",
+            "name": "热能斧 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -967361,7 +967361,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -968299,7 +968299,7 @@
       "kitMelee": {
         "main_0": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -968705,7 +968705,7 @@
         "ZN_HeatHawk_A": {
           "weapon": {
             "id": "ZN_HeatHawk_A",
-            "name": "热能斧_A",
+            "name": "热能斧 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -980785,7 +980785,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -982005,7 +982005,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -983549,7 +983549,7 @@
         "ZN_HeatHawk_A": {
           "weapon": {
             "id": "ZN_HeatHawk_A",
-            "name": "热能斧_A",
+            "name": "热能斧 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -995564,7 +995564,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -997862,7 +997862,7 @@
       "kitMelee": {
         "machine_gun": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -998092,7 +998092,7 @@
         },
         "bazooka": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -998322,7 +998322,7 @@
         },
         "anti_air": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -999066,7 +999066,7 @@
         "ZN_HeatHawk_A": {
           "weapon": {
             "id": "ZN_HeatHawk_A",
-            "name": "热能斧_A",
+            "name": "热能斧 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1014553,7 +1014553,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_F",
-          "name": "热能斧_F",
+          "name": "热能斧 · F",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1017199,7 +1017199,7 @@
       "kitMelee": {
         "kit_2": {
           "id": "ZN_HeatHawk_F",
-          "name": "热能斧_F",
+          "name": "热能斧 · F",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1017425,7 +1017425,7 @@
         },
         "kit_3": {
           "id": "ZN_HeatHawk_F",
-          "name": "热能斧_F",
+          "name": "热能斧 · F",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1017651,7 +1017651,7 @@
         },
         "kit_4": {
           "id": "ZN_HeatHawk_F",
-          "name": "热能斧_F",
+          "name": "热能斧 · F",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1018391,7 +1018391,7 @@
         "ZN_HeatHawk_F": {
           "weapon": {
             "id": "ZN_HeatHawk_F",
-            "name": "热能斧_F",
+            "name": "热能斧 · F",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1022800,7 +1022800,7 @@
           "movement": "boost",
           "moveSoundKey": "moveSound"
         },
-        "name": "扎古II[EFSF]",
+        "name": "扎古II[联邦]",
         "faction": "EFSF",
         "tags": [
           "EFSF",
@@ -1032684,7 +1032684,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1034024,7 +1034024,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1034254,7 +1034254,7 @@
         },
         "kit_1": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1036033,7 +1036033,7 @@
         "ZN_HeatHawk_A": {
           "weapon": {
             "id": "ZN_HeatHawk_A",
-            "name": "热能斧_A",
+            "name": "热能斧 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1048708,7 +1048708,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1050267,7 +1050267,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1050497,7 +1050497,7 @@
         },
         "kit_1": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1051072,7 +1051072,7 @@
         "ZN_HeatHawk_A": {
           "weapon": {
             "id": "ZN_HeatHawk_A",
-            "name": "热能斧_A",
+            "name": "热能斧 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1067629,7 +1067629,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1069172,7 +1069172,7 @@
         },
         {
           "id": "ZN_HeatHawk_AF",
-          "name": "热能斧_AF",
+          "name": "热能斧 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1070373,7 +1070373,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "ZN_HeatHawk_AF",
-          "name": "热能斧_AF",
+          "name": "热能斧 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1070648,7 +1070648,7 @@
         },
         "__preset_player": {
           "id": "ZN_HeatHawk_AF",
-          "name": "热能斧_AF",
+          "name": "热能斧 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1070923,7 +1070923,7 @@
         },
         "__preset_ai_0": {
           "id": "ZN_HeatHawk_AF",
-          "name": "热能斧_AF",
+          "name": "热能斧 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1071198,7 +1071198,7 @@
         },
         "__preset_ai_1": {
           "id": "ZN_HeatHawk_AF",
-          "name": "热能斧_AF",
+          "name": "热能斧 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1071473,7 +1071473,7 @@
         },
         "__preset_ai_2": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1071703,7 +1071703,7 @@
         },
         "kit_1": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1071933,7 +1071933,7 @@
         },
         "kit_2": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1073353,7 +1073353,7 @@
         "ZN_HeatHawk_A": {
           "weapon": {
             "id": "ZN_HeatHawk_A",
-            "name": "热能斧_A",
+            "name": "热能斧 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1074946,7 +1074946,7 @@
         "ZN_HeatHawk_AF": {
           "weapon": {
             "id": "ZN_HeatHawk_AF",
-            "name": "热能斧_AF",
+            "name": "热能斧 · AF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1088809,7 +1088809,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1090985,7 +1090985,7 @@
       "kitMelee": {
         "machine_gun": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1091215,7 +1091215,7 @@
         },
         "__preset_player": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1091445,7 +1091445,7 @@
         },
         "__preset_ai_0": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1091675,7 +1091675,7 @@
         },
         "__preset_ai_1": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1091905,7 +1091905,7 @@
         },
         "__preset_ai_2": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1092135,7 +1092135,7 @@
         },
         "bazooka": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1092365,7 +1092365,7 @@
         },
         "magella_cannon": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1093792,7 +1093792,7 @@
         "ZN_HeatHawk_A": {
           "weapon": {
             "id": "ZN_HeatHawk_A",
-            "name": "热能斧_A",
+            "name": "热能斧 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1108811,7 +1108811,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1110854,7 +1110854,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1111084,7 +1111084,7 @@
         },
         "kit_1": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1111661,7 +1111661,7 @@
         "ZN_HeatHawk_A": {
           "weapon": {
             "id": "ZN_HeatHawk_A",
-            "name": "热能斧_A",
+            "name": "热能斧 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1156684,7 +1156684,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1158024,7 +1158024,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1158254,7 +1158254,7 @@
         },
         "kit_1": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1160033,7 +1160033,7 @@
         "ZN_HeatHawk_A": {
           "weapon": {
             "id": "ZN_HeatHawk_A",
-            "name": "热能斧_A",
+            "name": "热能斧 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1171737,7 +1171737,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1173318,7 +1173318,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1173548,7 +1173548,7 @@
         },
         "kit_1": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1174123,7 +1174123,7 @@
         "ZN_HeatHawk_A": {
           "weapon": {
             "id": "ZN_HeatHawk_A",
-            "name": "热能斧_A",
+            "name": "热能斧 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1187315,7 +1187315,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1188896,7 +1188896,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1189126,7 +1189126,7 @@
         },
         "kit_1": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1189701,7 +1189701,7 @@
         "ZN_HeatHawk_A": {
           "weapon": {
             "id": "ZN_HeatHawk_A",
-            "name": "热能斧_A",
+            "name": "热能斧 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1220256,7 +1220256,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1221724,7 +1221724,7 @@
         },
         {
           "id": "GBO2_Common_Kick_A_L",
-          "name": "飞踢_左脚【通用版】",
+          "name": "飞踢 · 左脚【通用版】",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1222251,7 +1222251,7 @@
       "kitMelee": {
         "kit_1": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1222481,7 +1222481,7 @@
         },
         "kit_2": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1223056,7 +1223056,7 @@
         "ZN_HeatHawk_A": {
           "weapon": {
             "id": "ZN_HeatHawk_A",
-            "name": "热能斧_A",
+            "name": "热能斧 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1224572,7 +1224572,7 @@
         "GBO2_Common_Kick_A_L": {
           "weapon": {
             "id": "GBO2_Common_Kick_A_L",
-            "name": "飞踢_左脚【通用版】",
+            "name": "飞踢 · 左脚【通用版】",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1237493,7 +1237493,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1239090,7 +1239090,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1239320,7 +1239320,7 @@
         },
         "kit_1": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1241099,7 +1241099,7 @@
         "ZN_HeatHawk_A": {
           "weapon": {
             "id": "ZN_HeatHawk_A",
-            "name": "热能斧_A",
+            "name": "热能斧 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1253002,7 +1253002,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1254342,7 +1254342,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1254572,7 +1254572,7 @@
         },
         "kit_1": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1256351,7 +1256351,7 @@
         "ZN_HeatHawk_A": {
           "weapon": {
             "id": "ZN_HeatHawk_A",
-            "name": "热能斧_A",
+            "name": "热能斧 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1285750,7 +1285750,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1287937,7 +1287937,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1288167,7 +1288167,7 @@
         },
         "kit_1": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1288397,7 +1288397,7 @@
         },
         "kit_2": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1289141,7 +1289141,7 @@
         "ZN_HeatHawk_A": {
           "weapon": {
             "id": "ZN_HeatHawk_A",
-            "name": "热能斧_A",
+            "name": "热能斧 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1302994,7 +1302994,7 @@
       "weapons": [
         {
           "id": "ZN_HeatSword_A",
-          "name": "热能剑_A",
+          "name": "热能剑 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1304091,7 +1304091,7 @@
       "kitMelee": {
         "standard": {
           "id": "ZN_HeatSword_A",
-          "name": "热能剑_A",
+          "name": "热能剑 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1304496,7 +1304496,7 @@
         "ZN_HeatSword_A": {
           "weapon": {
             "id": "ZN_HeatSword_A",
-            "name": "热能剑_A",
+            "name": "热能剑 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1317277,7 +1317277,7 @@
       "weapons": [
         {
           "id": "ZN_HeatSword_MS_07B3_BF_B",
-          "name": "热能剑_B3_BF",
+          "name": "热能剑 · B3 · BF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1318806,7 +1318806,7 @@
       "kitMelee": {
         "standard": {
           "id": "ZN_HeatSword_MS_07B3_BF_B",
-          "name": "热能剑_B3_BF",
+          "name": "热能剑 · B3 · BF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1319268,7 +1319268,7 @@
         "ZN_HeatSword_MS_07B3_BF_B": {
           "weapon": {
             "id": "ZN_HeatSword_MS_07B3_BF_B",
-            "name": "热能剑_B3_BF",
+            "name": "热能剑 · B3 · BF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1347885,7 +1347885,7 @@
       "weapons": [
         {
           "id": "ZN_HeatSword_MS_07H8_A",
-          "name": "热能剑_H8_A",
+          "name": "热能剑 · H8 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1349151,7 +1349151,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "ZN_HeatSword_MS_07H8_A",
-          "name": "热能剑_H8_A",
+          "name": "热能剑 · H8 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1349559,7 +1349559,7 @@
         "ZN_HeatSword_MS_07H8_A": {
           "weapon": {
             "id": "ZN_HeatSword_MS_07H8_A",
-            "name": "热能剑_H8_A",
+            "name": "热能剑 · H8 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1368609,7 +1368609,7 @@
       "weapons": [
         {
           "id": "ZN_HeatSword_AF_A",
-          "name": "热能剑_AF",
+          "name": "热能剑 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1370678,7 +1370678,7 @@
         },
         {
           "id": "ZN_MMP80MG_Burst3",
-          "name": "MMP-80机枪前期型 Lv2（三连发）",
+          "name": "MMP-80机枪前期型 2 级（三连发）",
           "sourceName": "Armory_ZN_MMP80MG_Burst3_ZN_MMP80MG",
           "slot": "primary",
           "clip": "Common_Shoot_A__Armory_ZN_MMP80MG_Burst3",
@@ -1371304,7 +1371304,7 @@
         },
         {
           "id": "ZN_HeatSword_BF",
-          "name": "热能剑_BF",
+          "name": "热能剑 · BF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1371935,7 +1371935,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "ZN_HeatSword_AF_A",
-          "name": "热能剑_AF",
+          "name": "热能剑 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1372228,7 +1372228,7 @@
         },
         "kit_1": {
           "id": "ZN_HeatSword_AF_A",
-          "name": "热能剑_AF",
+          "name": "热能剑 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1372521,7 +1372521,7 @@
         },
         "kit_2": {
           "id": "ZN_HeatSword_AF_A",
-          "name": "热能剑_AF",
+          "name": "热能剑 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1373331,7 +1373331,7 @@
         "ZN_HeatSword_AF": {
           "weapon": {
             "id": "ZN_HeatSword_AF_A",
-            "name": "热能剑_AF",
+            "name": "热能剑 · AF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1375457,7 +1375457,7 @@
         "ZN_MMP80MG_Burst3": {
           "weapon": {
             "id": "ZN_MMP80MG_Burst3",
-            "name": "MMP-80机枪前期型 Lv2（三连发）",
+            "name": "MMP-80机枪前期型 2 级（三连发）",
             "sourceName": "Armory_ZN_MMP80MG_Burst3_ZN_MMP80MG",
             "slot": "primary",
             "clip": "Common_Shoot_A__Armory_ZN_MMP80MG_Burst3",
@@ -1376104,7 +1376104,7 @@
         "ZN_HeatSword_BF": {
           "weapon": {
             "id": "ZN_HeatSword_BF",
-            "name": "热能剑_BF",
+            "name": "热能剑 · BF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1391732,7 +1391732,7 @@
       "weapons": [
         {
           "id": "ZN_HeatSword_Double_DBDF",
-          "name": "热能剑_双持_DoubleBDoubleF",
+          "name": "热能剑 · 双持 · DBDF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1393571,7 +1393571,7 @@
       "kitMelee": {
         "standard": {
           "id": "ZN_HeatSword_Double_DBDF",
-          "name": "热能剑_双持_DoubleBDoubleF",
+          "name": "热能剑 · 双持 · DBDF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1394068,7 +1394068,7 @@
         "ZN_HeatSword_Double_DBDF": {
           "weapon": {
             "id": "ZN_HeatSword_Double_DBDF",
-            "name": "热能剑_双持_DoubleBDoubleF",
+            "name": "热能剑 · 双持 · DBDF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1409034,7 +1409034,7 @@
       "weapons": [
         {
           "id": "ZN_HeatSaber_AF_A",
-          "name": "热能军刀_AF",
+          "name": "热能军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1411096,7 +1411096,7 @@
       "kitMelee": {
         "kit_1": {
           "id": "ZN_HeatSaber_AF_A",
-          "name": "热能军刀_AF",
+          "name": "热能军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1411379,7 +1411379,7 @@
         },
         "kit_0": {
           "id": "ZN_HeatSaber_AF_A",
-          "name": "热能军刀_AF",
+          "name": "热能军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1412010,7 +1412010,7 @@
         "ZN_HeatSaber_AF": {
           "weapon": {
             "id": "ZN_HeatSaber_AF_A",
-            "name": "热能军刀_AF",
+            "name": "热能军刀 · AF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1425488,7 +1425488,7 @@
       "weapons": [
         {
           "id": "ZN_HeatSaber_A",
-          "name": "热能军刀_A",
+          "name": "热能军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1427253,7 +1427253,7 @@
       "kitMelee": {
         "bazooka": {
           "id": "ZN_HeatSaber_A",
-          "name": "热能军刀_A",
+          "name": "热能军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1427477,7 +1427477,7 @@
         },
         "machine_gun": {
           "id": "ZN_HeatSaber_A",
-          "name": "热能军刀_A",
+          "name": "热能军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1428048,7 +1428048,7 @@
         "ZN_HeatSaber_A": {
           "weapon": {
             "id": "ZN_HeatSaber_A",
-            "name": "热能军刀_A",
+            "name": "热能军刀 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1441343,7 +1441343,7 @@
       "weapons": [
         {
           "id": "ZN_HeatSaber_A",
-          "name": "热能军刀_A",
+          "name": "热能军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1443116,7 +1443116,7 @@
       "kitMelee": {
         "kit_1": {
           "id": "ZN_HeatSaber_A",
-          "name": "热能军刀_A",
+          "name": "热能军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1443340,7 +1443340,7 @@
         },
         "kit_0": {
           "id": "ZN_HeatSaber_A",
-          "name": "热能军刀_A",
+          "name": "热能军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1443564,7 +1443564,7 @@
         },
         "kit_2": {
           "id": "ZN_HeatSaber_A",
-          "name": "热能军刀_A",
+          "name": "热能军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1445575,7 +1445575,7 @@
         "ZN_HeatSaber_A": {
           "weapon": {
             "id": "ZN_HeatSaber_A",
-            "name": "热能军刀_A",
+            "name": "热能军刀 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1457392,7 +1457392,7 @@
       "weapons": [
         {
           "id": "ZN_HeatSaber_F",
-          "name": "热能军刀_F",
+          "name": "热能军刀 · F",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1459883,7 +1459883,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "ZN_HeatSaber_F",
-          "name": "热能军刀_F",
+          "name": "热能军刀 · F",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1460108,7 +1460108,7 @@
         },
         "kit_1": {
           "id": "ZN_HeatSaber_F",
-          "name": "热能军刀_F",
+          "name": "热能军刀 · F",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1460333,7 +1460333,7 @@
         },
         "kit_2": {
           "id": "ZN_HeatSaber_F",
-          "name": "热能军刀_F",
+          "name": "热能军刀 · F",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1461075,7 +1461075,7 @@
         "ZN_HeatSaber_F": {
           "weapon": {
             "id": "ZN_HeatSaber_F",
-            "name": "热能军刀_F",
+            "name": "热能军刀 · F",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1474840,7 +1474840,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_ACT_A_Fast",
-          "name": "热能斧_ACT_AFast",
+          "name": "热能斧 · ACT · A（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1475950,7 +1475950,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "ZN_HeatHawk_ACT_A_Fast",
-          "name": "热能斧_ACT_AFast",
+          "name": "热能斧 · ACT · A（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1476181,7 +1476181,7 @@
         },
         "kit_1": {
           "id": "ZN_HeatHawk_ACT_A_Fast",
-          "name": "热能斧_ACT_AFast",
+          "name": "热能斧 · ACT · A（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1476757,7 +1476757,7 @@
         "ZN_HeatHawk_ACT_A_Fast": {
           "weapon": {
             "id": "ZN_HeatHawk_ACT_A_Fast",
-            "name": "热能斧_ACT_AFast",
+            "name": "热能斧 · ACT · A（快速）",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1490117,7 +1490117,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_F_Yellow",
-          "name": "光束军刀_F_Yellow",
+          "name": "光束军刀 · F · 黄色",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1491245,7 +1491245,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "EF_BeamSaber_F_Yellow",
-          "name": "光束军刀_F_Yellow",
+          "name": "光束军刀 · F · 黄色",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1491494,7 +1491494,7 @@
         },
         "kit_1": {
           "id": "EF_BeamSaber_F_Yellow",
-          "name": "光束军刀_F_Yellow",
+          "name": "光束军刀 · F · 黄色",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1492088,7 +1492088,7 @@
         "EF_BeamSaber_F_Yellow": {
           "weapon": {
             "id": "EF_BeamSaber_F_Yellow",
-            "name": "光束军刀_F_Yellow",
+            "name": "光束军刀 · F · 黄色",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1532468,7 +1532468,7 @@
         },
         {
           "id": "NazcaClass_Turret_Railgun_1",
-          "name": "NazcaClass Turret Railgun 1",
+          "name": "纳斯卡级电磁炮",
           "sourceName": "NazcaClass_Turret_Railgun_1",
           "slot": "primary",
           "clip": null,
@@ -1537442,7 +1537442,7 @@
         "NazcaClass_Turret_Railgun_1": {
           "weapon": {
             "id": "NazcaClass_Turret_Railgun_1",
-            "name": "NazcaClass Turret Railgun 1",
+            "name": "纳斯卡级电磁炮",
             "sourceName": "NazcaClass_Turret_Railgun_1",
             "slot": "primary",
             "clip": null,
@@ -1666298,7 +1666298,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_AF_A",
-          "name": "光束军刀_AF",
+          "name": "光束军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1667066,7 +1667066,7 @@
         },
         {
           "id": "EF_HypeBazooka_Lv2",
-          "name": "超级火箭筒前期型 Lv2",
+          "name": "超级火箭筒前期型 2 级",
           "sourceName": "EF_HypeBazooka",
           "slot": "primary",
           "clip": "Common_Shoot_A",
@@ -1667284,7 +1667284,7 @@
         },
         {
           "id": "EF_90mmMG_Lv2",
-          "name": "90mm机枪前期型 Lv2",
+          "name": "90mm机枪前期型 2 级",
           "clip": "Common_Shoot_A",
           "slot": "primary",
           "sourceName": "EF_90mmMG",
@@ -1667590,7 +1667590,7 @@
         },
         {
           "id": "EF_90mmMG_Lv2_Burst3",
-          "name": "90mm机枪前期型 Lv2（三连发）",
+          "name": "90mm机枪前期型 2 级（三连发）",
           "clip": "Common_Shoot_A__Armory_EF_90mmMG_Lv2_Burst3",
           "slot": "primary",
           "sourceName": "Armory_EF_90mmMG_Lv2_Burst3_EF_90mmMG",
@@ -1667931,7 +1667931,7 @@
         },
         {
           "id": "Common_ArmBeamSaber_F",
-          "name": "腕部光束军刀_F",
+          "name": "腕部光束军刀 · F",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1668452,7 +1668452,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "EF_BeamSaber_AF_A",
-          "name": "光束军刀_AF",
+          "name": "光束军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1668735,7 +1668735,7 @@
         },
         "kit_2": {
           "id": "EF_BeamSaber_AF_A",
-          "name": "光束军刀_AF",
+          "name": "光束军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1669363,7 +1669363,7 @@
         "EF_BeamSaber_AF": {
           "weapon": {
             "id": "EF_BeamSaber_AF_A",
-            "name": "光束军刀_AF",
+            "name": "光束军刀 · AF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1670161,7 +1670161,7 @@
         "EF_HypeBazooka_Lv2": {
           "weapon": {
             "id": "EF_HypeBazooka_Lv2",
-            "name": "超级火箭筒前期型 Lv2",
+            "name": "超级火箭筒前期型 2 级",
             "sourceName": "EF_HypeBazooka",
             "slot": "primary",
             "clip": "Common_Shoot_A",
@@ -1670388,7 +1670388,7 @@
         "EF_90mmMG_Lv2": {
           "weapon": {
             "id": "EF_90mmMG_Lv2",
-            "name": "90mm机枪前期型 Lv2",
+            "name": "90mm机枪前期型 2 级",
             "clip": "Common_Shoot_A",
             "slot": "primary",
             "sourceName": "EF_90mmMG",
@@ -1670703,7 +1670703,7 @@
         "EF_90mmMG_Lv2_Burst3": {
           "weapon": {
             "id": "EF_90mmMG_Lv2_Burst3",
-            "name": "90mm机枪前期型 Lv2（三连发）",
+            "name": "90mm机枪前期型 2 级（三连发）",
             "clip": "Common_Shoot_A__Armory_EF_90mmMG_Lv2_Burst3",
             "slot": "primary",
             "sourceName": "Armory_EF_90mmMG_Lv2_Burst3_EF_90mmMG",
@@ -1671053,7 +1671053,7 @@
         "Common_ArmBeamSaber_F": {
           "weapon": {
             "id": "Common_ArmBeamSaber_F",
-            "name": "腕部光束军刀_F",
+            "name": "腕部光束军刀 · F",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1682735,7 +1682735,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_F",
-          "name": "光束军刀_F",
+          "name": "光束军刀 · F",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1684428,7 +1684428,7 @@
       "kitMelee": {
         "standard": {
           "id": "EF_BeamSaber_F",
-          "name": "光束军刀_F",
+          "name": "光束军刀 · F",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1685963,7 +1685963,7 @@
         "EF_BeamSaber_F": {
           "weapon": {
             "id": "EF_BeamSaber_F",
-            "name": "光束军刀_F",
+            "name": "光束军刀 · F",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1699137,7 +1699137,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_BF",
-          "name": "光束军刀_BF",
+          "name": "光束军刀 · BF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1701160,7 +1701160,7 @@
       "kitMelee": {
         "beam_gun": {
           "id": "EF_BeamSaber_BF",
-          "name": "光束军刀_BF",
+          "name": "光束军刀 · BF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1701446,7 +1701446,7 @@
         },
         "machine_gun": {
           "id": "EF_BeamSaber_BF",
-          "name": "光束军刀_BF",
+          "name": "光束军刀 · BF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1702079,7 +1702079,7 @@
         "EF_BeamSaber_BF": {
           "weapon": {
             "id": "EF_BeamSaber_BF",
-            "name": "光束军刀_BF",
+            "name": "光束军刀 · BF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1714886,7 +1714886,7 @@
         },
         {
           "id": "EF_HarpoonGun",
-          "name": "EF HarpoonGun",
+          "name": "鱼叉枪",
           "sourceName": "EF_HarpoonGun",
           "slot": "primary",
           "clip": "Common_Shoot_Two_Handed_A",
@@ -1717887,7 +1717887,7 @@
         "EF_HarpoonGun": {
           "weapon": {
             "id": "EF_HarpoonGun",
-            "name": "EF HarpoonGun",
+            "name": "鱼叉枪",
             "sourceName": "EF_HarpoonGun",
             "slot": "primary",
             "clip": "Common_Shoot_Two_Handed_A",
@@ -1731958,7 +1731958,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1734216,7 +1734216,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1734442,7 +1734442,7 @@
         },
         "kit_2": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1734668,7 +1734668,7 @@
         },
         "kit_1": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1735411,7 +1735411,7 @@
         "EF_BeamSaber_A": {
           "weapon": {
             "id": "EF_BeamSaber_A",
-            "name": "光束军刀_A",
+            "name": "光束军刀 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1751530,7 +1751530,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1753227,7 +1753227,7 @@
         },
         {
           "id": "EF_BeamSaber_AF_A",
-          "name": "光束军刀_AF",
+          "name": "光束军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1753856,7 +1753856,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1754082,7 +1754082,7 @@
         },
         "kit_1": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1754655,7 +1754655,7 @@
         "EF_BeamSaber_A": {
           "weapon": {
             "id": "EF_BeamSaber_A",
-            "name": "光束军刀_A",
+            "name": "光束军刀 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1756399,7 +1756399,7 @@
         "EF_BeamSaber_AF": {
           "weapon": {
             "id": "EF_BeamSaber_AF_A",
-            "name": "光束军刀_AF",
+            "name": "光束军刀 · AF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1771650,7 +1771650,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1773136,7 +1773136,7 @@
         },
         {
           "id": "EF_BeamSaber_AF_A",
-          "name": "光束军刀_AF",
+          "name": "光束军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1774059,7 +1774059,7 @@
       "kitMelee": {
         "kit_2": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1774285,7 +1774285,7 @@
         },
         "__preset_player": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1774511,7 +1774511,7 @@
         },
         "__preset_ai_0": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1774737,7 +1774737,7 @@
         },
         "special_EF_LongRangeBeamSniperRifle_Sniper_Aim": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1775646,7 +1775646,7 @@
         "EF_BeamSaber_A": {
           "weapon": {
             "id": "EF_BeamSaber_A",
-            "name": "光束军刀_A",
+            "name": "光束军刀 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1776901,7 +1776901,7 @@
         "EF_BeamSaber_AF": {
           "weapon": {
             "id": "EF_BeamSaber_AF_A",
-            "name": "光束军刀_AF",
+            "name": "光束军刀 · AF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1790013,7 +1790013,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1792389,7 +1792389,7 @@
       "kitMelee": {
         "kit_1": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1792615,7 +1792615,7 @@
         },
         "kit_0": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1792841,7 +1792841,7 @@
         },
         "kit_2": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1793067,7 +1793067,7 @@
         },
         "kit_3": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1793293,7 +1793293,7 @@
         },
         "kit_4": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1794371,7 +1794371,7 @@
         "EF_BeamSaber_A": {
           "weapon": {
             "id": "EF_BeamSaber_A",
-            "name": "光束军刀_A",
+            "name": "光束军刀 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1809103,7 +1809103,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1811530,7 +1811530,7 @@
       "kitMelee": {
         "kit_1": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1811756,7 +1811756,7 @@
         },
         "__preset_player": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1811982,7 +1811982,7 @@
         },
         "__preset_ai_0": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1812208,7 +1812208,7 @@
         },
         "__preset_ai_1": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1812434,7 +1812434,7 @@
         },
         "__preset_ai_2": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1812660,7 +1812660,7 @@
         },
         "kit_0": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1812886,7 +1812886,7 @@
         },
         "kit_2": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1813112,7 +1813112,7 @@
         },
         "kit_3": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1813338,7 +1813338,7 @@
         },
         "kit_4": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1815092,7 +1815092,7 @@
         "EF_BeamSaber_A": {
           "weapon": {
             "id": "EF_BeamSaber_A",
-            "name": "光束军刀_A",
+            "name": "光束军刀 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1853615,7 +1853615,7 @@
         },
         {
           "id": "EF_RTX_440_HandGun",
-          "name": "EF RTX 440 HandGun",
+          "name": "突击钢坦克手部机枪",
           "sourceName": "EF_RTX_440_HandGun",
           "slot": "primary",
           "clip": "Common_StandShoot_A",
@@ -1853929,7 +1853929,7 @@
         },
         {
           "id": "EF_RTX_440_HandGun_L",
-          "name": "EF RTX 440 HandGun L",
+          "name": "突击钢坦克左手机枪",
           "sourceName": "EF_RTX_440_HandGun_L",
           "slot": "primary",
           "clip": "Common_StandShoot_A",
@@ -1856846,7 +1856846,7 @@
         "EF_RTX_440_HandGun": {
           "weapon": {
             "id": "EF_RTX_440_HandGun",
-            "name": "EF RTX 440 HandGun",
+            "name": "突击钢坦克手部机枪",
             "sourceName": "EF_RTX_440_HandGun",
             "slot": "primary",
             "clip": "Common_StandShoot_A",
@@ -1857166,7 +1857166,7 @@
         "EF_RTX_440_HandGun_L": {
           "weapon": {
             "id": "EF_RTX_440_HandGun_L",
-            "name": "EF RTX 440 HandGun L",
+            "name": "突击钢坦克左手机枪",
             "sourceName": "EF_RTX_440_HandGun_L",
             "slot": "primary",
             "clip": "Common_StandShoot_A",
@@ -1926913,7 +1926913,7 @@
         },
         {
           "id": "EF_90mmMG_Lv2",
-          "name": "90mm机枪前期型 Lv2",
+          "name": "90mm机枪前期型 2 级",
           "clip": "Common_Shoot_A",
           "slot": "primary",
           "sourceName": "EF_90mmMG",
@@ -1928281,7 +1928281,7 @@
         },
         {
           "id": "EF_90mmMG_Lv2_Burst3",
-          "name": "90mm机枪前期型 Lv2（三连发）",
+          "name": "90mm机枪前期型 2 级（三连发）",
           "clip": "Common_Shoot_A__Armory_EF_90mmMG_Lv2_Burst3",
           "slot": "primary",
           "sourceName": "Armory_EF_90mmMG_Lv2_Burst3_EF_90mmMG",
@@ -1931200,7 +1931200,7 @@
         "EF_90mmMG_Lv2": {
           "weapon": {
             "id": "EF_90mmMG_Lv2",
-            "name": "90mm机枪前期型 Lv2",
+            "name": "90mm机枪前期型 2 级",
             "clip": "Common_Shoot_A",
             "slot": "primary",
             "sourceName": "EF_90mmMG",
@@ -1932604,7 +1932604,7 @@
         "EF_90mmMG_Lv2_Burst3": {
           "weapon": {
             "id": "EF_90mmMG_Lv2_Burst3",
-            "name": "90mm机枪前期型 Lv2（三连发）",
+            "name": "90mm机枪前期型 2 级（三连发）",
             "clip": "Common_Shoot_A__Armory_EF_90mmMG_Lv2_Burst3",
             "slot": "primary",
             "sourceName": "Armory_EF_90mmMG_Lv2_Burst3_EF_90mmMG",
@@ -1955908,7 +1955908,7 @@
       "weapons": [
         {
           "id": "EF_BeamDagger_Double_AALDF",
-          "name": "光束短剑_双持_AALDoubleF",
+          "name": "光束短剑 · 双持 · AALDF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1956272,7 +1956272,7 @@
         },
         {
           "id": "EF_90mmMG_Lv2",
-          "name": "90mm机枪前期型 Lv2",
+          "name": "90mm机枪前期型 2 级",
           "clip": "Common_Shoot_A",
           "slot": "primary",
           "sourceName": "EF_90mmMG",
@@ -1958035,7 +1958035,7 @@
         },
         {
           "id": "EF_90mmMG_Lv2_Burst3",
-          "name": "90mm机枪前期型 Lv2（三连发）",
+          "name": "90mm机枪前期型 2 级（三连发）",
           "clip": "Common_Shoot_A__Armory_EF_90mmMG_Lv2_Burst3",
           "slot": "primary",
           "sourceName": "Armory_EF_90mmMG_Lv2_Burst3_EF_90mmMG",
@@ -1958850,7 +1958850,7 @@
         },
         {
           "id": "GBO2_Common_Kick_A_Lv2",
-          "name": "飞踢_右脚【通用版】Lv2",
+          "name": "飞踢 · 右脚【通用版】2 级",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1959029,7 +1959029,7 @@
         },
         {
           "id": "GBO2_Common_Kick_A_Lv2_Extended",
-          "name": "椋炶涪_鍙宠剼銆愯吙閮ㄨ创鍥剧増銆慙v2",
+          "name": "椋炶涪 · 鍙宠剼銆愯吙閮ㄨ创鍥剧増銆慙v2",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1959211,7 +1959211,7 @@
         },
         {
           "id": "EF_BeamDagger_Double_DG",
-          "name": "光束匕首_双持_DG",
+          "name": "光束匕首 · 双持 · DG",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1959419,7 +1959419,7 @@
         },
         {
           "id": "EF_BeamDagger_Double_DG_Lv2",
-          "name": "光束匕首_双持_DG Lv2",
+          "name": "光束匕首 · 双持 · DG 2 级",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1959974,7 +1959974,7 @@
       "kitMelee": {
         "kit_3": {
           "id": "EF_BeamDagger_Double_AALDF",
-          "name": "光束短剑_双持_AALDoubleF",
+          "name": "光束短剑 · 双持 · AALDF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1960338,7 +1960338,7 @@
         },
         "kit_1": {
           "id": "EF_BeamDagger_Double_AALDF",
-          "name": "光束短剑_双持_AALDoubleF",
+          "name": "光束短剑 · 双持 · AALDF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1961049,7 +1961049,7 @@
         "EF_BeamDagger_Double_AALDF": {
           "weapon": {
             "id": "EF_BeamDagger_Double_AALDF",
-            "name": "光束短剑_双持_AALDoubleF",
+            "name": "光束短剑 · 双持 · AALDF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1961422,7 +1961422,7 @@
         "EF_90mmMG_Lv2": {
           "weapon": {
             "id": "EF_90mmMG_Lv2",
-            "name": "90mm机枪前期型 Lv2",
+            "name": "90mm机枪前期型 2 级",
             "clip": "Common_Shoot_A",
             "slot": "primary",
             "sourceName": "EF_90mmMG",
@@ -1963234,7 +1963234,7 @@
         "EF_90mmMG_Lv2_Burst3": {
           "weapon": {
             "id": "EF_90mmMG_Lv2_Burst3",
-            "name": "90mm机枪前期型 Lv2（三连发）",
+            "name": "90mm机枪前期型 2 级（三连发）",
             "clip": "Common_Shoot_A__Armory_EF_90mmMG_Lv2_Burst3",
             "slot": "primary",
             "sourceName": "Armory_EF_90mmMG_Lv2_Burst3_EF_90mmMG",
@@ -1964066,7 +1964066,7 @@
         "GBO2_Common_Kick_A_Lv2": {
           "weapon": {
             "id": "GBO2_Common_Kick_A_Lv2",
-            "name": "飞踢_右脚【通用版】Lv2",
+            "name": "飞踢 · 右脚【通用版】2 级",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1964251,7 +1964251,7 @@
         "GBO2_Common_Kick_A_Lv2_Extended": {
           "weapon": {
             "id": "GBO2_Common_Kick_A_Lv2_Extended",
-            "name": "椋炶涪_鍙宠剼銆愯吙閮ㄨ创鍥剧増銆慙v2",
+            "name": "椋炶涪 · 鍙宠剼銆愯吙閮ㄨ创鍥剧増銆慙v2",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1964439,7 +1964439,7 @@
         "EF_BeamDagger_Double_DG": {
           "weapon": {
             "id": "EF_BeamDagger_Double_DG",
-            "name": "光束匕首_双持_DG",
+            "name": "光束匕首 · 双持 · DG",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1964656,7 +1964656,7 @@
         "EF_BeamDagger_Double_DG_Lv2": {
           "weapon": {
             "id": "EF_BeamDagger_Double_DG_Lv2",
-            "name": "光束匕首_双持_DG Lv2",
+            "name": "光束匕首 · 双持 · DG 2 级",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1987328,7 +1987328,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_AF_A",
-          "name": "光束军刀_AF",
+          "name": "光束军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1987611,7 +1987611,7 @@
         },
         {
           "id": "EF_HypeBazooka_Lv2",
-          "name": "超级火箭筒前期型 Lv2",
+          "name": "超级火箭筒前期型 2 级",
           "sourceName": "EF_HypeBazooka",
           "slot": "primary",
           "clip": "Common_Shoot_A",
@@ -1988718,7 +1988718,7 @@
         },
         {
           "id": "EF_BeamSaber_Double_AALDF",
-          "name": "光束军刀_双持_AALDoubleF",
+          "name": "光束军刀 · 双持 · AALDF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1989455,7 +1989455,7 @@
       "kitMelee": {
         "kit_1": {
           "id": "EF_BeamSaber_AF_A",
-          "name": "光束军刀_AF",
+          "name": "光束军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1989738,7 +1989738,7 @@
         },
         "kit_0": {
           "id": "EF_BeamSaber_AF_A",
-          "name": "光束军刀_AF",
+          "name": "光束军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1990021,7 +1990021,7 @@
         },
         "main_2": {
           "id": "EF_BeamSaber_AF_A",
-          "name": "光束军刀_AF",
+          "name": "光束军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -1990821,7 +1990821,7 @@
         "EF_BeamSaber_AF": {
           "weapon": {
             "id": "EF_BeamSaber_AF_A",
-            "name": "光束军刀_AF",
+            "name": "光束军刀 · AF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1991112,7 +1991112,7 @@
         "EF_HypeBazooka_Lv2": {
           "weapon": {
             "id": "EF_HypeBazooka_Lv2",
-            "name": "超级火箭筒前期型 Lv2",
+            "name": "超级火箭筒前期型 2 级",
             "sourceName": "EF_HypeBazooka",
             "slot": "primary",
             "clip": "Common_Shoot_A",
@@ -1992258,7 +1992258,7 @@
         "EF_BeamSaber_Double_AALDF": {
           "weapon": {
             "id": "EF_BeamSaber_Double_AALDF",
-            "name": "光束军刀_双持_AALDoubleF",
+            "name": "光束军刀 · 双持 · AALDF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -1994763,7 +1994763,7 @@
           "movement": "boost",
           "moveSoundKey": "moveSound"
         },
-        "name": "高达[ACE]",
+        "name": "高达[王牌机]",
         "faction": "EFSF",
         "tags": [
           "EFSF",
@@ -2006267,7 +2006267,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_AF_Fast_A",
-          "name": "光束军刀_AFastFFast",
+          "name": "光束军刀 · AF（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2007967,7 +2007967,7 @@
       "kitMelee": {
         "standard": {
           "id": "EF_BeamSaber_AF_Fast_A",
-          "name": "光束军刀_AFastFFast",
+          "name": "光束军刀 · AF（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2009565,7 +2009565,7 @@
         "EF_BeamSaber_AF_Fast_A": {
           "weapon": {
             "id": "EF_BeamSaber_AF_Fast_A",
-            "name": "光束军刀_AFastFFast",
+            "name": "光束军刀 · AF（快速）",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2025760,7 +2025760,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_AF_Fast_A",
-          "name": "光束军刀_AFastFFast",
+          "name": "光束军刀 · AF（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2028003,7 +2028003,7 @@
       "kitMelee": {
         "kit_1": {
           "id": "EF_BeamSaber_AF_Fast_A",
-          "name": "光束军刀_AFastFFast",
+          "name": "光束军刀 · AF（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2028286,7 +2028286,7 @@
         },
         "kit_0": {
           "id": "EF_BeamSaber_AF_Fast_A",
-          "name": "光束军刀_AFastFFast",
+          "name": "光束军刀 · AF（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2030122,7 +2030122,7 @@
         "EF_BeamSaber_AF_Fast_A": {
           "weapon": {
             "id": "EF_BeamSaber_AF_Fast_A",
-            "name": "光束军刀_AFastFFast",
+            "name": "光束军刀 · AF（快速）",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2046889,7 +2046889,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_AF_Fast_A",
-          "name": "光束军刀_AFastFFast",
+          "name": "光束军刀 · AF（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2049132,7 +2049132,7 @@
       "kitMelee": {
         "kit_1": {
           "id": "EF_BeamSaber_AF_Fast_A",
-          "name": "光束军刀_AFastFFast",
+          "name": "光束军刀 · AF（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2049415,7 +2049415,7 @@
         },
         "kit_0": {
           "id": "EF_BeamSaber_AF_Fast_A",
-          "name": "光束军刀_AFastFFast",
+          "name": "光束军刀 · AF（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2051251,7 +2051251,7 @@
         "EF_BeamSaber_AF_Fast_A": {
           "weapon": {
             "id": "EF_BeamSaber_AF_Fast_A",
-            "name": "光束军刀_AFastFFast",
+            "name": "光束军刀 · AF（快速）",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2067796,7 +2067796,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_AF_A",
-          "name": "光束军刀_AF",
+          "name": "光束军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2070796,7 +2070796,7 @@
         },
         {
           "id": "CloseCombat_BL",
-          "name": "近身格斗_BL",
+          "name": "近身格斗 · BL",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2071316,7 +2071316,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "EF_BeamSaber_AF_A",
-          "name": "光束军刀_AF",
+          "name": "光束军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2071599,7 +2071599,7 @@
         },
         "kit_1": {
           "id": "EF_BeamSaber_AF_A",
-          "name": "光束军刀_AF",
+          "name": "光束军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2072231,7 +2072231,7 @@
         "EF_BeamSaber_AF": {
           "weapon": {
             "id": "EF_BeamSaber_AF_A",
-            "name": "光束军刀_AF",
+            "name": "光束军刀 · AF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2075302,7 +2075302,7 @@
         "CloseCombat_BL": {
           "weapon": {
             "id": "CloseCombat_BL",
-            "name": "近身格斗_BL",
+            "name": "近身格斗 · BL",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2092289,7 +2092289,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_AF_A",
-          "name": "光束军刀_AF",
+          "name": "光束军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2094620,7 +2094620,7 @@
         },
         {
           "id": "EF_BeamSaber_F",
-          "name": "光束军刀_F",
+          "name": "光束军刀 · F",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2095511,7 +2095511,7 @@
       "kitMelee": {
         "standard": {
           "id": "EF_BeamSaber_AF_A",
-          "name": "光束军刀_AF",
+          "name": "光束军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2095972,7 +2095972,7 @@
         "EF_BeamSaber_AF": {
           "weapon": {
             "id": "EF_BeamSaber_AF_A",
-            "name": "光束军刀_AF",
+            "name": "光束军刀 · AF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2098356,7 +2098356,7 @@
         "EF_BeamSaber_F": {
           "weapon": {
             "id": "EF_BeamSaber_F",
-            "name": "光束军刀_F",
+            "name": "光束军刀 · F",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2115558,7 +2115558,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_Double_AALDF",
-          "name": "光束军刀_双持_AALDoubleF",
+          "name": "光束军刀 · 双持 · AALDF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2118469,7 +2118469,7 @@
       "kitMelee": {
         "standard": {
           "id": "EF_BeamSaber_Double_AALDF",
-          "name": "光束军刀_双持_AALDoubleF",
+          "name": "光束军刀 · 双持 · AALDF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2120171,7 +2120171,7 @@
         "EF_BeamSaber_Double_AALDF": {
           "weapon": {
             "id": "EF_BeamSaber_Double_AALDF",
-            "name": "光束军刀_双持_AALDoubleF",
+            "name": "光束军刀 · 双持 · AALDF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2157036,7 +2157036,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2157262,7 +2157262,7 @@
         },
         {
           "id": "EF_GroundTypeBazooka_Lv2",
-          "name": "陆战型火箭筒前期型 Lv2",
+          "name": "陆战型火箭筒前期型 2 级",
           "sourceName": "EF_GroundTypeBazooka",
           "slot": "primary",
           "clip": "Common_Shoot_A",
@@ -2157769,7 +2157769,7 @@
         },
         {
           "id": "EF_100mmMG_Lv2",
-          "name": "100mm机枪 Lv2",
+          "name": "100mm机枪 2 级",
           "sourceName": "EF_100mmMG",
           "slot": "primary",
           "clip": "Common_Shoot_A",
@@ -2158266,7 +2158266,7 @@
         },
         {
           "id": "EF_180mmCannon_Lv2",
-          "name": "180mm加农炮 Lv2",
+          "name": "180mm加农炮 2 级",
           "sourceName": "EF_180mmCannon",
           "slot": "primary",
           "clip": "Common_Shoot_Two_Handed_A",
@@ -2158494,7 +2158494,7 @@
         },
         {
           "id": "EF_GroundTypeMissileLauncher_Lv2",
-          "name": "陆战型导弹发射器 Lv2",
+          "name": "陆战型导弹发射器 2 级",
           "sourceName": "EF_GroundTypeMissileLauncher",
           "slot": "primary",
           "clip": "Common_Shoot_A",
@@ -2158748,7 +2158748,7 @@
         },
         {
           "id": "EF_100mmMG_Lv2_Burst3",
-          "name": "100mm机枪 Lv2（三连发）",
+          "name": "100mm机枪 2 级（三连发）",
           "sourceName": "Armory_EF_100mmMG_Lv2_Burst3_EF_100mmMG",
           "slot": "primary",
           "clip": "Common_Shoot_A__Armory_EF_100mmMG_Lv2_Burst3",
@@ -2159435,7 +2159435,7 @@
       "kitMelee": {
         "machine_gun": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2159661,7 +2159661,7 @@
         },
         "bazooka": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2159887,7 +2159887,7 @@
         },
         "beam_rifle": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2160113,7 +2160113,7 @@
         },
         "cannon": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2160339,7 +2160339,7 @@
         },
         "missile_launcher": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2161422,7 +2161422,7 @@
         "EF_BeamSaber_A": {
           "weapon": {
             "id": "EF_BeamSaber_A",
-            "name": "光束军刀_A",
+            "name": "光束军刀 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2161656,7 +2161656,7 @@
         "EF_GroundTypeBazooka_Lv2": {
           "weapon": {
             "id": "EF_GroundTypeBazooka_Lv2",
-            "name": "陆战型火箭筒前期型 Lv2",
+            "name": "陆战型火箭筒前期型 2 级",
             "sourceName": "EF_GroundTypeBazooka",
             "slot": "primary",
             "clip": "Common_Shoot_A",
@@ -2162178,7 +2162178,7 @@
         "EF_100mmMG_Lv2": {
           "weapon": {
             "id": "EF_100mmMG_Lv2",
-            "name": "100mm机枪 Lv2",
+            "name": "100mm机枪 2 级",
             "sourceName": "EF_100mmMG",
             "slot": "primary",
             "clip": "Common_Shoot_A",
@@ -2162693,7 +2162693,7 @@
         "EF_180mmCannon_Lv2": {
           "weapon": {
             "id": "EF_180mmCannon_Lv2",
-            "name": "180mm加农炮 Lv2",
+            "name": "180mm加农炮 2 级",
             "sourceName": "EF_180mmCannon",
             "slot": "primary",
             "clip": "Common_Shoot_Two_Handed_A",
@@ -2162930,7 +2162930,7 @@
         "EF_GroundTypeMissileLauncher_Lv2": {
           "weapon": {
             "id": "EF_GroundTypeMissileLauncher_Lv2",
-            "name": "陆战型导弹发射器 Lv2",
+            "name": "陆战型导弹发射器 2 级",
             "sourceName": "EF_GroundTypeMissileLauncher",
             "slot": "primary",
             "clip": "Common_Shoot_A",
@@ -2163192,7 +2163192,7 @@
         "EF_100mmMG_Lv2_Burst3": {
           "weapon": {
             "id": "EF_100mmMG_Lv2_Burst3",
-            "name": "100mm机枪 Lv2（三连发）",
+            "name": "100mm机枪 2 级（三连发）",
             "sourceName": "Armory_EF_100mmMG_Lv2_Burst3_EF_100mmMG",
             "slot": "primary",
             "clip": "Common_Shoot_A__Armory_EF_100mmMG_Lv2_Burst3",
@@ -2175595,7 +2175595,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2178539,7 +2178539,7 @@
       "kitMelee": {
         "kit_1": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2178765,7 +2178765,7 @@
         },
         "kit_0": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2178991,7 +2178991,7 @@
         },
         "kit_2": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2179217,7 +2179217,7 @@
         },
         "kit_3": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2179443,7 +2179443,7 @@
         },
         "kit_4": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2181933,7 +2181933,7 @@
         "EF_BeamSaber_A": {
           "weapon": {
             "id": "EF_BeamSaber_A",
-            "name": "光束军刀_A",
+            "name": "光束军刀 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2195498,7 +2195498,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2198442,7 +2198442,7 @@
       "kitMelee": {
         "kit_1": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2198668,7 +2198668,7 @@
         },
         "kit_0": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2198894,7 +2198894,7 @@
         },
         "kit_2": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2199120,7 +2199120,7 @@
         },
         "kit_3": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2199346,7 +2199346,7 @@
         },
         "kit_4": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2201836,7 +2201836,7 @@
         "EF_BeamSaber_A": {
           "weapon": {
             "id": "EF_BeamSaber_A",
-            "name": "光束军刀_A",
+            "name": "光束军刀 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2215914,7 +2215914,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2216140,7 +2216140,7 @@
         },
         {
           "id": "EF_GroundTypeBazooka_Lv2",
-          "name": "陆战型火箭筒前期型 Lv2",
+          "name": "陆战型火箭筒前期型 2 级",
           "sourceName": "EF_GroundTypeBazooka",
           "slot": "primary",
           "clip": "Common_Shoot_A",
@@ -2216387,7 +2216387,7 @@
         },
         {
           "id": "EF_100mmMG_Lv2",
-          "name": "100mm机枪 Lv2",
+          "name": "100mm机枪 2 级",
           "sourceName": "EF_100mmMG",
           "slot": "primary",
           "clip": "Common_Shoot_A",
@@ -2216884,7 +2216884,7 @@
         },
         {
           "id": "EF_180mmCannon_Lv2",
-          "name": "180mm加农炮 Lv2",
+          "name": "180mm加农炮 2 级",
           "sourceName": "EF_180mmCannon",
           "slot": "primary",
           "clip": "Common_Shoot_Two_Handed_A",
@@ -2217112,7 +2217112,7 @@
         },
         {
           "id": "EF_GroundTypeMissileLauncher_Lv2",
-          "name": "陆战型导弹发射器 Lv2",
+          "name": "陆战型导弹发射器 2 级",
           "sourceName": "EF_GroundTypeMissileLauncher",
           "slot": "primary",
           "clip": "Common_Shoot_A",
@@ -2217649,7 +2217649,7 @@
         },
         {
           "id": "EF_100mmMG_Lv2_Burst3",
-          "name": "100mm机枪 Lv2（三连发）",
+          "name": "100mm机枪 2 级（三连发）",
           "sourceName": "Armory_EF_100mmMG_Lv2_Burst3_EF_100mmMG",
           "slot": "primary",
           "clip": "Common_Shoot_A__Armory_EF_100mmMG_Lv2_Burst3",
@@ -2218336,7 +2218336,7 @@
       "kitMelee": {
         "kit_1": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2218562,7 +2218562,7 @@
         },
         "kit_0": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2218788,7 +2218788,7 @@
         },
         "kit_2": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2219014,7 +2219014,7 @@
         },
         "kit_3": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2219240,7 +2219240,7 @@
         },
         "kit_4": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2220323,7 +2220323,7 @@
         "EF_BeamSaber_A": {
           "weapon": {
             "id": "EF_BeamSaber_A",
-            "name": "光束军刀_A",
+            "name": "光束军刀 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2220557,7 +2220557,7 @@
         "EF_GroundTypeBazooka_Lv2": {
           "weapon": {
             "id": "EF_GroundTypeBazooka_Lv2",
-            "name": "陆战型火箭筒前期型 Lv2",
+            "name": "陆战型火箭筒前期型 2 级",
             "sourceName": "EF_GroundTypeBazooka",
             "slot": "primary",
             "clip": "Common_Shoot_A",
@@ -2220819,7 +2220819,7 @@
         "EF_100mmMG_Lv2": {
           "weapon": {
             "id": "EF_100mmMG_Lv2",
-            "name": "100mm机枪 Lv2",
+            "name": "100mm机枪 2 级",
             "sourceName": "EF_100mmMG",
             "slot": "primary",
             "clip": "Common_Shoot_A",
@@ -2221334,7 +2221334,7 @@
         "EF_180mmCannon_Lv2": {
           "weapon": {
             "id": "EF_180mmCannon_Lv2",
-            "name": "180mm加农炮 Lv2",
+            "name": "180mm加农炮 2 级",
             "sourceName": "EF_180mmCannon",
             "slot": "primary",
             "clip": "Common_Shoot_Two_Handed_A",
@@ -2221571,7 +2221571,7 @@
         "EF_GroundTypeMissileLauncher_Lv2": {
           "weapon": {
             "id": "EF_GroundTypeMissileLauncher_Lv2",
-            "name": "陆战型导弹发射器 Lv2",
+            "name": "陆战型导弹发射器 2 级",
             "sourceName": "EF_GroundTypeMissileLauncher",
             "slot": "primary",
             "clip": "Common_Shoot_A",
@@ -2222122,7 +2222122,7 @@
         "EF_100mmMG_Lv2_Burst3": {
           "weapon": {
             "id": "EF_100mmMG_Lv2_Burst3",
-            "name": "100mm机枪 Lv2（三连发）",
+            "name": "100mm机枪 2 级（三连发）",
             "sourceName": "Armory_EF_100mmMG_Lv2_Burst3_EF_100mmMG",
             "slot": "primary",
             "clip": "Common_Shoot_A__Armory_EF_100mmMG_Lv2_Burst3",
@@ -2244603,7 +2244603,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_AF_Fast_A",
-          "name": "光束军刀_AFastFFast",
+          "name": "光束军刀 · AF（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2244886,7 +2244886,7 @@
         },
         {
           "id": "EF_90mmMG_Lv2",
-          "name": "90mm机枪前期型 Lv2",
+          "name": "90mm机枪前期型 2 级",
           "clip": "Common_Shoot_A",
           "slot": "primary",
           "sourceName": "EF_90mmMG",
@@ -2245423,7 +2245423,7 @@
         },
         {
           "id": "EF_GroundTypeBazooka_Lv2",
-          "name": "陆战型火箭筒前期型 Lv2",
+          "name": "陆战型火箭筒前期型 2 级",
           "sourceName": "EF_GroundTypeBazooka",
           "slot": "primary",
           "clip": "Common_Shoot_A",
@@ -2247279,7 +2247279,7 @@
         },
         {
           "id": "EF_90mmMG_Lv2_Burst3",
-          "name": "90mm机枪前期型 Lv2（三连发）",
+          "name": "90mm机枪前期型 2 级（三连发）",
           "clip": "Common_Shoot_A__Armory_EF_90mmMG_Lv2_Burst3",
           "slot": "primary",
           "sourceName": "Armory_EF_90mmMG_Lv2_Burst3_EF_90mmMG",
@@ -2247620,7 +2247620,7 @@
         },
         {
           "id": "EF_BeamSaber_Double_AALDF",
-          "name": "光束军刀_双持_AALDoubleF",
+          "name": "光束军刀 · 双持 · AALDF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2248006,7 +2248006,7 @@
         },
         {
           "id": "CloseCombat_BL",
-          "name": "近身格斗_BL",
+          "name": "近身格斗 · BL",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2248861,7 +2248861,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "EF_BeamSaber_AF_Fast_A",
-          "name": "光束军刀_AFastFFast",
+          "name": "光束军刀 · AF（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2249144,7 +2249144,7 @@
         },
         "kit_2": {
           "id": "EF_BeamSaber_AF_Fast_A",
-          "name": "光束军刀_AFastFFast",
+          "name": "光束军刀 · AF（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2249427,7 +2249427,7 @@
         },
         "kit_1": {
           "id": "EF_BeamSaber_AF_Fast_A",
-          "name": "光束军刀_AFastFFast",
+          "name": "光束军刀 · AF（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2250230,7 +2250230,7 @@
         "EF_BeamSaber_AF_Fast_A": {
           "weapon": {
             "id": "EF_BeamSaber_AF_Fast_A",
-            "name": "光束军刀_AFastFFast",
+            "name": "光束军刀 · AF（快速）",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2250521,7 +2250521,7 @@
         "EF_90mmMG_Lv2": {
           "weapon": {
             "id": "EF_90mmMG_Lv2",
-            "name": "90mm机枪前期型 Lv2",
+            "name": "90mm机枪前期型 2 级",
             "clip": "Common_Shoot_A",
             "slot": "primary",
             "sourceName": "EF_90mmMG",
@@ -2251082,7 +2251082,7 @@
         "EF_GroundTypeBazooka_Lv2": {
           "weapon": {
             "id": "EF_GroundTypeBazooka_Lv2",
-            "name": "陆战型火箭筒前期型 Lv2",
+            "name": "陆战型火箭筒前期型 2 级",
             "sourceName": "EF_GroundTypeBazooka",
             "slot": "primary",
             "clip": "Common_Shoot_A",
@@ -2252977,7 +2252977,7 @@
         "EF_90mmMG_Lv2_Burst3": {
           "weapon": {
             "id": "EF_90mmMG_Lv2_Burst3",
-            "name": "90mm机枪前期型 Lv2（三连发）",
+            "name": "90mm机枪前期型 2 级（三连发）",
             "clip": "Common_Shoot_A__Armory_EF_90mmMG_Lv2_Burst3",
             "slot": "primary",
             "sourceName": "Armory_EF_90mmMG_Lv2_Burst3_EF_90mmMG",
@@ -2253327,7 +2253327,7 @@
         "EF_BeamSaber_Double_AALDF": {
           "weapon": {
             "id": "EF_BeamSaber_Double_AALDF",
-            "name": "光束军刀_双持_AALDoubleF",
+            "name": "光束军刀 · 双持 · AALDF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2253722,7 +2253722,7 @@
         "CloseCombat_BL": {
           "weapon": {
             "id": "CloseCombat_BL",
-            "name": "近身格斗_BL",
+            "name": "近身格斗 · BL",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2270304,7 +2270304,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_AF_Fast_A",
-          "name": "光束军刀_AFastFFast",
+          "name": "光束军刀 · AF（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2270587,7 +2270587,7 @@
         },
         {
           "id": "EF_90mmMG_Lv2",
-          "name": "90mm机枪前期型 Lv2",
+          "name": "90mm机枪前期型 2 级",
           "clip": "Common_Shoot_A",
           "slot": "primary",
           "sourceName": "EF_90mmMG",
@@ -2271124,7 +2271124,7 @@
         },
         {
           "id": "EF_GroundTypeBazooka_Lv2",
-          "name": "陆战型火箭筒前期型 Lv2",
+          "name": "陆战型火箭筒前期型 2 级",
           "sourceName": "EF_GroundTypeBazooka",
           "slot": "primary",
           "clip": "Common_Shoot_A",
@@ -2273212,7 +2273212,7 @@
         },
         {
           "id": "EF_90mmMG_Lv2_Burst3",
-          "name": "90mm机枪前期型 Lv2（三连发）",
+          "name": "90mm机枪前期型 2 级（三连发）",
           "clip": "Common_Shoot_A__Armory_EF_90mmMG_Lv2_Burst3",
           "slot": "primary",
           "sourceName": "Armory_EF_90mmMG_Lv2_Burst3_EF_90mmMG",
@@ -2273910,7 +2273910,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "EF_BeamSaber_AF_Fast_A",
-          "name": "光束军刀_AFastFFast",
+          "name": "光束军刀 · AF（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2274193,7 +2274193,7 @@
         },
         "kit_2": {
           "id": "EF_BeamSaber_AF_Fast_A",
-          "name": "光束军刀_AFastFFast",
+          "name": "光束军刀 · AF（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2274476,7 +2274476,7 @@
         },
         "kit_1": {
           "id": "EF_BeamSaber_AF_Fast_A",
-          "name": "光束军刀_AFastFFast",
+          "name": "光束军刀 · AF（快速）",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2275279,7 +2275279,7 @@
         "EF_BeamSaber_AF_Fast_A": {
           "weapon": {
             "id": "EF_BeamSaber_AF_Fast_A",
-            "name": "光束军刀_AFastFFast",
+            "name": "光束军刀 · AF（快速）",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2275570,7 +2275570,7 @@
         "EF_90mmMG_Lv2": {
           "weapon": {
             "id": "EF_90mmMG_Lv2",
-            "name": "90mm机枪前期型 Lv2",
+            "name": "90mm机枪前期型 2 级",
             "clip": "Common_Shoot_A",
             "slot": "primary",
             "sourceName": "EF_90mmMG",
@@ -2276131,7 +2276131,7 @@
         "EF_GroundTypeBazooka_Lv2": {
           "weapon": {
             "id": "EF_GroundTypeBazooka_Lv2",
-            "name": "陆战型火箭筒前期型 Lv2",
+            "name": "陆战型火箭筒前期型 2 级",
             "sourceName": "EF_GroundTypeBazooka",
             "slot": "primary",
             "clip": "Common_Shoot_A",
@@ -2278266,7 +2278266,7 @@
         "EF_90mmMG_Lv2_Burst3": {
           "weapon": {
             "id": "EF_90mmMG_Lv2_Burst3",
-            "name": "90mm机枪前期型 Lv2（三连发）",
+            "name": "90mm机枪前期型 2 级（三连发）",
             "clip": "Common_Shoot_A__Armory_EF_90mmMG_Lv2_Burst3",
             "slot": "primary",
             "sourceName": "Armory_EF_90mmMG_Lv2_Burst3_EF_90mmMG",
@@ -2348173,7 +2348173,7 @@
         },
         {
           "id": "OMNI_TS_MA2_LinearGun",
-          "name": "OMNI TS MA2 LinearGun",
+          "name": "梅比乌斯线性炮",
           "sourceName": "OMNI_TS_MA2_LinearGun",
           "slot": "primary",
           "clip": null,
@@ -2351938,7 +2351938,7 @@
         "OMNI_TS_MA2_LinearGun": {
           "weapon": {
             "id": "OMNI_TS_MA2_LinearGun",
-            "name": "OMNI TS MA2 LinearGun",
+            "name": "梅比乌斯线性炮",
             "sourceName": "OMNI_TS_MA2_LinearGun",
             "slot": "primary",
             "clip": null,
@@ -2359062,7 +2359062,7 @@
         },
         {
           "id": "OMNI_TS_MA2_H_AntiShipMS",
-          "name": "OMNI TS MA2 H AntiShipMS",
+          "name": "梅比乌斯对舰导弹",
           "sourceName": "OMNI_TS_MA2_H_AntiShipMS",
           "slot": "primary",
           "clip": null,
@@ -2359308,7 +2359308,7 @@
         },
         {
           "id": "OMNI_TS_MA2_H_NukeMS",
-          "name": "OMNI TS MA2 H NukeMS",
+          "name": "梅比乌斯核导弹",
           "sourceName": "OMNI_TS_MA2_H_NukeMS",
           "slot": "primary",
           "clip": null,
@@ -2363447,7 +2363447,7 @@
         "OMNI_TS_MA2_H_AntiShipMS": {
           "weapon": {
             "id": "OMNI_TS_MA2_H_AntiShipMS",
-            "name": "OMNI TS MA2 H AntiShipMS",
+            "name": "梅比乌斯对舰导弹",
             "sourceName": "OMNI_TS_MA2_H_AntiShipMS",
             "slot": "primary",
             "clip": null,
@@ -2363705,7 +2363705,7 @@
         "OMNI_TS_MA2_H_NukeMS": {
           "weapon": {
             "id": "OMNI_TS_MA2_H_NukeMS",
-            "name": "OMNI TS MA2 H NukeMS",
+            "name": "梅比乌斯核导弹",
             "sourceName": "OMNI_TS_MA2_H_NukeMS",
             "slot": "primary",
             "clip": null,
@@ -2397201,7 +2397201,7 @@
         },
         {
           "id": "ZAFT_UMF_4A_CMS",
-          "name": "ZAFT UMF 4A CMS",
+          "name": "古恩导弹",
           "sourceName": "ZAFT_UMF_4A_CMS",
           "slot": "primary",
           "clip": null,
@@ -2401071,7 +2401071,7 @@
         "ZAFT_UMF_4A_CMS": {
           "weapon": {
             "id": "ZAFT_UMF_4A_CMS",
-            "name": "ZAFT UMF 4A CMS",
+            "name": "古恩导弹",
             "sourceName": "ZAFT_UMF_4A_CMS",
             "slot": "primary",
             "clip": null,
@@ -2412372,7 +2412372,7 @@
       "weapons": [
         {
           "id": "CloseCombat_Double_A",
-          "name": "近身格斗_Double_A",
+          "name": "近身格斗 · 双持 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2413466,7 +2413466,7 @@
       "kitMelee": {
         "standard": {
           "id": "CloseCombat_Double_A",
-          "name": "近身格斗_Double_A",
+          "name": "近身格斗 · 双持 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2414957,7 +2414957,7 @@
         "CloseCombat_Double_A": {
           "weapon": {
             "id": "CloseCombat_Double_A",
-            "name": "近身格斗_Double_A",
+            "name": "近身格斗 · 双持 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2426475,7 +2426475,7 @@
       "weapons": [
         {
           "id": "CloseCombat_B",
-          "name": "近身格斗_B",
+          "name": "近身格斗 · B",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2427341,7 +2427341,7 @@
       "kitMelee": {
         "standard": {
           "id": "CloseCombat_B",
-          "name": "近身格斗_B",
+          "name": "近身格斗 · B",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2428813,7 +2428813,7 @@
         "CloseCombat_B": {
           "weapon": {
             "id": "CloseCombat_B",
-            "name": "近身格斗_B",
+            "name": "近身格斗 · B",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2486773,7 +2486773,7 @@
       "weapons": [
         {
           "id": "ZN_HeatSaber_A",
-          "name": "热能军刀_A",
+          "name": "热能军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2488326,7 +2488326,7 @@
       "kitMelee": {
         "kit_1": {
           "id": "ZN_HeatSaber_A",
-          "name": "热能军刀_A",
+          "name": "热能军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2488550,7 +2488550,7 @@
         },
         "kit_0": {
           "id": "ZN_HeatSaber_A",
-          "name": "热能军刀_A",
+          "name": "热能军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2490325,7 +2490325,7 @@
         "ZN_HeatSaber_A": {
           "weapon": {
             "id": "ZN_HeatSaber_A",
-            "name": "热能军刀_A",
+            "name": "热能军刀 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2513826,7 +2513826,7 @@
         },
         {
           "id": "CloseCombat_A",
-          "name": "近身格斗_A",
+          "name": "近身格斗 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2516169,7 +2516169,7 @@
         "CloseCombat_A": {
           "weapon": {
             "id": "CloseCombat_A",
-            "name": "近身格斗_A",
+            "name": "近身格斗 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2537943,7 +2537943,7 @@
       "weapons": [
         {
           "id": "ZAFT_ZGMF_1017_SB_A",
-          "name": "吉恩重斩刀_A",
+          "name": "吉恩重斩刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2539278,7 +2539278,7 @@
         },
         {
           "id": "ZAFT_ZGMF_1017_BZ",
-          "name": "ZAFT ZGMF 1017 BZ",
+          "name": "金恩火箭筒",
           "sourceName": "ZAFT_ZGMF_1017_BZ",
           "slot": "primary",
           "clip": "Common_Shoot_A",
@@ -2539894,7 +2539894,7 @@
       "kitMelee": {
         "kit_2": {
           "id": "ZAFT_ZGMF_1017_SB_A",
-          "name": "吉恩重斩刀_A",
+          "name": "吉恩重斩刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2540112,7 +2540112,7 @@
         },
         "kit_3": {
           "id": "ZAFT_ZGMF_1017_SB_A",
-          "name": "吉恩重斩刀_A",
+          "name": "吉恩重斩刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2540330,7 +2540330,7 @@
         },
         "kit_0": {
           "id": "ZAFT_ZGMF_1017_SB_A",
-          "name": "吉恩重斩刀_A",
+          "name": "吉恩重斩刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2542132,7 +2542132,7 @@
         "ZAFT_ZGMF_1017_SB_A": {
           "weapon": {
             "id": "ZAFT_ZGMF_1017_SB_A",
-            "name": "吉恩重斩刀_A",
+            "name": "吉恩重斩刀 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2543502,7 +2543502,7 @@
         "ZAFT_ZGMF_1017_BZ": {
           "weapon": {
             "id": "ZAFT_ZGMF_1017_BZ",
-            "name": "ZAFT ZGMF 1017 BZ",
+            "name": "金恩火箭筒",
             "sourceName": "ZAFT_ZGMF_1017_BZ",
             "slot": "primary",
             "clip": "Common_Shoot_A",
@@ -2554652,7 +2554652,7 @@
       "weapons": [
         {
           "id": "ZAFT_ZGMF_1017_SB_BF_B",
-          "name": "吉恩重斩刀_BF",
+          "name": "吉恩重斩刀 · BF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2555472,7 +2555472,7 @@
         },
         {
           "id": "ZAFT_ZGMF_1017_BZ",
-          "name": "ZAFT ZGMF 1017 BZ",
+          "name": "金恩火箭筒",
           "sourceName": "ZAFT_ZGMF_1017_BZ",
           "slot": "primary",
           "clip": "Common_Shoot_A",
@@ -2556084,7 +2556084,7 @@
       "kitMelee": {
         "kit_0": {
           "id": "ZAFT_ZGMF_1017_SB_BF_B",
-          "name": "吉恩重斩刀_BF",
+          "name": "吉恩重斩刀 · BF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2556359,7 +2556359,7 @@
         },
         "kit_1": {
           "id": "ZAFT_ZGMF_1017_SB_BF_B",
-          "name": "吉恩重斩刀_BF",
+          "name": "吉恩重斩刀 · BF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2558049,7 +2558049,7 @@
         "ZAFT_ZGMF_1017_SB_BF_B": {
           "weapon": {
             "id": "ZAFT_ZGMF_1017_SB_BF_B",
-            "name": "吉恩重斩刀_BF",
+            "name": "吉恩重斩刀 · BF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2558892,7 +2558892,7 @@
         "ZAFT_ZGMF_1017_BZ@ZGMF_1017M": {
           "weapon": {
             "id": "ZAFT_ZGMF_1017_BZ",
-            "name": "ZAFT ZGMF 1017 BZ",
+            "name": "金恩火箭筒",
             "sourceName": "ZAFT_ZGMF_1017_BZ",
             "slot": "primary",
             "clip": "Common_Shoot_A",
@@ -2569575,7 +2569575,7 @@
       "weapons": [
         {
           "id": "CloseCombat_A",
-          "name": "近身格斗_A",
+          "name": "近身格斗 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2570398,7 +2570398,7 @@
         },
         {
           "id": "ZAFT_ZGMF_1017_D_LMS",
-          "name": "ZAFT ZGMF 1017 D LMS",
+          "name": "金恩导弹发射器",
           "sourceName": "ZAFT_ZGMF_1017_D_LMS",
           "slot": "primary",
           "clip": "Common_StandShoot_A",
@@ -2570680,7 +2570680,7 @@
         },
         {
           "id": "ZAFT_ZGMF_1017_D_LMS_L",
-          "name": "ZAFT ZGMF 1017 D LMS L",
+          "name": "金恩左侧导弹发射器",
           "sourceName": "ZAFT_ZGMF_1017_D_LMS_L",
           "slot": "primary",
           "clip": "Common_StandShoot_A",
@@ -2571306,7 +2571306,7 @@
       "kitMelee": {
         "standard": {
           "id": "CloseCombat_A",
-          "name": "近身格斗_A",
+          "name": "近身格斗 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2572767,7 +2572767,7 @@
         "CloseCombat_A": {
           "weapon": {
             "id": "CloseCombat_A",
-            "name": "近身格斗_A",
+            "name": "近身格斗 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2573614,7 +2573614,7 @@
         "ZAFT_ZGMF_1017_D_LMS": {
           "weapon": {
             "id": "ZAFT_ZGMF_1017_D_LMS",
-            "name": "ZAFT ZGMF 1017 D LMS",
+            "name": "金恩导弹发射器",
             "sourceName": "ZAFT_ZGMF_1017_D_LMS",
             "slot": "primary",
             "clip": "Common_StandShoot_A",
@@ -2573902,7 +2573902,7 @@
         "ZAFT_ZGMF_1017_D_LMS_L": {
           "weapon": {
             "id": "ZAFT_ZGMF_1017_D_LMS_L",
-            "name": "ZAFT ZGMF 1017 D LMS L",
+            "name": "金恩左侧导弹发射器",
             "sourceName": "ZAFT_ZGMF_1017_D_LMS_L",
             "slot": "primary",
             "clip": "Common_StandShoot_A",
@@ -2583477,7 +2583477,7 @@
       "weapons": [
         {
           "id": "ZAFT_ZGMF_1017_SB_A",
-          "name": "吉恩重斩刀_A",
+          "name": "吉恩重斩刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2584270,7 +2584270,7 @@
       "kitMelee": {
         "standard": {
           "id": "ZAFT_ZGMF_1017_SB_A",
-          "name": "吉恩重斩刀_A",
+          "name": "吉恩重斩刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2585735,7 +2585735,7 @@
         "ZAFT_ZGMF_1017_SB_A": {
           "weapon": {
             "id": "ZAFT_ZGMF_1017_SB_A",
-            "name": "吉恩重斩刀_A",
+            "name": "吉恩重斩刀 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2597488,7 +2597488,7 @@
       "weapons": [
         {
           "id": "ZAFT_ZGMF_1017_SB_BF_B",
-          "name": "吉恩重斩刀_BF",
+          "name": "吉恩重斩刀 · BF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2599170,7 +2599170,7 @@
       "kitMelee": {
         "standard": {
           "id": "ZAFT_ZGMF_1017_SB_BF_B",
-          "name": "吉恩重斩刀_BF",
+          "name": "吉恩重斩刀 · BF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2600692,7 +2600692,7 @@
         "ZAFT_ZGMF_1017_SB_BF_B": {
           "weapon": {
             "id": "ZAFT_ZGMF_1017_SB_BF_B",
-            "name": "吉恩重斩刀_BF",
+            "name": "吉恩重斩刀 · BF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2613161,7 +2613161,7 @@
         },
         {
           "id": "EF_BeamSaber_AL_Lv2",
-          "name": "光束军刀 Lv2",
+          "name": "光束军刀 2 级",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2615684,7 +2615684,7 @@
         "EF_BeamSaber_AL_Lv2": {
           "weapon": {
             "id": "EF_BeamSaber_AL_Lv2",
-            "name": "光束军刀 Lv2",
+            "name": "光束军刀 2 级",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2626513,7 +2626513,7 @@
       "weapons": [
         {
           "id": "CloseCombat_A",
-          "name": "近身格斗_A",
+          "name": "近身格斗 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2627300,7 +2627300,7 @@
       "kitMelee": {
         "standard": {
           "id": "CloseCombat_A",
-          "name": "近身格斗_A",
+          "name": "近身格斗 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2628761,7 +2628761,7 @@
         "CloseCombat_A": {
           "weapon": {
             "id": "CloseCombat_A",
-            "name": "近身格斗_A",
+            "name": "近身格斗 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2638975,7 +2638975,7 @@
       "weapons": [
         {
           "id": "ZAFT_ZGMF_1017_SB_A",
-          "name": "吉恩重斩刀_A",
+          "name": "吉恩重斩刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2640043,7 +2640043,7 @@
       "kitMelee": {
         "standard": {
           "id": "ZAFT_ZGMF_1017_SB_A",
-          "name": "吉恩重斩刀_A",
+          "name": "吉恩重斩刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2641508,7 +2641508,7 @@
         "ZAFT_ZGMF_1017_SB_A": {
           "weapon": {
             "id": "ZAFT_ZGMF_1017_SB_A",
-            "name": "吉恩重斩刀_A",
+            "name": "吉恩重斩刀 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2651078,7 +2651078,7 @@
           "thrusters": false,
           "moveSoundKey": null
         },
-        "name": "战斗直升机[ZEON][0079]",
+        "name": "战斗直升机[吉翁][0079]",
         "faction": "ZEON",
         "tags": [
           "ZEON",
@@ -2656600,7 +2656600,7 @@
       "kitMelee": {
         "machine_gun": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2656830,7 +2656830,7 @@
         },
         "__preset_player": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2657060,7 +2657060,7 @@
         },
         "__preset_ai_0": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2657290,7 +2657290,7 @@
         },
         "__preset_ai_1": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2657520,7 +2657520,7 @@
         },
         "bazooka": {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2669391,7 +2669391,7 @@
       "weapons": [
         {
           "id": "ZN_HeatHawk_A",
-          "name": "热能斧_A",
+          "name": "热能斧 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2670985,7 +2670985,7 @@
         },
         {
           "id": "ZN_HeatHawk_AF",
-          "name": "热能斧_AF",
+          "name": "热能斧 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2672442,7 +2672442,7 @@
         "ZN_HeatHawk_A": {
           "weapon": {
             "id": "ZN_HeatHawk_A",
-            "name": "热能斧_A",
+            "name": "热能斧 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2674087,7 +2674087,7 @@
         "ZN_HeatHawk_AF": {
           "weapon": {
             "id": "ZN_HeatHawk_AF",
-            "name": "热能斧_AF",
+            "name": "热能斧 · AF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2677219,7 +2677219,7 @@
       "kitMelee": {
         "machine_gun": {
           "id": "EF_BeamSaber_AF_A",
-          "name": "光束军刀_AF",
+          "name": "光束军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2677502,7 +2677502,7 @@
         },
         "__preset_player": {
           "id": "EF_BeamSaber_AF_A",
-          "name": "光束军刀_AF",
+          "name": "光束军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2677785,7 +2677785,7 @@
         },
         "__preset_ai_0": {
           "id": "EF_BeamSaber_AF_A",
-          "name": "光束军刀_AF",
+          "name": "光束军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2678068,7 +2678068,7 @@
         },
         "__preset_ai_1": {
           "id": "EF_BeamSaber_AF_A",
-          "name": "光束军刀_AF",
+          "name": "光束军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2678351,7 +2678351,7 @@
         },
         "__preset_ai_2": {
           "id": "EF_BeamSaber_AF_A",
-          "name": "光束军刀_AF",
+          "name": "光束军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2678634,7 +2678634,7 @@
         },
         "bazooka": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2678860,7 +2678860,7 @@
         },
         "beam_rifle": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2679086,7 +2679086,7 @@
         },
         "cannon": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2679312,7 +2679312,7 @@
         },
         "missile_launcher": {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2692510,7 +2692510,7 @@
       "weapons": [
         {
           "id": "EF_BeamSaber_A",
-          "name": "光束军刀_A",
+          "name": "光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2694525,7 +2694525,7 @@
         },
         {
           "id": "EF_BeamSaber_AF_A",
-          "name": "光束军刀_AF",
+          "name": "光束军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2696947,7 +2696947,7 @@
         "EF_BeamSaber_A": {
           "weapon": {
             "id": "EF_BeamSaber_A",
-            "name": "光束军刀_A",
+            "name": "光束军刀 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2699029,7 +2699029,7 @@
         "EF_BeamSaber_AF": {
           "weapon": {
             "id": "EF_BeamSaber_AF_A",
-            "name": "光束军刀_AF",
+            "name": "光束军刀 · AF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2702192,7 +2702192,7 @@
       "kitMelee": {
         "bazooka": {
           "id": "ZN_HeatSaber_A",
-          "name": "热能军刀_A",
+          "name": "热能军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2702416,7 +2702416,7 @@
         },
         "machine_gun": {
           "id": "ZN_HeatSaber_A",
-          "name": "热能军刀_A",
+          "name": "热能军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2713615,7 +2713615,7 @@
       "weapons": [
         {
           "id": "ZN_HeatSaber_A",
-          "name": "热能军刀_A",
+          "name": "热能军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2715034,7 +2715034,7 @@
         },
         {
           "id": "ZN_HeatSaber_AF_A",
-          "name": "热能军刀_AF",
+          "name": "热能军刀 · AF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2715994,7 +2715994,7 @@
         "ZN_HeatSaber_A": {
           "weapon": {
             "id": "ZN_HeatSaber_A",
-            "name": "热能军刀_A",
+            "name": "热能军刀 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2717453,7 +2717453,7 @@
         "ZN_HeatSaber_AF": {
           "weapon": {
             "id": "ZN_HeatSaber_AF_A",
-            "name": "热能军刀_AF",
+            "name": "热能军刀 · AF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2721034,7 +2721034,7 @@
       "kitMelee": {
         "machine_gun": {
           "id": "EF_BeamJavelin_BF_B",
-          "name": "光束标枪_BF",
+          "name": "光束标枪 · BF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2721316,7 +2721316,7 @@
         },
         "bazooka": {
           "id": "EF_BeamJavelin_BF_B",
-          "name": "光束标枪_BF",
+          "name": "光束标枪 · BF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2721598,7 +2721598,7 @@
         },
         "beam_rifle": {
           "id": "EF_BeamSaber_Double_AALDF",
-          "name": "光束军刀_双持_AALDoubleF",
+          "name": "光束军刀 · 双持 · AALDF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2738195,7 +2738195,7 @@
       "weapons": [
         {
           "id": "EF_BeamJavelin_BF_B",
-          "name": "光束标枪_BF",
+          "name": "光束标枪 · BF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2738477,7 +2738477,7 @@
         },
         {
           "id": "EF_100mmMG_Lv2",
-          "name": "100mm机枪 Lv2",
+          "name": "100mm机枪 2 级",
           "sourceName": "EF_100mmMG",
           "slot": "primary",
           "clip": "Common_Shoot_A",
@@ -2739261,7 +2739261,7 @@
         },
         {
           "id": "EF_HypeBazooka_Lv2",
-          "name": "超级火箭筒前期型 Lv2",
+          "name": "超级火箭筒前期型 2 级",
           "sourceName": "EF_HypeBazooka",
           "slot": "primary",
           "clip": "Common_Shoot_A",
@@ -2739684,7 +2739684,7 @@
         },
         {
           "id": "EF_100mmMG_Lv2_Burst3",
-          "name": "100mm机枪 Lv2（三连发）",
+          "name": "100mm机枪 2 级（三连发）",
           "sourceName": "Armory_EF_100mmMG_Lv2_Burst3_EF_100mmMG",
           "slot": "primary",
           "clip": "Common_Shoot_A__Armory_EF_100mmMG_Lv2_Burst3",
@@ -2740010,7 +2740010,7 @@
         },
         {
           "id": "EF_BeamSaber_Dash_A",
-          "name": "光束军刀_Dash_A",
+          "name": "光束军刀 · 突进 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2740236,7 +2740236,7 @@
         },
         {
           "id": "EF_BeamSaber_Thrust_A",
-          "name": "光束军刀_Thrust_A",
+          "name": "光束军刀 · 突刺 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2740759,7 +2740759,7 @@
         },
         {
           "id": "EF_BeamSaber_Double_AALDF",
-          "name": "光束军刀_双持_AALDoubleF",
+          "name": "光束军刀 · 双持 · AALDF",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2741992,7 +2741992,7 @@
         "EF_BeamJavelin_BF": {
           "weapon": {
             "id": "EF_BeamJavelin_BF_B",
-            "name": "光束标枪_BF",
+            "name": "光束标枪 · BF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2742282,7 +2742282,7 @@
         "EF_100mmMG_Lv2": {
           "weapon": {
             "id": "EF_100mmMG_Lv2",
-            "name": "100mm机枪 Lv2",
+            "name": "100mm机枪 2 级",
             "sourceName": "EF_100mmMG",
             "slot": "primary",
             "clip": "Common_Shoot_A",
@@ -2743081,7 +2743081,7 @@
         "EF_HypeBazooka_Lv2": {
           "weapon": {
             "id": "EF_HypeBazooka_Lv2",
-            "name": "超级火箭筒前期型 Lv2",
+            "name": "超级火箭筒前期型 2 级",
             "sourceName": "EF_HypeBazooka",
             "slot": "primary",
             "clip": "Common_Shoot_A",
@@ -2743521,7 +2743521,7 @@
         "EF_100mmMG_Lv2_Burst3": {
           "weapon": {
             "id": "EF_100mmMG_Lv2_Burst3",
-            "name": "100mm机枪 Lv2（三连发）",
+            "name": "100mm机枪 2 级（三连发）",
             "sourceName": "Armory_EF_100mmMG_Lv2_Burst3_EF_100mmMG",
             "slot": "primary",
             "clip": "Common_Shoot_A__Armory_EF_100mmMG_Lv2_Burst3",
@@ -2743856,7 +2743856,7 @@
         "EF_BeamSaber_Dash_A": {
           "weapon": {
             "id": "EF_BeamSaber_Dash_A",
-            "name": "光束军刀_Dash_A",
+            "name": "光束军刀 · 突进 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2744090,7 +2744090,7 @@
         "EF_BeamSaber_Thrust_A": {
           "weapon": {
             "id": "EF_BeamSaber_Thrust_A",
-            "name": "光束军刀_Thrust_A",
+            "name": "光束军刀 · 突刺 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2744630,7 +2744630,7 @@
         "EF_BeamSaber_Double_AALDF": {
           "weapon": {
             "id": "EF_BeamSaber_Double_AALDF",
-            "name": "光束军刀_双持_AALDoubleF",
+            "name": "光束军刀 · 双持 · AALDF",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2747642,7 +2747642,7 @@
       "kitMelee": {
         "beam_rifle": {
           "id": "ZN_TwinBeamSword_A",
-          "name": "双刃光束军刀_A",
+          "name": "双刃光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2747866,7 +2747866,7 @@
         },
         "bazooka": {
           "id": "ZN_TwinBeamSword_A",
-          "name": "双刃光束军刀_A",
+          "name": "双刃光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2748090,7 +2748090,7 @@
         },
         "machine_gun": {
           "id": "ZN_TwinBeamSword_A",
-          "name": "双刃光束军刀_A",
+          "name": "双刃光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2757435,7 +2757435,7 @@
       "weapons": [
         {
           "id": "ZN_TwinBeamSword_A",
-          "name": "双刃光束军刀_A",
+          "name": "双刃光束军刀 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2758118,7 +2758118,7 @@
         },
         {
           "id": "ZN_MMP80MG",
-          "name": "MMP-80机枪前期型 Lv2",
+          "name": "MMP-80机枪前期型 2 级",
           "sourceName": "ZN_MMP80MG",
           "slot": "primary",
           "clip": "Common_Shoot_A",
@@ -2758434,7 +2758434,7 @@
         },
         {
           "id": "ZN_MMP80MG_Burst3",
-          "name": "MMP-80机枪前期型 Lv2（三连发）",
+          "name": "MMP-80机枪前期型 2 级（三连发）",
           "sourceName": "Armory_ZN_MMP80MG_Burst3_ZN_MMP80MG",
           "slot": "primary",
           "clip": "Common_Shoot_A__Armory_ZN_MMP80MG_Burst3",
@@ -2759623,7 +2759623,7 @@
         "ZN_TwinBeamSword_A": {
           "weapon": {
             "id": "ZN_TwinBeamSword_A",
-            "name": "双刃光束军刀_A",
+            "name": "双刃光束军刀 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2760338,7 +2760338,7 @@
         "ZN_MMP80MG": {
           "weapon": {
             "id": "ZN_MMP80MG",
-            "name": "MMP-80机枪前期型 Lv2",
+            "name": "MMP-80机枪前期型 2 级",
             "sourceName": "ZN_MMP80MG",
             "slot": "primary",
             "clip": "Common_Shoot_A",
@@ -2760663,7 +2760663,7 @@
         "ZN_MMP80MG_Burst3": {
           "weapon": {
             "id": "ZN_MMP80MG_Burst3",
-            "name": "MMP-80机枪前期型 Lv2（三连发）",
+            "name": "MMP-80机枪前期型 2 级（三连发）",
             "sourceName": "Armory_ZN_MMP80MG_Burst3_ZN_MMP80MG",
             "slot": "primary",
             "clip": "Common_Shoot_A__Armory_ZN_MMP80MG_Burst3",
@@ -2763551,7 +2763551,7 @@
       "kitMelee": {
         "kit_2": {
           "id": "CloseCombat_A",
-          "name": "近身格斗_A",
+          "name": "近身格斗 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2776939,7 +2776939,7 @@
         },
         {
           "id": "CloseCombat_A",
-          "name": "近身格斗_A",
+          "name": "近身格斗 · A",
           "type": "melee",
           "min": 1,
           "max": 1,
@@ -2780322,7 +2780322,7 @@
         "CloseCombat_A": {
           "weapon": {
             "id": "CloseCombat_A",
-            "name": "近身格斗_A",
+            "name": "近身格斗 · A",
             "type": "melee",
             "min": 1,
             "max": 1,
@@ -2801756,7 +2801756,7 @@
   "kitMelee": {
     "beam_spray": {
       "id": "EF_BeamSaber_A",
-      "name": "光束军刀_A",
+      "name": "光束军刀 · A",
       "type": "melee",
       "min": 1,
       "max": 1,
@@ -2801982,7 +2801982,7 @@
     },
     "machine_gun": {
       "id": "EF_BeamSaber_A",
-      "name": "光束军刀_A",
+      "name": "光束军刀 · A",
       "type": "melee",
       "min": 1,
       "max": 1,
@@ -2802208,7 +2802208,7 @@
     },
     "bazooka": {
       "id": "EF_BeamSaber_A",
-      "name": "光束军刀_A",
+      "name": "光束军刀 · A",
       "type": "melee",
       "min": 1,
       "max": 1,
@@ -2802437,7 +2802437,7 @@
     "EF_BeamSaber_A": {
       "weapon": {
         "id": "EF_BeamSaber_A",
-        "name": "光束军刀_A",
+        "name": "光束军刀 · A",
         "type": "melee",
         "min": 1,
         "max": 1,
@@ -2804369,7 +2804369,7 @@
     "EF_BeamSaber_AF": {
       "weapon": {
         "id": "EF_BeamSaber_AF_A",
-        "name": "光束军刀_AF",
+        "name": "光束军刀 · AF",
         "type": "melee",
         "min": 1,
         "max": 1,
@@ -2804965,7 +2804965,7 @@
     "EF_BeamSaber_Double_DBDF": {
       "weapon": {
         "id": "EF_BeamSaber_Double_DBDF",
-        "name": "光束军刀_双持_DBDF_Pink",
+        "name": "光束军刀 · 双持 · DBDF · 粉色",
         "type": "melee",
         "min": 1,
         "max": 1,
@@ -2805277,7 +2805277,7 @@
     "EF_BeamSaber_Double_AALDF": {
       "weapon": {
         "id": "EF_BeamSaber_Double_AALDF",
-        "name": "光束军刀_双持_AALDoubleF",
+        "name": "光束军刀 · 双持 · AALDF",
         "type": "melee",
         "min": 1,
         "max": 1,

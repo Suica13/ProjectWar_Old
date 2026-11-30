@@ -1,6 +1,6 @@
 {
   "id": "CloseCombat_A_Fast",
-  "name": "近身格斗_A_Fast",
+  "name": "近身格斗 · A · 快速",
   "sourceUnit": "RFF_06",
   "mountType": "handheld",
   "compatibleUnits": [
@@ -8,7 +8,7 @@
   ],
   "weapon": {
     "id": "CloseCombat_A_Fast",
-    "name": "近身格斗_A_Fast",
+    "name": "近身格斗 · A · 快速",
     "type": "melee",
     "min": 1,
     "max": 1,

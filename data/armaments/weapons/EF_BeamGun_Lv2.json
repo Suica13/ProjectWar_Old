@@ -1,11 +1,11 @@
 {
   "id": "EF_BeamGun_Lv2",
-  "name": "光束枪_[A动画] Lv2",
+  "name": "光束枪 · [A动画] 2 级",
   "sourceUnit": "RGM_79_Commander",
   "mountType": "handheld",
   "weapon": {
     "id": "EF_BeamGun_Lv2",
-    "name": "光束枪 Lv2",
+    "name": "光束枪 2 级",
     "clip": "Common_Shoot_A",
     "slot": "primary",
     "sourceName": "EF_BeamGun",

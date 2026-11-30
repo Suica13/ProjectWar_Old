@@ -1,10 +1,10 @@
 {
   "id": "EF_100mmMG_Lv2_Burst3",
-  "name": "100mm机枪_[A动画] Lv2 [三连发]",
+  "name": "100mm机枪 · [A动画] 2 级 [三连发]",
   "sourceUnit": "RGM_79_G",
   "weapon": {
     "id": "EF_100mmMG_Lv2_Burst3",
-    "name": "100mm机枪 Lv2（三连发）",
+    "name": "100mm机枪 2 级（三连发）",
     "sourceName": "EF_100mmMG",
     "slot": "primary",
     "clip": "Common_Shoot_A",

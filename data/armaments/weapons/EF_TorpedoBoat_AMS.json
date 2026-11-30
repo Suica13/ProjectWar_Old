@@ -7,7 +7,7 @@
     "EF_TorpedoBoat"
   ],
   "weapon": {
-    "name": "EF TorpedoBoat AMS",
+    "name": "鱼雷艇导弹",
     "type": "shell",
     "min": 3,
     "max": 4,

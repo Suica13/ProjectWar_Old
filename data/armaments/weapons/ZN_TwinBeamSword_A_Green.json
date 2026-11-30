@@ -1,10 +1,10 @@
 {
   "id": "ZN_TwinBeamSword_A_Green",
-  "name": "双刃光束军刀_A_Green",
+  "name": "双刃光束军刀 · A · 绿色",
   "sourceUnit": "MS_14A",
   "weapon": {
     "id": "ZN_TwinBeamSword_A_Green",
-    "name": "双刃光束军刀_A_Green",
+    "name": "双刃光束军刀 · A · 绿色",
     "type": "melee",
     "min": 1,
     "max": 1,

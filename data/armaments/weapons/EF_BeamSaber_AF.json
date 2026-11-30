@@ -1,11 +1,11 @@
 {
   "id": "EF_BeamSaber_AF",
-  "name": "光束军刀_AF",
+  "name": "光束军刀 · AF",
   "sourceUnit": "RX_79_BD_1",
   "mountType": "handheld",
   "weapon": {
     "id": "EF_BeamSaber_AF_A",
-    "name": "光束军刀_AF",
+    "name": "光束军刀 · AF",
     "type": "melee",
     "min": 1,
     "max": 1,

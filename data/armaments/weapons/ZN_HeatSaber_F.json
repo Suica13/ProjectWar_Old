@@ -1,11 +1,11 @@
 {
   "id": "ZN_HeatSaber_F",
-  "name": "热能军刀_F",
+  "name": "热能军刀 · F",
   "sourceUnit": "MS_10",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_HeatSaber_F",
-    "name": "热能军刀_F",
+    "name": "热能军刀 · F",
     "type": "melee",
     "min": 1,
     "max": 1,

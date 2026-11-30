@@ -8,7 +8,7 @@
   ],
   "weapon": {
     "id": "EF_RTX_440_HandGun_L",
-    "name": "EF RTX 440 HandGun L",
+    "name": "突击钢坦克左手机枪",
     "sourceName": "EF_RTX_440_HandGun_L",
     "slot": "primary",
     "clip": "Common_StandShoot_A",

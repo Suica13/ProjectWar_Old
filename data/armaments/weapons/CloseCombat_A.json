@@ -1,6 +1,6 @@
 {
   "id": "CloseCombat_A",
-  "name": "近身格斗_A",
+  "name": "近身格斗 · A",
   "sourceUnit": "RFF_06",
   "mountType": "handheld",
   "compatibleUnits": [
@@ -8,7 +8,7 @@
   ],
   "weapon": {
     "id": "CloseCombat_A",
-    "name": "近身格斗_A",
+    "name": "近身格斗 · A",
     "type": "melee",
     "min": 1,
     "max": 1,

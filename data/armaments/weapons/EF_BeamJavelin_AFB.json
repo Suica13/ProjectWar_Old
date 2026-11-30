@@ -1,10 +1,10 @@
 {
   "id": "EF_BeamJavelin_AFB",
-  "name": "光束标枪_AFB",
+  "name": "光束标枪 · AFB",
   "sourceUnit": "RX_78_1",
   "weapon": {
     "id": "EF_BeamJavelin_AFB",
-    "name": "光束标枪_AFB",
+    "name": "光束标枪 · AFB",
     "type": "melee",
     "min": 1,
     "max": 1,

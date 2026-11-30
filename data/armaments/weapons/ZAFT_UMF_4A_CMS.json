@@ -5,7 +5,7 @@
   "mountType": "handheld",
   "weapon": {
     "id": "ZAFT_UMF_4A_CMS",
-    "name": "ZAFT UMF 4A CMS",
+    "name": "古恩导弹",
     "sourceName": "ZAFT_UMF_4A_CMS",
     "slot": "primary",
     "clip": null,

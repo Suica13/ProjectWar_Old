@@ -1,10 +1,10 @@
 {
   "id": "GBO2_EF_BeamSaber_Double_DHDHLDB_Blue",
-  "name": "光束军刀_双持_DHDHLDB 蓝色",
+  "name": "光束军刀 · 双持 · DHDHLDB 蓝色",
   "sourceUnit": null,
   "weapon": {
     "id": "GBO2_EF_BeamSaber_Double_DHDHLDB_Blue",
-    "name": "光束军刀_双持_DHDHLDB 蓝色",
+    "name": "光束军刀 · 双持 · DHDHLDB 蓝色",
     "type": "melee",
     "min": 1,
     "max": 1,

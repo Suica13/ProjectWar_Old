@@ -1,11 +1,11 @@
 {
   "id": "ZAFT_ZGMF_1017_SB_A",
-  "name": "吉恩重斩刀_A",
+  "name": "吉恩重斩刀 · A",
   "sourceUnit": "ZGMT_01",
   "mountType": "handheld",
   "weapon": {
     "id": "ZAFT_ZGMF_1017_SB_A",
-    "name": "吉恩重斩刀_A",
+    "name": "吉恩重斩刀 · A",
     "type": "melee",
     "min": 1,
     "max": 1,

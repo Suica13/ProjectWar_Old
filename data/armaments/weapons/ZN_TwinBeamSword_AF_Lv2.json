@@ -1,10 +1,10 @@
 {
   "id": "ZN_TwinBeamSword_AF_Lv2",
-  "name": "双刃光束军刀_AF_[A / F动画] Lv2",
+  "name": "双刃光束军刀 · AF · [A / F动画] 2 级",
   "sourceUnit": "MS_14A",
   "weapon": {
     "id": "ZN_TwinBeamSword_AF_Lv2",
-    "name": "双刃光束军刀_AF Lv2",
+    "name": "双刃光束军刀 · AF 2 级",
     "type": "melee",
     "min": 1,
     "max": 1,

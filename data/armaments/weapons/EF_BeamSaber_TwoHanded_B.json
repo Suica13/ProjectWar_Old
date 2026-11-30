@@ -1,10 +1,10 @@
 {
   "id": "EF_BeamSaber_TwoHanded_B",
-  "name": "光束军刀_TwoHanded_B",
+  "name": "光束军刀 · 双手 · B",
   "sourceUnit": "RGM_79",
   "weapon": {
     "id": "EF_BeamSaber_TwoHanded_B",
-    "name": "光束军刀_TwoHanded_B",
+    "name": "光束军刀 · 双手 · B",
     "type": "melee",
     "min": 1,
     "max": 1,

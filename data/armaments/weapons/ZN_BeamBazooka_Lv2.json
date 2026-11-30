@@ -1,11 +1,11 @@
 {
   "id": "ZN_BeamBazooka_Lv2",
-  "name": "火箭筒_[A动画] Lv2",
+  "name": "火箭筒 · [A动画] 2 级",
   "sourceUnit": "MS_10",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_BeamBazooka_Lv2",
-    "name": "火箭筒 Lv2",
+    "name": "火箭筒 2 级",
     "clip": "Common_Shoot_A",
     "slot": "primary",
     "sourceName": "ZN_BeamBazooka",

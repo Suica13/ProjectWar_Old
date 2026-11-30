@@ -1,11 +1,11 @@
 {
   "id": "Common_DoubleGun_FX_550",
-  "name": "Common DoubleGun FX 550",
+  "name": "Common 双持Gun FX 550",
   "sourceUnit": "FX_550",
   "mountType": "handheld",
   "weapon": {
     "id": "Common_DoubleGun_FX_550",
-    "name": "Common DoubleGun FX 550",
+    "name": "FX-550 双联机炮",
     "sourceName": "Common_DoubleGun_FX_550",
     "slot": "primary",
     "clip": null,

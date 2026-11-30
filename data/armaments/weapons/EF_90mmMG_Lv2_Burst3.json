@@ -1,10 +1,10 @@
 {
   "id": "EF_90mmMG_Lv2_Burst3",
-  "name": "90mm机枪前期型_[A/A_FA动画] Lv2 [三连发]",
+  "name": "90mm机枪前期型 · [A/A · FA动画] 2 级 [三连发]",
   "sourceUnit": "RGM_79",
   "weapon": {
     "id": "EF_90mmMG_Lv2_Burst3",
-    "name": "90mm机枪前期型 Lv2（三连发）",
+    "name": "90mm机枪前期型 2 级（三连发）",
     "clip": "Common_Shoot_A",
     "slot": "primary",
     "sourceName": "EF_90mmMG",
