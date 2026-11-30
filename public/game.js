@@ -359,7 +359,7 @@ function send() {
     secondary: active && (touch.secondary || keys.has("KeyQ")),
     cycleSecondary:active&&(touch.cycleSecondary||keys.has("Tab")),
     transform:active&&(touch.transform||keys.has("KeyT")),
-    skill: active && (touch.skill || keys.has("KeyE")),
+    skill: false,
     system: active && (touch.system || keys.has("KeyF")),
     flight: active && (touch.flight || keys.has("KeyG")),
     lock,
@@ -690,9 +690,10 @@ function renderRoom(m) {
     m.playing;
   $("ready").hidden = m.host === id;
   $("sortie").hidden = m.host !== id;
-  $("ready").textContent = m.players.find((p) => p.id === id)?.ready
-    ? "取消准备"
-    : "准备";
+  const isReady=!!m.players.find((p)=>p.id===id)?.ready;
+  $("ready").classList.toggle('is-ready',isReady);
+  $("ready").setAttribute('aria-pressed',String(isReady));
+  $("ready").textContent=isReady?'✓ 已准备 · 点击取消':'准备';
 }
 function updateServerMetrics() {
   $("serverMetrics").textContent =
@@ -744,7 +745,7 @@ function startLocal() {
     muzzlePosition(data, a, s, localWorld.time, TUNING.scale);
   localAccumulator = 0;
   begin();
-  acceptState(localWorld.snapshot());
+  acceptState(localWorld.snapshot({local:true}));
 }
 async function startTraining(map=defaultBattleMap){
  if(!isDeveloperBuild())return;
@@ -755,7 +756,7 @@ async function startTraining(map=defaultBattleMap){
  localWorld.actors.get(id).deploymentRoster=formationLoadouts(data,base.profile);
  localWorld.muzzle=(a,s)=>muzzlePosition(data,a,s,localWorld.time,TUNING.scale);
  localAccumulator=0;slot=localWorld.actors.get(id).slot;cameraZoom=.5;
- begin();acceptState(localWorld.snapshot());
+ begin();acceptState(localWorld.snapshot({local:true}));
 }
 function returnToRoom(destination = "room") {
   resetBattlePresentation();
@@ -1176,8 +1177,10 @@ function drawWorld(me, actors, time) {
     drawMapMarker(ctx,p.x,p.y,30,p.base,p.number,color);
   }
   drawArtilleryWarnings(ctx,[...state.projectiles,...(!localWorld?localMotion?.world?.projectiles||[]:[])],data,me.team,time);
-  effects.drawGround(ctx,actors.map(a=>({...a,inSpace:data.battleMap?.environment==="space",submerged:isSubmerged(data.battleMap,a),overWater:waterAt(data.battleMap,a)})),time,visible);
+  for(const a of actors){a.inSpace=data.battleMap?.environment==="space";a.submerged=isSubmerged(data.battleMap,a);a.overWater=waterAt(data.battleMap,a);}
+  effects.drawGround(ctx,actors,time,visible);
   const visibleActors=renderInterest(actors,me,bounds,time).filter(a=>!(a.hp<=0&&(a.exploded||time-a.clipStart>=data.presentation.deathDelay)));
+  if(battleGL)battleGL.crowdShadowLOD=fps<45;
   const gpuShadows=settings.shadows&&drawEnvironmentShadows(ctx,data,images,visibleActors,time,TUNING.scale,crowded,me);
   for(const airborne of [false,true]) {
   if(airborne)drawTreeCanopies(ctx,data.battleMap,mapCanvas,bounds);
@@ -1436,7 +1439,7 @@ function frame(now) {
       localWorld.step(1 / 60);
       localAccumulator -= 1 / 60;
     }
-    acceptState(localWorld.snapshot());
+    acceptState(localWorld.snapshot({local:true}));
     if (state.match.ended && state.match.returnRemaining === 0) returnToRoom();
   }
   // Average frame durations before converting to FPS so long stalls count.
@@ -1466,7 +1469,7 @@ function frame(now) {
   }
   if (started && state && images) {
     const elapsed = Math.min(0.1, Math.max(0, (now - received) / 1000));
-    const sampled = !localWorld ? (timeline.sample(now) || state) : null;
+    const sampled = !localWorld ? (timeline.sample(now,true) || state) : null;
     const sceneTime=localWorld?state.time+localAccumulator:timeline.presentationTime(now);
     const actors = state.match.ended ? state.actors.map(a => ({...a})) : localWorld ? state.actors.map(a => ({...a,
       x:a.x+(a.hp>0&&!a.stun?(a.vx||0)*localAccumulator:0),
@@ -1678,7 +1681,7 @@ try {
   );
   if(isDeveloperBuild()){
    const button=document.createElement('button');button.id='openTraining';button.className='primary';button.textContent='训练场';const picker=trainingMapPicker(view,defaultBattleMap,startTraining);button.onclick=()=>picker.showModal();$('lobbyView').append(button);
-   const refreshTraining=()=>{resetInput();localAccumulator=0;lock=null;slot=localWorld.actors.get(id).slot;resetBattlePresentation();acceptState(localWorld.snapshot());};
+   const refreshTraining=()=>{resetInput();localAccumulator=0;lock=null;slot=localWorld.actors.get(id).slot;resetBattlePresentation();acceptState(localWorld.snapshot({local:true}));};
    trainingEditor=new TrainingEditor(view,base,()=>localWorld?.training?localWorld:null,refreshTraining,()=>{resetInput();localAccumulator=0;send();});
    trainingPanel=new TrainingPanel(view,()=>localWorld?.training?localWorld:null,refreshTraining,()=>{resetInput();send();},actorId=>{trainingPanel.close();resetInput();localAccumulator=0;trainingEditor.show(actorId);});
   }
@@ -1766,6 +1769,8 @@ window.ProjectWar = {
 document.getElementById("clientVersion").textContent = "v" + (globalThis.ProjectWarPack?.version || document.querySelector('meta[name="application-version"]').content);
 
 function setWeaponName(el,name){
+ const layout=W+':'+H;if(el.dataset.name===name&&el.dataset.nameLayout===layout)return;
+ el.dataset.nameLayout=layout;
  if(el.dataset.name!==name){el.dataset.name=name;el.replaceChildren(Object.assign(document.createElement('span'),{className:'weapon-name-text',textContent:name}));}
  const text=el.firstElementChild;if(!text)return;
  const overflow=Math.max(0,text.scrollWidth-el.clientWidth);

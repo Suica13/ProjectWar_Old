@@ -13,6 +13,15 @@ function framePose(data,a,time){
  let hit=framePoses.get(a);if(!hit||hit.time!==time||hit.data!==data){hit={data,time,pose:a.staticPose?{}:actorLocalPose(data,a,time)};framePoses.set(a,hit);}return hit.pose;
 }
 const cache=new Map(),SIZE=192;
+const shadowStamps=new WeakMap();
+function shadowStamp(data,images,a,time){
+ let entries=shadowStamps.get(data);if(!entries){entries=new Map();shadowStamps.set(data,entries);}
+ const key=[a.unitId,a.kit,a.slot,a.transformed,a.systemId,a.shield>0].join(':');
+ let stamp=entries.get(key);if(stamp)return stamp;
+ stamp=surface();const brush=stamp.getContext('2d');brush.imageSmoothingEnabled=false;
+ drawActor(brush,data,images,{...a,x:SIZE/2,y:SIZE/2,angle:0,elevation:0,heightScaleOverride:1,entryOffsetX:0,entryOffsetY:0,staticPose:true,shadowPass:true},time,1,true);
+ if(entries.size>=64)entries.delete(entries.keys().next().value);entries.set(key,stamp);return stamp;
+}
 function surface(){const c=document.createElement('canvas');c.width=c.height=SIZE;return c;}
 export function drawEnvironmentActor(ctx,data,images,a,time,scale,crowded,viewer,shadows){
  a=Object.assign(Object.create(a),{renderPoseOverride:framePose(data,a,time)});
@@ -47,6 +56,9 @@ export function drawEnvironmentShadows(ctx,data,images,actors,time,scale,crowded
  const wet=isSubmerged(data.battleMap,viewer);
  const casters=actors.filter(a=>isSubmerged(data.battleMap,a)===wet);if(!casters.length||!ctx.beginShadowLayer())return false;
  for(const a of casters){const h=Math.max(0,a.elevation||0),distance=wet?6:12+h*.45;ctx.save();ctx.translate(a.x+(a.entryOffsetX||0)-Math.SQRT1_2*distance,a.y+(a.entryOffsetY||0)-Math.SQRT1_2*distance);ctx.scale(wet?1.08:1,wet?.8:.65);
- drawActor(ctx,data,images,Object.assign(Object.create(a),{renderPoseOverride:framePose(data,a,a.renderTime??time),x:0,y:0,elevation:0,heightScaleOverride:elevationScale(a),entryOffsetX:0,entryOffsetY:0,shadowPass:true}),a.renderTime??time,scale,crowded);ctx.restore();}
+ const simple=(ctx.mobile||ctx.crowdShadowLOD)&&actors.length>=24&&a.id!==viewer?.id&&a.id!==viewer?.lock&&!a.entryActive&&a.hp>0&&Math.hypot(a.x-(viewer?.x??a.x),a.y-(viewer?.y??a.y))>300;
+ if(simple){const stamp=shadowStamp(data,images,a,time),size=SIZE*scale*elevationScale(a);ctx.rotate(a.angle);ctx.imageSmoothingEnabled=true;ctx.drawImage(stamp,-size/2,-size/2,size,size);}
+ else drawActor(ctx,data,images,Object.assign(Object.create(a),{renderPoseOverride:framePose(data,a,a.renderTime??time),x:0,y:0,elevation:0,heightScaleOverride:elevationScale(a),entryOffsetX:0,entryOffsetY:0,shadowPass:true}),a.renderTime??time,scale,crowded);
+ ctx.restore();}
  ctx.endShadowLayer(wet?.17:.32);return true;
 }

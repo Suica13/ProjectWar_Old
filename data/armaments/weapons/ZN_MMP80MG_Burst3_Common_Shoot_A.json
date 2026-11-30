@@ -197,9 +197,9 @@
     "min": 2,
     "max": 3,
     "en": 20,
-    "damagePerShot": 1250,
+    "damagePerShot": 1350,
     "damageComponents": {
-      "shell": 1250
+      "shell": 1350
     },
     "hitsPerShot": 1,
     "partBreakModifier": 1,
@@ -268,7 +268,7 @@
     "tuning": {
       "magazine": 25,
       "reload": 2.5,
-      "interval": 0.5,
+      "interval": 0.25,
       "windup": 0,
       "speed": 2000,
       "range": 1500,
@@ -286,10 +286,10 @@
     "costIncrement": 25,
     "parameters": {
       "kind": "mg_burst",
-      "interval": 0.5,
+      "interval": 0.25,
       "burstInterval": 0.1,
       "count": 3,
-      "damage": 1250,
+      "damage": 1350,
       "speed": 2000,
       "lifetime": 1,
       "spread": 1,
@@ -330,7 +330,7 @@
     "burst": {
       "count": 3,
       "interval": 0.1,
-      "cooldown": 0.5
+      "cooldown": 0.25
     },
     "fireCycle": [
       {
@@ -364,12 +364,12 @@
         }
       ]
     },
-    "burstRecovery": 0.5,
+    "burstRecovery": 0.25,
     "movementPenaltyPercent": 5,
     "damageProfile": {
       "direct": {
         "components": {
-          "shell": 1250
+          "shell": 1350
         },
         "dp": 100
       }

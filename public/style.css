@@ -3101,3 +3101,20 @@ header .mission {
 
 .heat.meter.boost{left:50%;right:auto;bottom:24px;transform:translateX(-50%);width:min(400px,35%);box-sizing:border-box}
 @media(pointer:coarse){.heat.meter.boost{transform:translateX(-50%);bottom:18px;width:30%}}
+
+/* Room readiness stays distinct on both team colors. */
+#roomPanel #roster .room-ready-badge{display:inline-block;max-width:100%;box-sizing:border-box;padding:3px 8px;border:1px solid #d8ac55;border-radius:3px;background:#493917;color:#ffe3a1;font-size:12px;font-weight:700;line-height:1.25;letter-spacing:.5px;}
+#roomPanel #roster [data-ready-state="ready"]{box-shadow:inset 3px 0 #65edac;}
+#roomPanel #roster [data-ready-state="ready"] .room-ready-badge{background:#164d3a;border-color:#65edac;color:#baffdc;}
+#roomPanel #roster [data-ready-state="host"] .room-ready-badge{background:#173e50;border-color:#5fbedc;color:#b7efff;}
+#roomPanel #roster [data-ready-state="disconnected"] .room-ready-badge{background:#50303a;border-color:#df8294;color:#ffd0db;}
+#roomPanel #ready.is-ready{background:#1a6547;border:2px solid #72efad;color:#d9ffe9;font-weight:800;box-shadow:0 0 12px #47d89640;}
+
+@media(max-width:1000px){
+ #roomPanel #roster .room-player:not(.empty-seat){display:grid;grid-template-columns:28px minmax(0,1fr) 18px;gap:3px 4px;}
+ #roomPanel #roster .room-player>div{display:contents;}
+ #roomPanel #roster .room-player img{grid-column:1;grid-row:1;}
+ #roomPanel #roster .room-player strong{grid-column:2;grid-row:1;min-width:0;}
+ #roomPanel #roster .room-player button{grid-column:3;grid-row:1;}
+ #roomPanel #roster .room-player .room-ready-badge{grid-column:1/-1;grid-row:2;justify-self:start;margin:0;font-size:11px;padding:2px 5px;}
+}

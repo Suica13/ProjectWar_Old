@@ -17,44 +17,23 @@ import { assetUrl } from "./assets.js";
 const resolved = new WeakMap();
 const reloadRigs = new WeakMap();
 const compiledCurves=new WeakMap();
-export function sample(animation, time) {
-  const result = {};
-  const curves=animation?.curves;
-  if(!curves)return result;
-  let tracks=compiledCurves.get(curves);
-  if(!tracks){tracks=Object.entries(curves).map(([bone,fields])=>[bone,Object.entries(fields)]);compiledCurves.set(curves,tracks);}
-  for (const [bone, fields] of tracks) {
-    result[bone] = {};
-    for (const [field, points] of fields) {
-      let value = points[points.length-1][1];
-      if (time <= points[0][0]) value = points[0][1];
-      else
-        for (let j = 0; j < points.length - 1; j++) {
-          const [s, a] = points[j],
-            [e, b] = points[j + 1];
-          if (time >= s && time <= e) {
-            const u = (time - s) / (e - s);
-            if (
-              points[j].length >= 4 &&
-              (points[j][3] === null || points[j + 1][2] === null)
-            ) {
-              value = a;
-              break;
-            }
-            value =
-              points[j].length >= 4 && points[j + 1].length >= 4
-                ? (2 * u ** 3 - 3 * u * u + 1) * a +
-                  (u ** 3 - 2 * u * u + u) * (e - s) * points[j][3] +
-                  (-2 * u ** 3 + 3 * u * u) * b +
-                  (u ** 3 - u * u) * (e - s) * points[j + 1][2]
-                : a + (b - a) * u;
-            break;
-          }
-        }
-      result[bone][field] = value;
-    }
-  }
-  return result;
+// Compile curve coefficients once; sampling does no keyframe-array scans or powers.
+export function sample(animation,time){
+ const result={},curves=animation?.curves;if(!curves)return result;
+ let tracks=compiledCurves.get(curves);
+ if(!tracks){tracks=Object.entries(curves).map(([bone,fields])=>[bone,Object.entries(fields).map(([field,points])=>{
+  const segments=[];for(let j=0;j<points.length-1;j++){
+   const p=points[j],q=points[j+1],duration=q[0]-p[0],step=p.length>=4&&(p[3]===null||q[2]===null),cubic=p.length>=4&&q.length>=4;
+   const m=duration*p[3],n=duration*q[2];
+   segments.push({start:p[0],end:q[0],inverse:1/duration,a:step?0:cubic?2*p[1]-2*q[1]+m+n:0,b:step?0:cubic?-3*p[1]+3*q[1]-2*m-n:0,c:step?0:cubic?m:q[1]-p[1],d:p[1]});
+  }return [field,points[0][0],points[0][1],points.at(-1)[1],segments];
+ })]);compiledCurves.set(curves,tracks);}
+ for(const [bone,fields]of tracks){const target=result[bone]={};for(const [field,start,first,last,segments]of fields){
+  let value=last;if(time<=start)value=first;else if(segments.length&&time<=segments.at(-1).end){
+   let lo=0,hi=segments.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(segments[mid].end<time)lo=mid+1;else hi=mid;}
+   const s=segments[lo],u=(time-s.start)*s.inverse;value=((s.a*u+s.b)*u+s.c)*u+s.d;
+  }target[field]=value;
+ }}return result;
 }
 export function transform(unit, layer, angle, pose) {
   if (unit.rig?.version === 2) {
@@ -562,18 +541,9 @@ export function weaponDisplayIndex(a,data,time){
  if(meleeAction(data,a)&&!a.attack.skill&&slot===a.attack.slot)return w?.combos?.[Math.max(0,a.attack.comboIndex??a.comboIndex??0)]?.displayIndex??w?.displayIndex??1;
  return w?.readyDisplayIndex??w?.displayIndex??(isMeleeSlot(data,slot)?1:0);
 }
-export function visible(layer, a, data, time) {
-  if(layer.hidden)return false;
-  if((a.inSpace||data?.battleMap?.environment==="space")&&/HoverMove/i.test(layer.texture||""))return false;
-  if(layer.tetherWeapon&&data){
-    const slot=data.weapons.findIndex(w=>w.id===layer.tetherWeapon),w=data.weapons[slot],tether=w?.projectile?.tether;
-    const shot=a.lastShot?.[slot],age=time-shot;
-    if(tether&&shot!=null&&age>=0&&age<w.tuning.range/w.tuning.speed+tether.hold+tether.retract)return false;
-  }
-  if(!layer.visibleWhen||Object.keys(layer.visibleWhen).length===0)return true;
+function visibilityVariables(a,data,time){
   const onLand=a.unitId==="MS_09"&&!a.inSpace&&!a.entryActive&&(a.elevation||0)>=0&&(a.elevation||0)<=8&&!a.environmentSubmerged&&!waterAt(data?.battleMap,a)&&data?.battleMap?.environment!=="space";
-  if(a.unitId==="MS_09"&&!onLand&&(layer.visibleWhen?.moving||layer.visibleWhen?.sustainedThrust))return false;
-  const vars = {
+  return {
     kit: a.transformed ? (data.unit.abilities?.find(s=>s.type==='transform')?.form.kitMap?.[data.equipmentSpec?.legacy||a.kit]||data.unit.abilities?.find(s=>s.type==='transform')?.form.defaultKit||a.kit) : a.kit || "beam_spray",
     heldAttacking:!!a.attack||!!a.charging||!!a.scoped||timeSinceShot(a,time)<(data.weapons[a.slot]?.shotHold??2)||displayedWeaponSlot(a,data,time)===a.secondarySlot&&time<(a.secondaryClipUntil||0),
     heldWeapon:
@@ -586,6 +556,18 @@ export function visible(layer, a, data, time) {
     onLand,
     sustainedThrust: a.unitId === "MS_09" && onLand && a.moving && a.hp > 0,
   };
+}
+export function visible(layer, a, data, time, vars) {
+  if(layer.hidden)return false;
+  if((a.inSpace||data?.battleMap?.environment==="space")&&/HoverMove/i.test(layer.texture||""))return false;
+  if(layer.tetherWeapon&&data){
+    const slot=data.weapons.findIndex(w=>w.id===layer.tetherWeapon),w=data.weapons[slot],tether=w?.projectile?.tether;
+    const shot=a.lastShot?.[slot],age=time-shot;
+    if(tether&&shot!=null&&age>=0&&age<w.tuning.range/w.tuning.speed+tether.hold+tether.retract)return false;
+  }
+  if(!layer.visibleWhen||Object.keys(layer.visibleWhen).length===0)return true;
+  vars??=visibilityVariables(a,data,time);
+  if(a.unitId==="MS_09"&&!vars.onLand&&(layer.visibleWhen?.moving||layer.visibleWhen?.sustainedThrust))return false;
   return Object.entries(layer.visibleWhen || {}).every(([k, v]) =>
     Array.isArray(v)
       ? v.includes(vars[k])
@@ -632,6 +614,8 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
     layers=system.renderLayers;
   }
   if (!sortedLayers.has(layers)) sortedLayers.set(layers, [...layers].sort((a,b) => a.order-b.order));
+  const visibility=visibilityVariables(a,data,time);
+  const held=data.weapons[a.attack?.slot??a.slot],glowing=!a.shadowPass&&a.hp>0&&beamMelee(held);
   const bodyOrder=data.unit.layers.find(l=>l.name==="Body")?.order??5;
   for (const layer of sortedLayers.get(layers)) {
     if (
@@ -642,7 +626,7 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
       thrustDrawn = true;
       if (!a.shadowPass && ((a.inSpace||data.battleMap?.environment==="space") ? a.moving : (a.boosting||a.flying)) && (a.inSpace||data.battleMap?.environment==="space"||!a.overheated || a.attack?.skill || a.systemId&&data.unit.abilities?.find(s=>s.id===a.systemId)?.type==="overboost") && a.hp > 0) drawThrusters(ctx, data, pose, a, time, crowded);
     }
-    if (!visible(layer, a, data, time)||a.shadowPass&&(layer.shadowCaster===false||layer.visibleWhen?.sustainedThrust||layer.visibleWhen?.moving||layer.frameFps)) continue;
+    if (!visible(layer, a, data, time,visibility)||a.shadowPass&&(layer.shadowCaster===false||layer.visibleWhen?.sustainedThrust||layer.visibleWhen?.moving||layer.frameFps)) continue;
     const img = images[layer.texture],
       t = renderTransform(data.unit, layer, a.angle, pose),
       frames = layer.frames || 1,
@@ -651,6 +635,11 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
     const frame = layer.frameFps
       ? Math.floor(time * layer.frameFps) % frames
       : layer.frame || 0;
+    const glow=glowing&&meleeLayer(layer,held);
+    if(ctx.drawLayer&&!glow){
+      const hover=a.unitId==="MS_09"&&(layer.visibleWhen?.moving||layer.visibleWhen?.sustainedThrust)?.9:1;
+      ctx.drawLayer(img,frame*fw,fw,fh,t,layer.alpha??1,layer.hueRotate||0,hover);continue;
+    }
     ctx.save();
     ctx.translate(t.x, t.y);
     ctx.rotate(t.rotation);
@@ -662,10 +651,9 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
     ctx.scale(t.scaleX * hoverScale, t.scaleY * hoverScale);
     ctx.globalAlpha = (layer.alpha ?? 1);
     if(layer.hueRotate)ctx.filter = `hue-rotate(${layer.hueRotate}deg)`;
-    const held=data.weapons[a.attack?.slot??a.slot];
-    if(!a.shadowPass&&a.hp>0&&beamMelee(held)&&meleeLayer(layer,held))drawBladeGlow(ctx,img,{...layer,frame},time);
+    if(glow)drawBladeGlow(ctx,img,{...layer,frame},time);
     ctx.drawImage(img, frame * fw, 0, fw, fh, -fw / 2, -fh / 2, fw, fh);
-    if(!a.shadowPass&&a.hp>0&&beamMelee(held)&&meleeLayer(layer,held))drawBladeGlow(ctx,img,{...layer,frame},time,true);
+    if(glow)drawBladeGlow(ctx,img,{...layer,frame},time,true);
     ctx.restore();
   }
 

@@ -40484,9 +40484,9 @@
       "min": 2,
       "max": 3,
       "en": 20,
-      "damagePerShot": 1250,
+      "damagePerShot": 1350,
       "damageComponents": {
-        "shell": 1250
+        "shell": 1350
       },
       "hitsPerShot": 1,
       "partBreakModifier": 1,
@@ -40555,7 +40555,7 @@
       "tuning": {
         "magazine": 25,
         "reload": 2.5,
-        "interval": 0.5,
+        "interval": 0.25,
         "windup": 0,
         "speed": 2000,
         "range": 1500,
@@ -40574,10 +40574,10 @@
       "costIncrement": 25,
       "parameters": {
         "kind": "mg_burst",
-        "interval": 0.5,
+        "interval": 0.25,
         "burstInterval": 0.1,
         "count": 3,
-        "damage": 1250,
+        "damage": 1350,
         "speed": 2000,
         "lifetime": 1,
         "spread": 1,
@@ -40618,7 +40618,7 @@
       "burst": {
         "count": 3,
         "interval": 0.1,
-        "cooldown": 0.5
+        "cooldown": 0.25
       },
       "fireCycle": [
         {
@@ -40652,12 +40652,12 @@
           }
         ]
       },
-      "burstRecovery": 0.5,
+      "burstRecovery": 0.25,
       "movementPenaltyPercent": 5,
       "damageProfile": {
         "direct": {
           "components": {
-            "shell": 1250
+            "shell": 1350
           },
           "dp": 100
         }
@@ -207218,9 +207218,9 @@
           "min": 2,
           "max": 3,
           "en": 20,
-          "damagePerShot": 900,
+          "damagePerShot": 1000,
           "damageComponents": {
-            "shell": 900
+            "shell": 1000
           },
           "hitsPerShot": 1,
           "partBreakModifier": 1,
@@ -207307,7 +207307,7 @@
           "costIncrement": 0,
           "parameters": {
             "interval": 0.13,
-            "damage": 900,
+            "damage": 1000,
             "speed": 1800,
             "lifetime": 1.0416666666666667,
             "spread": 3,
@@ -207331,6 +207331,14 @@
           "editorOverrides": {
             "switchAnimation": true,
             "tuning.switchTime": 0.5
+          },
+          "damageProfile": {
+            "direct": {
+              "dp": 75,
+              "components": {
+                "shell": 1000
+              }
+            }
           },
           "continuousFirePose": false,
           "readyDisplayIndex": 0
@@ -208095,9 +208103,9 @@
           "min": 2,
           "max": 3,
           "en": 20,
-          "damagePerShot": 1035,
+          "damagePerShot": 1350,
           "damageComponents": {
-            "shell": 1035
+            "shell": 1350
           },
           "hitsPerShot": 1,
           "partBreakModifier": 1,
@@ -208166,7 +208174,7 @@
           "tuning": {
             "magazine": 25,
             "reload": 2.5,
-            "interval": 0.5,
+            "interval": 0.25,
             "windup": 0,
             "speed": 1800,
             "range": 1500,
@@ -208183,8 +208191,8 @@
           "accuracyDefaultsVersion": 1,
           "costIncrement": 0,
           "parameters": {
-            "interval": 0.5,
-            "damage": 1035,
+            "interval": 0.25,
+            "damage": 1350,
             "speed": 1800,
             "lifetime": 1.0416666666666667,
             "spread": 1,
@@ -208204,7 +208212,7 @@
           "burst": {
             "count": 3,
             "interval": 0.13,
-            "cooldown": 0.5
+            "cooldown": 0.25
           },
           "fireCycle": [
             {
@@ -208238,11 +208246,19 @@
               }
             ]
           },
-          "burstRecovery": 0.5,
+          "burstRecovery": 0.25,
           "movementPenaltyPercent": 0,
           "editorOverrides": {
             "switchAnimation": true,
             "tuning.switchTime": 0.5
+          },
+          "damageProfile": {
+            "direct": {
+              "dp": 90,
+              "components": {
+                "shell": 1350
+              }
+            }
           },
           "continuousFirePose": false,
           "readyDisplayIndex": 0
@@ -210995,9 +211011,9 @@
             "min": 2,
             "max": 3,
             "en": 20,
-            "damagePerShot": 900,
+            "damagePerShot": 1000,
             "damageComponents": {
-              "shell": 900
+              "shell": 1000
             },
             "hitsPerShot": 1,
             "partBreakModifier": 1,
@@ -211084,7 +211100,7 @@
             "costIncrement": 0,
             "parameters": {
               "interval": 0.13,
-              "damage": 900,
+              "damage": 1000,
               "speed": 1800,
               "lifetime": 1.0416666666666667,
               "spread": 3,
@@ -211108,6 +211124,14 @@
             "editorOverrides": {
               "switchAnimation": true,
               "tuning.switchTime": 0.5
+            },
+            "damageProfile": {
+              "direct": {
+                "dp": 75,
+                "components": {
+                  "shell": 1000
+                }
+              }
             },
             "continuousFirePose": false,
             "readyDisplayIndex": 0
@@ -211899,9 +211923,9 @@
             "min": 2,
             "max": 3,
             "en": 20,
-            "damagePerShot": 1035,
+            "damagePerShot": 1350,
             "damageComponents": {
-              "shell": 1035
+              "shell": 1350
             },
             "hitsPerShot": 1,
             "partBreakModifier": 1,
@@ -211970,7 +211994,7 @@
             "tuning": {
               "magazine": 25,
               "reload": 2.5,
-              "interval": 0.5,
+              "interval": 0.25,
               "windup": 0,
               "speed": 1800,
               "range": 1500,
@@ -211987,8 +212011,8 @@
             "accuracyDefaultsVersion": 1,
             "costIncrement": 0,
             "parameters": {
-              "interval": 0.5,
-              "damage": 1035,
+              "interval": 0.25,
+              "damage": 1350,
               "speed": 1800,
               "lifetime": 1.0416666666666667,
               "spread": 1,
@@ -212008,7 +212032,7 @@
             "burst": {
               "count": 3,
               "interval": 0.13,
-              "cooldown": 0.5
+              "cooldown": 0.25
             },
             "fireCycle": [
               {
@@ -212042,11 +212066,19 @@
                 }
               ]
             },
-            "burstRecovery": 0.5,
+            "burstRecovery": 0.25,
             "movementPenaltyPercent": 0,
             "editorOverrides": {
               "switchAnimation": true,
               "tuning.switchTime": 0.5
+            },
+            "damageProfile": {
+              "direct": {
+                "dp": 90,
+                "components": {
+                  "shell": 1350
+                }
+              }
             },
             "continuousFirePose": false,
             "readyDisplayIndex": 0
@@ -464027,9 +464059,9 @@
           "min": 2,
           "max": 3,
           "en": 20,
-          "damagePerShot": 1250,
+          "damagePerShot": 1350,
           "damageComponents": {
-            "shell": 1250
+            "shell": 1350
           },
           "hitsPerShot": 1,
           "partBreakModifier": 1,
@@ -464098,7 +464130,7 @@
           "tuning": {
             "magazine": 25,
             "reload": 2.5,
-            "interval": 0.5,
+            "interval": 0.25,
             "windup": 0,
             "speed": 2000,
             "range": 1500,
@@ -464116,10 +464148,10 @@
           "costIncrement": 25,
           "parameters": {
             "kind": "mg_burst",
-            "interval": 0.5,
+            "interval": 0.25,
             "burstInterval": 0.1,
             "count": 3,
-            "damage": 1250,
+            "damage": 1350,
             "speed": 2000,
             "lifetime": 1,
             "spread": 1,
@@ -464160,7 +464192,7 @@
           "burst": {
             "count": 3,
             "interval": 0.1,
-            "cooldown": 0.5
+            "cooldown": 0.25
           },
           "fireCycle": [
             {
@@ -464194,12 +464226,12 @@
               }
             ]
           },
-          "burstRecovery": 0.5,
+          "burstRecovery": 0.25,
           "movementPenaltyPercent": 5,
           "damageProfile": {
             "direct": {
               "components": {
-                "shell": 1250
+                "shell": 1350
               },
               "dp": 100
             }
@@ -464397,9 +464429,9 @@
           "min": 2,
           "max": 3,
           "en": 20,
-          "damagePerShot": 1035,
+          "damagePerShot": 1350,
           "damageComponents": {
-            "shell": 1035
+            "shell": 1350
           },
           "hitsPerShot": 1,
           "partBreakModifier": 1,
@@ -464468,7 +464500,7 @@
           "tuning": {
             "magazine": 25,
             "reload": 2.5,
-            "interval": 0.5,
+            "interval": 0.25,
             "windup": 0,
             "speed": 1800,
             "range": 1500,
@@ -464486,8 +464518,8 @@
           "accuracyDefaultsVersion": 1,
           "costIncrement": 0,
           "parameters": {
-            "interval": 0.5,
-            "damage": 1035,
+            "interval": 0.25,
+            "damage": 1350,
             "speed": 1800,
             "lifetime": 1.0416666666666667,
             "spread": 1,
@@ -464507,7 +464539,7 @@
           "burst": {
             "count": 3,
             "interval": 0.13,
-            "cooldown": 0.5
+            "cooldown": 0.25
           },
           "fireCycle": [
             {
@@ -464541,8 +464573,16 @@
               }
             ]
           },
-          "burstRecovery": 0.5,
+          "burstRecovery": 0.25,
           "movementPenaltyPercent": 0,
+          "damageProfile": {
+            "direct": {
+              "dp": 90,
+              "components": {
+                "shell": 1350
+              }
+            }
+          },
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -468434,9 +468474,9 @@
             "min": 2,
             "max": 3,
             "en": 20,
-            "damagePerShot": 1250,
+            "damagePerShot": 1350,
             "damageComponents": {
-              "shell": 1250
+              "shell": 1350
             },
             "hitsPerShot": 1,
             "partBreakModifier": 1,
@@ -468505,7 +468545,7 @@
             "tuning": {
               "magazine": 25,
               "reload": 2.5,
-              "interval": 0.5,
+              "interval": 0.25,
               "windup": 0,
               "speed": 2000,
               "range": 1500,
@@ -468523,10 +468563,10 @@
             "costIncrement": 25,
             "parameters": {
               "kind": "mg_burst",
-              "interval": 0.5,
+              "interval": 0.25,
               "burstInterval": 0.1,
               "count": 3,
-              "damage": 1250,
+              "damage": 1350,
               "speed": 2000,
               "lifetime": 1,
               "spread": 1,
@@ -468567,7 +468607,7 @@
             "burst": {
               "count": 3,
               "interval": 0.1,
-              "cooldown": 0.5
+              "cooldown": 0.25
             },
             "fireCycle": [
               {
@@ -468601,12 +468641,12 @@
                 }
               ]
             },
-            "burstRecovery": 0.5,
+            "burstRecovery": 0.25,
             "movementPenaltyPercent": 5,
             "damageProfile": {
               "direct": {
                 "components": {
-                  "shell": 1250
+                  "shell": 1350
                 },
                 "dp": 100
               }
@@ -468813,9 +468853,9 @@
             "min": 2,
             "max": 3,
             "en": 20,
-            "damagePerShot": 1035,
+            "damagePerShot": 1350,
             "damageComponents": {
-              "shell": 1035
+              "shell": 1350
             },
             "hitsPerShot": 1,
             "partBreakModifier": 1,
@@ -468884,7 +468924,7 @@
             "tuning": {
               "magazine": 25,
               "reload": 2.5,
-              "interval": 0.5,
+              "interval": 0.25,
               "windup": 0,
               "speed": 1800,
               "range": 1500,
@@ -468902,8 +468942,8 @@
             "accuracyDefaultsVersion": 1,
             "costIncrement": 0,
             "parameters": {
-              "interval": 0.5,
-              "damage": 1035,
+              "interval": 0.25,
+              "damage": 1350,
               "speed": 1800,
               "lifetime": 1.0416666666666667,
               "spread": 1,
@@ -468923,7 +468963,7 @@
             "burst": {
               "count": 3,
               "interval": 0.13,
-              "cooldown": 0.5
+              "cooldown": 0.25
             },
             "fireCycle": [
               {
@@ -468957,8 +468997,16 @@
                 }
               ]
             },
-            "burstRecovery": 0.5,
+            "burstRecovery": 0.25,
             "movementPenaltyPercent": 0,
+            "damageProfile": {
+              "direct": {
+                "dp": 90,
+                "components": {
+                  "shell": 1350
+                }
+              }
+            },
             "continuousFirePose": false,
             "readyDisplayIndex": 0
           },
@@ -501200,9 +501248,9 @@
           "min": 2,
           "max": 3,
           "en": 20,
-          "damagePerShot": 1250,
+          "damagePerShot": 1350,
           "damageComponents": {
-            "shell": 1250
+            "shell": 1350
           },
           "hitsPerShot": 1,
           "partBreakModifier": 1,
@@ -501271,7 +501319,7 @@
           "tuning": {
             "magazine": 25,
             "reload": 2.5,
-            "interval": 0.5,
+            "interval": 0.25,
             "windup": 0,
             "speed": 2000,
             "range": 1500,
@@ -501289,10 +501337,10 @@
           "costIncrement": 25,
           "parameters": {
             "kind": "mg_burst",
-            "interval": 0.5,
+            "interval": 0.25,
             "burstInterval": 0.1,
             "count": 3,
-            "damage": 1250,
+            "damage": 1350,
             "speed": 2000,
             "lifetime": 1,
             "spread": 1,
@@ -501333,7 +501381,7 @@
           "burst": {
             "count": 3,
             "interval": 0.1,
-            "cooldown": 0.5
+            "cooldown": 0.25
           },
           "fireCycle": [
             {
@@ -501367,12 +501415,12 @@
               }
             ]
           },
-          "burstRecovery": 0.5,
+          "burstRecovery": 0.25,
           "movementPenaltyPercent": 5,
           "damageProfile": {
             "direct": {
               "components": {
-                "shell": 1250
+                "shell": 1350
               },
               "dp": 100
             }
@@ -504164,9 +504212,9 @@
             "min": 2,
             "max": 3,
             "en": 20,
-            "damagePerShot": 1250,
+            "damagePerShot": 1350,
             "damageComponents": {
-              "shell": 1250
+              "shell": 1350
             },
             "hitsPerShot": 1,
             "partBreakModifier": 1,
@@ -504235,7 +504283,7 @@
             "tuning": {
               "magazine": 25,
               "reload": 2.5,
-              "interval": 0.5,
+              "interval": 0.25,
               "windup": 0,
               "speed": 2000,
               "range": 1500,
@@ -504253,10 +504301,10 @@
             "costIncrement": 25,
             "parameters": {
               "kind": "mg_burst",
-              "interval": 0.5,
+              "interval": 0.25,
               "burstInterval": 0.1,
               "count": 3,
-              "damage": 1250,
+              "damage": 1350,
               "speed": 2000,
               "lifetime": 1,
               "spread": 1,
@@ -504297,7 +504345,7 @@
             "burst": {
               "count": 3,
               "interval": 0.1,
-              "cooldown": 0.5
+              "cooldown": 0.25
             },
             "fireCycle": [
               {
@@ -504331,12 +504379,12 @@
                 }
               ]
             },
-            "burstRecovery": 0.5,
+            "burstRecovery": 0.25,
             "movementPenaltyPercent": 5,
             "damageProfile": {
               "direct": {
                 "components": {
-                  "shell": 1250
+                  "shell": 1350
                 },
                 "dp": 100
               }
@@ -603100,9 +603148,9 @@
           "min": 2,
           "max": 3,
           "en": 20,
-          "damagePerShot": 900,
+          "damagePerShot": 1000,
           "damageComponents": {
-            "shell": 900
+            "shell": 1000
           },
           "hitsPerShot": 1,
           "partBreakModifier": 1,
@@ -603190,7 +603238,7 @@
           "costIncrement": 0,
           "parameters": {
             "interval": 0.13,
-            "damage": 900,
+            "damage": 1000,
             "speed": 1800,
             "lifetime": 1.0416666666666667,
             "spread": 3,
@@ -603211,6 +603259,14 @@
             "cooldown": 0.13
           },
           "movementPenaltyPercent": 0,
+          "damageProfile": {
+            "direct": {
+              "dp": 75,
+              "components": {
+                "shell": 1000
+              }
+            }
+          },
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -603396,9 +603452,9 @@
           "min": 2,
           "max": 3,
           "en": 20,
-          "damagePerShot": 1035,
+          "damagePerShot": 1350,
           "damageComponents": {
-            "shell": 1035
+            "shell": 1350
           },
           "hitsPerShot": 1,
           "partBreakModifier": 1,
@@ -603467,7 +603523,7 @@
           "tuning": {
             "magazine": 25,
             "reload": 2.5,
-            "interval": 0.5,
+            "interval": 0.25,
             "windup": 0,
             "speed": 1800,
             "range": 1500,
@@ -603485,8 +603541,8 @@
           "accuracyDefaultsVersion": 1,
           "costIncrement": 0,
           "parameters": {
-            "interval": 0.5,
-            "damage": 1035,
+            "interval": 0.25,
+            "damage": 1350,
             "speed": 1800,
             "lifetime": 1.0416666666666667,
             "spread": 1,
@@ -603506,7 +603562,7 @@
           "burst": {
             "count": 3,
             "interval": 0.13,
-            "cooldown": 0.5
+            "cooldown": 0.25
           },
           "fireCycle": [
             {
@@ -603540,8 +603596,16 @@
               }
             ]
           },
-          "burstRecovery": 0.5,
+          "burstRecovery": 0.25,
           "movementPenaltyPercent": 0,
+          "damageProfile": {
+            "direct": {
+              "dp": 90,
+              "components": {
+                "shell": 1350
+              }
+            }
+          },
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -605959,9 +606023,9 @@
             "min": 2,
             "max": 3,
             "en": 20,
-            "damagePerShot": 900,
+            "damagePerShot": 1000,
             "damageComponents": {
-              "shell": 900
+              "shell": 1000
             },
             "hitsPerShot": 1,
             "partBreakModifier": 1,
@@ -606049,7 +606113,7 @@
             "costIncrement": 0,
             "parameters": {
               "interval": 0.13,
-              "damage": 900,
+              "damage": 1000,
               "speed": 1800,
               "lifetime": 1.0416666666666667,
               "spread": 3,
@@ -606070,6 +606134,14 @@
               "cooldown": 0.13
             },
             "movementPenaltyPercent": 0,
+            "damageProfile": {
+              "direct": {
+                "dp": 75,
+                "components": {
+                  "shell": 1000
+                }
+              }
+            },
             "continuousFirePose": false,
             "readyDisplayIndex": 0
           },
@@ -606264,9 +606336,9 @@
             "min": 2,
             "max": 3,
             "en": 20,
-            "damagePerShot": 1035,
+            "damagePerShot": 1350,
             "damageComponents": {
-              "shell": 1035
+              "shell": 1350
             },
             "hitsPerShot": 1,
             "partBreakModifier": 1,
@@ -606335,7 +606407,7 @@
             "tuning": {
               "magazine": 25,
               "reload": 2.5,
-              "interval": 0.5,
+              "interval": 0.25,
               "windup": 0,
               "speed": 1800,
               "range": 1500,
@@ -606353,8 +606425,8 @@
             "accuracyDefaultsVersion": 1,
             "costIncrement": 0,
             "parameters": {
-              "interval": 0.5,
-              "damage": 1035,
+              "interval": 0.25,
+              "damage": 1350,
               "speed": 1800,
               "lifetime": 1.0416666666666667,
               "spread": 1,
@@ -606374,7 +606446,7 @@
             "burst": {
               "count": 3,
               "interval": 0.13,
-              "cooldown": 0.5
+              "cooldown": 0.25
             },
             "fireCycle": [
               {
@@ -606408,8 +606480,16 @@
                 }
               ]
             },
-            "burstRecovery": 0.5,
+            "burstRecovery": 0.25,
             "movementPenaltyPercent": 0,
+            "damageProfile": {
+              "direct": {
+                "dp": 90,
+                "components": {
+                  "shell": 1350
+                }
+              }
+            },
             "continuousFirePose": false,
             "readyDisplayIndex": 0
           },
@@ -619884,9 +619964,9 @@
           "min": 2,
           "max": 3,
           "en": 20,
-          "damagePerShot": 1250,
+          "damagePerShot": 1350,
           "damageComponents": {
-            "shell": 1250
+            "shell": 1350
           },
           "hitsPerShot": 1,
           "partBreakModifier": 1,
@@ -619955,7 +620035,7 @@
           "tuning": {
             "magazine": 25,
             "reload": 2.5,
-            "interval": 0.5,
+            "interval": 0.25,
             "windup": 0,
             "speed": 2000,
             "range": 1500,
@@ -619974,10 +620054,10 @@
           "costIncrement": 25,
           "parameters": {
             "kind": "mg_burst",
-            "interval": 0.5,
+            "interval": 0.25,
             "burstInterval": 0.1,
             "count": 3,
-            "damage": 1250,
+            "damage": 1350,
             "speed": 2000,
             "lifetime": 1,
             "spread": 1,
@@ -620018,7 +620098,7 @@
           "burst": {
             "count": 3,
             "interval": 0.1,
-            "cooldown": 0.5
+            "cooldown": 0.25
           },
           "fireCycle": [
             {
@@ -620052,12 +620132,12 @@
               }
             ]
           },
-          "burstRecovery": 0.5,
+          "burstRecovery": 0.25,
           "movementPenaltyPercent": 5,
           "damageProfile": {
             "direct": {
               "components": {
-                "shell": 1250
+                "shell": 1350
               },
               "dp": 100
             }
@@ -622806,9 +622886,9 @@
             "min": 2,
             "max": 3,
             "en": 20,
-            "damagePerShot": 1250,
+            "damagePerShot": 1350,
             "damageComponents": {
-              "shell": 1250
+              "shell": 1350
             },
             "hitsPerShot": 1,
             "partBreakModifier": 1,
@@ -622877,7 +622957,7 @@
             "tuning": {
               "magazine": 25,
               "reload": 2.5,
-              "interval": 0.5,
+              "interval": 0.25,
               "windup": 0,
               "speed": 2000,
               "range": 1500,
@@ -622896,10 +622976,10 @@
             "costIncrement": 25,
             "parameters": {
               "kind": "mg_burst",
-              "interval": 0.5,
+              "interval": 0.25,
               "burstInterval": 0.1,
               "count": 3,
-              "damage": 1250,
+              "damage": 1350,
               "speed": 2000,
               "lifetime": 1,
               "spread": 1,
@@ -622940,7 +623020,7 @@
             "burst": {
               "count": 3,
               "interval": 0.1,
-              "cooldown": 0.5
+              "cooldown": 0.25
             },
             "fireCycle": [
               {
@@ -622974,12 +623054,12 @@
                 }
               ]
             },
-            "burstRecovery": 0.5,
+            "burstRecovery": 0.25,
             "movementPenaltyPercent": 5,
             "damageProfile": {
               "direct": {
                 "components": {
-                  "shell": 1250
+                  "shell": 1350
                 },
                 "dp": 100
               }
@@ -638012,9 +638092,9 @@
           "min": 2,
           "max": 3,
           "en": 20,
-          "damagePerShot": 1250,
+          "damagePerShot": 1350,
           "damageComponents": {
-            "shell": 1250
+            "shell": 1350
           },
           "hitsPerShot": 1,
           "partBreakModifier": 1,
@@ -638083,7 +638163,7 @@
           "tuning": {
             "magazine": 25,
             "reload": 2.5,
-            "interval": 0.5,
+            "interval": 0.25,
             "windup": 0,
             "speed": 2000,
             "range": 1500,
@@ -638102,10 +638182,10 @@
           "costIncrement": 25,
           "parameters": {
             "kind": "mg_burst",
-            "interval": 0.5,
+            "interval": 0.25,
             "burstInterval": 0.1,
             "count": 3,
-            "damage": 1250,
+            "damage": 1350,
             "speed": 2000,
             "lifetime": 1,
             "spread": 1,
@@ -638146,7 +638226,7 @@
           "burst": {
             "count": 3,
             "interval": 0.1,
-            "cooldown": 0.5
+            "cooldown": 0.25
           },
           "fireCycle": [
             {
@@ -638180,12 +638260,12 @@
               }
             ]
           },
-          "burstRecovery": 0.5,
+          "burstRecovery": 0.25,
           "movementPenaltyPercent": 5,
           "damageProfile": {
             "direct": {
               "components": {
-                "shell": 1250
+                "shell": 1350
               },
               "dp": 100
             }
@@ -641442,9 +641522,9 @@
             "min": 2,
             "max": 3,
             "en": 20,
-            "damagePerShot": 1250,
+            "damagePerShot": 1350,
             "damageComponents": {
-              "shell": 1250
+              "shell": 1350
             },
             "hitsPerShot": 1,
             "partBreakModifier": 1,
@@ -641513,7 +641593,7 @@
             "tuning": {
               "magazine": 25,
               "reload": 2.5,
-              "interval": 0.5,
+              "interval": 0.25,
               "windup": 0,
               "speed": 2000,
               "range": 1500,
@@ -641532,10 +641612,10 @@
             "costIncrement": 25,
             "parameters": {
               "kind": "mg_burst",
-              "interval": 0.5,
+              "interval": 0.25,
               "burstInterval": 0.1,
               "count": 3,
-              "damage": 1250,
+              "damage": 1350,
               "speed": 2000,
               "lifetime": 1,
               "spread": 1,
@@ -641576,7 +641656,7 @@
             "burst": {
               "count": 3,
               "interval": 0.1,
-              "cooldown": 0.5
+              "cooldown": 0.25
             },
             "fireCycle": [
               {
@@ -641610,12 +641690,12 @@
                 }
               ]
             },
-            "burstRecovery": 0.5,
+            "burstRecovery": 0.25,
             "movementPenaltyPercent": 5,
             "damageProfile": {
               "direct": {
                 "components": {
-                  "shell": 1250
+                  "shell": 1350
                 },
                 "dp": 100
               }
@@ -656209,9 +656289,9 @@
           "min": 2,
           "max": 3,
           "en": 20,
-          "damagePerShot": 1250,
+          "damagePerShot": 1350,
           "damageComponents": {
-            "shell": 1250
+            "shell": 1350
           },
           "hitsPerShot": 1,
           "partBreakModifier": 1,
@@ -656280,7 +656360,7 @@
           "tuning": {
             "magazine": 25,
             "reload": 2.5,
-            "interval": 0.5,
+            "interval": 0.25,
             "windup": 0,
             "speed": 2000,
             "range": 1500,
@@ -656299,10 +656379,10 @@
           "costIncrement": 25,
           "parameters": {
             "kind": "mg_burst",
-            "interval": 0.5,
+            "interval": 0.25,
             "burstInterval": 0.1,
             "count": 3,
-            "damage": 1250,
+            "damage": 1350,
             "speed": 2000,
             "lifetime": 1,
             "spread": 1,
@@ -656343,7 +656423,7 @@
           "burst": {
             "count": 3,
             "interval": 0.1,
-            "cooldown": 0.5
+            "cooldown": 0.25
           },
           "fireCycle": [
             {
@@ -656377,12 +656457,12 @@
               }
             ]
           },
-          "burstRecovery": 0.5,
+          "burstRecovery": 0.25,
           "movementPenaltyPercent": 5,
           "damageProfile": {
             "direct": {
               "components": {
-                "shell": 1250
+                "shell": 1350
               },
               "dp": 100
             }
@@ -659316,9 +659396,9 @@
             "min": 2,
             "max": 3,
             "en": 20,
-            "damagePerShot": 1250,
+            "damagePerShot": 1350,
             "damageComponents": {
-              "shell": 1250
+              "shell": 1350
             },
             "hitsPerShot": 1,
             "partBreakModifier": 1,
@@ -659387,7 +659467,7 @@
             "tuning": {
               "magazine": 25,
               "reload": 2.5,
-              "interval": 0.5,
+              "interval": 0.25,
               "windup": 0,
               "speed": 2000,
               "range": 1500,
@@ -659406,10 +659486,10 @@
             "costIncrement": 25,
             "parameters": {
               "kind": "mg_burst",
-              "interval": 0.5,
+              "interval": 0.25,
               "burstInterval": 0.1,
               "count": 3,
-              "damage": 1250,
+              "damage": 1350,
               "speed": 2000,
               "lifetime": 1,
               "spread": 1,
@@ -659450,7 +659530,7 @@
             "burst": {
               "count": 3,
               "interval": 0.1,
-              "cooldown": 0.5
+              "cooldown": 0.25
             },
             "fireCycle": [
               {
@@ -659484,12 +659564,12 @@
                 }
               ]
             },
-            "burstRecovery": 0.5,
+            "burstRecovery": 0.25,
             "movementPenaltyPercent": 5,
             "damageProfile": {
               "direct": {
                 "components": {
-                  "shell": 1250
+                  "shell": 1350
                 },
                 "dp": 100
               }
@@ -819713,9 +819793,9 @@
           "min": 2,
           "max": 3,
           "en": 20,
-          "damagePerShot": 900,
+          "damagePerShot": 1000,
           "damageComponents": {
-            "shell": 900
+            "shell": 1000
           },
           "hitsPerShot": 1,
           "partBreakModifier": 1,
@@ -819803,7 +819883,7 @@
           "costIncrement": 0,
           "parameters": {
             "interval": 0.13,
-            "damage": 900,
+            "damage": 1000,
             "speed": 1800,
             "lifetime": 1.0416666666666667,
             "spread": 3,
@@ -819824,6 +819904,14 @@
             "cooldown": 0.13
           },
           "movementPenaltyPercent": 0,
+          "damageProfile": {
+            "direct": {
+              "dp": 75,
+              "components": {
+                "shell": 1000
+              }
+            }
+          },
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -821072,9 +821160,9 @@
           "min": 2,
           "max": 3,
           "en": 20,
-          "damagePerShot": 1035,
+          "damagePerShot": 1350,
           "damageComponents": {
-            "shell": 1035
+            "shell": 1350
           },
           "hitsPerShot": 1,
           "partBreakModifier": 1,
@@ -821143,7 +821231,7 @@
           "tuning": {
             "magazine": 25,
             "reload": 2.5,
-            "interval": 0.5,
+            "interval": 0.25,
             "windup": 0,
             "speed": 1800,
             "range": 1500,
@@ -821161,8 +821249,8 @@
           "accuracyDefaultsVersion": 1,
           "costIncrement": 0,
           "parameters": {
-            "interval": 0.5,
-            "damage": 1035,
+            "interval": 0.25,
+            "damage": 1350,
             "speed": 1800,
             "lifetime": 1.0416666666666667,
             "spread": 1,
@@ -821182,7 +821270,7 @@
           "burst": {
             "count": 3,
             "interval": 0.13,
-            "cooldown": 0.5
+            "cooldown": 0.25
           },
           "fireCycle": [
             {
@@ -821216,8 +821304,16 @@
               }
             ]
           },
-          "burstRecovery": 0.5,
+          "burstRecovery": 0.25,
           "movementPenaltyPercent": 0,
+          "damageProfile": {
+            "direct": {
+              "dp": 90,
+              "components": {
+                "shell": 1350
+              }
+            }
+          },
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -823916,9 +824012,9 @@
             "min": 2,
             "max": 3,
             "en": 20,
-            "damagePerShot": 900,
+            "damagePerShot": 1000,
             "damageComponents": {
-              "shell": 900
+              "shell": 1000
             },
             "hitsPerShot": 1,
             "partBreakModifier": 1,
@@ -824006,7 +824102,7 @@
             "costIncrement": 0,
             "parameters": {
               "interval": 0.13,
-              "damage": 900,
+              "damage": 1000,
               "speed": 1800,
               "lifetime": 1.0416666666666667,
               "spread": 3,
@@ -824027,6 +824123,14 @@
               "cooldown": 0.13
             },
             "movementPenaltyPercent": 0,
+            "damageProfile": {
+              "direct": {
+                "dp": 75,
+                "components": {
+                  "shell": 1000
+                }
+              }
+            },
             "continuousFirePose": false,
             "readyDisplayIndex": 0
           },
@@ -825311,9 +825415,9 @@
             "min": 2,
             "max": 3,
             "en": 20,
-            "damagePerShot": 1035,
+            "damagePerShot": 1350,
             "damageComponents": {
-              "shell": 1035
+              "shell": 1350
             },
             "hitsPerShot": 1,
             "partBreakModifier": 1,
@@ -825382,7 +825486,7 @@
             "tuning": {
               "magazine": 25,
               "reload": 2.5,
-              "interval": 0.5,
+              "interval": 0.25,
               "windup": 0,
               "speed": 1800,
               "range": 1500,
@@ -825400,8 +825504,8 @@
             "accuracyDefaultsVersion": 1,
             "costIncrement": 0,
             "parameters": {
-              "interval": 0.5,
-              "damage": 1035,
+              "interval": 0.25,
+              "damage": 1350,
               "speed": 1800,
               "lifetime": 1.0416666666666667,
               "spread": 1,
@@ -825421,7 +825525,7 @@
             "burst": {
               "count": 3,
               "interval": 0.13,
-              "cooldown": 0.5
+              "cooldown": 0.25
             },
             "fireCycle": [
               {
@@ -825455,8 +825559,16 @@
                 }
               ]
             },
-            "burstRecovery": 0.5,
+            "burstRecovery": 0.25,
             "movementPenaltyPercent": 0,
+            "damageProfile": {
+              "direct": {
+                "dp": 90,
+                "components": {
+                  "shell": 1350
+                }
+              }
+            },
             "continuousFirePose": false,
             "readyDisplayIndex": 0
           },
@@ -842114,9 +842226,9 @@
           "min": 2,
           "max": 3,
           "en": 20,
-          "damagePerShot": 900,
+          "damagePerShot": 1000,
           "damageComponents": {
-            "shell": 900
+            "shell": 1000
           },
           "hitsPerShot": 1,
           "partBreakModifier": 1,
@@ -842204,7 +842316,7 @@
           "costIncrement": 0,
           "parameters": {
             "interval": 0.13,
-            "damage": 900,
+            "damage": 1000,
             "speed": 1800,
             "lifetime": 1.0416666666666667,
             "spread": 3,
@@ -842225,6 +842337,14 @@
             "cooldown": 0.13
           },
           "movementPenaltyPercent": 0,
+          "damageProfile": {
+            "direct": {
+              "dp": 75,
+              "components": {
+                "shell": 1000
+              }
+            }
+          },
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -843867,9 +843987,9 @@
           "min": 2,
           "max": 3,
           "en": 20,
-          "damagePerShot": 1035,
+          "damagePerShot": 1350,
           "damageComponents": {
-            "shell": 1035
+            "shell": 1350
           },
           "hitsPerShot": 1,
           "partBreakModifier": 1,
@@ -843938,7 +844058,7 @@
           "tuning": {
             "magazine": 25,
             "reload": 2.5,
-            "interval": 0.5,
+            "interval": 0.25,
             "windup": 0,
             "speed": 1800,
             "range": 1500,
@@ -843956,8 +844076,8 @@
           "accuracyDefaultsVersion": 1,
           "costIncrement": 0,
           "parameters": {
-            "interval": 0.5,
-            "damage": 1035,
+            "interval": 0.25,
+            "damage": 1350,
             "speed": 1800,
             "lifetime": 1.0416666666666667,
             "spread": 1,
@@ -843977,7 +844097,7 @@
           "burst": {
             "count": 3,
             "interval": 0.13,
-            "cooldown": 0.5
+            "cooldown": 0.25
           },
           "fireCycle": [
             {
@@ -844011,8 +844131,16 @@
               }
             ]
           },
-          "burstRecovery": 0.5,
+          "burstRecovery": 0.25,
           "movementPenaltyPercent": 0,
+          "damageProfile": {
+            "direct": {
+              "dp": 90,
+              "components": {
+                "shell": 1350
+              }
+            }
+          },
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -845949,9 +846077,9 @@
             "min": 2,
             "max": 3,
             "en": 20,
-            "damagePerShot": 900,
+            "damagePerShot": 1000,
             "damageComponents": {
-              "shell": 900
+              "shell": 1000
             },
             "hitsPerShot": 1,
             "partBreakModifier": 1,
@@ -846039,7 +846167,7 @@
             "costIncrement": 0,
             "parameters": {
               "interval": 0.13,
-              "damage": 900,
+              "damage": 1000,
               "speed": 1800,
               "lifetime": 1.0416666666666667,
               "spread": 3,
@@ -846060,6 +846188,14 @@
               "cooldown": 0.13
             },
             "movementPenaltyPercent": 0,
+            "damageProfile": {
+              "direct": {
+                "dp": 75,
+                "components": {
+                  "shell": 1000
+                }
+              }
+            },
             "continuousFirePose": false,
             "readyDisplayIndex": 0
           },
@@ -847751,9 +847887,9 @@
             "min": 2,
             "max": 3,
             "en": 20,
-            "damagePerShot": 1035,
+            "damagePerShot": 1350,
             "damageComponents": {
-              "shell": 1035
+              "shell": 1350
             },
             "hitsPerShot": 1,
             "partBreakModifier": 1,
@@ -847822,7 +847958,7 @@
             "tuning": {
               "magazine": 25,
               "reload": 2.5,
-              "interval": 0.5,
+              "interval": 0.25,
               "windup": 0,
               "speed": 1800,
               "range": 1500,
@@ -847840,8 +847976,8 @@
             "accuracyDefaultsVersion": 1,
             "costIncrement": 0,
             "parameters": {
-              "interval": 0.5,
-              "damage": 1035,
+              "interval": 0.25,
+              "damage": 1350,
               "speed": 1800,
               "lifetime": 1.0416666666666667,
               "spread": 1,
@@ -847861,7 +847997,7 @@
             "burst": {
               "count": 3,
               "interval": 0.13,
-              "cooldown": 0.5
+              "cooldown": 0.25
             },
             "fireCycle": [
               {
@@ -847895,8 +848031,16 @@
                 }
               ]
             },
-            "burstRecovery": 0.5,
+            "burstRecovery": 0.25,
             "movementPenaltyPercent": 0,
+            "damageProfile": {
+              "direct": {
+                "dp": 90,
+                "components": {
+                  "shell": 1350
+                }
+              }
+            },
             "continuousFirePose": false,
             "readyDisplayIndex": 0
           },
@@ -964624,9 +964768,9 @@
           "min": 2,
           "max": 3,
           "en": 20,
-          "damagePerShot": 900,
+          "damagePerShot": 1000,
           "damageComponents": {
-            "shell": 900
+            "shell": 1000
           },
           "hitsPerShot": 1,
           "partBreakModifier": 1,
@@ -964714,7 +964858,7 @@
           "costIncrement": 0,
           "parameters": {
             "interval": 0.13,
-            "damage": 900,
+            "damage": 1000,
             "speed": 1800,
             "lifetime": 1.0416666666666667,
             "spread": 3,
@@ -964735,6 +964879,14 @@
             "cooldown": 0.13
           },
           "movementPenaltyPercent": 0,
+          "damageProfile": {
+            "direct": {
+              "dp": 75,
+              "components": {
+                "shell": 1000
+              }
+            }
+          },
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -966989,9 +967141,9 @@
           "min": 2,
           "max": 3,
           "en": 20,
-          "damagePerShot": 1035,
+          "damagePerShot": 1350,
           "damageComponents": {
-            "shell": 1035
+            "shell": 1350
           },
           "hitsPerShot": 1,
           "partBreakModifier": 1,
@@ -967060,7 +967212,7 @@
           "tuning": {
             "magazine": 25,
             "reload": 2.5,
-            "interval": 0.5,
+            "interval": 0.25,
             "windup": 0,
             "speed": 1800,
             "range": 1500,
@@ -967078,8 +967230,8 @@
           "accuracyDefaultsVersion": 1,
           "costIncrement": 0,
           "parameters": {
-            "interval": 0.5,
-            "damage": 1035,
+            "interval": 0.25,
+            "damage": 1350,
             "speed": 1800,
             "lifetime": 1.0416666666666667,
             "spread": 1,
@@ -967099,7 +967251,7 @@
           "burst": {
             "count": 3,
             "interval": 0.13,
-            "cooldown": 0.5
+            "cooldown": 0.25
           },
           "fireCycle": [
             {
@@ -967133,8 +967285,16 @@
               }
             ]
           },
-          "burstRecovery": 0.5,
+          "burstRecovery": 0.25,
           "movementPenaltyPercent": 0,
+          "damageProfile": {
+            "direct": {
+              "dp": 90,
+              "components": {
+                "shell": 1350
+              }
+            }
+          },
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -969276,9 +969436,9 @@
             "min": 2,
             "max": 3,
             "en": 20,
-            "damagePerShot": 900,
+            "damagePerShot": 1000,
             "damageComponents": {
-              "shell": 900
+              "shell": 1000
             },
             "hitsPerShot": 1,
             "partBreakModifier": 1,
@@ -969366,7 +969526,7 @@
             "costIncrement": 0,
             "parameters": {
               "interval": 0.13,
-              "damage": 900,
+              "damage": 1000,
               "speed": 1800,
               "lifetime": 1.0416666666666667,
               "spread": 3,
@@ -969387,6 +969547,14 @@
               "cooldown": 0.13
             },
             "movementPenaltyPercent": 0,
+            "damageProfile": {
+              "direct": {
+                "dp": 75,
+                "components": {
+                  "shell": 1000
+                }
+              }
+            },
             "continuousFirePose": false,
             "readyDisplayIndex": 0
           },
@@ -971704,9 +971872,9 @@
             "min": 2,
             "max": 3,
             "en": 20,
-            "damagePerShot": 1035,
+            "damagePerShot": 1350,
             "damageComponents": {
-              "shell": 1035
+              "shell": 1350
             },
             "hitsPerShot": 1,
             "partBreakModifier": 1,
@@ -971775,7 +971943,7 @@
             "tuning": {
               "magazine": 25,
               "reload": 2.5,
-              "interval": 0.5,
+              "interval": 0.25,
               "windup": 0,
               "speed": 1800,
               "range": 1500,
@@ -971793,8 +971961,8 @@
             "accuracyDefaultsVersion": 1,
             "costIncrement": 0,
             "parameters": {
-              "interval": 0.5,
-              "damage": 1035,
+              "interval": 0.25,
+              "damage": 1350,
               "speed": 1800,
               "lifetime": 1.0416666666666667,
               "spread": 1,
@@ -971814,7 +971982,7 @@
             "burst": {
               "count": 3,
               "interval": 0.13,
-              "cooldown": 0.5
+              "cooldown": 0.25
             },
             "fireCycle": [
               {
@@ -971848,8 +972016,16 @@
                 }
               ]
             },
-            "burstRecovery": 0.5,
+            "burstRecovery": 0.25,
             "movementPenaltyPercent": 0,
+            "damageProfile": {
+              "direct": {
+                "dp": 90,
+                "components": {
+                  "shell": 1350
+                }
+              }
+            },
             "continuousFirePose": false,
             "readyDisplayIndex": 0
           },
@@ -987302,9 +987478,9 @@
           "min": 2,
           "max": 3,
           "en": 20,
-          "damagePerShot": 900,
+          "damagePerShot": 1000,
           "damageComponents": {
-            "shell": 900
+            "shell": 1000
           },
           "hitsPerShot": 1,
           "partBreakModifier": 1,
@@ -987392,7 +987568,7 @@
           "costIncrement": 0,
           "parameters": {
             "interval": 0.13,
-            "damage": 900,
+            "damage": 1000,
             "speed": 1800,
             "lifetime": 1.0416666666666667,
             "spread": 3,
@@ -987413,6 +987589,14 @@
             "cooldown": 0.13
           },
           "movementPenaltyPercent": 0,
+          "damageProfile": {
+            "direct": {
+              "dp": 75,
+              "components": {
+                "shell": 1000
+              }
+            }
+          },
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -989897,9 +990081,9 @@
           "min": 2,
           "max": 3,
           "en": 20,
-          "damagePerShot": 1035,
+          "damagePerShot": 1350,
           "damageComponents": {
-            "shell": 1035
+            "shell": 1350
           },
           "hitsPerShot": 1,
           "partBreakModifier": 1,
@@ -989968,7 +990152,7 @@
           "tuning": {
             "magazine": 25,
             "reload": 2.5,
-            "interval": 0.5,
+            "interval": 0.25,
             "windup": 0,
             "speed": 1800,
             "range": 1500,
@@ -989986,8 +990170,8 @@
           "accuracyDefaultsVersion": 1,
           "costIncrement": 0,
           "parameters": {
-            "interval": 0.5,
-            "damage": 1035,
+            "interval": 0.25,
+            "damage": 1350,
             "speed": 1800,
             "lifetime": 1.0416666666666667,
             "spread": 1,
@@ -990007,7 +990191,7 @@
           "burst": {
             "count": 3,
             "interval": 0.13,
-            "cooldown": 0.5
+            "cooldown": 0.25
           },
           "fireCycle": [
             {
@@ -990041,8 +990225,16 @@
               }
             ]
           },
-          "burstRecovery": 0.5,
+          "burstRecovery": 0.25,
           "movementPenaltyPercent": 0,
+          "damageProfile": {
+            "direct": {
+              "dp": 90,
+              "components": {
+                "shell": 1350
+              }
+            }
+          },
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -992187,9 +992379,9 @@
             "min": 2,
             "max": 3,
             "en": 20,
-            "damagePerShot": 900,
+            "damagePerShot": 1000,
             "damageComponents": {
-              "shell": 900
+              "shell": 1000
             },
             "hitsPerShot": 1,
             "partBreakModifier": 1,
@@ -992277,7 +992469,7 @@
             "costIncrement": 0,
             "parameters": {
               "interval": 0.13,
-              "damage": 900,
+              "damage": 1000,
               "speed": 1800,
               "lifetime": 1.0416666666666667,
               "spread": 3,
@@ -992298,6 +992490,14 @@
               "cooldown": 0.13
             },
             "movementPenaltyPercent": 0,
+            "damageProfile": {
+              "direct": {
+                "dp": 75,
+                "components": {
+                  "shell": 1000
+                }
+              }
+            },
             "continuousFirePose": false,
             "readyDisplayIndex": 0
           },
@@ -994853,9 +995053,9 @@
             "min": 2,
             "max": 3,
             "en": 20,
-            "damagePerShot": 1035,
+            "damagePerShot": 1350,
             "damageComponents": {
-              "shell": 1035
+              "shell": 1350
             },
             "hitsPerShot": 1,
             "partBreakModifier": 1,
@@ -994924,7 +995124,7 @@
             "tuning": {
               "magazine": 25,
               "reload": 2.5,
-              "interval": 0.5,
+              "interval": 0.25,
               "windup": 0,
               "speed": 1800,
               "range": 1500,
@@ -994942,8 +995142,8 @@
             "accuracyDefaultsVersion": 1,
             "costIncrement": 0,
             "parameters": {
-              "interval": 0.5,
-              "damage": 1035,
+              "interval": 0.25,
+              "damage": 1350,
               "speed": 1800,
               "lifetime": 1.0416666666666667,
               "spread": 1,
@@ -994963,7 +995163,7 @@
             "burst": {
               "count": 3,
               "interval": 0.13,
-              "cooldown": 0.5
+              "cooldown": 0.25
             },
             "fireCycle": [
               {
@@ -994997,8 +995197,16 @@
                 }
               ]
             },
-            "burstRecovery": 0.5,
+            "burstRecovery": 0.25,
             "movementPenaltyPercent": 0,
+            "damageProfile": {
+              "direct": {
+                "dp": 90,
+                "components": {
+                  "shell": 1350
+                }
+              }
+            },
             "continuousFirePose": false,
             "readyDisplayIndex": 0
           },
@@ -1113659,9 +1113867,9 @@
           "min": 2,
           "max": 3,
           "en": 20,
-          "damagePerShot": 900,
+          "damagePerShot": 1000,
           "damageComponents": {
-            "shell": 900
+            "shell": 1000
           },
           "hitsPerShot": 1,
           "partBreakModifier": 1,
@@ -1113749,7 +1113957,7 @@
           "costIncrement": 0,
           "parameters": {
             "interval": 0.13,
-            "damage": 900,
+            "damage": 1000,
             "speed": 1800,
             "lifetime": 1.0416666666666667,
             "spread": 3,
@@ -1113770,6 +1113978,14 @@
             "cooldown": 0.13
           },
           "movementPenaltyPercent": 0,
+          "damageProfile": {
+            "direct": {
+              "dp": 75,
+              "components": {
+                "shell": 1000
+              }
+            }
+          },
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -1113959,9 +1114175,9 @@
           "min": 2,
           "max": 3,
           "en": 20,
-          "damagePerShot": 1035,
+          "damagePerShot": 1350,
           "damageComponents": {
-            "shell": 1035
+            "shell": 1350
           },
           "hitsPerShot": 1,
           "partBreakModifier": 1,
@@ -1114030,7 +1114246,7 @@
           "tuning": {
             "magazine": 25,
             "reload": 2.5,
-            "interval": 0.5,
+            "interval": 0.25,
             "windup": 0,
             "speed": 1800,
             "range": 1500,
@@ -1114048,8 +1114264,8 @@
           "accuracyDefaultsVersion": 1,
           "costIncrement": 0,
           "parameters": {
-            "interval": 0.5,
-            "damage": 1035,
+            "interval": 0.25,
+            "damage": 1350,
             "speed": 1800,
             "lifetime": 1.0416666666666667,
             "spread": 1,
@@ -1114069,7 +1114285,7 @@
           "burst": {
             "count": 3,
             "interval": 0.13,
-            "cooldown": 0.5
+            "cooldown": 0.25
           },
           "fireCycle": [
             {
@@ -1114103,8 +1114319,16 @@
               }
             ]
           },
-          "burstRecovery": 0.5,
+          "burstRecovery": 0.25,
           "movementPenaltyPercent": 0,
+          "damageProfile": {
+            "direct": {
+              "dp": 90,
+              "components": {
+                "shell": 1350
+              }
+            }
+          },
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -1115801,9 +1116025,9 @@
             "min": 2,
             "max": 3,
             "en": 20,
-            "damagePerShot": 900,
+            "damagePerShot": 1000,
             "damageComponents": {
-              "shell": 900
+              "shell": 1000
             },
             "hitsPerShot": 1,
             "partBreakModifier": 1,
@@ -1115891,7 +1116115,7 @@
             "costIncrement": 0,
             "parameters": {
               "interval": 0.13,
-              "damage": 900,
+              "damage": 1000,
               "speed": 1800,
               "lifetime": 1.0416666666666667,
               "spread": 3,
@@ -1115912,6 +1116136,14 @@
               "cooldown": 0.13
             },
             "movementPenaltyPercent": 0,
+            "damageProfile": {
+              "direct": {
+                "dp": 75,
+                "components": {
+                  "shell": 1000
+                }
+              }
+            },
             "continuousFirePose": false,
             "readyDisplayIndex": 0
           },
@@ -1116110,9 +1116342,9 @@
             "min": 2,
             "max": 3,
             "en": 20,
-            "damagePerShot": 1035,
+            "damagePerShot": 1350,
             "damageComponents": {
-              "shell": 1035
+              "shell": 1350
             },
             "hitsPerShot": 1,
             "partBreakModifier": 1,
@@ -1116181,7 +1116413,7 @@
             "tuning": {
               "magazine": 25,
               "reload": 2.5,
-              "interval": 0.5,
+              "interval": 0.25,
               "windup": 0,
               "speed": 1800,
               "range": 1500,
@@ -1116199,8 +1116431,8 @@
             "accuracyDefaultsVersion": 1,
             "costIncrement": 0,
             "parameters": {
-              "interval": 0.5,
-              "damage": 1035,
+              "interval": 0.25,
+              "damage": 1350,
               "speed": 1800,
               "lifetime": 1.0416666666666667,
               "spread": 1,
@@ -1116220,7 +1116452,7 @@
             "burst": {
               "count": 3,
               "interval": 0.13,
-              "cooldown": 0.5
+              "cooldown": 0.25
             },
             "fireCycle": [
               {
@@ -1116254,8 +1116486,16 @@
                 }
               ]
             },
-            "burstRecovery": 0.5,
+            "burstRecovery": 0.25,
             "movementPenaltyPercent": 0,
+            "damageProfile": {
+              "direct": {
+                "dp": 90,
+                "components": {
+                  "shell": 1350
+                }
+              }
+            },
             "continuousFirePose": false,
             "readyDisplayIndex": 0
           },
@@ -1155349,9 +1155589,9 @@
         "min": 2,
         "max": 3,
         "en": 20,
-        "damagePerShot": 1250,
+        "damagePerShot": 1350,
         "damageComponents": {
-          "shell": 1250
+          "shell": 1350
         },
         "hitsPerShot": 1,
         "partBreakModifier": 1,
@@ -1155420,7 +1155660,7 @@
         "tuning": {
           "magazine": 25,
           "reload": 2.5,
-          "interval": 0.5,
+          "interval": 0.25,
           "windup": 0,
           "speed": 2000,
           "range": 1500,
@@ -1155439,10 +1155679,10 @@
         "costIncrement": 25,
         "parameters": {
           "kind": "mg_burst",
-          "interval": 0.5,
+          "interval": 0.25,
           "burstInterval": 0.1,
           "count": 3,
-          "damage": 1250,
+          "damage": 1350,
           "speed": 2000,
           "lifetime": 1,
           "spread": 1,
@@ -1155483,7 +1155723,7 @@
         "burst": {
           "count": 3,
           "interval": 0.1,
-          "cooldown": 0.5
+          "cooldown": 0.25
         },
         "fireCycle": [
           {
@@ -1155517,12 +1155757,12 @@
             }
           ]
         },
-        "burstRecovery": 0.5,
+        "burstRecovery": 0.25,
         "movementPenaltyPercent": 5,
         "damageProfile": {
           "direct": {
             "components": {
-              "shell": 1250
+              "shell": 1350
             },
             "dp": 100
           }

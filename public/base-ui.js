@@ -374,7 +374,7 @@ export class BaseUI {
       detail.className = "armament-detail";
       detail.textContent =
         w.slot === "skill"
-          ? "E · 冲撞"
+          ? "副武器 · 冲撞"
           : w.type === "melee"
             ? `${w.combos?.length||1} \u6bb5\u683c\u6597`
             : `${w.energyMode === "magazine" ? "换弹 EN " + w.reloadEnergy : "射击 EN " + (w.energyCost || 0)} · ${w.burst ? w.burst.count + " 发一轮" : "射击间隔 " + w.tuning.interval + " 秒"}`;

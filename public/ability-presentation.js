@@ -6,14 +6,15 @@ export class AbilityPresentation{
   this.label=document.createElement('span');this.bar=document.createElement('div');this.fill=document.createElement('i');this.bar.append(this.fill);this.panel.append(this.label,this.bar);view.append(this.panel);
   this.clear();
  }
- clear(){this.canvas.hidden=true;this.panel.hidden=true;this.ctx.clearRect(0,0,this.canvas.width,this.canvas.height);}
+ clear(){if(!this.canvas.hidden){this.ctx.clearRect(0,0,this.canvas.width,this.canvas.height);this.canvas.hidden=true;}if(!this.panel.hidden)this.panel.hidden=true;}
  draw(data,images,a,time,enabled){
   if(!enabled||!a||a.hp<=0||a.entryActive){this.clear();return;}
+  const active=!!a.systemId&&time<a.systemUntil,charging=(a.systemCharge||0)>0;
+  if(!active&&!charging){this.clear();return;}
   const spec=systemAbility(data.unit,a),ctx=this.ctx;
   const width=Math.max(1,this.canvas.parentElement.clientWidth),height=Math.max(1,this.canvas.parentElement.clientHeight);
   if(this.canvas.width!==width||this.canvas.height!==height){this.canvas.width=width;this.canvas.height=height;}
   ctx.clearRect(0,0,width,height);
-  const active=!!a.systemId&&time<a.systemUntil,charging=(a.systemCharge||0)>0;
   this.panel.hidden=!active&&!charging;
   this.panel.classList.toggle('active',active);
   this.label.textContent=active?`${spec?.name||a.systemId} ${Math.ceil(Math.max(0,a.systemUntil-time))}s`:`${spec?.name||'SYSTEM'} START`;

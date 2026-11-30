@@ -173,7 +173,10 @@ export class LobbyUI {
         name.textContent =
           player.name + (player.id === room.host ? " · 房主" : "");
         const info = document.createElement("small");
-        info.textContent = `${player.disconnected ? "重连中" : player.id === room.host ? "房主" : player.ready ? "已准备" : "未准备"}`;
+        const status=player.disconnected?'disconnected':player.id===room.host?'host':player.ready?'ready':'waiting';
+        row.dataset.readyState=status;
+        info.className='room-ready-badge';
+        info.textContent={disconnected:'↻ 重连中',host:'★ 房主',ready:'✓ 已准备',waiting:'! 未准备'}[status];
         const text = document.createElement("div");
         text.append(name, info);
         row.append(icon, text);

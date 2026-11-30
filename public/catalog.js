@@ -146,6 +146,7 @@ export function weaponNeedsReload(actor,weapon,slot){
  return hasFiniteMagazine(weapon)&&(actor.ammo?.[slot]??0)<=0&&weapon.tuning?.reload>0&&actor.en>=(weapon.reloadEnergy||0)&&!(actor.reload>0&&actor.reloadSlot===slot)&&!(actor.secondaryReload>0&&actor.secondaryReloadSlot===slot);
 }
 export function weaponEnergyBlocked(actor,weapon,slot){
+  if(weapon.actionWeapon&&actor.overheated)return true;
   if(hasFiniteMagazine(weapon))return (actor.ammo?.[slot]??0)<=0 && !(actor.reload>0&&actor.reloadSlot===slot) && !(actor.secondaryReload>0&&actor.secondaryReloadSlot===slot) && actor.en<(weapon.reloadEnergy||0);
   return actor.en<(weapon.energyCost||0);
 }

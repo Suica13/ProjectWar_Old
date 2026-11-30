@@ -41,7 +41,8 @@ for (const file of fs.readdirSync(publicDir).filter((f) => f.endsWith(".js"))) {
     .replace(
       /from\s+(["'])\.\/(.*?)\1/g,
       (_, q, name) => `from ${q}projectwar/${name}${q}`,
-    );
+    ).replace(/(import\s*(?:\(\s*)?)(["'])\.\/(.*?)\2/g,
+      (_,prefix,q,name)=>`${prefix}${q}projectwar/${name}${q}`);
   imports["projectwar/" + file] =
     "data:text/javascript;base64," + Buffer.from(code).toString("base64");
 }

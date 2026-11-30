@@ -31,11 +31,14 @@ function enemyHeadquarters(world,team){const map=world.map;if(!map)return [];let
 function nearbyThreats(world,a){
  let state=threats.get(world);
  if(!state){state={grid:new SpatialGrid(512),time:NaN,out:[]};threats.set(world,state);}
- if(state.time!==world.time||state.source!==world.projectiles||state.count!==world.projectiles.length){state.time=world.time;state.source=world.projectiles;state.count=world.projectiles.length;state.grid.clear();
-  for(const p of world.projectiles){
+ if(state.time!==world.time||state.source!==world.projectiles||state.count>world.projectiles.length){state.time=world.time;state.source=world.projectiles;state.count=0;state.grid.clear();}
+ // New shots emitted earlier in this tick append to the existing grid, not a full rebuild.
+ if(state.count<world.projectiles.length){
+  for(let i=state.count;i<world.projectiles.length;i++){const p=world.projectiles[i];
    if(p.groundTarget){const model=world.data.roster?.[p.unitId]||world.data,r=(model.weapons[p.slot]?.nativePayload.ProjectileExplosionRange||35)*3+65;const g=p.groundTarget;state.grid.insert(p,g.x-r,g.y-r,g.x+r,g.y+r);}
    else{const d=p.speed*Math.min(.65,p.life),x=p.x+Math.cos(p.angle)*d,y=p.y+Math.sin(p.angle)*d;state.grid.insert(p,Math.min(p.x,x)-85,Math.min(p.y,y)-85,Math.max(p.x,x)+85,Math.max(p.y,y)+85);}
   }
+  state.count=world.projectiles.length;
  }
  const rx=Math.abs(a.vx||0)*.4,ry=Math.abs(a.vy||0)*.4;return state.grid.query(a.x-rx,a.y-ry,a.x+rx,a.y+ry,state.out);
 }

@@ -390,7 +390,7 @@ export class World {
       if(next.flight&&!a.input.flight)a.flightPending=true;
       if(next.transform&&!a.input.transform)a.transformPending=true;
       if(next.cycleSecondary&&!a.input.cycleSecondary)a.secondarySwitchPending=true;
-      if (next.skill && !a.input.skill) a.skillPending = true;
+      // Tackle is activated exclusively through the selected secondary slot.
       if (next.secondary && !a.input.secondary) a.secondaryPending = true;
       if (!isMeleeSlot(data,next.slot) || next.slot!==a.attack?.slot || next.guard) a.meleeBuffered = false;
       if (
@@ -1031,7 +1031,12 @@ export class World {
       a.disabledMotion = null;
       if(a.clientControlled && !this.localPilotId) continue;
       if (a.bot) {
-        this.input(a.id, botInput(this, a, data));
+        // Crowd AI decides at 20 Hz; movement, projectiles, heat and hit checks stay 60 Hz.
+        // Active melee keeps full-rate combo/guard decisions. Phase offsets spread work.
+        const tick=Math.floor((this.time+(a.aiStyle?.phase||0))*20);
+        if(this.actors.size<24||a.attack||a.aiDecisionTick!==tick){
+          this.input(a.id, botInput(this, a, data));a.aiDecisionTick=tick;
+        }
       }
       const i = a.input;
       a.scoped=!!i.scoped&&isSniper(data.weapons[a.slot])&&!a.stun&&a.hp>0;
@@ -1859,7 +1864,7 @@ export class World {
     this.projectiles = this.projectiles.filter((p) => p.life > 0);
     this.finishMatch();
   }
-  snapshot() {
+  snapshot({local=false}={}) {
     return {
       type: "state",
       time: this.time,
@@ -1869,7 +1874,7 @@ export class World {
         .filter((o) => o.id)
         .map((o) => ({ id: o.id, hp: o.hp })),
       killFeed: this.killFeed,
-      actors: [...this.actors.values()].map(actor=>{const wire={};for(const key of Object.keys(actor))if(key!=='input'&&!/^ai[A-Z]/.test(key))wire[key]=actor[key];return wire;}),
+      actors: [...this.actors.values()].map(actor=>{if(local)return {...actor};const wire={};for(const key of Object.keys(actor))if(key!=='input'&&!/^ai[A-Z]/.test(key))wire[key]=actor[key];return wire;}),
       projectiles: this.projectiles,
       events: this.events,
     };

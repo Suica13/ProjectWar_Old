@@ -190,9 +190,9 @@
     "min": 2,
     "max": 3,
     "en": 20,
-    "damagePerShot": 900,
+    "damagePerShot": 1000,
     "damageComponents": {
-      "shell": 900
+      "shell": 1000
     },
     "hitsPerShot": 1,
     "partBreakModifier": 1,
@@ -280,7 +280,7 @@
     "costIncrement": 0,
     "parameters": {
       "interval": 0.13,
-      "damage": 900,
+      "damage": 1000,
       "speed": 1800,
       "lifetime": 1.0416666666666667,
       "spread": 3,
@@ -300,7 +300,15 @@
       "interval": 0,
       "cooldown": 0.13
     },
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "damageProfile": {
+      "direct": {
+        "dp": 75,
+        "components": {
+          "shell": 1000
+        }
+      }
+    }
   },
   "presentation": {
     "layers": [

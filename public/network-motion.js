@@ -6,11 +6,12 @@ import { World, wrap } from "./simulation.js";
 // A monotonic render timeline: arrivals add samples, never restart interpolation.
 export class SnapshotTimeline {
   samples = [];
+  renderActors = new WeakMap();
   clock = null;
   lastNow = null;
   jitter = 0;
   delay = .07;
-  reset() { this.jitter = 0; this.delay = .07; this.samples = []; this.clock = this.lastNow = null; this.sceneEpoch=null; }
+  reset() { this.renderActors=new WeakMap(); this.jitter = 0; this.delay = .07; this.samples = []; this.clock = this.lastNow = null; this.sceneEpoch=null; }
   push(state, now) {
     const last = this.samples.at(-1);
     if (last && state.time < last.state.time) this.reset();
@@ -28,7 +29,8 @@ export class SnapshotTimeline {
     const last=this.samples.at(-1);
     return last?Math.min(last.state.time+1,this.sceneEpoch.time+Math.max(0,now-this.sceneEpoch.now)/1000):0;
   }
-  sample(now) {
+  // Reused presentation objects are transient; authoritative samples stay immutable.
+  sample(now, reuse=false) {
     const latest = this.samples.at(-1);
     if (!latest) return null;
     const target = latest.state.time + Math.min(.1, Math.max(0, (now-latest.now)/1000)) - this.delay;
@@ -48,18 +50,19 @@ export class SnapshotTimeline {
     }
     const fraction = Math.max(0, Math.min(1, (time-left.time)/Math.max(.00001,right.time-left.time)));
     const old = new Map(left.actors.map(a=>[a.id,a]));
+    const view=source=>{if(!reuse)return {...source};let actor=this.renderActors.get(source);if(!actor){actor={...source};this.renderActors.set(source,actor);}return actor;};
     const actors = right.actors.map(a=>{
       const b=old.get(a.id);
-      if (!b || a.hp<=0 || b.hp<=0 || a.unitId!==b.unitId || Math.hypot(a.x-b.x,a.y-b.y)>300) return {...a};
+      if (!b || a.hp<=0 || b.hp<=0 || a.unitId!==b.unitId || Math.hypot(a.x-b.x,a.y-b.y)>300) return view(a);
       if (right.time===left.time) {
         const age=a.stun?0:Math.max(0,Math.min(.05,time-right.time));
-        return {...a,x:a.x+(a.vx||0)*age,y:a.y+(a.vy||0)*age};
+        return Object.assign(view(a),{x:a.x+(a.vx||0)*age,y:a.y+(a.vy||0)*age});
       }
-      return {...(fraction<1?b:a),x:b.x+(a.x-b.x)*fraction,y:b.y+(a.y-b.y)*fraction,
+      return Object.assign(view(fraction<1?b:a),{x:b.x+(a.x-b.x)*fraction,y:b.y+(a.y-b.y)*fraction,
         angle:b.angle+wrap(a.angle-b.angle)*fraction,
         moveAngle:(b.moveAngle||0)+wrap((a.moveAngle||0)-(b.moveAngle||0))*fraction,
         boostAge:b.boosting&&a.boosting?(b.boostAge||0)+((a.boostAge||0)-(b.boostAge||0))*fraction:(fraction<1?b:a).boostAge,
-        elevation:(b.elevation||0)+((a.elevation||0)-(b.elevation||0))*fraction};
+        elevation:(b.elevation||0)+((a.elevation||0)-(b.elevation||0))*fraction});
     });
     return {actors,time};
   }
