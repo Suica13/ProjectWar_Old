@@ -366,8 +366,9 @@
       "switchAnimation": true,
       "tuning.switchTime": 0.5
     },
-    "boostSpeedPenalty": 15,
-    "turnSpeedPenalty": 5
+    "boostSpeedPenalty": -15,
+    "turnSpeedPenalty": -5,
+    "mobilityModifierVersion": 1
   },
   "presentation": {
     "layers": [

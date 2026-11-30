@@ -152,7 +152,8 @@
         "glow": 0
       },
       "lockedSpreadAngle": 3,
-      "spreadAngle": 6
+      "spreadAngle": 6,
+      "hp": 100
     },
     "hitEffect": "Explosion_Hit_1_S",
     "sound": {
@@ -256,7 +257,8 @@
     "costIncrement": 0,
     "nativeMissileCycle": true,
     "boostSpeedPenalty": 0,
-    "turnSpeedPenalty": 0
+    "turnSpeedPenalty": 0,
+    "mobilityModifierVersion": 1
   },
   "presentation": {
     "layers": [],

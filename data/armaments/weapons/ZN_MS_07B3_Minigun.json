@@ -355,7 +355,11 @@
       "spread": 3
     },
     "boostSpeedPenalty": 0,
-    "turnSpeedPenalty": 0
+    "turnSpeedPenalty": 0,
+    "mobilityModifierVersion": 1,
+    "boundEquipment": [
+      "shield:ZN_GattlingShield_Blue"
+    ]
   },
   "presentation": {
     "layers": [

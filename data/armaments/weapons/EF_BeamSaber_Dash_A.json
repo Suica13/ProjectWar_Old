@@ -182,8 +182,9 @@
       "lungeDuration": 0.35,
       "halfAngleDegrees": 30
     },
-    "boostSpeedPenalty": 15,
-    "turnSpeedPenalty": 5
+    "boostSpeedPenalty": -15,
+    "turnSpeedPenalty": -5,
+    "mobilityModifierVersion": 1
   },
   "presentation": {
     "layers": [

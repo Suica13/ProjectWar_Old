@@ -2,8 +2,8 @@
 export function installMapRadar(host){
  if(!document.getElementById('mapRadarStyle')){const s=document.createElement('style');s.id='mapRadarStyle';s.textContent=`
  .map-radar{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
- .map-radar canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.65;animation:mapRadarScan 1s linear infinite,mapRadarRipple .24s ease-in-out infinite alternate;will-change:clip-path,transform}
- .map-radar:after{content:"";position:absolute;left:0;right:0;top:-10%;height:10%;background:linear-gradient(transparent,#70d9c00b 45%,#90ecd725 90%,#b5ffec50 98%,transparent);animation:mapRadarBand 1s linear infinite;will-change:transform}
+ .map-radar canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.65;animation:mapRadarScan 2s linear infinite,mapRadarRipple .24s ease-in-out infinite alternate;will-change:clip-path,transform}
+ .map-radar:after{content:"";position:absolute;left:0;right:0;top:-10%;height:10%;background:linear-gradient(transparent,#70d9c00b 45%,#90ecd725 90%,#b5ffec50 98%,transparent);animation:mapRadarBand 2s linear infinite;will-change:transform}
  @keyframes mapRadarBand{from{transform:translateY(0)}to{transform:translateY(1100%)}}
  @keyframes mapRadarScan{from{clip-path:inset(-10% 0 100% 0)}to{clip-path:inset(100% 0 -10% 0)}}
  @keyframes mapRadarRipple{from{transform:translateX(-1.5px) skewX(-.12deg)}to{transform:translateX(1.5px) skewX(.12deg)}}

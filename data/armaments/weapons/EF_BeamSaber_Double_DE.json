@@ -253,7 +253,8 @@
     "boostLungeSpeedPercent": 50,
     "boostLungeHeat": 10,
     "boostSpeedPenalty": 0,
-    "turnSpeedPenalty": 0
+    "turnSpeedPenalty": 0,
+    "mobilityModifierVersion": 1
   },
   "presentation": {
     "layers": [
@@ -1716,5 +1717,14 @@
     "nativeLevelOne": "EF_BeamSaber_Double_DE__lv1",
     "animation": "双持动画"
   },
-  "compatibleUnits": []
+  "compatibleUnits": [],
+  "pilotMeleeSource": {
+    "source": "EF_BeamSaber_Double_DE",
+    "minimumExclusive": 145,
+    "skill": "pilotCqbSkillFinal",
+    "units": [
+      "RX_79_BD_2_EXAM",
+      "RX_80PR_HADES"
+    ]
+  }
 }

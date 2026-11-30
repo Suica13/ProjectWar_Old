@@ -267,7 +267,8 @@
     "boostLungeSpeedPercent": 50,
     "boostLungeHeat": 10,
     "boostSpeedPenalty": 0,
-    "turnSpeedPenalty": 0
+    "turnSpeedPenalty": 0,
+    "mobilityModifierVersion": 1
   },
   "presentation": {
     "layers": [
@@ -3106,5 +3107,23 @@
     "level": 1,
     "color": "Pink"
   },
-  "compatibleUnits": []
+  "compatibleUnits": [],
+  "pilotMeleeSource": {
+    "source": "EF_BeamSaber_Double_AALDF",
+    "minimumExclusive": 145,
+    "skill": "pilotCqbSkillFinal",
+    "units": [
+      "RGM_79",
+      "RX_78NT_1",
+      "RX_78_1",
+      "RX_78_2",
+      "RX_78_3",
+      "RX_78_4",
+      "RX_78_5",
+      "RX_78_6",
+      "RX_78_7",
+      "RX_80PR_HADES",
+      "RX_81ST"
+    ]
+  }
 }

@@ -1,8 +1,6 @@
-export function shieldWeaponAvailable(base,key,shield){
- const owners=Object.entries(base.shieldLibrary||{}).filter(([,s])=>s.weapons?.includes(key));
- return !owners.length||owners.some(([id])=>id===shield);
-}
-export function shieldWeaponLabel(base,key){return Object.entries(base.shieldLibrary||{}).filter(([,s])=>s.weapons?.includes(key)).map(([,s])=>s.name||s.id).join(' / ');}
+import {bindingAvailable,bindingLabel} from './equipment-bindings.js';
+export function shieldWeaponAvailable(base,key,shield,spec){return bindingAvailable(base,key,spec||{shield});}
+export const shieldWeaponLabel=bindingLabel;
 export function shieldSlotCandidates(base,role,order,transformed=false){return (base.shieldWeaponSlots||[]).filter(b=>b.role===role&&b.order===order&&!!b.transformed===!!transformed).map(b=>b.key);}
 export function prepareShieldWeaponSlots(a,c){
  for(const [id,s]of Object.entries(a.shields||{}))for(const key of s.weapons||[])if(!a.weapons[key])throw Error("Unknown shield weapon: "+id+" / "+key);

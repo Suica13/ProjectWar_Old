@@ -1,3 +1,4 @@
+import {validateBindings} from './equipment-bindings.js';
 import {normalizeEquipmentPenalties} from './equipment-penalties.js';
 import {prepareShields} from './shield-equipment.js';
 import {unitWeaponEntry} from './weapon-adapters.js';
@@ -37,9 +38,10 @@ function rewrite(value,names){
 }
 export function compileArmaments(source,armory){
  armory=prepareEquipment(prepareShields(clone(armory),source));
+ validateBindings(armory);
  armory=resolveWeaponTemplates(armory);
  for(const [key,e]of Object.entries(armory.weapons))if(!Number.isFinite(e.weapon.costIncrement??0)||(e.weapon.costIncrement??0)<0)throw Error(`${key}: invalid weapon COST increment`);
- for(const [id,w]of [...Object.entries(armory.weapons).map(([id,e])=>[id,e.weapon]),...Object.entries(armory.shields)]){normalizeEquipmentPenalties(w);for(const key of ['boostSpeedPenalty','turnSpeedPenalty'])if(!Number.isFinite(w[key])||w[key]<0)throw Error(`${id}: invalid carrying slowdown ${key}`);}
+ for(const [id,w]of [...Object.entries(armory.weapons).map(([id,e])=>[id,e.weapon]),...Object.entries(armory.shields)]){normalizeEquipmentPenalties(w);for(const key of ['boostSpeedPenalty','turnSpeedPenalty'])if(!Number.isFinite(w[key]))throw Error(`${id}: invalid carrying slowdown ${key}`);}
  for(const [id,e]of Object.entries(armory.weapons))for(const key of ['boostLungeSpeedPercent','boostLungeHeat'])if(e.weapon[key]!=null&&(!Number.isFinite(e.weapon[key])||e.weapon[key]<0))throw Error(`${id}: invalid ${key}`);
  for(const [id,s]of Object.entries(armory.shields||{})){
   if(!Number.isFinite(s.hp)||s.hp<0)throw Error(`${id}: invalid shield HP`);
@@ -132,6 +134,12 @@ export function compileArmaments(source,armory){
      if(!model.unit.skeleton[layer.bone])throw Error(`${id}/${key}: missing attachment bone ${layer.bone}`);
      model.unit.layers.push(layer);
     }
+   }
+   // Attack-only body replacements have no extra layer, but still need preloading.
+   for(const [layer,texture] of Object.entries(entry.weapon.attackTextures||{})){
+    const file=entry.presentation.textures[texture];if(!file)throw Error(`${id}/${key}: missing attack texture ${texture}`);
+    const name=`Attack_${key}_${texture}`;model.unit.materials.textures[name]='@/'+file;
+    weapon.attackTextures??={};weapon.attackTextures[layer]=name;
    }
    prepared.set(key,weapon);
   }

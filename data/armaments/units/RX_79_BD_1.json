@@ -4,13 +4,15 @@
     "EF_BeamSaber_AF",
     "EF_100mmMG_Blue",
     "EF_GroundTypeBeamRifle_Blue",
-    "EF_100mmMG_Blue_Burst3"
+    "EF_100mmMG_Blue_Burst3",
+    "CloseCombat_BL"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_AF",
     "1": "EF_100mmMG_Blue",
     "3": "EF_GroundTypeBeamRifle_Blue",
-    "9": "EF_100mmMG_Blue_Burst3"
+    "9": "EF_100mmMG_Blue_Burst3",
+    "10": "CloseCombat_BL"
   },
   "fixedSlots": {
     "2": "none",
@@ -173,5 +175,10 @@
   "shieldId": "EF_GroundTypeShield_Blue_B",
   "shieldBindings": {
     "EF_GroundTypeShield_Blue_B.png": "EF_GroundTypeShield_Blue_B"
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "CloseCombat_BL"
+    ]
   }
 }

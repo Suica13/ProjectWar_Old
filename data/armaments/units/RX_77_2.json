@@ -1,10 +1,14 @@
 {
   "unit": "RX_77_2",
   "allowedWeapons": [
-    "EF_RX_77_2_BR"
+    "EF_RX_77_2_BR",
+    "CloseCombat_A",
+    "Reserved_primary_3"
   ],
   "handheldSlots": {
-    "1": "EF_RX_77_2_BR"
+    "1": "EF_RX_77_2_BR",
+    "6": "CloseCombat_A",
+    "7": "Reserved_primary_3"
   },
   "fixedSlots": {
     "0": "Common_Cqb_BF_B",
@@ -182,7 +186,7 @@
   "kitEquipment": {
     "kit_2": [
       {
-        "key": "Common_Cqb_BF_B",
+        "key": "CloseCombat_A",
         "role": "primary",
         "order": 1
       },
@@ -215,8 +219,8 @@
   },
   "secondaryWeaponSlots": {
     "0": [
-      "Common_DoubleCannon",
-      "EF_RX_77_2_MS"
+      "EF_RX_77_2_MS",
+      "Common_DoubleCannon"
     ]
   },
   "equipmentVisualGroups": [
@@ -241,5 +245,14 @@
         }
       ]
     }
-  ]
+  ],
+  "mainWeaponSlots": {
+    "0": [
+      "CloseCombat_A"
+    ],
+    "2": [
+      "Common_MortarDouble_Lv2",
+      "Reserved_primary_3"
+    ]
+  }
 }

@@ -17,7 +17,7 @@ export function mountUnitInfoEditor(config,unit,shields={}){
  const label=row.querySelector('span')?.textContent,path=row.dataset.adaptability?'attributes.stats.adaptability.'+row.dataset.adaptability:fields[label],value=row.querySelector('b');if(!path||!value)continue;
  const speed=['mobility.moveSpeed','mobility.boostSpeed'].includes(path),scale=speed?(config.mobility?.worldScale??unit.mobility?.worldScale??240):1;
  const shown=Number.parseFloat(value.textContent)||0,suffix=value.textContent.replace(/^[+-]?[\d.]+/,'');
- const raw=path==='attributes.shield.hp'&&shared?shared.hp:read(config,path),initial=raw==null?shown:raw*scale;
+ const raw=path==='attributes.shield.hp'&&shared?shared.hp:(read(config,path)??(path.startsWith('mobility.')?read(unit,path):undefined)),initial=raw==null?shown:raw*scale;
  const input=document.createElement('input');input.type='number';input.step='any';input.min=path.includes('attackBonuses')?'-100':'0';input.value=Number(initial.toFixed(6));input.dataset.unitField=path;input.setAttribute('aria-label',label);input.title=label==='COST'?'机体基础 COST（不含武器加价）':label+suffix;
  const meter=row.querySelector('em'),width=Number.parseFloat(meter?.style.width)||0,max=width>0?shown/(width/100):100;
  if(meter)meter.style.width=Math.max(0,Math.min(100,initial/Math.max(1,max)*100))+'%';

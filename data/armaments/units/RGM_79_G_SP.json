@@ -206,8 +206,7 @@
   },
   "mainWeaponSlots": {
     "0": [
-      "EF_BeamSaber_A",
-      "EF_BeamSaber_AF"
+      "EF_BeamSaber_A"
     ],
     "2": [
       "Reserved_primary_3",

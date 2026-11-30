@@ -274,8 +274,9 @@
       "explicitLifetime": true,
       "fullCharge.lifetime": 1.25
     },
-    "boostSpeedPenalty": 15,
-    "turnSpeedPenalty": 5
+    "boostSpeedPenalty": -15,
+    "turnSpeedPenalty": -5,
+    "mobilityModifierVersion": 1
   },
   "presentation": {
     "layers": [

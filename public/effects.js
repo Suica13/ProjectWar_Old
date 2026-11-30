@@ -1,4 +1,4 @@
-import {meleeEffectAnchor} from './melee-effect-anchor.js';
+import {meleeEffectPlacement} from './melee-effect-anchor.js';
 import {SYSTEM_FILTER_FRAMES} from './system-screen-filter.js';
 import {isSubmerged} from './water-map.js';
 import {isMeleeSlot} from './weapon-state.js';
@@ -26,6 +26,7 @@ export function eventEffects(data, event) {
   if(event.type==='systemStart'){const spec=data.unit.abilities?.find(a=>a.id===event.ability);return spec&&spec.type!=='overdrive'?[spec.effect]:[];}
   if(event.type==='transformToggle')return data.unit.abilities?.filter(a=>a.type==='transform').map(a=>a.effect)||[];
   if(event.type==='flightToggle')return data.unit.abilities?.filter(a=>a.type==='flight').map(a=>a.effect)||[];
+  if(event.type==='meleeStart')return data.weapons[event.slot]?.startEffects||[];
   if (event.type === "boostStart") return ["Boost_Start"];
   if (event.type === "fire") {
     const w = event.skill ? data.skills[0] : data.weapons[event.slot];
@@ -131,6 +132,7 @@ export function drawEffect(
   );
   ctx.rotate(angle + ((effect.rotation + 90) * Math.PI) / 180);
   ctx.scale(effect.mirrorX ? -size : size, size);
+  if(anchored&&effect.originX!=null)ctx.translate(width*(.5-effect.originX),0);
   ctx.globalAlpha *= effect.alpha;
   if(effect.hueRotate)ctx.filter = `hue-rotate(${effect.hueRotate}deg)`;
   if (!effect.noGlow && /Cqb_(Fire|Hit)|Beam_Fire|MG_Fire|BZ_Fire/.test(id)) {
@@ -340,14 +342,15 @@ export class CombatEffects {
         // Death events retain their world position after the wreck moves or respawns.
         if(e.type==='destroy'&&this.data.battleMap?.environment==='space')point={x:e.x+(e.entryOffsetX||0),y:e.y+(e.entryOffsetY||0)-(e.elevation||0)};
         if (e.type === "stun" && actor) point = actor;
+        if(e.type==='meleeStart'&&actor?.hp>0){point={x:actor.x+(actor.entryOffsetX||0),y:actor.y+(actor.entryOffsetY||0)-(actor.elevation||0)};angle=0;}
         if (e.type === "fire" && (e.skill || isMeleeSlot(unitData(this.data,e),e.slot)) && actor?.hp > 0) {
           point = e.counter?{x:actor.x+(actor.entryOffsetX||0),y:actor.y+(actor.entryOffsetY||0)-(actor.elevation||0)}:actor;
           angle = actor.angle;
           const model=unitData(this.data,actor);
           // Never apply the old body-relative offset a second time at the weapon mount.
-          if(!e.skill&&model.weapons[e.slot]?.swingAnchor==='weapon'){
+          if(!e.skill&&['weapon','foot'].includes(model.weapons[e.slot]?.swingAnchor)){
            if(actor.attack?.slot!==e.slot||actor.attack?.comboIndex!==(e.comboIndex||0))continue;
-           point=meleeEffectAnchor(model,actor,e,id,actor.renderTime??time);angle=point.rotation-Math.PI/2-(effect.rotation+90)*Math.PI/180;anchorScale=point.scale;anchored=true;
+           point=meleeEffectPlacement(model,actor,e,id,actor.renderTime??time,effect);angle=point.angle;anchorScale=point.scale;anchored=true;
           }else point={x:actor.x+(actor.entryOffsetX||0),y:actor.y+(actor.entryOffsetY||0)-(actor.elevation||0)};
         }
         if (e.type === "fire" && !e.skill && !isMeleeSlot(unitData(this.data,e),e.slot) && actor?.hp > 0) {

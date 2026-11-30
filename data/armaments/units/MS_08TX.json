@@ -8,7 +8,8 @@
     "ZN_MMP80MG_Burst3_Common_Shoot_A",
     "ZN_MMP80MG_Burst3",
     "Common_Grenade_A",
-    "Reserved_primary_3"
+    "Reserved_primary_3",
+    "ZN_HeatSword_BF"
   ],
   "handheldSlots": {
     "0": "ZN_HeatSword_AF",
@@ -18,7 +19,8 @@
     "6": "ZN_MMP80MG_Burst3_Common_Shoot_A",
     "7": "ZN_MMP80MG_Burst3",
     "8": "Common_Grenade_A",
-    "9": "Reserved_primary_3"
+    "9": "Reserved_primary_3",
+    "10": "ZN_HeatSword_BF"
   },
   "fixedSlots": {
     "2": "none",
@@ -220,6 +222,10 @@
     ]
   },
   "mainWeaponSlots": {
+    "0": [
+      "ZN_HeatSword_AF",
+      "ZN_HeatSword_BF"
+    ],
     "1": [
       "ZN_MMP80MG_Common_Shoot_A",
       "ZN_MMP80MG_Burst3_Common_Shoot_A",

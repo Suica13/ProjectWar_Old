@@ -212,7 +212,8 @@
       "switchTime": 0.5
     },
     "boostSpeedPenalty": 0,
-    "turnSpeedPenalty": 0
+    "turnSpeedPenalty": 0,
+    "mobilityModifierVersion": 1
   },
   "presentation": {
     "layers": [],
@@ -1039,5 +1040,6 @@
       "shell": 4500
     }
   },
-  "compatibleUnits": []
+  "compatibleUnits": [],
+  "libraryNumber": 43
 }

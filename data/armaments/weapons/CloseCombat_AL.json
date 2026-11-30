@@ -181,7 +181,8 @@
     "boostLungeSpeedPercent": 50,
     "boostLungeHeat": 10,
     "boostSpeedPenalty": 0,
-    "turnSpeedPenalty": 0
+    "turnSpeedPenalty": 0,
+    "mobilityModifierVersion": 1
   },
   "presentation": {
     "layers": [],
@@ -1025,5 +1026,14 @@
       "Template/Unit/Animation/Cqb/Common_Melee_A_L.gw"
     ],
     "adaptation": "ProjectWar shared timing and balance"
+  },
+  "pilotMeleeSource": {
+    "source": "Common_Cqb_A_L",
+    "minimumExclusive": 145,
+    "skill": "pilotCqbSkillFinal",
+    "units": [
+      "RGM_79FP",
+      "RGM_79_D"
+    ]
   }
 }

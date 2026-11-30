@@ -9,6 +9,7 @@ export function createEquipmentVariant(armory,section,sourceId,id,name){
 const contains=(value,id)=>value===id||!!value&&typeof value==='object'&&Object.values(value).some(v=>contains(v,id));
 export function assertVariantDeletion(armory,section,id){
  if(!sections.has(section)||!armory[section]?.[id]?.variantOf)throw Error('仅可删除创建的变体');
+ const reference=(section==='shields'?'shield:':'weapon:')+id;if([...Object.values(armory.weapons).map(e=>e.weapon),...Object.values(armory.shields||{})].some(e=>e.boundEquipment?.includes(reference)))throw Error('该装备仍被其他装备绑定');
  const units=Object.entries(armory.units).filter(([,v])=>contains(v,id)).map(([key])=>key);
  if(section==='weapons'&&Object.values(armory.shields||{}).some(s=>s.weapons?.includes(id)))throw Error('该武器仍属于盾牌自带武装');
  const children=Object.entries(armory[section]).filter(([key,v])=>key!==id&&v.variantOf===id).map(([key])=>key);

@@ -8,7 +8,8 @@
     "EF_90mmMG_Burst3",
     "EF_BeamSaber_AF",
     "GBO2_EF_BeamSaber_Double_DBDF",
-    "EF_BeamSaber_Double_DBDF"
+    "EF_BeamSaber_Double_DBDF",
+    "EF_BeamSaber_Double_AALDF"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_A",
@@ -18,7 +19,8 @@
     "5": "EF_90mmMG_Burst3",
     "6": "EF_BeamSaber_AF",
     "7": "GBO2_EF_BeamSaber_Double_DBDF",
-    "8": "EF_BeamSaber_Double_DBDF"
+    "8": "EF_BeamSaber_Double_DBDF",
+    "9": "EF_BeamSaber_Double_AALDF"
   },
   "fixedSlots": {
     "2": "Common_DoubleVulcan_MS"
@@ -201,7 +203,8 @@
   "mainWeaponSlots": {
     "0": [
       "EF_BeamSaber_A",
-      "EF_BeamSaber_AF"
+      "EF_BeamSaber_AF",
+      "EF_BeamSaber_Double_AALDF"
     ]
   },
   "shieldId": "EF_EarlyStandardTypeShield_Red_B",

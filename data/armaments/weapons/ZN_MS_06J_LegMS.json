@@ -166,7 +166,8 @@
       "interceptedBy": [
         "melee",
         "vulcan"
-      ]
+      ],
+      "hp": 100
     },
     "hitEffect": "Explosion_Hit_1_S",
     "sound": {
@@ -321,14 +322,16 @@
       "scope": 45.7142857143,
       "artilleryRange": 3200,
       "fallTime": 3,
-      "fuse": 64
+      "fuse": 64,
+      "durability": 100
     },
     "shotHold": 2,
     "explicitLifetime": true,
     "pellets": 1,
     "fireMode": "burst",
     "boostSpeedPenalty": 0,
-    "turnSpeedPenalty": 0
+    "turnSpeedPenalty": 0,
+    "mobilityModifierVersion": 1
   },
   "presentation": {
     "layers": [],

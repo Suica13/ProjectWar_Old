@@ -200,7 +200,8 @@
     "boostLungeSpeedPercent": 50,
     "boostLungeHeat": 10,
     "boostSpeedPenalty": 0,
-    "turnSpeedPenalty": 0
+    "turnSpeedPenalty": 0,
+    "mobilityModifierVersion": 1
   },
   "presentation": {
     "layers": [
@@ -2194,5 +2195,13 @@
     "level": 1,
     "color": null
   },
-  "compatibleUnits": []
+  "compatibleUnits": [],
+  "pilotMeleeSource": {
+    "source": "ZN_HeatSword_BF",
+    "minimumExclusive": 145,
+    "skill": "pilotCqbSkillFinal",
+    "units": [
+      "MS_08TX"
+    ]
+  }
 }

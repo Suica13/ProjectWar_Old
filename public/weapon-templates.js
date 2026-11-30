@@ -28,7 +28,7 @@ export function resolveWeaponTemplates(armory){
    w.clip=w.combos[0].clip;
   }
   if(entry.nativeMeleeSource){
-   w.swingAnchor='weapon';
+   w.swingAnchor??='weapon';
    for(const combo of w.combos||[])if(/_(Thrust|Dash)_/.test(combo.clip))combo.swingEffects=combo.swingEffects.map(id=>id.replace('Cqb_Fire_1_','Cqb_Fire_2_'));
   }
   if(w.type!=='melee'){let index=w.displayIndex??0;for(const step of w.attack?.steps||[]){if(step.weaponDisplayIndex!=null)index=step.weaponDisplayIndex;if(step.shots)break;}w.readyDisplayIndex=index;}

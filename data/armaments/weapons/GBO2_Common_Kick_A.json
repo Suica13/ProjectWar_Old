@@ -1,0 +1,949 @@
+{
+  "id": "GBO2_Common_Kick_A",
+  "name": "飞踢_右脚【通用版】Lv1",
+  "sourceUnit": null,
+  "mountType": "handheld",
+  "weapon": {
+    "id": "GBO2_Common_Kick_A",
+    "name": "飞踢_右脚【通用版】Lv1",
+    "type": "melee",
+    "min": 1,
+    "max": 1,
+    "en": 0,
+    "sourceName": "Common_Kick_A",
+    "slot": "primary",
+    "clip": "Common_Kick_A",
+    "damagePerShot": 10000,
+    "damageComponents": {
+      "melee": 5000,
+      "meleeShell": 5000
+    },
+    "hitsPerShot": 1,
+    "attack": {
+      "startAnimation": "Common_Kick_A",
+      "steps": [
+        {
+          "animation": "Common_Kick_A",
+          "delay": 0
+        },
+        {
+          "weaponDisplayIndex": 1,
+          "delay": 0
+        },
+        {
+          "shots": 1,
+          "delay": 0.4,
+          "swingEffects": [
+            "Cqb_Fire_2_Kick_White_R"
+          ]
+        }
+      ]
+    },
+    "partBreakModifier": 1,
+    "changeHeldWeapon": true,
+    "hitEffect": "Cqb_Hit_1",
+    "sound": {
+      "file": "../../sounds/Fist_2.ogg",
+      "volume": 0.5
+    },
+    "targetModifiers": {
+      "air": 0.75,
+      "water": 0.75,
+      "ground": 1,
+      "space": 1
+    },
+    "category": "melee",
+    "nativePayload": {
+      "DpDamage": 2000
+    },
+    "antiSize": {
+      "small": {
+        "damage": 0.75
+      },
+      "large": {
+        "damage": 1.25
+      }
+    },
+    "nativeTiming": {
+      "cooldown": 8
+    },
+    "displayIndex": 1,
+    "level": 1,
+    "levelSource": "Units/BattleUnits/Weapon/Cqb/Common_Kick_A.gw",
+    "source": {
+      "file": "Units/BattleUnits/Weapon/Cqb/Common_Cqb_A.gw",
+      "barrels": [
+        {
+          "id": "Common_Cqb_A",
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    "localization": {
+      "zh": {
+        "name": "飞踢_右脚【通用版】Lv1"
+      }
+    },
+    "requiredParts": [
+      "rightLeg"
+    ],
+    "muzzle": {
+      "bone": "Body",
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "interval": 8,
+      "windup": 0,
+      "range": 140,
+      "speed": 0,
+      "switchTime": 0.35
+    },
+    "energyMode": "none",
+    "energyCost": 0,
+    "reloadEnergy": 0,
+    "infiniteAmmo": true,
+    "icon": "ui/weapon-icons/Cqb_5.png",
+    "balanceStatus": "placeholder",
+    "template": "melee_special_GBO2_Common_Kick_A",
+    "costIncrement": 0,
+    "meleeEffects": [
+      [
+        "Cqb_Fire_2_Kick_White_R"
+      ]
+    ],
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "melee": 5000,
+          "meleeShell": 5000
+        },
+        "dp": 2000
+      }
+    },
+    "boostLungeSpeedPercent": 50,
+    "boostLungeHeat": 10,
+    "boostSpeedPenalty": 0,
+    "turnSpeedPenalty": 0,
+    "mobilityModifierVersion": 1,
+    "meleeMotion": {
+      "lungeDistance": 150,
+      "lungeDuration": 0.3,
+      "halfAngleDegrees": 30
+    },
+    "effectBone": "RightFoot",
+    "kickPresentation": "compact",
+    "swingAnchor": "foot",
+    "effectScale": 0.65
+  },
+  "presentation": {
+    "layers": [],
+    "textures": {},
+    "animations": {
+      "Common_Kick_A": {
+        "duration": 1.6875,
+        "curves": {
+          "Head": {
+            "x": [
+              [
+                0,
+                1
+              ],
+              [
+                0.75,
+                1
+              ],
+              [
+                1.125,
+                1
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                1
+              ],
+              [
+                0.75,
+                1
+              ],
+              [
+                1.125,
+                1
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                0.75,
+                0
+              ],
+              [
+                1.125,
+                0
+              ],
+              [
+                1.5,
+                0
+              ]
+            ]
+          },
+          "Eye": {
+            "x": [
+              [
+                0,
+                1
+              ],
+              [
+                0.75,
+                1
+              ],
+              [
+                1.125,
+                1
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                1
+              ],
+              [
+                0.75,
+                1
+              ],
+              [
+                1.125,
+                1
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                0.75,
+                0
+              ],
+              [
+                1.125,
+                0
+              ],
+              [
+                1.5,
+                0
+              ]
+            ]
+          },
+          "Pelvis": {
+            "x": [
+              [
+                0,
+                1
+              ],
+              [
+                0.75,
+                1
+              ],
+              [
+                1.125,
+                1
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                3
+              ],
+              [
+                0.75,
+                3
+              ],
+              [
+                1.125,
+                3
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -55
+              ],
+              [
+                0.75,
+                -55
+              ],
+              [
+                1.125,
+                -55
+              ],
+              [
+                1.5,
+                0
+              ]
+            ]
+          },
+          "Body": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                0.75,
+                0
+              ],
+              [
+                1.125,
+                0
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                0.75,
+                0
+              ],
+              [
+                1.125,
+                0
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -30
+              ],
+              [
+                0.75,
+                -30
+              ],
+              [
+                1.125,
+                -30
+              ],
+              [
+                1.5,
+                0
+              ]
+            ]
+          },
+          "LeftArm": {
+            "x": [
+              [
+                0,
+                2
+              ],
+              [
+                0.75,
+                2
+              ],
+              [
+                1.125,
+                2
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -6
+              ],
+              [
+                0.75,
+                -6
+              ],
+              [
+                1.125,
+                -6
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -95
+              ],
+              [
+                0.75,
+                -95
+              ],
+              [
+                1.125,
+                -95
+              ],
+              [
+                1.5,
+                0
+              ]
+            ]
+          },
+          "RightArm": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                0.75,
+                0
+              ],
+              [
+                1.125,
+                0
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                6
+              ],
+              [
+                0.75,
+                6
+              ],
+              [
+                1.125,
+                6
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                95
+              ],
+              [
+                0.75,
+                95
+              ],
+              [
+                1.125,
+                95
+              ],
+              [
+                1.5,
+                0
+              ]
+            ]
+          },
+          "LeftShoulder": {
+            "x": [
+              [
+                0,
+                1
+              ],
+              [
+                0.75,
+                1
+              ],
+              [
+                1.125,
+                1
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                -5
+              ],
+              [
+                0.75,
+                -5
+              ],
+              [
+                1.125,
+                -5
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -55
+              ],
+              [
+                0.75,
+                -55
+              ],
+              [
+                1.125,
+                -55
+              ],
+              [
+                1.5,
+                0
+              ]
+            ]
+          },
+          "RightShoulder": {
+            "x": [
+              [
+                0,
+                -1
+              ],
+              [
+                0.75,
+                -1
+              ],
+              [
+                1.125,
+                -1
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                6
+              ],
+              [
+                0.75,
+                6
+              ],
+              [
+                1.125,
+                6
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                0.75,
+                0
+              ],
+              [
+                1.125,
+                0
+              ],
+              [
+                1.5,
+                0
+              ]
+            ]
+          },
+          "LeftWeapon": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                0.75,
+                0
+              ],
+              [
+                1.125,
+                0
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                0.75,
+                0
+              ],
+              [
+                1.125,
+                0
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                0
+              ],
+              [
+                0.75,
+                0
+              ],
+              [
+                1.125,
+                0
+              ],
+              [
+                1.5,
+                0
+              ]
+            ]
+          },
+          "RightWeapon": {
+            "x": [
+              [
+                0,
+                7
+              ],
+              [
+                0.75,
+                7
+              ],
+              [
+                1.125,
+                7
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                8
+              ],
+              [
+                0.75,
+                8
+              ],
+              [
+                1.125,
+                8
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                75
+              ],
+              [
+                0.75,
+                75
+              ],
+              [
+                1.125,
+                75
+              ],
+              [
+                1.5,
+                0
+              ]
+            ]
+          },
+          "LeftFoot": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                0.75,
+                0
+              ],
+              [
+                1.125,
+                0
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                4
+              ],
+              [
+                0.75,
+                4
+              ],
+              [
+                1.125,
+                4
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -45
+              ],
+              [
+                0.75,
+                -45
+              ],
+              [
+                1.125,
+                -45
+              ],
+              [
+                1.5,
+                0
+              ]
+            ]
+          },
+          "LeftLeg": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                0.75,
+                0
+              ],
+              [
+                1.125,
+                0
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                4
+              ],
+              [
+                0.75,
+                4
+              ],
+              [
+                1.125,
+                4
+              ],
+              [
+                1.5,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -60
+              ],
+              [
+                0.75,
+                -60
+              ],
+              [
+                1.125,
+                -60
+              ],
+              [
+                1.5,
+                0
+              ]
+            ]
+          },
+          "RightFoot": {
+            "x": [
+              [
+                0,
+                -2
+              ],
+              [
+                0.75,
+                -2
+              ],
+              [
+                1.3125,
+                -2
+              ],
+              [
+                1.6875,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                11.700000000000001
+              ],
+              [
+                0.75,
+                11.700000000000001
+              ],
+              [
+                1.3125,
+                11.700000000000001
+              ],
+              [
+                1.6875,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0,
+                -20
+              ],
+              [
+                0.75,
+                -20
+              ],
+              [
+                1.3125,
+                -20
+              ],
+              [
+                1.6875,
+                0
+              ]
+            ]
+          },
+          "RightLeg": {
+            "x": [
+              [
+                0.1875,
+                -2
+              ],
+              [
+                0.9375,
+                -2
+              ],
+              [
+                1.3125,
+                -2
+              ],
+              [
+                1.6875,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0.1875,
+                8.1
+              ],
+              [
+                0.9375,
+                8.1
+              ],
+              [
+                1.3125,
+                8.1
+              ],
+              [
+                1.6875,
+                0
+              ]
+            ],
+            "dir": [
+              [
+                0.1875,
+                -5
+              ],
+              [
+                0.9375,
+                -5
+              ],
+              [
+                1.3125,
+                -5
+              ],
+              [
+                1.6875,
+                0
+              ]
+            ]
+          }
+        },
+        "source": "Template/Unit/Animation/Cqb/Common_Kick_A.gw"
+      }
+    }
+  },
+  "sharedMelee": true,
+  "nativeMeleeSource": {
+    "source": "Units/BattleUnits/Weapon/Cqb/Common_Kick_A.gw",
+    "mod": "BattleOperation2",
+    "animations": [
+      "Template/Unit/Animation/Cqb/Common_Kick_A.gw"
+    ],
+    "adaptation": "Native animation and payload; melee damage x2.5"
+  }
+}

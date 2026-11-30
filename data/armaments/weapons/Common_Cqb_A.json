@@ -233,7 +233,8 @@
     "boostLungeSpeedPercent": 50,
     "boostLungeHeat": 10,
     "boostSpeedPenalty": 0,
-    "turnSpeedPenalty": 0
+    "turnSpeedPenalty": 0,
+    "mobilityModifierVersion": 1
   },
   "presentation": {
     "layers": [],
@@ -1134,5 +1135,13 @@
     }
   },
   "sharedMelee": true,
-  "libraryNumber": 13
+  "libraryNumber": 13,
+  "pilotMeleeSource": {
+    "source": "Common_Cqb_A",
+    "minimumExclusive": 145,
+    "skill": "pilotCqbSkillFinal",
+    "units": [
+      "YMT_05"
+    ]
+  }
 }

@@ -841,6 +841,86 @@
       ],
       "source": "Resource/Image/Fx/Common/Common_Explosion_1.gw",
       "duration": 1.1111111111111112
+    },
+    "Cqb_Fire_2_Yellow_R_S": {
+      "texture": "textures/Cqb_Fire_2_Yellow.png",
+      "frames": 6,
+      "startFrame": 0,
+      "endFrame": 5,
+      "fps": 15,
+      "scaleFrom": 0.25,
+      "scaleTo": 0.15,
+      "alpha": 0.85,
+      "rotation": 90,
+      "offset": {
+        "x": 13.5,
+        "y": 8
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "MOD native melee action: Cqb_Fire_2_Yellow_R",
+      "duration": 0.4
+    },
+    "Cqb_Fire_2_Kick_White_L": {
+      "texture": "textures/Cqb_Fire_2_White.png",
+      "frames": 6,
+      "startFrame": 0,
+      "endFrame": 5,
+      "fps": 15,
+      "scaleFrom": 0.45,
+      "scaleTo": 0.25,
+      "alpha": 0.85,
+      "rotation": 90,
+      "offset": {
+        "x": -13.5,
+        "y": 8
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "MOD native melee action: Cqb_Fire_2_White_L",
+      "noGlow": true,
+      "originX": 0.25
+    },
+    "GBO2_HeavyMelee_Flash": {
+      "texture": "textures/Flash_1.png",
+      "frames": 1,
+      "startFrame": 0,
+      "endFrame": 0,
+      "fps": 60,
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "alpha": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "drift": 0,
+      "sounds": [],
+      "source": "MOD native Flash_1_N",
+      "duration": 0.6666666666666666,
+      "noGlow": true
+    },
+    "Cqb_Fire_2_Kick_White_R": {
+      "texture": "textures/Cqb_Fire_2_White.png",
+      "frames": 6,
+      "startFrame": 0,
+      "endFrame": 5,
+      "fps": 15,
+      "scaleFrom": 0.45,
+      "scaleTo": 0.25,
+      "alpha": 0.85,
+      "rotation": 90,
+      "offset": {
+        "x": 5,
+        "y": 5
+      },
+      "drift": 21,
+      "sounds": [],
+      "source": "Resource/Image/Fx/Weapon/Cqb/Common/Cqb_Fire_2_Kick_White_R.gw",
+      "duration": 0.4,
+      "noGlow": true,
+      "originX": 0.25
     }
   },
   "deathTransition": {

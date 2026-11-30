@@ -5,14 +5,20 @@
     "EF_90mmMG_Lv2",
     "EF_GroundTypeBeamRifle",
     "EF_GroundTypeBazooka_Lv2",
-    "EF_90mmMG_Lv2_Burst3"
+    "EF_90mmMG_Lv2_Burst3",
+    "EF_BeamSaber_Double_AALDF",
+    "CloseCombat_BL",
+    "EF_BeamSaber_Double_DE"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_AF_Fast_A",
     "1": "EF_90mmMG_Lv2",
     "3": "EF_GroundTypeBeamRifle",
     "4": "EF_GroundTypeBazooka_Lv2",
-    "10": "EF_90mmMG_Lv2_Burst3"
+    "10": "EF_90mmMG_Lv2_Burst3",
+    "11": "EF_BeamSaber_Double_AALDF",
+    "12": "CloseCombat_BL",
+    "13": "EF_BeamSaber_Double_DE"
   },
   "fixedSlots": {
     "2": "none",
@@ -193,5 +199,12 @@
   "shieldId": "EF_GroundTypeShieldKai_PR",
   "shieldBindings": {
     "EF_GroundTypeShieldKai_PR.png": "EF_GroundTypeShieldKai_PR"
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "EF_BeamSaber_Double_AALDF",
+      "CloseCombat_BL",
+      "EF_BeamSaber_Double_DE"
+    ]
   }
 }

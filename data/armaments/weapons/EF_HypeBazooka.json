@@ -261,8 +261,9 @@
     "editorOverrides": {
       "tuning.interval": 1.5
     },
-    "boostSpeedPenalty": 30,
-    "turnSpeedPenalty": 10
+    "boostSpeedPenalty": -30,
+    "turnSpeedPenalty": -10,
+    "mobilityModifierVersion": 1
   },
   "presentation": {
     "layers": [

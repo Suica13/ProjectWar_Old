@@ -145,7 +145,7 @@ export function movementVelocity(unit, actor, input) {
         : unit.sourceStats.walkSpeed) *
       TUNING.speedScale *
       (actor.guarding && !actor.boosting ? 0.65 : 1);
-  if(actor.boosting)speed=Math.max(0,speed-(unit.equipmentBoostSpeedPenalty||0));
+  if(actor.boosting)speed=Math.max(0,speed+(unit.equipmentBoostSpeedPenalty||0));
   if(actor.boosting&&(actor.boostAge??0)<.5-1e-9)speed*=1.5;
   if(actor.counterStance&&!actor.attack&&!actor.stun)speed*=.5;
   return { x: (input.x / length) * speed, y: (input.y / length) * speed };
@@ -774,7 +774,7 @@ export class World {
                 Math.PI) /
               180
             : 0),
-        hp: w.category === "missile" ? 100 : undefined,
+        hp: w.category === "missile" ? (w.projectile.hp??100) : undefined,
         groundTarget,
         flightRemaining:flightTime,
         life: full&&w.fullCharge?w.fullCharge.lifetime:w.explicitLifetime?t.lifetime:(t.lifetime ?? t.range / t.speed)*(w.projectile?.tether?1:w.id==="ZN_MS_09_ChestBeam"?1:1.25)*(w.category==="cannon"?1.25:1),
@@ -1586,6 +1586,7 @@ export class World {
           ),
           emitted: false,
         };
+        if(currentWeapon.startEffects?.length&&isMeleeSlot(data,a.slot))this.event('meleeStart',{actor:a.id,unitId:a.unitId,slot:a.slot,x:a.x,y:a.y,angle:a.angle});
         if(a.attack.boostLunge){
           a.attack.boostLungeMultiplier=1+(currentWeapon.boostLungeSpeedPercent??50)/100;
           const capacity=data.unit.boostCapacity??100;

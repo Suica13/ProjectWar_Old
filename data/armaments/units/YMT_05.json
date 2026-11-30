@@ -1,7 +1,11 @@
 {
   "unit": "YMT_05",
-  "allowedWeapons": [],
-  "handheldSlots": {},
+  "allowedWeapons": [
+    "CloseCombat_A"
+  ],
+  "handheldSlots": {
+    "6": "CloseCombat_A"
+  },
   "fixedSlots": {
     "0": "Common_Cqb_A",
     "1": "ZN_YMT_05_MainCannon_AP",
@@ -163,6 +167,11 @@
   "transformedWeaponSlots": {
     "0": [
       "ZN_YMT_05_MainCannon_AP"
+    ]
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "CloseCombat_A"
     ]
   }
 }

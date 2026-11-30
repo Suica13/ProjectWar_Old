@@ -4242,5 +4242,159 @@
         "strikes": 1
       }
     ]
+  },
+  "melee_special_Common_ArmBeamSaber_F": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_F",
+        "sourceWindup": 0.3,
+        "hitStart": 0.3,
+        "hitEnd": 0.5,
+        "playbackRate": 1,
+        "animationDuration": 2,
+        "strikes": 1
+      }
+    ]
+  },
+  "melee_special_CloseCombat_BL": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_B_L",
+        "sourceWindup": 0.4,
+        "hitStart": 0.4,
+        "hitEnd": 0.6000000000000001,
+        "playbackRate": 1,
+        "animationDuration": 1.4,
+        "strikes": 1
+      }
+    ]
+  },
+  "melee_special_ZN_MS_15B_BeamLance_B2": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_B2",
+        "sourceWindup": 0.35,
+        "hitStart": 0.35,
+        "hitEnd": 0.55,
+        "playbackRate": 1,
+        "animationDuration": 1.5,
+        "strikes": 2
+      }
+    ]
+  },
+  "melee_special_ZN_YMS_15_BeamSaber_F": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_F",
+        "sourceWindup": 0.3,
+        "hitStart": 0.3,
+        "hitEnd": 0.5,
+        "playbackRate": 1,
+        "animationDuration": 2,
+        "strikes": 1
+      }
+    ]
+  },
+  "melee_special_GBO2_EF_BeamSaber_I_Lv2": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "GBO2_Common_Melee_I",
+        "sourceWindup": 0.54,
+        "hitStart": 0.54,
+        "hitEnd": 0.74,
+        "playbackRate": 1,
+        "animationDuration": 2.54,
+        "strikes": 1
+      }
+    ]
+  },
+  "melee_special_GBO2_Common_Kick_A": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Kick_A",
+        "sourceWindup": 0.4,
+        "hitStart": 0.4,
+        "hitEnd": 0.7,
+        "playbackRate": 1,
+        "animationDuration": 1.6875,
+        "strikes": 1
+      }
+    ]
+  },
+  "melee_special_GBO2_Common_Kick_A_Lv2": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Kick_A",
+        "sourceWindup": 0.4,
+        "hitStart": 0.4,
+        "hitEnd": 0.7,
+        "playbackRate": 1,
+        "animationDuration": 1.6875,
+        "strikes": 1
+      }
+    ]
+  },
+  "melee_special_GBO2_Common_Kick_A_Lv3": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Kick_A",
+        "sourceWindup": 0.4,
+        "hitStart": 0.4,
+        "hitEnd": 0.7,
+        "playbackRate": 1,
+        "animationDuration": 1.6875,
+        "strikes": 1
+      }
+    ]
+  },
+  "melee_special_GBO2_Common_Kick_A_L": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Kick_A_L",
+        "sourceWindup": 0.4,
+        "hitStart": 0.4,
+        "hitEnd": 0.7,
+        "playbackRate": 1,
+        "animationDuration": 1.6875,
+        "strikes": 1
+      }
+    ]
+  },
+  "melee_special_GBO2_Common_Kick_A_L_Lv2": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Kick_A_L",
+        "sourceWindup": 0.4,
+        "hitStart": 0.4,
+        "hitEnd": 0.7,
+        "playbackRate": 1,
+        "animationDuration": 1.6875,
+        "strikes": 1
+      }
+    ]
+  },
+  "melee_special_GBO2_Common_Kick_A_Lv2_Extended": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Kick_A",
+        "sourceWindup": 0.4,
+        "hitStart": 0.4,
+        "hitEnd": 0.7,
+        "playbackRate": 1,
+        "animationDuration": 1.6875,
+        "strikes": 1
+      }
+    ]
   }
 }

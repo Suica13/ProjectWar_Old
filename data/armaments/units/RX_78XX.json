@@ -6,7 +6,10 @@
     "EF_75mmMG_Double",
     "EF_75mmMG_Double_L",
     "Common_Grenade_B",
-    "EF_90mmMG_Lv2_Burst3"
+    "EF_90mmMG_Lv2_Burst3",
+    "EF_BeamDagger_Double_AALDE",
+    "GBO2_Common_Kick_A_Lv2",
+    "GBO2_Common_Kick_A_Lv2_Extended"
   ],
   "handheldSlots": {
     "0": "EF_BeamDagger_Double_AALDF",
@@ -14,7 +17,10 @@
     "3": "EF_75mmMG_Double",
     "4": "EF_75mmMG_Double_L",
     "5": "Common_Grenade_B",
-    "7": "EF_90mmMG_Lv2_Burst3"
+    "7": "EF_90mmMG_Lv2_Burst3",
+    "8": "EF_BeamDagger_Double_AALDE",
+    "9": "GBO2_Common_Kick_A_Lv2",
+    "10": "GBO2_Common_Kick_A_Lv2_Extended"
   },
   "fixedSlots": {
     "2": "none",
@@ -183,5 +189,47 @@
     "baseTurnSpeed": 2.75,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": true,
+  "kitEquipment": {
+    "kit_3": [
+      {
+        "key": "EF_BeamDagger_Double_AALDF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_90mmMG_Lv2",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Grenade_B",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_Push_A",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "EF_BeamSaber_TwoHanded_A",
+        "role": "primary",
+        "order": 4
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "EF_BeamDagger_Double_AALDF",
+      "EF_BeamDagger_Double_AALDE",
+      "GBO2_Common_Kick_A_Lv2",
+      "GBO2_Common_Kick_A_Lv2_Extended"
+    ]
+  }
 }

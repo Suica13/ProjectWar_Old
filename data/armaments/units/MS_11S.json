@@ -155,5 +155,10 @@
     "baseTurnSpeed": 2.1,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": true,
+  "mainWeaponSlots": {
+    "0": [
+      "EF_BeamSaber_F_Yellow"
+    ]
+  }
 }

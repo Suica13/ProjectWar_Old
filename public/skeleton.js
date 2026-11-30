@@ -1,3 +1,4 @@
+import {meleeTexture} from './melee-texture.js';
 import {drawBladeGlow,beamMelee,meleeLayer} from './melee-blade.js';
 import {waterAt} from './water-map.js';
 import {elevationScale} from './elevation-presentation.js';
@@ -634,7 +635,7 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
       if (!shadowPass && ((a.inSpace||data.battleMap?.environment==="space") ? a.moving : (a.boosting||a.flying)) && (a.inSpace||data.battleMap?.environment==="space"||!a.overheated || a.attack?.skill || a.systemId&&data.unit.abilities?.find(s=>s.id===a.systemId)?.type==="overboost") && a.hp > 0) drawThrusters(ctx, data, pose, a, time, crowded);
     }
     if (!visible(layer, a, data, time,visibility)||shadowPass&&(layer.shadowCaster===false||layer.visibleWhen?.sustainedThrust||layer.visibleWhen?.moving||layer.frameFps)) continue;
-    const img = images[layer.texture],
+    const img = images[meleeTexture(layer,a,data)] || images[layer.texture],
       t = renderTransform(data.unit, layer, a.angle, pose),
       frames = layer.frames || 1,
       fw = img.width / frames,

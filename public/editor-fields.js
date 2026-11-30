@@ -3,7 +3,7 @@ export const names={libraryNumber:"\u6b66\u5668\u5e8f\u53f7",wip:'WIP \u5f00\u53
 export function editFields(obj,parent,prefix='',change=()=>{}){
  for(const[key,value]of Object.entries(obj||{})){
   if(value===null||value===undefined)continue;
-  if(prefix.startsWith('weapon.')&&(['blockWhilePrimaryFiring','counter','meleeMotion','boostLungeSpeedPercent','boostLungeHeat','movementPenaltyPercent','boostSpeedPenalty','turnSpeedPenalty','damageProfile','damagePerShot','damageComponents','explosionDamage','explosionDamageComponents','explosionDp'].includes(key)||key==='DpDamage'||(prefix.endsWith('fullCharge.')&&['damage','dpDamage'].includes(key))))continue;
+  if(prefix.startsWith('weapon.')&&(['boundEquipment','mobilityModifierVersion','blockWhilePrimaryFiring','counter','meleeMotion','boostLungeSpeedPercent','boostLungeHeat','movementPenaltyPercent','boostSpeedPenalty','turnSpeedPenalty','damageProfile','damagePerShot','damageComponents','explosionDamage','explosionDamageComponents','explosionDp'].includes(key)||key==='DpDamage'||(prefix.endsWith('fullCharge.')&&['damage','dpDamage'].includes(key))))continue;
   if(typeof value==='object'){
    const d=document.createElement('details'),summary=document.createElement('summary');summary.textContent=names[key]||key;d.append(summary);parent.append(d);
    if(Array.isArray(value)){const t=document.createElement('textarea');t.value=JSON.stringify(value,null,2);t.dataset.path=prefix+key;t.onchange=()=>{try{obj[key]=JSON.parse(t.value);t.setCustomValidity('');change(prefix+key,obj[key]);}catch{t.setCustomValidity('Invalid JSON');t.reportValidity();}};d.append(t);}

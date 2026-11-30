@@ -19,7 +19,8 @@
     "5": "EF_100mmMG_Lv2_Burst3",
     "6": "EF_BeamSaber_Dash_A",
     "7": "EF_BeamSaber_Thrust_A",
-    "8": "MeleeCounter_dual_Lv1"
+    "8": "MeleeCounter_dual_Lv1",
+    "9": "EF_BeamSaber_Double_AALDF"
   },
   "fixedSlots": {
     "2": "Common_DoubleVulcan_MS_Lv2"
@@ -212,7 +213,8 @@
       "EF_BeamJavelin_BF",
       "EF_BeamSaber_Dash_A",
       "EF_BeamSaber_Thrust_A",
-      "MeleeCounter_dual_Lv1"
+      "MeleeCounter_dual_Lv1",
+      "EF_BeamSaber_Double_AALDF"
     ]
   }
 }

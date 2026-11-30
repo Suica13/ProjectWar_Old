@@ -6,7 +6,8 @@
     "EF_RGM_79DO_BR_R",
     "EF_HypeBazooka_Lv2",
     "EF_90mmMG_Lv2",
-    "EF_90mmMG_Lv2_Burst3"
+    "EF_90mmMG_Lv2_Burst3",
+    "Common_ArmBeamSaber_F"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_AF",
@@ -14,7 +15,8 @@
     "3": "EF_RGM_79DO_BR_R",
     "4": "EF_HypeBazooka_Lv2",
     "5": "EF_90mmMG_Lv2",
-    "6": "EF_90mmMG_Lv2_Burst3"
+    "6": "EF_90mmMG_Lv2_Burst3",
+    "7": "Common_ArmBeamSaber_F"
   },
   "fixedSlots": {
     "2": "none"
@@ -174,5 +176,11 @@
   "defaultShield": "EF_LaterStandardTypeShield_Blue_B",
   "shieldCandidates": [
     "EF_LaterStandardTypeShield_Blue_B"
-  ]
+  ],
+  "mainWeaponSlots": {
+    "0": [
+      "EF_BeamSaber_AF",
+      "Common_ArmBeamSaber_F"
+    ]
+  }
 }

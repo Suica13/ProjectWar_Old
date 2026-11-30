@@ -26,10 +26,11 @@
     "width": 14,
     "length": 62
   },
-  "boostSpeedPenalty": 25,
-  "turnSpeedPenalty": 5,
+  "boostSpeedPenalty": -15,
+  "turnSpeedPenalty": -5,
   "costIncrement": 25,
   "weapons": [
     "ZN_MS_07B3_Minigun"
-  ]
+  ],
+  "mobilityModifierVersion": 1
 }

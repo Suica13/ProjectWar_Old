@@ -306,8 +306,10 @@
       "explicitLifetime": true,
       "explosionDp": 262.5
     },
-    "boostSpeedPenalty": 0,
-    "turnSpeedPenalty": 0
+    "boostSpeedPenalty": -15,
+    "turnSpeedPenalty": -5,
+    "blockWhilePrimaryFiring": true,
+    "mobilityModifierVersion": 1
   },
   "presentation": {
     "layers": [],

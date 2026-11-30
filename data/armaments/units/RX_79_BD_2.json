@@ -2,11 +2,15 @@
   "unit": "RX_79_BD_2",
   "allowedWeapons": [
     "EF_BeamSaber_AF",
-    "EF_GroundTypeBeamRifle_Blue"
+    "EF_GroundTypeBeamRifle_Blue",
+    "EF_BeamSaber_F",
+    "EF_BeamSaber_Double_DE"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_AF",
-    "1": "EF_GroundTypeBeamRifle_Blue"
+    "1": "EF_GroundTypeBeamRifle_Blue",
+    "8": "EF_BeamSaber_F",
+    "9": "EF_BeamSaber_Double_DE"
   },
   "fixedSlots": {
     "2": "none",
@@ -129,5 +133,11 @@
   "shieldId": "EF_LaterTypeShield_BD_2",
   "shieldBindings": {
     "EF_LaterTypeShield_BD_2.png": "EF_LaterTypeShield_BD_2"
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "EF_BeamSaber_F",
+      "EF_BeamSaber_Double_DE"
+    ]
   }
 }

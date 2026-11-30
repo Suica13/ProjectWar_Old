@@ -4,13 +4,15 @@
     "EF_SHM",
     "EF_HypeBazooka_Lv2",
     "EF_RX_78_2_BR",
-    "EF_BeamSaber_AF"
+    "EF_BeamSaber_AF",
+    "EF_BeamSaber_Double_AALDF"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_AF",
     "1": "EF_HypeBazooka_Lv2",
     "3": "EF_RX_78_2_BR",
-    "5": "EF_SHM"
+    "5": "EF_SHM",
+    "6": "EF_BeamSaber_Double_AALDF"
   },
   "fixedSlots": {
     "2": "none",
@@ -161,5 +163,10 @@
   "shieldId": "EF_EarlyStandardTypeShield_Red_B",
   "shieldBindings": {
     "EF_EarlyStandardTypeShield_Red_B.png": "EF_EarlyStandardTypeShield_Red_B"
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "EF_BeamSaber_Double_AALDF"
+    ]
   }
 }

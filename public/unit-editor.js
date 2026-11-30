@@ -1,3 +1,4 @@
+import {renderBindingEditor} from './equipment-binding-editor.js';
 import {settings} from './settings.js';
 import {previewActor} from './unit-preview.js';
 import {drawShieldBoxes} from './shield-hitbox.js';
@@ -157,6 +158,7 @@ export function mountUnitEditor(base){
  const refreshWeapon=()=>{const w=entry.weapon;title.textContent=w.name;brief.textContent='伤害 '+(w.damagePerShot||0)+' · DP '+(w.nativePayload?.DpDamage||0)+' · COST +'+(w.costIncrement||0);effect.querySelector('h3').textContent=w.name;for(const tile of host.querySelectorAll('.replacement-weapon'))if(tile.dataset.weaponKey===row.key){tile.querySelector('strong').textContent=w.name;tile.querySelector('small').textContent='COST +'+(w.costIncrement||0);}};
  const detail=el('details'),summary=el('summary','\u6b66\u5668\u5c5e\u6027');detail.append(summary);detail.className='editor-fields';entry.libraryNumber??=Object.keys(draft.weapons).indexOf(row.key)+1;
  editFields({get libraryNumber(){return entry.libraryNumber;},set libraryNumber(v){entry.libraryNumber=v;}},detail,'');
+ renderBindingEditor(entry.weapon,draft,effect,'weapon:'+row.key);
  if(entry.weapon.placeholder)renderCarryPenalty(entry,detail,refreshWeapon);
  if(entry.weapon.placeholder)detail.append(el('p','预留空武器：不攻击、不增加 COST。可在下方配置以后允许替换的武器；解锁条件尚未启用。'));else if(!renderWeaponParameters(entry,detail,refreshWeapon))editFields(entry.weapon,detail,'weapon.',(path,value)=>{
  const w=entry.weapon,key=path.slice(7);if(key==='damagePerShot'){const total=Object.values(w.damageComponents||{}).reduce((s,v)=>s+v,0);for(const k of Object.keys(w.damageComponents||{}))w.damageComponents[k]=total?w.damageComponents[k]/total*value:0;}

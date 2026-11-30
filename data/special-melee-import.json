@@ -1,0 +1,148 @@
+{
+  "sources": {
+    "Common_ArmBeamSaber_F": {
+      "source": "Units/BattleUnits/Weapon/Cqb/Common_ArmBeamSaber_F.gw",
+      "mod": "BattleUniverse0079",
+      "animations": [
+        "Template/Unit/Animation/Cqb/Common_Melee_F.gw"
+      ],
+      "adaptation": "Native animation and payload; melee damage x2.5"
+    },
+    "CloseCombat_BL": {
+      "source": "Units/BattleUnits/Weapon/Cqb/Common_Cqb_B_L.gw",
+      "mod": "BattleUniverse0079",
+      "animations": [
+        "Template/Unit/Animation/Cqb/Common_Melee_B_L.gw"
+      ],
+      "adaptation": "Native animation and payload; melee damage x2.5"
+    },
+    "ZN_MS_15B_BeamLance_B2": {
+      "source": "Units/BattleUnits/Weapon/Cqb/ZN_MS_15B_BeamLance_B2.gw",
+      "mod": "BattleUniverse0079",
+      "animations": [
+        "Template/Unit/Animation/Cqb/Common_Melee_B2.gw"
+      ],
+      "adaptation": "Native animation and payload; melee damage x2.5"
+    },
+    "ZN_YMS_15_BeamSaber_F": {
+      "source": "Units/BattleUnits/Weapon/Cqb/ZN_YMS_15_BeamSaber_F.gw",
+      "mod": "BattleUniverse0079",
+      "animations": [
+        "Template/Unit/Animation/Cqb/Common_Melee_F.gw"
+      ],
+      "adaptation": "Native animation and payload; melee damage x2.5"
+    },
+    "GBO2_EF_BeamSaber_I_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_I_Lv2.gw",
+      "mod": "BattleOperation2",
+      "animations": [
+        "Template/Unit/Animation/Cqb/Common_Melee_I.gw"
+      ],
+      "adaptation": "Native animation and payload; melee damage x2.5"
+    },
+    "GBO2_Common_Kick_A": {
+      "source": "Units/BattleUnits/Weapon/Cqb/Common_Kick_A.gw",
+      "mod": "BattleOperation2",
+      "animations": [
+        "Template/Unit/Animation/Cqb/Common_Kick_A.gw"
+      ],
+      "adaptation": "Native animation and payload; melee damage x2.5"
+    },
+    "GBO2_Common_Kick_A_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Cqb/Common_Kick_A_Lv2.gw",
+      "mod": "BattleOperation2",
+      "animations": [
+        "Template/Unit/Animation/Cqb/Common_Kick_A.gw"
+      ],
+      "adaptation": "Native animation and payload; melee damage x2.5"
+    },
+    "GBO2_Common_Kick_A_Lv3": {
+      "source": "Units/BattleUnits/Weapon/Cqb/Common_Kick_A_Lv3.gw",
+      "mod": "BattleOperation2",
+      "animations": [
+        "Template/Unit/Animation/Cqb/Common_Kick_A.gw"
+      ],
+      "adaptation": "Native animation and payload; melee damage x2.5"
+    },
+    "GBO2_Common_Kick_A_L": {
+      "source": "Units/BattleUnits/Weapon/Cqb/Common_Kick_A_L.gw",
+      "mod": "BattleOperation2",
+      "animations": [
+        "Template/Unit/Animation/Cqb/Common_Kick_A_L.gw"
+      ],
+      "adaptation": "Native animation and payload; melee damage x2.5"
+    },
+    "GBO2_Common_Kick_A_L_Lv2": {
+      "source": "Units/BattleUnits/Weapon/Cqb/Common_Kick_A_L_Lv2.gw",
+      "mod": "BattleOperation2",
+      "animations": [
+        "Template/Unit/Animation/Cqb/Common_Kick_A_L.gw"
+      ],
+      "adaptation": "Native animation and payload; melee damage x2.5"
+    }
+  },
+  "candidates": {
+    "MS_08TX": [
+      "ZN_HeatSword_BF"
+    ],
+    "MS_11S": [
+      "EF_BeamSaber_F_Yellow"
+    ],
+    "RGM_79": [
+      "EF_BeamSaber_Double_AALDF"
+    ],
+    "RX_78_1": [
+      "EF_BeamSaber_Double_AALDF"
+    ],
+    "RX_78_2": [
+      "EF_BeamSaber_Double_AALDF"
+    ],
+    "RX_80PR": [
+      "EF_BeamSaber_Double_AALDF",
+      "CloseCombat_BL",
+      "EF_BeamSaber_Double_DE"
+    ],
+    "RGM_79DO": [
+      "Common_ArmBeamSaber_F"
+    ],
+    "RX_79_BD_2": [
+      "EF_BeamSaber_F",
+      "EF_BeamSaber_Double_DE"
+    ],
+    "RX_78XX": [
+      "EF_BeamDagger_Double_AALDE",
+      "GBO2_Common_Kick_A_Lv2_Extended",
+      "GBO2_Common_Kick_A_Lv2"
+    ],
+    "RX_79_BD_1": [
+      "CloseCombat_BL"
+    ],
+    "YMT_05": [
+      "CloseCombat_A"
+    ],
+    "MS_06S": [
+      "GBO2_Common_Kick_A_L"
+    ]
+  },
+  "unavailableUnits": [
+    "MS_14F",
+    "MS_15Kg",
+    "RX_78NT_1",
+    "RX_78_3",
+    "RX_78_4",
+    "RX_78_5",
+    "RX_78_6",
+    "RX_78_7",
+    "RX_81ST",
+    "RGM_79FP",
+    "RX_79_BD_3",
+    "RX_81AS",
+    "RGM_79_D",
+    "RX_81LA",
+    "RX_81LA_IMBA",
+    "YMS_15",
+    "YMS_15_MQVCustom",
+    "RGM_79G_EarlyDeployment",
+    "RGM_79G"
+  ]
+}

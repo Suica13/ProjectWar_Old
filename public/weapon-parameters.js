@@ -1,3 +1,4 @@
+import {normalizeEquipmentPenalties} from './equipment-penalties.js';
 import {renderDamageControls} from './damage-profile.js';
 // Curated weapon controls shared by the in-game and standalone editors.
 export const PARAMETER_KINDS={
@@ -45,7 +46,7 @@ export const PARAMETER_LABELS={
  magazine:'弹匣容量（0 = 无限）',reload:'换弹时间（秒）',switchTime:'切换时间（秒）',reloadEN:'换弹 EN',shotEN:'射击 EN',
  hold:'射击后保持动画（秒）',explosionRadius:'爆炸范围',explosionDamage:'爆炸伤害',
  lock:'锁定时间（秒）',turn:'子弹旋转速度（度/秒）',tracking:'跟踪时间（秒）',
- vulnerable:'可拦截该导弹的武器',pellets:'子弹数量',pelletSpread:'散布角度（度）',
+ durability:'导弹耐久',vulnerable:'可拦截该导弹的武器',pellets:'子弹数量',pelletSpread:'散布角度（度）',
  charge:'蓄力时间（秒）',damage2:'子弹伤害 · 二阶段',speed2:'子弹速度 · 二阶段',
  lifetime2:'子弹寿命 · 二阶段（秒）',spread2:'子弹散布 · 二阶段（度）',
  heat:'每发过热率（%）',heat2:'每发过热率 · 二阶段（%）',recovery:'过热恢复速度（%/秒）',
@@ -59,7 +60,7 @@ export function parameterFields(kind){
  if(explosiveKinds.has(kind))fields.push('explosionRadius','explosionDamage');
  if(kind==='mortar')fields.push('artilleryRange','fallTime','spread');
  else{fields.push('speed','lifetime','spread');}
- if(['missile','leg_missile'].includes(kind))fields.push('lock','turn','tracking','vulnerable');
+ if(['missile','leg_missile'].includes(kind))fields.push('lock','turn','tracking','durability','vulnerable');
  if(['shotgun','beam_shotgun'].includes(kind))fields.push('pellets','pelletSpread');
  if(kind==='charge_beam')fields.push('damage2','speed2','lifetime2','spread2','charge');
  if(heatKinds.has(kind)){fields.push('heat');if(kind==='charge_beam')fields.push('heat2');fields.push('recovery','overheatedRecovery');}
@@ -79,7 +80,7 @@ export function weaponParameters(entry){
  magazine:t.magazine??1,reload:t.reload??2.5,switchTime:t.switchTime??.5,reloadEN:w.reloadEnergy??0,shotEN:w.energyCost??0,hold:w.shotHold??2,
  explosionRadius:Math.max(n.ProjectileExplosionRange||0,n.ProjectileBlastRange||0)*2.6||(explosiveKinds.has(kind)?156:0),explosionDamage:w.explosionDamage??w.damagePerShot??0,
  lock:w.lockSeconds??3,turn:(p.homingTurnRate??2.8)*180/Math.PI,tracking:p.trackingSeconds??p.wireSeconds??life,
- vulnerable:p.interceptedBy??['melee','vulcan'],pellets:w.pellets??8,pelletSpread:p.spreadDegrees??24,
+ durability:p.hp??100,vulnerable:p.interceptedBy??['melee','vulcan'],pellets:w.pellets??8,pelletSpread:p.spreadDegrees??24,
  charge:w.chargeSeconds??2,damage2:w.fullCharge?.damage??(w.damagePerShot||0)*1.5,
  speed2:w.fullCharge?.speed??(t.speed||1800)*1.25,lifetime2:w.fullCharge?.lifetime??life,spread2:w.fullCharge?.spread??p.spreadAngle??w.duel?.spreadAngle??0,
  heat:w.heat?.perShot??30,heat2:w.heat?.fullCharge??90,recovery:w.heat?.recovery??7.5,overheatedRecovery:w.heat?.overheatRecovery??10,
@@ -105,7 +106,7 @@ export function applyWeaponParameters(entry){
  }
  const s=weaponParameters(entry),keys=parameterFields(s.kind);if(!keys.length)throw Error('Unknown weapon parameter kind');
  for(const key of keys){if(key==='vulnerable'){if(!Array.isArray(s[key])||s[key].some(v=>!INTERCEPT_TYPES[v]))throw Error('Invalid interception type');}
- else if(!Number.isFinite(s[key])||s[key]<0||['speed','lifetime','lifetime2','speed2','interval','burstInterval','fallTime','charge'].includes(key)&&s[key]===0)throw Error('Invalid weapon parameter: '+key);}
+ else if(!Number.isFinite(s[key])||s[key]<0||['durability','speed','lifetime','lifetime2','speed2','interval','burstInterval','fallTime','charge'].includes(key)&&s[key]===0)throw Error('Invalid weapon parameter: '+key);}
  for(const key of ['count','magazine','pellets'])if(keys.includes(key)&&(!Number.isInteger(s[key])||s[key]<(key==='magazine'?0:1)))throw Error('Invalid weapon count: '+key);
  const t=w.tuning??={},p=w.projectile??={};t.interval=s.interval;t.switchTime=s.switchTime;
  const category={grenade:'grenade',mg_auto:'machine_gun',mg_burst:'machine_gun',mg_semi:'machine_gun',chest_mg:'machine_gun',head_vulcan:'machine_gun',shoulder_gatling:'machine_gun',bazooka:'bazooka',panzerfaust:'bazooka',hand_cannon:'cannon',shoulder_cannon:'cannon',missile:'missile',leg_missile:'missile',beam_rifle:'beam_rifle',charge_beam:'beam_rifle',beam_gun:'beam_gun',arm_beam:'beam_gun',arm_grenade:'other',shotgun:'shell_shotgun',beam_shotgun:'beam_shotgun',shell_sniper:'sniper',beam_sniper:'sniper',mine:'other',mortar:'mortar'};
@@ -137,7 +138,7 @@ export function applyWeaponParameters(entry){
   w.explosionDamage=s.explosionDamage;w.nativePayload??={};
   w.nativePayload.ProjectileExplosionRange=s.explosionRadius/2.6;w.nativePayload.ProjectileBlastRange=s.explosionRadius/2.6;w.nativePayload.ProjectileBlastDamageModifier=1;
  }
- if(['missile','leg_missile'].includes(s.kind)){w.lockSeconds=s.lock;p.homingTurnRate=s.turn*Math.PI/180;p.trackingSeconds=s.tracking;if(p.wireSeconds!=null)p.wireSeconds=s.tracking;p.interceptedBy=[...s.vulnerable];}
+ if(['missile','leg_missile'].includes(s.kind)){w.lockSeconds=s.lock;p.hp=s.durability;p.homingTurnRate=s.turn*Math.PI/180;p.trackingSeconds=s.tracking;if(p.wireSeconds!=null)p.wireSeconds=s.tracking;p.interceptedBy=[...s.vulnerable];}
  if(['shotgun','beam_shotgun'].includes(s.kind)){w.pellets=s.pellets;p.spreadDegrees=s.pelletSpread;}
  if(s.kind==='charge_beam'){w.chargeSeconds=s.charge;w.heat.fullCharge=s.heat2;w.fullCharge={damage:s.damage2,speed:s.speed2,lifetime:s.lifetime2,spread:s.spread2};}
  if(s.kind.endsWith('sniper'))w.scopeExtraPercent=s.scope;
@@ -156,8 +157,9 @@ export function interceptionClass(w){
 }
 export function canIntercept(missile,weapon){return (missile.projectile?.interceptedBy??['melee','vulcan']).includes(interceptionClass(weapon));}
 export function renderCarryPenalty(entry,parent,onchange=()=>{}){
- for(const [key,text,factor]of [['boostSpeedPenalty','推进速度减少',3],['turnSpeedPenalty','普通 / 推进转向速度减少（°/秒）',1]]){
- const label=document.createElement('label');label.textContent=text;const input=document.createElement('input');input.type='number';input.min='0';input.step='any';input.value=entry.weapon[key]??(entry.weapon.movementPenaltyPercent||0)*factor;input.dataset.path='weapon.'+key;input.title='携带即生效；已装备武器与盾牌的固定减速相加';input.oninput=()=>{if(input.checkValidity()&&Number.isFinite(input.valueAsNumber)){entry.weapon[key]=input.valueAsNumber;onchange();}};label.append(input);parent.append(label);
+ normalizeEquipmentPenalties(entry.weapon);
+ for(const [key,text]of [['boostSpeedPenalty','推进速度修正'],['turnSpeedPenalty','普通 / 推进转向速度修正（°/秒）']]){
+ const label=document.createElement('label');label.textContent=text;const input=document.createElement('input');input.type='number';input.step='any';input.value=entry.weapon[key];input.dataset.path='weapon.'+key;input.title='负数降低，正数提高；装备武器与盾牌的修正相加';input.oninput=()=>{if(input.checkValidity()&&Number.isFinite(input.valueAsNumber)){entry.weapon[key]=input.valueAsNumber;onchange();}};label.append(input);parent.append(label);
  }
 }
 export function renderMeleeLunge(entry,parent,onchange=()=>{}){

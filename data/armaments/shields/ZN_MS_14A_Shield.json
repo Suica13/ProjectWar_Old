@@ -26,7 +26,8 @@
     "width": 62,
     "length": 14
   },
-  "boostSpeedPenalty": 25,
-  "turnSpeedPenalty": 5,
-  "costIncrement": 25
+  "boostSpeedPenalty": -15,
+  "turnSpeedPenalty": -5,
+  "costIncrement": 25,
+  "mobilityModifierVersion": 1
 }

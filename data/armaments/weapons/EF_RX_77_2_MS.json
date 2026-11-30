@@ -173,19 +173,19 @@
     "min": 3,
     "max": 4,
     "en": 45,
-    "damagePerShot": 3500,
+    "damagePerShot": 1000,
     "damageComponents": {
-      "shell": 3500
+      "shell": 1000
     },
     "hitsPerShot": 1,
     "partBreakModifier": 1,
     "projectile": {
       "texture": "../../projectiles/Missile_3.png",
-      "scale": 0.65,
+      "scale": 0.35,
       "speed": 50,
       "forwardOffset": -5,
       "rotation": 0,
-      "homingTurnRate": 2.8,
+      "homingTurnRate": 1.7453292519943295,
       "trail": {
         "kind": "smoke",
         "texture": "effects/trails/RocketTrailLine_1.png",
@@ -196,7 +196,14 @@
         "glow": 0
       },
       "lockedSpreadAngle": 3,
-      "spreadAngle": 6
+      "spreadAngle": 6,
+      "groundTarget": false,
+      "trackingSeconds": 3,
+      "interceptedBy": [
+        "melee",
+        "vulcan"
+      ],
+      "hp": 150
     },
     "hitEffect": "Explosion_Hit_1_S",
     "sound": {
@@ -214,7 +221,7 @@
     ],
     "nativePayload": {
       "ShellDamage": 3500,
-      "DpDamage": 187.5,
+      "DpDamage": 75,
       "PartBreakModifier": 1,
       "CockpitBreakModifier": 1,
       "PilotDamageModifier": 1,
@@ -232,7 +239,9 @@
       "ProjectileTurnspeed": 1.5,
       "ProjectileSpread": 0,
       "ProjectileExplosionRange": 40,
-      "ProjectileLife": 30
+      "ProjectileLife": 30,
+      "ProjectileBlastRange": 40,
+      "ProjectileBlastDamageModifier": 1
     },
     "antiSize": {
       "small": {
@@ -247,9 +256,10 @@
       "reload": 3.5,
       "interval": 5,
       "windup": 0.3,
-      "speed": 720,
+      "speed": 800,
       "range": 1500,
-      "switchTime": 0.1
+      "switchTime": 0.1,
+      "lifetime": 2
     },
     "energyMode": "magazine",
     "energyCost": 0,
@@ -354,10 +364,76 @@
     "balanceTemplate": "EF_GroundTypeMissileLauncher",
     "balanceStatus": "template",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0,
+    "costIncrement": 75,
     "nativeMissileCycle": true,
-    "boostSpeedPenalty": 0,
-    "turnSpeedPenalty": 0
+    "boostSpeedPenalty": -15,
+    "turnSpeedPenalty": -5,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "shell": 1000
+        },
+        "dp": 75
+      },
+      "area": {
+        "components": {
+          "shell": 350
+        },
+        "dp": 35
+      }
+    },
+    "explosionDamage": 350,
+    "explosionDamageComponents": {
+      "shell": 350
+    },
+    "explosionDp": 35,
+    "parameters": {
+      "kind": "missile",
+      "interval": 5,
+      "burstInterval": 0.06666666666666668,
+      "count": 1,
+      "damage": 1000,
+      "speed": 800,
+      "lifetime": 2,
+      "spread": 6,
+      "magazine": 30,
+      "reload": 3.5,
+      "switchTime": 0.1,
+      "reloadEN": 135,
+      "shotEN": 0,
+      "hold": 2,
+      "explosionRadius": 104,
+      "explosionDamage": 350,
+      "lock": 1,
+      "turn": 100,
+      "tracking": 3,
+      "vulnerable": [
+        "melee",
+        "vulcan"
+      ],
+      "pellets": 8,
+      "pelletSpread": 24,
+      "charge": 2,
+      "damage2": 3000,
+      "speed2": 900,
+      "lifetime2": 2.604166666666667,
+      "spread2": 6,
+      "heat": 30,
+      "heat2": 90,
+      "recovery": 7.5,
+      "overheatedRecovery": 10,
+      "scope": 45.7142857143,
+      "artilleryRange": 3200,
+      "fallTime": 3,
+      "fuse": 64,
+      "durability": 150
+    },
+    "shotHold": 2,
+    "explicitLifetime": true,
+    "pellets": 1,
+    "fireMode": "semi",
+    "blockWhilePrimaryFiring": true,
+    "mobilityModifierVersion": 1
   },
   "presentation": {
     "layers": [],
@@ -369,5 +445,6 @@
     "damageComponents": {
       "shell": 1600
     }
-  }
+  },
+  "libraryNumber": 257
 }

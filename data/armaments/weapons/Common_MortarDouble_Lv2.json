@@ -372,8 +372,12 @@
       "tuning.magazine": 6,
       "infiniteAmmo": false
     },
-    "boostSpeedPenalty": 0,
-    "turnSpeedPenalty": 0
+    "boostSpeedPenalty": -15,
+    "turnSpeedPenalty": -5,
+    "mobilityModifierVersion": 1,
+    "boundEquipment": [
+      "weapon:Common_DoubleCannon"
+    ]
   },
   "presentation": {
     "layers": [],

@@ -208,7 +208,8 @@
     "boostLungeSpeedPercent": 50,
     "boostLungeHeat": 10,
     "boostSpeedPenalty": 0,
-    "turnSpeedPenalty": 0
+    "turnSpeedPenalty": 0,
+    "mobilityModifierVersion": 1
   },
   "presentation": {
     "layers": [
@@ -1218,5 +1219,14 @@
     "level": 1,
     "color": "Yellow"
   },
-  "compatibleUnits": []
+  "compatibleUnits": [],
+  "pilotMeleeSource": {
+    "source": "EF_BeamSaber_F_Yellow",
+    "minimumExclusive": 145,
+    "skill": "pilotCqbSkillFinal",
+    "units": [
+      "MS_11S",
+      "MS_14F"
+    ]
+  }
 }

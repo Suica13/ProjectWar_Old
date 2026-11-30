@@ -178,7 +178,8 @@
     "boostLungeSpeedPercent": 50,
     "boostLungeHeat": 10,
     "boostSpeedPenalty": 0,
-    "turnSpeedPenalty": 0
+    "turnSpeedPenalty": 0,
+    "mobilityModifierVersion": 1
   },
   "presentation": {
     "layers": [
@@ -1189,5 +1190,16 @@
     "level": 1,
     "color": "Pink"
   },
-  "compatibleUnits": []
+  "compatibleUnits": [],
+  "pilotMeleeSource": {
+    "source": "EF_BeamSaber_F",
+    "minimumExclusive": 145,
+    "skill": "pilotCqbSkillFinal",
+    "units": [
+      "RGM_79FP",
+      "RX_79_BD_2_EXAM",
+      "RX_79_BD_3_EXAM",
+      "RX_81AS"
+    ]
+  }
 }
