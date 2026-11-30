@@ -180,11 +180,11 @@
     "tuning": {
       "magazine": 5,
       "reload": 2,
-      "interval": 1,
+      "interval": 2.5,
       "windup": 0,
-      "speed": 2400,
+      "speed": 3000,
       "range": 1500,
-      "switchTime": 0.1,
+      "switchTime": 0.5,
       "projectileSpeedMultiplier": 8
     },
     "burst": {
@@ -198,7 +198,7 @@
     "reloadEnergy": 30,
     "infiniteAmmo": false,
     "icon": "ui/weapon-icons/Ciws_1.png",
-    "switchAnimation": false,
+    "switchAnimation": true,
     "displayIndex": 0,
     "balanceStatus": "placeholder",
     "template": "sniper_single",
@@ -206,11 +206,18 @@
     "costIncrement": 0,
     "movementPenaltyPercent": 0,
     "editorOverrides": {
-      "projectile.scopedSpreadAngle": 1
+      "projectile.scopedSpreadAngle": 1,
+      "tuning.speed": 3000,
+      "tuning.interval": 2.5,
+      "switchAnimation": true,
+      "tuning.switchTime": 0.5
     },
     "parameters": {
       "kind": "shell_sniper",
-      "lifetime": 1.171875
+      "lifetime": 1.171875,
+      "speed": 3000,
+      "interval": 2.5,
+      "switchTime": 0.5
     }
   },
   "presentation": {

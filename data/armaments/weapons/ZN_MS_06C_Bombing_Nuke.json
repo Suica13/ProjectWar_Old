@@ -201,7 +201,7 @@
       "windup": 0,
       "speed": 1200,
       "range": 1500,
-      "switchTime": 0.1,
+      "switchTime": 0.5,
       "projectileSpeedMultiplier": 8
     },
     "burst": {
@@ -215,7 +215,7 @@
     "reloadEnergy": 30,
     "infiniteAmmo": false,
     "icon": "ui/weapon-icons/Ciws_1.png",
-    "switchAnimation": false,
+    "switchAnimation": true,
     "displayIndex": 0,
     "noCounter": true,
     "maxUses": 1,
@@ -230,7 +230,11 @@
     "template": "nuke",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "editorOverrides": {
+      "switchAnimation": true,
+      "tuning.switchTime": 0.5
+    }
   },
   "presentation": {
     "layers": [

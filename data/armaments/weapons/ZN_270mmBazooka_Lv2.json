@@ -171,7 +171,7 @@
     "tuning": {
       "magazine": 5,
       "reload": 3.5,
-      "interval": 1,
+      "interval": 1.5,
       "windup": 0.35,
       "speed": 1320,
       "range": 1500,
@@ -198,7 +198,11 @@
     },
     "parameters": {
       "kind": "bazooka",
-      "explosionDamage": 1875
+      "explosionDamage": 1875,
+      "interval": 1.5
+    },
+    "editorOverrides": {
+      "tuning.interval": 1.5
     }
   },
   "presentation": {

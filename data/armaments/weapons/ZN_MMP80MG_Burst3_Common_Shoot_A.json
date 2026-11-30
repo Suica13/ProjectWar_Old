@@ -189,7 +189,7 @@
       "en": 0
     },
     "icon": "ui/weapon-icons/Ciws_1.png",
-    "switchAnimation": false,
+    "switchAnimation": true,
     "displayIndex": 0,
     "balanceStatus": "template",
     "template": "machine_gun_auto",
@@ -373,6 +373,10 @@
         },
         "dp": 100
       }
+    },
+    "editorOverrides": {
+      "switchAnimation": true,
+      "tuning.switchTime": 0.5
     }
   },
   "presentation": {

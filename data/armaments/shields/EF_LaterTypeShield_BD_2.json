@@ -1,0 +1,29 @@
+{
+  "id": "EF_LaterTypeShield_BD_2",
+  "name": "EF_LaterTypeShield_BD_2",
+  "texture": "EF_LaterTypeShield_BD_2.png",
+  "textureHash": "f48dbb96f1cad9fdd9104d823b9aab84deff70e2cf4610ea954b56bc3dacb54d",
+  "defenses": {
+    "beam": {
+      "flat": 17.5,
+      "percent": 2.5
+    },
+    "dp": {
+      "flat": 12.5,
+      "percent": 5
+    },
+    "melee": {
+      "flat": 87.5,
+      "percent": 2.5
+    },
+    "shell": {
+      "flat": 17.5,
+      "percent": 5
+    }
+  },
+  "hp": 10000,
+  "hitbox": {
+    "width": 14,
+    "length": 62
+  }
+}

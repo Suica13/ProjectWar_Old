@@ -1,0 +1,29 @@
+{
+  "id": "ZN_MS_14A_Shield",
+  "name": "ZN_MS_14A_Shield",
+  "texture": "ZN_MS_14A_Shield.png",
+  "textureHash": "bd1662e2c9dcaab3351e2af0ecc165fdf3eee9ce5cdfb596260bbb3ff34d423a",
+  "defenses": {
+    "beam": {
+      "flat": 17.5,
+      "percent": 2.5
+    },
+    "dp": {
+      "flat": 12.5,
+      "percent": 5
+    },
+    "melee": {
+      "flat": 87.5,
+      "percent": 2.5
+    },
+    "shell": {
+      "flat": 17.5,
+      "percent": 5
+    }
+  },
+  "hp": 9000,
+  "hitbox": {
+    "width": 62,
+    "length": 14
+  }
+}

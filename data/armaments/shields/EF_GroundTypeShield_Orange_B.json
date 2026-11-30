@@ -1,0 +1,29 @@
+{
+  "id": "EF_GroundTypeShield_Orange_B",
+  "name": "EF_GroundTypeShield_Orange_B",
+  "texture": "EF_GroundTypeShield_Orange_B.png",
+  "textureHash": "176029e2d4583b08684efd5b5e62ab6940cbbdc262157d13af391fb74200350c",
+  "defenses": {
+    "beam": {
+      "flat": 0,
+      "percent": 0
+    },
+    "dp": {
+      "flat": 12.5,
+      "percent": 5
+    },
+    "melee": {
+      "flat": 75,
+      "percent": 2.5
+    },
+    "shell": {
+      "flat": 12.5,
+      "percent": 5
+    }
+  },
+  "hp": 10000,
+  "hitbox": {
+    "width": 14,
+    "length": 62
+  }
+}

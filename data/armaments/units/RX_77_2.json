@@ -70,7 +70,7 @@
   "attributes": {
     "name": "钢加农",
     "stats": {
-      "hp": 53500,
+      "hp": 52500,
       "en": 1200,
       "cost": 500,
       "adaptability": {
@@ -148,10 +148,10 @@
     ]
   },
   "mobility": {
-    "moveSpeed": 0.6458333333333334,
-    "boostSpeed": 1.1458333333333333,
-    "moveRotateSpeed": 90,
-    "boostRotateSpeed": 90,
+    "moveSpeed": 0.75,
+    "boostSpeed": 1.3541666666666665,
+    "moveRotateSpeed": 115,
+    "boostRotateSpeed": 115,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,

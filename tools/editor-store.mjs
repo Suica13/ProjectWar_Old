@@ -22,7 +22,7 @@ export function editorStore(root,saveToken=randomBytes(32).toString('hex')){
    if(body.token!==token)throw Object.assign(Error('Invalid editor token'),{status:403});
    const old=readArmory(directory);if(body.revision!==revision(old))throw Object.assign(Error('Project changed; reload the editor before saving.'),{status:409});
    const next=structuredClone(old),pending=[];
-   for(const section of ['units','weapons'])for(const[id,value]of Object.entries(body.patch?.[section]||{})){
+   for(const section of ['units','weapons','shields'])for(const[id,value]of Object.entries(body.patch?.[section]||{})){
     if(!Object.hasOwn(old[section],id)||!/^[-\w@.]+$/.test(id))throw Error('Invalid configuration ID');
     next[section][id]=value;pending.push({file:path.join(directory,section,id+'.json'),value:JSON.stringify(value,null,2)+'\n'});
    }

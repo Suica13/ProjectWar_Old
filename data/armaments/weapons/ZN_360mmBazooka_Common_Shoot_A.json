@@ -180,7 +180,7 @@
     "tuning": {
       "magazine": 5,
       "reload": 3.5,
-      "interval": 1,
+      "interval": 1.5,
       "windup": 0.35,
       "speed": 1350,
       "range": 1500,
@@ -199,7 +199,7 @@
     "movementPenaltyPercent": 10,
     "parameters": {
       "kind": "bazooka",
-      "interval": 1,
+      "interval": 1.5,
       "burstInterval": 0.1,
       "count": 1,
       "damage": 9000,
@@ -263,7 +263,10 @@
     "explosionDamageComponents": {
       "shell": 9000
     },
-    "explosionDp": 475
+    "explosionDp": 475,
+    "editorOverrides": {
+      "tuning.interval": 1.5
+    }
   },
   "presentation": {
     "layers": [

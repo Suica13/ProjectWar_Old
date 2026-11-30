@@ -121,27 +121,6 @@
         "flat": 7.5
       }
     },
-    "shield": {
-      "hp": 8000,
-      "defenses": {
-        "shell": {
-          "percent": 5,
-          "flat": 12.5
-        },
-        "beam": {
-          "percent": 0,
-          "flat": 0
-        },
-        "melee": {
-          "percent": 2.5,
-          "flat": 75
-        },
-        "dp": {
-          "percent": 5,
-          "flat": 12.5
-        }
-      }
-    },
     "boostCapacity": 115,
     "combatRole": "general",
     "resistanceImportVersion": 1,
@@ -164,10 +143,10 @@
     ]
   },
   "mobility": {
-    "moveSpeed": 0.65,
-    "boostSpeed": 1.4,
-    "moveRotateSpeed": 100.26761414789407,
-    "boostRotateSpeed": 100.26761414789407,
+    "moveSpeed": 0.7541666666666667,
+    "boostSpeed": 1.6083333333333332,
+    "moveRotateSpeed": 125.26761414789407,
+    "boostRotateSpeed": 125.26761414789407,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -224,5 +203,9 @@
       "EF_BeamSaber_A",
       "EF_BeamSaber_AF"
     ]
+  },
+  "shieldId": "EF_EarlyStandardTypeShield_Red_B",
+  "shieldBindings": {
+    "EF_EarlyStandardTypeShield_Red_B.png": "EF_EarlyStandardTypeShield_Red_B"
   }
 }

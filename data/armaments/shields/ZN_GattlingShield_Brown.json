@@ -1,0 +1,29 @@
+{
+  "id": "ZN_GattlingShield_Brown",
+  "name": "ZN_GattlingShield_Brown",
+  "texture": "ZN_GattlingShield_Brown.png",
+  "textureHash": "90956df7337e02114d856458016ad09e68e3f878c083dccc40cd43e39bad0087",
+  "defenses": {
+    "beam": {
+      "flat": 0,
+      "percent": 0
+    },
+    "dp": {
+      "flat": 12.5,
+      "percent": 5
+    },
+    "melee": {
+      "flat": 75,
+      "percent": 2.5
+    },
+    "shell": {
+      "flat": 12.5,
+      "percent": 5
+    }
+  },
+  "hp": 10000,
+  "hitbox": {
+    "width": 14,
+    "length": 62
+  }
+}

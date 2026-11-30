@@ -1,0 +1,29 @@
+{
+  "id": "EF_GroundTypeShield_Brown_B",
+  "name": "EF_GroundTypeShield_Brown_B",
+  "texture": "EF_GroundTypeShield_Brown_B.png",
+  "textureHash": "d2bd51cd6ad8eac287cbe4e2dc73a923433b288e8eb3896bc3481a5eaf3ec476",
+  "defenses": {
+    "beam": {
+      "flat": 0,
+      "percent": 0
+    },
+    "dp": {
+      "flat": 12.5,
+      "percent": 5
+    },
+    "melee": {
+      "flat": 75,
+      "percent": 2.5
+    },
+    "shell": {
+      "flat": 12.5,
+      "percent": 5
+    }
+  },
+  "hp": 5000,
+  "hitbox": {
+    "width": 14,
+    "length": 62
+  }
+}

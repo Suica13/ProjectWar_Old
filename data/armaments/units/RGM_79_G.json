@@ -159,27 +159,6 @@
         "flat": 7.5
       }
     },
-    "shield": {
-      "hp": 5000,
-      "defenses": {
-        "shell": {
-          "percent": 5,
-          "flat": 12.5
-        },
-        "beam": {
-          "percent": 0,
-          "flat": 0
-        },
-        "melee": {
-          "percent": 2.5,
-          "flat": 75
-        },
-        "dp": {
-          "percent": 5,
-          "flat": 12.5
-        }
-      }
-    },
     "boostCapacity": 125,
     "combatRole": "general",
     "resistanceImportVersion": 1,
@@ -192,10 +171,10 @@
   },
   "kitSecondarySlots": {},
   "mobility": {
-    "moveSpeed": 0.6458333333333334,
-    "boostSpeed": 1.3541666666666667,
-    "moveRotateSpeed": 90,
-    "boostRotateSpeed": 90,
+    "moveSpeed": 0.75,
+    "boostSpeed": 1.5625,
+    "moveRotateSpeed": 115,
+    "boostRotateSpeed": 115,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -410,5 +389,9 @@
         }
       ]
     }
-  ]
+  ],
+  "shieldId": "EF_GroundTypeShield_Brown_B",
+  "shieldBindings": {
+    "EF_GroundTypeShield_Brown_B.png": "EF_GroundTypeShield_Brown_B"
+  }
 }

@@ -184,7 +184,7 @@
       "windup": 0,
       "speed": 1200,
       "range": 1500,
-      "switchTime": 0.1,
+      "switchTime": 0.5,
       "projectileSpeedMultiplier": 8
     },
     "burst": {
@@ -198,13 +198,20 @@
     "reloadEnergy": 30,
     "infiniteAmmo": false,
     "icon": "ui/weapon-icons/Grenade_2.png",
-    "switchAnimation": false,
+    "switchAnimation": true,
     "displayIndex": 2,
     "balanceStatus": "placeholder",
     "template": "grenade",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
-    "movementPenaltyPercent": 0
+    "movementPenaltyPercent": 0,
+    "editorOverrides": {
+      "switchAnimation": true,
+      "tuning.switchTime": 0.5
+    },
+    "parameters": {
+      "switchTime": 0.5
+    }
   },
   "presentation": {
     "layers": [],

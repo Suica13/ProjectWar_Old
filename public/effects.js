@@ -17,6 +17,7 @@ export function effectFrame(e, age) {
 }
 export function eventEffects(data, event) {
   if(data.battleMap?.environment==='space'&&event.type==='landing')return [];
+  if(data.battleMap?.environment==='space'&&event.type==='destroy')return ['Explosion_Space_1'];
   const submerged=isSubmerged(data.battleMap,event);
   data = unitData(data, event);
   if(submerged&&(event.type==='destroy'||event.type==='buildingDestroyed'||event.type==='hit'&&/Explosion/i.test(event.effect||'')))return ['Explosion_Water_1'];
@@ -332,6 +333,8 @@ export class CombatEffects {
         let point = e,
           angle = e.angle || 0;
 
+        // Death events retain their world position after the wreck moves or respawns.
+        if(e.type==='destroy'&&this.data.battleMap?.environment==='space')point={x:e.x+(e.entryOffsetX||0),y:e.y+(e.entryOffsetY||0)-(e.elevation||0)};
         if (e.type === "stun" && actor) point = actor;
         if (e.type === "fire" && (e.skill || isMeleeSlot(unitData(this.data,e),e.slot)) && actor?.hp > 0) {
           point = actor;

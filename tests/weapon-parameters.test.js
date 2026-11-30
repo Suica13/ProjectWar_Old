@@ -4,7 +4,10 @@ import {PARAMETER_KINDS,parameterFields,weaponParameters,applyWeaponParameters,c
 import {World} from '../public/simulation.js';import {unitData} from '../public/catalog.js';import {readArmory,compileArmaments} from '../tools/build-armaments.mjs';
 const source=JSON.parse(fs.readFileSync('public/assets/rgm79.json'));
 function setup(unit='RGM_79_G'){const data=structuredClone(source),world=new World(data,false),a=world.add('a',false,1000,1000,unit);world.equip(a,{unit});a.angle=0;return {world,a,data,m:unitData(data,a)};}
-function configure(w,kind,values={}){const entry={weapon:w,mountType:'handheld'};w.parameters={...weaponParameters(entry),kind,...values};applyWeaponParameters(entry);return w;}
+function configure(w,kind,values={}){const entry={weapon:w,mountType:'handheld'};w.parameters={...weaponParameters(entry),kind,...values};applyWeaponParameters(entry);
+ // Current editor writes typed damage, which takes precedence over legacy scalar fields.
+ for(const [field,group]of [['damage','direct'],['explosionDamage','area'],['damage2','charged']])if(field in values){w.damageProfile??={};w.damageProfile[group]={components:{[w.type==='beam'?'beam':'shell']:values[field]},dp:w.damageProfile[group]?.dp??0};}
+ applyDamageProfile(w);return w;}
 const step=(w,n)=>{for(let i=0;i<n;i++)w.step(1/60);};
 test('every listed family has a compact schema and no native payload / art fields',()=>{
  assert.equal(Object.keys(PARAMETER_KINDS).length,24);
@@ -37,7 +40,7 @@ test('mine stays at deployment point and ignores airborne or boosting targets',(
  const b=world.add('b',false,a.x+70,a.y,'RGM_79');b.team=1;b.clientControlled=true;b.elevation=50;step(world,1);assert.ok(p.life>0);b.elevation=0;b.boosting=true;step(world,1);assert.ok(p.life>0);b.boosting=false;const hits=[];world.damage=(b,o,w)=>hits.push(w.damageComponents.shell);step(world,1);assert.ok(p.life<=0);assert.deepEqual(hits,[800]);
 });
 test('compiled parameter settings beat legacy template and editor overrides',()=>{
- const a=readArmory(),e=a.weapons.EF_100mmMG;e.weapon.parameters={...weaponParameters(e),damage:123,speed:456,lifetime:3};e.weapon.editorOverrides={'tuning.speed':999};const built=compileArmaments(source,a),w=unitData(built,'RGM_79_G').weapons.find(w=>w.id==='EF_100mmMG');assert.equal(w.tuning.speed,456);assert.equal(w.damagePerShot,123);assert.equal(w.tuning.lifetime,3);
+ const a=readArmory(),e=a.weapons.EF_100mmMG;e.weapon.parameters={...weaponParameters(e),damage:123,speed:456,lifetime:3};e.weapon.editorOverrides={'tuning.speed':999};e.weapon.damageProfile.direct.components={shell:123};const built=compileArmaments(source,a),w=unitData(built,'RGM_79_G').weapons.find(w=>w.id==='EF_100mmMG');assert.equal(w.tuning.speed,456);assert.equal(w.damagePerShot,123);assert.equal(w.tuning.lifetime,3);
 });
 test('mortar tuning keeps native firing sequence while applying range, fall time and blast',()=>{
  const{m}=setup('RX_75'),w=m.weapons.find(w=>w.mortar),schedule=structuredClone(w.mortar.schedule);

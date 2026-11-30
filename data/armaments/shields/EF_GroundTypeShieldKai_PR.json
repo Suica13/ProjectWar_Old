@@ -1,0 +1,29 @@
+{
+  "id": "EF_GroundTypeShieldKai_PR",
+  "name": "EF_GroundTypeShieldKai_PR",
+  "texture": "EF_GroundTypeShieldKai_PR.png",
+  "textureHash": "1ed8f220d1aa34fd5ea9c33108866660c65d11e2df03cfc131cafbf03a982c51",
+  "defenses": {
+    "beam": {
+      "flat": 0,
+      "percent": 0
+    },
+    "dp": {
+      "flat": 12.5,
+      "percent": 5
+    },
+    "melee": {
+      "flat": 75,
+      "percent": 2.5
+    },
+    "shell": {
+      "flat": 12.5,
+      "percent": 5
+    }
+  },
+  "hp": 10000,
+  "hitbox": {
+    "width": 14,
+    "length": 62
+  }
+}

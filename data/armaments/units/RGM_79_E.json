@@ -101,27 +101,6 @@
         "flat": 0
       }
     },
-    "shield": {
-      "hp": 10000,
-      "defenses": {
-        "shell": {
-          "percent": 5,
-          "flat": 12.5
-        },
-        "beam": {
-          "percent": 0,
-          "flat": 0
-        },
-        "melee": {
-          "percent": 2.5,
-          "flat": 75
-        },
-        "dp": {
-          "percent": 5,
-          "flat": 12.5
-        }
-      }
-    },
     "boostCapacity": 115,
     "combatRole": "general",
     "resistanceImportVersion": 1,
@@ -141,10 +120,10 @@
     ]
   },
   "mobility": {
-    "moveSpeed": 0.6458333333333334,
-    "boostSpeed": 1.25,
-    "moveRotateSpeed": 90,
-    "boostRotateSpeed": 90,
+    "moveSpeed": 0.75,
+    "boostSpeed": 1.4583333333333333,
+    "moveRotateSpeed": 115,
+    "boostRotateSpeed": 115,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -206,5 +185,9 @@
       "EF_90mmMG_Burst3",
       "EF_HypeBazooka"
     ]
+  },
+  "shieldId": "EF_LaterStandardTypeShield_RGM_79_E_B",
+  "shieldBindings": {
+    "EF_LaterStandardTypeShield_RGM_79_E_B.png": "EF_LaterStandardTypeShield_RGM_79_E_B"
   }
 }

@@ -144,10 +144,10 @@
     ]
   },
   "mobility": {
-    "moveSpeed": 0.55,
-    "boostSpeed": 0.85,
-    "moveRotateSpeed": 57.29577951308232,
-    "boostRotateSpeed": 57.29577951308232,
+    "moveSpeed": 0.6541666666666667,
+    "boostSpeed": 1.0583333333333333,
+    "moveRotateSpeed": 82.29577951308232,
+    "boostRotateSpeed": 82.29577951308232,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,

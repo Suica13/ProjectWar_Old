@@ -13,6 +13,23 @@ await page.locator('#sortieCards .sortie-equipment').first().click();assert.equa
 await page.locator('#sortieChatForm input').fill('部署测试');await page.locator('#sortieChatForm button').click();assert.equal(await page.evaluate(()=>sentText),'部署测试');
 fs.mkdirSync('tmp/verification',{recursive:true});
 for(const [width,height] of [[1920,1080],[844,390]]){await page.setViewportSize({width,height});await page.waitForTimeout(200);const size=await page.evaluate(()=>{const p=document.getElementById('sortieOverlay'),b=document.getElementById('confirmDeployment').getBoundingClientRect(),r=p.getBoundingClientRect();return {overflow:p.scrollHeight>p.clientHeight+2,button:b.bottom<=r.bottom,columns:getComputedStyle(document.getElementById('sortieCards')).gridTemplateColumns};});assert.equal(size.overflow,false,JSON.stringify(size));assert.equal(size.button,true);const aspect=await page.evaluate(()=>{const c=document.getElementById('deploymentMap'),r=c.getBoundingClientRect(),map=fixture.ui.data.battleMap;return {display:r.width/r.height,source:map.width/map.height,buffer:c.width/c.height};});assert.ok(Math.abs(aspect.display-aspect.source)<.005,JSON.stringify(aspect));assert.ok(Math.abs(aspect.display-aspect.buffer)<.005);await page.screenshot({path:`tmp/verification/sortie-${width}.png`});}
+// Small maps keep stable scroll dimensions; living allies and enemies remain visible.
+await page.evaluate(()=>{
+ const {ui,w,a}=fixture;window.originalMap=ui.data.battleMap;
+ ui.data={...ui.data,battleMap:{width:320,height:180,bases:[],spawns:[]}};
+ const state=w.snapshot();state.points=[];state.actors=[{id:'ally',team:a.team,hp:100,x:80,y:90},{id:'enemy',team:1-a.team,hp:100,x:240,y:90},{id:'dead',team:1-a.team,hp:0,x:160,y:90}];
+ ui.update(state,a);window.markerState=state;
+});
+await page.waitForTimeout(250);
+const stable=await page.evaluate(async()=>{
+ const {ui,a}=fixture,c=document.getElementById('deploymentMap'),sizes=[];
+ for(let i=0;i<30;i++){ui.update(markerState,a);await new Promise(requestAnimationFrame);sizes.push([c.width,c.height,c.parentElement.clientWidth,c.parentElement.clientHeight].join(','));}
+ const ctx=c.getContext('2d'),s=Math.max(c.parentElement.clientWidth/320,c.parentElement.clientHeight/180);
+ const pixel=x=>Array.from(ctx.getImageData(Math.round(x*s),Math.round(90*s),1,1).data).slice(0,3);
+ return {sizes:[...new Set(sizes)],ally:pixel(80),enemy:pixel(240)};
+});
+assert.equal(stable.sizes.length,1,JSON.stringify(stable));assert.deepEqual(stable.ally,[96,200,255]);assert.deepEqual(stable.enemy,[255,98,110]);
+await page.evaluate(()=>{const {ui,w,a}=fixture;ui.data={...ui.data,battleMap:originalMap};ui.update(w.snapshot(),a);});
 // Drag panning must not select a marker; click coordinates remain correct after scrolling.
 const area=await page.locator('.deployment-map-scroll').boundingBox();await page.mouse.move(area.x+area.width*.7,area.y+area.height*.7);await page.mouse.down();await page.mouse.move(area.x+area.width*.3,area.y+area.height*.3,{steps:10});await page.mouse.up();
 assert.ok(await page.evaluate(()=>{const s=document.querySelector('.deployment-map-scroll');return s.scrollLeft>0||s.scrollTop>0;}));

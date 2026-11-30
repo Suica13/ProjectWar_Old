@@ -14,7 +14,7 @@ import path from "node:path";
 import { WebSocketServer, WebSocket } from "ws";
 import { World, TUNING } from "./public/simulation.js";
 import { muzzlePosition } from "./public/skeleton.js";
-import { randomBot } from "./public/ai.js";
+import { randomBot,adaptBotLoadout } from "./public/ai.js";
 const version = JSON.parse(fs.readFileSync(new URL("./package.json",import.meta.url),"utf8")).version;
 const root = path.join(import.meta.dirname, "public");
 const data = JSON.parse(
@@ -233,7 +233,7 @@ wss.on("connection", (ws, req) => {
           members.filter((p) => p.team === team).length < TEAM_CAPACITY
         ) {
           const count=m.type==="fill_bots"?Math.min(ROOM_CAPACITY-members.length,TEAM_CAPACITY-members.filter(p=>p.team===team).length):1;
-          for(let n=0;n<count;n++)ws.room.bots.push(randomBot(data, ++serial, team));
+          for(let n=0;n<count;n++)ws.room.bots.push(randomBot(data, ++serial, team,Math.random,pvpMapById(ws.room.mapId)||NEWCITY_MAP));
           for (const c of ws.room.clients) c.ready = false;
           lobby(ws.room);
         }
@@ -328,6 +328,7 @@ wss.on("connection", (ws, req) => {
           world.awaitDeployment(a);
         }
         for (const bot of room.bots) {
+          adaptBotLoadout(data,bot,battleMap);
           const a = world.add(bot.id, true);
           a.team = bot.team;
           world.equip(a, bot.loadout);

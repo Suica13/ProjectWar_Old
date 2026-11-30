@@ -813,6 +813,34 @@
         }
       ],
       "source": "Resource/Image/Fx/Common/Common_Explosion_1.gw"
+    },
+    "Explosion_Space_1": {
+      "texture": "textures/Explosion_Space_1.png",
+      "frames": 10,
+      "startFrame": 0,
+      "endFrame": 9,
+      "fps": 9,
+      "scaleFrom": 4,
+      "scaleTo": 3,
+      "alpha": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "drift": 0,
+      "sounds": [
+        {
+          "file": "../sounds/Dead_1.ogg",
+          "volume": 0.5
+        },
+        {
+          "file": "../sounds/Dead_2.ogg",
+          "volume": 0.5
+        }
+      ],
+      "source": "Resource/Image/Fx/Common/Common_Explosion_1.gw",
+      "duration": 1.1111111111111112
     }
   },
   "deathTransition": {

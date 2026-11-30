@@ -3090,3 +3090,9 @@ header .mission {
   #touchControls .touch-utilities button { height:88px;border-radius:12px; }
   #touchControls #boostPad { right:calc(200px + 4 * var(--touch-size));bottom:90px; }
 }
+
+.weapons button.needs-reload{background:#65501e;border-color:#f3ce61;color:#fff0ad}
+.weapons button>span{white-space:nowrap;overflow:hidden;overflow-wrap:normal;min-width:0}
+.weapons button>span>i{display:block;width:max-content;font-style:normal}
+.weapons .scrolling-name>i{animation:weaponNameScroll 7s ease-in-out infinite alternate}
+@keyframes weaponNameScroll{0%,20%{transform:translateX(0)}80%,100%{transform:translateX(var(--name-overflow))}}

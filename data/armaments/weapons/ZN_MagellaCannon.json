@@ -180,12 +180,12 @@
     "tuning": {
       "magazine": 3,
       "reload": 3.5,
-      "interval": 1,
+      "interval": 1.5,
       "windup": 0.35,
       "speed": 1680,
       "range": 1500,
       "switchTime": 0.5,
-      "lifetime": 1.5
+      "lifetime": 3.375
     },
     "energyMode": "magazine",
     "energyCost": 0,
@@ -203,12 +203,12 @@
     "movementPenaltyPercent": 10,
     "parameters": {
       "kind": "hand_cannon",
-      "interval": 1,
+      "interval": 1.5,
       "burstInterval": 0.1,
       "count": 1,
       "damage": 8000,
       "speed": 1680,
-      "lifetime": 2.25,
+      "lifetime": 3.375,
       "spread": 1,
       "magazine": 3,
       "reload": 3.5,
@@ -251,8 +251,14 @@
         "components": {
           "shell": 2000
         },
-        "dp": 625
+        "dp": 468.75
       }
+    },
+    "editorOverrides": {
+      "tuning.interval": 1.5,
+      "tuning.lifetime": 3.375,
+      "explicitLifetime": true,
+      "explosionDp": 468.75
     }
   },
   "presentation": {

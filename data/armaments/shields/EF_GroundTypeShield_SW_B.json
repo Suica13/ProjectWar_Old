@@ -1,0 +1,29 @@
+{
+  "id": "EF_GroundTypeShield_SW_B",
+  "name": "EF_GroundTypeShield_SW_B",
+  "texture": "EF_GroundTypeShield_SW_B.png",
+  "textureHash": "bf2a147b0c13f93b65a6cac2974f274d51951beae54f61b54e394f84f526276a",
+  "defenses": {
+    "beam": {
+      "flat": 0,
+      "percent": 0
+    },
+    "dp": {
+      "flat": 12.5,
+      "percent": 5
+    },
+    "melee": {
+      "flat": 75,
+      "percent": 2.5
+    },
+    "shell": {
+      "flat": 12.5,
+      "percent": 5
+    }
+  },
+  "hp": 10000,
+  "hitbox": {
+    "width": 14,
+    "length": 62
+  }
+}

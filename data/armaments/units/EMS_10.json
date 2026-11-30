@@ -97,27 +97,6 @@
         "flat": 0
       }
     },
-    "shield": {
-      "hp": 10000,
-      "defenses": {
-        "shell": {
-          "percent": 5,
-          "flat": 12.5
-        },
-        "beam": {
-          "percent": 0,
-          "flat": 0
-        },
-        "melee": {
-          "percent": 2.5,
-          "flat": 75
-        },
-        "dp": {
-          "percent": 5,
-          "flat": 12.5
-        }
-      }
-    },
     "boostCapacity": 115,
     "combatRole": "general",
     "resistanceImportVersion": 1,
@@ -137,10 +116,10 @@
     ]
   },
   "mobility": {
-    "moveSpeed": 0.65,
-    "boostSpeed": 1.65,
-    "moveRotateSpeed": 100.26761414789407,
-    "boostRotateSpeed": 100.26761414789407,
+    "moveSpeed": 0.7541666666666667,
+    "boostSpeed": 1.8583333333333332,
+    "moveRotateSpeed": 125.26761414789407,
+    "boostRotateSpeed": 125.26761414789407,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -167,5 +146,10 @@
     "baseTurnSpeed": 1.75,
     "shieldSpeed": 0.98
   },
-  "wip": true
+  "wip": true,
+  "shieldId": "ZN_EMS_10_Shield",
+  "shieldBindings": {
+    "ZN_EMS_10_Shield.png": "ZN_EMS_10_Shield",
+    "ZN_EMS_10_Shield_WithPanzerfaust.png": "ZN_EMS_10_Shield_WithPanzerfaust"
+  }
 }

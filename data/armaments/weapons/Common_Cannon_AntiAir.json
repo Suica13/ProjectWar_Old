@@ -185,11 +185,12 @@
     "tuning": {
       "magazine": 3,
       "reload": 3.5,
-      "interval": 1,
+      "interval": 1.5,
       "windup": 0.35,
       "speed": 1680,
       "range": 1500,
-      "switchTime": 0.1
+      "switchTime": 0.1,
+      "lifetime": 3.1389508928571432
     },
     "energyMode": "magazine",
     "energyCost": 0,
@@ -223,18 +224,25 @@
     "movementPenaltyPercent": 0,
     "parameters": {
       "kind": "shoulder_cannon",
-      "lifetime": 2.092633928571429,
-      "explosionDamage": 2000
+      "lifetime": 3.1389508928571432,
+      "explosionDamage": 2000,
+      "interval": 1.5
     },
     "damageProfile": {
       "area": {
         "components": {
           "shell": 2000
         },
-        "dp": 625
+        "dp": 468.75
       }
     },
-    "explosionDamage": 2000
+    "explosionDamage": 2000,
+    "editorOverrides": {
+      "tuning.interval": 1.5,
+      "tuning.lifetime": 3.1389508928571432,
+      "explicitLifetime": true,
+      "explosionDp": 468.75
+    }
   },
   "presentation": {
     "layers": [],

@@ -39,12 +39,25 @@ export function compileArmaments(source,armory){
  for(const [key,e]of Object.entries(armory.weapons))if(!Number.isFinite(e.weapon.costIncrement??0)||(e.weapon.costIncrement??0)<0)throw Error(`${key}: invalid weapon COST increment`);
  for(const[key,e]of Object.entries(armory.weapons))if(!Number.isFinite(e.weapon.movementPenaltyPercent??0)||(e.weapon.movementPenaltyPercent??0)<0||(e.weapon.movementPenaltyPercent??0)>100)throw Error(`${key}: invalid carrying slowdown percent`);
  for(const [id,e]of Object.entries(armory.weapons))for(const key of ['boostLungeSpeedPercent','boostLungeHeat'])if(e.weapon[key]!=null&&(!Number.isFinite(e.weapon[key])||e.weapon[key]<0))throw Error(`${id}: invalid ${key}`);
+ for(const [id,s]of Object.entries(armory.shields||{})){
+  if(!Number.isFinite(s.hp)||s.hp<0)throw Error(`${id}: invalid shield HP`);
+  for(const key of ['width','length'])if(!Number.isFinite(s.hitbox?.[key])||s.hitbox[key]<=0)throw Error(`${id}: invalid shield hitbox`);
+  for(const d of Object.values(s.defenses||{}))for(const key of ['percent','flat'])if(!Number.isFinite(d[key])||d[key]<0)throw Error(`${id}: invalid shield defense`);
+ }
  const output=clone(source);output.roster={...clone(armory.roster||{}),...output.roster};if(armory.music){output.music=clone(armory.music.battle);output.menuMusic=clone(armory.music.menu);}const models=[output,...Object.values(output.roster||{})];
  for(const model of models){
   const id=model.unit.id,c=armory.units[id],profile=armory.profiles[id];
   if(!c||!profile)throw Error(`Missing unit armament configuration: ${id}`);
   model.unit.layers=clone(profile.layers);model.unit.materials.textures=clone(profile.materials);model.animations=clone(profile.animations);
   if(c.attributes){const attributes=projectWarAttributes(c.attributes);if(attributes.duel)attributes.duel={...model.unit.duel,...attributes.duel};Object.assign(model.unit,attributes,{id});}
+  if(c.shieldId){
+   const shield=armory.shields?.[c.shieldId];if(!shield)throw Error(`${id}: unknown shield ${c.shieldId}`);
+   model.unit.shield={id:c.shieldId,hp:shield.hp,defenses:clone(shield.defenses)};
+   for(const layer of model.unit.layers){if(!layer.visibleWhen?.shieldVisible)continue;
+    const key=c.shieldBindings?.[layer.texture]||c.shieldId,entry=armory.shields[key];if(!entry)throw Error(`${id}: unknown shield binding ${key}`);
+    layer.shieldId=key;layer.shieldHitbox=clone(entry.hitbox);
+   }
+  }
   if(c.mobility)model.unit.mobility=clone(c.mobility);
   model.unit.wip=!!c.wip;
   model.unit.defaultWeaponKit=c.acquisitionPreset?'__preset_player':c.kits[0].id;

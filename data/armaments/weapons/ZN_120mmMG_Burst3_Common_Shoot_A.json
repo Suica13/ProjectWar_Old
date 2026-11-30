@@ -178,7 +178,7 @@
       "en": 0
     },
     "icon": "ui/weapon-icons/MachineGun_1.png",
-    "switchAnimation": false,
+    "switchAnimation": true,
     "displayIndex": 0,
     "balanceStatus": "template",
     "template": "machine_gun_auto",
@@ -362,6 +362,10 @@
         },
         "dp": 95
       }
+    },
+    "editorOverrides": {
+      "switchAnimation": true,
+      "tuning.switchTime": 0.5
     }
   },
   "presentation": {

@@ -1,5 +1,5 @@
 import {equipmentName} from './weapon-loadout.js';
-import {mapBases} from './deployment-points.js';
+import {mapBases,resolveDeployment} from './deployment-points.js';
 import {drawMapMarker,drawBaseZone,baseZoneRadius} from "./map-markers.js";
 import { loadoutCost, respawnSeconds, unitData, formationLoadouts } from "./catalog.js";
 import { assetUrl } from "./assets.js";
@@ -72,7 +72,7 @@ export class SortieUI {
       #sortieOverlay h2{flex:none}.sortie-layout{flex:1;min-height:0;height:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
       .sortie-map-panel,.sortie-units,.sortie-chat{border:1px solid #377783;background:#08212cbb;min-height:0;min-width:0;padding:12px;display:flex;flex-direction:column}
       #sortieOverlay h3{margin:0 0 12px;padding:8px 12px;border-bottom:1px solid #4d9ca8;background:linear-gradient(90deg,#245567,transparent);font-size:23px}
-      .deployment-map-scroll{flex:1;min-height:0;min-width:0;overflow:auto;touch-action:none;border:1px solid #3c6270;cursor:grab;scrollbar-color:#527e88 #10232e}.deployment-map-scroll.dragging{cursor:grabbing}.sortie-map-panel #deploymentMap{max-width:none;flex:none;display:block;margin:0;border:0;box-shadow:none;cursor:inherit}
+      .deployment-map-scroll{flex:1;min-height:0;min-width:0;overflow:scroll;contain:size;touch-action:none;border:1px solid #3c6270;cursor:grab;scrollbar-color:#527e88 #10232e}.deployment-map-scroll.dragging{cursor:grabbing}.sortie-map-panel #deploymentMap{max-width:none;flex:none;display:block;margin:0;border:0;box-shadow:none;cursor:inherit}
       .sortie-map-panel footer{display:block;position:static;width:auto;flex:none;padding:12px 0;font-size:17px;color:#b8d5df}
       .sortie-right{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,.8fr);gap:22px;min-width:0;min-height:0}
       #sortieCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:12px;min-height:0;padding:2px;overflow:auto}
@@ -390,7 +390,7 @@ export class SortieUI {
         map = this.data.battleMap;
       const scroll=c.parentElement;
       const scale = Math.max(Math.max(1,scroll.clientWidth)/map.width,Math.max(1,scroll.clientHeight)/map.height),ox=0,oy=0;
-      const width=Math.ceil(map.width*scale),height=Math.ceil(map.height*scale);
+      const width=Math.floor(map.width*scale),height=Math.floor(map.height*scale);
       if(c.width!==width||c.height!==height){c.width=width;c.height=height;c.style.width=width+'px';c.style.height=height+'px';}
       ctx.clearRect(0, 0, c.width, c.height);
       ctx.drawImage(
@@ -400,6 +400,12 @@ export class SortieUI {
         map.width * scale,
         map.height * scale,
       );
+      for(const a of state.actors||[]){
+        if(a.hp<=0||a.awaitingSortie)continue;
+        ctx.fillStyle=a.id===me.id?'#6dff95':a.team===me.team?'#60c8ff':'#ff626e';
+        ctx.strokeStyle='#071820';ctx.lineWidth=1.5;ctx.beginPath();
+        ctx.arc(ox+a.x*scale,oy+a.y*scale,a.id===me.id?6:4,0,Math.PI*2);ctx.fill();ctx.stroke();
+      }
       this.markers = [
         ...mapBases(map).map((p) => ({...p,base:true})),
         ...(state.points || []).map((p,i)=>({...p,number:i+1})),
@@ -407,7 +413,7 @@ export class SortieUI {
       if (
         !this.markers.some((p) => p.id === this.spawnId && p.owner === me.team)
       )
-        this.spawnId = this.markers.find(p=>p.base&&p.owner===me.team)?.id||"base";
+        this.spawnId = resolveDeployment(map,state.points||[],me.team)?.id||"base";
       for (const p of this.markers) {
         ctx.fillStyle =
           p.owner == null

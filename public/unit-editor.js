@@ -15,7 +15,7 @@ let config=globalThis.ProjectWarPack?.editor||globalThis.ProjectWarEditor;
 if(typeof location!=='undefined'&&!config&&!globalThis.ProjectWarPack&&['localhost','127.0.0.1'].includes(location.hostname)){try{const r=await fetch('/editor-data');if(r.ok)config=await r.json();}catch{}}
 const storage='projectwar-unit-editor-committed-v1';
 let saved=config?structuredClone(config.armory):null,draft,editing=false;
-if(config){try{const patch=JSON.parse(localStorage.getItem(storage));if(patch?.revision===config.revision){for(const s of ['units','weapons'])Object.assign(saved[s],patch[s]);if(globalThis.ProjectWarPack)globalThis.ProjectWarPack.data=compileArmaments(globalThis.ProjectWarPack.data,saved);}}catch{}}
+if(config){try{const patch=JSON.parse(localStorage.getItem(storage));if(patch?.revision===config.revision){for(const s of ['units','weapons','shields'])Object.assign(saved[s],patch[s]);if(globalThis.ProjectWarPack)globalThis.ProjectWarPack.data=compileArmaments(globalThis.ProjectWarPack.data,saved);}}catch{}}
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
 const status=text=>{const e=document.getElementById('unitEditorStatus');if(e)e.textContent=text;};
 function changed(a,b){return JSON.stringify(a)!==JSON.stringify(b);}
@@ -23,7 +23,7 @@ function checkValues(obj,path=''){for(const[k,v]of Object.entries(obj||{})){if(t
 export async function saveEditorFiles(root,next,old,runtime){
  const project=JSON.parse(await(await(await root.getFileHandle('package.json')).getFile()).text());if(project.name!=='projectwar')throw Error('\u8bf7\u9009\u62e9 ProjectWar \u9879\u76ee\u76ee\u5f55');
  const data=await root.getDirectoryHandle('data'),dir=await data.getDirectoryHandle('armaments'),pending=[];
- for(const section of ['units','weapons']){const sub=await dir.getDirectoryHandle(section);for(const[id,value]of Object.entries(next[section])){
+ for(const section of ['units','weapons','shields']){const sub=await dir.getDirectoryHandle(section,{create:true});for(const[id,value]of Object.entries(next[section])){
   if(!changed(value,old[section][id]))continue;if(!/^[\w@.-]+$/.test(id))throw Error('Invalid ID '+id);
   let handle,previous=null;try{handle=await sub.getFileHandle(id+'.json');previous=await(await handle.getFile()).text();}catch(e){if(e.name!=='NotFoundError')throw e;handle=await sub.getFileHandle(id+'.json',{create:true});}
   pending.push({handle,previous,value:JSON.stringify(value,null,2)+'\n'});
@@ -44,11 +44,11 @@ async function save(base,button){
   if(!config.saveEndpoint)throw Error('请先打开项目目录的 ProjectWar-Developer.exe，再编辑并保存。开发版启动后直接覆盖项目配置，无需选择文件夹。');
   const newImages=await loadImages(compiled);
   if(config.saveEndpoint){
-   const patch={};for(const section of ['units','weapons'])patch[section]=Object.fromEntries(Object.entries(draft[section]).filter(([id,value])=>changed(value,saved[section][id])));
+   const patch={};for(const section of ['units','weapons','shields'])patch[section]=Object.fromEntries(Object.entries(draft[section]).filter(([id,value])=>changed(value,saved[section][id])));
    const response=await fetch(config.saveEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:config.saveToken,revision:config.revision,patch})});const result=await response.json();if(!response.ok)throw Error(result.error||'Save failed');
    config.revision=result.revision;config.armory=structuredClone(draft);
   }
-  const patch={revision:config.revision};for(const s of ['units','weapons'])patch[s]=Object.fromEntries(Object.entries(draft[s]).filter(([id,v])=>changed(v,config.armory[s][id])));
+  const patch={revision:config.revision};for(const s of ['units','weapons','shields'])patch[s]=Object.fromEntries(Object.entries(draft[s]).filter(([id,v])=>changed(v,config.armory[s][id])));
   try{localStorage.setItem(storage,JSON.stringify(patch));}catch{}
   const activeSpec=loadoutSpec(unitData(base.data,base.profile.unit),base.profile.kit);
   const editedRows=activeSpec?draft.units[base.profile.unit].kitEquipment?.[activeSpec.legacy]:null;
@@ -87,7 +87,7 @@ export function mountUnitEditor(base){
  if(!editing)return;
  const cancel=el('button','\u53d6\u6d88');cancel.id='unitEditorCancel';cancel.onclick=()=>{editing=false;draft=null;base.customize();};banner.append(cancel);
  const c=draft.units[base.profile.unit],kit=loadoutSpec(unitData(base.data,base.profile.unit),base.profile.kit)?.legacy||c.kits[0].id;c.kitEquipment??={};c.kitEquipment[kit]??=equipmentFor(draft,base.profile.unit,kit);const rows=c.kitEquipment[kit];
- mountUnitInfoEditor(c,unitData(base.data,base.profile.unit).unit);
+ mountUnitInfoEditor(c,unitData(base.data,base.profile.unit).unit,draft.shields);
 
  const list=document.getElementById('armamentList');list.replaceChildren();document.querySelectorAll('[data-armament]').forEach(b=>{b.disabled=b.dataset.armament!=='weapons';b.setAttribute('aria-pressed',String(!b.disabled));b.onclick=null;});
  const host=document.getElementById('weaponDetailsBody');host.replaceChildren();host.classList.add('equipment-editing');

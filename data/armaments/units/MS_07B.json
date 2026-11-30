@@ -70,27 +70,6 @@
         "flat": 7.5
       }
     },
-    "shield": {
-      "hp": 10000,
-      "defenses": {
-        "shell": {
-          "percent": 5,
-          "flat": 12.5
-        },
-        "beam": {
-          "percent": 0,
-          "flat": 0
-        },
-        "melee": {
-          "percent": 2.5,
-          "flat": 75
-        },
-        "dp": {
-          "percent": 5,
-          "flat": 12.5
-        }
-      }
-    },
     "boostCapacity": 115,
     "combatRole": "general",
     "resistanceImportVersion": 1,
@@ -107,10 +86,10 @@
     ]
   },
   "mobility": {
-    "moveSpeed": 0.55,
-    "boostSpeed": 1.35,
-    "moveRotateSpeed": 85.94366926962348,
-    "boostRotateSpeed": 85.94366926962348,
+    "moveSpeed": 0.6541666666666667,
+    "boostSpeed": 1.5583333333333333,
+    "moveRotateSpeed": 110.94366926962348,
+    "boostRotateSpeed": 110.94366926962348,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -137,5 +116,9 @@
     "baseTurnSpeed": 1.5,
     "shieldSpeed": 0.95
   },
-  "wip": true
+  "wip": true,
+  "shieldId": "ZN_MS_07B_Shield_B",
+  "shieldBindings": {
+    "ZN_MS_07B_Shield_B.png": "ZN_MS_07B_Shield_B"
+  }
 }

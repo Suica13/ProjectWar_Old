@@ -1,3 +1,4 @@
+import {drawShieldBoxes} from './shield-hitbox.js';
 import {renderInterest} from './render-interest.js';
 import {drawTreeCanopies,aboveTreeCanopy} from './map-chunks.js';
 import {pvpMapById} from './pvp-map-catalog.js';
@@ -51,7 +52,7 @@ import { assetUrl, loadUnitData, serverAddress } from "./assets.js";
 import { BaseUI, primarySlot } from "./base-ui.js";
 import { SortieUI } from "./sortie-ui.js";
 import { LobbyUI } from "./lobby-ui.js";
-import { randomBot } from "./ai.js";
+import { randomBot,adaptBotLoadout } from "./ai.js";
 import { serverEndpoint } from "./assets.js";
 let lobbyUI,
   botSerial = 0,
@@ -274,6 +275,8 @@ const particleRow=document.createElement('label'),particleLabel=document.createE
 particleLabel.textContent='\u7c92\u5b50\u7279\u6548';particleSwitch.type='checkbox';particleSwitch.id='particleEffects';particleSwitch.checked=settings.particles;
 particleSwitch.onchange=()=>{settings.particles=particleSwitch.checked;saveSettings();if(!settings.particles)effects?.particles.clear();};
 particleRow.append(particleLabel,particleSwitch);$('dynamicShadows').closest('label').after(particleRow);
+const debugRow=document.createElement('label'),debugLabel=document.createElement('span'),debugSwitch=document.createElement('input');
+ debugLabel.textContent='DEBUG · 盾牌实际防御判定盒';debugSwitch.type='checkbox';debugSwitch.id='debugHitboxes';debugSwitch.checked=settings.debug;debugSwitch.onchange=()=>{settings.debug=debugSwitch.checked;saveSettings();};debugRow.append(debugLabel,debugSwitch);particleRow.after(debugRow);
 installRotationLock($("battleMenu"));
 $("dynamicShadows").checked = settings.shadows;
 $("dynamicShadows").onchange = (e) => {
@@ -722,6 +725,7 @@ function startLocal() {
     return;
   localWorld = new World(data, false, data.battleMap);
   for (const p of room.players) {
+    if(p.bot)adaptBotLoadout(data,p,data.battleMap);
     const a = localWorld.add(p.id, !!p.bot);
     a.team = p.team;
     localWorld.equip(a, p.loadout);
@@ -979,12 +983,12 @@ function updateHud(me) {
   document.querySelector('[data-slot="1"]').hidden=!equippedMain.some(s=>s!==0);
   const keyIndex=weaponSlotNumber(model,me.kit,shownPrimary);
   document.querySelector('[data-slot="1"] kbd').textContent=String(keyIndex);
-  $("meleeWeaponName").textContent = model.weapons[0].name;
+  setWeaponName($("meleeWeaponName"), model.weapons[0].name);
   $("secondaryButton").hidden=!hasSecondary;
   $("secondaryButton").disabled=!hasSecondary;
   $("secondaryButton").classList.toggle("empty-slot",!hasSecondary);
   $("secondaryButton").querySelector('kbd').textContent=secondarySlots(model,me.kit).length>1?'Q / Tab':'Q';
-  $("secondaryWeaponName").textContent = hasSecondary?model.weapons[sub].name:"未装备副武器";
+  setWeaponName($("secondaryWeaponName"), hasSecondary?model.weapons[sub].name:"未装备副武器");
   for (const [key, max, label] of [
     ["hp", model.unit.stats.hp, "hp"],
   ]) {
@@ -1011,7 +1015,7 @@ function updateHud(me) {
         `${Math.max(0, Math.min(100, match.gauge[team] / (match.maxGauge?.[team]??5000)*100))}%`;
     }
   }
-  $("primaryWeaponName").textContent = model.weapons[shownPrimary].name;
+  setWeaponName($("primaryWeaponName"), model.weapons[shownPrimary].name);
   const energyPercent = Math.max(
     0,
     Math.min(100, Math.floor((me.en / model.unit.stats.en) * 100)),
@@ -1079,7 +1083,7 @@ function updateHud(me) {
     [document.querySelector('[data-slot="1"]'), shownPrimary],
     [$("secondaryButton"), sub],
   ]) {
-    if(button.id==="secondaryButton"&&!hasSecondary){button.style.setProperty("--action-fill","0%");button.classList.remove("reloading","cooling");button.dataset.actionProgress="0";continue;}
+    if(button.id==="secondaryButton"&&!hasSecondary){button.style.setProperty("--action-fill","0%");button.classList.remove("reloading","cooling","needs-reload");button.dataset.actionProgress="0";continue;}
     const weapon = model.weapons[slotId];
     const reloadRemaining=me.reloadSlot===slotId?me.reload:me.secondaryReloadSlot===slotId?me.secondaryReload:0;
     const reloading = reloadRemaining>0;
@@ -1098,6 +1102,7 @@ function updateHud(me) {
     const heatLocked = !!me.weaponHeatLocked?.[slotId];
     const noEnergy = weaponEnergyBlocked(me,weapon,slotId);
     const redFill = noEnergy || heatLocked;
+    button.classList.toggle("needs-reload",weapon.energyMode==="magazine"&&me.ammo[slotId]<=0&&!reloading&&!redFill&&me.en>0);
     const progress = redFill ? 1
       : reloading ? 1 - reloadRemaining / weapon.tuning.reload
       : remaining / duration;
@@ -1195,6 +1200,7 @@ function drawWorld(me, actors, time) {
   }
   waterEnvironment.draw(ctx,time);
   effects.draw(ctx, actors, time, me, started && !document.hidden, visible, crowded);
+  if(settings.debug)for(const actor of state.actors)if(visible(actor))drawShieldBoxes(ctx,unitData(data,actor),actor,state.time);
   ctx.restore();
   waterEnvironment.overlay(ctx,time,W,H,underwater);
   if(gpu){battleGL.endFrame(underwater?time:null);ctx=displayContext;}else {if(underwater)waterEnvironment.distortCanvas(ctx,time);ctx=hudContext;}
@@ -1761,3 +1767,10 @@ window.ProjectWar = {
 };
 
 document.getElementById("clientVersion").textContent = "v" + (globalThis.ProjectWarPack?.version || document.querySelector('meta[name="application-version"]').content);
+
+function setWeaponName(el,name){
+ if(el.dataset.name!==name){el.dataset.name=name;el.replaceChildren(Object.assign(document.createElement('i'),{textContent:name}));}
+ const text=el.firstElementChild;if(!text)return;
+ const overflow=Math.max(0,text.scrollWidth-el.clientWidth);
+ el.classList.toggle('scrolling-name',overflow>1);el.style.setProperty('--name-overflow',-overflow+'px');
+}

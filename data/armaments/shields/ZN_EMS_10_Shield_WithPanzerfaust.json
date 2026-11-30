@@ -1,0 +1,29 @@
+{
+  "id": "ZN_EMS_10_Shield_WithPanzerfaust",
+  "name": "ZN_EMS_10_Shield_WithPanzerfaust",
+  "texture": "ZN_EMS_10_Shield_WithPanzerfaust.png",
+  "textureHash": "3d7a10579cac97321bab074fa2a38c5f7840e00ce9921a10f5b2deca582a720e",
+  "defenses": {
+    "beam": {
+      "flat": 0,
+      "percent": 0
+    },
+    "dp": {
+      "flat": 12.5,
+      "percent": 5
+    },
+    "melee": {
+      "flat": 75,
+      "percent": 2.5
+    },
+    "shell": {
+      "flat": 12.5,
+      "percent": 5
+    }
+  },
+  "hp": 10000,
+  "hitbox": {
+    "width": 14,
+    "length": 62
+  }
+}

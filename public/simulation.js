@@ -609,7 +609,7 @@ export class World {
   explode(a){
     if(a.exploded)return;
     a.exploded=true;a.explosionAt=this.time;
-    this.event("destroy",{unitId:a.unitId,actor:a.id,x:a.x,y:a.y,angle:a.angle,immediate:true});
+    this.event("destroy",{unitId:a.unitId,actor:a.id,x:a.x,y:a.y,entryOffsetX:a.entryOffsetX||0,entryOffsetY:a.entryOffsetY||0,angle:a.angle,immediate:true});
   }
   damageBuilding(building, owner, weapon, factor = 1, contact = null) {
     if(arguments[0]?.indestructible||!buildingAcceptsWeapon(building,weapon,owner?.team))return;

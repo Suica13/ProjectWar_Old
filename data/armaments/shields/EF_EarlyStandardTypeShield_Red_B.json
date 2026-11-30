@@ -1,0 +1,29 @@
+{
+  "id": "EF_EarlyStandardTypeShield_Red_B",
+  "name": "EF_EarlyStandardTypeShield_Red_B",
+  "texture": "EF_EarlyStandardTypeShield_Red_B.png",
+  "textureHash": "5d1b0618aaa91294f59a56ba0e5f577c5dcf833b0a0966ffa46bb1d7324b8a32",
+  "defenses": {
+    "beam": {
+      "flat": 0,
+      "percent": 0
+    },
+    "dp": {
+      "flat": 12.5,
+      "percent": 5
+    },
+    "melee": {
+      "flat": 75,
+      "percent": 2.5
+    },
+    "shell": {
+      "flat": 12.5,
+      "percent": 5
+    }
+  },
+  "hp": 8000,
+  "hitbox": {
+    "width": 14,
+    "length": 62
+  }
+}

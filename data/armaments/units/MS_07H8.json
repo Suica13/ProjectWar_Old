@@ -71,27 +71,6 @@
         "flat": 7.5
       }
     },
-    "shield": {
-      "hp": 10000,
-      "defenses": {
-        "shell": {
-          "percent": 5,
-          "flat": 12.5
-        },
-        "beam": {
-          "percent": 0,
-          "flat": 0
-        },
-        "melee": {
-          "percent": 2.5,
-          "flat": 75
-        },
-        "dp": {
-          "percent": 5,
-          "flat": 12.5
-        }
-      }
-    },
     "boostCapacity": 115,
     "combatRole": "general",
     "resistanceImportVersion": 1,
@@ -108,10 +87,10 @@
     ]
   },
   "mobility": {
-    "moveSpeed": 0.65,
-    "boostSpeed": 1.25,
-    "moveRotateSpeed": 91.67324722093171,
-    "boostRotateSpeed": 91.67324722093171,
+    "moveSpeed": 0.7541666666666667,
+    "boostSpeed": 1.4583333333333333,
+    "moveRotateSpeed": 116.67324722093171,
+    "boostRotateSpeed": 116.67324722093171,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -138,5 +117,9 @@
     "baseTurnSpeed": 1.6,
     "shieldSpeed": 0.95
   },
-  "wip": true
+  "wip": true,
+  "shieldId": "ZN_GattlingShield_Brown",
+  "shieldBindings": {
+    "ZN_GattlingShield_Brown.png": "ZN_GattlingShield_Brown"
+  }
 }
