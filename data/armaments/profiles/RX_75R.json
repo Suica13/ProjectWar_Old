@@ -242,7 +242,7 @@
     {
       "name": "Mortar_Body_Cannon",
       "bone": "Turret_EF_RX_75R_Cannon_Fake",
-      "texture": "Transform_RX_75R_Cannon_1.png",
+      "texture": "RX_75R_Cannon_2.png",
       "order": 3,
       "scale": 1,
       "offset": {
@@ -455,7 +455,8 @@
     "Transform_GuntankM.png": "@/shared/equipment/2930ddba0cc137796f948285d64c849f376c2e3a88cd73d075c92812c5101006.png",
     "Transform_Boost_1.png": "@/shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
     "Transform_BoostReversing_1.png": "@/shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png",
-    "Transform_RX_75R_Cannon_1.png": "@/shared/equipment/5d694d6c4ea24e7824ab4571c15dadfdbc6377714d440e359e969f95f6bd30fe.png"
+    "Transform_RX_75R_Cannon_1.png": "@/shared/equipment/5d694d6c4ea24e7824ab4571c15dadfdbc6377714d440e359e969f95f6bd30fe.png",
+    "RX_75R_Cannon_2.png": "@/units/RX_75R/textures/RX_75R_Cannon_2.png"
   },
   "animations": {
     "OnMoving": {

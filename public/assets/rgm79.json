@@ -2161849,7 +2161849,8 @@
             "Transform_GuntankM.png": "@/shared/equipment/2930ddba0cc137796f948285d64c849f376c2e3a88cd73d075c92812c5101006.png",
             "Transform_Boost_1.png": "@/shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
             "Transform_BoostReversing_1.png": "@/shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png",
-            "Transform_RX_75R_Cannon_1.png": "@/shared/equipment/5d694d6c4ea24e7824ab4571c15dadfdbc6377714d440e359e969f95f6bd30fe.png"
+            "Transform_RX_75R_Cannon_1.png": "@/shared/equipment/5d694d6c4ea24e7824ab4571c15dadfdbc6377714d440e359e969f95f6bd30fe.png",
+            "RX_75R_Cannon_2.png": "@/units/RX_75R/textures/RX_75R_Cannon_2.png"
           },
           "icon": "GuntankM.png"
         },
@@ -2162175,7 +2162176,7 @@
           {
             "name": "Mortar_Body_Cannon",
             "bone": "Turret_EF_RX_75R_Cannon_Fake",
-            "texture": "Transform_RX_75R_Cannon_1.png",
+            "texture": "RX_75R_Cannon_2.png",
             "order": 3,
             "scale": 1,
             "offset": {
@@ -2162369,7 +2162370,7 @@
         "stats": {
           "hp": 19800,
           "en": 750,
-          "cost": 250,
+          "cost": 275,
           "adaptability": {
             "ground": 100,
             "space": 50,
@@ -2171742,7 +2171743,7 @@
           ],
           "presentationFamily": "cannon",
           "accuracyDefaultsVersion": 1,
-          "costIncrement": 0,
+          "costIncrement": 75,
           "parameters": {
             "kind": "shoulder_cannon",
             "lifetime": 4.708426339285715,
@@ -2172030,7 +2172031,7 @@
           ],
           "presentationFamily": "cannon",
           "accuracyDefaultsVersion": 1,
-          "costIncrement": 0,
+          "costIncrement": 75,
           "parameters": {
             "kind": "shoulder_cannon",
             "lifetime": 4.708426339285715,
@@ -2172322,7 +2172323,7 @@
           "presentationFamily": "machine_gun",
           "balanceTemplate": "EF_100mmMG",
           "accuracyDefaultsVersion": 1,
-          "costIncrement": 0,
+          "costIncrement": 25,
           "parameters": {
             "kind": "mg_auto",
             "spread": 3
@@ -2172652,7 +2172653,7 @@
           },
           "template": "mortar_barrage",
           "accuracyDefaultsVersion": 1,
-          "costIncrement": 0,
+          "costIncrement": 75,
           "damageProfile": {
             "direct": {
               "components": {
@@ -2173839,7 +2173840,7 @@
             ],
             "presentationFamily": "cannon",
             "accuracyDefaultsVersion": 1,
-            "costIncrement": 0,
+            "costIncrement": 75,
             "parameters": {
               "kind": "shoulder_cannon",
               "lifetime": 4.708426339285715,
@@ -2174139,7 +2174140,7 @@
             ],
             "presentationFamily": "cannon",
             "accuracyDefaultsVersion": 1,
-            "costIncrement": 0,
+            "costIncrement": 75,
             "parameters": {
               "kind": "shoulder_cannon",
               "lifetime": 4.708426339285715,
@@ -2174437,7 +2174438,7 @@
             "presentationFamily": "machine_gun",
             "balanceTemplate": "EF_100mmMG",
             "accuracyDefaultsVersion": 1,
-            "costIncrement": 0,
+            "costIncrement": 25,
             "parameters": {
               "kind": "mg_auto",
               "spread": 3
@@ -2174782,7 +2174783,7 @@
             },
             "template": "mortar_barrage",
             "accuracyDefaultsVersion": 1,
-            "costIncrement": 0,
+            "costIncrement": 75,
             "damageProfile": {
               "direct": {
                 "components": {

@@ -46,7 +46,7 @@
     "stats": {
       "hp": 19800,
       "en": 750,
-      "cost": 250,
+      "cost": 275,
       "adaptability": {
         "ground": 100,
         "space": 50,

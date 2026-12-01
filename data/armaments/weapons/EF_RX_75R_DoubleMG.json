@@ -257,7 +257,7 @@
     "presentationFamily": "machine_gun",
     "balanceTemplate": "EF_100mmMG",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0,
+    "costIncrement": 25,
     "parameters": {
       "kind": "mg_auto",
       "spread": 3

@@ -222,7 +222,7 @@
     ],
     "presentationFamily": "cannon",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0,
+    "costIncrement": 75,
     "parameters": {
       "kind": "shoulder_cannon",
       "lifetime": 4.708426339285715,
