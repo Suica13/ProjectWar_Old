@@ -153,7 +153,7 @@
     "baseTurnSpeed": 1.25,
     "shieldSpeed": 1
   },
-  "wip": true,
+  "wip": false,
   "kitEquipment": {
     "standard": [
       {

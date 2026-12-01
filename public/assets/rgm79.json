@@ -2162999,7 +2162999,7 @@
           "animationSpace": "legacy-model"
         },
         "abilities": [],
-        "wip": true,
+        "wip": false,
         "defaultWeaponKit": "standard",
         "aiWeaponKits": [
           "standard"
