@@ -872120,7 +872120,7 @@
               "damage": 1.25
             }
           },
-          "costIncrement": 75,
+          "costIncrement": 100,
           "editorOverrides": {
             "tuning.interval": 1.5,
             "tuning.lifetime": 3.375,
@@ -872241,7 +872241,8 @@
           "balanceTemplate": "EF_180mmCannon",
           "presentationFamily": "cannon",
           "icon": "ui/weapon-icons/ShellCannon_1.png",
-          "balanceReference": "EF_180mmCannon"
+          "balanceReference": "EF_180mmCannon",
+          "artilleryCostImportVersion": 1
         },
         {
           "id": "none",
@@ -874900,7 +874901,7 @@
                 "damage": 1.25
               }
             },
-            "costIncrement": 75,
+            "costIncrement": 100,
             "editorOverrides": {
               "tuning.interval": 1.5,
               "tuning.lifetime": 3.375,
@@ -875021,7 +875022,8 @@
             "balanceTemplate": "EF_180mmCannon",
             "presentationFamily": "cannon",
             "icon": "ui/weapon-icons/ShellCannon_1.png",
-            "balanceReference": "EF_180mmCannon"
+            "balanceReference": "EF_180mmCannon",
+            "artilleryCostImportVersion": 1
           },
           "slot": 1,
           "portable": false,
@@ -1724687,7 +1724689,7 @@
           "presentationFamily": "cannon",
           "balanceTemplate": "EF_180mmCannon",
           "accuracyDefaultsVersion": 1,
-          "costIncrement": 0,
+          "costIncrement": 100,
           "parameters": {
             "kind": "shoulder_cannon",
             "lifetime": 4.708426339285715,
@@ -1724715,6 +1724717,7 @@
           "turnSpeedPenalty": 0,
           "mobilityModifierVersion": 1,
           "explicitLifetime": true,
+          "artilleryCostImportVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "explosionDp": 468.75,
@@ -1726141,7 +1726144,7 @@
             "presentationFamily": "cannon",
             "balanceTemplate": "EF_180mmCannon",
             "accuracyDefaultsVersion": 1,
-            "costIncrement": 0,
+            "costIncrement": 100,
             "parameters": {
               "kind": "shoulder_cannon",
               "lifetime": 4.708426339285715,
@@ -1726169,6 +1726172,7 @@
             "turnSpeedPenalty": 0,
             "mobilityModifierVersion": 1,
             "explicitLifetime": true,
+            "artilleryCostImportVersion": 1,
             "continuousFirePose": false,
             "readyDisplayIndex": 0,
             "explosionDp": 468.75,
@@ -2101851,7 +2101855,7 @@
           "presentationFamily": "cannon",
           "balanceTemplate": "EF_180mmCannon",
           "accuracyDefaultsVersion": 1,
-          "costIncrement": 0,
+          "costIncrement": 100,
           "parameters": {
             "kind": "shoulder_cannon",
             "lifetime": 4.708426339285715,
@@ -2101879,6 +2101883,7 @@
           "turnSpeedPenalty": 0,
           "mobilityModifierVersion": 1,
           "explicitLifetime": true,
+          "artilleryCostImportVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "explosionDp": 468.75,
@@ -2102526,7 +2102531,7 @@
           },
           "template": "mortar_barrage",
           "accuracyDefaultsVersion": 1,
-          "costIncrement": 0,
+          "costIncrement": 100,
           "damageProfile": {
             "direct": {
               "components": {
@@ -2102548,6 +2102553,7 @@
           "boostSpeedPenalty": 0,
           "turnSpeedPenalty": 0,
           "mobilityModifierVersion": 1,
+          "artilleryCostImportVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "mortar",
@@ -2103395,7 +2103401,7 @@
             "presentationFamily": "cannon",
             "balanceTemplate": "EF_180mmCannon",
             "accuracyDefaultsVersion": 1,
-            "costIncrement": 0,
+            "costIncrement": 100,
             "parameters": {
               "kind": "shoulder_cannon",
               "lifetime": 4.708426339285715,
@@ -2103423,6 +2103429,7 @@
             "turnSpeedPenalty": 0,
             "mobilityModifierVersion": 1,
             "explicitLifetime": true,
+            "artilleryCostImportVersion": 1,
             "continuousFirePose": false,
             "readyDisplayIndex": 0,
             "explosionDp": 468.75,
@@ -2104097,7 +2104104,7 @@
             },
             "template": "mortar_barrage",
             "accuracyDefaultsVersion": 1,
-            "costIncrement": 0,
+            "costIncrement": 100,
             "damageProfile": {
               "direct": {
                 "components": {
@@ -2104119,6 +2104126,7 @@
             "boostSpeedPenalty": 0,
             "turnSpeedPenalty": 0,
             "mobilityModifierVersion": 1,
+            "artilleryCostImportVersion": 1,
             "continuousFirePose": false,
             "readyDisplayIndex": 0,
             "presentationFamily": "mortar",
@@ -2155958,7 +2155966,7 @@
           ],
           "presentationFamily": "cannon",
           "accuracyDefaultsVersion": 1,
-          "costIncrement": 0,
+          "costIncrement": 100,
           "parameters": {
             "kind": "shoulder_cannon",
             "lifetime": 4.708426339285715,
@@ -2155986,6 +2155994,7 @@
           "turnSpeedPenalty": 0,
           "mobilityModifierVersion": 1,
           "explicitLifetime": true,
+          "artilleryCostImportVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "explosionDp": 468.75,
@@ -2156264,7 +2156273,7 @@
           ],
           "presentationFamily": "cannon",
           "accuracyDefaultsVersion": 1,
-          "costIncrement": 0,
+          "costIncrement": 100,
           "parameters": {
             "kind": "shoulder_cannon",
             "lifetime": 4.708426339285715,
@@ -2156292,6 +2156301,7 @@
           "turnSpeedPenalty": 0,
           "mobilityModifierVersion": 1,
           "explicitLifetime": true,
+          "artilleryCostImportVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "explosionDp": 468.75,
@@ -2157382,7 +2157392,7 @@
           },
           "template": "mortar_barrage",
           "accuracyDefaultsVersion": 1,
-          "costIncrement": 0,
+          "costIncrement": 100,
           "damageProfile": {
             "direct": {
               "components": {
@@ -2157404,6 +2157414,7 @@
           "boostSpeedPenalty": 0,
           "turnSpeedPenalty": 0,
           "mobilityModifierVersion": 1,
+          "artilleryCostImportVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "mortar",
@@ -2158292,7 +2158303,7 @@
             ],
             "presentationFamily": "cannon",
             "accuracyDefaultsVersion": 1,
-            "costIncrement": 0,
+            "costIncrement": 100,
             "parameters": {
               "kind": "shoulder_cannon",
               "lifetime": 4.708426339285715,
@@ -2158320,6 +2158331,7 @@
             "turnSpeedPenalty": 0,
             "mobilityModifierVersion": 1,
             "explicitLifetime": true,
+            "artilleryCostImportVersion": 1,
             "continuousFirePose": false,
             "readyDisplayIndex": 0,
             "explosionDp": 468.75,
@@ -2158610,7 +2158622,7 @@
             ],
             "presentationFamily": "cannon",
             "accuracyDefaultsVersion": 1,
-            "costIncrement": 0,
+            "costIncrement": 100,
             "parameters": {
               "kind": "shoulder_cannon",
               "lifetime": 4.708426339285715,
@@ -2158638,6 +2158650,7 @@
             "turnSpeedPenalty": 0,
             "mobilityModifierVersion": 1,
             "explicitLifetime": true,
+            "artilleryCostImportVersion": 1,
             "continuousFirePose": false,
             "readyDisplayIndex": 0,
             "explosionDp": 468.75,
@@ -2159755,7 +2159768,7 @@
             },
             "template": "mortar_barrage",
             "accuracyDefaultsVersion": 1,
-            "costIncrement": 0,
+            "costIncrement": 100,
             "damageProfile": {
               "direct": {
                 "components": {
@@ -2159777,6 +2159790,7 @@
             "boostSpeedPenalty": 0,
             "turnSpeedPenalty": 0,
             "mobilityModifierVersion": 1,
+            "artilleryCostImportVersion": 1,
             "continuousFirePose": false,
             "readyDisplayIndex": 0,
             "presentationFamily": "mortar",
@@ -2171743,7 +2171757,7 @@
           ],
           "presentationFamily": "cannon",
           "accuracyDefaultsVersion": 1,
-          "costIncrement": 75,
+          "costIncrement": 100,
           "parameters": {
             "kind": "shoulder_cannon",
             "lifetime": 4.708426339285715,
@@ -2171771,6 +2171785,7 @@
           "turnSpeedPenalty": 0,
           "mobilityModifierVersion": 1,
           "explicitLifetime": true,
+          "artilleryCostImportVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "explosionDp": 468.75,
@@ -2172031,7 +2172046,7 @@
           ],
           "presentationFamily": "cannon",
           "accuracyDefaultsVersion": 1,
-          "costIncrement": 75,
+          "costIncrement": 100,
           "parameters": {
             "kind": "shoulder_cannon",
             "lifetime": 4.708426339285715,
@@ -2172059,6 +2172074,7 @@
           "turnSpeedPenalty": 0,
           "mobilityModifierVersion": 1,
           "explicitLifetime": true,
+          "artilleryCostImportVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "explosionDp": 468.75,
@@ -2172653,7 +2172669,7 @@
           },
           "template": "mortar_barrage",
           "accuracyDefaultsVersion": 1,
-          "costIncrement": 75,
+          "costIncrement": 100,
           "damageProfile": {
             "direct": {
               "components": {
@@ -2172678,6 +2172694,7 @@
           "boundEquipment": [
             "weapon:EF_RX_75R_Cannon"
           ],
+          "artilleryCostImportVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "mortar",
@@ -2173840,7 +2173857,7 @@
             ],
             "presentationFamily": "cannon",
             "accuracyDefaultsVersion": 1,
-            "costIncrement": 75,
+            "costIncrement": 100,
             "parameters": {
               "kind": "shoulder_cannon",
               "lifetime": 4.708426339285715,
@@ -2173868,6 +2173885,7 @@
             "turnSpeedPenalty": 0,
             "mobilityModifierVersion": 1,
             "explicitLifetime": true,
+            "artilleryCostImportVersion": 1,
             "continuousFirePose": false,
             "readyDisplayIndex": 0,
             "explosionDp": 468.75,
@@ -2174140,7 +2174158,7 @@
             ],
             "presentationFamily": "cannon",
             "accuracyDefaultsVersion": 1,
-            "costIncrement": 75,
+            "costIncrement": 100,
             "parameters": {
               "kind": "shoulder_cannon",
               "lifetime": 4.708426339285715,
@@ -2174168,6 +2174186,7 @@
             "turnSpeedPenalty": 0,
             "mobilityModifierVersion": 1,
             "explicitLifetime": true,
+            "artilleryCostImportVersion": 1,
             "continuousFirePose": false,
             "readyDisplayIndex": 0,
             "explosionDp": 468.75,
@@ -2174783,7 +2174802,7 @@
             },
             "template": "mortar_barrage",
             "accuracyDefaultsVersion": 1,
-            "costIncrement": 75,
+            "costIncrement": 100,
             "damageProfile": {
               "direct": {
                 "components": {
@@ -2174808,6 +2174827,7 @@
             "boundEquipment": [
               "weapon:EF_RX_75R_Cannon"
             ],
+            "artilleryCostImportVersion": 1,
             "continuousFirePose": false,
             "readyDisplayIndex": 0,
             "presentationFamily": "mortar",
@@ -2189925,7 +2189945,7 @@
           ],
           "presentationFamily": "cannon",
           "accuracyDefaultsVersion": 1,
-          "costIncrement": 0,
+          "costIncrement": 100,
           "parameters": {
             "kind": "shoulder_cannon",
             "lifetime": 4.708426339285715,
@@ -2189953,6 +2189973,7 @@
           "turnSpeedPenalty": 0,
           "mobilityModifierVersion": 1,
           "explicitLifetime": true,
+          "artilleryCostImportVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "explosionDp": 468.75,
@@ -2190250,7 +2190271,7 @@
           ],
           "presentationFamily": "cannon",
           "accuracyDefaultsVersion": 1,
-          "costIncrement": 0,
+          "costIncrement": 100,
           "parameters": {
             "kind": "shoulder_cannon",
             "lifetime": 4.708426339285715,
@@ -2190278,6 +2190299,7 @@
           "turnSpeedPenalty": 0,
           "mobilityModifierVersion": 1,
           "explicitLifetime": true,
+          "artilleryCostImportVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "explosionDp": 468.75,
@@ -2191795,7 +2191817,7 @@
           },
           "template": "mortar_barrage",
           "accuracyDefaultsVersion": 1,
-          "costIncrement": 0,
+          "costIncrement": 100,
           "damageProfile": {
             "direct": {
               "components": {
@@ -2191817,6 +2191839,7 @@
           "boostSpeedPenalty": 0,
           "turnSpeedPenalty": 0,
           "mobilityModifierVersion": 1,
+          "artilleryCostImportVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "mortar",
@@ -2192657,7 +2192680,7 @@
             ],
             "presentationFamily": "cannon",
             "accuracyDefaultsVersion": 1,
-            "costIncrement": 0,
+            "costIncrement": 100,
             "parameters": {
               "kind": "shoulder_cannon",
               "lifetime": 4.708426339285715,
@@ -2192685,6 +2192708,7 @@
             "turnSpeedPenalty": 0,
             "mobilityModifierVersion": 1,
             "explicitLifetime": true,
+            "artilleryCostImportVersion": 1,
             "continuousFirePose": false,
             "readyDisplayIndex": 0,
             "explosionDp": 468.75,
@@ -2192994,7 +2193018,7 @@
             ],
             "presentationFamily": "cannon",
             "accuracyDefaultsVersion": 1,
-            "costIncrement": 0,
+            "costIncrement": 100,
             "parameters": {
               "kind": "shoulder_cannon",
               "lifetime": 4.708426339285715,
@@ -2193022,6 +2193046,7 @@
             "turnSpeedPenalty": 0,
             "mobilityModifierVersion": 1,
             "explicitLifetime": true,
+            "artilleryCostImportVersion": 1,
             "continuousFirePose": false,
             "readyDisplayIndex": 0,
             "explosionDp": 468.75,
@@ -2194580,7 +2194605,7 @@
             },
             "template": "mortar_barrage",
             "accuracyDefaultsVersion": 1,
-            "costIncrement": 0,
+            "costIncrement": 100,
             "damageProfile": {
               "direct": {
                 "components": {
@@ -2194602,6 +2194627,7 @@
             "boostSpeedPenalty": 0,
             "turnSpeedPenalty": 0,
             "mobilityModifierVersion": 1,
+            "artilleryCostImportVersion": 1,
             "continuousFirePose": false,
             "readyDisplayIndex": 0,
             "presentationFamily": "mortar",
@@ -2211544,6 +2211570,7 @@
               "name": "二連装肩部キャノン"
             }
           },
+          "artilleryCostImportVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "displayIndex": 0
@@ -2211817,7 +2211844,7 @@
           ],
           "presentationFamily": "cannon",
           "accuracyDefaultsVersion": 1,
-          "costIncrement": 0,
+          "costIncrement": 100,
           "parameters": {
             "kind": "shoulder_cannon",
             "lifetime": 4.708426339285715,
@@ -2211845,6 +2211872,7 @@
           "turnSpeedPenalty": 0,
           "mobilityModifierVersion": 1,
           "explicitLifetime": true,
+          "artilleryCostImportVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "explosionDp": 468.75,
@@ -2213725,6 +2213753,7 @@
           "boundEquipment": [
             "weapon:Common_DoubleCannon"
           ],
+          "artilleryCostImportVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "mortar"
@@ -2215050,6 +2215079,7 @@
                 "name": "二連装肩部キャノン"
               }
             },
+            "artilleryCostImportVersion": 1,
             "continuousFirePose": false,
             "readyDisplayIndex": 0,
             "displayIndex": 0
@@ -2215335,7 +2215365,7 @@
             ],
             "presentationFamily": "cannon",
             "accuracyDefaultsVersion": 1,
-            "costIncrement": 0,
+            "costIncrement": 100,
             "parameters": {
               "kind": "shoulder_cannon",
               "lifetime": 4.708426339285715,
@@ -2215363,6 +2215393,7 @@
             "turnSpeedPenalty": 0,
             "mobilityModifierVersion": 1,
             "explicitLifetime": true,
+            "artilleryCostImportVersion": 1,
             "continuousFirePose": false,
             "readyDisplayIndex": 0,
             "explosionDp": 468.75,
@@ -2217296,6 +2217327,7 @@
             "boundEquipment": [
               "weapon:Common_DoubleCannon"
             ],
+            "artilleryCostImportVersion": 1,
             "continuousFirePose": false,
             "readyDisplayIndex": 0,
             "presentationFamily": "mortar"
@@ -2617942,7 +2617974,7 @@
               "damage": 1.25
             }
           },
-          "costIncrement": 75,
+          "costIncrement": 100,
           "editorOverrides": {
             "tuning.interval": 1.5,
             "tuning.lifetime": 3.375,
@@ -2618067,7 +2618099,8 @@
           "balanceTemplate": "EF_180mmCannon",
           "presentationFamily": "cannon",
           "icon": "ui/weapon-icons/ShellCannon_1.png",
-          "balanceReference": "EF_180mmCannon"
+          "balanceReference": "EF_180mmCannon",
+          "artilleryCostImportVersion": 1
         },
         {
           "id": "none",
@@ -2618260,7 +2618293,7 @@
               "damage": 1.25
             }
           },
-          "costIncrement": 75,
+          "costIncrement": 100,
           "editorOverrides": {
             "tuning.interval": 1.5,
             "tuning.lifetime": 3.375,
@@ -2618389,6 +2618422,7 @@
           "presentationFamily": "cannon",
           "icon": "ui/weapon-icons/ShellCannon_1.png",
           "balanceReference": "EF_180mmCannon",
+          "artilleryCostImportVersion": 1,
           "disabled": true
         },
         {
@@ -2620137,10 +2620171,11 @@
           "balanceStatus": "placeholder",
           "template": "mortar_barrage",
           "accuracyDefaultsVersion": 1,
-          "costIncrement": 0,
+          "costIncrement": 100,
           "boostSpeedPenalty": 0,
           "turnSpeedPenalty": 0,
           "mobilityModifierVersion": 1,
+          "artilleryCostImportVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "mortar"
@@ -2620412,10 +2620447,11 @@
           "balanceStatus": "placeholder",
           "template": "mortar_barrage",
           "accuracyDefaultsVersion": 1,
-          "costIncrement": 0,
+          "costIncrement": 100,
           "boostSpeedPenalty": 0,
           "turnSpeedPenalty": 0,
           "mobilityModifierVersion": 1,
+          "artilleryCostImportVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "mortar"
@@ -2622793,7 +2622829,7 @@
                 "damage": 1.25
               }
             },
-            "costIncrement": 75,
+            "costIncrement": 100,
             "editorOverrides": {
               "tuning.interval": 1.5,
               "tuning.lifetime": 3.375,
@@ -2622918,7 +2622954,8 @@
             "balanceTemplate": "EF_180mmCannon",
             "presentationFamily": "cannon",
             "icon": "ui/weapon-icons/ShellCannon_1.png",
-            "balanceReference": "EF_180mmCannon"
+            "balanceReference": "EF_180mmCannon",
+            "artilleryCostImportVersion": 1
           },
           "slot": 1,
           "portable": false,
@@ -2623123,7 +2623160,7 @@
                 "damage": 1.25
               }
             },
-            "costIncrement": 75,
+            "costIncrement": 100,
             "editorOverrides": {
               "tuning.interval": 1.5,
               "tuning.lifetime": 3.375,
@@ -2623252,6 +2623289,7 @@
             "presentationFamily": "cannon",
             "icon": "ui/weapon-icons/ShellCannon_1.png",
             "balanceReference": "EF_180mmCannon",
+            "artilleryCostImportVersion": 1,
             "disabled": true
           },
           "slot": 3,
@@ -2624719,10 +2624757,11 @@
             "balanceStatus": "placeholder",
             "template": "mortar_barrage",
             "accuracyDefaultsVersion": 1,
-            "costIncrement": 0,
+            "costIncrement": 100,
             "boostSpeedPenalty": 0,
             "turnSpeedPenalty": 0,
             "mobilityModifierVersion": 1,
+            "artilleryCostImportVersion": 1,
             "continuousFirePose": false,
             "readyDisplayIndex": 0,
             "presentationFamily": "mortar"
@@ -3139704,6 +3139743,7 @@
               "name": "二連装肩部キャノン"
             }
           },
+          "artilleryCostImportVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0
         },
@@ -3140531,6 +3140571,7 @@
           "boundEquipment": [
             "weapon:Common_DoubleCannon"
           ],
+          "artilleryCostImportVersion": 1,
           "continuousFirePose": false,
           "readyDisplayIndex": 0,
           "presentationFamily": "mortar"
@@ -3142516,6 +3142557,7 @@
                 "name": "二連装肩部キャノン"
               }
             },
+            "artilleryCostImportVersion": 1,
             "continuousFirePose": false,
             "readyDisplayIndex": 0
           },
@@ -3143364,6 +3143406,7 @@
             "boundEquipment": [
               "weapon:Common_DoubleCannon"
             ],
+            "artilleryCostImportVersion": 1,
             "continuousFirePose": false,
             "readyDisplayIndex": 0,
             "presentationFamily": "mortar"

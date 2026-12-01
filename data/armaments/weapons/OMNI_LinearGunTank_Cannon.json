@@ -131,7 +131,7 @@
         "accuracy": 1.25
       }
     },
-    "costIncrement": 75,
+    "costIncrement": 100,
     "editorOverrides": {
       "tuning.interval": 1.5,
       "tuning.lifetime": 3.375,
@@ -257,7 +257,8 @@
     "balanceTemplate": "EF_180mmCannon",
     "presentationFamily": "cannon",
     "icon": "ui/weapon-icons/ShellCannon_1.png",
-    "balanceReference": "EF_180mmCannon"
+    "balanceReference": "EF_180mmCannon",
+    "artilleryCostImportVersion": 1
   },
   "presentation": {
     "layers": [],

@@ -324,7 +324,7 @@
     },
     "template": "mortar_barrage",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 75,
+    "costIncrement": 100,
     "damageProfile": {
       "direct": {
         "components": {
@@ -348,7 +348,8 @@
     "mobilityModifierVersion": 1,
     "boundEquipment": [
       "weapon:EF_RX_75R_Cannon"
-    ]
+    ],
+    "artilleryCostImportVersion": 1
   },
   "presentation": {
     "layers": [],

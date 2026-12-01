@@ -309,7 +309,7 @@
     },
     "template": "mortar_barrage",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0,
+    "costIncrement": 100,
     "damageProfile": {
       "direct": {
         "components": {
@@ -330,7 +330,8 @@
     },
     "boostSpeedPenalty": 0,
     "turnSpeedPenalty": 0,
-    "mobilityModifierVersion": 1
+    "mobilityModifierVersion": 1,
+    "artilleryCostImportVersion": 1
   },
   "presentation": {
     "layers": [],

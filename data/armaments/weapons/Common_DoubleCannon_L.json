@@ -208,7 +208,7 @@
       "reload": 3.5,
       "interval": 3,
       "windup": 0.35,
-      "speed": 1260.0,
+      "speed": 1260,
       "range": 1500,
       "switchTime": 0.1,
       "lifetime": 4.708426339285715
@@ -248,13 +248,13 @@
     ],
     "presentationFamily": "cannon",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0,
+    "costIncrement": 100,
     "parameters": {
       "kind": "shoulder_cannon",
       "lifetime": 4.708426339285715,
       "explosionDamage": 2000,
       "interval": 3,
-      "speed": 1260.0
+      "speed": 1260
     },
     "damageProfile": {
       "area": {
@@ -270,12 +270,13 @@
       "tuning.lifetime": 4.708426339285715,
       "explicitLifetime": true,
       "explosionDp": 468.75,
-      "tuning.speed": 1260.0
+      "tuning.speed": 1260
     },
     "boostSpeedPenalty": 0,
     "turnSpeedPenalty": 0,
     "mobilityModifierVersion": 1,
-    "explicitLifetime": true
+    "explicitLifetime": true,
+    "artilleryCostImportVersion": 1
   },
   "presentation": {
     "layers": [],

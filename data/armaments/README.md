@@ -47,3 +47,15 @@ npm.cmd run package:client
 曲库为菜单 6 首、战斗 11 个不同音频文件，按场景随机播放且避免连续重复。Greed 战斗列表的一条别名重复引用同一文件，因此合并重复文件。
 
 维护命令：`node tools/import-greed-t1.mjs`、`node tools/import-greed-music.mjs`、`npm.cmd run build:armaments`、`npm.cmd run package:editor`。一次性旧武器提取工具之后需运行 `tools/migrate-fixed-armaments.mjs`，不可用它覆盖现有配置。
+
+
+## 双炮移植规则（2026-12-02）
+
+- 双重肩部加农炮：默认 COST 100。
+- 双重迫击炮：默认 COST 100。连发数、弹匣容量不代表炮管数量；单管多连发不能误判为双重。
+- 以原 MOD 真实发射口和挂点为依据，同时支持左右两个挂点和单挂点交替炮口。Fake 辅助炮塔或重复坐标不额外计数。
+- 单管型、手持加农炮、光束炮和舰炮不套用这条规则，保留各自已配置的 COST。
+- 该规则是首次移植默认值，不是每次启动强制覆盖。`weapon.artilleryCostImportVersion: 1` 表示已应用，后续编辑器调整 COST 会保留。
+- 复用已有武器时共用其 COST，不因机体不同重复生成武器。不同等级的双炮默认同为100 COST，特例后续单独编辑。
+
+入口：`public/weapon-import-defaults.js` 的 `initializeArtilleryCost`，由导入注册和武器编译共用。

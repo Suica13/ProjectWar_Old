@@ -376,7 +376,8 @@
     "mobilityModifierVersion": 1,
     "boundEquipment": [
       "weapon:Common_DoubleCannon"
-    ]
+    ],
+    "artilleryCostImportVersion": 1
   },
   "presentation": {
     "layers": [],

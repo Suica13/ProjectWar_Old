@@ -14,6 +14,7 @@ export function importTemplateKey(w){
 }
 export function initializeWeaponDefaults(entry,defaults){
  const w=entry.weapon;
+ initializeArtilleryCost(entry);
  if(/^Common_Push/.test(w.id)){w.actionWeapon=true;w.infiniteAmmo=true;w.tuning={magazine:0,reload:0,interval:3,windup:0,speed:0,damage:0,switchTime:.1,...w.tuning};}
 
  const clean=name=>typeof name==='string'?name.replace(/\s*Lv\.?\s*1(?!\d)/gi,'').trim():name;
@@ -46,4 +47,26 @@ export function restoreNativeMissileCycle(entry){
  w.volley={count,interval,schedule:structuredClone(w.fireCycle)};
  w.burst={count,interval,cooldown:Math.max(w.tuning.interval,shots.at(-1).time-start+interval)};
  w.tuning.magazine=count*(entry.mountType==='handheld'?1:3);w.nativeMissileCycle=true;
+}
+
+// Count physical barrels, not barrage rounds or duplicate helper turrets.
+export function twinArtillery(entry){
+ const w=entry.weapon,kind=w.parameters?.kind;
+ if(/Class/.test(entry.sourceUnit||'')||w.type==='beam')return false;
+ const mortar=!!w.mortar||w.category==='mortar'||/^Common_Mortar/.test(w.id||'');
+ const shoulder=kind==='shoulder_cannon'||w.category==='cannon'&&entry.mountType==='fixed';
+ if(!mortar&&!shoulder)return false;
+ if(/(?:DoubleCannon|MortarDouble)/.test(w.id||''))return true;
+ const barrels=(w.source?.barrels||[]).filter(b=>!/Fake/i.test(b.id||''));
+ if(new Set(barrels.map(b=>`${b.x||0},${b.y||0}`)).size>=2)return true;
+ const mounts=w.muzzle?.mounts||[w.muzzle].filter(Boolean),positions=new Set();
+ for(const m of mounts){const p=m.offset||m.point||{};positions.add(`${p.x||0},${p.y||0}`);if(m.alternatingOffsetX)positions.add(`${(p.x||0)+m.alternatingOffsetX},${p.y||0}`);}
+ return positions.size>=2;
+}
+export function initializeArtilleryCost(entry){
+ const w=entry.weapon;
+ if(w.artilleryCostImportVersion===1||!twinArtillery(entry))return false;
+ w.costIncrement=100;w.artilleryCostImportVersion=1;
+ if(Object.hasOwn(w.editorOverrides||{},'costIncrement'))w.editorOverrides.costIncrement=100;
+ return true;
 }
