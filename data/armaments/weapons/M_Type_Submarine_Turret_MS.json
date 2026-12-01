@@ -353,13 +353,6 @@
       "M_Type_Submarine_Turret_MS_M8"
     ],
     "muzzleEffects": [
-      "BZ_Fire_1_S",
-      "BZ_Fire_1_S",
-      "BZ_Fire_1_S",
-      "BZ_Fire_1_S",
-      "BZ_Fire_1_S",
-      "BZ_Fire_1_S",
-      "BZ_Fire_1_S",
       "BZ_Fire_1_S"
     ],
     "category": "missile",

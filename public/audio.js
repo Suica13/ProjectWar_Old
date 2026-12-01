@@ -172,7 +172,7 @@ export class BattleAudio {
     for (const a of actors) {
       active.add(a.id);
       const model=unitData(this.data,a),space=a.inSpace||this.data.battleMap?.environment==='space',tank=isTankUnit(model.unit),hover=isHoverUnit(model.unit);
-      const walking = model.unit.vehicleController?.type!=='ship'&&!space&&!hover&&!a.flying && enabled && a.hp > 0 && a.moving && !a.boosting && a.unitId !== "MS_09";
+      const walking = model.unit.vehicleController?.type!=='ship'&&!space&&!hover&&!a.flying && enabled && a.hp > 0 && a.moving && !a.boosting;
       const previous = this.steps.get(a.id);
       if (walking) {
         const clip =

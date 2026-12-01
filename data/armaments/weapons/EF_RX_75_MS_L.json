@@ -156,16 +156,16 @@
     "muzzle": {
       "mounts": [
         {
-          "bone": "Body",
+          "bone": "RightArm",
           "offset": {
-            "x": 10,
+            "x": 3,
             "y": 10
           }
         },
         {
-          "bone": "Body",
+          "bone": "LeftArm",
           "offset": {
-            "x": -10,
+            "x": -3,
             "y": 10
           }
         }

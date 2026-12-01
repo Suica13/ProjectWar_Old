@@ -176,7 +176,7 @@
       }
     },
     "tuning": {
-      "magazine": 5,
+      "magazine": 1,
       "reload": 3.5,
       "interval": 1,
       "windup": 0.35,
@@ -195,7 +195,8 @@
     "costIncrement": 0,
     "boostSpeedPenalty": 0,
     "turnSpeedPenalty": 0,
-    "mobilityModifierVersion": 1
+    "mobilityModifierVersion": 1,
+    "boundEquipment": []
   },
   "presentation": {
     "layers": [
@@ -219,7 +220,9 @@
           "weaponDisplayIndex": {
             "not": 3
           }
-        }
+        },
+        "ammoWeapon": "ZN_Panzerfaust_Lv2",
+        "ammoState": "loaded"
       },
       {
         "name": "ZN_Panzerfaust",
@@ -243,7 +246,59 @@
         },
         "requiredParts": [
           "rightArm"
-        ]
+        ],
+        "ammoWeapon": "ZN_Panzerfaust_Lv2",
+        "ammoState": "loaded"
+      },
+      {
+        "name": "ZN_Panzerfaust_NotUsing_Unloaded",
+        "texture": "Panzerfaust_Unloaded.png",
+        "bone": "Pelvis",
+        "order": 4,
+        "scale": 0.85,
+        "rotation": 0,
+        "offset": {
+          "x": -8,
+          "y": 0
+        },
+        "visibleWhen": {
+          "kit": [
+            "machine_gun",
+            "bazooka",
+            "anti_air"
+          ],
+          "weaponDisplayIndex": {
+            "not": 3
+          }
+        },
+        "ammoWeapon": "ZN_Panzerfaust_Lv2",
+        "ammoState": "empty"
+      },
+      {
+        "name": "ZN_Panzerfaust_Unloaded",
+        "texture": "Panzerfaust_Unloaded.png",
+        "bone": "RightArm",
+        "order": 4.5,
+        "scale": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 2.5,
+          "y": 12
+        },
+        "visibleWhen": {
+          "kit": [
+            "machine_gun",
+            "bazooka",
+            "anti_air"
+          ],
+          "weaponDisplayIndex": 3,
+          "heldWeapon": "ZN_Panzerfaust_Lv2"
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "ammoWeapon": "ZN_Panzerfaust_Lv2",
+        "ammoState": "empty"
       }
     ],
     "animations": {
@@ -694,7 +749,8 @@
       }
     },
     "textures": {
-      "ZN_Panzerfaust.png": "shared/equipment/245aac8cfedbc95973961be8709860453459039f7f1c8a10f47b76003587b8f8.png"
+      "ZN_Panzerfaust.png": "shared/equipment/245aac8cfedbc95973961be8709860453459039f7f1c8a10f47b76003587b8f8.png",
+      "Panzerfaust_Unloaded.png": "units/MS_06F2/textures/ZN_Panzerfaust_B.png"
     }
   },
   "nativeBalanceSource": {

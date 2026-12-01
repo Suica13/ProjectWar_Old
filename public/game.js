@@ -1,4 +1,8 @@
-import {smoothAltitudeZoom} from './altitude-camera.js';
+import {isRepairing} from './repair-state.js';
+import {formationEligibility} from './formation-rules.js';
+import {smoothAltitudeZoom,localCameraActor} from './altitude-camera.js';
+import {FlightAirflow,drawFlightClouds,aboveClouds} from './flight-airflow.js';
+const flightAirflow=new FlightAirflow();
 import {factionRules,allowedInFactionBattle} from './faction-rules.js';
 import {aiUnitCandidates} from './ai.js';
 import {updateClashHUD,drawClashSparks} from './melee-clash-ui.js';
@@ -38,7 +42,7 @@ import {systemAbility,flightAbility,transformAbility} from "./unit-abilities.js"
 import {drawDeathTransition} from "./death-transition.js";
 import { ENTRY_STYLES, LANDING_SETTLE, presentEntry } from "./entry-animation.js";
 import { weaponEnergyBlocked,weaponNeedsReload,hasFiniteMagazine,secondarySlots } from "./catalog.js";
-import { ROOM_CAPACITY, TEAM_CAPACITY } from "./room-limits.js";
+import { roomCapacity, teamCapacity, mapFitsPlayers } from "./room-limits.js";
 import { restoreState, restoreFlightState } from "./state-stream.js";
 import {drawMapMarker,mapMarkers,drawBaseZone,baseZoneRadius} from "./map-markers.js";
 import { inLockView, MIN_ZOOM, boundedViewAim, drawLockFrame, drawMotionFeedback } from "./combat-view.js";
@@ -57,7 +61,7 @@ import {
   TUNING,
   wrap,
 } from "./simulation.js";
-import { muzzlePosition, drawActor, loadImages } from "./skeleton.js";
+import { aimingPosition, muzzlePosition, drawActor, loadImages } from "./skeleton.js";
 import { loadEffects, CombatEffects, drawProjectile, drawSpawnProtection } from "./effects.js";
 import { BattleAudio } from "./audio.js";
 import { assetUrl, loadUnitData, serverAddress } from "./assets.js";
@@ -341,8 +345,8 @@ let lastEdge = "", lastInputAt = -Infinity;
 function send() {
   const author=state?.actors.find(a=>a.id===id);
   const self=author&&!localWorld?localMotion?.render(author,performance.now())||author:author;
-  if(touch.secondary&&!blocked()&&!tacticalMap?.open){const model=unitData(data,self),weapon=model.weapons[self?.secondarySlot];if(weapon?.mortar&&self.ammo[self.secondarySlot]>0){touch.secondary=false;tacticalMap.show({slot:self.secondarySlot,...weapon.mortar});tacticalMap.update(state,self);}}
-  if((mouseDown||touch.fire)&&self&&!blocked()&&!tacticalMap?.open){const weapon=unitData(data,self).weapons[slot];if(weapon?.mortar&&self.ammo[slot]>0){mouseDown=false;touch.fire=false;tacticalMap.show({slot,...weapon.mortar});tacticalMap.update(state,self);}}
+  if(touch.secondary&&!blocked()&&!tacticalMap?.open){const model=unitData(data,self),weapon=model.weapons[self?.secondarySlot];if(data.battleMap?.environment!=='space'&&weapon?.mortar&&self.ammo[self.secondarySlot]>0){touch.secondary=false;tacticalMap.show({slot:self.secondarySlot,...weapon.mortar});tacticalMap.update(state,self);}}
+  if((mouseDown||touch.fire)&&self&&!blocked()&&!tacticalMap?.open){const weapon=unitData(data,self).weapons[slot];if(data.battleMap?.environment!=='space'&&weapon?.mortar&&self.ammo[slot]>0){mouseDown=false;touch.fire=false;tacticalMap.show({slot,...weapon.mortar});tacticalMap.update(state,self);}}
   const active = !blocked()&&!tacticalMap?.open;
   const input = {
     type: "input",
@@ -518,6 +522,7 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
     lobbyUI.connected(presetName || new URL(endpoint).host);
     base.go("lobby");
     room = null;
+  if(base){base.roomRules=null;base.roomTeam=0;}
     $("roomPanel").hidden = true;
     $("roomEmpty").hidden = false;
     pingAt = performance.now();
@@ -625,6 +630,7 @@ function leave(close = true) {
   slot = 1;
   aim = -Math.PI / 2;
   room = null;
+  if(base){base.roomRules=null;base.roomTeam=0;}
   music.pause();
   playMenuMusic();
   effects.events.clear();
@@ -653,6 +659,8 @@ $("launch").onclick = () => {
 };
 $("ready").onclick = () => {
   if (room?.host === id) return;
+  const me=room?.players.find(p=>p.id===id);
+  if(!me||(!me.ready&&!formationEligibility(data,formationLoadouts(data,me.loadout||{}),room.rules,me.team).available.length))return;
   if (room?.local) {
     const p = room.players.find((p) => p.id === id);
     p.ready = !p.ready;
@@ -693,6 +701,7 @@ $("sortie").onclick = () =>
 $("leaveRoom").onclick = () => {
   transmit({ type: "leave" });
   room = null;
+  if(base){base.roomRules=null;base.roomTeam=0;}
   $("roomPanel").hidden = true;
   $("roomEmpty").hidden = false;
   base.go("lobby");
@@ -702,8 +711,13 @@ $("leaveBattle").onclick = () => leave();
 function renderRoom(m) {
   $("roomPanel").hidden = false;
   $("roomEmpty").hidden = true;
+  if(base){base.roomRules=m.rules;base.roomTeam=m.players.find(p=>p.id===id)?.team??0;if(!$("formationCards").closest("[hidden]"))base.formation();}
   lobbyUI?.room(m, id);
+  const unavailable=p=>!formationEligibility(data,formationLoadouts(data,p.loadout||{}),m.rules,p.team).available.length;
+  const localPlayer=m.players.find(p=>p.id===id);
+  $("ready").disabled=!localPlayer||(!localPlayer.ready&&unavailable(localPlayer));
   $("sortie").disabled =
+    m.players.some(p=>!p.bot&&unavailable(p)) ||
     m.host !== id ||
     !m.players.every((p) => !p.disconnected && (p.id === m.host || p.ready)) ||
     m.playing;
@@ -748,8 +762,9 @@ async function createOfflineRoom(name, botCount = 0) {
 function startLocal() {
   if (!room?.local || !room.players.every((p) => p.id === room.host || p.ready))
     return;
+  if(!mapFitsPlayers(room.players,room.mapId))return;
   const rules=factionRules(room.rules);
-  if(room.players.some(p=>!p.bot&&!formationLoadouts(data,p.loadout).some(c=>allowedInFactionBattle(unitData(data,c.unit).unit,rules,p.team)))){chat('系统','编组中没有符合房间阵营规则的单位');return;}
+  if(room.players.some(p=>!p.bot&&!formationEligibility(data,formationLoadouts(data,p.loadout),rules,p.team).available.length)){chat('系统','编组中没有符合房间规则的可用单位');return;}
   if(room.players.some(p=>p.bot&&!aiUnitCandidates(data,data.battleMap,rules,p.team).length)){chat('系统','当前子模式没有可用的AI单位');return;}
   localWorld = new World(data, false, data.battleMap);
   localWorld.match.factionRules=rules;
@@ -772,7 +787,6 @@ function startLocal() {
   acceptState(localWorld.snapshot({local:true}));
 }
 async function startTraining(map=defaultBattleMap){
- if(!isDeveloperBuild())return;
  const canvas=map===defaultBattleMap?defaultMapCanvas:await loadBattleMap(map);
  await warmBattleMap(battleGL,map,canvas);
  leave();setBattleMap(map,canvas);id='training-pilot';
@@ -880,14 +894,14 @@ addEventListener(
   { capture: true },
 );
 addEventListener("keydown", (e) => {
-  if(started&&localWorld?.training&&e.code==='KeyO'&&!e.repeat&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){
+  if(isDeveloperBuild()&&started&&localWorld?.training&&e.code==='KeyO'&&!e.repeat&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){
    e.preventDefault();resetInput();if(trainingEditor?.open)trainingEditor.close();else trainingPanel.toggle();send();return;
   }
 
   if(started&&document.activeElement?.tagName!=='INPUT'&&['KeyM','Escape'].includes(e.code)&&tacticalMap?.open){e.preventDefault();tacticalMap.close();resetInput();send();return;}
   if(!blocked()&&!e.repeat&&['KeyM','KeyB','KeyQ'].includes(e.code)){
    const me=state.actors.find(a=>a.id===id),model=unitData(data,me),s=e.code==='KeyQ'?me.secondarySlot:secondarySlots(model,me.kit).find(s=>model.weapons[s].mortar),w=model.weapons[s];
-   if(e.code==='KeyM'||w?.mortar&&me.ammo[s]>0){e.preventDefault();resetInput();tacticalMap.show(e.code==='KeyM'?null:{slot:s,...w.mortar});tacticalMap.update(state,me);send();return;}
+   if(e.code==='KeyM'||data.battleMap?.environment!=='space'&&w?.mortar&&me.ammo[s]>0){e.preventDefault();resetInput();tacticalMap.show(e.code==='KeyM'?null:{slot:s,...w.mortar});tacticalMap.update(state,me);send();return;}
   }
   if (
     e.code === "Enter" &&
@@ -968,7 +982,7 @@ function toggleLock() {
 }
 $("secondaryButton").onclick = () => {
   if(blocked())return;const me=state.actors.find(a=>a.id===id),weapon=unitData(data,me).weapons[me.secondarySlot];
-  if(weapon?.mortar&&me.ammo[me.secondarySlot]>0){resetInput();tacticalMap.show({slot:me.secondarySlot,...weapon.mortar});tacticalMap.update(state,me);send();return;}
+  if(data.battleMap?.environment!=='space'&&weapon?.mortar&&me.ammo[me.secondarySlot]>0){resetInput();tacticalMap.show({slot:me.secondarySlot,...weapon.mortar});tacticalMap.update(state,me);send();return;}
   keys.add("KeyQ");
   send();
   keys.delete("KeyQ");
@@ -1003,6 +1017,7 @@ function updateHud(me) {
   $('boostPad').disabled=model.unit.boostCapacity===0;
   $('secondaryPad').hidden=!hasSecondary;
   $('trainingPad').hidden=!localWorld?.training;
+  $('trainingControls').hidden=!localWorld?.training||!started;
   $('boostSystemPad').hidden=!model.unit.abilities?.some(s=>['fullboost','overboost'].includes(s.type));
   $('lockPad').textContent=isSniper(model.weapons[me.slot])?'瞄准':'锁定';
   $('cycleSecondaryPad').textContent='切副武器';
@@ -1017,7 +1032,7 @@ function updateHud(me) {
   const keyIndex=weaponSlotNumber(model,me.kit,shownPrimary);
   document.querySelector('[data-slot="1"] kbd').textContent=String(keyIndex);
   setWeaponName($("meleeWeaponName"), model.weapons[0].name);
-  $("secondaryButton").hidden=!hasSecondary;
+  $("secondaryButton").hidden=false;
   $("secondaryButton").disabled=!hasSecondary;
   $("secondaryButton").classList.toggle("empty-slot",!hasSecondary);
   $("secondaryButton").querySelector('kbd').textContent=secondarySlots(model,me.kit).length>1?'Q / Tab':'Q';
@@ -1029,6 +1044,7 @@ function updateHud(me) {
       `${Math.max(0,Math.ceil(me[key]))}/${Math.round(max)}`;
     $(`${label}Bar`).style.width = `${max ? Math.max(0,Math.min(100,(100 * me[key]) / max)) : 0}%`;
   }
+  $('repairBadge').hidden=!isRepairing(me,state.time);
   const ps=phaseSpec(model.unit);$('psTrack').hidden=!ps;$('hpText').closest('.meter').classList.toggle('has-ps',!!ps);if(ps){$('psFill').style.width=`${Math.max(0,100*me.psHp/ps.hp)}%`;$('psText').textContent=`PS ${Math.ceil(me.psHp)} / ${ps.hp}${phaseActive(model.unit,me)?'':me.opticalCloaked?' 暂停':' 关闭'}`;$('psTrack').classList.toggle('inactive',!phaseActive(model.unit,me));}
   $("hpText").closest(".meter").classList.toggle("low", me.hp / model.unit.stats.hp < 0.25);
   document.querySelector(".unit-energy").classList.toggle("low", me.en / model.unit.stats.en < 0.25);
@@ -1124,7 +1140,7 @@ function updateHud(me) {
     const remaining =
       slotId === sub
         ? Math.max(0, (me.secondaryReady || 0) - (me.renderTime??state.time))
-        : weapon.category === "machine_gun"
+        : ["machine_gun","he_machine_gun"].includes(weapon.category)
           ? 0
           : Math.max(0, (me.weaponReady[slotId] || 0) - (me.renderTime??state.time));
     const duration =
@@ -1136,7 +1152,9 @@ function updateHud(me) {
     button.classList.toggle('system-active',weapon.utility==='phase_shift'&&phaseActive(model.unit,me));if(weapon.utility==='phase_shift'){button.title=phaseActive(model.unit,me)?'PS装甲已开启':me.opticalCloaked?'隐身中：PS装甲暂停':'PS装甲已关闭';}
     const heatLocked = !!me.weaponHeatLocked?.[slotId];
     const noEnergy = weaponEnergyBlocked(me,weapon,slotId);
-    const redFill = noEnergy || heatLocked;
+    const environmentBlocked=!!weapon.mortar&&data.battleMap?.environment==='space';
+    button.classList.toggle('environment-blocked',environmentBlocked);if(environmentBlocked)button.title='\u5b87\u5b99\u4e2d\u65e0\u6cd5\u4f7f\u7528\u8feb\u51fb\u70ae';
+    const redFill = noEnergy || heatLocked || environmentBlocked;
     button.classList.toggle("needs-reload",weaponNeedsReload(me,weapon,slotId)&&!redFill);
     const progress = redFill ? 1
       : reloading ? 1 - reloadRemaining / weapon.tuning.reload
@@ -1154,6 +1172,7 @@ function updateHud(me) {
 }
 let radarTerrain;
 function drawWorld(me, actors, time) {
+  actors=actors.map(a=>localCameraActor(a,id,cameraZoom/cameraBaseZoom));
   const underwater=isSubmerged(data.battleMap,me);
   audio.setUnderwater(underwater);
   waterEnvironment.update(data.battleMap,actors,time,audio,me);
@@ -1212,10 +1231,11 @@ function drawWorld(me, actors, time) {
   if(battleGL)battleGL.crowdShadowLOD=fps<45;
   const gpuShadows=settings.shadows&&drawEnvironmentShadows(ctx,data,images,visibleActors,time,TUNING.scale,crowded,me);
   const visibleProjectiles = [...state.projectiles,...(!localWorld?localMotion?.world?.projectiles||[]:[])].filter(visible);
-  for(const airborne of [false,true]) {
-  if(airborne){drawTreeCanopies(ctx,data.battleMap,mapCanvas,bounds);for(const p of visibleProjectiles.filter(p=>p.bomb))drawProjectile(ctx,data,effectImages,p,typeof p.id==='string'?0:Math.max(0,time-state.time),crowded);}
+  for(const band of [0,1,2]) {
+  if(band===1){drawTreeCanopies(ctx,data.battleMap,mapCanvas,bounds);for(const p of visibleProjectiles.filter(p=>p.bomb))drawProjectile(ctx,data,effectImages,p,typeof p.id==='string'?0:Math.max(0,time-state.time),crowded);}
+  if(band===2)drawFlightClouds(ctx,me,time,data.battleMap?.environment,bounds);
   for (const a of visibleActors) {
-    if(aboveTreeCanopy(a)!==airborne)continue;
+    if((aboveClouds(a)?2:aboveTreeCanopy(a)?1:0)!==band)continue;
     const viewportPoint = screen(a, me);
     if (viewportPoint.x < -220 || viewportPoint.x > W + 220 || viewportPoint.y < -220 || viewportPoint.y > H + 220) continue;
     if (a.hp <= 0 && (a.exploded || time - a.clipStart >= data.presentation.deathDelay))
@@ -1241,10 +1261,12 @@ function drawWorld(me, actors, time) {
   waterEnvironment.draw(ctx,time);
   effects.draw(ctx, actors, time, me, started && !document.hidden, visible, crowded);
   drawClashSparks(ctx,actors,time,visible);
+
   if(settings.debug)for(const actor of state.actors)if(visible(actor))drawShieldBoxes(ctx,unitData(data,actor),actor,state.time);
   ctx.restore();
   waterEnvironment.overlay(ctx,time,W,H,underwater);
   if(gpu){battleGL.endFrame(underwater?time:null);ctx=displayContext;}else {if(underwater)waterEnvironment.distortCanvas(ctx,time);ctx=hudContext;}
+  if(settings.particles)flightAirflow.draw(ctx,actors.find(a=>a.id===(spectator.target||id)),time,data.battleMap?.environment,W,H);
   for (const a of actors.filter((a) => a.id !== id && a.hp > 0 && !a.entryActive)) {
     const p = screen(a, me);
     if (p.x < 30 || p.x > W - 30 || p.y < 100 || p.y > H - 80) continue;
@@ -1280,7 +1302,7 @@ function drawWorld(me, actors, time) {
         unitData(data, me),
         me,
         target,
-        me.slot > 0 ? muzzlePosition(data, me, me.slot, time) : me,
+        me.slot > 0 ? aimingPosition(data, me, me.slot, time) : me,
       )
     : null;
   const limitedLead = lead ? boundedViewAim(lead.x - me.x, lead.y - me.y, cameraPan) : null;
@@ -1322,7 +1344,7 @@ function drawWorld(me, actors, time) {
   const reloading = hasFiniteMagazine(weapon) && me.reload > 0 && me.reloadSlot === me.slot;
   const remaining = Math.max(
     0,
-    weapon.category === "machine_gun" ? 0 : (me.weaponReady?.[me.slot] || 0) - (me.renderTime??state.time),
+    ["machine_gun","he_machine_gun"].includes(weapon.category) ? 0 : (me.weaponReady?.[me.slot] || 0) - (me.renderTime??state.time),
     (me.switchUntil || 0) - (me.renderTime??state.time),
   );
   const blocked =
@@ -1634,7 +1656,7 @@ try {
     },
   });
   mountAvatar(avatar=>{base.save();if(room?.local){room.players.find(p=>p.id===id).avatar=avatar;renderRoom(room);}else transmit({type:'avatar',avatar});});
-  const roomMapPicker=trainingMapPicker(view,defaultBattleMap,async map=>{if(!room||room.host!==id||room.playing)return;if(room.local){await applyRoomMap(map.id);room.mapId=map.id;renderRoom(room);}else transmit({type:'room_map',mapId:map.id});},{id:'roomMapPicker',title:'更换地图',roomOnly:true});
+  const roomMapPicker=trainingMapPicker(view,defaultBattleMap,async map=>{if(!room||room.host!==id||room.playing)return;if(!mapFitsPlayers(room.players,map))throw Error('\u73a9\u5bb6\u4eba\u6570\u8d85\u51fa\u4e0a\u9650\uff0c\u65e0\u6cd5\u9009\u62e9\u8be5\u5730\u56fe');if(room.local){if(!mapFitsPlayers(room.players,map))throw Error('\u73a9\u5bb6\u4eba\u6570\u8d85\u51fa\u4e0a\u9650\uff0c\u65e0\u6cd5\u9009\u62e9\u8be5\u5730\u56fe');await applyRoomMap(map.id);room.players.forEach(p=>p.ready=false);room.mapId=map.id;renderRoom(room);}else transmit({type:'room_map',mapId:map.id});},{id:'roomMapPicker',title:'更换地图',roomOnly:true});
   const defaultPreview=document.createElement('canvas');defaultPreview.width=400;defaultPreview.height=240;defaultPreview.style.width='100%';defaultPreview.getContext('2d').drawImage(defaultMapCanvas,0,0,400,240);roomMapPicker.querySelector('[data-map]').prepend(defaultPreview);
   $('roomMapPreview').tabIndex=0;$('roomMapPreview').setAttribute('role','button');$('roomMapPreview').setAttribute('aria-label','更换地图');
   const openRoomMap=()=>{if(room?.host===id&&!room.playing)roomMapPicker.showModal();};$('roomMapPreview').onclick=openRoomMap;$('roomMapPreview').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openRoomMap();}};
@@ -1651,7 +1673,7 @@ try {
     },
     joinTeam: (team) => {
       if(room?.local){
-        if(room.playing || room.players.filter(p=>p.team===team).length>=TEAM_CAPACITY)return;
+        if(room.playing || room.players.filter(p=>p.team===team).length>=teamCapacity(room.mapId))return;
         room.players.find(p=>p.id===id).team=team;
         room.players.filter(p=>!p.bot).forEach(p=>p.ready=false);renderRoom(room);
       }else transmit({type:"join_team",team});
@@ -1659,12 +1681,12 @@ try {
     addBot: (team, fill = false) => {
       if (room?.local) {
         if (
-          room.playing || room.host !== id || room.players.length >= ROOM_CAPACITY ||
-          room.players.filter((p) => p.team === team).length >= TEAM_CAPACITY
+          room.playing || room.host !== id || room.players.length >= roomCapacity(room.mapId) ||
+          room.players.filter((p) => p.team === team).length >= teamCapacity(room.mapId)
         )
           return;
         if(!aiUnitCandidates(data,data.battleMap,factionRules(room.rules),team).length){chat('系统','当前子模式没有可用的AI单位');return;}
-        const count=fill?Math.min(ROOM_CAPACITY-room.players.length,TEAM_CAPACITY-room.players.filter(p=>p.team===team).length):1;
+        const count=fill?Math.min(roomCapacity(room.mapId)-room.players.length,teamCapacity(room.mapId)-room.players.filter(p=>p.team===team).length):1;
         for(let n=0;n<count;n++)room.players.push(randomBot(data, ++botSerial, team,Math.random,data.battleMap,factionRules(room.rules)));
         room.players.find((p) => p.id === id).ready = false;
         renderRoom(room);
@@ -1727,11 +1749,12 @@ try {
       },
     },
   );
-  if(isDeveloperBuild()){
+  {
    const button=document.createElement('button');button.id='openTraining';button.className='primary';button.textContent='训练场';const picker=trainingMapPicker(view,defaultBattleMap,startTraining);button.onclick=()=>picker.showModal();$('lobbyView').append(button);
    const refreshTraining=()=>{resetInput();localAccumulator=0;lock=null;slot=localWorld.actors.get(id).slot;resetBattlePresentation();acceptState(localWorld.snapshot({local:true}));};
-   trainingEditor=new TrainingEditor(view,base,()=>localWorld?.training?localWorld:null,refreshTraining,()=>{resetInput();localAccumulator=0;send();});
-   trainingPanel=new TrainingPanel(view,()=>localWorld?.training?localWorld:null,refreshTraining,()=>{resetInput();send();},actorId=>{trainingPanel.close();resetInput();localAccumulator=0;trainingEditor.show(actorId);});
+   if(isDeveloperBuild())trainingEditor=new TrainingEditor(view,base,()=>localWorld?.training?localWorld:null,refreshTraining,()=>{resetInput();localAccumulator=0;send();});
+   trainingPanel=new TrainingPanel(view,()=>localWorld?.training?localWorld:null,refreshTraining,()=>{resetInput();send();},isDeveloperBuild()?actorId=>{trainingPanel.close();resetInput();localAccumulator=0;trainingEditor.show(actorId);}:null);
+   const controls=document.createElement("button");controls.id="trainingControls";controls.textContent="\u8bad\u7ec3\u63a7\u5236";controls.hidden=true;controls.onclick=()=>{resetInput();trainingPanel.toggle();};view.append(controls);
   }
   // Online input prediction runs on requestAnimationFrame; sending is rate limited in send().
   const identity = $("playerIdentity");

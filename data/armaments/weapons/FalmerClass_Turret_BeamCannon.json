@@ -111,8 +111,6 @@
       "FalmerClass_Turret_BeamCannon_M3"
     ],
     "muzzleEffects": [
-      "Beam_Fire_1_Yellow",
-      "Beam_Fire_1_Yellow",
       "Beam_Fire_1_Yellow"
     ],
     "category": "cannon",

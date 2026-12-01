@@ -125,7 +125,23 @@
     "duel": {
       "boostRecoverSpeed": 25,
       "boostOverHeatRecoverSpeed": 35
-    }
+    },
+    "abilities": [
+      {
+        "id": "assault_armor",
+        "type": "passive",
+        "name": "突击装甲",
+        "icon": "ui/abilities/AssaultArmor.png",
+        "description": "推进器移动时，最终 DP 伤害减少 25%。"
+      },
+      {
+        "id": "hover_movement",
+        "type": "passive",
+        "name": "气垫机能",
+        "icon": "units/MS_09/textures/HoverMove_1.png",
+        "description": "使用气垫移动动画与地面特效，推进移动时增加惯性。"
+      }
+    ]
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_09/MS_09.ini",

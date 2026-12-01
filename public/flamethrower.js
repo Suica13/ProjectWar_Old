@@ -11,7 +11,7 @@ export function updateFlame(world,p,dt){
   if(distance>spec.range+25||Math.abs(delta)>spec.halfAngle+Math.atan2(25,Math.max(1,distance))||Math.abs((target.elevation||0)-p.elevation)>60)continue;
   if(mapRayContact(world.map,p.x,p.y,target.x,target.y).t<1)continue;
   const modifier=p.hits[target.id]?weapon.nativePayload.ProjectileAttackTimesDamageModifier||.5:1;p.hits[target.id]=true;
-  world.damage(target,owner,{...weapon,damageComponents:Object.fromEntries(Object.entries(weapon.damageComponents).map(([k,v])=>[k,v*modifier])),hitEffect:null},p.angle);
+  world.damage(target,owner,{...weapon,areaDamage:true,damageComponents:Object.fromEntries(Object.entries(weapon.damageComponents).map(([k,v])=>[k,v*modifier])),hitEffect:null},p.angle);
  }
  for(const building of world.map?.obstacles||[]){if(building.hp===0)continue;const point=nearestBuildingPoint(building,p.x,p.y),dx=point.x-p.x,dy=point.y-p.y,angle=Math.atan2(dy,dx),delta=Math.atan2(Math.sin(angle-p.angle),Math.cos(angle-p.angle));if(Math.hypot(dx,dy)>spec.range||Math.abs(delta)>spec.halfAngle)continue;const contact=mapRayContact(world.map,p.x,p.y,point.x,point.y);if(contact.obstacle&&contact.obstacle!==building)continue;world.damageBuilding(building,owner,weapon,.5,point);}
  }

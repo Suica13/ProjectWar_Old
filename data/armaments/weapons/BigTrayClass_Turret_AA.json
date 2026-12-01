@@ -601,11 +601,6 @@
       "BigTrayClass_Turret_AA_R3"
     ],
     "muzzleEffects": [
-      "MG_Fire_1_S",
-      "MG_Fire_1_S",
-      "MG_Fire_1_S",
-      "MG_Fire_1_S",
-      "MG_Fire_1_S",
       "MG_Fire_1_S"
     ],
     "category": "machine_gun",

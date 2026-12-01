@@ -11,6 +11,7 @@ export function referenceWeaponKey(w){
  if(c==='bazooka')return 'EF_GroundTypeBazooka';
  if(c==='cannon'||/Railgun|Railgun_\d|Railgun_[LR]|LinearGun/.test(id))return 'EF_180mmCannon';
  if(/Vulcan/.test(id)&&(w.muzzle?.bone==='Head'||w.muzzle?.mounts?.some(m=>m.bone==='Head')))return 'Common_DoubleVulcan_MS';
+ if(c==='he_machine_gun'||/120mmMG_AntiAir/.test(id))return 'ZN_120mmMG_AntiAir';
  if(c==='machine_gun'||/DoubleGun|Minigun/.test(id))return 'EF_100mmMG';
  return 'Common_ArmGL';
 }

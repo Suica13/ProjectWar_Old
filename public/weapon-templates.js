@@ -48,7 +48,7 @@ export function resolveWeaponTemplates(armory){
    w.mortar.blastRadius=splashRadii(w).outer;
    let time=0;const schedule=[],animations=[];
    for(const step of w.attack?.steps||[]){time+=step.delay||0;if(step.animation)animations.push({time,clip:step.animation});for(let i=0;i<(step.shots||0);i++)schedule.push({time,barrel:step.muzzleIndex||0});}
-   if(schedule.length)Object.assign(w.mortar,{schedule,animations,count:schedule.length,channel:Math.max(time,w.nativeTiming?.duration||0)});
+   if(schedule.length)Object.assign(w.mortar,{schedule,animations:w.mortar.animations?.length?w.mortar.animations:animations,count:schedule.length,channel:Math.max(time,w.nativeTiming?.duration||0)});
   }
   if(w.category==='beam_gun'&&!/^EF_(BeamSprayGun|BeamGun)(?:_Lv\d+)?$/.test(w.id))w.category='beam_rifle';
   if(/^Common_Grenade_/.test(w.id)){
@@ -93,6 +93,6 @@ export function resolveWeaponTemplates(armory){
  for(const entry of Object.values(armory.weapons))entry.weapon.template=weaponTemplateName(entry);
  for(const entry of Object.values(armory.weapons))for(const[path,value]of Object.entries(entry.weapon.editorOverrides||{})){const keys=path.split('.');if(keys.some(k=>['__proto__','prototype','constructor'].includes(k)))throw Error('Invalid override');let obj=entry.weapon;for(const k of keys.slice(0,-1))obj=obj[k]??={};obj[keys.at(-1)]=structuredClone(value);}
  for(const entry of Object.values(armory.weapons))applyWeaponParameters(entry);
- for(const entry of Object.values(armory.weapons)){initializeAccuracy(entry.weapon);applyDamageProfile(entry.weapon);alignBeamPresentation(entry.weapon);}
+ for(const entry of Object.values(armory.weapons)){initializeAccuracy(entry.weapon);applyDamageProfile(entry.weapon);alignBeamPresentation(entry.weapon);if(entry.weapon.nativeProjectilePresentation&&entry.weapon.category==='missile')Object.assign(entry.weapon.projectile,entry.weapon.nativeProjectilePresentation);}
  return armory;
 }

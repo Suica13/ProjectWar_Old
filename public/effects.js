@@ -24,6 +24,8 @@ export function effectFrame(e, age) {
     : Math.min(e.endFrame, e.startFrame + Math.floor(age * e.fps));
 }
 export function eventEffects(data, event) {
+  if(event.type==='critical')return ['Critical_1'];
+  if(event.type==='emergencyEvasion')return ['Dodge_1'];
   if(data.battleMap?.environment==='space'&&event.type==='landing')return [];
   if(data.battleMap?.environment==='space'&&event.type==='destroy')return ['Explosion_Space_1'];
   const submerged=isSubmerged(data.battleMap,event);
@@ -32,7 +34,7 @@ export function eventEffects(data, event) {
   if(event.type==='systemStart'){const spec=data.unit.abilities?.find(a=>a.id===event.ability);return spec&&spec.type!=='overdrive'?[spec.effect]:[];}
   if(event.type==='transformToggle')return data.unit.abilities?.filter(a=>a.type==='transform').map(a=>a.effect)||[];
   if(event.type==='flightToggle')return data.unit.abilities?.filter(a=>a.type==='flight').map(a=>a.effect)||[];
-  if(event.type==='meleeClashWin')return ['Beam_Charge_4_Pink'];
+  if(event.type==='meleeClashWin')return ['MeleeClash_SuccessFlash'];
   if(event.type==='meleeStart')return beamMelee(data.weapons[event.slot])?[]:data.weapons[event.slot]?.startEffects||[];
   if (event.type === "boostStart") return ["Boost_Start"];
   if (event.type === "fire") {
@@ -309,8 +311,7 @@ export class CombatEffects {
     const byId = new Map(actors.map(a => [a.id, a]));
     const muzzles=new Map();
     const fireMuzzle=(actor,e)=>{
-      const model=unitData(this.data,actor),mounts=model.weapons[e.slot].muzzle.mounts?.length||1;
-      const key=`${actor.id}:${e.slot}:${(e.primaryBarrel||0)%mounts}:${(e.barrel||0)%2}`;
+      const key=`${actor.id}:${e.slot}:${e.primaryBarrel??e.barrel??0}`;
       if(!muzzles.has(key)){
         const ammo=[...actor.ammo];ammo[2]=e.barrel;
         const point=muzzlePosition(this.data,{...actor,ammo,shotBarrels:{...actor.shotBarrels,[e.slot]:e.primaryBarrel},secondaryBarrel:e.barrel,primaryBarrel:e.primaryBarrel},e.slot,actor.renderTime??time);
@@ -369,7 +370,8 @@ export class CombatEffects {
 
         // Death events retain their world position after the wreck moves or respawns.
         if(e.type==='destroy'&&this.data.battleMap?.environment==='space')point={x:e.x+(e.entryOffsetX||0),y:e.y+(e.entryOffsetY||0)-(e.elevation||0)};
-        if (e.type === "stun" && actor) point = actor;
+        if (e.type==='stun' && actor) point = actor;
+        if(e.type==='emergencyEvasion'){angle=0;if(actor)point={x:actor.x,y:actor.y-(actor.elevation||0)};}
         if((e.type==='meleeStart'||e.type==='meleeClashWin')&&actor?.hp>0){point={x:actor.x+(actor.entryOffsetX||0),y:actor.y+(actor.entryOffsetY||0)-(actor.elevation||0)};angle=0;}
         if (e.type === "fire" && (e.skill || isMeleeSlot(unitData(this.data,e),e.slot)) && actor?.hp > 0) {
           point = e.counter?{x:actor.x+(actor.entryOffsetX||0),y:actor.y+(actor.entryOffsetY||0)-(actor.elevation||0)}:actor;

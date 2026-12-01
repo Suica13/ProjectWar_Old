@@ -23,3 +23,17 @@ test('applying edited configuration resets live resources and stale shots while 
  for(const row of before){const a=w.actors.get(row.id);assert.equal(a.hp,43210);assert.equal(a.en,900);assert.deepEqual({id:a.id,x:a.x,y:a.y,team:a.team},row);assert.equal(a.entryActive,false);assert.equal(a.input.fire,false);}
  assert.equal(w.actors.get(before[1].id).bot,true);assert.equal(w.actors.get(before[2].id).bot,false);
 });
+
+test('training death waits for presentation, clears cooldown and never respawns killed AI',()=>{
+ const w=new TrainingWorld(data,'pilot',{unit:'RGM_79'},'Pilot');w.deploy('pilot',{unit:'RGM_79'});
+ const a=w.actors.get('pilot'),enemy=[...w.actors.values()].find(a=>a.team===1);
+ for(const target of [a,enemy])Object.assign(target,{hp:0,deathPending:true,exploded:false,explosionAt:w.time+data.presentation.deathDelay,clipStart:w.time,dead:10,awaitingSortie:true,unitReadyAt:{0:999}});
+ enemy.bot=true;w.step(.01);assert.ok(a.dead>0);assert.ok(w.actors.has(enemy.id));assert.equal(w.deploy(a.id,{unit:'RGM_79'}),false);
+ let elapsed=0;while(a.dead>0&&elapsed<10){w.step(1/60);elapsed+=1/60;}
+ assert.ok(elapsed<10);assert.ok(w.deathFinished(a));assert.deepEqual(a.unitReadyAt,{});assert.equal(w.actors.has(enemy.id),false);
+ assert.equal(w.deploy(a.id,{unit:'RGM_79'}),true);assert.equal(a.entryActive,false);assert.equal(a.elevation,0);
+});
+test('training spawns at numbered bases and capture points',()=>{
+ const w=new TrainingWorld(data,'pilot',{unit:'RGM_79'},'Pilot');w.deploy('pilot',{unit:'RGM_79'});
+ for(const p of w.spawnPoints()){const a=w.spawnEnemy('RGM_79',false,p.id);assert.ok(a);assert.ok(Math.hypot(a.x-p.x,a.y-p.y)<900,p.id);}
+});

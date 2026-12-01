@@ -59,7 +59,7 @@
     "stats": {
       "hp": 19000,
       "en": 600,
-      "cost": 175,
+      "cost": 150,
       "adaptability": {
         "ground": 100,
         "space": 100,
@@ -131,8 +131,8 @@
   "mobility": {
     "moveSpeed": 0.6666666666666666,
     "boostSpeed": 1.2083333333333333,
-    "moveRotateSpeed": 102.34930234266115,
-    "boostRotateSpeed": 102.34930234266115,
+    "moveRotateSpeed": 105,
+    "boostRotateSpeed": 105,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,

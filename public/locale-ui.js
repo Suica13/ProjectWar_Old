@@ -1,5 +1,6 @@
 // Chinese source labels are stable display keys; never use translations as save IDs.
 export const uiTerms = `
+补给中|Resupplying|補給中
 该子模式尚未开放|This submode is not available yet|このモードは未開放です
 未开放|Unavailable|未開放
 守序 vs 反抗|Order vs Rebellion|秩序 vs 反抗
@@ -541,3 +542,33 @@ export const uiTerms = `
 湿地训练场|Wetland training ground|湿地演習場
 地形训练场|Terrain training ground|地形演習場
 `.trim().split('\n').filter(line=>line.trim()).map(line=>line.split('|'));
+uiTerms.push(
+ ['编组不合法','Invalid formation','編成不適合'],
+ ['超出单位COST','Unit COST exceeded','機体COST超過'],
+ ['超出编组COST','Formation COST exceeded','編成COST超過'],
+ ['阵营不合法','Faction mismatch','勢力不一致'],
+ ['状态良好','Ready','出撃可能'],
+ ['单位 COST 上限','Unit COST cap','機体COST上限'],
+ ['编组 COST 上限','Formation COST cap','編成COST上限'],
+ ['密林地带','Dense Forest','密林地帯'],
+ ['库库鲁斯多安之岛',"Cucuruz Doan's Island",'ククルス・ドアンの島'],
+ ['宇宙中无法使用迫击炮','Mortars unavailable in space','宇宙では迫撃砲使用不可'],
+ ['编组中没有符合房间规则的可用单位','No eligible units in formation','出撃可能な機体がありません']
+);
+
+uiTerms.push(['\u7f16\u7ec4\u4e3a\u7a7a\uff0c\u8bf7\u5148\u914d\u7f6e\u5355\u4f4d','Empty formation: assign a unit','\u7de8\u6210\u304c\u7a7a\u3067\u3059\u3002\u6a5f\u4f53\u3092\u914d\u7f6e\u3057\u3066\u304f\u3060\u3055\u3044']);
+
+uiTerms.push(['\u73a9\u5bb6\u4eba\u6570\u8d85\u51fa\u4e0a\u9650\uff0c\u65e0\u6cd5\u9009\u62e9\u8be5\u5730\u56fe','Too many players for this map','\u4eba\u6570\u4e0a\u9650\u3092\u8d85\u3048\u3066\u3044\u308b\u305f\u3081\u9078\u629e\u3067\u304d\u307e\u305b\u3093']);
+
+uiTerms.push(
+ ['\u7a81\u51fb\u88c5\u7532','Assault Armor','\u30de\u30cb\u30e5\u30fc\u30d0\u30fc\u30a2\u30fc\u30de\u30fc'],
+ ['\u5f3a\u5236\u55b7\u5c04','Forced Injection','\u5f37\u5236\u5674\u5c04'],
+ ['\u7d27\u6025\u56de\u907f','Emergency Evasion','\u7dca\u6025\u56de\u907f'],
+ ['\u683c\u6597\u8fde\u51fb\u63a7\u5236','Melee Combo Control','\u683c\u95d8\u9023\u6483\u5236\u5fa1'],
+ ['\u88ab\u52a8\u6280\u80fd','Passive','\u30d1\u30c3\u30b7\u30d6'],
+ ['\u53cc\u51fb\u63a8\u8fdb\u952e','Double-tap boost','\u30d6\u30fc\u30b9\u30c8\u30922\u56de\u62bc\u3057']
+);
+
+uiTerms.push(['高爆弹机枪','HE Machine Gun','榴弾マシンガン']);
+
+uiTerms.push(['\u8303\u56f4 DP','Area DP','\u7bc4\u56f2DP']);

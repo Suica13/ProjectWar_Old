@@ -1,5 +1,7 @@
+import {formationLoadouts} from './catalog.js';
+import {formationEligibility,UNIT_COST_OPTIONS,FORMATION_COST_OPTIONS} from './formation-rules.js';
 import {factionRules,teamFactionName} from './faction-rules.js';
-import { TEAM_CAPACITY, initialTeamStrength } from "./room-limits.js";
+import { teamCapacity, initialTeamStrength } from "./room-limits.js";
 import { clientConfig, serverEndpoint, assetUrl } from "./assets.js";
 import {avatarURL} from "./player-avatar.js";
 const $ = (id) => document.getElementById(id);
@@ -30,6 +32,7 @@ export class LobbyUI {
       $("roomCreate").close();
       actions.create(name, this.creatingOffline);
     };
+    for(const [id,values] of [['roomUnitCost',UNIT_COST_OPTIONS],['roomFormationCost',FORMATION_COST_OPTIONS]])for(const value of values){const o=document.createElement('option');o.value=value;o.textContent=value?String(value):'\u4e0d\u9650';$(id).append(o);}
     for (const b of document.querySelectorAll("[data-close]"))
       b.onclick = () => $(b.dataset.close).close();
     $("serverConnect").addEventListener("close", () => this.stopProbes());
@@ -40,7 +43,7 @@ export class LobbyUI {
     $("addEnemyAI").onclick = () => actions.addBot(1);
     $("addAllyAI").onclick = () => actions.addBot(0);
     $("removeAllAI").onclick=()=>actions.removeAllBots();
-    for(const key of ['roomSubmode','roomFactionRestriction'])$(key).onchange=()=>actions.rules({submode:$('roomSubmode').value,factionRestriction:$('roomFactionRestriction').value==='on'});
+    for(const key of ['roomSubmode','roomFactionRestriction','roomUnitCost','roomFormationCost'])$(key).onchange=()=>actions.rules({submode:$('roomSubmode').value,factionRestriction:$('roomFactionRestriction').value==='on',unitCostLimit:Number($('roomUnitCost').value),formationCostLimit:Number($('roomFormationCost').value)});
     this.teamPages=[0,0];
     $("roomDetails").onclick=()=>$("roomRulesDialog").showModal();
     const canvas=$("roomMapPreview"),ctx=canvas.getContext('2d');
@@ -144,9 +147,14 @@ export class LobbyUI {
     else this.actions.roomNotice?.(`${room.players.find(p=>p.id===id)?.name||'玩家'} 加入了房间`);
     this.memberRoom=room.name;this.members=new Map(room.players.filter(p=>!p.bot).map(p=>[p.id,p.name]));
     if(!room.players.some(p=>p.bot)&&this.currentRoom?.players.some(p=>p.bot))this.teamPages=[0,0];
+    const capacity=teamCapacity(room.mapId);
     this.currentRoom=room;this.currentId=id;
     const rules=factionRules(room.rules);$('roomSubmode').value=rules.submode;$('roomFactionRestriction').value=rules.factionRestriction?'on':'off';
-    for(const key of ['roomSubmode','roomFactionRestriction'])$(key).disabled=room.host!==id||room.playing;
+    for(const key of ['roomSubmode','roomFactionRestriction','roomUnitCost','roomFormationCost'])$(key).disabled=room.host!==id||room.playing;
+    $('roomUnitCost').value=rules.unitCostLimit;$('roomFormationCost').value=rules.formationCostLimit;
+    const me=room.players.find(p=>p.id===id),eligibility=me&&formationEligibility(this.data,formationLoadouts(this.data,me.loadout||{}),rules,me.team),empty=eligibility&&!eligibility.entries.some(c=>c.unit),invalid=eligibility&&(eligibility.invalid||empty);
+    $('formationInvalidNotice').textContent=empty?'\u7f16\u7ec4\u4e3a\u7a7a\uff0c\u8bf7\u5148\u914d\u7f6e\u5355\u4f4d':'\u7f16\u7ec4\u4e0d\u5408\u6cd5';
+    $('formationInvalidNotice').hidden=!invalid;$('roomFormation').classList.toggle('formation-needs-fix',!!invalid);
     $('roomFactionSummary').replaceChildren();for(const team of [0,1]){const label=document.createElement('span');label.className='faction-team-'+team;label.textContent=`${team?'♜ B':'◇ A'}队：${teamFactionName(rules,team)}`;$('roomFactionSummary').append(label);}
     const note=document.createElement('small');note.textContent=rules.factionRestriction?'仅可使用所属阵营单位':'阵营限制关闭';$('roomFactionSummary').append(note);
 
@@ -154,7 +162,7 @@ export class LobbyUI {
     const roomTitle=document.createElement('span');roomTitle.translate=false;roomTitle.textContent=room.name;
     $("currentRoomName").replaceChildren(document.createTextNode((room.local?'离线房间':'多人房间')+' / '),roomTitle);
     if(this.roomKey!==room.name){this.teamPages=[0,0];this.roomKey=room.name;}
-    $("roomPopulation").textContent=`房间人数 ${room.players.length} / ${TEAM_CAPACITY*2}`;
+    $("roomPopulation").textContent=`房间人数 ${room.players.length} / ${capacity*2}`;
     $("roomStrength").textContent=String(initialTeamStrength(room.players));
     $("removeAllAI").disabled=room.host!==id||room.playing||!room.players.some(p=>p.bot);
     $("roster").replaceChildren();
@@ -162,16 +170,16 @@ export class LobbyUI {
       const group = document.createElement("section");
       group.className = `team-slot team-${team}`;
       const h = document.createElement("h3");
-      h.textContent = `队伍 ${team ? "B" : "A"}  ${room.players.filter((p) => p.team === team).length} / ${TEAM_CAPACITY}`;
+      h.textContent = `队伍 ${team ? "B" : "A"}  ${room.players.filter((p) => p.team === team).length} / ${capacity}`;
       const header=document.createElement("div");header.className="team-header";
       const join=document.createElement("button");join.textContent="加入";join.dataset.joinTeam=team;
-      join.disabled=room.playing || room.players.find(p=>p.id===id)?.team===team || room.players.filter(p=>p.team===team).length>=TEAM_CAPACITY;
+      join.disabled=room.playing || room.players.find(p=>p.id===id)?.team===team || room.players.filter(p=>p.team===team).length>=capacity;
       join.onclick=()=>this.actions.joinTeam(team);
       const add=this.aiButtons[team];add.textContent="+ AI";
       const badge=document.createElement('span');badge.className='team-faction-badge';badge.textContent=teamFactionName(rules,team);h.append(badge);
       header.append(h,join,add,this.fillAIButtons[team]);group.append(header);
       const list=document.createElement("div");list.className="team-members";group.append(list);
-      const players=room.players.filter(p=>p.team===team),page=this.teamPages[team],pageSize=6;
+      const players=room.players.filter(p=>p.team===team),pageSize=6,page=this.teamPages[team]=Math.min(this.teamPages[team],Math.ceil(capacity/pageSize)-1);
       for (const player of players.slice(page*pageSize,(page+1)*pageSize)) {
         const row = document.createElement("div");
         row.className = "room-player";
@@ -200,13 +208,13 @@ export class LobbyUI {
         list.append(row);
       }
       const visible=players.slice(page*pageSize,(page+1)*pageSize).length;
-      for(let i=visible;i<Math.min(pageSize,TEAM_CAPACITY-page*pageSize);i++){
+      for(let i=visible;i<Math.min(pageSize,capacity-page*pageSize);i++){
         const empty=document.createElement('div');empty.className='room-player empty-seat';empty.textContent='+ 空席位';list.append(empty);
       }
       const pager=document.createElement('nav');pager.className='team-pager';pager.setAttribute('aria-label',`队伍 ${team?'B':'A'} 分页`);
       const previous=document.createElement('button'),next=document.createElement('button'),label=document.createElement('span');
-      previous.textContent='◀';next.textContent='▶';label.textContent=`${page+1} / ${Math.ceil(TEAM_CAPACITY/pageSize)}`;
-      previous.disabled=page===0;next.disabled=page>=Math.ceil(TEAM_CAPACITY/pageSize)-1;
+      previous.textContent='◀';next.textContent='▶';label.textContent=`${page+1} / ${Math.ceil(capacity/pageSize)}`;
+      previous.disabled=page===0;next.disabled=page>=Math.ceil(capacity/pageSize)-1;
       previous.onclick=()=>{this.teamPages[team]--;this.room(room,id);};next.onclick=()=>{this.teamPages[team]++;this.room(room,id);};
       pager.append(previous,label,next);group.append(pager);
       $("roster").append(group);
@@ -219,7 +227,7 @@ export class LobbyUI {
     ])
       $(button).disabled =
         room.host !== id ||
-        room.players.filter((p) => p.team === team).length >= TEAM_CAPACITY ||
+        room.players.filter((p) => p.team === team).length >= capacity ||
         room.playing;
   }
 }

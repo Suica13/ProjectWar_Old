@@ -1,3 +1,4 @@
+import {formationEligibility,FORMATION_REASONS} from './formation-rules.js';
 import {unitRadarRatings} from './unit-radar.js';
 import {factionMatches} from './faction-rules.js';
 import {installFactionFilter} from './faction-filter.js';
@@ -7,7 +8,7 @@ import {signedModifier,reducedTurnSpeed} from './equipment-penalties.js';
 import {shieldWeaponAvailable,shieldWeaponLabel} from './shield-weapons.js';
 import {COUNTER_BRANCHES} from './weapon-parameters.js';
 import {mountShieldSlot} from './shield-slot-ui.js';
-import {DAMAGE_TYPES,damageGroup} from './damage-profile.js';
+import {DAMAGE_TYPES,damageGroup,weaponDamageSummary} from './damage-profile.js';
 import {loadoutSpec,activeLoadoutSpec,replacementKeys,replaceMainWeapon,secondaryReplacementKeys,replaceSecondaryWeapon,equipmentName} from './weapon-loadout.js';
 import {Encyclopedia} from './encyclopedia.js';
 import {BaseInventoryPages} from './base-inventory-pages.js';
@@ -17,7 +18,7 @@ import {bindDragPreview} from './drag-preview.js';
 import {profileFiles} from './profile-files.js';
 import {previewActor} from './unit-preview.js';
 import {mountUnitEditor,renderWeaponLibrary} from './unit-editor.js';
-import { ROOM_CAPACITY } from "./room-limits.js";
+import { roomCapacity } from "./room-limits.js";
 import { respawnSeconds,loadoutCost,costLabel,orderedInventory,inventoryNumber,unitData, UNIT_IDS, kitSlot, normalizeLoadout, normalizeFormation, formationLoadouts, mainSlots, weaponSlotNumber, secondarySlots, normalizeInventory, inventoryUnits } from "./catalog.js";
 import { assetUrl } from "./assets.js";
 import { actorPose, transform, visible, drawActor } from "./skeleton.js";
@@ -371,7 +372,7 @@ export class BaseUI {
       slotBadge.textContent=secondarySlots(data,this.profile.kit).includes(data.weapons.indexOf(w))?"Q":String(weaponSlotNumber(data,this.profile.kit,data.weapons.indexOf(w)));
       slotBadge.title=tag.textContent;card.append(slotBadge);
       title.textContent = w.name;
-      desc.textContent = `伤害 ${w.damagePerShot || 0} · DP ${w.nativePayload?.DpDamage || 0} · 费用 +${w.costIncrement||0}`;
+      desc.textContent = weaponDamageSummary(w)+` · 费用 +${w.costIncrement||0}`;
       card.append(title, desc);
       const detail = document.createElement("p");
       detail.className = "armament-detail";
@@ -469,7 +470,7 @@ export class BaseUI {
       const card=document.createElement('article');card.className='armament-card';card.dataset.kind='skills';
       const img=document.createElement('img');img.className='armament-icon';if(ability.icon)img.src=assetUrl(ability.icon);else img.hidden=true;img.alt='';
       const name=document.createElement('strong');name.textContent=ability.name;
-      const detail=document.createElement('span');detail.textContent=(ability.type==='fullboost'&&u.abilities.some(a=>a.type==='overdrive'))?'H \u6309\u4f4f 1s / 60s':ability.type==='transform'?'T \u53d8\u5f62':ability.type==='phase_shift'?'副武器切换 / 3s':ability.type==='optical_camouflage'?'F 切换隐身':ability.type==='flight'?'G \u5207\u6362\u98de\u884c':'F \u6309\u4f4f 1s / 60s';
+      const detail=document.createElement('span');detail.textContent=ability.type==='passive'?(ability.id==='emergency_evasion'?'双击推进键':'被动技能'):(ability.type==='fullboost'&&u.abilities.some(a=>a.type==='overdrive'))?'H \u6309\u4f4f 1s / 60s':ability.type==='transform'?'T \u53d8\u5f62':ability.type==='phase_shift'?'副武器切换 / 3s':ability.type==='optical_camouflage'?'F 切换隐身':ability.type==='flight'?'G \u5207\u6362\u98de\u884c':'F \u6309\u4f4f 1s / 60s';
       card.append(img,name,detail);$('armamentList').append(card);
       bindContext(card,()=>showContext(card,ability.name,ability.icon,[detail.textContent,...[ability.description,ability.effect].filter(v=>typeof v==='string'&&v)]));
 
@@ -548,7 +549,7 @@ export class BaseUI {
       const faction=(u.tags||[]).find(t=>['EFSF','ZEON','PMC','OMNI','ZAFT','ORB'].includes(t))||"";
       const era=(u.tags||[]).find(t=>/^(?:\d{4}T\d+|(?:CE|UC)_\d{4}_T\d+)$/.test(t));
       const factionTag=document.createElement("span");factionTag.dataset.faction=faction;factionTag.textContent={EFSF:'\u5730\u7403\u8054\u90a6\u519b',ZEON:'\u5409\u7fc1\u516c\u56fd\u519b',PMC:'民间军事公司',OMNI:'地球联合军',ZAFT:'扎夫特',ORB:'奥布'}[faction]||faction;
-      const eraTag=document.createElement("span");eraTag.textContent=era?tagLabel(era):"\u2014";identity.append(factionTag,eraTag);
+      const eraTag=document.createElement("span");eraTag.translate=false;eraTag.textContent=era?tagLabel(era):"\u2014";identity.append(factionTag,eraTag);
       const tags=document.createElement("span");tags.className="custom-card-tags";
       for(const label of [...(u.unitTags||[]),{raid:'\u7a81\u51fb',general:'\u6cdb\u7528',support:'\u652f\u63f4',normal:'\u4e00\u822c'}[u.combatRole]]){if(!label)continue;const tag=document.createElement("span");tag.textContent=tagLabel(label);tags.append(tag);}
       const metrics=document.createElement('span');metrics.className='custom-card-metrics';metrics.innerHTML='<span class="formation-cost" title="单位费用"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg><b></b></span><span class="formation-cd" title="重新部署冷却"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 5V2m0 6v5l3 2"/></svg><b></b></span>';
@@ -682,6 +683,7 @@ export class BaseUI {
     host.replaceChildren();
     this.formationKitObserver?.disconnect();
     this.formationKitObserver=new ResizeObserver(entries=>{const changes=entries.map(({target})=>({target,overflow:target.firstElementChild.scrollWidth-target.clientWidth+12}));for(const {target,overflow} of changes){target.classList.toggle('scrolling-name',overflow>12);target.style.setProperty('--name-scroll',`${-Math.max(0,overflow)}px`);}});
+    const legality=formationEligibility(this.data,formationLoadouts(this.data,this.profile),this.roomRules,this.roomTeam);
     this.profile.formation.forEach((id, index) => {
       if(!id){
         const empty=document.createElement('article');empty.className='warehouse-card formation-card empty-formation';empty.dataset.formationSlot=String(index);empty.dataset.unit='';
@@ -701,6 +703,7 @@ export class BaseUI {
       const kit=this.profile.formationKits[index],preview=card.querySelector('.warehouse-preview');
       preview.style.backgroundImage=`url("${assetUrl(previewBackdrop(u))}")`;
       addPreviewLabels(preview,u);
+      const reasons=legality.entries[index]?.reasons||[];if(reasons.length){card.classList.add("illegal-formation");const mask=document.createElement("div");mask.className="formation-invalid-mask";mask.textContent="!\n"+reasons.map(r=>FORMATION_REASONS[r]).join("\n");preview.append(mask);}
       this.bindFormationSwap(preview,index,assetUrl(`units/${id}/${u.materials.textures[u.materials.icon]}`));
       const name=card.querySelector('.warehouse-name strong');name.textContent=u.name;name.title=u.name;
       card.querySelector('.formation-remove').onclick=()=>{this.profile.formation[index]=null;this.profile.formationKits[index]=null;this.save();this.formation();this.storage();};
@@ -874,7 +877,7 @@ export class BaseUI {
       for (const text of [
         room.name,
         room.playing ? "作战中" : "等待准备",
-        `${room.players + (room.bots || 0)}/${ROOM_CAPACITY}${room.bots ? " · AI " + room.bots : ""}`,
+        `${room.players + (room.bots || 0)}/${roomCapacity(room.mapId)}${room.bots ? " · AI " + room.bots : ""}`,
       ]) {
         const td = document.createElement("td");
         if(text===room.name)td.translate=false;td.textContent = text;
@@ -882,7 +885,7 @@ export class BaseUI {
       }
       const b = document.createElement("button");
       b.textContent = "加入";
-      b.disabled = room.playing || room.players + (room.bots || 0) >= ROOM_CAPACITY;
+      b.disabled = room.playing || room.players + (room.bots || 0) >= roomCapacity(room.mapId);
       b.onclick = () => this.actions.join(room.name);
       const action = document.createElement("td");
       action.append(b);

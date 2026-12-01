@@ -4,19 +4,30 @@
     "ZN_HeatHawk_A",
     "ZN_120mmMG_Lv2_Common_Shoot_A",
     "ZN_Panzerfaust",
-    "ZN_360mmBazooka_Common_Shoot_A",
+    "ZN_380mmBazooka",
     "ZN_120mmMG_AntiAir",
     "ZN_120mmMG_Lv2_Burst3_Common_Shoot_A",
-    "ZN_120mmMG_AntiAir_Burst3"
+    "ZN_120mmMG_AntiAir_Burst3",
+    "Reserved_primary_3",
+    "ZN_HeatHawk_AF",
+    "ZN_120mmMGShortVer_Burst3",
+    "ZN_120mmMG_Common_Shoot_A",
+    "ZN_120mmMG_Burst3_Common_Shoot_A"
   ],
   "handheldSlots": {
     "0": "ZN_HeatHawk_A",
     "1": "ZN_120mmMG_Lv2_Common_Shoot_A",
     "2": "ZN_Panzerfaust",
-    "3": "ZN_360mmBazooka_Common_Shoot_A",
+    "3": "ZN_380mmBazooka",
     "4": "ZN_120mmMG_AntiAir",
     "5": "ZN_120mmMG_Lv2_Burst3_Common_Shoot_A",
-    "6": "ZN_120mmMG_AntiAir_Burst3"
+    "6": "ZN_120mmMG_AntiAir_Burst3",
+    "7": "Reserved_primary_3",
+    "8": "ZN_HeatHawk_AF",
+    "9": "ZN_120mmMGShortVer_Burst3",
+    "10": "ZN_120mmMG_Common_Shoot_A",
+    "11": "ZN_120mmMG_Burst3_Common_Shoot_A",
+    "12": "ZN_380mmBazooka"
   },
   "fixedSlots": {},
   "kitMelee": {},
@@ -95,7 +106,7 @@
     "stats": {
       "hp": 34000,
       "en": 750,
-      "cost": 250,
+      "cost": 300,
       "adaptability": {
         "ground": 100,
         "space": 100,
@@ -149,7 +160,7 @@
         }
       }
     },
-    "boostCapacity": 115,
+    "boostCapacity": 120,
     "combatRole": "general",
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
@@ -157,7 +168,16 @@
     "duel": {
       "boostRecoverSpeed": 25,
       "boostOverHeatRecoverSpeed": 35
-    }
+    },
+    "abilities": [
+      {
+        "id": "emergency_evasion",
+        "type": "passive",
+        "name": "紧急回避",
+        "icon": "ui/abilities/EmergencyEvasionController.png",
+        "description": "0.3 秒内双击推进键，耗尽推进器，解除硬直并清空 DP，沿输入方向回避。"
+      }
+    ]
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06F2/MS_06F2.ini",
@@ -165,10 +185,10 @@
   },
   "kitSecondarySlots": {},
   "mobility": {
-    "moveSpeed": 0.7541666666666667,
-    "boostSpeed": 1.6083333333333332,
-    "moveRotateSpeed": 110.94366926962348,
-    "boostRotateSpeed": 110.94366926962348,
+    "moveSpeed": 0.75,
+    "boostSpeed": 1.6041666666666667,
+    "moveRotateSpeed": 110,
+    "boostRotateSpeed": 110,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -195,18 +215,23 @@
     "baseTurnSpeed": 1.5,
     "shieldSpeed": 1
   },
-  "wip": true,
+  "wip": false,
   "kitEquipment": {
     "machine_gun": [
       {
-        "key": "ZN_HeatHawk_A",
+        "key": "ZN_HeatHawk_AF",
         "role": "primary",
         "order": 1
       },
       {
-        "key": "ZN_120mmMG_Lv2_Common_Shoot_A",
+        "key": "ZN_120mmMG_AntiAir",
         "role": "primary",
         "order": 2
+      },
+      {
+        "key": "ZN_Panzerfaust",
+        "role": "primary",
+        "order": 3
       }
     ],
     "bazooka": [
@@ -216,7 +241,7 @@
         "order": 1
       },
       {
-        "key": "ZN_360mmBazooka_Common_Shoot_A",
+        "key": "ZN_380mmBazooka",
         "role": "primary",
         "order": 2
       }
@@ -232,9 +257,132 @@
         "role": "primary",
         "order": 2
       }
+    ],
+    "__preset_player": [
+      {
+        "key": "ZN_HeatHawk_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_Burst3_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_Panzerfaust",
+        "role": "primary",
+        "order": 3
+      }
+    ],
+    "__preset_ai_0": [
+      {
+        "key": "ZN_HeatHawk_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_Burst3_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_Panzerfaust",
+        "role": "primary",
+        "order": 3
+      }
+    ],
+    "__preset_ai_1": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_380mmBazooka",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_Panzerfaust",
+        "role": "primary",
+        "order": 3
+      }
     ]
   },
   "mainWeaponSlots": {
-    "2": []
-  }
+    "0": [
+      "ZN_HeatHawk_A",
+      "ZN_HeatHawk_AF"
+    ],
+    "1": [
+      "ZN_120mmMG_Burst3_Common_Shoot_A",
+      "ZN_120mmMG_Common_Shoot_A",
+      "ZN_380mmBazooka",
+      "ZN_120mmMG_AntiAir"
+    ],
+    "2": [
+      "Reserved_primary_3",
+      "ZN_Panzerfaust"
+    ]
+  },
+  "acquisitionPreset": [
+    {
+      "key": "ZN_HeatHawk_AF",
+      "role": "primary",
+      "order": 1
+    },
+    {
+      "key": "ZN_120mmMG_Burst3_Common_Shoot_A",
+      "role": "primary",
+      "order": 2
+    },
+    {
+      "key": "ZN_Panzerfaust",
+      "role": "primary",
+      "order": 3
+    }
+  ],
+  "aiPresets": [
+    {
+      "name": "120mm机枪套件",
+      "rows": [
+        {
+          "key": "ZN_HeatHawk_AF",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "ZN_120mmMG_Burst3_Common_Shoot_A",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "ZN_Panzerfaust",
+          "role": "primary",
+          "order": 3
+        }
+      ]
+    },
+    {
+      "name": "AI 武器组 2",
+      "rows": [
+        {
+          "key": "ZN_HeatHawk_A",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "ZN_380mmBazooka",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "ZN_Panzerfaust",
+          "role": "primary",
+          "order": 3
+        }
+      ]
+    }
+  ]
 }

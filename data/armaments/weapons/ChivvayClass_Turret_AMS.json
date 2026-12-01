@@ -132,9 +132,6 @@
       "ChivvayClass_Turret_AMS_R2"
     ],
     "muzzleEffects": [
-      "BZ_Fire_1_S",
-      "BZ_Fire_1_S",
-      "BZ_Fire_1_S",
       "BZ_Fire_1_S"
     ],
     "category": "missile",

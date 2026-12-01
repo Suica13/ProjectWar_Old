@@ -1,6 +1,6 @@
 {
   "id": "Common_Cannon_NoStop",
-  "name": "加农炮",
+  "name": "单发肩部加农炮",
   "sourceUnit": "RTX_440",
   "mountType": "fixed",
   "compatibleUnits": [
@@ -8,7 +8,7 @@
   ],
   "weapon": {
     "id": "Common_Cannon_NoStop",
-    "name": "加农炮",
+    "name": "单发肩部加农炮",
     "sourceName": "Common_Cannon_NoStop",
     "slot": "primary",
     "clip": "Common_Cannon_Shoot_A",
@@ -65,13 +65,13 @@
     "levelSource": "Units/BattleUnits/Weapon/Shell/Common_Cannon_NoStop_Lv2.gw",
     "localization": {
       "zh": {
-        "name": "180mm加农炮"
+        "name": "单发肩部加农炮"
       },
       "en": {
-        "name": "180mm Cannon"
+        "name": "Single Shoulder 180mm Cannon"
       },
       "ja": {
-        "name": "180mmキャノン"
+        "name": "単発肩部180mmキャノン"
       }
     },
     "source": {
@@ -98,7 +98,7 @@
     "requiredParts": [
       "backpack"
     ],
-    "icon": "ui/weapon-icons/ShellCannon_1.png",
+    "icon": "ui/weapon-icons/ShellCannon_2.png",
     "balanceStatus": "template",
     "switchAnimation": false,
     "template": "cannon_mounted",
@@ -106,9 +106,9 @@
     "min": 3,
     "max": 5,
     "en": 35,
-    "damagePerShot": 8000,
+    "damagePerShot": 0,
     "damageComponents": {
-      "shell": 8000
+      "shell": 0
     },
     "hitsPerShot": 1,
     "partBreakModifier": 1,
@@ -148,7 +148,7 @@
     ],
     "nativePayload": {
       "ShellDamage": 8000,
-      "DpDamage": 625,
+      "DpDamage": 0,
       "PartBreakModifier": 1,
       "CockpitBreakModifier": 1,
       "PilotDamageModifier": 1,
@@ -164,8 +164,10 @@
       "HeightHitRange": 25,
       "ProjectileSpeed": 70,
       "ProjectileSpread": 0,
-      "ProjectileExplosionRange": 35,
-      "ProjectileLife": 30
+      "ProjectileExplosionRange": 57.69230769230769,
+      "ProjectileLife": 30,
+      "ProjectileBlastRange": 57.69230769230769,
+      "ProjectileBlastDamageModifier": 1
     },
     "antiSize": {
       "small": {
@@ -178,16 +180,16 @@
     "tuning": {
       "magazine": 3,
       "reload": 3.5,
-      "interval": 1.5,
+      "interval": 3,
       "windup": 0.35,
-      "speed": 1680,
+      "speed": 1260.0,
       "range": 1500,
       "switchTime": 0.1,
-      "lifetime": 3.1389508928571432
+      "lifetime": 4.5
     },
     "energyMode": "magazine",
     "energyCost": 0,
-    "reloadEnergy": 105,
+    "reloadEnergy": 100,
     "infiniteAmmo": false,
     "volley": {
       "count": 1,
@@ -202,7 +204,7 @@
     "burst": {
       "count": 1,
       "interval": 0.1,
-      "cooldown": 1
+      "cooldown": 3
     },
     "fireCycle": [
       {
@@ -213,31 +215,81 @@
     "presentationFamily": "cannon",
     "balanceTemplate": "EF_180mmCannon",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0,
+    "costIncrement": 75,
     "parameters": {
       "kind": "shoulder_cannon",
-      "lifetime": 3.1389508928571432,
-      "explosionDamage": 2000,
-      "interval": 1.5
+      "interval": 3,
+      "burstInterval": 0.1,
+      "count": 1,
+      "damage": 0,
+      "speed": 1260.0,
+      "lifetime": 4.5,
+      "spread": 10,
+      "magazine": 3,
+      "reload": 3.5,
+      "switchTime": 0.1,
+      "reloadEN": 100,
+      "shotEN": 0,
+      "hold": 2,
+      "explosionRadius": 150,
+      "explosionDamage": 8000,
+      "lock": 3,
+      "turn": 160.42818263663048,
+      "tracking": 3.1389508928571432,
+      "durability": 100,
+      "vulnerable": [
+        "melee",
+        "vulcan"
+      ],
+      "pellets": 8,
+      "pelletSpread": 24,
+      "charge": 2,
+      "damage2": 12000,
+      "speed2": 2100,
+      "lifetime2": 3.1389508928571432,
+      "spread2": 10,
+      "heat": 30,
+      "heat2": 90,
+      "recovery": 7.5,
+      "overheatedRecovery": 10,
+      "scope": 45.7142857143,
+      "artilleryRange": 3200,
+      "fallTime": 3,
+      "fuse": 64
     },
     "damageProfile": {
       "area": {
         "components": {
-          "shell": 2000
+          "shell": 8000
         },
-        "dp": 468.75
+        "dp": 500
+      },
+      "direct": {
+        "components": {
+          "shell": 0
+        },
+        "dp": 0
       }
     },
-    "explosionDamage": 2000,
+    "explosionDamage": 8000,
     "editorOverrides": {
-      "tuning.interval": 1.5,
-      "tuning.lifetime": 3.1389508928571432,
+      "tuning.interval": 3,
+      "tuning.lifetime": 4.5,
       "explicitLifetime": true,
-      "explosionDp": 468.75
+      "explosionDp": 468.75,
+      "tuning.speed": 1260.0
     },
-    "boostSpeedPenalty": 0,
-    "turnSpeedPenalty": 0,
-    "mobilityModifierVersion": 1
+    "boostSpeedPenalty": -15,
+    "turnSpeedPenalty": -5,
+    "mobilityModifierVersion": 1,
+    "explosionDamageComponents": {
+      "shell": 8000
+    },
+    "explosionDp": 500,
+    "shotHold": 2,
+    "explicitLifetime": true,
+    "pellets": 1,
+    "fireMode": "semi"
   },
   "presentation": {
     "layers": [],
@@ -915,5 +967,6 @@
     "damageComponents": {
       "shell": 10000
     }
-  }
+  },
+  "libraryNumber": 57
 }

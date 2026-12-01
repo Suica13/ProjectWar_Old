@@ -1452,6 +1452,75 @@
       ],
       "source": "MOD native Beam_Hit_1_S_Yellow",
       "duration": 0.5
+    },
+    "Critical_1": {
+      "texture": "textures/Critical_1.png",
+      "frames": 4,
+      "startFrame": 0,
+      "endFrame": 3,
+      "fps": 16,
+      "duration": 0.25,
+      "scaleFrom": 0.5,
+      "scaleTo": 0.3,
+      "alpha": 0.4,
+      "rotation": -90,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "sounds": [
+        {
+          "file": "sounds/Critical_1.ogg",
+          "volume": 0.45
+        }
+      ],
+      "source": "BattleOperation2/Resource/Image/Fx/Common/Critical_1.gw",
+      "drift": 0,
+      "noGlow": true
+    },
+    "Dodge_1": {
+      "texture": "textures/Dodge_1.png",
+      "frames": 4,
+      "startFrame": 0,
+      "endFrame": 3,
+      "fps": 9,
+      "duration": 1,
+      "scaleFrom": 1,
+      "scaleTo": 0.75,
+      "alpha": 1,
+      "rotation": -90,
+      "offset": {
+        "x": 0,
+        "y": -5
+      },
+      "sounds": [
+        {
+          "file": "sounds/Dodge_1.ogg",
+          "volume": 1
+        }
+      ],
+      "source": "BattleOperation2/Resource/Image/Fx/Unit/Dodge_1.gw",
+      "drift": 0
+    },
+    "MeleeClash_SuccessFlash": {
+      "texture": "textures/Flash_1.png",
+      "frames": 1,
+      "startFrame": 0,
+      "endFrame": 0,
+      "fps": 60,
+      "scaleFrom": 1.1,
+      "scaleTo": 0.45,
+      "alpha": 0.9,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "drift": 0,
+      "sounds": [],
+      "source": "Clash success flash (Flash_1_N)",
+      "duration": 0.12,
+      "noGlow": true
     }
   },
   "deathTransition": {

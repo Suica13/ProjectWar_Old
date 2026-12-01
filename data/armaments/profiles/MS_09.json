@@ -205,7 +205,7 @@
       "visibleWhen": {}
     },
     {
-      "name": "ZN_120mmMG",
+      "name": "ZN_120mmMG_Common_Shoot_A",
       "texture": "ZN_120mmMG.png",
       "bone": "RightArm",
       "order": 5.5,
@@ -9093,7 +9093,7 @@
             ]
           },
           {
-            "name": "ZN_120mmMG",
+            "name": "ZN_120mmMG_Common_Shoot_A",
             "texture": "ZN_120mmMG.png",
             "bone": "RightArm",
             "order": 5.5,
@@ -9108,7 +9108,7 @@
                 "machine_gun"
               ],
               "weaponDisplayIndex": 0,
-              "heldWeapon": "ZN_120mmMG"
+              "heldWeapon": "ZN_120mmMG_Common_Shoot_A"
             },
             "requiredParts": [
               "rightArm"
@@ -9565,6 +9565,126 @@
         "textures": {
           "ZN_120mmMG.png": "shared/equipment/72ff468788104e4bd48141a0116ecc8408739c79388acb5581abfd74be4e3643.png"
         }
+      },
+      "weapon": {
+        "clip": "Common_Shoot_A",
+        "attack": {
+          "steps": [
+            {
+              "weaponDisplayIndex": 0,
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.3
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "delay": 0.3
+            }
+          ],
+          "startAnimation": null
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "ZN_120mmMG_Common_Shoot_A",
+              "point": {
+                "x": 9.18485099360515e-16,
+                "y": -15
+              }
+            }
+          ]
+        },
+        "displayIndex": 0,
+        "changeHeldWeapon": true,
+        "requiredParts": [
+          "rightArm"
+        ],
+        "switchAnimation": true
       }
     },
     "ZN_120mmMG_Burst3_Common_Shoot_A": {
@@ -9594,7 +9714,7 @@
             ]
           },
           {
-            "name": "ZN_120mmMG",
+            "name": "ZN_120mmMG_Common_Shoot_A",
             "texture": "ZN_120mmMG.png",
             "bone": "RightArm",
             "order": 5.5,
@@ -9609,7 +9729,7 @@
                 "machine_gun"
               ],
               "weaponDisplayIndex": 0,
-              "heldWeapon": "ZN_120mmMG"
+              "heldWeapon": "ZN_120mmMG_Common_Shoot_A"
             },
             "requiredParts": [
               "rightArm"
@@ -10066,6 +10186,126 @@
         "textures": {
           "ZN_120mmMG.png": "shared/equipment/72ff468788104e4bd48141a0116ecc8408739c79388acb5581abfd74be4e3643.png"
         }
+      },
+      "weapon": {
+        "clip": "Common_Shoot_A",
+        "attack": {
+          "steps": [
+            {
+              "weaponDisplayIndex": 0,
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.3
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "delay": 0.3
+            }
+          ],
+          "startAnimation": null
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "ZN_120mmMG_Common_Shoot_A",
+              "point": {
+                "x": 9.18485099360515e-16,
+                "y": -15
+              }
+            }
+          ]
+        },
+        "displayIndex": 0,
+        "changeHeldWeapon": true,
+        "requiredParts": [
+          "rightArm"
+        ],
+        "switchAnimation": true
       }
     }
   }

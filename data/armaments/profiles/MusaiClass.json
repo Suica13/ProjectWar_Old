@@ -195,5 +195,6 @@
       "name": "标准装备",
       "cost": 0
     }
-  ]
+  ],
+  "weaponAdapters": {}
 }

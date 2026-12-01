@@ -1,10 +1,12 @@
 {
   "unit": "MS_07B",
   "allowedWeapons": [
-    "ZN_HeatSword_A"
+    "ZN_HeatSword_A",
+    "ZN_HeatSword_AF"
   ],
   "handheldSlots": {
-    "0": "ZN_HeatSword_A"
+    "0": "ZN_HeatSword_A",
+    "4": "ZN_HeatSword_AF"
   },
   "fixedSlots": {
     "1": "ZN_MS_07B_HandMG",
@@ -20,12 +22,11 @@
     }
   ],
   "kitSlots": {
-    "standard": 1
+    "standard": 3
   },
   "kitMainSlots": {
     "standard": [
-      0,
-      1,
+      4,
       3
     ]
   },
@@ -33,9 +34,9 @@
   "attributes": {
     "name": "老虎 B型",
     "stats": {
-      "hp": 25800,
-      "en": 750,
-      "cost": 250,
+      "hp": 27500,
+      "en": 500,
+      "cost": 300,
       "adaptability": {
         "ground": 100,
         "space": 50,
@@ -68,15 +69,38 @@
         "flat": 7.5
       }
     },
-    "boostCapacity": 115,
-    "combatRole": "general",
+    "boostCapacity": 135,
+    "combatRole": "raid",
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1,
     "duel": {
       "boostRecoverSpeed": 25,
       "boostOverHeatRecoverSpeed": 35
-    }
+    },
+    "abilities": [
+      {
+        "id": "assault_armor",
+        "type": "passive",
+        "name": "突击装甲",
+        "icon": "ui/abilities/AssaultArmor.png",
+        "description": "推进器移动时，最终 DP 伤害减少 25%。"
+      },
+      {
+        "id": "melee_combo_control",
+        "type": "passive",
+        "name": "格斗连击控制",
+        "icon": "ui/abilities/CqbPostureControl.png",
+        "description": "格斗动作中，最终 DP 伤害减少 25%。"
+      },
+      {
+        "id": "emergency_evasion",
+        "type": "passive",
+        "name": "紧急回避",
+        "icon": "ui/abilities/EmergencyEvasionController.png",
+        "description": "0.3 秒内双击推进键，耗尽推进器，解除硬直并清空 DP，沿输入方向回避。"
+      }
+    ]
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_07B/MS_07B.ini",
@@ -88,10 +112,10 @@
     ]
   },
   "mobility": {
-    "moveSpeed": 0.6541666666666667,
-    "boostSpeed": 1.5583333333333333,
-    "moveRotateSpeed": 110.94366926962348,
-    "boostRotateSpeed": 110.94366926962348,
+    "moveSpeed": 0.6458333333333334,
+    "boostSpeed": 1.5625,
+    "moveRotateSpeed": 115,
+    "boostRotateSpeed": 115,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -118,7 +142,7 @@
     "baseTurnSpeed": 1.5,
     "shieldSpeed": 0.95
   },
-  "wip": true,
+  "wip": false,
   "shieldId": "ZN_MS_07B_Shield_B",
   "shieldBindings": {
     "ZN_MS_07B_Shield_B.png": "ZN_MS_07B_Shield_B"
@@ -126,7 +150,7 @@
   "kitEquipment": {
     "standard": [
       {
-        "key": "ZN_HeatSword_A",
+        "key": "ZN_HeatSword_AF",
         "role": "primary",
         "order": 1
       },
@@ -137,12 +161,18 @@
       },
       {
         "key": "ZN_MS_07B_HeatRod",
-        "role": "secondary",
+        "role": "primary",
         "order": 2
       }
     ]
   },
   "mainWeaponSlots": {
-    "1": []
+    "0": [
+      "ZN_HeatSword_A",
+      "ZN_HeatSword_AF"
+    ],
+    "1": [
+      "ZN_MS_07B_HeatRod"
+    ]
   }
 }

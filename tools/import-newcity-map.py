@@ -8,7 +8,7 @@ MOD=Path(r'E:/RustedWarfare_Reunion/mods/units/GW_BattleUniverse_Main')
 SOURCE=MOD/'Maps/NewCity[3v3]_PVP_01.tmx'
 OUT=ROOT/'public/assets/maps/NEWCITY_01';OUT.mkdir(parents=True,exist_ok=True)
 r=ET.parse(SOURCE).getroot();cols=int(r.get('width'));rows=int(r.get('height'));tw=int(r.get('tilewidth'));scale=2
-m=dict(id='NEWCITY_01',name='新都市 [3v3]',source=SOURCE.name,width=cols*tw*scale,height=rows*tw*scale,columns=cols,rows=rows,tileWidth=tw*scale,tileHeight=tw*scale,tilesets=[],layers=[],sprites=[],obstacles=[],bases=[],points=[],terrainChunks=[])
+m=dict(id='NEWCITY_01',name='[M]\u65b0\u90fd\u5e02',source=SOURCE.name,width=cols*tw*scale,height=rows*tw*scale,columns=cols,rows=rows,tileWidth=tw*scale,tileHeight=tw*scale,tilesets=[],layers=[],sprites=[],obstacles=[],bases=[],points=[],terrainChunks=[])
 props=lambda e:{p.get('name'):p.get('value',p.text or '') for p in e.findall('./properties/property')}
 markers={};atlases={}
 for t in r.findall('tileset'):
@@ -66,6 +66,7 @@ for obj in r.findall('./objectgroup/object'):
  angle=math.radians(float(obj.get('rotation','-90'))+90)
  if house:x-=10*scale;y+=10*scale
  sprite=dict(x=x,y=y,width=im.width*factor,height=im.height*factor,angle=angle,pivotX=.5,pivotY=.5,file='maps/NEWCITY_01/'+image.name,order=0)
+ if woods:sprite['canopy']=True
  if house:
   bid='newcity-building-'+obj.get('id');sprite['buildingId']=bid
   footprint=list(map(int,re.search(r'^footprint:\s*(.*)',text,re.M)[1].split(',')))

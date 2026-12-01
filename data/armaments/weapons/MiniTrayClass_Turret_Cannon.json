@@ -114,11 +114,6 @@
       "MiniTrayClass_Turret_Cannon_R3"
     ],
     "muzzleEffects": [
-      "BZ_Fire_1",
-      "BZ_Fire_1",
-      "BZ_Fire_1",
-      "BZ_Fire_1",
-      "BZ_Fire_1",
       "BZ_Fire_1"
     ],
     "category": "cannon",

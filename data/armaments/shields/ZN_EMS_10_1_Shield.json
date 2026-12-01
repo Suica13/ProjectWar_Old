@@ -29,5 +29,12 @@
   "boostSpeedPenalty": -15,
   "turnSpeedPenalty": -5,
   "costIncrement": 25,
-  "mobilityModifierVersion": 1
+  "mobilityModifierVersion": 1,
+  "weapons": [
+    "ZN_Panzerfaust_Orange",
+    "Common_ShieldAttack_AL"
+  ],
+  "art": "shields/ZN_EMS_10_1_Shield.png",
+  "loadedArt": "shields/ZN_EMS_10_1_Shield_WithPanzerfaust.png",
+  "ammoWeapon": "ZN_Panzerfaust_Orange"
 }

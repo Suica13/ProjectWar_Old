@@ -22,7 +22,14 @@ export function editorStore(root,saveToken=randomBytes(32).toString('hex')){
   },
   save(body){
    if(body.token!==token)throw Object.assign(Error('Invalid editor token'),{status:403});
-   const old=readArmory(directory);if(body.revision!==revision(old))throw Object.assign(Error('Project changed; reload the editor before saving.'),{status:409});
+   const old=readArmory(directory),stale=body.revision!==revision(old);
+   if(stale){
+    const conflicts=[];
+    for(const section of ['units','weapons','shields'])for(const id of Object.keys(body.patch?.[section]||{})){
+     if(!Object.hasOwn(body.base?.[section]||{},id)||JSON.stringify(body.base[section][id])!==JSON.stringify(old[section][id]??null))conflicts.push(section+'/'+id);
+    }
+    if(!body.base||conflicts.length)throw Object.assign(Error('\u9879\u76ee\u914d\u7f6e\u5df2\u66f4\u65b0\uff0c\u672c\u6b21\u8349\u7a3f\u5df2\u4fdd\u7559\u3002\u8bf7\u8bb0\u5f55\u4fee\u6539\u540e\u91cd\u65b0\u52a0\u8f7d\u7f16\u8f91\u5668\u3002'+(conflicts.length?' \u51b2\u7a81\u6761\u76ee: '+conflicts.join(', '):'')),{status:409});
+   }
    const next=structuredClone(old),pending=[];
    for(const section of ['units','weapons','shields'])for(const[id,value]of Object.entries(body.patch?.[section]||{})){
     if(!/^[-\w@.]+$/.test(id)||id==='__proto__')throw Error('Invalid configuration ID');
@@ -38,7 +45,7 @@ export function editorStore(root,saveToken=randomBytes(32).toString('hex')){
    const written=[];try{for(const entry of pending){entry.previous=fs.existsSync(entry.file)?fs.readFileSync(entry.file):null;if(entry.remove){fs.unlinkSync(entry.file);written.push(entry);continue;}fs.writeFileSync(entry.file+'.editor-tmp',entry.value);fs.renameSync(entry.file+'.editor-tmp',entry.file);written.push(entry);}}
    catch(error){for(const entry of written.reverse())if(entry.previous===null)fs.rmSync(entry.file,{force:true});else fs.writeFileSync(entry.file,entry.previous);throw error;}
    finally{for(const entry of pending)fs.rmSync(entry.file+'.editor-tmp',{force:true});}
-   return {revision:revision(readArmory(directory)),files:pending.length};
+   return {revision:revision(readArmory(directory)),files:pending.length,...(stale?{armory:readArmory(directory)}:{})};
   }
  };
 }

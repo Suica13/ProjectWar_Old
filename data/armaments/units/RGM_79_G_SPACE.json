@@ -7,7 +7,10 @@
     "EF_GroundTypeBeamRifle",
     "EF_180mmCannon",
     "EF_GroundTypeMissileLauncher",
-    "EF_100mmMG_Burst3"
+    "EF_100mmMG_Burst3",
+    "EF_BeamSaber_AF",
+    "Reserved_primary_3",
+    "Common_Grenade_A"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_A",
@@ -16,7 +19,10 @@
     "4": "EF_GroundTypeBeamRifle",
     "5": "EF_180mmCannon",
     "6": "EF_GroundTypeMissileLauncher",
-    "7": "EF_100mmMG_Burst3"
+    "7": "EF_100mmMG_Burst3",
+    "8": "EF_BeamSaber_AF",
+    "9": "Reserved_primary_3",
+    "10": "Common_Grenade_A"
   },
   "fixedSlots": {
     "2": "none"
@@ -104,9 +110,9 @@
   "attributes": {
     "name": "先行量产型吉姆(宇宙式样)",
     "stats": {
-      "hp": 37000,
-      "en": 750,
-      "cost": 250,
+      "hp": 38500,
+      "en": 900,
+      "cost": 325,
       "adaptability": {
         "ground": 75,
         "space": 90,
@@ -116,7 +122,7 @@
       }
     },
     "attackBonuses": {
-      "shooting": 15,
+      "shooting": 20,
       "melee": 15,
       "shell": 0,
       "beam": 0
@@ -124,7 +130,7 @@
     "defenses": {
       "shell": {
         "percent": 7.5,
-        "flat": 62.5
+        "flat": 75
       },
       "beam": {
         "percent": 2.5,
@@ -139,7 +145,7 @@
         "flat": 7.5
       }
     },
-    "boostCapacity": 115,
+    "boostCapacity": 125,
     "combatRole": "general",
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
@@ -147,7 +153,16 @@
     "duel": {
       "boostRecoverSpeed": 25,
       "boostOverHeatRecoverSpeed": 35
-    }
+    },
+    "abilities": [
+      {
+        "id": "emergency_evasion",
+        "type": "passive",
+        "name": "紧急回避",
+        "icon": "ui/abilities/EmergencyEvasionController.png",
+        "description": "0.3 秒内双击推进键，耗尽推进器，解除硬直并清空 DP，沿输入方向回避。"
+      }
+    ]
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79_G_SPACE/RGM_79_G_SPACE.ini",
@@ -155,10 +170,10 @@
   },
   "kitSecondarySlots": {},
   "mobility": {
-    "moveSpeed": 0.7541666666666667,
-    "boostSpeed": 1.4583333333333333,
-    "moveRotateSpeed": 113.8084582452776,
-    "boostRotateSpeed": 113.8084582452776,
+    "moveSpeed": 0.75,
+    "boostSpeed": 1.5625,
+    "moveRotateSpeed": 115,
+    "boostRotateSpeed": 115,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -185,7 +200,7 @@
     "baseTurnSpeed": 1.55,
     "shieldSpeed": 0.98
   },
-  "wip": true,
+  "wip": false,
   "shieldId": "EF_GroundTypeShield_B_Red",
   "shieldBindings": {
     "EF_GroundTypeShield_B_Red.png": "EF_GroundTypeShield_B_Red"
@@ -193,14 +208,19 @@
   "kitEquipment": {
     "kit_1": [
       {
-        "key": "EF_BeamSaber_A",
+        "key": "EF_BeamSaber_AF",
         "role": "primary",
         "order": 1
       },
       {
-        "key": "EF_100mmMG",
+        "key": "EF_100mmMG_Burst3",
         "role": "primary",
         "order": 2
+      },
+      {
+        "key": "Reserved_primary_3",
+        "role": "primary",
+        "order": 3
       }
     ],
     "kit_0": [
@@ -253,6 +273,80 @@
     ]
   },
   "mainWeaponSlots": {
-    "2": []
-  }
+    "0": [
+      "EF_BeamSaber_A",
+      "EF_BeamSaber_AF"
+    ],
+    "1": [
+      "EF_GroundTypeMissileLauncher",
+      "EF_GroundTypeBazooka",
+      "EF_100mmMG_Burst3",
+      "EF_100mmMG",
+      "EF_GroundTypeBeamRifle"
+    ],
+    "2": [
+      "Reserved_primary_3",
+      "Common_Grenade_A"
+    ],
+    "3": []
+  },
+  "acquisitionPreset": [
+    {
+      "key": "EF_BeamSaber_AF",
+      "role": "primary",
+      "order": 1
+    },
+    {
+      "key": "EF_100mmMG_Burst3",
+      "role": "primary",
+      "order": 2
+    }
+  ],
+  "aiPresets": [
+    {
+      "name": "100mm机枪套件",
+      "rows": [
+        {
+          "key": "EF_BeamSaber_AF",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "EF_100mmMG_Burst3",
+          "role": "primary",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "name": "陆战型火箭筒套件",
+      "rows": [
+        {
+          "key": "EF_BeamSaber_AF",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "EF_GroundTypeBazooka",
+          "role": "primary",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "name": "陆战型光束步枪套件",
+      "rows": [
+        {
+          "key": "EF_BeamSaber_AF",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "EF_GroundTypeBeamRifle",
+          "role": "primary",
+          "order": 2
+        }
+      ]
+    }
+  ]
 }

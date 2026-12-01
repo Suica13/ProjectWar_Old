@@ -218,7 +218,7 @@
       "visibleWhen": {}
     },
     {
-      "name": "ZN_120mmMG",
+      "name": "ZN_120mmMG_Common_Shoot_A",
       "texture": "ZN_120mmMG.png",
       "bone": "RightArm",
       "order": 5.5,
@@ -10507,7 +10507,7 @@
   "originalSlots": {
     "0": "ZN_HeatHawk_A",
     "1": "Common_Grenade_A",
-    "3": "ZN_120mmMG",
+    "3": "ZN_120mmMG_Common_Shoot_A",
     "4": "ZN_270mmBazooka"
   },
   "originalKitMelee": {},
@@ -10551,7 +10551,7 @@
     }
   ],
   "weaponAdapters": {
-    "ZN_120mmMG": {
+    "ZN_120mmMG_Common_Shoot_A": {
       "presentation": {
         "layers": [
           {
@@ -10567,7 +10567,7 @@
             },
             "visibleWhen": {
               "kit": [
-                "kit_1"
+                "kit_0"
               ],
               "weaponDisplayIndex": {
                 "not": 0
@@ -10578,7 +10578,7 @@
             ]
           },
           {
-            "name": "ZN_120mmMG",
+            "name": "ZN_120mmMG_Common_Shoot_A",
             "texture": "ZN_120mmMG.png",
             "bone": "RightArm",
             "order": 5.5,
@@ -10590,10 +10590,10 @@
             },
             "visibleWhen": {
               "kit": [
-                "kit_1"
+                "kit_0"
               ],
               "weaponDisplayIndex": 0,
-              "heldWeapon": "ZN_120mmMG"
+              "heldWeapon": "ZN_120mmMG_Common_Shoot_A"
             },
             "requiredParts": [
               "rightArm"
@@ -10601,8 +10601,8 @@
           }
         ],
         "animations": {
-          "Common_Shoot_Two_Handed_A": {
-            "duration": 4,
+          "Common_Shoot_A": {
+            "duration": 2,
             "curves": {
               "Head": {
                 "x": [
@@ -10611,7 +10611,7 @@
                     0
                   ],
                   [
-                    4,
+                    2,
                     0
                   ]
                 ],
@@ -10621,7 +10621,7 @@
                     -0.5
                   ],
                   [
-                    4,
+                    2,
                     -0.5
                   ]
                 ],
@@ -10631,7 +10631,7 @@
                     0
                   ],
                   [
-                    4,
+                    2,
                     0
                   ]
                 ]
@@ -10643,7 +10643,7 @@
                     0
                   ],
                   [
-                    4,
+                    2,
                     0
                   ]
                 ],
@@ -10653,7 +10653,7 @@
                     -0.5
                   ],
                   [
-                    4,
+                    2,
                     -0.5
                   ]
                 ],
@@ -10663,7 +10663,7 @@
                     0
                   ],
                   [
-                    4,
+                    2,
                     0
                   ]
                 ]
@@ -10675,7 +10675,7 @@
                     0
                   ],
                   [
-                    4,
+                    2,
                     0
                   ]
                 ],
@@ -10685,7 +10685,7 @@
                     0
                   ],
                   [
-                    4,
+                    2,
                     0
                   ]
                 ],
@@ -10695,7 +10695,7 @@
                     0
                   ],
                   [
-                    4,
+                    2,
                     0
                   ]
                 ]
@@ -10707,7 +10707,7 @@
                     0
                   ],
                   [
-                    4,
+                    2,
                     0
                   ]
                 ],
@@ -10717,18 +10717,18 @@
                     -0.5
                   ],
                   [
-                    4,
+                    2,
                     -0.5
                   ]
                 ],
                 "dir": [
                   [
                     0,
-                    30
+                    -30
                   ],
                   [
-                    4,
-                    30
+                    2,
+                    -30
                   ]
                 ]
               },
@@ -10736,43 +10736,31 @@
                 "x": [
                   [
                     0,
-                    3
+                    0
                   ],
                   [
-                    0.4,
-                    3
-                  ],
-                  [
-                    4,
-                    3
+                    2,
+                    0
                   ]
                 ],
                 "y": [
                   [
                     0,
-                    6
+                    -4.5
                   ],
                   [
-                    0.4,
-                    7
-                  ],
-                  [
-                    4,
-                    6
+                    2,
+                    -4.5
                   ]
                 ],
                 "dir": [
                   [
                     0,
-                    75
+                    -30
                   ],
                   [
-                    0.4,
-                    75
-                  ],
-                  [
-                    4,
-                    75
+                    2,
+                    -30
                   ]
                 ]
               },
@@ -10780,29 +10768,29 @@
                 "x": [
                   [
                     0,
-                    0
+                    -0.5
                   ],
                   [
-                    0.4,
-                    0
+                    0.2,
+                    -0.5
                   ],
                   [
-                    4,
-                    0
+                    2,
+                    -0.5
                   ]
                 ],
                 "y": [
                   [
                     0,
-                    -3.5
+                    2
                   ],
                   [
-                    0.4,
-                    -2.5
+                    0.2,
+                    3
                   ],
                   [
-                    4,
-                    -3.5
+                    2,
+                    3
                   ]
                 ],
                 "dir": [
@@ -10811,11 +10799,11 @@
                     0
                   ],
                   [
-                    0.4,
+                    0.2,
                     0
                   ],
                   [
-                    4,
+                    2,
                     0
                   ]
                 ]
@@ -10824,31 +10812,31 @@
                 "x": [
                   [
                     0,
-                    2
+                    0
                   ],
                   [
-                    4,
-                    2
+                    2,
+                    0
                   ]
                 ],
                 "y": [
                   [
                     0,
-                    5
+                    -4.5
                   ],
                   [
-                    4,
-                    5
+                    2,
+                    -4.5
                   ]
                 ],
                 "dir": [
                   [
                     0,
-                    35
+                    -30
                   ],
                   [
-                    4,
-                    35
+                    2,
+                    -30
                   ]
                 ]
               },
@@ -10856,31 +10844,31 @@
                 "x": [
                   [
                     0,
-                    -1
+                    -0.5
                   ],
                   [
-                    4,
-                    -1
+                    2,
+                    -0.5
                   ]
                 ],
                 "y": [
                   [
                     0,
-                    -4.5
+                    3
                   ],
                   [
-                    4,
-                    -4.5
+                    2,
+                    3
                   ]
                 ],
                 "dir": [
                   [
                     0,
-                    0
+                    -5
                   ],
                   [
-                    4,
-                    0
+                    2,
+                    -5
                   ]
                 ]
               },
@@ -10908,18 +10896,42 @@
                 "x": [
                   [
                     0,
-                    -1
+                    -0.5
+                  ],
+                  [
+                    0.2,
+                    -0.5
+                  ],
+                  [
+                    2,
+                    -0.5
                   ]
                 ],
                 "y": [
                   [
                     0,
-                    -4.5
+                    2
+                  ],
+                  [
+                    0.2,
+                    3
+                  ],
+                  [
+                    2,
+                    3
                   ]
                 ],
                 "dir": [
                   [
                     0,
+                    0
+                  ],
+                  [
+                    0.2,
+                    0
+                  ],
+                  [
+                    2,
                     0
                   ]
                 ]
@@ -10934,13 +10946,121 @@
                 "y": [
                   [
                     0,
-                    -2
+                    -1.5
                   ]
                 ],
                 "dir": [
                   [
                     0,
-                    55
+                    -30
+                  ]
+                ]
+              },
+              "LeftFoot": {
+                "x": [
+                  [
+                    0,
+                    -1
+                  ],
+                  [
+                    2,
+                    -1
+                  ]
+                ],
+                "y": [
+                  [
+                    0,
+                    -3
+                  ],
+                  [
+                    2,
+                    -3
+                  ]
+                ],
+                "dir": [
+                  [
+                    0,
+                    -12
+                  ],
+                  [
+                    2,
+                    -12
+                  ]
+                ]
+              },
+              "LeftLeg": {
+                "x": [
+                  [
+                    0,
+                    -1
+                  ],
+                  [
+                    2,
+                    -1
+                  ]
+                ],
+                "y": [
+                  [
+                    0,
+                    -3
+                  ],
+                  [
+                    2,
+                    -3
+                  ]
+                ],
+                "dir": [
+                  [
+                    0,
+                    -12
+                  ],
+                  [
+                    2,
+                    -12
+                  ]
+                ]
+              },
+              "RightFoot": {
+                "y": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "dir": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ]
+              },
+              "RightLeg": {
+                "y": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "dir": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    2,
+                    4
                   ]
                 ]
               }
@@ -10950,6 +11070,126 @@
         "textures": {
           "ZN_120mmMG.png": "shared/equipment/72ff468788104e4bd48141a0116ecc8408739c79388acb5581abfd74be4e3643.png"
         }
+      },
+      "weapon": {
+        "clip": "Common_Shoot_A",
+        "attack": {
+          "steps": [
+            {
+              "weaponDisplayIndex": 0,
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.3
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.125
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "delay": 0.3
+            }
+          ],
+          "startAnimation": null
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "ZN_120mmMG_Common_Shoot_A",
+              "point": {
+                "x": 9.18485099360515e-16,
+                "y": -15
+              }
+            }
+          ]
+        },
+        "displayIndex": 0,
+        "changeHeldWeapon": true,
+        "requiredParts": [
+          "rightArm"
+        ],
+        "switchAnimation": true
       }
     },
     "ZN_270mmBazooka": {
@@ -11501,7 +11741,7 @@
             ]
           },
           {
-            "name": "ZN_120mmMG",
+            "name": "ZN_120mmMG_Common_Shoot_A",
             "texture": "ZN_120mmMG.png",
             "bone": "RightArm",
             "order": 5.5,
@@ -11516,7 +11756,7 @@
                 "kit_1"
               ],
               "weaponDisplayIndex": 0,
-              "heldWeapon": "ZN_120mmMG"
+              "heldWeapon": "ZN_120mmMG_Common_Shoot_A"
             },
             "requiredParts": [
               "rightArm"

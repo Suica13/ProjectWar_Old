@@ -215,7 +215,7 @@
     "icon": "ui/weapon-icons/Cqb_1.png",
     "balanceStatus": "placeholder",
     "template": "melee_A",
-    "costIncrement": 0,
+    "costIncrement": 25,
     "meleeEffects": [
       [
         "Cqb_Fire_1_White_R"

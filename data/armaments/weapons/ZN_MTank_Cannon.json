@@ -1,13 +1,13 @@
 {
   "id": "ZN_MTank_Cannon",
-  "name": "加农炮",
+  "name": "单发加农炮",
   "sourceUnit": "MTank",
   "mountType": "handheld",
   "compatibleUnits": [
     "MTank"
   ],
   "weapon": {
-    "name": "加农炮",
+    "name": "单发加农炮",
     "type": "shell",
     "min": 3,
     "max": 5,
@@ -175,7 +175,18 @@
       "lifetime": 5
     },
     "icon": "ui/weapon-icons/Bazooka_1.png",
-    "accuracyDefaultsVersion": 1
+    "accuracyDefaultsVersion": 1,
+    "localization": {
+      "zh": {
+        "name": "单发加农炮"
+      },
+      "en": {
+        "name": "Single Cannon"
+      },
+      "ja": {
+        "name": "単発キャノン"
+      }
+    }
   },
   "presentation": {
     "layers": [],

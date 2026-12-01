@@ -289,7 +289,7 @@
     "accuracyDefaultsVersion": 1,
     "template": "sniper_single",
     "presentationFamily": "beam",
-    "icon": "ui/weapon-icons/BeamRifle_1.png",
+    "icon": "ui/weapon-icons/BeamSniperRifle_1.png",
     "balanceReference": "EF_LongRangeBeamSniperRifle"
   },
   "presentation": {

@@ -1,7 +1,19 @@
 {
   "unit": "RX_75R",
-  "allowedWeapons": [],
-  "handheldSlots": {},
+  "allowedWeapons": [
+    "Reserved_primary_2",
+    "Reserved_primary_3",
+    "Reserved_secondary_1",
+    "Reserved_primary_1",
+    "CloseCombat_A"
+  ],
+  "handheldSlots": {
+    "6": "Reserved_primary_2",
+    "7": "Reserved_primary_3",
+    "8": "Reserved_secondary_1",
+    "9": "Reserved_primary_1",
+    "10": "CloseCombat_A"
+  },
   "fixedSlots": {
     "0": "Common_Cqb_BF_B_Common_Idle",
     "1": "EF_RX_75R_Cannon",
@@ -96,7 +108,8 @@
     "duel": {
       "boostRecoverSpeed": 25,
       "boostOverHeatRecoverSpeed": 35
-    }
+    },
+    "abilities": []
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_75R/RX_75R.ini",
@@ -141,37 +154,17 @@
     "shieldSpeed": 1
   },
   "wip": true,
-  "transformedEquipment": {
-    "standard": [
-      {
-        "key": "Common_MortarDouble_RX_75R",
-        "role": "primary",
-        "order": 1
-      },
-      {
-        "key": "EF_RX_75R_Cannon",
-        "role": "secondary",
-        "order": 1
-      },
-      {
-        "key": "EF_RX_75R_DoubleMG",
-        "role": "secondary",
-        "order": 2
-      }
-    ]
-  },
-  "transformedWeaponSlots": {
-    "0": [
-      "Common_MortarDouble_RX_75R"
-    ],
-    "1": []
-  },
   "kitEquipment": {
     "standard": [
       {
-        "key": "Common_Cqb_BF_B_Common_Idle",
+        "key": "EF_RX_75R_DoubleMG",
         "role": "primary",
-        "order": 1
+        "order": 2
+      },
+      {
+        "key": "Common_MortarDouble_RX_75R",
+        "role": "primary",
+        "order": 3
       },
       {
         "key": "EF_RX_75R_Cannon",
@@ -179,18 +172,26 @@
         "order": 1
       },
       {
-        "key": "EF_RX_75R_DoubleMG",
-        "role": "secondary",
-        "order": 2
-      },
-      {
-        "key": "Common_MortarDouble_RX_75R",
+        "key": "CloseCombat_A",
         "role": "primary",
-        "order": 2
+        "order": 1
       }
     ]
   },
   "mainWeaponSlots": {
-    "2": []
+    "0": [
+      "CloseCombat_A"
+    ],
+    "1": [
+      "EF_RX_75R_DoubleMG"
+    ],
+    "2": [
+      "Common_MortarDouble_RX_75R"
+    ]
+  },
+  "secondaryWeaponSlots": {
+    "0": [
+      "EF_RX_75R_Cannon"
+    ]
   }
 }

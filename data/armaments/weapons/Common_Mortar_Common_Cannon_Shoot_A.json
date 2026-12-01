@@ -1,6 +1,6 @@
 {
   "id": "Common_Mortar_Common_Cannon_Shoot_A",
-  "name": "迫击炮轰炸",
+  "name": "单发迫击炮轰炸",
   "sourceUnit": "MS_06V",
   "mountType": "fixed",
   "compatibleUnits": [
@@ -9,7 +9,7 @@
   ],
   "weapon": {
     "id": "Common_Mortar",
-    "name": "迫击炮轰炸",
+    "name": "单发迫击炮轰炸",
     "type": "shell",
     "min": 5,
     "max": 8,
@@ -17,9 +17,9 @@
     "sourceName": "Common_Mortar",
     "slot": "skill",
     "clip": "Common_Cannon_Shoot_A",
-    "damagePerShot": 5000,
+    "damagePerShot": 0,
     "damageComponents": {
-      "shell": 5000
+      "shell": 0
     },
     "hitsPerShot": 1,
     "attack": {
@@ -105,7 +105,7 @@
     "nativePayload": {
       "offsetRandomXY": 100,
       "ShellDamage": 5000,
-      "DpDamage": 400,
+      "DpDamage": 0,
       "PartBreakModifier": 0.5,
       "CockpitBreakModifier": 0.5,
       "PilotDamageModifier": 1,
@@ -184,13 +184,13 @@
     },
     "localization": {
       "zh": {
-        "name": "头部火神炮"
+        "name": "单发迫击炮轰炸"
       },
       "ja": {
-        "name": "頭部バルカン"
+        "name": "単発頭部バルカン"
       },
       "en": {
-        "name": "Head Vulcans"
+        "name": "Single Head Vulcans"
       }
     },
     "requiredParts": [
@@ -238,28 +238,34 @@
     },
     "template": "mortar_barrage",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0,
+    "costIncrement": 75,
     "damageProfile": {
       "direct": {
         "components": {
-          "shell": 7500
+          "shell": 0
         },
-        "dp": 400
+        "dp": 0
       },
       "area": {
         "components": {
-          "shell": 7500
+          "shell": 12500
         },
-        "dp": 400
+        "dp": 650
       }
     },
     "editorOverrides": {
       "tuning.magazine": 3,
       "infiniteAmmo": false
     },
-    "boostSpeedPenalty": 0,
-    "turnSpeedPenalty": 0,
-    "mobilityModifierVersion": 1
+    "boostSpeedPenalty": -15,
+    "turnSpeedPenalty": -5,
+    "mobilityModifierVersion": 1,
+    "blockWhilePrimaryFiring": true,
+    "explosionDamage": 12500,
+    "explosionDamageComponents": {
+      "shell": 12500
+    },
+    "explosionDp": 650
   },
   "presentation": {
     "layers": [],
@@ -3309,5 +3315,6 @@
     "damageComponents": {
       "shell": 5000
     }
-  }
+  },
+  "libraryNumber": 127
 }

@@ -1,10 +1,10 @@
 {
   "id": "EF_180mmCannon_Lv2",
-  "name": "180mm加农炮 · [Two · Handed · A动画] 2 级",
+  "name": "单发180mm加农炮 · [Two · Handed · A动画] 2 级",
   "sourceUnit": "RGM_79_G",
   "weapon": {
     "id": "EF_180mmCannon_Lv2",
-    "name": "180mm加农炮 2 级",
+    "name": "单发180mm加农炮 2 级",
     "sourceName": "EF_180mmCannon",
     "slot": "primary",
     "clip": "Common_Shoot_Two_Handed_A",
@@ -64,7 +64,13 @@
     "levelSource": "Units/BattleUnits/Weapon/Shell/EF_180mmCannon_Lv2.gw",
     "localization": {
       "zh": {
-        "name": "180mm加农炮 Lv2"
+        "name": "单发180mm加农炮 2 级"
+      },
+      "en": {
+        "name": "Single Cannon"
+      },
+      "ja": {
+        "name": "単発キャノン"
       }
     },
     "source": {

@@ -1,11 +1,11 @@
 {
   "id": "ZN_120mmMG_AntiAir_Burst3",
-  "name": "120mm机枪 · [A动画] [三连发]",
+  "name": "120mm对空机枪（三连发）",
   "sourceUnit": "MS_07A",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_120mmMG_AntiAir_Burst3",
-    "name": "120mm机枪（三连发）",
+    "name": "120mm对空机枪（三连发）",
     "sourceName": "ZN_120mmMG_AntiAir",
     "slot": "primary",
     "clip": "Common_Shoot_A",
@@ -115,7 +115,7 @@
         "hiddenAction_SetAttackingOff"
       ]
     },
-    "category": "machine_gun",
+    "category": "he_machine_gun",
     "rangeRole": "short_secondary",
     "level": 1,
     "levelSource": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_AntiAir.gw",
@@ -142,7 +142,13 @@
     },
     "localization": {
       "zh": {
-        "name": "120mm机枪（三连发）"
+        "name": "120mm对空机枪（三连发）"
+      },
+      "en": {
+        "name": "120mm AA MG (3-burst)"
+      },
+      "ja": {
+        "name": "120mm対空マシンガン（3連射）"
       }
     },
     "requiredParts": [
@@ -159,7 +165,7 @@
     "switchAnimation": true,
     "displayIndex": 0,
     "balanceStatus": "template",
-    "template": "machine_gun_auto",
+    "template": "he_machine_gun_burst",
     "type": "shell",
     "min": 2,
     "max": 3,
@@ -190,7 +196,7 @@
       "spreadAngle": 3,
       "groundTarget": false
     },
-    "hitEffect": "MG_Hit_1",
+    "hitEffect": "Explosion_Hit_1_S",
     "sound": {
       "file": "../../sounds/MachineGun_2.ogg",
       "volume": 0.3
@@ -222,7 +228,10 @@
       "HeightHitRange": 20,
       "ProjectileSpeed": 75,
       "ProjectileSpread": 5,
-      "ProjectileLife": 25
+      "ProjectileLife": 25,
+      "ProjectileExplosionRange": 40,
+      "ProjectileBlastRange": 40,
+      "ProjectileBlastDamageModifier": 1
     },
     "antiSize": {
       "small": {
@@ -248,7 +257,7 @@
     "infiniteAmmo": false,
     "fireMode": "burst",
     "presentationFamily": "machine_gun",
-    "balanceTemplate": "EF_100mmMG",
+    "balanceTemplate": "ZN_120mmMG_AntiAir",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
     "parameters": {
@@ -263,9 +272,11 @@
       "switchTime": 0.5,
       "shotEN": 0,
       "hold": 2,
-      "kind": "mg_burst",
+      "kind": "he_mg_burst",
       "count": 3,
-      "burstInterval": 0.13
+      "burstInterval": 0.13,
+      "explosionRadius": 104,
+      "explosionDamage": 1035
     },
     "shotHold": 2,
     "explicitLifetime": true,
@@ -314,7 +325,8 @@
     },
     "boostSpeedPenalty": 0,
     "turnSpeedPenalty": 0,
-    "mobilityModifierVersion": 1
+    "mobilityModifierVersion": 1,
+    "explosionDamage": 1035
   },
   "presentation": {
     "layers": [

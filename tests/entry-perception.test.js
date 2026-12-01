@@ -7,10 +7,10 @@ test('missile lock reaches all four furthest viewport edges, excludes offscreen 
   b.x=4000+961/MIN_ZOOM;b.y=4000;w.updateMissileLock(a,gun,input,.1);assert.equal(a.missileLockTarget,null);
  }
 });
-test('slide entry starts at height 75 and finishes at the unchanged landing anchor with controls gated',()=>{
- const pose=entryPose({angle:0},0),mid=entryPose({angle:0},2/3),end=entryPose({angle:0},4/3);assert.equal(pose.elevation,75);assert.equal(pose.entryOffsetX,-240);assert.equal(mid.entryOffsetX,-60);assert.equal(end.entryOffsetX,0);assert.equal(end.elevation,1);
+test('slide entry starts at height 90 and finishes at the unchanged landing anchor with controls gated',()=>{
+ const pose=entryPose({angle:0},0),mid=entryPose({angle:0},2/3),end=entryPose({angle:0},4/3);assert.equal(pose.elevation,90);assert.equal(pose.entryOffsetX,-240);assert.equal(mid.entryOffsetX,-60);assert.equal(end.entryOffsetX,0);assert.equal(end.elevation,1);
  const w=new World(data,false,data.battleMap),a=w.add('a');w.awaitDeployment(a);w.match.phase='active';assert.ok(w.deploy('a',{unit:'RGM_79',kit:'beam_spray'}));const anchor={x:a.x,y:a.y},en=a.en;w.input('a',{x:1,fire:true,boost:true});step(w,1);assert.equal(a.entryActive,true);assert.deepEqual({x:a.x,y:a.y},anchor);assert.equal(w.projectiles.length,0);assert.equal(a.en,en);assert.equal(w.hittable(a),false);step(w,.35);assert.equal(a.entryActive,false);assert.ok(a.spawnProtectedUntil>w.time+2.8);assert.equal(a.elevation,1);assert.equal(w.events.filter(e=>e.type==='landing').length,1);assert.deepEqual({x:a.x,y:a.y},anchor);
- w.awaitDeployment(a);assert.ok(w.deploy('a',{unit:'MS_06F',kit:'machine_gun'}));assert.equal(a.elevation,50);assert.equal(a.entryActive,true);
+ w.awaitDeployment(a);assert.ok(w.deploy('a',{unit:'MS_06F',kit:'machine_gun'}));assert.equal(a.elevation,60);assert.equal(a.entryActive,true);
 });
 test('AI captures instead of tracking unseen enemies and loses targets behind buildings',()=>{
  const w=new World(data,false),a=w.add('a',true,1000,1000),b=w.add('b',false,5000,1000);a.team=0;b.team=1;w.aiSeed=123;w.points=[{id:'near',x:1300,y:1000,radius:200,owner:null}];let input=botInput(w,a,data);assert.equal(a.aiTarget,undefined);assert.equal(a.aiObjective,'near');assert.ok(input.x>0);assert.equal(input.fire,false);
@@ -51,10 +51,10 @@ test('landing blend remains continuous when it hands control back to Idle',async
  }
 });
 
-test('height scales units and muzzle offsets consistently; redeployment uses height 50',async()=>{
+test('height scales units and muzzle offsets consistently; redeployment uses height 60',async()=>{
  const {elevationScale}=await import('../public/elevation-presentation.js'),{muzzlePosition}=await import('../public/skeleton.js');
  assert.equal(elevationScale({elevation:1}),1);assert.ok(elevationScale({elevation:30})>elevationScale({elevation:15}));assert.ok(elevationScale({elevation:15})>1);
- assert.equal(entryPose({angle:0,entryHeight:50},0).elevation,50);assert.equal(entryPose({angle:0},0).elevation,75);
+ assert.equal(entryPose({angle:0,entryHeight:60},0).elevation,60);assert.equal(entryPose({angle:0},0).elevation,90);
  const w=new World(data,false),a=w.add('a',false,1000,1000);a.elevation=1;const p=muzzlePosition(data,a,a.slot,0);a.elevation=30;const q=muzzlePosition(data,a,a.slot,0),ratio=elevationScale(a);
  assert.ok(Math.abs(q.x-a.x-(p.x-a.x)*ratio)<.0001);assert.ok(Math.abs(q.y-a.y-(p.y-a.y)*ratio)<.0001);
 });

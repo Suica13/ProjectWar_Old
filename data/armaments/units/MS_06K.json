@@ -12,7 +12,8 @@
   },
   "fixedSlots": {
     "0": "Common_Cqb_A",
-    "2": "Common_Cannon_AntiAir"
+    "2": "Common_Cannon_NoStop",
+    "5": "Common_Mortar_Common_Cannon_Shoot_A"
   },
   "kitMelee": {},
   "kits": [
@@ -67,9 +68,9 @@
   "attributes": {
     "name": "扎古加农",
     "stats": {
-      "hp": 22800,
-      "en": 750,
-      "cost": 250,
+      "hp": 22000,
+      "en": 650,
+      "cost": 325,
       "adaptability": {
         "ground": 100,
         "space": 100,
@@ -79,8 +80,8 @@
       }
     },
     "attackBonuses": {
-      "shooting": 10,
-      "melee": -25,
+      "shooting": 15,
+      "melee": -15,
       "shell": 0,
       "beam": 0
     },
@@ -123,8 +124,8 @@
         }
       }
     },
-    "boostCapacity": 115,
-    "combatRole": "general",
+    "boostCapacity": 110,
+    "combatRole": "support",
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1,
@@ -139,17 +140,19 @@
   },
   "kitSecondarySlots": {
     "machine_gun": [
-      2
+      2,
+      5
     ],
     "big_gun": [
-      2
+      2,
+      5
     ]
   },
   "mobility": {
-    "moveSpeed": 0.6541666666666667,
-    "boostSpeed": 1.0583333333333333,
-    "moveRotateSpeed": 82.29577951308232,
-    "boostRotateSpeed": 82.29577951308232,
+    "moveSpeed": 0.625,
+    "boostSpeed": 1.0416666666666667,
+    "moveRotateSpeed": 80,
+    "boostRotateSpeed": 80,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -176,7 +179,7 @@
     "baseTurnSpeed": 1,
     "shieldSpeed": 1
   },
-  "wip": true,
+  "wip": false,
   "kitEquipment": {
     "machine_gun": [
       {
@@ -185,14 +188,19 @@
         "order": 1
       },
       {
-        "key": "ZN_120mmMG_Common_Shoot_A",
+        "key": "ZN_MS_06K_BigGun",
         "role": "primary",
         "order": 2
       },
       {
-        "key": "Common_Cannon_AntiAir",
+        "key": "Common_Cannon_NoStop",
         "role": "secondary",
         "order": 1
+      },
+      {
+        "key": "Common_Mortar_Common_Cannon_Shoot_A",
+        "role": "secondary",
+        "order": 2
       }
     ],
     "big_gun": [
@@ -207,13 +215,23 @@
         "order": 2
       },
       {
-        "key": "Common_Cannon_AntiAir",
+        "key": "Common_Cannon_NoStop",
         "role": "secondary",
         "order": 1
+      },
+      {
+        "key": "Common_Mortar_Common_Cannon_Shoot_A",
+        "role": "secondary",
+        "order": 2
       }
     ]
   },
   "mainWeaponSlots": {
+    "1": [
+      "ZN_120mmMG_Common_Shoot_A",
+      "ZN_120mmMG_Burst3_Common_Shoot_A",
+      "ZN_MS_06K_BigGun"
+    ],
     "2": []
   }
 }

@@ -188,12 +188,6 @@
       "MagellanClass_Turret_BeamCannon_R2"
     ],
     "muzzleEffects": [
-      "Beam_Fire_1_Pink",
-      "Beam_Fire_1_Pink",
-      "Beam_Fire_1_Pink",
-      "Beam_Fire_1_Pink",
-      "Beam_Fire_1_Pink",
-      "Beam_Fire_1_Pink",
       "Beam_Fire_1_Pink"
     ],
     "category": "cannon",

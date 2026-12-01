@@ -106,29 +106,27 @@
       "en": 25
     },
     "icon": "ui/weapon-icons/BeamGun_1.png",
-    "balanceStatus": "template",
-    "switchAnimation": false,
     "template": "beam_gun_single",
     "type": "beam",
     "min": 2,
     "max": 3,
     "en": 40,
-    "damagePerShot": 7000,
+    "damagePerShot": 5250.0,
     "damageComponents": {
-      "beam": 7000
+      "beam": 5250.0
     },
     "hitsPerShot": 1,
     "partBreakModifier": 1,
     "projectile": {
-      "texture": "../../projectiles/Beam_1.png",
+      "texture": "../../projectiles/Beam_2_Yellow.png",
       "scale": 1,
       "speed": 75,
       "forwardOffset": -7.5,
       "rotation": 0,
       "trail": {
         "kind": "beam",
-        "texture": "effects/trails/Beam_TrailLine_1_S_Pink.png",
-        "color": "#ff78c7",
+        "texture": "effects/trails/Beam_TrailLine_1_S_Yellow.png",
+        "color": "#ffe66b",
         "lifetime": 0.08333333333333333,
         "alpha": 0.35,
         "width": 7,
@@ -185,7 +183,7 @@
       "windup": 0.25,
       "speed": 1800,
       "range": 1500,
-      "switchTime": 0.1,
+      "switchTime": 0.5,
       "lifetime": 1.3020833333333335
     },
     "energyMode": "heat",
@@ -201,16 +199,22 @@
     "pellets": 1,
     "presentationFamily": "beam",
     "balanceTemplate": "EF_GroundTypeBeamRifle",
+    "balanceStatus": "template",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0,
+    "costIncrement": 75,
     "explicitLifetime": true,
     "editorOverrides": {
       "tuning.lifetime": 1.3020833333333335,
-      "explicitLifetime": true
+      "explicitLifetime": true,
+      "damagePerShot": 5250.0,
+      "damageComponents": {
+        "beam": 5250.0
+      }
     },
     "boostSpeedPenalty": 0,
     "turnSpeedPenalty": 0,
-    "mobilityModifierVersion": 1
+    "mobilityModifierVersion": 1,
+    "switchAnimation": false
   },
   "presentation": {
     "layers": [],
@@ -691,5 +695,6 @@
   },
   "compatibleUnits": [
     "MSM_04"
-  ]
+  ],
+  "libraryNumber": 641
 }

@@ -1,11 +1,14 @@
+import {hasCombatSkill,skillDpMultiplier,rearCritical,startEvasion,advanceEvasion} from './combat-skills.js';
+import {recoverStun} from './status-effects.js';
+import {formationEligibility} from './formation-rules.js';
 import {allowedInFactionBattle} from './faction-rules.js';
 import {tryClash,updateClashes,repel} from './melee-clash.js';
 import {initPhase,phaseActive,phaseRatio,absorbPhase,togglePhase,updateCloak} from './phase-shift.js';
 import {steerVehicle,vehicleFireAngle,beginTurretSweep,bombRelease,noMovementCollision,shipCanFire} from './vehicle-controller.js';
-import {muzzlePosition} from './skeleton.js';
+import {muzzlePosition,aimingPosition} from './skeleton.js';
 import {reducedTurnSpeed} from './equipment-penalties.js';
 import {tryMeleeCounter,counterStance,finisherDamageComponents,clashFinisherDP} from './melee-counter.js';
-import {prepareHeadquarters,buildingAcceptsWeapon} from './headquarters.js';
+import {prepareHeadquarters,buildingAcceptsWeapon,recoverAtHeadquarters} from './headquarters.js';
 import {isTankUnit,isHoverUnit,inertiaMultiplier} from './movement-profile.js';
 import {adaptabilitySpeed} from './environment-mobility.js';
 import {shieldBoxes,shieldRay,bodyRay} from './shield-hitbox.js';
@@ -90,7 +93,7 @@ export function cleanInput(v = {}) {
     system: v.system === true,boostSystem:v.boostSystem===true,
     flight: v.flight === true,
     slot: Number.isInteger(v.slot)
-      ? v.slot>=0 && v.slot!==2 && v.slot<=255
+      ? v.slot>=0 && v.slot<=255
         ? v.slot
         : 1
       : 1,
@@ -152,7 +155,7 @@ export function movementVelocity(unit, actor, input) {
       TUNING.speedScale *
       (actor.guarding && !actor.boosting ? 0.65 : 1);
   if(actor.boosting)speed=Math.max(0,speed+(unit.equipmentBoostSpeedPenalty||0));
-  if(actor.boosting&&(actor.boostAge??0)<.5-1e-9)speed*=1.5;
+  if(actor.boosting&&(actor.boostAge??0)<.5-1e-9)speed*=1.5*(hasCombatSkill(unit,'forced_injection')?1.1:1);
   if(actor.counterStance&&!actor.attack&&!actor.stun)speed*=.5;
   if(unit.vehicleController){const keyboard=input.vehicleKeyboard&&['aircraft','ship'].includes(unit.vehicleController.type);const throttle=keyboard?(input.y>0?-input.y*(unit.vehicleController.type==='aircraft'?.25:.5):-input.y|| (actor.boosting?1:0)):Math.min(1,Math.hypot(input.x,input.y));return {x:Math.cos(actor.angle)*speed*throttle,y:Math.sin(actor.angle)*speed*throttle};}
   return { x: (input.x / length) * speed, y: (input.y / length) * speed };
@@ -296,7 +299,7 @@ export class World {
     a.boosting = a.moving = false;
   }
   deployOptions(a){
-    return (a.deploymentRoster??[{unit:a.unitId,kit:a.kit}]).map((c,formationSlot)=>({...c,formationSlot})).filter(c=>allowedInFactionBattle(unitData(this.data,c.unit).unit,this.match.factionRules,a.team)&&(this.data.roster?.[c.unit]||c.unit===this.data.unit.id)&&(a.unitReadyAt?.[a.deploymentRoster?c.formationSlot:c.unit]||0)<=this.time);
+    return formationEligibility(this.data,a.deploymentRoster??[{unit:a.unitId,kit:a.kit}],this.match.factionRules,a.team).entries.filter(c=>c.allowed).map(c=>({...c,formationSlot:c.index})).filter(c=>allowedInFactionBattle(unitData(this.data,c.unit).unit,this.match.factionRules,a.team)&&(this.data.roster?.[c.unit]||c.unit===this.data.unit.id)&&(a.unitReadyAt?.[a.deploymentRoster?c.formationSlot:c.unit]||0)<=this.time);
   }
   randomDeployment(a){const options=deploymentPoints(this.map,this.points,a.team);return options[Math.floor(Math.random()*options.length)]?.id||"base";}
   selectDeployment(id,loadout,spawnId="base"){
@@ -315,7 +318,7 @@ export class World {
       loadout = chosen;
     }
     if(!a.deploymentRoster&&(a.unitReadyAt?.[loadout?.unit??a.unitId]||0)>this.time)return false;
-    if(!allowedInFactionBattle(unitData(this.data,loadout?.unit??a.unitId).unit,this.match.factionRules,a.team))return false;
+    if(!formationEligibility(this.data,[loadout||{unit:a.unitId,kit:a.kit}],this.match.factionRules,a.team).available.length)return false;
     spawnId??=a.bot?this.randomDeployment(a):"base";
     const point = resolveDeployment(this.map,this.points,a.team,spawnId);
     if (!point) return false;
@@ -381,7 +384,9 @@ export class World {
   }
   input(id, value) {
     const a = this.actors.get(id);
-    if (a && a.hp > 0 && !a.stun && !a.entryActive) {
+    if (a && a.hp > 0 && !a.entryActive) {
+      if(value.boost===true&&!a.input.boost){if(this.time-(a.lastBoostTap??-Infinity)<=.3)a.evasionPending=true;a.lastBoostTap=this.time;}
+      if(a.stun){a.input=cleanInput({x:value.x,y:value.y,aim:value.aim,boost:value.boost,slot:a.slot});return;}
       if(a.attack?.clashFinish){a.input=cleanInput({x:value.x,y:value.y,boost:value.boost,slot:a.slot,aim:a.attack.angle});return;}
       if(a.clash){if(value.fire===true&&!a.input.fire)a.clashTapCount=(a.clashTapCount||0)+1;a.input.fire=value.fire===true;return;}
       const data = unitData(this.data, a);
@@ -428,7 +433,7 @@ export class World {
   }
   event(type, extra) {
     const actor=this.actors.get(extra.actor??extra.target);
-    this.events.push({ id: ++this.serial, type, t: this.time, elevation:actor?.elevation??(waterAt(this.map,extra)?-5:1), ...extra });
+    this.events.push({ id: ++this.serial, type, t: this.time, elevation:actor?.elevation??(waterAt(this.map,extra)?-15:1), ...extra });
   }
   enemy(a, b) {
     return a.id !== b.id && a.team !== b.team;
@@ -456,6 +461,7 @@ export class World {
     const systemBonus=systemAttackBonus(attackerData.unit,owner,weapon.type === "melee" ? "melee" : "shooting");
     const shield = weapon.trueDamage==null && target.shield>0 && (contact?.shield===true ||
       (contact==null && weapon.type==='melee' && owner && shieldRay(shieldBoxes(data,target,this.time),owner.x,owner.y,target.x,target.y)!==Infinity));
+    const critical=rearCritical(target,owner,weapon,angle,shield);
     const defenses = shield ? data.unit.shield.defenses : data.unit.defenses;
     const stats =
       data.unit.balanceSource === "ProjectGreed" ? null : data.unit.duel;
@@ -502,8 +508,8 @@ export class World {
         (1 - (finalDefense || 0) / 100);
       damage+=partDamage;phaseDamage+=partDamage*phaseRatio(data.unit,kind);
     }
-    damage = weapon.trueDamage??Math.round(damage * (target.guarding ? .75 : 1) * (counterGuard ? .25 : 1));
-    if(!shield&&weapon.trueDamage==null)damage-=absorbPhase(data.unit,target,phaseDamage*(target.guarding?.75:1)*(counterGuard?.25:1));
+    damage = weapon.trueDamage??Math.round(damage * critical * (target.guarding ? .75 : 1) * (counterGuard ? .25 : 1));
+    if(!shield&&weapon.trueDamage==null)damage-=absorbPhase(data.unit,target,phaseDamage*critical*(target.guarding?.75:1)*(counterGuard?.25:1));
     if(target.opticalCloaked&&damage>data.unit.stats.hp*.015){target.opticalCloaked=false;target.cloakBrokenAt=this.time;}
     if (owner) owner.damageDealt += Math.min(Math.max(0,target.hp), damage);
     if (shield) {
@@ -513,6 +519,7 @@ export class World {
     }
     if(wasAlive && damage>0 && owner && this.enemy(owner,target)){target.assistContributors ||= {};target.assistContributors[owner.id]=true;}
     target.hp = Math.max(-data.unit.stats.hp*.25, target.hp - damage);
+    if(critical>1&&!weapon.silent)this.event('critical',{actor:target.id,unitId:target.unitId,x:target.x,y:target.y-(target.elevation||0),owner:owner.id});
     if(!weapon.silent)this.event(shield ? "block" : "hit", {
       x: contact?.x ?? (weapon.type === "melee" && owner ? target.x - Math.cos(angle) * TUNING.radius : target.x),
       y: contact?.y ?? (weapon.type === "melee" && owner ? target.y - Math.sin(angle) * TUNING.radius - (target.elevation || 0) : target.y),
@@ -543,7 +550,7 @@ export class World {
       target.dp = Math.min(
         max,
         target.dp +
-          dp * (psWasActive&&phaseDamage>0?.6:1) *
+          dp * critical * skillDpMultiplier(data.unit,target,data.weapons) * (psWasActive&&phaseDamage>0?.6:1) *
             (target.guarding && stats
               ? 1 - stats.defenseModeDpFinalDefPower / 100
               : 1) * (target.guarding ? .75 : 1) * (counterGuard ? .25 : 1),
@@ -693,7 +700,7 @@ export class World {
     const w =
         !secondary && a.attack?.skill && slot === 0 ? data.skills[0] : data.weapons[slot],
       t = weaponTuning(data, slot);
-    if(w?.shieldLocked)return;
+    if(w?.shieldLocked||w?.mortar&&(this.map?.environment==='space'||!a.artillery))return;
     if (!isMeleeSlot(data,slot) && !(a.attack?.skill && !secondary)) {
       if(!w.infiniteAmmo&&a.ammo[slot]<=0)return;
       const cycleIndex=secondary?(w.burst?.count||1)-a.secondaryRemaining:followup?(w.volley?.count||1)-a.primaryRemaining:0;
@@ -1015,6 +1022,7 @@ export class World {
       updateBurn(this,a,data,dt);
       updateCloak(data.unit,a,this.time,dt,!a.clientControlled||!!this.localPilotId);
       updateAbilities(this,a,data,dt,!a.clientControlled||!!this.localPilotId);
+      if(a.hp<=0)continue;
       if(data.unit.vehicleController?.type==='aircraft')a.flying=true;
       if ((!a.clientControlled||this.localPilotId||!a.stun)&&advanceHeight(this.map,a,dt,data.unit.vehicleController?.flightHeight||flightAbility(data.unit)?.height||30)) {
         a.restPoseUntil=this.time+1.35;
@@ -1025,17 +1033,11 @@ export class World {
           unitId: a.unitId,
         });
       }
-      if (a.stun && this.time >= a.stunUntil) {
-        if (a.stun === "down") {
-          a.dp = 0;
-          a.dpProtection =
-            this.time +
-            (data.unit.duel?.staggerRecoveryProtectionDuration ?? 3);
-        }
-        a.stun = null;
-        a.disabledMotion = null;
-        a.boosting = false;
+      if(!a.clientControlled||this.localPilotId){
+        if(a.evasionPending){a.evasionPending=false;startEvasion(this,a,data,a.input);}
+        if(advanceEvasion(this,a,data,dt))continue;
       }
+      if(a.stun&&this.time>=a.stunUntil)recoverStun(this,a,data);
       if (a.stun) {
         a.artillery=null;
         a.secondaryCharging=false;a.secondaryChargeElapsed=0;a.secondaryLockProgress=0;a.secondaryLockTarget=null;a.firePressPending=false;a.charging=false;a.chargeElapsed=0;a.chargeReleasePending=false;a.missileLockProgress=0;a.missileLockTarget=null;
@@ -1140,7 +1142,7 @@ export class World {
         target = null;
       a.lock = target?.id || null;
       const aimOrigin =
-        target && !data.unit.vehicleController && a.slot > 0 ? this.muzzle?.(a, a.slot) || a : a;
+        target && !data.unit.vehicleController && a.slot > 0 ? aimingPosition(data,a,a.slot,this.time) : a;
       const aimPoint = target ? (data.unit.vehicleController?target:lockAimPoint(data, a, target, aimOrigin)) : null;
       const aim = data.unit.vehicleController?.type==='ship'?i.aim:a.bot
         ? i.aim
@@ -1170,7 +1172,8 @@ export class World {
       a.moving = length > 0;
       const d = data.unit.duel;
       if(isTankUnit(data.unit)){a.boosting=false;a.heat=0;a.overheated=false;}
-      const overboost=!!a.systemId&&["overboost","fullboost"].includes(systemAbility(data.unit,a)?.type);
+      const boostConsumption=a.systemId?(systemAbility(data.unit,a)?.boostConsumptionMultiplier??1):1;
+      const overboost=!!a.systemId&&!systemAbility(data.unit,a)?.selfDestruct&&["overboost","fullboost"].includes(systemAbility(data.unit,a)?.type);
       a.boostAge = a.boosting ? a.boostAge + dt : 0;
       a.boostCooldown = Math.max(0, a.boostCooldown - dt);
       const boostEdge = i.boost && !a.boostHeld;
@@ -1181,7 +1184,7 @@ export class World {
         a.boostAge = 0;
         a.heat = Math.min(
           data.unit.boostCapacity ?? 100,
-          a.heat + (d?.boostFuelStartUse ?? 20)*(a.inSpace?.75:1),
+          a.heat + (d?.boostFuelStartUse ?? 20)*(a.inSpace?.75:1)*boostConsumption,
         );
         this.event("boostStart", {
           actor: a.id,
@@ -1197,7 +1200,7 @@ export class World {
       a.heat = clamp(
         a.heat +
           (a.boosting
-            ? (d?.boostFuelUsePerSecond ?? 10)*(a.inSpace?.75:1)
+            ? (d?.boostFuelUsePerSecond ?? 10)*(a.inSpace?.75:1)*boostConsumption
             : a.flying&&!data.unit.vehicleController
               ? 0
               : a.overheated
@@ -1361,7 +1364,7 @@ export class World {
       const desired = movementVelocity(data.unit, a, drive);
       const systemMultiplier=systemSpeed(data.unit,a)*adaptabilitySpeed(data.unit,this.map,a)*(a.inSpace?1.25:1);desired.x*=systemMultiplier;desired.y*=systemMultiplier;
       if(a.attack?.skill){desired.x*=1.5;desired.y*=1.5;}
-      const hover = a.unitId === "MS_09" && a.boosting;
+      const hover = a.hoverMovement && !a.inSpace && a.boosting;
       const driving = a.attack?.skill || a.boosting || length;
       const tau = (data.unit.vehicleController?.inertia || (a.attack?.skill ? 0.025 : hover ? (driving ? 0.38 : 0.65) : driving ? 0.12 : 0.18)*(a.inSpace?2:1))*inertiaMultiplier(data.unit,a,a.inSpace);
       const blend = 1 - Math.exp(-dt / tau);
@@ -1473,14 +1476,14 @@ export class World {
             a.lastMeleeEnd = this.time;
             a.lastMeleeCombo = a.attack.comboIndex;
             a.lastMeleeSlot=a.attack.slot;
-            if (!a.attack.skill && (a.attack.counter||a.attack.comboIndex === data.weapons[a.attack.slot].combos.length - 1))
+            if (!a.attack.skill && !a.attack.clashFinish && (a.attack.counter||a.attack.comboIndex === data.weapons[a.attack.slot].combos.length - 1))
               a.cooldown = Math.max(
                 a.cooldown,
                 data.weapons[a.attack.slot].duel?.postFireActionInterval ??
                   data.weapons[a.attack.slot].recovery ??
                   1,
               );
-            if (!a.attack.skill) a.weaponReady[a.attack.slot] = this.time + a.cooldown;
+            if (!a.attack.skill && !a.attack.clashFinish) a.weaponReady[a.attack.slot] = this.time + a.cooldown;
           }
           a.attack = null;
         }
@@ -1490,7 +1493,6 @@ export class World {
         (a.reloadPending || i.reload) &&
         !a.primaryRemaining &&
         !(a.slot === 1 && data.weapons[1].duel) &&
-        (a.slot !== 2 || a.spareMagazines > 0) &&
         !a.switchUntil &&
         (!a.attack || a.attack.emitted) &&
         !a.reload &&
@@ -1516,7 +1518,7 @@ export class World {
       if (!t.magazine || a.ammo[a.slot] === t.magazine) a.reloadPending = false;
       const currentWeapon=data.weapons[a.slot];
       this.updateMissileLock(a,currentWeapon,i,dt);
-      let wantsFire=!currentWeapon.actionWeapon&&((currentWeapon.counter?.active||pressBurst(currentWeapon)||currentWeapon.fireMode==='semi')?!!a.firePressPending:i.fire),chargeMultiplier=1;
+      let wantsFire=!currentWeapon.mortar&&!currentWeapon.actionWeapon&&((currentWeapon.counter?.active||pressBurst(currentWeapon)||currentWeapon.fireMode==='semi')?!!a.firePressPending:i.fire),chargeMultiplier=1;
       a.firePressPending=false;
       if(currentWeapon.counter?.active){
         if(wantsFire){if(a.counterStance)a.counterStance=null;
@@ -1584,7 +1586,7 @@ export class World {
               ? duration
               : a.slot === 1
                 ? 0.45
-                : data.animations[clip].duration);
+                : (data.animations[clip]?.duration??duration));
         }
         a.spawnProtectedUntil = 0;
         a.attack = {
@@ -1645,6 +1647,7 @@ export class World {
                 : "Common_Idle",
         );
     }
+    for(const a of this.actors.values())recoverAtHeadquarters(this,a,unitData(this.data,a).unit,dt);
     if(this.localPilotId&&this.map?.environment!=='space'){
       const a=this.actors.get(this.localPilotId);
       if(a&&this.hittable(a))for(const b of this.predictionTargets?.values()||[]){
@@ -1801,7 +1804,7 @@ export class World {
       if(wire!=null&&this.time-p.t>=wire)p.target=null;
       const turnRate = (wire==null||this.time-p.t<wire)?data.weapons[p.slot].projectile?.homingTurnRate||0:0;
       if(p.bomb)p.elevation=Math.max(0,p.bombHeight-.5*p.bombGravity*(this.time-p.t)**2);
-      if(p.initialElevation&&!p.bomb){const floor=waterAt(this.map,p)?-5:1,t=Math.min(1,(this.time-p.t)/Math.max(.2,Math.min(1,data.weapons[p.slot].tuning.range/p.speed)));p.elevation=p.initialElevation+(floor-p.initialElevation)*t;}
+      if(p.initialElevation&&!p.bomb){const floor=waterAt(this.map,p)?-15:1,t=Math.min(1,(this.time-p.t)/Math.max(.2,Math.min(1,data.weapons[p.slot].tuning.range/p.speed)));p.elevation=p.initialElevation+(floor-p.initialElevation)*t;}
       if (target?.hp > 0 && turnRate) {
         const delta = wrap(
           Math.atan2(target.y - p.y, target.x - p.x) - p.angle,

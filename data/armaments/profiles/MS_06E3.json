@@ -9996,7 +9996,9 @@
               "weaponDisplayIndex": {
                 "not": 3
               }
-            }
+            },
+            "ammoWeapon": "ZN_Panzerfaust",
+            "ammoState": "loaded"
           },
           {
             "name": "ZN_Panzerfaust",
@@ -10017,7 +10019,54 @@
             },
             "requiredParts": [
               "rightArm"
-            ]
+            ],
+            "ammoWeapon": "ZN_Panzerfaust",
+            "ammoState": "loaded"
+          },
+          {
+            "name": "ZN_Panzerfaust_NotUsing_Unloaded",
+            "texture": "Panzerfaust_Unloaded.png",
+            "bone": "Pelvis",
+            "order": 4,
+            "scale": 0.85,
+            "rotation": 0,
+            "offset": {
+              "x": -8,
+              "y": 0
+            },
+            "visibleWhen": {
+              "kit": [
+                "kit_0"
+              ],
+              "weaponDisplayIndex": {
+                "not": 3
+              }
+            },
+            "ammoWeapon": "ZN_Panzerfaust",
+            "ammoState": "empty"
+          },
+          {
+            "name": "ZN_Panzerfaust_Unloaded",
+            "texture": "Panzerfaust_Unloaded.png",
+            "bone": "RightArm",
+            "order": 4.5,
+            "scale": 1,
+            "rotation": 0,
+            "offset": {
+              "x": 2.5,
+              "y": 12
+            },
+            "visibleWhen": {
+              "kit": [
+                "kit_0"
+              ],
+              "weaponDisplayIndex": 3
+            },
+            "requiredParts": [
+              "rightArm"
+            ],
+            "ammoWeapon": "ZN_Panzerfaust",
+            "ammoState": "empty"
           }
         ],
         "animations": {
@@ -10488,7 +10537,8 @@
           }
         },
         "textures": {
-          "ZN_Panzerfaust.png": "weapons/ZN_Panzerfaust@MS_06E3/ZN_Panzerfaust.png"
+          "ZN_Panzerfaust.png": "weapons/ZN_Panzerfaust@MS_06E3/ZN_Panzerfaust.png",
+          "Panzerfaust_Unloaded.png": "units/MS_06F2/textures/ZN_Panzerfaust_B.png"
         }
       },
       "weapon": {

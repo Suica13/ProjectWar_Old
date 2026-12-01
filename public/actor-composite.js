@@ -1,3 +1,4 @@
+import {cloudSilhouette} from './flight-airflow.js';
 import {presentationPose as framePose} from './presentation-pose.js';
 import {elevationScale} from './elevation-presentation.js';
 import {drawActor} from './skeleton.js';
@@ -16,7 +17,7 @@ function shadowStamp(data,images,a,time){
 function surface(){const c=document.createElement('canvas');c.width=c.height=SIZE;return c;}
 export function drawEnvironmentActor(ctx,data,images,a,time,scale,crowded,viewer,shadows){
  const pose=framePose(data,a,time);
- const wet=isSubmerged(data.battleMap,a),cross=wet!==isSubmerged(data.battleMap,viewer);
+ const wet=isSubmerged(data.battleMap,a),cross=wet!==isSubmerged(data.battleMap,viewer)||cloudSilhouette(data.battleMap,a,viewer);
  if(!wet&&!cross&&!shadows){drawActor(ctx,data,images,a,time,scale,crowded,{pose});return;}
  let r=cache.get(a.id);if(!r){r={body:surface(),mask:surface(),phase:(cache.size%4)/60};cache.set(a.id,r);if(cache.size>64)cache.delete(cache.keys().next().value);}
  // Keep ordinary units on the original renderer. Water composites retain world-scale detail.
@@ -45,7 +46,7 @@ export function drawEnvironmentActor(ctx,data,images,a,time,scale,crowded,viewer
 export function drawEnvironmentShadows(ctx,data,images,actors,time,scale,crowded,viewer){
  if(!ctx.beginShadowLayer||data.battleMap?.environment==="space")return false;
  const wet=isSubmerged(data.battleMap,viewer);
- const casters=actors.filter(a=>isSubmerged(data.battleMap,a)===wet);if(!casters.length||!ctx.beginShadowLayer())return false;
+ const casters=actors.filter(a=>isSubmerged(data.battleMap,a)===wet&&!cloudSilhouette(data.battleMap,a,viewer));if(!casters.length||!ctx.beginShadowLayer())return false;
  for(const a of casters){const h=Math.max(0,a.elevation||0),distance=wet?6:12+h*.45;ctx.save();ctx.translate(a.x+(a.entryOffsetX||0)-Math.SQRT1_2*distance,a.y+(a.entryOffsetY||0)-Math.SQRT1_2*distance);ctx.scale(wet?1.08:1,wet?.8:.65);
  const simple=(ctx.mobile||ctx.crowdShadowLOD)&&actors.length>=24&&a.id!==viewer?.id&&a.id!==viewer?.lock&&!a.entryActive&&a.hp>0&&Math.hypot(a.x-(viewer?.x??a.x),a.y-(viewer?.y??a.y))>300;
  if(simple){const stamp=shadowStamp(data,images,a,time),size=SIZE*scale*elevationScale(a);ctx.rotate(a.angle);ctx.imageSmoothingEnabled=true;ctx.drawImage(stamp,-size/2,-size/2,size,size);}

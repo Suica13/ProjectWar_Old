@@ -2,7 +2,7 @@ import {clashContact} from './clash-contact.js';
 import {unitData} from './catalog.js';
 import {activeMeleeCombo} from './weapon-state.js';
 import {systemAttackBonus} from './unit-abilities.js';
-export const CLASH={seconds:3,spacing:.675,poseAngle:Math.PI/10,pressGain:.1275*1.25,maxPressesPerSecond:12,knockback:315,cooldown:1.5,anticipation:.22,recoveryGrace:.12,facingTolerance:Math.PI/6};
+export const CLASH={seconds:3,spacing:.675,poseAngle:Math.PI/10,pressGain:.1275*1.25,maxPressesPerSecond:12,aiPressesPerSecond:5.4,knockback:315,cooldown:1.5,anticipation:.22,recoveryGrace:.12,facingTolerance:Math.PI/6};
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 function eligible(world,a){
  const d=unitData(world.data,a),w=d.weapons[a.attack?.slot],c=activeMeleeCombo(d,a),age=world.time-a.clipStart;
@@ -59,7 +59,7 @@ function resolve(world,a,b,winner){
  if(!b)return;
  if(!winner){repel(world,a,ca.angle+Math.PI);repel(world,b,cb.angle+Math.PI);world.event('meleeClashDraw',{actor:a.id,target:b.id,x:(a.x+b.x)/2,y:(a.y+b.y)/2});return;}
  const loser=winner===a?b:a,c=winner===a?ca:cb,model=unitData(world.data,winner),stage=model.weapons[c.attack.slot].clashFinish;
- winner.slot=c.attack.slot;winner.angle=c.angle;winner.clip=stage.clip;winner.clipStart=world.time;winner.clipOnce=true;winner.animationEnd=world.time+stage.animationDuration;winner.cooldown=stage.animationDuration+.3;winner.weaponReady[winner.slot]=winner.animationEnd+.3;
+ winner.slot=c.attack.slot;winner.angle=c.angle;winner.clip=stage.clip;winner.clipStart=world.time;winner.clipOnce=true;winner.animationEnd=world.time+stage.animationDuration;winner.cooldown=model.weapons[winner.slot].duel?.postFireActionInterval??model.weapons[winner.slot].recovery??1;winner.weaponReady[winner.slot]=world.time+winner.cooldown;
  winner.attack={slot:winner.slot,clashFinish:true,counterTarget:loser.id,comboIndex:0,emitted:true,angle:winner.angle,hitAt:world.time+stage.hitStart,endAt:winner.animationEnd,duration:stage.animationDuration,hitStart:stage.hitStart,hitEnd:stage.hitEnd,lungeEnd:0,lungeDistance:0,hitIds:[]};
  world.freezeMotion(loser,false);loser.stun='daze';loser.stunUntil=winner.animationEnd+.3;loser.clip='Common_Daze';loser.clipStart=world.time;loser.clipOnce=true;
  world.event('meleeClashWin',{actor:winner.id,unitId:winner.unitId,slot:winner.slot,target:loser.id,x:winner.x,y:winner.y});
@@ -74,7 +74,7 @@ export function updateClashes(world){
   let delta=0;
   for(const actor of [a,b]){
    const elapsed=Math.max(0,Math.min(CLASH.seconds,world.time-c.startedAt));
-   if(actor.bot)actor.clashTapCount=Math.floor(elapsed*6);
+   if(actor.bot)actor.clashTapCount=Math.floor(elapsed*CLASH.aiPressesPerSecond);
    const taps=Math.max(0,(actor.clashTapCount||0)-(actor.clashUsedTaps||0));actor.clashUsedTaps=actor.clashTapCount||0;
    const budget=Math.max(0,Math.floor(elapsed*CLASH.maxPressesPerSecond)+1-(actor.clashAcceptedTaps||0)),accepted=Math.min(taps,budget);actor.clashAcceptedTaps=(actor.clashAcceptedTaps||0)+accepted;
    delta+=accepted*CLASH.pressGain*clashPower(world,actor)*actor.clash.side;

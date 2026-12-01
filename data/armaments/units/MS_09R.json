@@ -2,15 +2,17 @@
   "unit": "MS_09R",
   "allowedWeapons": [
     "ZN_HeatSaber_A",
-    "ZN_120mmMG_Common_Shoot_A",
     "ZN_380mmBazooka",
-    "ZN_120mmMG_Burst3_Common_Shoot_A"
+    "ZN_120mmMG_Common_Shoot_A",
+    "ZN_120mmMG_Burst3_Common_Shoot_A",
+    "ZN_HeatSaber_AF"
   ],
   "handheldSlots": {
     "0": "ZN_HeatSaber_A",
     "1": "ZN_120mmMG_Common_Shoot_A",
     "3": "ZN_380mmBazooka",
-    "4": "ZN_120mmMG_Burst3_Common_Shoot_A"
+    "4": "ZN_120mmMG_Burst3_Common_Shoot_A",
+    "5": "ZN_HeatSaber_AF"
   },
   "fixedSlots": {
     "2": "ZN_MS_09_ChestBeam"
@@ -20,7 +22,7 @@
     {
       "id": "bazooka",
       "name": "380mm火箭筒套件",
-      "cost": 0,
+      "cost": 50,
       "localization": {
         "zh": {
           "name": "380mm火箭筒套件"
@@ -69,8 +71,8 @@
     "name": "力克大魔",
     "stats": {
       "hp": 38500,
-      "en": 750,
-      "cost": 250,
+      "en": 1125,
+      "cost": 375,
       "adaptability": {
         "ground": 50,
         "space": 100,
@@ -104,7 +106,7 @@
       }
     },
     "shield": {
-      "hp": 10000,
+      "hp": 0,
       "defenses": {
         "shell": {
           "percent": 0.5,
@@ -124,11 +126,20 @@
         }
       }
     },
-    "boostCapacity": 115,
-    "combatRole": "general",
+    "boostCapacity": 145,
+    "combatRole": "support",
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1,
+    "abilities": [
+      {
+        "id": "assault_armor",
+        "type": "passive",
+        "name": "突击装甲",
+        "icon": "ui/abilities/AssaultArmor.png",
+        "description": "推进器移动时，最终 DP 伤害减少 25%。"
+      }
+    ],
     "duel": {
       "boostRecoverSpeed": 25,
       "boostOverHeatRecoverSpeed": 35
@@ -147,10 +158,10 @@
     ]
   },
   "mobility": {
-    "moveSpeed": 0.7541666666666667,
-    "boostSpeed": 1.6583333333333332,
-    "moveRotateSpeed": 96.6197243913529,
-    "boostRotateSpeed": 96.6197243913529,
+    "moveSpeed": 0.75,
+    "boostSpeed": 1.7708333333333333,
+    "moveRotateSpeed": 90,
+    "boostRotateSpeed": 90,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -158,7 +169,7 @@
     "boostFrontSpeedModifier": 1,
     "boostSideSpeedModifier": 0.85,
     "boostBackSpeedModifier": 0.7,
-    "boostStartForceSpeed": 1.9333333333333333,
+    "boostStartForceSpeed": 2.4,
     "boostStartForceFromRest": 0,
     "boostStartForceAccelerationTime": 0.1,
     "boostStartForceHoldTime": 0.25,
@@ -215,6 +226,15 @@
     ]
   },
   "mainWeaponSlots": {
+    "0": [
+      "ZN_HeatSaber_AF",
+      "ZN_HeatSaber_A"
+    ],
+    "1": [
+      "ZN_380mmBazooka",
+      "ZN_120mmMG_Common_Shoot_A",
+      "ZN_120mmMG_Burst3_Common_Shoot_A"
+    ],
     "2": []
   }
 }

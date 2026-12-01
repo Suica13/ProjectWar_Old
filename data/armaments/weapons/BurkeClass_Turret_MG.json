@@ -237,7 +237,6 @@
       "BurkeClass_Turret_MG_M2"
     ],
     "muzzleEffects": [
-      "MG_Fire_1",
       "MG_Fire_1"
     ],
     "category": "machine_gun",

@@ -10,7 +10,7 @@ test('winner uses F finisher, damages once and knocks opponent away',()=>{const 
 test('friendly, tackle, protected, non-overlapping and altitude-separated swings do not clash',()=>{for(const kind of ['team','tackle','protected','height','window']){const {world,a,b}=setup();if(kind==='team')b.team=a.team;if(kind==='tackle')b.attack.skill=true;if(kind==='protected')b.spawnProtectedUntil=20;if(kind==='height')b.elevation=80;if(kind==='window')b.clipStart=world.time+1;assert.equal(tryClash(world,a,b),false,kind);}});
 test('higher melee bonus gives greater QTE weight',()=>{const {world,a,b}=setup();const model=unitData(data,b),saved=model.unit.attackBonuses.melee;try{model.unit.attackBonuses.melee=100;const boosted=clashPower(world,b);model.unit.attackBonuses.melee=0;assert.ok(boosted>clashPower(world,b));}finally{model.unit.attackBonuses.melee=saved;}});
 test('network clash accepts cumulative presses once and rejects forged movement and attacks',()=>{const {world,a,b}=setup();world.match.phase='active';a.deployedAt=0;const stale=pilotState(a);tryClash(world,a,b);stale.x=100;world.time+=.2;const packet={seq:1,time:world.time,deployedAt:0,state:stale,clash:{id:a.clash.id,presses:2}};assert.ok(receivePilot(world,a.id,packet));world.step(1/60);assert.equal(a.clashAcceptedTaps,2);assert.equal(a.x,a.clash.x);assert.equal(a.attack,null);const progress=a.clash.progress;assert.ok(receivePilot(world,a.id,{...packet,seq:2}));world.step(1/60);assert.equal(a.clash.progress,progress);assert.equal(receivePilot(world,a.id,packet),false);});
-test('AI tap cadence is bounded and third party stun releases participants',()=>{const {world,a,b}=setup();tryClash(world,a,b);a.bot=b.bot=true;step(world,.5);assert.ok(a.clashAcceptedTaps<=4);assert.ok(b.clashAcceptedTaps<=4);a.stun='daze';a.stunUntil=world.time+1;world.step(1/60);assert.equal(a.clash,null);assert.equal(b.clash,null);});
+test('AI tap cadence is bounded and third party stun releases participants',()=>{const {world,a,b}=setup();tryClash(world,a,b);a.bot=b.bot=true;step(world,.5);assert.equal(CLASH.aiPressesPerSecond,6*.9);assert.equal(a.clashAcceptedTaps,2);assert.equal(b.clashAcceptedTaps,2);a.stun='daze';a.stunUntil=world.time+1;world.step(1/60);assert.equal(a.clash,null);assert.equal(b.clash,null);});
 
 test('two predicted clients share server clash progress, preserve taps across echoes and accept knockback',async()=>{
  const {LocalMotion}=await import('../public/network-motion.js');const {world,a,b}=setup();world.match.phase='active';a.deployedAt=b.deployedAt=0;
@@ -51,11 +51,11 @@ test('suppression F hits with 150 percent slot-one damage and 200 percent slot-o
 });
 
 function winNow(){const x=setup();tryClash(x.world,x.a,x.b);x.a.clash.progress=.99;x.a.clashTapCount=1;x.world.step(1/60);assert.ok(x.a.attack?.clashFinish);return x;}
-test('F windup unlocks translation and boost, retains swing and emits a charge flash',async()=>{
+test('F windup unlocks translation and boost, retains swing and emits a brief success flash',async()=>{
  const {world,a}=winNow(),start={x:a.x,y:a.y},slot=a.slot;
  world.input(a.id,{x:1,y:1,boost:true,fire:true,secondary:true,slot:1});world.step(1/60);
  assert.ok(Math.hypot(a.x-start.x,a.y-start.y)>0);assert.ok(a.boosting);assert.ok(a.attack?.clashFinish);assert.equal(a.slot,slot);
- const event=world.events.find(e=>e.type==='meleeClashWin'),{eventEffects}=await import('../public/effects.js');assert.equal(event.actor,a.id);assert.deepEqual(eventEffects(data,event),['Beam_Charge_4_Pink']);
+ const event=world.events.find(e=>e.type==='meleeClashWin'),{eventEffects}=await import('../public/effects.js');assert.equal(event.actor,a.id);assert.deepEqual(eventEffects(data,event),['MeleeClash_SuccessFlash']);
 });
 test('finished AI remains down for the full recovery window instead of a short daze',()=>{
  const {world,a,b}=winNow();b.bot=true;const hp=b.hp;
@@ -72,3 +72,5 @@ test('lethal F preserves death animation and drives the wreck with knockback',as
  const {LocalMotion}=await import('../public/network-motion.js');world.match.phase='active';b.deployedAt=0;
  const local=new LocalMotion(data);local.accept(world.snapshot(),b.id,0);const packet=local.packet(b.id);assert.ok(packet);assert.equal(packet.disabled.kind,'dead');assert.ok(receivePilot(world,b.id,packet));
 });
+
+test('suppression victory starts weapon recovery immediately and finishing animation does not restart it',()=>{const {world,a}=winNow(),weapon=unitData(data,a).weapons[a.slot],interval=weapon.duel?.postFireActionInterval??weapon.recovery??1,ready=a.weaponReady[a.slot];assert.ok(Math.abs(ready-world.time-interval)<1e-6);const end=a.attack.endAt;step(world,.2);assert.equal(a.weaponReady[a.slot],ready);assert.ok(a.cooldown<interval);step(world,Math.max(0,end-world.time)+.1);assert.equal(a.attack,null);assert.equal(a.weaponReady[a.slot],ready);assert.ok(Math.abs(a.cooldown-Math.max(0,ready-world.time))<1e-6);});

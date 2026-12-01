@@ -64,7 +64,7 @@
     "stats": {
       "hp": 19800,
       "en": 675,
-      "cost": 200,
+      "cost": 150,
       "adaptability": {
         "ground": 100,
         "space": 100,
@@ -173,7 +173,19 @@
         "order": 1
       },
       {
-        "key": "EF_100mmMG",
+        "key": "EF_RFF_06_Cannon",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "kit_1": [
+      {
+        "key": "Common_Cqb_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_RFF_06_Cannon",
         "role": "primary",
         "order": 2
       }
@@ -209,18 +221,6 @@
         "order": 1
       },
       {
-        "key": "EF_180mmCannon",
-        "role": "primary",
-        "order": 2
-      }
-    ],
-    "kit_1": [
-      {
-        "key": "Common_Cqb_A",
-        "role": "primary",
-        "order": 1
-      },
-      {
         "key": "EF_RFF_06_Cannon",
         "role": "primary",
         "order": 2
@@ -231,7 +231,7 @@
     "1": [
       "EF_100mmMG",
       "EF_100mmMG_Burst3",
-      "EF_180mmCannon"
+      "EF_RFF_06_Cannon"
     ],
     "2": [
       "EF_180mmCannon",
@@ -275,7 +275,7 @@
           "order": 1
         },
         {
-          "key": "EF_180mmCannon",
+          "key": "EF_RFF_06_Cannon",
           "role": "primary",
           "order": 2
         }

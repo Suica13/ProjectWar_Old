@@ -56,7 +56,7 @@ function drawBakedRegion(ctx,map,cache,b){
  ctx.save();ctx.imageSmoothingEnabled=false;
  for(const t of map.terrainChunks){if(t.x>b.x+b.width||t.y>b.y+b.height||t.x+t.width<b.x||t.y+t.height<b.y)continue;const im=cache.spriteImages[t.file],p=t.padding||0;ctx.drawImage(im,p,p,im.width-p*2,im.height-p*2,t.x,t.y,t.width+.05,t.height+.05);}
  const r={x:b.x,y:b.y,w:b.width,h:b.height};
- for(const s of map.sprites){const dead=cache.destroyedIds.has(s.buildingId);if((dead&&!s.destroyedFile)||!overlap(s,r))continue;ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.angle);paintSprite(ctx,cache.spriteImages[dead?s.destroyedFile:s.file],s);ctx.restore();}
+ for(const s of map.sprites){const dead=cache.destroyedIds.has(s.buildingId);if(s.canopy||(dead&&!s.destroyedFile)||!overlap(s,r))continue;ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.angle);paintSprite(ctx,cache.spriteImages[dead?s.destroyedFile:s.file],s);ctx.restore();}
  for(const o of map.obstacles)if(cache.destroyedIds.has(o.id)&&!map.sprites.some(s=>s.buildingId===o.id&&s.destroyedFile)&&overlap(o,r))paintRubble(ctx,o);
  ctx.restore();
 }
@@ -78,22 +78,28 @@ function paintSprite(ctx,image,s){const x=-s.width*s.pivotX,y=-s.height*s.pivotY
 
 export function drawTreeCanopies(ctx,map,cache,bounds){
  if(!cache?.chunked)return;
- // Reuse the bounded terrain LRU: canopy art changes only when a tree is destroyed.
- // Full-resolution transparent layers preserve individual pixels and actor ordering.
+ // A separate bounded cache also works when terrain comes from pre-baked images.
  cache.canopySprites??=map.sprites.filter(s=>s.canopy);
  if(!cache.canopySprites.length)return;
- const size=cache.chunkSize;
- for(const chunk of cache.chunks.values()){
- const x=chunk.x+2,y=chunk.y+2,w=Math.min(size,map.width-x),h=Math.min(size,map.height-y);
- if(x>bounds.x+bounds.width||y>bounds.y+bounds.height||x+w<bounds.x||y+h<bounds.y)continue;
- if(!chunk.canopy&&!chunk.canopyEmpty){
+ cache.canopyChunks??=new Map();
+ if(cache.canopyVersion!==cache.renderVersion){cache.canopyChunks.clear();cache.canopyVersion=cache.renderVersion;}
+ const size=cache.chunkSize,x0=Math.max(0,Math.floor(bounds.x/size)),y0=Math.max(0,Math.floor(bounds.y/size)),x1=Math.min(Math.ceil(map.width/size)-1,Math.floor((bounds.x+bounds.width)/size)),y1=Math.min(Math.ceil(map.height/size)-1,Math.floor((bounds.y+bounds.height)/size));
+ for(let cy=y0;cy<=y1;cy++)for(let cx=x0;cx<=x1;cx++){
+ const key=cx+','+cy,x=cx*size,y=cy*size,w=Math.min(size,map.width-x),h=Math.min(size,map.height-y);
+ let chunk=cache.canopyChunks.get(key);
+ if(chunk){cache.canopyChunks.delete(key);cache.canopyChunks.set(key,chunk);}else{
  const sprites=cache.canopySprites.filter(s=>!cache.destroyedIds.has(s.buildingId)&&overlap(s,{x,y,w,h}));
- if(!sprites.length){chunk.canopyEmpty=true;continue;}
+ chunk={};
+ if(sprites.length){
  const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.translate(-x,-y);
  for(const s of sprites){g.save();g.translate(s.x,s.y);g.rotate(s.angle);paintSprite(g,cache.spriteImages[s.file],s);g.restore();}
- chunk.canopy=c;
+ chunk.canvas=c;
  }
- if(chunk.canopy)ctx.drawImage(chunk.canopy,x,y);
+ if(cache.canopyChunks.size>=cache.maxChunks){const oldest=cache.canopyChunks.keys().next().value,old=cache.canopyChunks.get(oldest);if(old.canvas)old.canvas.width=old.canvas.height=1;cache.canopyChunks.delete(oldest);}
+ cache.canopyChunks.set(key,chunk);
+ }
+ if(chunk.canvas)ctx.drawImage(chunk.canvas,x,y);
  }
 }
+
 export const aboveTreeCanopy=a=>!!a.flying||(a.elevation||0)>5;

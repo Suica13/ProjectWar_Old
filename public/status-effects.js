@@ -17,3 +17,9 @@ export function updateBurn(world,a,data,dt){
  const span=a.burnTick;a.burnTick=0;
  world.damage(a,world.actors.get(a.burnOwner),{type:'status',damageComponents:{},nativePayload:{},trueDamage:data.unit.stats.hp*.015*span,silent:true},0);
 }
+
+export function recoverStun(world,a,data,clearDP=false){
+ if(clearDP||a.stun==='down')a.dp=0;
+ if(a.stun==='down'&&!clearDP)a.dpProtection=world.time+(data.unit.duel?.staggerRecoveryProtectionDuration??3);
+ a.stun=null;a.stunUntil=0;a.disabledMotion=null;a.boosting=false;
+}

@@ -4,7 +4,7 @@
     "ZN_HeatSword_AF",
     "ZN_Shotgun",
     "ZN_MMP80MG_Common_Shoot_A",
-    "ZN_360mmBazooka_Common_Shoot_A",
+    "ZN_380mmBazooka",
     "ZN_MMP80MG_Burst3_Common_Shoot_A",
     "ZN_MMP80MG_Burst3",
     "Common_Grenade_A",
@@ -15,7 +15,7 @@
     "0": "ZN_HeatSword_AF",
     "1": "ZN_Shotgun",
     "3": "ZN_MMP80MG_Common_Shoot_A",
-    "4": "ZN_360mmBazooka_Common_Shoot_A",
+    "4": "ZN_380mmBazooka",
     "6": "ZN_MMP80MG_Burst3_Common_Shoot_A",
     "7": "ZN_MMP80MG_Burst3",
     "8": "Common_Grenade_A",
@@ -81,9 +81,9 @@
   "attributes": {
     "name": "伊芙利特",
     "stats": {
-      "hp": 43800,
-      "en": 825,
-      "cost": 400,
+      "hp": 45000,
+      "en": 800,
+      "cost": 450,
       "adaptability": {
         "ground": 100,
         "space": 50,
@@ -100,8 +100,8 @@
     },
     "defenses": {
       "shell": {
-        "percent": 7.5,
-        "flat": 62.5
+        "percent": 10,
+        "flat": 65
       },
       "beam": {
         "percent": 2.5,
@@ -137,11 +137,27 @@
         }
       }
     },
-    "boostCapacity": 130,
+    "boostCapacity": 135,
     "combatRole": "raid",
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1,
+    "abilities": [
+      {
+        "id": "assault_armor",
+        "type": "passive",
+        "name": "突击装甲",
+        "icon": "ui/abilities/AssaultArmor.png",
+        "description": "推进器移动时，最终 DP 伤害减少 25%。"
+      },
+      {
+        "id": "melee_combo_control",
+        "type": "passive",
+        "name": "格斗连击控制",
+        "icon": "ui/abilities/CqbPostureControl.png",
+        "description": "格斗动作中，最终 DP 伤害减少 25%。"
+      }
+    ],
     "duel": {
       "boostRecoverSpeed": 25,
       "boostOverHeatRecoverSpeed": 35
@@ -241,7 +257,7 @@
         "order": 1
       },
       {
-        "key": "ZN_360mmBazooka_Common_Shoot_A",
+        "key": "ZN_380mmBazooka",
         "role": "primary",
         "order": 2
       },
@@ -261,7 +277,7 @@
       "ZN_MMP80MG_Common_Shoot_A",
       "ZN_MMP80MG_Burst3_Common_Shoot_A",
       "ZN_Shotgun",
-      "ZN_360mmBazooka_Common_Shoot_A"
+      "ZN_380mmBazooka"
     ],
     "2": [
       "Common_Grenade_A",

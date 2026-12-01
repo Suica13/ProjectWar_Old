@@ -1,11 +1,10 @@
 {
   "id": "ZN_120mmMG_Common_Shoot_A",
-  "name": "120mm机枪 · [A动画]",
+  "name": "120mm机枪 [Common_Shoot_A]",
   "sourceUnit": "MS_06G",
-  "mountType": "handheld",
   "weapon": {
-    "id": "ZN_120mmMG",
-    "name": "120mm机枪",
+    "id": "ZN_120mmMG_Common_Shoot_A",
+    "name": "120mm机枪 [Common_Shoot_A]",
     "sourceName": "ZN_120mmMG",
     "slot": "primary",
     "clip": "Common_Shoot_A",
@@ -110,8 +109,9 @@
       "startAnimation": null
     },
     "changeHeldWeapon": true,
+    "category": "machine_gun",
     "nativeTiming": {
-      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG.gw",
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_TwoHand.gw",
       "barrel": "ZN_120mmMG",
       "entry": "hiddenAction_ZN_120mmMG_Fire",
       "cooldown": 2,
@@ -137,12 +137,28 @@
         "hiddenAction_SetAttackingOff"
       ]
     },
-    "category": "machine_gun",
-    "rangeRole": "short_secondary",
+    "displayIndex": 0,
     "level": 1,
-    "levelSource": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG.gw",
+    "levelSource": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_TwoHand.gw",
+    "localization": {
+      "zh": {
+        "name": "120mm机枪"
+      },
+      "en": {
+        "name": "120mm MG [Single-Hand]"
+      },
+      "ja": {
+        "name": "120mmマシンガン [片手]"
+      }
+    },
     "source": {
-      "file": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG.gw",
+      "file": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_TwoHand.gw",
+      "barrelX": 11,
+      "barrelY": 30,
+      "damageComponents": {
+        "shell": 575
+      },
+      "projectileCount": 1,
       "barrels": [
         {
           "id": "ZN_120mmMG",
@@ -162,31 +178,10 @@
         }
       ]
     },
-    "localization": {
-      "zh": {
-        "name": "120mm机枪"
-      },
-      "en": {
-        "name": "120mm Machine Gun"
-      },
-      "ja": {
-        "name": "120mmマシンガン"
-      }
-    },
     "requiredParts": [
       "rightArm"
     ],
-    "legacyBalance": {
-      "damageComponents": {
-        "shell": 150
-      },
-      "damagePerShot": 150,
-      "en": 0
-    },
     "icon": "ui/weapon-icons/MachineGun_1.png",
-    "switchAnimation": true,
-    "displayIndex": 0,
-    "balanceStatus": "template",
     "template": "machine_gun_auto",
     "type": "shell",
     "min": 2,
@@ -277,6 +272,7 @@
     "fireMode": "auto",
     "presentationFamily": "machine_gun",
     "balanceTemplate": "EF_100mmMG",
+    "balanceStatus": "template",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 25,
     "parameters": {
@@ -295,7 +291,7 @@
       "shotEN": 0,
       "hold": 2,
       "explosionRadius": 0,
-      "explosionDamage": 950,
+      "explosionDamage": 1000,
       "lock": 3,
       "turn": 160.42818263663048,
       "tracking": 1.0416666666666667,
@@ -306,7 +302,7 @@
       "pellets": 1,
       "pelletSpread": 24,
       "charge": 2,
-      "damage2": 1425,
+      "damage2": 1500,
       "speed2": 2250,
       "lifetime2": 1.0416666666666667,
       "spread2": 5,
@@ -335,13 +331,10 @@
         "dp": 85
       }
     },
-    "editorOverrides": {
-      "switchAnimation": true,
-      "tuning.switchTime": 0.5
-    },
     "boostSpeedPenalty": -15,
     "turnSpeedPenalty": -5,
-    "mobilityModifierVersion": 1
+    "mobilityModifierVersion": 1,
+    "switchAnimation": true
   },
   "presentation": {
     "layers": [
@@ -369,7 +362,7 @@
         ]
       },
       {
-        "name": "ZN_120mmMG",
+        "name": "ZN_120mmMG_Common_Shoot_A",
         "texture": "ZN_120mmMG.png",
         "bone": "RightArm",
         "order": 5.5,
@@ -384,7 +377,7 @@
             "kit_0"
           ],
           "weaponDisplayIndex": 0,
-          "heldWeapon": "ZN_120mmMG"
+          "heldWeapon": "ZN_120mmMG_Common_Shoot_A"
         },
         "requiredParts": [
           "rightArm"
@@ -862,6 +855,7 @@
       "ZN_120mmMG.png": "shared/equipment/72ff468788104e4bd48141a0116ecc8408739c79388acb5581abfd74be4e3643.png"
     }
   },
+  "mountType": "handheld",
   "nativeBalanceSource": {
     "file": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG.gw",
     "damageComponents": {
@@ -869,5 +863,5 @@
     }
   },
   "compatibleUnits": [],
-  "libraryNumber": 252
+  "libraryNumber": 560
 }

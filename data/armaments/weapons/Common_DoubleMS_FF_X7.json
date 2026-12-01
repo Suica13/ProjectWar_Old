@@ -69,7 +69,6 @@
     },
     "changeHeldWeapon": false,
     "muzzleEffects": [
-      "BZ_Fire_1_S",
       "BZ_Fire_1_S"
     ],
     "category": "missile",

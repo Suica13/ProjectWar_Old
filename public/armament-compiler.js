@@ -9,7 +9,7 @@ const unsupportedStats=new Set(['accuracy','actionPoints','actionCost','hit','hi
 export function stripTurnBasedStats(value){if(Array.isArray(value)){for(const x of value)stripTurnBasedStats(x);}else if(value&&typeof value==='object'){for(const key of Object.keys(value)){if(unsupportedStats.has(key))delete value[key];else stripTurnBasedStats(value[key]);}}return value;}
 const pick=(value,keys)=>Object.fromEntries(keys.filter(k=>value?.[k]!==undefined).map(k=>[k,clone(value[k])]));
 export function projectWarAttributes(a){
- const out=pick(a,['name','stats','attackBonuses','defenses','shield','boostCapacity','combatRole','resistanceImportVersion','durabilityImportVersion','energyImportVersion','animationOverrides']);
+ const out=pick(a,['name','stats','attackBonuses','defenses','shield','boostCapacity','combatRole','resistanceImportVersion','durabilityImportVersion','energyImportVersion','animationOverrides','abilities']);
  if(out.stats){out.stats=pick(out.stats,['hp','en','cost','adaptability']);if(out.stats.adaptability)out.stats.adaptability=pick(out.stats.adaptability,['ground','space','water','air','atmosphere']);}
  if(out.stats?.adaptability?.water===50)out.stats.adaptability.water=75;
  if(a.duel)out.duel=pick(a.duel,['dpMax','boostFuelUsePerSecond','boostRecoverSpeed','boostOverHeatRecoverSpeed']);
@@ -56,6 +56,10 @@ export function compileArmaments(source,armory){
   if(!c||!profile)throw Error(`Missing unit armament configuration: ${id}`);
   model.unit.layers=clone(profile.layers);model.unit.materials.textures=clone(profile.materials);model.animations=clone(profile.animations);
   if(c.attributes){const attributes=projectWarAttributes(c.attributes);if(attributes.duel)attributes.duel={...model.unit.duel,...attributes.duel};Object.assign(model.unit,attributes,{id});}
+  if(model.unit.abilities?.some(s=>s.id==='hover_movement')&&!model.unit.layers.some(l=>/HoverMove/i.test(l.texture||''))){
+   model.unit.layers.push({name:'SkillHover',bone:'Pelvis',texture:'HoverMove_1.png',order:0,scale:.35,offset:{x:0,y:-5},alpha:.5,frames:6,frameFps:10,visibleWhen:{moving:true,onLand:true}});
+   model.unit.materials.textures['HoverMove_1.png']='@/units/MS_09/textures/HoverMove_1.png';
+  }
   if(c.shieldId){
    const shield=armory.shields?.[c.shieldId];if(!shield)throw Error(`${id}: unknown shield ${c.shieldId}`);
    model.unit.shield={id:c.shieldId,hp:shield.hp,defenses:clone(shield.defenses)};
@@ -70,6 +74,7 @@ export function compileArmaments(source,armory){
   for(const key of [model.shieldEquipment.default,...model.shieldEquipment.candidates].filter(Boolean)){
    const s=armory.shields[key];if(!s?.art)throw Error(`${id}: unknown shield ${key}`);
    model.unit.materials.textures['Shield_'+key]='@/'+s.art;
+   if(s.loadedArt)model.unit.materials.textures['Shield_'+key+'_Loaded']='@/'+s.loadedArt;
    if(s.phaseArt)model.unit.materials.textures['Shield_'+key+'_PS']='@/'+s.phaseArt;
   }
   model.unit.wip=!!c.wip;
@@ -87,7 +92,7 @@ export function compileArmaments(source,armory){
   for(const key of allowed)if(!armory.weapons[key]||armory.weapons[key].mountType!=='handheld')throw Error(`${id}: unknown handheld weapon ${key} (fixed weapons cannot be shared)`);
   const slots=new Map([...Object.entries(c.fixedSlots).map(([slot,w])=>[Number(slot),fixedWeapon(w)])]);
   const keys=new Map(),used=new Set();
-  for(const [slot,key]of Object.entries(c.fixedSlots)){const e=armory.weapons[key];if(e&&!e.compatibleUnits?.includes(id)){keys.set(Number(slot),key);used.add(key);}}
+  for(const [slot,key]of Object.entries(c.fixedSlots)){const e=armory.weapons[key];if(e&&(!e.compatibleUnits?.includes(id)||e.presentation.layers.some(l=>l.ammoWeapon))){keys.set(Number(slot),key);used.add(key);}}
   for(const [slot,key] of Object.entries(c.handheldSlots)){
    if(slots.has(Number(slot))&&!(Number(slot)===0&&slots.get(0).id.startsWith('Common_Cqb')))throw Error(`${id}: slot ${slot} is occupied by a fixed weapon`);
    if(!allowed.has(key)||!armory.weapons[key])throw Error(`${id}: weapon not allowed: ${key}`);

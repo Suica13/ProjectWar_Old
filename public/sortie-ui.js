@@ -1,3 +1,4 @@
+import {formationEligibility,FORMATION_REASONS} from './formation-rules.js';
 import {resultsMarkup,resultsStyle,renderBattleResults} from './battle-results.js';
 import {allowedInFactionBattle} from './faction-rules.js';
 import {installMapRadar,refreshMapRadar,DeploymentMapZoom} from './map-radar.js';
@@ -136,7 +137,7 @@ export class SortieUI {
       }
     };
   }
-  available(){return (this.me?.deploymentRoster??formationLoadouts(this.data,this.base.profile)).map((c,formationSlot)=>({...c,formationSlot})).filter(c=>c.unit&&allowedInFactionBattle(unitData(this.data,c.unit).unit,this.lastState?.match.factionRules,this.me?.team)&&(this.me?.unitReadyAt?.[c.formationSlot]||0)<=(this.time||0));}
+  available(){return formationEligibility(this.data,this.me?.deploymentRoster??formationLoadouts(this.data,this.base.profile),this.lastState?.match.factionRules,this.me?.team).available.map(c=>({...c,formationSlot:c.index})).filter(c=>(this.me?.unitReadyAt?.[c.formationSlot]||0)<=(this.time||0));}
   syncChoice(){if(this.phase!=="selection")this.actions.selectDeployment?.({unit:this.selected,kit:this.kit(this.selected),formationSlot:this.selectedIndex},this.spawnId);}
   kit(id, index = this.selectedIndex) {
     const roster = this.me?.deploymentRoster || formationLoadouts(this.data,this.base.profile);
@@ -260,7 +261,7 @@ export class SortieUI {
     this.lastState=state;
     this.me = me;
     this.phase=state.match.phase;this.time=state.time;
-    if(state.match.training&&me.awaitingSortie&&this.panel.hidden)this.open();
+    if(state.match.training&&me.awaitingSortie&&me.dead<=0&&this.panel.hidden)this.open();
     if (!this.panel.hidden && me.deploymentRoster && this.rosterKey !== JSON.stringify(me.deploymentRoster.map(c => [c.unit,c.kit]))) this.open();
     const intro=state.match.introElapsed||0,selection=this.phase==="selection",preparing=!!this.phase&&this.phase!=="active";
     const fade=document.getElementById("battleFade"),start=document.getElementById("battleStartCutin"),count=document.getElementById("selectionCountdown");
@@ -268,11 +269,14 @@ export class SortieUI {
     const confirm=document.getElementById("confirmDeployment");
     const choices=this.available(),available=choices.length>0;
     if(me.hp<=0&&!choices.some(c=>c.formationSlot===this.selectedIndex)&&available){this.selectedIndex=choices[0].formationSlot;this.selected=choices[0].unit;this.syncChoice();}
+    const legality=formationEligibility(this.data,me.deploymentRoster??formationLoadouts(this.data,this.base.profile),state.match.factionRules,me.team);
     for(const card of document.querySelectorAll("#sortieCards button")){
       const index=Number(card.dataset.formationSlot),left=Math.max(0,(me.unitReadyAt?.[index]||0)-state.time);
-      const blocked=!allowedInFactionBattle(unitData(this.data,card.dataset.unit).unit,state.match.factionRules,me.team);
+      const entry=legality.entries[index],blocked=!entry?.allowed;
       card.disabled=left>0||blocked;card.classList.toggle("selected",index===this.selectedIndex);
-      card.querySelector(".unit-ready-countdown").textContent=blocked?"不符合阵营规则":left>0?`\u6574\u5907\u4e2d ${Math.ceil(left)}秒`:"";
+      const label=card.querySelector('.unit-ready-countdown');label.className='unit-ready-countdown status-tag '+(blocked?'invalid':left>0?'preparing':'healthy');
+      label.textContent=blocked?entry.reasons.map(r=>FORMATION_REASONS[r]).join(' / '):left>0?`\u6574\u5907\u4e2d ${Math.ceil(left)}s`:'\u72b6\u6001\u826f\u597d';
+
     }
     if(!selection&&me.hp<=0&&me.dead<=0&&available&&this.readyDeath!==me.clipStart){this.readyDeath=me.clipStart;this.syncChoice();}
     confirm.disabled=selection||!available||me.dead>0;confirm.classList.toggle("opening",selection&&available);
@@ -329,7 +333,7 @@ export class SortieUI {
       }
     toast.hidden = ended || !(state.time < (this.killToastUntil || 0));
     const death = document.getElementById("death");
-    death.hidden = ended || me.hp > 0 || me.dead <= 0;
+    death.hidden = state.match.training || ended || me.hp > 0 || me.dead <= 0;
     death.textContent = `等待复活中 ${Math.ceil(me.dead)}`;
     const feed = document.getElementById("killFeed");
     const entries = (state.killFeed || []).filter(k => state.time - k.t < 10);

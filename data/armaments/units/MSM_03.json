@@ -32,9 +32,9 @@
   "attributes": {
     "name": "战蟹",
     "stats": {
-      "hp": 37000,
-      "en": 750,
-      "cost": 250,
+      "hp": 45000,
+      "en": 550,
+      "cost": 375,
       "adaptability": {
         "ground": 90,
         "space": 50,
@@ -45,14 +45,14 @@
     },
     "attackBonuses": {
       "shooting": 10,
-      "melee": 15,
+      "melee": 17.5,
       "shell": 0,
       "beam": 0
     },
     "defenses": {
       "shell": {
-        "percent": 10,
-        "flat": 125
+        "percent": 15,
+        "flat": 150
       },
       "beam": {
         "percent": 2.5,
@@ -64,7 +64,7 @@
       },
       "dp": {
         "percent": 10,
-        "flat": 12.5
+        "flat": 15
       }
     },
     "shield": {
@@ -88,15 +88,31 @@
         }
       }
     },
-    "boostCapacity": 115,
-    "combatRole": "general",
+    "boostCapacity": 110,
+    "combatRole": "raid",
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1,
     "duel": {
       "boostRecoverSpeed": 25,
       "boostOverHeatRecoverSpeed": 35
-    }
+    },
+    "abilities": [
+      {
+        "id": "assault_armor",
+        "type": "passive",
+        "name": "突击装甲",
+        "icon": "ui/abilities/AssaultArmor.png",
+        "description": "推进器移动时，最终 DP 伤害减少 25%。"
+      },
+      {
+        "id": "melee_combo_control",
+        "type": "passive",
+        "name": "格斗连击控制",
+        "icon": "ui/abilities/CqbPostureControl.png",
+        "description": "格斗动作中，最终 DP 伤害减少 25%。"
+      }
+    ]
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MSM_03/MSM_03.ini",
@@ -111,8 +127,8 @@
   "mobility": {
     "moveSpeed": 0.6041666666666666,
     "boostSpeed": 1.2083333333333333,
-    "moveRotateSpeed": 110.94366926962348,
-    "boostRotateSpeed": 110.94366926962348,
+    "moveRotateSpeed": 100,
+    "boostRotateSpeed": 100,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -139,7 +155,7 @@
     "baseTurnSpeed": 1.5,
     "shieldSpeed": 1
   },
-  "wip": true,
+  "wip": false,
   "kitEquipment": {
     "standard": [
       {

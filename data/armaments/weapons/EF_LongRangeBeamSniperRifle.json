@@ -18,7 +18,7 @@
       "file": "../../sounds/BeamCannon_1.ogg",
       "volume": 0.6
     },
-    "damagePerShot": 10000,
+    "damagePerShot": 15000,
     "hitsPerShot": 1,
     "attack": {
       "steps": [
@@ -63,8 +63,8 @@
       "groundTarget": false
     },
     "damageComponents": {
-      "beam": 7500,
-      "beamAP": 2500
+      "beam": 10000,
+      "beamAP": 5000
     },
     "partBreakModifier": 1,
     "muzzleEffects": [
@@ -74,7 +74,7 @@
     "nativePayload": {
       "BeamDamage": 6000,
       "BeamAPDamage": 4000,
-      "DpDamage": 375,
+      "DpDamage": 500,
       "PartBreakModifier": 1,
       "CockpitBreakModifier": 1,
       "PilotDamageModifier": 1,
@@ -183,11 +183,11 @@
       "reload": 0,
       "interval": 2.5,
       "windup": 0,
-      "speed": 3125,
+      "speed": 3250,
       "range": 1500,
       "switchTime": 0.5,
       "projectileSpeedMultiplier": 8,
-      "lifetime": 1.875
+      "lifetime": 2
     },
     "energyMode": "heat",
     "energyCost": 75,
@@ -198,7 +198,7 @@
       "recovery": 7.5,
       "overheatRecovery": 10
     },
-    "icon": "ui/weapon-icons/BeamRifle_1.png",
+    "icon": "ui/weapon-icons/BeamSniperRifle_1.png",
     "balanceStatus": "placeholder",
     "template": "sniper_single",
     "accuracyDefaultsVersion": 1,
@@ -209,8 +209,8 @@
       "burstInterval": 0.1,
       "count": 1,
       "damage": 15000,
-      "speed": 3125,
-      "lifetime": 1.875,
+      "speed": 3250,
+      "lifetime": 2,
       "spread": 15,
       "magazine": 0,
       "reload": 0,
@@ -223,6 +223,7 @@
       "lock": 3,
       "turn": 160.42818263663048,
       "tracking": 0.78125,
+      "durability": 100,
       "vulnerable": [
         "melee",
         "vulcan"
@@ -250,16 +251,16 @@
     "burst": {
       "count": 1,
       "interval": 0,
-      "cooldown": 1
+      "cooldown": 2.5
     },
     "scopeExtraPercent": 50,
     "damageProfile": {
       "direct": {
         "components": {
-          "beam": 11250,
-          "beamAP": 3750
+          "beam": 10000,
+          "beamAP": 5000
         },
-        "dp": 375
+        "dp": 500
       }
     },
     "editorOverrides": {

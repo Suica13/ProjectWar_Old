@@ -1,10 +1,10 @@
 {
   "id": "ZN_120mmMG_Lv2",
-  "name": "120mm机枪 · [Two · Handed · A动画] 2 级",
+  "name": "120mm机枪 [TwoHand] Lv2",
   "sourceUnit": "MS_06F",
   "weapon": {
     "id": "ZN_120mmMG_Lv2",
-    "name": "120mm机枪 2 级",
+    "name": "120mm机枪 [TwoHand] Lv2",
     "sourceName": "ZN_120mmMG",
     "slot": "primary",
     "clip": "Common_Shoot_Two_Handed_A",
@@ -143,6 +143,12 @@
     "localization": {
       "zh": {
         "name": "120mm机枪 Lv2"
+      },
+      "en": {
+        "name": "120mm MG [Two-Hand] Lv2"
+      },
+      "ja": {
+        "name": "120mmマシンガン [両手] Lv2"
       }
     },
     "source": {
@@ -680,5 +686,6 @@
     "animation": "Two_Handed_A动画",
     "nativeLevelOne": "ZN_120mmMG__lv1"
   },
-  "compatibleUnits": []
+  "compatibleUnits": [],
+  "libraryNumber": 559
 }

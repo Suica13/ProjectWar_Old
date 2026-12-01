@@ -37,3 +37,18 @@ test('local editor overwrites source and runtime, rejects stale edits and unauth
  }
  }finally{if(server)await new Promise(resolve=>server.close(resolve));fs.rmSync(root,{recursive:true,force:true});}
 });
+
+
+test('stale editor saves unrelated entries without overwriting external changes and rejects same-entry conflicts',()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'projectwar-editor-merge-'));
+ try{
+  fs.cpSync('data/armaments',path.join(root,'data/armaments'),{recursive:true});fs.mkdirSync(path.join(root,'public/assets'),{recursive:true});fs.copyFileSync('public/assets/rgm79.json',path.join(root,'public/assets/rgm79.json'));
+  const store=editorStore(root),snapshot=store.data(),key='EF_HypeBazooka',original=snapshot.armory.weapons[key],edited=structuredClone(original);edited.weapon.name='Edited weapon';
+  const file=path.join(root,'data/armaments/units/RGM_79.json'),unit=JSON.parse(fs.readFileSync(file));unit.attributes.stats.hp+=100;fs.writeFileSync(file,JSON.stringify(unit));
+  const body={token:snapshot.saveToken,revision:snapshot.revision,patch:{weapons:{[key]:edited}},base:{weapons:{[key]:original}}};
+  const result=store.save(body);assert.equal(result.armory.units.RGM_79.attributes.stats.hp,unit.attributes.stats.hp);assert.equal(result.armory.weapons[key].weapon.name,'Edited weapon');
+  assert.equal(JSON.parse(fs.readFileSync(file)).attributes.stats.hp,unit.attributes.stats.hp);
+  edited.weapon.name='Stale overwrite';assert.throws(()=>store.save(body),e=>e.status===409&&e.message.includes(key));
+  assert.equal(store.data().armory.weapons[key].weapon.name,'Edited weapon');
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+});

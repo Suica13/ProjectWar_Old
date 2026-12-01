@@ -74,7 +74,6 @@
     "changeHeldWeapon": true,
     "partBreakModifier": 1,
     "muzzleEffects": [
-      "Beam_Fire_1_Yellow",
       "Beam_Fire_1_Yellow"
     ],
     "category": "beam_shotgun",

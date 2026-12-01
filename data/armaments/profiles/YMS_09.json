@@ -9410,7 +9410,7 @@
   "originalSlots": {
     "0": "ZN_HeatSaber_A",
     "1": "ZN_120mmMG",
-    "3": "ZN_360mmBazooka_Common_Shoot_A"
+    "3": "ZN_380mmBazooka"
   },
   "originalKitMelee": {},
   "originalKitSlots": {
@@ -9995,7 +9995,39 @@
       },
       "weapon": {}
     },
-    "ZN_360mmBazooka_Common_Shoot_A": {
+    "ZN_MS_09_ChestBeam": {
+      "presentation": {
+        "layers": [],
+        "animations": {},
+        "textures": {}
+      },
+      "weapon": {
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": -6,
+                "y": 5
+              }
+            }
+          ]
+        }
+      }
+    },
+    "Common_Push_A": {
+      "weapon": {
+        "muzzle": {
+          "bone": "Body",
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "requiredParts": []
+      }
+    },
+    "ZN_380mmBazooka": {
       "presentation": {
         "layers": [
           {
@@ -10023,7 +10055,7 @@
             ]
           },
           {
-            "name": "ZN_360mmBazooka",
+            "name": "ZN_380mmBazooka",
             "texture": "ZN_360mmBazooka.png",
             "bone": "RightArm",
             "order": 6.5,
@@ -10516,10 +10548,34 @@
         }
       },
       "weapon": {
+        "clip": "Common_Shoot_A",
+        "attack": {
+          "steps": [
+            {
+              "weaponDisplayIndex": 0,
+              "delay": 0
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1.25,
+              "requiredParts": [],
+              "delay": 0.35
+            },
+            {
+              "delay": 0.3
+            }
+          ],
+          "startAnimation": null
+        },
         "muzzle": {
           "mounts": [
             {
-              "layer": "ZN_360mmBazooka",
+              "layer": "ZN_380mmBazooka",
               "point": {
                 "x": 1.0205389992894611e-15,
                 "y": -16.666666666666668
@@ -10527,39 +10583,11 @@
             }
           ]
         },
-        "displayIndex": 0
-      }
-    },
-    "ZN_MS_09_ChestBeam": {
-      "presentation": {
-        "layers": [],
-        "animations": {},
-        "textures": {}
-      },
-      "weapon": {
-        "muzzle": {
-          "mounts": [
-            {
-              "bone": "Body",
-              "offset": {
-                "x": -6,
-                "y": 5
-              }
-            }
-          ]
-        }
-      }
-    },
-    "Common_Push_A": {
-      "weapon": {
-        "muzzle": {
-          "bone": "Body",
-          "offset": {
-            "x": 0,
-            "y": 0
-          }
-        },
-        "requiredParts": []
+        "displayIndex": 0,
+        "changeHeldWeapon": true,
+        "requiredParts": [
+          "rightArm"
+        ]
       }
     }
   }

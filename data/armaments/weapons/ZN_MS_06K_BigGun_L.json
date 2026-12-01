@@ -89,7 +89,7 @@
         "hiddenAction_SetAttackingOff"
       ]
     },
-    "category": "machine_gun",
+    "category": "missile",
     "rangeRole": "short_secondary",
     "level": 1,
     "levelSource": "Units/BattleUnits/Weapon/Shell/ZN_MS_06K_BigGun.gw",
@@ -145,7 +145,7 @@
       "damagePerShot": 150,
       "en": 0
     },
-    "icon": "ui/weapon-icons/Ciws_1.png",
+    "icon": "ui/weapon-icons/Missile_1.png",
     "switchAnimation": true,
     "displayIndex": 0,
     "availability": {
@@ -172,25 +172,24 @@
     "hitsPerShot": 1,
     "partBreakModifier": 1,
     "projectile": {
-      "texture": "../../projectiles/MG_1.png",
-      "scale": 0.5,
+      "texture": "../../projectiles/Missile_3.png",
+      "scale": 0.35,
       "speed": 75,
-      "forwardOffset": -10,
+      "forwardOffset": -5,
       "rotation": 0,
       "trail": {
-        "kind": "tracer",
-        "texture": "projectiles/MG_1.png",
-        "color": "#ffe4a0",
-        "lifetime": 0.065,
-        "alpha": 1,
-        "width": 3,
-        "glow": 4,
-        "opaque": true
+        "kind": "smoke",
+        "texture": "effects/trails/RocketTrailLine_1.png",
+        "color": "#dddddd",
+        "lifetime": 0.34,
+        "alpha": 0.35,
+        "width": 15.2,
+        "glow": 0
       },
       "alpha": 1,
       "spreadAngle": 5
     },
-    "hitEffect": "MG_Hit_1",
+    "hitEffect": "Explosion_Hit_1_S",
     "sound": {
       "file": "../../sounds/Missile_1.ogg",
       "volume": 0.15
@@ -202,7 +201,7 @@
       "space": 1
     },
     "muzzleEffects": [
-      "MG_Fire_1"
+      "BZ_Fire_1"
     ],
     "nativePayload": {
       "ShellDamage": 900,
@@ -233,7 +232,7 @@
       }
     },
     "tuning": {
-      "magazine": 25,
+      "magazine": 8,
       "reload": 2.5,
       "interval": 0.13,
       "windup": 0,
@@ -245,15 +244,17 @@
     "energyCost": 0,
     "reloadEnergy": 60,
     "infiniteAmmo": false,
-    "fireMode": "auto",
-    "presentationFamily": "machine_gun",
+    "fireMode": "burst",
+    "presentationFamily": "missile",
     "balanceTemplate": "EF_100mmMG",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
     "parameters": {
-      "kind": "mg_auto",
+      "kind": "missile",
       "spread": 3,
-      "switchTime": 0.5
+      "switchTime": 0.5,
+      "count": 4,
+      "magazine": 8
     },
     "editorOverrides": {
       "switchAnimation": true,
@@ -261,7 +262,59 @@
     },
     "boostSpeedPenalty": 0,
     "turnSpeedPenalty": 0,
-    "mobilityModifierVersion": 1
+    "mobilityModifierVersion": 1,
+    "nativeProjectilePresentation": {
+      "texture": "../../projectiles/Missile_3.png",
+      "scale": 0.35,
+      "forwardOffset": -5,
+      "rotation": 0
+    },
+    "nativeMissileCycle": true,
+    "fireCycle": [
+      {
+        "time": 0.0,
+        "barrel": 0
+      },
+      {
+        "time": 0.1,
+        "barrel": 1
+      },
+      {
+        "time": 0.2,
+        "barrel": 0
+      },
+      {
+        "time": 0.30000000000000004,
+        "barrel": 1
+      }
+    ],
+    "volley": {
+      "count": 4,
+      "interval": 0.1,
+      "schedule": [
+        {
+          "time": 0.0,
+          "barrel": 0
+        },
+        {
+          "time": 0.1,
+          "barrel": 1
+        },
+        {
+          "time": 0.2,
+          "barrel": 0
+        },
+        {
+          "time": 0.30000000000000004,
+          "barrel": 1
+        }
+      ]
+    },
+    "burst": {
+      "count": 4,
+      "interval": 0.1,
+      "cooldown": 0.13
+    }
   },
   "presentation": {
     "layers": [

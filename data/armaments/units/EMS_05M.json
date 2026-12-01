@@ -100,7 +100,16 @@
     "duel": {
       "boostRecoverSpeed": 25,
       "boostOverHeatRecoverSpeed": 35
-    }
+    },
+    "abilities": [
+      {
+        "id": "hover_movement",
+        "type": "passive",
+        "name": "气垫机能",
+        "icon": "units/MS_09/textures/HoverMove_1.png",
+        "description": "使用气垫移动动画与地面特效，推进移动时增加惯性。"
+      }
+    ]
   },
   "mobility": {
     "moveSpeed": 0.7541666666666667,

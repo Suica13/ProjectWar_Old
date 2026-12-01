@@ -9,7 +9,9 @@
     "EF_BeamSaber_AF",
     "GBO2_EF_BeamSaber_Double_DBDF",
     "EF_BeamSaber_Double_DBDF",
-    "EF_BeamSaber_Double_AALDF"
+    "EF_BeamSaber_Double_AALDF",
+    "Reserved_primary_3",
+    "Common_Grenade_A"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_A",
@@ -20,7 +22,9 @@
     "6": "EF_BeamSaber_AF",
     "7": "GBO2_EF_BeamSaber_Double_DBDF",
     "8": "EF_BeamSaber_Double_DBDF",
-    "9": "EF_BeamSaber_Double_AALDF"
+    "9": "EF_BeamSaber_Double_AALDF",
+    "10": "Reserved_primary_3",
+    "11": "Common_Grenade_A"
   },
   "fixedSlots": {
     "2": "Common_DoubleVulcan_MS"
@@ -86,9 +90,9 @@
   "attributes": {
     "name": "吉姆",
     "stats": {
-      "hp": 31000,
-      "en": 1125,
-      "cost": 250,
+      "hp": 30000,
+      "en": 800,
+      "cost": 300,
       "adaptability": {
         "ground": 100,
         "space": 100,
@@ -121,11 +125,20 @@
         "flat": 7.5
       }
     },
-    "boostCapacity": 115,
+    "boostCapacity": 125,
     "combatRole": "general",
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1,
+    "abilities": [
+      {
+        "id": "emergency_evasion",
+        "type": "passive",
+        "name": "紧急回避",
+        "icon": "ui/abilities/EmergencyEvasionController.png",
+        "description": "0.3 秒内双击推进键，耗尽推进器，解除硬直并清空 DP，沿输入方向回避。"
+      }
+    ],
     "duel": {
       "boostRecoverSpeed": 25,
       "boostOverHeatRecoverSpeed": 35
@@ -147,10 +160,10 @@
     ]
   },
   "mobility": {
-    "moveSpeed": 0.7541666666666667,
-    "boostSpeed": 1.6083333333333332,
-    "moveRotateSpeed": 125.26761414789407,
-    "boostRotateSpeed": 125.26761414789407,
+    "moveSpeed": 0.7708333333333334,
+    "boostSpeed": 1.6041666666666667,
+    "moveRotateSpeed": 120,
+    "boostRotateSpeed": 120,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -177,18 +190,23 @@
     "baseTurnSpeed": 1.75,
     "shieldSpeed": 0.95
   },
-  "wip": true,
+  "wip": false,
   "kitEquipment": {
     "beam_spray": [
       {
-        "key": "EF_BeamSaber_A",
+        "key": "EF_BeamSaber_AF",
         "role": "primary",
         "order": 1
       },
       {
-        "key": "EF_90mmMG_Burst3",
+        "key": "EF_90mmMG",
         "role": "primary",
         "order": 2
+      },
+      {
+        "key": "Reserved_primary_3",
+        "role": "primary",
+        "order": 3
       },
       {
         "key": "Common_DoubleVulcan_MS",
@@ -229,18 +247,213 @@
         "role": "secondary",
         "order": 1
       }
+    ],
+    "__preset_player": [
+      {
+        "key": "EF_BeamSaber_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_90mmMG",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Reserved_primary_3",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_DoubleVulcan_MS",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_ai_0": [
+      {
+        "key": "EF_BeamSaber_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_90mmMG",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Reserved_primary_3",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_DoubleVulcan_MS",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_ai_1": [
+      {
+        "key": "EF_BeamSaber_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_BeamSprayGun",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Reserved_primary_3",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_DoubleVulcan_MS",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_ai_2": [
+      {
+        "key": "EF_BeamSaber_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_90mmMG",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Reserved_primary_3",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_DoubleVulcan_MS",
+        "role": "secondary",
+        "order": 1
+      }
     ]
   },
   "mainWeaponSlots": {
     "0": [
-      "EF_BeamSaber_A",
       "EF_BeamSaber_AF",
-      "EF_BeamSaber_Double_AALDF"
+      "EF_BeamSaber_A"
     ],
-    "2": []
+    "1": [
+      "EF_90mmMG",
+      "EF_BeamSprayGun",
+      "EF_90mmMG_Burst3",
+      "EF_HypeBazooka"
+    ],
+    "2": [
+      "Reserved_primary_3",
+      "Common_Grenade_A"
+    ]
   },
   "shieldId": "EF_EarlyStandardTypeShield_Red_B",
   "shieldBindings": {
     "EF_EarlyStandardTypeShield_Red_B.png": "EF_EarlyStandardTypeShield_Red_B"
-  }
+  },
+  "acquisitionPreset": [
+    {
+      "key": "EF_BeamSaber_AF",
+      "role": "primary",
+      "order": 1
+    },
+    {
+      "key": "EF_90mmMG",
+      "role": "primary",
+      "order": 2
+    },
+    {
+      "key": "Reserved_primary_3",
+      "role": "primary",
+      "order": 3
+    },
+    {
+      "key": "Common_DoubleVulcan_MS",
+      "role": "secondary",
+      "order": 1
+    }
+  ],
+  "aiPresets": [
+    {
+      "name": "AI 武器组 1",
+      "rows": [
+        {
+          "key": "EF_BeamSaber_AF",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "EF_90mmMG",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "Reserved_primary_3",
+          "role": "primary",
+          "order": 3
+        },
+        {
+          "key": "Common_DoubleVulcan_MS",
+          "role": "secondary",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "AI 武器组 2",
+      "rows": [
+        {
+          "key": "EF_BeamSaber_AF",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "EF_BeamSprayGun",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "Reserved_primary_3",
+          "role": "primary",
+          "order": 3
+        },
+        {
+          "key": "Common_DoubleVulcan_MS",
+          "role": "secondary",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "AI 武器组 3",
+      "rows": [
+        {
+          "key": "EF_BeamSaber_AF",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "EF_90mmMG",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "Reserved_primary_3",
+          "role": "primary",
+          "order": 3
+        },
+        {
+          "key": "Common_DoubleVulcan_MS",
+          "role": "secondary",
+          "order": 1
+        }
+      ]
+    }
+  ]
 }

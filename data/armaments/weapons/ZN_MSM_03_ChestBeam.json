@@ -13,9 +13,9 @@
     "clip": "Common_Cannon_Shoot_A",
     "slot": "primary",
     "sourceName": "ZN_MSM_03_ChestBeam",
-    "damagePerShot": 1000,
+    "damagePerShot": 800,
     "damageComponents": {
-      "beam": 1000
+      "beam": 800
     },
     "hitsPerShot": 1,
     "attack": {
@@ -68,20 +68,21 @@
         "width": 7,
         "glow": 16
       },
-      "spreadAngle": 5,
-      "speedVariation": 0.25
+      "spreadAngle": 2.5,
+      "speedVariation": 0.25,
+      "groundTarget": false,
+      "spreadDegrees": 12
     },
     "changeHeldWeapon": true,
     "partBreakModifier": 1,
     "muzzleEffects": [
-      "Beam_Fire_1_Yellow",
       "Beam_Fire_1_Yellow"
     ],
     "category": "beam_shotgun",
     "nativePayload": {
       "offsetRandomDir": 6,
       "BeamDamage": 1000,
-      "DpDamage": 300,
+      "DpDamage": 200,
       "PartBreakModifier": 1,
       "CockpitBreakModifier": 1,
       "PilotDamageModifier": 1,
@@ -200,12 +201,12 @@
       "speed": 1200,
       "range": 1500,
       "switchTime": 0.1,
-      "lifetime": 0.46875
+      "lifetime": 0.375
     },
     "burst": {
       "count": 1,
-      "interval": 0.1,
-      "cooldown": 5
+      "interval": 0,
+      "cooldown": 1
     },
     "pellets": 8,
     "energyMode": "heat",
@@ -213,7 +214,7 @@
     "reloadEnergy": 0,
     "infiniteAmmo": true,
     "heat": {
-      "perShot": 30,
+      "perShot": 75,
       "recovery": 7.5,
       "overheatRecovery": 10
     },
@@ -227,12 +228,47 @@
     "balanceStatus": "placeholder",
     "template": "beam_shotgun",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0,
+    "costIncrement": 25,
     "parameters": {
       "kind": "beam_shotgun",
-      "pelletSpread": 12,
+      "interval": 1,
+      "burstInterval": 0.1,
+      "count": 1,
+      "damage": 800,
+      "speed": 1200,
+      "lifetime": 0.375,
       "spread": 2.5,
-      "lifetime": 0.46875
+      "magazine": 0,
+      "reload": 0,
+      "switchTime": 0.1,
+      "reloadEN": 0,
+      "shotEN": 10,
+      "hold": 2,
+      "explosionRadius": 0,
+      "explosionDamage": 800,
+      "lock": 3,
+      "turn": 160.42818263663048,
+      "tracking": 0.46875,
+      "durability": 100,
+      "vulnerable": [
+        "melee",
+        "vulcan"
+      ],
+      "pellets": 8,
+      "pelletSpread": 12,
+      "charge": 2,
+      "damage2": 1200,
+      "speed2": 1500,
+      "lifetime2": 0.46875,
+      "spread2": 5,
+      "heat": 75,
+      "heat2": 90,
+      "recovery": 7.5,
+      "overheatedRecovery": 10,
+      "scope": 45.7142857143,
+      "artilleryRange": 3200,
+      "fallTime": 3,
+      "fuse": 64
     },
     "editorOverrides": {
       "projectile.speedVariation": 0.25,
@@ -240,9 +276,19 @@
       "explicitLifetime": true
     },
     "explicitLifetime": true,
-    "boostSpeedPenalty": 0,
-    "turnSpeedPenalty": 0,
-    "mobilityModifierVersion": 1
+    "boostSpeedPenalty": -15,
+    "turnSpeedPenalty": -5,
+    "mobilityModifierVersion": 1,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "beam": 800
+        },
+        "dp": 200
+      }
+    },
+    "shotHold": 2,
+    "fireMode": "semi"
   },
   "presentation": {
     "layers": [],
@@ -923,5 +969,6 @@
   },
   "compatibleUnits": [
     "MSM_03"
-  ]
+  ],
+  "libraryNumber": 633
 }

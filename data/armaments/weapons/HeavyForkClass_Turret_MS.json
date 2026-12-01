@@ -148,7 +148,6 @@
       "HeavyForkClass_Turret_MS_R1"
     ],
     "muzzleEffects": [
-      "BZ_Fire_1",
       "BZ_Fire_1"
     ],
     "category": "missile",

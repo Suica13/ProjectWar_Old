@@ -1,11 +1,11 @@
 {
   "id": "ZN_MS_07B_HandMG",
-  "name": "机枪",
+  "name": "指炮（五点式）",
   "sourceUnit": "MS_07B",
   "mountType": "fixed",
   "weapon": {
     "id": "ZN_MS_07B_HandMG",
-    "name": "机枪",
+    "name": "指炮（五点式）",
     "sourceName": "ZN_MS_07B_HandMG",
     "slot": "primary",
     "clip": "Common_Shoot_A_L",
@@ -160,13 +160,13 @@
     },
     "localization": {
       "zh": {
-        "name": "头部火神炮"
-      },
-      "ja": {
-        "name": "頭部バルカン"
+        "name": "指炮（五点式）"
       },
       "en": {
-        "name": "Head Vulcans"
+        "name": "Finger MG [5-Burst]"
+      },
+      "ja": {
+        "name": "フィンガー・バルカン[5点バースト]"
       }
     },
     "requiredParts": [
@@ -188,9 +188,9 @@
     "min": 2,
     "max": 3,
     "en": 20,
-    "damagePerShot": 900,
+    "damagePerShot": 800,
     "damageComponents": {
-      "shell": 900
+      "shell": 800
     },
     "hitsPerShot": 1,
     "partBreakModifier": 1,
@@ -211,7 +211,8 @@
         "opaque": true
       },
       "alpha": 1,
-      "spreadAngle": 5
+      "spreadAngle": 5,
+      "groundTarget": false
     },
     "hitEffect": "MG_Hit_1",
     "sound": {
@@ -229,7 +230,7 @@
     ],
     "nativePayload": {
       "ShellDamage": 900,
-      "DpDamage": 75,
+      "DpDamage": 80,
       "PartBreakModifier": 1,
       "CockpitBreakModifier": 1,
       "PilotDamageModifier": 1,
@@ -258,28 +259,82 @@
     "tuning": {
       "magazine": 25,
       "reload": 2.5,
-      "interval": 0.13,
+      "interval": 0.1,
       "windup": 0,
-      "speed": 1800,
+      "speed": 2000,
       "range": 1500,
-      "switchTime": 0.1
+      "switchTime": 0.1,
+      "lifetime": 0.75
     },
     "energyMode": "magazine",
     "energyCost": 0,
     "reloadEnergy": 60,
     "infiniteAmmo": false,
-    "fireMode": "auto",
+    "fireMode": "burst",
     "presentationFamily": "machine_gun",
     "balanceTemplate": "EF_100mmMG",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0,
+    "costIncrement": 25,
     "parameters": {
-      "kind": "mg_auto",
-      "spread": 3
+      "kind": "mg_burst",
+      "interval": 0.1,
+      "burstInterval": 0.1,
+      "count": 5,
+      "damage": 800,
+      "speed": 2000,
+      "lifetime": 0.75,
+      "spread": 5,
+      "magazine": 25,
+      "reload": 2.5,
+      "switchTime": 0.1,
+      "reloadEN": 60,
+      "shotEN": 0,
+      "hold": 2,
+      "explosionRadius": 0,
+      "explosionDamage": 900,
+      "lock": 3,
+      "turn": 160.42818263663048,
+      "tracking": 1.0416666666666667,
+      "durability": 100,
+      "vulnerable": [
+        "melee",
+        "vulcan"
+      ],
+      "pellets": 8,
+      "pelletSpread": 24,
+      "charge": 2,
+      "damage2": 1350,
+      "speed2": 2250,
+      "lifetime2": 1.0416666666666667,
+      "spread2": 5,
+      "heat": 30,
+      "heat2": 90,
+      "recovery": 7.5,
+      "overheatedRecovery": 10,
+      "scope": 45.7142857143,
+      "artilleryRange": 3200,
+      "fallTime": 3,
+      "fuse": 64
     },
     "boostSpeedPenalty": 0,
     "turnSpeedPenalty": 0,
-    "mobilityModifierVersion": 1
+    "mobilityModifierVersion": 1,
+    "shotHold": 2,
+    "explicitLifetime": true,
+    "pellets": 1,
+    "burst": {
+      "count": 5,
+      "interval": 0.1,
+      "cooldown": 0.1
+    },
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "shell": 800
+        },
+        "dp": 80
+      }
+    }
   },
   "presentation": {
     "layers": [],
@@ -741,5 +796,6 @@
   "compatibleUnits": [
     "MS_07B",
     "MS_07H"
-  ]
+  ],
+  "libraryNumber": 658
 }

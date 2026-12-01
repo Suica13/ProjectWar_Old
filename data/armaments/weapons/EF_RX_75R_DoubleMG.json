@@ -135,7 +135,7 @@
     "muzzle": {
       "mounts": [
         {
-          "bone": "Body",
+          "bone": "Turret_EF_RX_75R_Cannon_Fake",
           "offset": {
             "x": 14,
             "y": 10
@@ -276,5 +276,6 @@
     "damageComponents": {
       "shell": 350
     }
-  }
+  },
+  "libraryNumber": 359
 }

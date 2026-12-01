@@ -96,7 +96,6 @@
       "ArchangelClass_Turret_BeamCannon_R1"
     ],
     "muzzleEffects": [
-      "Beam_Fire_1_Green",
       "Beam_Fire_1_Green"
     ],
     "category": "cannon",

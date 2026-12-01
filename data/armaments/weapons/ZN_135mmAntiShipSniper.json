@@ -13,9 +13,10 @@
     "sourceName": "ZN_135mmAntiShipSniper",
     "slot": "primary",
     "clip": "Common_Shoot_Two_Handed_A",
-    "damagePerShot": 9000,
+    "damagePerShot": 10000,
     "damageComponents": {
-      "shell": 9000
+      "shell": 7500,
+      "shellAP": 2500
     },
     "hitsPerShot": 1,
     "attack": {
@@ -61,7 +62,8 @@
       },
       "alpha": 1,
       "scopedSpreadAngle": 1,
-      "spreadAngle": 15
+      "spreadAngle": 15,
+      "groundTarget": false
     },
     "hitEffect": "Explosion_Hit_2_XS",
     "sound": {
@@ -79,7 +81,7 @@
     ],
     "nativePayload": {
       "ShellDamage": 9000,
-      "DpDamage": 300,
+      "DpDamage": 400,
       "PartBreakModifier": 1,
       "CockpitBreakModifier": 1,
       "PilotDamageModifier": 1,
@@ -180,30 +182,31 @@
     "tuning": {
       "magazine": 5,
       "reload": 2,
-      "interval": 2.5,
+      "interval": 3,
       "windup": 0,
       "speed": 3000,
       "range": 1500,
       "switchTime": 0.5,
-      "projectileSpeedMultiplier": 8
+      "projectileSpeedMultiplier": 8,
+      "lifetime": 2
     },
     "burst": {
-      "count": 16,
-      "interval": 0.1,
-      "cooldown": 4
+      "count": 1,
+      "interval": 0,
+      "cooldown": 3
     },
     "energyMode": "magazine",
     "pellets": 1,
     "energyCost": 0,
-    "reloadEnergy": 30,
+    "reloadEnergy": 200,
     "infiniteAmmo": false,
-    "icon": "ui/weapon-icons/Ciws_1.png",
+    "icon": "ui/weapon-icons/ShellSniperRifle_1.png",
     "switchAnimation": true,
     "displayIndex": 0,
     "balanceStatus": "placeholder",
     "template": "sniper_single",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 0,
+    "costIncrement": 100,
     "editorOverrides": {
       "projectile.scopedSpreadAngle": 1,
       "tuning.speed": 3000,
@@ -213,14 +216,62 @@
     },
     "parameters": {
       "kind": "shell_sniper",
-      "lifetime": 1.171875,
+      "interval": 3,
+      "burstInterval": 0.1,
+      "count": 1,
+      "damage": 10000,
       "speed": 3000,
-      "interval": 2.5,
-      "switchTime": 0.5
+      "lifetime": 2,
+      "spread": 15,
+      "magazine": 5,
+      "reload": 2,
+      "switchTime": 0.5,
+      "reloadEN": 200,
+      "shotEN": 0,
+      "hold": 2,
+      "explosionRadius": 0,
+      "explosionDamage": 12000,
+      "lock": 3,
+      "turn": 160.42818263663048,
+      "tracking": 0.625,
+      "durability": 100,
+      "vulnerable": [
+        "melee",
+        "vulcan"
+      ],
+      "pellets": 1,
+      "pelletSpread": 24,
+      "charge": 2,
+      "damage2": 18000,
+      "speed2": 3750,
+      "lifetime2": 0.625,
+      "spread2": 15,
+      "heat": 30,
+      "heat2": 90,
+      "recovery": 7.5,
+      "overheatedRecovery": 10,
+      "scope": 50,
+      "artilleryRange": 3200,
+      "fallTime": 3,
+      "fuse": 64
     },
-    "boostSpeedPenalty": 0,
-    "turnSpeedPenalty": 0,
-    "mobilityModifierVersion": 1
+    "boostSpeedPenalty": -30,
+    "turnSpeedPenalty": -10,
+    "mobilityModifierVersion": 1,
+    "blockWhilePrimaryFiring": true,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "shell": 7500,
+          "shellAP": 2500
+        },
+        "dp": 400
+      }
+    },
+    "shotHold": 2,
+    "explicitLifetime": true,
+    "fireMode": "semi",
+    "scopeExtraPercent": 50
   },
   "presentation": {
     "layers": [
@@ -651,5 +702,6 @@
       "shell": 9000
     }
   },
-  "compatibleUnits": []
+  "compatibleUnits": [],
+  "libraryNumber": 565
 }

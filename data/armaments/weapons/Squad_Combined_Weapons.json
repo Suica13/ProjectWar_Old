@@ -656,12 +656,6 @@
     },
     "muzzleEffects": [
       "MG_Fire_1_S",
-      "MG_Fire_1_S",
-      "MG_Fire_1_S",
-      "MG_Fire_1_S",
-      "MG_Fire_1_S",
-      "BZ_Fire_1_XS",
-      "BZ_Fire_1_XS",
       "BZ_Fire_1_XS"
     ],
     "antiSize": {

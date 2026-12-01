@@ -1,11 +1,11 @@
 {
   "id": "ZN_120mmMGShortVer_Burst3",
-  "name": "120mm机枪 · [A动画] [三连发]",
+  "name": "120mm短枪管机枪（三连发）",
   "sourceUnit": "MS_06D",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_120mmMGShortVer_Burst3",
-    "name": "120mm机枪（三连发）",
+    "name": "120mm短枪管机枪（三连发）",
     "sourceName": "ZN_120mmMGShortVer",
     "slot": "primary",
     "clip": "Common_Shoot_A",
@@ -208,7 +208,13 @@
     },
     "localization": {
       "zh": {
-        "name": "120mm机枪（三连发）"
+        "name": "120mm短枪管机枪（三连发）"
+      },
+      "en": {
+        "name": "120mm Short-barrel MG (3-burst)"
+      },
+      "ja": {
+        "name": "120mm短銃身マシンガン（3連射）"
       }
     },
     "requiredParts": [
@@ -907,5 +913,6 @@
       "shell": 450
     }
   },
-  "compatibleUnits": []
+  "compatibleUnits": [],
+  "libraryNumber": 553
 }

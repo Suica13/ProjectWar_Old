@@ -1,6 +1,6 @@
 {
   "id": "Common_Mortar_Bombing_Shell_Napalm",
-  "name": "迫击炮轰炸",
+  "name": "单发迫击炮轰炸",
   "sourceUnit": "YMT_05",
   "mountType": "action",
   "compatibleUnits": [
@@ -8,7 +8,7 @@
   ],
   "weapon": {
     "id": "Common_Mortar_Bombing_Shell_Napalm",
-    "name": "迫击炮轰炸",
+    "name": "单发迫击炮轰炸",
     "type": "shell",
     "min": 5,
     "max": 8,
@@ -190,13 +190,13 @@
     },
     "localization": {
       "zh": {
-        "name": "头部火神炮"
+        "name": "单发迫击炮轰炸"
       },
       "ja": {
-        "name": "頭部バルカン"
+        "name": "単発頭部バルカン"
       },
       "en": {
-        "name": "Head Vulcans"
+        "name": "Single Head Vulcans"
       }
     },
     "requiredParts": [

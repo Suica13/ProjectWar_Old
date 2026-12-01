@@ -169,7 +169,7 @@
     "partBreakModifier": 1,
     "projectile": {
       "texture": "../../projectiles/Missile_3.png",
-      "scale": 0.65,
+      "scale": 0.35,
       "speed": 50,
       "forwardOffset": -5,
       "rotation": 0,
@@ -314,7 +314,13 @@
     "nativeMissileCycle": true,
     "boostSpeedPenalty": 0,
     "turnSpeedPenalty": 0,
-    "mobilityModifierVersion": 1
+    "mobilityModifierVersion": 1,
+    "nativeProjectilePresentation": {
+      "texture": "../../projectiles/Missile_3.png",
+      "scale": 0.35,
+      "forwardOffset": -5,
+      "rotation": 0
+    }
   },
   "presentation": {
     "layers": [],

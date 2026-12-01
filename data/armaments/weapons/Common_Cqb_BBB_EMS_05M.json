@@ -196,8 +196,6 @@
     "template": "melee_native_Common_Cqb_BBB_EMS_05M",
     "meleeEffects": [
       [
-        "Cqb_Fire_2_White_R_S",
-        "Cqb_Fire_2_White_R_S",
         "Cqb_Fire_2_White_R_S"
       ]
     ],

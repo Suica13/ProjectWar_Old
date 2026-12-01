@@ -1,11 +1,11 @@
 {
   "id": "ZN_120mmMGShortVer",
-  "name": "120mm机枪 · [A动画]",
+  "name": "120mm短枪管机枪",
   "sourceUnit": "MS_06D",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_120mmMGShortVer",
-    "name": "120mm机枪",
+    "name": "120mm短枪管机枪",
     "sourceName": "ZN_120mmMGShortVer",
     "slot": "primary",
     "clip": "Common_Shoot_A",
@@ -208,13 +208,13 @@
     },
     "localization": {
       "zh": {
-        "name": "120mm机枪"
+        "name": "120mm短枪管机枪"
       },
       "en": {
-        "name": "120mm Machine Gun"
+        "name": "120mm Short-barrel MG"
       },
       "ja": {
-        "name": "120mmマシンガン"
+        "name": "120mm短銃身マシンガン"
       }
     },
     "requiredParts": [

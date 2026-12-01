@@ -204,7 +204,7 @@
     "icon": "ui/weapon-icons/Cqb_1.png",
     "balanceStatus": "placeholder",
     "template": "melee_A_F",
-    "costIncrement": 0,
+    "costIncrement": 75,
     "meleeEffects": [
       [
         "Cqb_Fire_1_White_R"
@@ -224,8 +224,8 @@
     },
     "boostLungeSpeedPercent": 50,
     "boostLungeHeat": 10,
-    "boostSpeedPenalty": 0,
-    "turnSpeedPenalty": 0,
+    "boostSpeedPenalty": -15,
+    "turnSpeedPenalty": -5,
     "mobilityModifierVersion": 1
   },
   "presentation": {

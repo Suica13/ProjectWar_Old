@@ -4,13 +4,25 @@
     "ZN_HeatHawk_F",
     "ZN_120mmMG_Lv2_Common_Shoot_A",
     "ZN_270mmBazooka",
-    "ZN_120mmMG_Lv2_Burst3_Common_Shoot_A"
+    "ZN_120mmMG_Lv2_Burst3_Common_Shoot_A",
+    "Reserved_primary_2",
+    "ZN_120mmMG",
+    "ZN_120mmMG_Common_Shoot_A",
+    "ZN_120mmMG_Burst3",
+    "ZN_120mmMG_Burst3_Common_Shoot_A",
+    "ZN_HeatHawk_AF"
   ],
   "handheldSlots": {
     "0": "ZN_HeatHawk_F",
     "1": "ZN_120mmMG_Lv2_Common_Shoot_A",
     "3": "ZN_270mmBazooka",
-    "5": "ZN_120mmMG_Lv2_Burst3_Common_Shoot_A"
+    "5": "ZN_120mmMG_Lv2_Burst3_Common_Shoot_A",
+    "6": "Reserved_primary_2",
+    "7": "ZN_120mmMG",
+    "8": "ZN_120mmMG_Common_Shoot_A",
+    "9": "ZN_120mmMG_Burst3",
+    "10": "ZN_120mmMG_Burst3_Common_Shoot_A",
+    "11": "ZN_HeatHawk_AF"
   },
   "fixedSlots": {
     "2": "none",
@@ -60,9 +72,9 @@
   "attributes": {
     "name": "兹达",
     "stats": {
-      "hp": 25800,
-      "en": 750,
-      "cost": 250,
+      "hp": 22000,
+      "en": 600,
+      "cost": 300,
       "adaptability": {
         "ground": 100,
         "space": 100,
@@ -95,15 +107,48 @@
         "flat": 0
       }
     },
-    "boostCapacity": 115,
-    "combatRole": "general",
+    "boostCapacity": 125,
+    "combatRole": "raid",
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1,
     "duel": {
       "boostRecoverSpeed": 25,
       "boostOverHeatRecoverSpeed": 35
-    }
+    },
+    "abilities": [
+      {
+        "id": "Common_OverBoost",
+        "type": "overboost",
+        "name": "超限喷射",
+        "effect": "Light_75_NotAttached",
+        "sound": {
+          "file": "sounds/Action_8.ogg",
+          "volume": 0.5
+        },
+        "key": "F",
+        "duration": 15,
+        "cooldown": 30,
+        "enCost": 0,
+        "speedMultiplier": 1.35,
+        "hpDrain": 0,
+        "icon": "ui/abilities/OverBoost.png",
+        "boostConsumptionMultiplier": 0.25,
+        "selfDestruct": {
+          "shellDamage": 6000,
+          "radius": 150,
+          "dp": 500
+        },
+        "description": "持续15秒，推进器消耗降至25%。结束后自爆，对范围150内的敌军造成6000实弹伤害和500 DP伤害。"
+      },
+      {
+        "id": "assault_armor",
+        "type": "passive",
+        "name": "突击装甲",
+        "icon": "ui/abilities/AssaultArmor.png",
+        "description": "推进器移动时，最终 DP 伤害减少 25%。"
+      }
+    ]
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/EMS_10/EMS_10.ini",
@@ -118,10 +163,10 @@
     ]
   },
   "mobility": {
-    "moveSpeed": 0.7541666666666667,
-    "boostSpeed": 1.8583333333333332,
-    "moveRotateSpeed": 125.26761414789407,
-    "boostRotateSpeed": 125.26761414789407,
+    "moveSpeed": 0.75,
+    "boostSpeed": 1.7708333333333333,
+    "moveRotateSpeed": 120,
+    "boostRotateSpeed": 120,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -148,7 +193,7 @@
     "baseTurnSpeed": 1.75,
     "shieldSpeed": 0.98
   },
-  "wip": true,
+  "wip": false,
   "shieldId": "ZN_EMS_10_Shield",
   "shieldBindings": {
     "ZN_EMS_10_Shield.png": "ZN_EMS_10_Shield",
@@ -157,12 +202,12 @@
   "kitEquipment": {
     "kit_0": [
       {
-        "key": "ZN_HeatHawk_F",
+        "key": "ZN_HeatHawk_AF",
         "role": "primary",
         "order": 1
       },
       {
-        "key": "ZN_120mmMG_Lv2_Common_Shoot_A",
+        "key": "ZN_120mmMG_Common_Shoot_A",
         "role": "primary",
         "order": 2
       },
@@ -188,9 +233,136 @@
         "role": "secondary",
         "order": 1
       }
+    ],
+    "__preset_player": [
+      {
+        "key": "ZN_HeatHawk_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_Panzerfaust_Orange",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_ai_0": [
+      {
+        "key": "ZN_HeatHawk_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_Panzerfaust_Orange",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_ai_1": [
+      {
+        "key": "ZN_HeatHawk_F",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_270mmBazooka",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_Panzerfaust_Orange",
+        "role": "secondary",
+        "order": 1
+      }
     ]
   },
   "mainWeaponSlots": {
+    "0": [
+      "ZN_HeatHawk_F",
+      "ZN_HeatHawk_AF"
+    ],
+    "1": [
+      "ZN_120mmMG_Common_Shoot_A",
+      "ZN_120mmMG_Burst3_Common_Shoot_A",
+      "ZN_270mmBazooka"
+    ],
     "2": []
-  }
+  },
+  "shieldWeaponSlots": [
+    {
+      "shield": "ZN_EMS_10_Shield",
+      "key": "ZN_Panzerfaust_Orange",
+      "role": "secondary",
+      "order": 1
+    }
+  ],
+  "acquisitionPreset": [
+    {
+      "key": "ZN_HeatHawk_AF",
+      "role": "primary",
+      "order": 1
+    },
+    {
+      "key": "ZN_120mmMG_Common_Shoot_A",
+      "role": "primary",
+      "order": 2
+    },
+    {
+      "key": "ZN_Panzerfaust_Orange",
+      "role": "secondary",
+      "order": 1
+    }
+  ],
+  "aiPresets": [
+    {
+      "name": "120mm机枪套件",
+      "rows": [
+        {
+          "key": "ZN_HeatHawk_AF",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "ZN_120mmMG_Common_Shoot_A",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "ZN_Panzerfaust_Orange",
+          "role": "secondary",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "270mm火箭筒套件",
+      "rows": [
+        {
+          "key": "ZN_HeatHawk_F",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "ZN_270mmBazooka",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "ZN_Panzerfaust_Orange",
+          "role": "secondary",
+          "order": 1
+        }
+      ]
+    }
+  ]
 }

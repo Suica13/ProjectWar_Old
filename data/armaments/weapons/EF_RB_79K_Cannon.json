@@ -1,13 +1,13 @@
 {
   "id": "EF_RB_79K_Cannon",
-  "name": "加农炮",
+  "name": "双重加农炮",
   "sourceUnit": "RB_79K",
   "mountType": "handheld",
   "compatibleUnits": [
     "RB_79K"
   ],
   "weapon": {
-    "name": "加农炮",
+    "name": "双重加农炮",
     "type": "shell",
     "min": 3,
     "max": 5,
@@ -77,7 +77,6 @@
       "space": 1
     },
     "muzzleEffects": [
-      "BZ_Fire_1",
       "BZ_Fire_1"
     ],
     "mergedPositions": [
@@ -223,7 +222,18 @@
       "lifetime": 3.5
     },
     "icon": "ui/weapon-icons/Bazooka_1.png",
-    "accuracyDefaultsVersion": 1
+    "accuracyDefaultsVersion": 1,
+    "localization": {
+      "zh": {
+        "name": "双重加农炮"
+      },
+      "en": {
+        "name": "Twin Cannon"
+      },
+      "ja": {
+        "name": "二連装キャノン"
+      }
+    }
   },
   "presentation": {
     "layers": [],

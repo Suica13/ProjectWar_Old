@@ -74,15 +74,11 @@
       ]
     },
     "muzzle": {
-      "mounts": [
-        {
-          "layer": "ZN_Panzerfaust",
-          "point": {
-            "x": 1.5000000000000009,
-            "y": -15
-          }
-        }
-      ]
+      "layer": "ZN_Panzerfaust_Loaded",
+      "point": {
+        "x": 0,
+        "y": -14
+      }
     },
     "localization": {
       "zh": {
@@ -176,7 +172,7 @@
       }
     },
     "tuning": {
-      "magazine": 5,
+      "magazine": 1,
       "reload": 3.5,
       "interval": 1,
       "windup": 0.35,
@@ -195,10 +191,46 @@
     "costIncrement": 0,
     "boostSpeedPenalty": 0,
     "turnSpeedPenalty": 0,
-    "mobilityModifierVersion": 1
+    "mobilityModifierVersion": 1,
+    "boundEquipment": []
   },
   "presentation": {
-    "layers": [],
+    "layers": [
+      {
+        "name": "ZN_Panzerfaust_Loaded",
+        "texture": "ZN_Panzerfaust.png",
+        "bone": "LeftArm",
+        "order": 6,
+        "scale": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 10
+        },
+        "requiredParts": [
+          "leftArm"
+        ],
+        "ammoWeapon": "ZN_Panzerfaust",
+        "ammoState": "loaded"
+      },
+      {
+        "name": "ZN_Panzerfaust_Loaded_Unloaded",
+        "texture": "Panzerfaust_Unloaded.png",
+        "bone": "LeftArm",
+        "order": 6,
+        "scale": 1,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 10
+        },
+        "requiredParts": [
+          "leftArm"
+        ],
+        "ammoWeapon": "ZN_Panzerfaust",
+        "ammoState": "empty"
+      }
+    ],
     "animations": {
       "Common_Shoot_A_L": {
         "duration": 2,
@@ -646,7 +678,10 @@
         }
       }
     },
-    "textures": {}
+    "textures": {
+      "ZN_Panzerfaust.png": "shared/equipment/245aac8cfedbc95973961be8709860453459039f7f1c8a10f47b76003587b8f8.png",
+      "Panzerfaust_Unloaded.png": "units/MS_06F2/textures/ZN_Panzerfaust_B.png"
+    }
   },
   "nativeBalanceSource": {
     "file": "Units/BattleUnits/Weapon/Shell/ZN_Panzerfaust.gw",

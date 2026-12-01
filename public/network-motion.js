@@ -1,3 +1,4 @@
+import {unitData} from './catalog.js';
 import {advanceHeight} from './water-map.js';
 import { presentEntry } from "./entry-animation.js";
 import { pilotState, PILOT_EVENTS, disabledMotionState } from "./pilot-sync.js";
@@ -96,14 +97,16 @@ export class LocalMotion {
    this.world.projectiles=[];this.shots=[];this.events=[];this.feedback=[];this.contacts=[];this.seenShots.clear();this.lastSend=now;
   }else{
    if(old.entryActive&&!a.entryActive)this.settleEntry(id,now,state.time);
-   const disabled=a.hp<=0||!!a.stun,wasDisabled=old.hp<=0||!!old.stun;
+   const pendingEvasion=(old.evasionSerial||0)>(a.evasionSerial||0)&&this.world.time-(old.evasionStartedAt??-Infinity)<.75&&a.hp>0;
+   const disabled=a.hp<=0||!!a.stun&&!pendingEvasion,wasDisabled=old.hp<=0||!!old.stun;
    const own=disabled?disabledMotionState(old):pilotState(old),input=old.input;
+   own.en=Math.min(unitData(this.world.data,old).unit.stats.en,(own.en??old.en)+Math.max(0,(a.hqEnergyGranted||0)-(old.hqEnergySeen||0)));own.hqEnergySeen=a.hqEnergyGranted||0;
    own.en=Math.max(0,(own.en??old.en)-Math.max(0,(a.psEnergySpent||0)-(old.psEnergySeen||0)));own.psEnergySeen=a.psEnergySpent||0;if(a.cloakBrokenAt>=(old.cloakStartedAt??Infinity))own.opticalCloaked=false;
    const oldClash=old.clash,oldClashTaps=old.clashTapCount||0;
    const oldClip=old.clip,oldClipStart=old.clipStart;
    if(disabled)own.disabledMotion=(a.counterRevision||0)!==(this.author?.counterRevision||0)&&a.disabledMotion?structuredClone(a.disabledMotion):wasDisabled?structuredClone(old.disabledMotion):{x:old.vx||0,y:old.vy||0};
    // Preserve local action edge state along with pilot-owned fields.
-   for(const k of ['shipAimPending','secondarySwitchPending','transformPending','firePressPending','flightPending','reloadPending','secondaryHeld','secondaryPending','skillPending','meleeBuffered','chargeReleasePending'])own[k]=old[k];
+   for(const k of ['evasionPending','lastBoostTap','shipAimPending','secondarySwitchPending','transformPending','firePressPending','flightPending','reloadPending','secondaryHeld','secondaryPending','skillPending','meleeBuffered','chargeReleasePending'])own[k]=old[k];
    if(a.entryActive){for(const k of ['entryActive','entryStartedAt','entryLandedAt','entryOffsetX','entryOffsetY'])own[k]=old[k];}
    if((a.counterRevision||0)!==(this.author?.counterRevision||0)){
      const offset=this.world.time-state.time,server=pilotState(a,offset);
@@ -116,8 +119,9 @@ export class LocalMotion {
 
    if(a.systemForcedEndAt!=null&&a.systemForcedEndAt+this.world.time-state.time>=(own.systemStartedAt||0)){old.systemId=null;old.systemCharge=0;}
    if(a.burnUntil)old.burnUntil=a.burnUntil+this.world.time-state.time;
-   if(disabled){old.clip=a.clip;if(this.author?.clipStart===a.clipStart&&oldClip===a.clip)old.clipStart=oldClipStart;else old.clipStart=this.world.time;old.attack=null;old.charging=false;old.missileLockProgress=0;this.world.freezeMotion(old);this.shots=[];this.events=[];this.contacts=[];}
-   if(a.stun)old.stunUntil=a.stunUntil+this.world.time-state.time;
+   if(disabled){old.clip=a.clip;if(this.author?.clipStart===a.clipStart&&oldClip===a.clip)old.clipStart=oldClipStart;else old.clipStart=this.world.time;old.attack=null;old.charging=false;old.missileLockProgress=0;this.world.freezeMotion(old);if(wasDisabled)old.input=input;this.shots=[];this.events=[];this.contacts=[];}
+   if(a.stun&&!pendingEvasion)old.stunUntil=a.stunUntil+this.world.time-state.time;
+   if(pendingEvasion){old.stun=null;old.stunUntil=0;old.dp=0;}
   }
   this.world.match=structuredClone(state.match);this.world.points=[];
   this.world.predictionTargets=new Map(state.actors.filter(b=>b.id!==id).map(b=>[b.id,b]));
@@ -164,7 +168,7 @@ export class LocalMotion {
   const a=this.settleEntry(author.id,now,presentationTime)||this.world?.actors.get(author.id);
   if(a?.entryActive)return presentEntry(a,presentationTime??this.authorTime+Math.max(0,now-this.received)/1000);
   if(!a||author.awaitingSortie)return author;
-  if(author.hp<=0||author.stun)return {...author,...disabledMotionState(a),clip:a.clip,clipStart:a.clipStart,renderTime:this.world.time};
-  return {...author,...pilotState(a),entryActive:a.entryActive,entryStartedAt:a.entryStartedAt,entryLandedAt:a.entryLandedAt,entryOffsetX:a.entryOffsetX,entryOffsetY:a.entryOffsetY,spawnProtectedUntil:a.spawnProtectedUntil,renderTime:this.world.time};
+  if(author.hp<=0||author.stun&&!((a.evasionSerial||0)>(author.evasionSerial||0)&&this.world.time-(a.evasionStartedAt??-Infinity)<.75))return {...author,...disabledMotionState(a),clip:a.clip,clipStart:a.clipStart,renderTime:this.world.time};
+  return {...author,...pilotState(a),...(author.stun&&a.stun==null?{stun:null,stunUntil:0,dp:a.dp}:{}),entryActive:a.entryActive,entryStartedAt:a.entryStartedAt,entryLandedAt:a.entryLandedAt,entryOffsetX:a.entryOffsetX,entryOffsetY:a.entryOffsetY,spawnProtectedUntil:a.spawnProtectedUntil,renderTime:this.world.time};
  }
 }

@@ -136,7 +136,8 @@
     "duel": {
       "boostRecoverSpeed": 25,
       "boostOverHeatRecoverSpeed": 35
-    }
+    },
+    "abilities": []
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_77_2/RX_77_2.ini",
@@ -184,7 +185,7 @@
     "baseTurnSpeed": 1.65,
     "shieldSpeed": 1
   },
-  "wip": false,
+  "wip": true,
   "kitEquipment": {
     "kit_2": [
       {

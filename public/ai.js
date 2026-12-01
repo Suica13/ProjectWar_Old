@@ -1,20 +1,20 @@
+import {formationEligibility} from './formation-rules.js';
 import {allowedInFactionBattle} from './faction-rules.js';
 ﻿import {isMeleeSlot} from './weapon-state.js';
-import {mainSlots} from './catalog.js';
+import {mainSlots,loadoutCost,formationLoadouts} from './catalog.js';
 import {MinHeap,SpatialGrid} from './spatial-grid.js';
 import { circleHitsMap, mapRayHit, mapRayContact, nearestBuildingPoint, mapMovementRayHit } from "./battle-map.js";
-export function aiUnitCandidates(data,map=data.battleMap,rules=null,team=0){return [data,...Object.values(data.roster||{})].filter(m=>allowedInFactionBattle(m.unit,rules,team)&&!m.unit.wip&&(map?.environment!=='space'||m.unit.stats.adaptability?.space>=90)).map(m=>m.unit.id);}
+function aiKits(model){return model.unit.aiWeaponKits?.length?model.unit.aiWeaponKits:model.unit.weaponKits.map(k=>k.id);}
+function costAllowed(data,unit,kit,rules,budget=Infinity){if(!rules?.unitCostLimit&&!rules?.formationCostLimit&&budget===Infinity)return true;const cost=loadoutCost(data,unit,kit);return cost<=budget&&(!rules?.unitCostLimit||cost<=rules.unitCostLimit)&&(!rules?.formationCostLimit||cost<=rules.formationCostLimit);}
+export function aiUnitCandidates(data,map=data.battleMap,rules=null,team=0){return [data,...Object.values(data.roster||{})].filter(m=>allowedInFactionBattle(m.unit,rules,team)&&(!rules?.unitCostLimit&&!rules?.formationCostLimit||aiKits(m).some(k=>costAllowed(data,m.unit.id,k,rules)))&&!m.unit.wip&&(map?.environment!=='space'||m.unit.stats.adaptability?.space>=90)).map(m=>m.unit.id);}
 export function randomBot(data, serial, team = 1, random = Math.random, map=data.battleMap, rules=null) {
   const candidates=aiUnitCandidates(data,map,rules,team);if(!candidates.length)throw Error('No non-WIP units available for AI');
-  const pick = () => {
-  const unit=candidates[Math.min(candidates.length-1,Math.floor(random()*candidates.length))];
-  const model = unit === data.unit.id ? data : data.roster[unit];
-  const kits = model.unit.aiWeaponKits?.length?model.unit.aiWeaponKits.map(id=>({id})):model.unit.weaponKits,
-    kit =
-      kits[Math.min(kits.length - 1, Math.floor(random() * kits.length))].id;
-    return {unit,kit};
-  };
-  const formation=Array.from({length:4},pick);
+  let budget=rules?.formationCostLimit||Infinity;
+  const formation=Array.from({length:4},()=>{
+   const choices=candidates.flatMap(unit=>{const model=unit===data.unit.id?data:data.roster[unit];return aiKits(model).filter(kit=>costAllowed(data,unit,kit,rules,budget)).map(kit=>({unit,kit}));});
+   if(!choices.length)return {unit:null,kit:null};
+   const c=choices[Math.min(choices.length-1,Math.floor(random()*choices.length))];if(Number.isFinite(budget))budget-=loadoutCost(data,c.unit,c.kit);return c;
+  });
   return {
     id: `ai-${serial}`,
     name: `AI-Normal[${String.fromCharCode(65+Math.floor(random()*26))}${Math.floor(random()*100).toString().padStart(2,"0")}]`,
@@ -407,6 +407,6 @@ function decideBotInput(world, a, model) {
 export function adaptBotLoadout(data,bot,map,rules=null){
  const candidates=aiUnitCandidates(data,map,rules,bot.team),allowed=new Set(candidates);
  const ids=bot.loadout?.formation||[bot.loadout?.unit];
- if(ids.some(id=>!allowed.has(id)))bot.loadout=randomBot(data,0,bot.team,Math.random,map,rules).loadout;
+ if(ids.some(id=>id&&!allowed.has(id))||formationEligibility(data,formationLoadouts(data,bot.loadout),rules,bot.team).invalid)bot.loadout=randomBot(data,0,bot.team,Math.random,map,rules).loadout;
  return bot.loadout;
 }

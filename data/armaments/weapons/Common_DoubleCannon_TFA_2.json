@@ -1,6 +1,6 @@
 {
   "id": "Common_DoubleCannon_TFA_2",
-  "name": "加农炮",
+  "name": "双重加农炮",
   "sourceUnit": "TFA_2",
   "mountType": "fixed",
   "compatibleUnits": [
@@ -8,7 +8,7 @@
   ],
   "weapon": {
     "id": "Common_DoubleCannon_TFA_2",
-    "name": "加农炮",
+    "name": "双重加农炮",
     "sourceName": "Common_DoubleCannon_TFA_2",
     "slot": "primary",
     "clip": "Common_Cannon_Shoot_A",
@@ -78,13 +78,13 @@
     "levelSource": "Units/BattleUnits/Weapon/Shell/Common_DoubleCannon_TFA_2.gw",
     "localization": {
       "zh": {
-        "name": "马哲拉顶炮"
+        "name": "双重加农炮"
       },
       "en": {
-        "name": "Magella Top Cannon"
+        "name": "Twin Magella Top Cannon"
       },
       "ja": {
-        "name": "マゼラ・トップ砲"
+        "name": "二連装マゼラ・トップ砲"
       }
     },
     "source": {
@@ -162,7 +162,6 @@
       "space": 1
     },
     "muzzleEffects": [
-      "BZ_Fire_1",
       "BZ_Fire_1"
     ],
     "antiSize": {

@@ -1,14 +1,19 @@
 
-export const DAMAGE_TYPES={shell:'实弹伤害',beam:'光束伤害',melee:'格斗伤害',meleeShell:'格斗实弹伤害',meleeBeam:'格斗光束伤害',explosion:'爆炸伤害',shellAP:'实弹穿甲伤害',beamAP:'光束穿甲伤害',meleeAP:'格斗穿甲伤害'};
+export const DAMAGE_TYPES={shell:'实弹伤害',beam:'光束伤害',melee:'格斗伤害',meleeShell:'格斗实弹伤害',meleeBeam:'格斗光束伤害',shellAP:'实弹穿甲伤害',beamAP:'光束穿甲伤害',meleeAP:'格斗穿甲伤害'};
+const normalizeParts=parts=>{const result={...parts};if(Object.hasOwn(result,'explosion')){result.shell=(result.shell||0)+result.explosion;delete result.explosion;}return result;};
+export const hasAreaDamage=w=>!!(w.nativePayload?.ProjectileExplosionRange||w.nativePayload?.ProjectileBlastRange||w.explosionDamage!=null||w.mortar);
 const total=parts=>Object.values(parts||{}).reduce((a,b)=>a+b,0);
 export function damageGroup(w,kind='direct'){
- const saved=w.damageProfile?.[kind];if(saved)return structuredClone(saved);
- if(kind==='area')return {components:w.explosionDamage==null?{...w.damageComponents}:{[w.type==='beam'?'beam':'shell']:w.explosionDamage},dp:w.nativePayload?.DpDamage||0};
+ const saved=w.damageProfile?.[kind];if(saved)return {...structuredClone(saved),components:normalizeParts(saved.components)};
+ if(kind==='area')return {components:normalizeParts(w.explosionDamageComponents??(w.explosionDamage==null?w.damageComponents:{[w.type==='beam'?'beam':'shell']:w.explosionDamage})),dp:w.explosionDp??w.nativePayload?.DpDamage??0};
  if(kind==='charged')return {components:{beam:w.fullCharge?.damage??w.damagePerShot*1.5},dp:(w.nativePayload?.DpDamage||0)*1.5};
- return {components:{...w.damageComponents},dp:w.nativePayload?.DpDamage||0};
+ return {components:normalizeParts(w.damageComponents),dp:w.nativePayload?.DpDamage||0};
 }
 export function applyDamageProfile(w){
+ w.damageComponents=normalizeParts(w.damageComponents);if(w.explosionDamageComponents)w.explosionDamageComponents=normalizeParts(w.explosionDamageComponents);
  for(const [kind,group]of Object.entries(w.damageProfile||{})){
+ if(!group.components)throw Error('Invalid damage profile');
+ group.components=normalizeParts(group.components);
  if(!['direct','area','charged'].includes(kind)||!group.components||!Number.isFinite(group.dp)||group.dp<0)throw Error('Invalid damage profile');
  for(const[k,v]of Object.entries(group.components))if(!DAMAGE_TYPES[k]||!Number.isFinite(v)||v<0)throw Error('Invalid typed damage');
  const amount=total(group.components);w.nativePayload??={};
@@ -18,10 +23,10 @@ export function applyDamageProfile(w){
  }
 }
 export function splashDamageWeapon(w){
- return {...w,damageComponents:w.explosionDamageComponents??(w.explosionDamage==null?w.damageComponents:{[w.type==='beam'?'beam':'shell']:w.explosionDamage}),nativePayload:{...w.nativePayload,DpDamage:w.explosionDp??w.nativePayload?.DpDamage??0}};
+ return {...w,areaDamage:true,damageComponents:w.explosionDamageComponents??(w.explosionDamage==null?w.damageComponents:{[w.type==='beam'?'beam':'shell']:w.explosionDamage}),nativePayload:{...w.nativePayload,DpDamage:w.explosionDp??w.nativePayload?.DpDamage??0}};
 }
 export function renderDamageControls(entry,parent,onchange=()=>{}){
- const w=entry.weapon,groups=['direct',...((w.nativePayload?.ProjectileExplosionRange||w.explosionDamage!=null||w.mortar)?['area']:[]),...(w.chargeSeconds?['charged']:[])];
+ const w=entry.weapon,groups=['direct',...(hasAreaDamage(w)?['area']:[]),...(w.chargeSeconds?['charged']:[])];
  const section=document.createElement('div');section.className='damage-editor';parent.append(section);
  for(const kind of groups){const field=document.createElement('fieldset'),legend=document.createElement('legend');legend.textContent={direct:'直接命中伤害',area:'范围伤害',charged:'满蓄力伤害'}[kind];field.append(legend);
  const values=damageGroup(w,kind),summary=document.createElement('output');summary.textContent='合计 '+total(values.components);field.append(summary);
@@ -32,3 +37,5 @@ export function renderDamageControls(entry,parent,onchange=()=>{}){
  }section.append(field);
  }
 }
+
+export function weaponDamageSummary(w){const direct=damageGroup(w),parts=['伤害 '+total(direct.components),'DP '+direct.dp];if(hasAreaDamage(w)){const area=damageGroup(w,'area');parts.push('范围伤害 '+total(area.components),'范围 DP '+area.dp);}return parts.join(' · ');}

@@ -3,7 +3,7 @@
   "allowedWeapons": [
     "ZN_HeatHawk_A",
     "ZN_120mmMG_Common_Shoot_A",
-    "ZN_360mmBazooka_Common_Shoot_A",
+    "ZN_380mmBazooka",
     "ZN_4XMSL",
     "ZN_120mmMG_Burst3_Common_Shoot_A",
     "ZN_HeatHawk_AF",
@@ -14,13 +14,14 @@
   "handheldSlots": {
     "0": "ZN_HeatHawk_A",
     "1": "ZN_120mmMG_Common_Shoot_A",
-    "3": "ZN_360mmBazooka_Common_Shoot_A",
+    "3": "ZN_380mmBazooka",
     "4": "ZN_4XMSL",
     "5": "ZN_120mmMG_Burst3_Common_Shoot_A",
     "6": "ZN_HeatHawk_AF",
     "7": "Common_Grenade_A",
     "8": "Reserved_primary_3",
-    "9": "ZN_270mmBazooka"
+    "9": "ZN_270mmBazooka",
+    "10": "ZN_380mmBazooka"
   },
   "fixedSlots": {
     "2": "none"
@@ -141,7 +142,23 @@
     "duel": {
       "boostRecoverSpeed": 25,
       "boostOverHeatRecoverSpeed": 35
-    }
+    },
+    "abilities": [
+      {
+        "id": "forced_injection",
+        "type": "passive",
+        "name": "强制喷射",
+        "icon": "ui/abilities/ForcedBoost.png",
+        "description": "起步推进速度额外提高 10%。"
+      },
+      {
+        "id": "emergency_evasion",
+        "type": "passive",
+        "name": "紧急回避",
+        "icon": "ui/abilities/EmergencyEvasionController.png",
+        "description": "0.3 秒内双击推进键，耗尽推进器，解除硬直并清空 DP，沿输入方向回避。"
+      }
+    ]
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06G/MS_06G.ini",
@@ -273,7 +290,7 @@
         "order": 1
       },
       {
-        "key": "ZN_360mmBazooka_Common_Shoot_A",
+        "key": "ZN_380mmBazooka",
         "role": "primary",
         "order": 2
       }
@@ -297,10 +314,10 @@
       "ZN_HeatHawk_AF"
     ],
     "1": [
+      "ZN_120mmMG_Burst3_Common_Shoot_A",
       "ZN_4XMSL",
       "ZN_120mmMG_Common_Shoot_A",
-      "ZN_120mmMG_Burst3_Common_Shoot_A",
-      "ZN_270mmBazooka"
+      "ZN_380mmBazooka"
     ],
     "2": [
       "Reserved_primary_3",

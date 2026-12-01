@@ -110,7 +110,6 @@
       "ChivvayClass_Turret_BeamCannon_M2"
     ],
     "muzzleEffects": [
-      "Beam_Fire_1_Yellow",
       "Beam_Fire_1_Yellow"
     ],
     "category": "cannon",

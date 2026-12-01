@@ -73,7 +73,6 @@
       "GallopClass_Turret_Cannon_M1"
     ],
     "muzzleEffects": [
-      "BZ_Fire_1",
       "BZ_Fire_1"
     ],
     "category": "cannon",

@@ -7293,6 +7293,28 @@
         "levelSource": "Units/BattleUnits/Weapon/Cqb/Common_Push_A.gw",
         "slot": "skill"
       }
+    },
+    "Common_MortarDouble_Common_Cannon_Shoot_A": {
+      "weapon": {
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_EF_RMV_1_Cannon",
+              "offset": {
+                "x": 7,
+                "y": 20
+              }
+            },
+            {
+              "bone": "Turret_EF_RMV_1_Cannon",
+              "offset": {
+                "x": -7,
+                "y": 20
+              }
+            }
+          ]
+        }
+      }
     }
   }
 }

@@ -1,13 +1,13 @@
 {
   "id": "Common_Mortar_Type61_SPG",
-  "name": "迫击炮",
+  "name": "单发迫击炮",
   "sourceUnit": "Type61_SPG",
   "mountType": "handheld",
   "compatibleUnits": [
     "Type61_SPG"
   ],
   "weapon": {
-    "name": "迫击炮",
+    "name": "单发迫击炮",
     "type": "shell",
     "min": 5,
     "max": 8,
@@ -149,13 +149,13 @@
     "levelSource": "Units/BattleUnits/Weapon/Shell/Common_Mortar_Type61_SPG.gw",
     "localization": {
       "zh": {
-        "name": "迫击炮"
+        "name": "单发迫击炮"
       },
       "en": {
-        "name": "Mortar"
+        "name": "Single Mortar"
       },
       "ja": {
-        "name": "迫撃砲"
+        "name": "単発迫撃砲"
       }
     },
     "requiredParts": [],

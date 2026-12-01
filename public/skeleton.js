@@ -1,3 +1,4 @@
+import {isHoverUnit} from './movement-profile.js';
 import {CLASH_ANIMATION,defaultClashAnimation} from './animation-editor-model.js';
 import {phaseActive} from './phase-shift.js';
 import {exhaustMounts,permanentExhaust} from './propulsion-mounts.js';
@@ -106,7 +107,7 @@ export function actorPose(data, a, time) {
   );
   // Native MOD keys at 1x. No extra lower-body steering.
   if (a.moving && !a.boosting && !a.stun && a.hp > 0) {
-    const walk = data.animations[(a.unitId === "MS_09"||a.inSpace||a.hoverMovement) ? "OnMoving" : "OnMovingWalk"];
+    const walk = data.animations[(a.inSpace||a.hoverMovement) ? "OnMoving" : "OnMovingWalk"];
     const legs = sample(walk, Math.max(0, time - a.walkStart) % walk.duration);
     for (const bone of ["LeftFoot", "RightFoot", "LeftLeg", "RightLeg"])
       pose[bone] = legs[bone] || {};
@@ -141,6 +142,12 @@ export function actorLocalPose(data, a, time) {
 
   if(a.counterStance&&!a.attack&&!a.stun&&a.hp>0)return actorLocalPose(data,{...a,counterStance:null,guarding:true},time);
   data = unitData(data, a);
+  if(a.artillery&&!a.stun&&a.hp>0){
+    const job=a.artillery,w=data.weapons[job.slot],age=Math.max(0,time-job.startedAt);
+    const stage=[...(w?.mortar?.animations||[])].reverse().find(s=>s.time<=age);
+    const clip=data.animations[stage?.clip||w?.clip];
+    if(clip){const pose=sample(clip,Math.min(clip.duration,Math.max(0,age-(stage?.time||0))));return data.unit.rig?.version===1?pose:localizePose(data.unit,pose);}
+  }
   if(data.unit.vehicleController)return vehiclePose(data.unit,a);
   if(a.attack?.skill&&a.hp>0){
     const clip=data.animations[data.skills[0].clip],age=Math.max(0,time-a.clipStart);
@@ -325,7 +332,7 @@ export function originalPose(data, a, time) {
           : "Common_Daze"
         : a.guarding
           ? "Guard"
-          : (a.boosting || a.flying || ((a.unitId === "MS_09"||a.inSpace||a.hoverMovement) && a.moving))
+          : (a.boosting || a.flying || ((a.inSpace||a.hoverMovement) && a.moving))
             ? Math.cos((a.moveAngle || 0) - a.angle) < 0
               ? "OnMovingReversing"
               : "OnMoving"
@@ -377,6 +384,7 @@ export function originalPose(data, a, time) {
     elapsed = time-(weapon.continuousFirePose?(a.firePoseStart?.[a.slot]??a.lastShot[a.slot]):a.lastShot[a.slot])+(weapon.throwRelease||0);
     once = true;
   }
+  key ||= 'Common_Idle';
   const clip = data.animations[key] || data.animations.Common_Idle;
   let pose = sample(
     clip,
@@ -422,7 +430,7 @@ export function originalPose(data, a, time) {
     !meleeAction(data,a) &&
     (a.guarding || a.scoped || key.startsWith("Common_Shoot"))
   ) {
-    const legClip = data.animations[a.boosting || a.flying || a.inSpace || a.hoverMovement || a.unitId === "MS_09" ? "OnMoving" : "OnMovingWalk"];
+    const legClip = data.animations[a.boosting || a.flying || a.inSpace || a.hoverMovement ? "OnMoving" : "OnMovingWalk"];
     const legs = sample(
       legClip,
       Math.max(0, time - a.walkStart) % legClip.duration,
@@ -532,6 +540,11 @@ export function blendPose(from, to, weight) {
   }
   return result;
 }
+// Alternating barrels must not alternate the chassis' lock-on origin.
+export function aimingPosition(data,a,slot,time,scale=2.6){
+ const m=unitData(data,a).weapons[slot]?.muzzle;
+ return m?.mounts?.length>1||m?.mounts?.some(m=>m.alternatingOffsetX)||m?.alternatingOffsetX?a:muzzlePosition(data,a,slot,time,scale);
+}
 export function muzzlePosition(data, a, slot, time, scale = 2.6) {
   scale*=elevationScale(a);
   data = unitData(data, a);
@@ -569,8 +582,9 @@ export function weaponDisplayIndex(a,data,time){
  return w?.readyDisplayIndex??w?.displayIndex??(isMeleeSlot(data,slot)?1:0);
 }
 function visibilityVariables(a,data,time){
-  const onLand=a.unitId==="MS_09"&&!a.inSpace&&!a.entryActive&&(a.elevation||0)>=0&&(a.elevation||0)<=8&&!a.environmentSubmerged&&!waterAt(data?.battleMap,a)&&data?.battleMap?.environment!=="space";
+  const onLand=a.hoverMovement&&!a.inSpace&&!a.entryActive&&(a.elevation||0)>=0&&(a.elevation||0)<=8&&!a.environmentSubmerged&&!waterAt(data?.battleMap,a)&&data?.battleMap?.environment!=="space";
   return {
+    artilleryActive: !!a.artillery,
     kit: a.transformed ? (data.unit.abilities?.find(s=>s.type==='transform')?.form.kitMap?.[data.equipmentSpec?.legacy||a.kit]||data.unit.abilities?.find(s=>s.type==='transform')?.form.defaultKit||a.kit) : a.kit || "beam_spray",
     heldAttacking:!!a.clash||!!a.attack||!!a.charging||!!a.scoped||timeSinceShot(a,time)<(data.weapons[a.slot]?.shotHold??2)||displayedWeaponSlot(a,data,time)===a.secondarySlot&&time<(a.secondaryClipUntil||0),
     heldWeapon:
@@ -581,12 +595,18 @@ function visibilityVariables(a,data,time){
     thrustActive: !!data.unit.vehicleController&&data.unit.vehicleController.type!=='tank'&&a.hp>0&&a.moving&&a.boosting,
     moving: !!a.moving && a.hp > 0,
     onLand,
-    sustainedThrust: !!data.unit.vehicleController&&data.unit.vehicleController.type!=='tank'&&a.hp>0&&a.moving&&!a.boosting || a.unitId === "MS_09" && onLand && a.moving && a.hp > 0,
+    sustainedThrust: !!data.unit.vehicleController&&data.unit.vehicleController.type!=='tank'&&a.hp>0&&a.moving&&!a.boosting || a.hoverMovement && onLand && a.moving && a.hp > 0,
   };
 }
 export function visible(layer, a, data, time, vars) {
+  if(layer.shieldMounted&&!(a.shield>0))return false;
+  if(layer.ammoWeapon&&data){
+    const slots=data.weapons.map((w,i)=>w.id===layer.ammoWeapon?i:-1).filter(i=>i>=0);
+    const loaded=slots.some(slot=>(a.ammo?.[slot]??data.weapons[slot].tuning?.magazine??0)>0&&!(a.reload>0&&a.reloadSlot===slot)&&!(a.secondaryReload>0&&a.secondaryReloadSlot===slot));
+    if((layer.ammoState==='empty')===loaded)return false;
+  }
   if(layer.hidden||data?.unit.vehicleController&&/Boost|Thrust/.test(layer.name))return false;
-  if((a.inSpace||data?.battleMap?.environment==="space")&&/HoverMove/i.test(layer.texture||""))return false;
+  if(/HoverMove/i.test(layer.texture||"")&&(!isHoverUnit(data?.unit)||a.inSpace||data?.battleMap?.environment==="space"||isSubmerged(data?.battleMap,a)||a.flying))return false;
   if(layer.tetherWeapon&&data){
     const slot=data.weapons.findIndex(w=>w.id===layer.tetherWeapon),w=data.weapons[slot],tether=w?.projectile?.tether;
     const shot=a.lastShot?.[slot],age=time-shot;
@@ -594,7 +614,7 @@ export function visible(layer, a, data, time, vars) {
   }
   if(!layer.visibleWhen||Object.keys(layer.visibleWhen).length===0)return true;
   vars??=visibilityVariables(a,data,time);
-  if(a.unitId==="MS_09"&&!vars.onLand&&(layer.visibleWhen?.moving||layer.visibleWhen?.sustainedThrust))return false;
+  if(a.hoverMovement&&!vars.onLand&&(layer.visibleWhen?.moving||layer.visibleWhen?.sustainedThrust))return false;
   return Object.entries(layer.visibleWhen || {}).every(([k, v]) =>
     Array.isArray(v)
       ? v.includes(vars[k])
@@ -660,9 +680,7 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
       frames = layer.frames || 1,
       fw = img.width / frames,
       fh = img.height;
-    const frame = layer.frameFps
-      ? Math.floor(time * layer.frameFps) % frames
-      : layer.frame || 0;
+    const frame = layerAnimationFrame(layer,a,time);
     if(a.clash&&meleeLayer(layer,held)&&layer.bone==='RightWeapon'){
       const grip=meleeGrip(held,layer,blade(img,{...layer,frame},false)?.ends);
       if(grip){
@@ -674,14 +692,14 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
     }
     const glow=glowing&&meleeLayer(layer,held);
     if(ctx.drawLayer&&!glow){
-      const hover=(a.unitId==="MS_09"&&(layer.visibleWhen?.moving||layer.visibleWhen?.sustainedThrust)?.9:1);
+      const hover=(a.hoverMovement&&(layer.visibleWhen?.moving||layer.visibleWhen?.sustainedThrust)?.9:1);
       ctx.drawLayer(img,frame*fw,fw,fh,t,(layer.alpha??1)*(a.opticalCloaked?.18:1),layer.hueRotate||0,hover);continue;
     }
     ctx.save();
     ctx.translate(t.x, t.y);
     ctx.rotate(t.rotation);
     const hoverScale =
-      a.unitId === "MS_09" &&
+      a.hoverMovement &&
       (layer.visibleWhen?.moving || layer.visibleWhen?.sustainedThrust)
         ? 0.9
         : 1;
@@ -797,4 +815,9 @@ export class OverheatSmoke {
     }
     ctx.restore();
   }
+}
+
+export function layerAnimationFrame(layer,actor,time){
+ if(layer.frameWhileMoving&&(!actor.moving||actor.hp<=0||actor.inSpace||actor.flying))return 0;
+ return layer.frameFps?Math.floor(time*layer.frameFps)%(layer.frames||1):layer.frame||0;
 }

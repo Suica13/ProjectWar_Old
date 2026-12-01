@@ -1,6 +1,6 @@
 {
   "id": "ZN_MS_06V_Cannon",
-  "name": "加农炮",
+  "name": "单发肩部加农炮",
   "sourceUnit": "MS_06V",
   "mountType": "fixed",
   "compatibleUnits": [
@@ -8,7 +8,7 @@
   ],
   "weapon": {
     "id": "ZN_MS_06V_Cannon",
-    "name": "加农炮",
+    "name": "单发肩部加农炮",
     "sourceName": "ZN_MS_06V_Cannon",
     "slot": "primary",
     "clip": null,
@@ -54,13 +54,13 @@
     "levelSource": "Units/BattleUnits/Weapon/Shell/ZN_MS_06V_Cannon.gw",
     "localization": {
       "zh": {
-        "name": "180mm加农炮"
+        "name": "单发肩部加农炮"
       },
       "en": {
-        "name": "180mm Cannon"
+        "name": "Single Shoulder 180mm Cannon"
       },
       "ja": {
-        "name": "180mmキャノン"
+        "name": "単発肩部180mmキャノン"
       }
     },
     "source": {
@@ -99,7 +99,7 @@
     "requiredParts": [
       "rightArm"
     ],
-    "icon": "ui/weapon-icons/ShellCannon_1.png",
+    "icon": "ui/weapon-icons/ShellCannon_2.png",
     "balanceStatus": "template",
     "switchAnimation": false,
     "template": "cannon_mounted",
@@ -180,12 +180,12 @@
     "tuning": {
       "magazine": 6,
       "reload": 3.5,
-      "interval": 1.5,
+      "interval": 3,
       "windup": 0.35,
-      "speed": 1680,
+      "speed": 1260.0,
       "range": 1500,
       "switchTime": 0.1,
-      "lifetime": 3.1389508928571432
+      "lifetime": 4.708426339285715
     },
     "energyMode": "magazine",
     "energyCost": 0,
@@ -208,7 +208,7 @@
     "burst": {
       "count": 2,
       "interval": 0,
-      "cooldown": 1
+      "cooldown": 3
     },
     "fireCycle": [
       {
@@ -225,9 +225,10 @@
     "costIncrement": 0,
     "parameters": {
       "kind": "shoulder_cannon",
-      "lifetime": 3.1389508928571432,
+      "lifetime": 4.708426339285715,
       "explosionDamage": 2000,
-      "interval": 1.5
+      "interval": 3,
+      "speed": 1260.0
     },
     "damageProfile": {
       "area": {
@@ -239,14 +240,16 @@
     },
     "explosionDamage": 2000,
     "editorOverrides": {
-      "tuning.interval": 1.5,
-      "tuning.lifetime": 3.1389508928571432,
+      "tuning.interval": 3,
+      "tuning.lifetime": 4.708426339285715,
       "explicitLifetime": true,
-      "explosionDp": 468.75
+      "explosionDp": 468.75,
+      "tuning.speed": 1260.0
     },
     "boostSpeedPenalty": 0,
     "turnSpeedPenalty": 0,
-    "mobilityModifierVersion": 1
+    "mobilityModifierVersion": 1,
+    "explicitLifetime": true
   },
   "presentation": {
     "layers": [],

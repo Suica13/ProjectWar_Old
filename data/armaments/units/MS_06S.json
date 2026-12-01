@@ -3,18 +3,25 @@
   "allowedWeapons": [
     "ZN_HeatHawk_A",
     "Common_Grenade_A",
-    "ZN_120mmMG",
+    "ZN_120mmMG_Common_Shoot_A",
     "ZN_270mmBazooka",
     "ZN_120mmMG_Burst3",
-    "GBO2_Common_Kick_A_L"
+    "GBO2_Common_Kick_A_L",
+    "Reserved_primary_2",
+    "Reserved_primary_3",
+    "ZN_HeatHawk_AF"
   ],
   "handheldSlots": {
     "0": "ZN_HeatHawk_A",
     "1": "Common_Grenade_A",
-    "3": "ZN_120mmMG",
+    "3": "ZN_120mmMG_Common_Shoot_A",
     "4": "ZN_270mmBazooka",
     "5": "ZN_120mmMG_Burst3",
-    "6": "GBO2_Common_Kick_A_L"
+    "6": "GBO2_Common_Kick_A_L",
+    "7": "Reserved_primary_2",
+    "8": "ZN_120mmMG_Common_Shoot_A",
+    "9": "Reserved_primary_3",
+    "10": "ZN_HeatHawk_AF"
   },
   "fixedSlots": {
     "2": "none"
@@ -63,8 +70,8 @@
   "attributes": {
     "name": "扎古II S型",
     "stats": {
-      "hp": 27300,
-      "en": 750,
+      "hp": 27500,
+      "en": 650,
       "cost": 250,
       "adaptability": {
         "ground": 100,
@@ -119,7 +126,7 @@
         }
       }
     },
-    "boostCapacity": 115,
+    "boostCapacity": 120,
     "combatRole": "general",
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
@@ -127,7 +134,16 @@
     "duel": {
       "boostRecoverSpeed": 25,
       "boostOverHeatRecoverSpeed": 35
-    }
+    },
+    "abilities": [
+      {
+        "id": "emergency_evasion",
+        "type": "passive",
+        "name": "紧急回避",
+        "icon": "ui/abilities/EmergencyEvasionController.png",
+        "description": "0.3 秒内双击推进键，耗尽推进器，解除硬直并清空 DP，沿输入方向回避。"
+      }
+    ]
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06F/MS_06S.ini",
@@ -135,10 +151,10 @@
   },
   "kitSecondarySlots": {},
   "mobility": {
-    "moveSpeed": 0.7041666666666666,
-    "boostSpeed": 1.4083333333333332,
-    "moveRotateSpeed": 119.53803619658584,
-    "boostRotateSpeed": 119.53803619658584,
+    "moveSpeed": 0.7083333333333334,
+    "boostSpeed": 1.4375,
+    "moveRotateSpeed": 120,
+    "boostRotateSpeed": 120,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -165,27 +181,37 @@
     "baseTurnSpeed": 1.65,
     "shieldSpeed": 1
   },
-  "wip": true,
+  "wip": false,
   "mainWeaponSlots": {
     "0": [
-      "GBO2_Common_Kick_A_L"
+      "ZN_HeatHawk_A",
+      "ZN_HeatHawk_AF"
+    ],
+    "1": [
+      "ZN_270mmBazooka",
+      "ZN_120mmMG_Common_Shoot_A",
+      "ZN_120mmMG_Burst3"
+    ],
+    "2": [
+      "Common_Grenade_A",
+      "Reserved_primary_3"
     ],
     "3": []
   },
   "kitEquipment": {
     "kit_1": [
       {
-        "key": "ZN_HeatHawk_A",
+        "key": "ZN_HeatHawk_AF",
         "role": "primary",
         "order": 1
       },
       {
-        "key": "Common_Grenade_A",
+        "key": "ZN_120mmMG_Common_Shoot_A",
         "role": "primary",
         "order": 2
       },
       {
-        "key": "ZN_120mmMG",
+        "key": "Common_Grenade_A",
         "role": "primary",
         "order": 3
       }
@@ -206,6 +232,116 @@
         "role": "primary",
         "order": 3
       }
+    ],
+    "__preset_player": [
+      {
+        "key": "ZN_HeatHawk_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Grenade_A",
+        "role": "primary",
+        "order": 3
+      }
+    ],
+    "__preset_ai_0": [
+      {
+        "key": "ZN_HeatHawk_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Grenade_A",
+        "role": "primary",
+        "order": 3
+      }
+    ],
+    "__preset_ai_1": [
+      {
+        "key": "ZN_HeatHawk_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_270mmBazooka",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Grenade_A",
+        "role": "primary",
+        "order": 3
+      }
     ]
-  }
+  },
+  "acquisitionPreset": [
+    {
+      "key": "ZN_HeatHawk_AF",
+      "role": "primary",
+      "order": 1
+    },
+    {
+      "key": "ZN_120mmMG_Common_Shoot_A",
+      "role": "primary",
+      "order": 2
+    },
+    {
+      "key": "Common_Grenade_A",
+      "role": "primary",
+      "order": 3
+    }
+  ],
+  "aiPresets": [
+    {
+      "name": "120mm机枪套件",
+      "rows": [
+        {
+          "key": "ZN_HeatHawk_AF",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "ZN_120mmMG_Common_Shoot_A",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "Common_Grenade_A",
+          "role": "primary",
+          "order": 3
+        }
+      ]
+    },
+    {
+      "name": "AI 武器组 2",
+      "rows": [
+        {
+          "key": "ZN_HeatHawk_AF",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "ZN_270mmBazooka",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "Common_Grenade_A",
+          "role": "primary",
+          "order": 3
+        }
+      ]
+    }
+  ]
 }

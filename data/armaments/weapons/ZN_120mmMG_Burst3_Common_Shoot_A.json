@@ -1,11 +1,10 @@
 {
   "id": "ZN_120mmMG_Burst3_Common_Shoot_A",
-  "name": "120mm机枪 · [A动画] [三连发]",
+  "name": "120mm机枪 [Common_Shoot_A] [三连发]",
   "sourceUnit": "MS_06G",
-  "mountType": "handheld",
   "weapon": {
-    "id": "ZN_120mmMG@MS_06G_Burst3",
-    "name": "120mm机枪（三连发）",
+    "id": "ZN_120mmMG_Burst3_Common_Shoot_A",
+    "name": "120mm机枪 [Common_Shoot_A] [三连发]",
     "sourceName": "ZN_120mmMG",
     "slot": "primary",
     "clip": "Common_Shoot_A",
@@ -110,8 +109,9 @@
       "startAnimation": null
     },
     "changeHeldWeapon": true,
+    "category": "machine_gun",
     "nativeTiming": {
-      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG.gw",
+      "source": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_TwoHand.gw",
       "barrel": "ZN_120mmMG",
       "entry": "hiddenAction_ZN_120mmMG_Fire",
       "cooldown": 2,
@@ -137,12 +137,28 @@
         "hiddenAction_SetAttackingOff"
       ]
     },
-    "category": "machine_gun",
-    "rangeRole": "short_secondary",
+    "displayIndex": 0,
     "level": 1,
-    "levelSource": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG.gw",
+    "levelSource": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_TwoHand.gw",
+    "localization": {
+      "zh": {
+        "name": "120mm机枪（三连发）"
+      },
+      "en": {
+        "name": "120mm MG [Single-Hand] [3-Burst]"
+      },
+      "ja": {
+        "name": "120mmマシンガン [片手] [3-Burst]"
+      }
+    },
     "source": {
-      "file": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG.gw",
+      "file": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG_TwoHand.gw",
+      "barrelX": 11,
+      "barrelY": 30,
+      "damageComponents": {
+        "shell": 575
+      },
+      "projectileCount": 1,
       "barrels": [
         {
           "id": "ZN_120mmMG",
@@ -162,25 +178,10 @@
         }
       ]
     },
-    "localization": {
-      "zh": {
-        "name": "120mm机枪（三连发）"
-      }
-    },
     "requiredParts": [
       "rightArm"
     ],
-    "legacyBalance": {
-      "damageComponents": {
-        "shell": 150
-      },
-      "damagePerShot": 150,
-      "en": 0
-    },
     "icon": "ui/weapon-icons/MachineGun_1.png",
-    "switchAnimation": true,
-    "displayIndex": 0,
-    "balanceStatus": "template",
     "template": "machine_gun_auto",
     "type": "shell",
     "min": 2,
@@ -271,6 +272,7 @@
     "fireMode": "burst",
     "presentationFamily": "machine_gun",
     "balanceTemplate": "EF_100mmMG",
+    "balanceStatus": "template",
     "accuracyDefaultsVersion": 1,
     "costIncrement": 25,
     "parameters": {
@@ -362,13 +364,10 @@
         "dp": 95
       }
     },
-    "editorOverrides": {
-      "switchAnimation": true,
-      "tuning.switchTime": 0.5
-    },
     "boostSpeedPenalty": -15,
     "turnSpeedPenalty": -5,
-    "mobilityModifierVersion": 1
+    "mobilityModifierVersion": 1,
+    "switchAnimation": true
   },
   "presentation": {
     "layers": [
@@ -889,6 +888,7 @@
       "ZN_120mmMG.png": "shared/equipment/72ff468788104e4bd48141a0116ecc8408739c79388acb5581abfd74be4e3643.png"
     }
   },
+  "mountType": "handheld",
   "nativeBalanceSource": {
     "file": "Units/BattleUnits/Weapon/Shell/ZN_120mmMG.gw",
     "damageComponents": {
@@ -896,5 +896,5 @@
     }
   },
   "compatibleUnits": [],
-  "libraryNumber": 251
+  "libraryNumber": 559
 }

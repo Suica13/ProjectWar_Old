@@ -14,7 +14,10 @@
       },
       "frameFps": 12,
       "onlyAnimateWhenMoving": true,
-      "visibleWhen": {}
+      "visibleWhen": {
+        "artilleryActive": false
+      },
+      "frameWhileMoving": true
     },
     {
       "name": "RightLeg",
@@ -30,7 +33,10 @@
       },
       "frameFps": 12,
       "onlyAnimateWhenMoving": true,
-      "visibleWhen": {}
+      "visibleWhen": {
+        "artilleryActive": false
+      },
+      "frameWhileMoving": true
     },
     {
       "name": "Chassis",
@@ -41,7 +47,9 @@
         "x": 0,
         "y": 0
       },
-      "visibleWhen": {}
+      "visibleWhen": {
+        "artilleryActive": false
+      }
     },
     {
       "name": "ArmL",
@@ -54,7 +62,9 @@
         "y": -2
       },
       "rotation": 0,
-      "visibleWhen": {}
+      "visibleWhen": {
+        "artilleryActive": false
+      }
     },
     {
       "name": "ArmR",
@@ -67,7 +77,9 @@
         "y": -2
       },
       "rotation": 0,
-      "visibleWhen": {}
+      "visibleWhen": {
+        "artilleryActive": false
+      }
     },
     {
       "name": "BoostReversing",
@@ -87,7 +99,8 @@
       "frame": 0,
       "frameFps": 12,
       "visibleWhen": {
-        "sustainedThrust": true
+        "sustainedThrust": true,
+        "artilleryActive": false
       },
       "independentClock": true
     },
@@ -100,7 +113,9 @@
         "x": 0,
         "y": 0
       },
-      "visibleWhen": {}
+      "visibleWhen": {
+        "artilleryActive": false
+      }
     },
     {
       "name": "Body",
@@ -113,7 +128,9 @@
         "y": 0
       },
       "rotation": 0,
-      "visibleWhen": {}
+      "visibleWhen": {
+        "artilleryActive": false
+      }
     },
     {
       "name": "Body_Cannon",
@@ -126,7 +143,9 @@
         "y": 8
       },
       "rotation": 0,
-      "visibleWhen": {}
+      "visibleWhen": {
+        "artilleryActive": false
+      }
     },
     {
       "name": "ShoulderL",
@@ -139,7 +158,9 @@
         "y": -2
       },
       "rotation": 0,
-      "visibleWhen": {}
+      "visibleWhen": {
+        "artilleryActive": false
+      }
     },
     {
       "name": "ShoulderR",
@@ -152,7 +173,9 @@
         "y": -2
       },
       "rotation": 0,
-      "visibleWhen": {}
+      "visibleWhen": {
+        "artilleryActive": false
+      }
     },
     {
       "name": "Head",
@@ -165,7 +188,9 @@
         "y": 0
       },
       "rotation": 0,
-      "visibleWhen": {}
+      "visibleWhen": {
+        "artilleryActive": false
+      }
     },
     {
       "name": "Head_Close",
@@ -178,7 +203,225 @@
         "y": 0
       },
       "rotation": 0,
-      "visibleWhen": {}
+      "visibleWhen": {
+        "artilleryActive": false
+      }
+    },
+    {
+      "name": "Mortar_LeftLeg",
+      "texture": "Transform_RX_75R_LegL_1.png",
+      "bone": "Pelvis",
+      "order": 2,
+      "rotation": 0,
+      "frames": 4,
+      "frame": 0,
+      "offset": {
+        "x": 1,
+        "y": 0
+      },
+      "visibleWhen": {
+        "artilleryActive": true
+      }
+    },
+    {
+      "name": "Mortar_RightLeg",
+      "texture": "Transform_RX_75R_LegR_1.png",
+      "bone": "Pelvis",
+      "order": 2,
+      "rotation": 0,
+      "frames": 4,
+      "frame": 0,
+      "offset": {
+        "x": -0.5,
+        "y": 0
+      },
+      "visibleWhen": {
+        "artilleryActive": true
+      }
+    },
+    {
+      "name": "Mortar_Body_Cannon",
+      "bone": "Turret_EF_RX_75R_Cannon_Fake",
+      "texture": "Transform_RX_75R_Cannon_1.png",
+      "order": 3,
+      "scale": 1,
+      "offset": {
+        "x": 0,
+        "y": 8
+      },
+      "rotation": 0,
+      "visibleWhen": {
+        "artilleryActive": true
+      }
+    },
+    {
+      "name": "Mortar_Chassis",
+      "texture": "Transform_RX_75R_Chassis_1.png",
+      "bone": "Pelvis",
+      "order": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {
+        "artilleryActive": true
+      }
+    },
+    {
+      "name": "Mortar_ArmL",
+      "bone": "Turret_EF_RX_75R_Cannon_Fake",
+      "texture": "Transform_RX_75R_ArmL_1.png",
+      "order": 4,
+      "scale": 1,
+      "offset": {
+        "x": -8,
+        "y": -2
+      },
+      "rotation": 0,
+      "visibleWhen": {
+        "artilleryActive": true
+      }
+    },
+    {
+      "name": "Mortar_ArmR",
+      "bone": "Turret_EF_RX_75R_Cannon_Fake",
+      "texture": "Transform_RX_75R_ArmR_1.png",
+      "order": 4,
+      "scale": 1,
+      "offset": {
+        "x": 8,
+        "y": -2
+      },
+      "rotation": 0,
+      "visibleWhen": {
+        "artilleryActive": true
+      }
+    },
+    {
+      "name": "Mortar_BoostReversing",
+      "texture": "Transform_BoostReversing_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "scaleX": 1,
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "offset": {
+        "x": -2.5,
+        "y": -12
+      },
+      "frames": 3,
+      "frame": 0,
+      "frameFps": 12,
+      "visibleWhen": {
+        "sustainedThrust": true,
+        "artilleryActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "Mortar_Crotch",
+      "texture": "Transform_RX_75R_Crotch_1.png",
+      "bone": "Pelvis",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {
+        "artilleryActive": true
+      }
+    },
+    {
+      "name": "Mortar_Body",
+      "bone": "Turret_EF_RX_75R_Cannon_Fake",
+      "texture": "Transform_RX_75R_Body_1.png",
+      "order": 5,
+      "scale": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "rotation": 0,
+      "visibleWhen": {
+        "artilleryActive": true
+      }
+    },
+    {
+      "name": "Mortar_ShoulderL",
+      "bone": "Turret_EF_RX_75R_Cannon_Fake",
+      "texture": "Transform_RX_75R_ShoulderL_1.png",
+      "order": 6,
+      "scale": 1,
+      "offset": {
+        "x": -8,
+        "y": -2
+      },
+      "rotation": 0,
+      "visibleWhen": {
+        "artilleryActive": true
+      }
+    },
+    {
+      "name": "Mortar_ShoulderR",
+      "bone": "Turret_EF_RX_75R_Cannon_Fake",
+      "texture": "Transform_RX_75R_ShoulderR_1.png",
+      "order": 6,
+      "scale": 1,
+      "offset": {
+        "x": 8,
+        "y": -2
+      },
+      "rotation": 0,
+      "visibleWhen": {
+        "artilleryActive": true
+      }
+    },
+    {
+      "name": "Mortar_Body_2",
+      "bone": "Turret_EF_RX_75R_Cannon_Fake",
+      "texture": "Transform_RX_75R_Body_2.png",
+      "order": 6,
+      "scale": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "rotation": 0,
+      "visibleWhen": {
+        "artilleryActive": true
+      }
+    },
+    {
+      "name": "Mortar_Head",
+      "bone": "Turret_EF_RX_75R_Cannon_Fake",
+      "texture": "Transform_RX_75R_Head_1.png",
+      "order": 7,
+      "scale": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "rotation": 0,
+      "visibleWhen": {
+        "artilleryActive": true
+      }
+    },
+    {
+      "name": "Mortar_Head_Close",
+      "bone": "Turret_EF_RX_75R_Cannon_Fake",
+      "texture": "Transform_RX_75R_Head_1_Close.png",
+      "order": 7,
+      "scale": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "rotation": 0,
+      "visibleWhen": {
+        "artilleryActive": true
+      }
     }
   ],
   "materials": {
@@ -196,7 +439,23 @@
     "GuntankM.png": "../../shared/equipment/2930ddba0cc137796f948285d64c849f376c2e3a88cd73d075c92812c5101006.png",
     "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
     "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png",
-    "RX_75R_Cannon_1.png": "../../shared/equipment/5d694d6c4ea24e7824ab4571c15dadfdbc6377714d440e359e969f95f6bd30fe.png"
+    "RX_75R_Cannon_1.png": "../../shared/equipment/5d694d6c4ea24e7824ab4571c15dadfdbc6377714d440e359e969f95f6bd30fe.png",
+    "Transform_RX_75R_Crotch_1.png": "@/units/RX_75R/transform/RX_75R_Crotch_1.png",
+    "Transform_RX_75R_Body_1.png": "@/units/RX_75R/transform/RX_75R_Body_1.png",
+    "Transform_RX_75R_ArmL_1.png": "@/units/RX_75R/transform/RX_75R_ArmL_1.png",
+    "Transform_RX_75R_ArmR_1.png": "@/units/RX_75R/transform/RX_75R_ArmR_1.png",
+    "Transform_RX_75R_ShoulderL_1.png": "@/units/RX_75R/transform/RX_75R_ShoulderL_1.png",
+    "Transform_RX_75R_ShoulderR_1.png": "@/units/RX_75R/transform/RX_75R_ShoulderR_1.png",
+    "Transform_RX_75R_Head_1.png": "@/units/RX_75R/transform/RX_75R_Head_1.png",
+    "Transform_RX_75R_Head_1_Close.png": "@/units/RX_75R/transform/RX_75R_Head_1_Close.png",
+    "Transform_RX_75R_LegL_1.png": "@/units/RX_75R/transform/RX_75R_LegL_1.png",
+    "Transform_RX_75R_LegR_1.png": "@/units/RX_75R/transform/RX_75R_LegR_1.png",
+    "Transform_RX_75R_Chassis_1.png": "@/units/RX_75R/transform/RX_75R_Chassis_1.png",
+    "Transform_RX_75R_Body_2.png": "@/units/RX_75R/transform/RX_75R_Body_2.png",
+    "Transform_GuntankM.png": "@/shared/equipment/2930ddba0cc137796f948285d64c849f376c2e3a88cd73d075c92812c5101006.png",
+    "Transform_Boost_1.png": "@/shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+    "Transform_BoostReversing_1.png": "@/shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png",
+    "Transform_RX_75R_Cannon_1.png": "@/shared/equipment/5d694d6c4ea24e7824ab4571c15dadfdbc6377714d440e359e969f95f6bd30fe.png"
   },
   "animations": {
     "OnMoving": {
@@ -4591,6 +4850,35 @@
             ],
             [
               1.25,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "RX75R_Mortar_Recoil": {
+      "duration": 1.2,
+      "curves": {
+        "Turret_EF_RX_75R_Cannon_Fake": {
+          "y": [
+            [
+              0,
+              0
+            ],
+            [
+              0.15,
+              0
+            ],
+            [
+              0.21,
+              -2
+            ],
+            [
+              0.5,
+              0
+            ],
+            [
+              1.2,
               0
             ]
           ]

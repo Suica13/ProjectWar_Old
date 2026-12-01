@@ -1,7 +1,7 @@
 {
   "id": "ZN_EMS_10_Shield_WithPanzerfaust",
   "name": "ZN_EMS_10_Shield_WithPanzerfaust",
-  "texture": "ZN_EMS_10_Shield_WithPanzerfaust.png",
+  "texture": "ZN_EMS_10_Shield.png",
   "textureHash": "3d7a10579cac97321bab074fa2a38c5f7840e00ce9921a10f5b2deca582a720e",
   "defenses": {
     "beam": {
@@ -29,5 +29,11 @@
   "boostSpeedPenalty": -15,
   "turnSpeedPenalty": -5,
   "costIncrement": 25,
-  "mobilityModifierVersion": 1
+  "mobilityModifierVersion": 1,
+  "weapons": [
+    "ZN_Panzerfaust_Orange"
+  ],
+  "art": "shields/ZN_EMS_10_Shield.png",
+  "loadedArt": "shields/ZN_EMS_10_Shield_WithPanzerfaust.png",
+  "ammoWeapon": "ZN_Panzerfaust_Orange"
 }

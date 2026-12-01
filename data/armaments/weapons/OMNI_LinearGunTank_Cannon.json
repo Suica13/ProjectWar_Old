@@ -1,6 +1,6 @@
 {
   "id": "OMNI_LinearGunTank_Cannon",
-  "name": "加农炮",
+  "name": "单发加农炮",
   "sourceUnit": "LinearGunTank",
   "mountType": "fixed",
   "compatibleUnits": [
@@ -8,7 +8,7 @@
   ],
   "weapon": {
     "id": "OMNI_LinearGunTank_Cannon",
-    "name": "加农炮",
+    "name": "单发加农炮",
     "sourceName": "OMNI_LinearGunTank_Cannon",
     "slot": "primary",
     "clip": null,
@@ -48,13 +48,13 @@
     "levelSource": "Units/BattleUnits/Weapon/Shell/OMNI_LinearGunTank_Cannon.gw",
     "localization": {
       "zh": {
-        "name": "马哲拉顶炮"
+        "name": "单发加农炮"
       },
       "en": {
-        "name": "Magella Top Cannon"
+        "name": "Single Magella Top Cannon"
       },
       "ja": {
-        "name": "マゼラ・トップ砲"
+        "name": "単発マゼラ・トップ砲"
       }
     },
     "source": {

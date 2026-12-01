@@ -1,6 +1,6 @@
 {
   "id": "Common_MortarDouble_RX_75R",
-  "name": "迫击炮轰炸",
+  "name": "双重迫击炮轰炸",
   "sourceUnit": "RX_75R",
   "mountType": "fixed",
   "compatibleUnits": [
@@ -8,14 +8,14 @@
   ],
   "weapon": {
     "id": "Common_MortarDouble_RX_75R",
-    "name": "迫击炮轰炸",
+    "name": "双重迫击炮轰炸",
     "type": "shell",
     "min": 5,
     "max": 8,
     "en": 200,
     "sourceName": "Common_MortarDouble_RX_75R",
     "slot": "skill",
-    "clip": null,
+    "clip": "RX75R_Mortar_Recoil",
     "damagePerShot": 2500,
     "damageComponents": {
       "shell": 2500
@@ -118,7 +118,6 @@
       "space": 1
     },
     "muzzleEffects": [
-      "BZ_Fire_1",
       "BZ_Fire_1"
     ],
     "nativePayload": {
@@ -201,7 +200,7 @@
     "muzzle": {
       "mounts": [
         {
-          "bone": "Body",
+          "bone": "Turret_EF_RX_75R_Cannon_Fake",
           "offset": {
             "x": 7,
             "y": 25
@@ -218,13 +217,13 @@
     },
     "localization": {
       "zh": {
-        "name": "迫击炮轰炸"
+        "name": "双重迫击炮轰炸"
       },
       "en": {
-        "name": "Mortar Bombardment"
+        "name": "Twin Mortar Bombardment"
       },
       "ja": {
-        "name": "迫撃砲砲撃"
+        "name": "二連装迫撃砲砲撃"
       }
     },
     "requiredParts": [
@@ -266,9 +265,62 @@
       "range": 3200,
       "radius": 225,
       "delay": 3,
-      "channel": 3,
+      "channel": 8.04,
       "count": 8,
-      "interval": 0.3
+      "interval": 0.3,
+      "blastRadius": 156,
+      "schedule": [
+        {
+          "time": 2.25,
+          "barrel": 0
+        },
+        {
+          "time": 2.26,
+          "barrel": 1
+        },
+        {
+          "time": 3.51,
+          "barrel": 0
+        },
+        {
+          "time": 3.5199999999999996,
+          "barrel": 1
+        },
+        {
+          "time": 4.77,
+          "barrel": 0
+        },
+        {
+          "time": 4.779999999999999,
+          "barrel": 1
+        },
+        {
+          "time": 6.029999999999999,
+          "barrel": 0
+        },
+        {
+          "time": 6.039999999999999,
+          "barrel": 1
+        }
+      ],
+      "animations": [
+        {
+          "time": 2.1,
+          "clip": "RX75R_Mortar_Recoil"
+        },
+        {
+          "time": 3.36,
+          "clip": "RX75R_Mortar_Recoil"
+        },
+        {
+          "time": 4.619999999999999,
+          "clip": "RX75R_Mortar_Recoil"
+        },
+        {
+          "time": 5.879999999999999,
+          "clip": "RX75R_Mortar_Recoil"
+        }
+      ]
     },
     "template": "mortar_barrage",
     "accuracyDefaultsVersion": 1,
@@ -293,7 +345,10 @@
     },
     "boostSpeedPenalty": 0,
     "turnSpeedPenalty": 0,
-    "mobilityModifierVersion": 1
+    "mobilityModifierVersion": 1,
+    "boundEquipment": [
+      "weapon:EF_RX_75R_Cannon"
+    ]
   },
   "presentation": {
     "layers": [],
@@ -2669,6 +2724,35 @@
             ]
           }
         }
+      },
+      "RX75R_Mortar_Recoil": {
+        "duration": 1.2,
+        "curves": {
+          "Turret_EF_RX_75R_Cannon_Fake": {
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                0.15,
+                0
+              ],
+              [
+                0.21,
+                -2
+              ],
+              [
+                0.5,
+                0
+              ],
+              [
+                1.2,
+                0
+              ]
+            ]
+          }
+        }
       }
     },
     "textures": {}
@@ -2678,5 +2762,6 @@
     "damageComponents": {
       "shell": 2500
     }
-  }
+  },
+  "libraryNumber": 123
 }

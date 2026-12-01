@@ -5,7 +5,12 @@
     "ZN_120mmMG_Lv2_Common_Shoot_A",
     "ZN_270mmBazooka",
     "ZN_135mmAntiShipSniper",
-    "ZN_120mmMG_Lv2_Burst3_Common_Shoot_A"
+    "ZN_120mmMG_Lv2_Burst3_Common_Shoot_A",
+    "ZN_HeatHawk_AF",
+    "ZN_120mmMG_Burst3_Common_Shoot_A",
+    "ZN_120mmMG_Common_Shoot_A",
+    "Reserved_primary_3",
+    "Common_ShieldAttack_AL"
   ],
   "handheldSlots": {
     "0": "ZN_HeatHawk_F",
@@ -13,7 +18,12 @@
     "3": "ZN_270mmBazooka",
     "4": "ZN_135mmAntiShipSniper",
     "6": "ZN_135mmAntiShipSniper",
-    "7": "ZN_120mmMG_Lv2_Burst3_Common_Shoot_A"
+    "7": "ZN_120mmMG_Lv2_Burst3_Common_Shoot_A",
+    "8": "ZN_HeatHawk_AF",
+    "9": "ZN_120mmMG_Burst3_Common_Shoot_A",
+    "10": "ZN_120mmMG_Common_Shoot_A",
+    "11": "Reserved_primary_3",
+    "12": "Common_ShieldAttack_AL"
   },
   "fixedSlots": {
     "2": "none",
@@ -74,9 +84,9 @@
   "attributes": {
     "name": "兹达[指挥官机]",
     "stats": {
-      "hp": 28800,
-      "en": 750,
-      "cost": 250,
+      "hp": 26500,
+      "en": 700,
+      "cost": 375,
       "adaptability": {
         "ground": 100,
         "space": 100,
@@ -109,11 +119,51 @@
         "flat": 0
       }
     },
-    "boostCapacity": 115,
-    "combatRole": "general",
+    "boostCapacity": 130,
+    "combatRole": "raid",
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1,
+    "abilities": [
+      {
+        "id": "Common_OverBoost",
+        "type": "overboost",
+        "name": "超限喷射",
+        "effect": "Light_75_NotAttached",
+        "sound": {
+          "file": "sounds/Action_8.ogg",
+          "volume": 0.5
+        },
+        "key": "F",
+        "duration": 15,
+        "cooldown": 30,
+        "enCost": 0,
+        "speedMultiplier": 1.35,
+        "hpDrain": 0,
+        "icon": "ui/abilities/OverBoost.png",
+        "boostConsumptionMultiplier": 0.25,
+        "selfDestruct": {
+          "shellDamage": 6000,
+          "radius": 150,
+          "dp": 500
+        },
+        "description": "持续15秒，推进器消耗降至25%。结束后自爆，对范围150内的敌军造成6000实弹伤害和500 DP伤害。"
+      },
+      {
+        "id": "assault_armor",
+        "type": "passive",
+        "name": "突击装甲",
+        "icon": "ui/abilities/AssaultArmor.png",
+        "description": "推进器移动时，最终 DP 伤害减少 25%。"
+      },
+      {
+        "id": "forced_injection",
+        "type": "passive",
+        "name": "强制喷射",
+        "icon": "ui/abilities/ForcedBoost.png",
+        "description": "起步推进速度额外提高 10%。"
+      }
+    ],
     "duel": {
       "boostRecoverSpeed": 25,
       "boostOverHeatRecoverSpeed": 35
@@ -136,10 +186,10 @@
     ]
   },
   "mobility": {
-    "moveSpeed": 0.7541666666666667,
-    "boostSpeed": 1.9583333333333333,
-    "moveRotateSpeed": 130.9971920992023,
-    "boostRotateSpeed": 130.9971920992023,
+    "moveSpeed": 0.7708333333333334,
+    "boostSpeed": 1.9375,
+    "moveRotateSpeed": 130,
+    "boostRotateSpeed": 130,
     "moveAccelerationTime": 0.1,
     "moveFrontSpeedModifier": 1,
     "moveSideSpeedModifier": 0.9,
@@ -166,7 +216,7 @@
     "baseTurnSpeed": 1.85,
     "shieldSpeed": 0.98
   },
-  "wip": true,
+  "wip": false,
   "shieldId": "ZN_EMS_10_1_Shield",
   "shieldBindings": {
     "ZN_EMS_10_1_Shield.png": "ZN_EMS_10_1_Shield"
@@ -174,14 +224,19 @@
   "kitEquipment": {
     "kit_0": [
       {
-        "key": "ZN_HeatHawk_F",
+        "key": "ZN_HeatHawk_AF",
         "role": "primary",
         "order": 1
       },
       {
-        "key": "ZN_120mmMG_Lv2_Common_Shoot_A",
+        "key": "ZN_120mmMG_Burst3_Common_Shoot_A",
         "role": "primary",
         "order": 2
+      },
+      {
+        "key": "Common_ShieldAttack_AL",
+        "role": "primary",
+        "order": 3
       },
       {
         "key": "ZN_Panzerfaust_Orange",
@@ -222,9 +277,175 @@
         "role": "secondary",
         "order": 1
       }
+    ],
+    "__preset_player": [
+      {
+        "key": "ZN_HeatHawk_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_Burst3_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_ShieldAttack_AL",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "ZN_Panzerfaust_Orange",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_ai_0": [
+      {
+        "key": "ZN_HeatHawk_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_Burst3_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_ShieldAttack_AL",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "ZN_Panzerfaust_Orange",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "__preset_ai_1": [
+      {
+        "key": "ZN_HeatHawk_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_270mmBazooka",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_ShieldAttack_AL",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "ZN_Panzerfaust_Orange",
+        "role": "secondary",
+        "order": 1
+      }
     ]
   },
   "mainWeaponSlots": {
-    "2": []
-  }
+    "0": [
+      "ZN_HeatHawk_F",
+      "ZN_HeatHawk_AF"
+    ],
+    "1": [
+      "ZN_135mmAntiShipSniper",
+      "ZN_120mmMG_Burst3_Common_Shoot_A",
+      "ZN_120mmMG_Common_Shoot_A",
+      "ZN_270mmBazooka"
+    ],
+    "2": [
+      "Common_ShieldAttack_AL"
+    ]
+  },
+  "shieldWeaponSlots": [
+    {
+      "shield": "ZN_EMS_10_1_Shield",
+      "key": "ZN_Panzerfaust_Orange",
+      "role": "secondary",
+      "order": 1
+    },
+    {
+      "shield": "ZN_EMS_10_1_Shield",
+      "key": "Common_ShieldAttack_AL",
+      "role": "primary",
+      "order": 3
+    }
+  ],
+  "acquisitionPreset": [
+    {
+      "key": "ZN_HeatHawk_AF",
+      "role": "primary",
+      "order": 1
+    },
+    {
+      "key": "ZN_120mmMG_Burst3_Common_Shoot_A",
+      "role": "primary",
+      "order": 2
+    },
+    {
+      "key": "Common_ShieldAttack_AL",
+      "role": "primary",
+      "order": 3
+    },
+    {
+      "key": "ZN_Panzerfaust_Orange",
+      "role": "secondary",
+      "order": 1
+    }
+  ],
+  "aiPresets": [
+    {
+      "name": "AI 武器组 1",
+      "rows": [
+        {
+          "key": "ZN_HeatHawk_AF",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "ZN_120mmMG_Burst3_Common_Shoot_A",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "Common_ShieldAttack_AL",
+          "role": "primary",
+          "order": 3
+        },
+        {
+          "key": "ZN_Panzerfaust_Orange",
+          "role": "secondary",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "AI 武器组 2",
+      "rows": [
+        {
+          "key": "ZN_HeatHawk_AF",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "ZN_270mmBazooka",
+          "role": "primary",
+          "order": 2
+        },
+        {
+          "key": "Common_ShieldAttack_AL",
+          "role": "primary",
+          "order": 3
+        },
+        {
+          "key": "ZN_Panzerfaust_Orange",
+          "role": "secondary",
+          "order": 1
+        }
+      ]
+    }
+  ]
 }

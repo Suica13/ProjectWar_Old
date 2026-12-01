@@ -197,7 +197,7 @@
       "recovery": 7.5,
       "overheatRecovery": 10
     },
-    "icon": "ui/weapon-icons/BeamRifle_1.png",
+    "icon": "ui/weapon-icons/BeamSniperRifle_1.png",
     "balanceStatus": "placeholder",
     "template": "sniper_single",
     "accuracyDefaultsVersion": 1,

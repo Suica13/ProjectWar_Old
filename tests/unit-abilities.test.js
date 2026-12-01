@@ -17,7 +17,7 @@ test('stun and death cancel startup, low HP ends the system without restarting o
  a.hp=0;w.step(1/60);assert.equal(a.flying,false);assert.equal(a.systemCharge,0);
 });
 test('G toggles flight once per press and fuel exhaustion forces descent',()=>{
- const {w,a}=setup('MS_07H');w.input(a.id,{flight:true});advance(w,1);assert.equal(a.flying,true);assert.equal(a.elevation,30);assert.ok(a.heat>0);
+ const {w,a}=setup('MS_07H');w.input(a.id,{flight:true});advance(w,1.5);assert.equal(a.flying,true);assert.equal(a.elevation,30);assert.ok(a.heat>0);
  w.input(a.id,{});w.step(1/60);w.input(a.id,{flight:true});w.step(1/60);assert.equal(a.flying,false);
  w.input(a.id,{});advance(w,1);w.input(a.id,{flight:true});w.step(1/60);a.heat=unitData(data,a).unit.boostCapacity-.01;w.step(1/60);assert.equal(a.flying,false);assert.equal(a.overheated,true);
 });

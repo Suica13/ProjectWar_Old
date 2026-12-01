@@ -1,11 +1,11 @@
 {
   "id": "ZN_MagellaCannon",
-  "name": "马哲拉顶炮 · [Two · Handed · A动画]",
+  "name": "单发马哲拉顶炮 · [Two · Handed · A动画]",
   "sourceUnit": "MS_06J",
   "mountType": "handheld",
   "weapon": {
     "id": "ZN_MagellaCannon",
-    "name": "马哲拉顶炮",
+    "name": "单发马哲拉顶炮",
     "sourceName": "ZN_MagellaCannon",
     "slot": "primary",
     "clip": "Common_Shoot_Two_Handed_A",
@@ -64,13 +64,13 @@
     "levelSource": "Units/BattleUnits/Weapon/Shell/ZN_MagellaCannon.gw",
     "localization": {
       "zh": {
-        "name": "马哲拉顶炮"
+        "name": "单发马哲拉顶炮"
       },
       "en": {
-        "name": "Magella Top Cannon"
+        "name": "Single Magella Top Cannon"
       },
       "ja": {
-        "name": "マゼラ・トップ砲"
+        "name": "単発マゼラ・トップ砲"
       }
     },
     "source": {

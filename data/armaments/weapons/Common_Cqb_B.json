@@ -1209,5 +1209,6 @@
       "meleeShell": 2000
     }
   },
-  "sharedMelee": true
+  "sharedMelee": true,
+  "libraryNumber": 59
 }

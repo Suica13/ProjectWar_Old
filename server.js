@@ -1,10 +1,11 @@
+import {formationEligibility} from './public/formation-rules.js';
 import {ENABLED_SUBMODES,factionRules,allowedInFactionBattle} from './public/faction-rules.js';
 import {pvpMapById} from './public/pvp-map-catalog.js';
 import {validAvatar} from './public/player-avatar.js';
 import {NEWCITY_MAP} from './public/newcity-map.js';
 import {interestSnapshot,validView} from './public/interest.js';
 import { receivePilot } from "./public/pilot-sync.js";
-import { ROOM_CAPACITY, TEAM_CAPACITY } from "./public/room-limits.js";
+import { roomCapacity, teamCapacity, mapFitsPlayers } from "./public/room-limits.js";
 import { stateDelta, flightDelta } from "./public/state-stream.js";
 import { randomBytes } from "node:crypto";
 import { teamSpawn } from "./public/battle-map.js";
@@ -130,6 +131,7 @@ function roomList(ws) {
     onlinePlayers: [...wss.clients].filter((c) => !c.probe).length,
     rooms: [...rooms.values()].map((r) => ({
       name: r.name,
+      mapId:r.mapId||NEWCITY_MAP.id,
       players: r.clients.size,
       bots: r.bots?.length || 0,
       playing: !!r.world,
@@ -231,10 +233,10 @@ wss.on("connection", (ws, req) => {
         const team = m.team === 0 ? 0 : 1;
         const members = [...ws.room.clients, ...ws.room.bots];
         if (
-          members.length < ROOM_CAPACITY &&
-          members.filter((p) => p.team === team).length < TEAM_CAPACITY
+          members.length < roomCapacity(ws.room.mapId) &&
+          members.filter((p) => p.team === team).length < teamCapacity(ws.room.mapId)
         ) {
-          const count=m.type==="fill_bots"?Math.min(ROOM_CAPACITY-members.length,TEAM_CAPACITY-members.filter(p=>p.team===team).length):1;
+          const count=m.type==="fill_bots"?Math.min(roomCapacity(ws.room.mapId)-members.length,teamCapacity(ws.room.mapId)-members.filter(p=>p.team===team).length):1;
           if(!aiUnitCandidates(data,pvpMapById(ws.room.mapId)||NEWCITY_MAP,factionRules(ws.room.rules),team).length){send(ws,{type:'error',message:'当前子模式没有可用的AI单位'});return;}
           for(let n=0;n<count;n++)ws.room.bots.push(randomBot(data, ++serial, team,Math.random,pvpMapById(ws.room.mapId)||NEWCITY_MAP,factionRules(ws.room.rules)));
           for (const c of ws.room.clients) c.ready = false;
@@ -249,7 +251,7 @@ wss.on("connection", (ws, req) => {
         for (const c of ws.room.clients) c.ready = false;
         lobby(ws.room);
       } else if(m.type === "join_team" && ws.room && !ws.room.world && [0,1].includes(m.team)) {
-        if([...ws.room.clients,...ws.room.bots].filter(p=>p.team===m.team).length<TEAM_CAPACITY){
+        if([...ws.room.clients,...ws.room.bots].filter(p=>p.team===m.team).length<teamCapacity(ws.room.mapId)){
           ws.team=m.team;for(const c of ws.room.clients)c.ready=false;lobby(ws.room);
         }
       } else if(m.type === "kick_player" && ws.room?.host===ws.id && !ws.room.world && m.id!==ws.id){
@@ -264,7 +266,9 @@ wss.on("connection", (ws, req) => {
         ws.room.rules=factionRules(m.rules);for(const c of ws.room.clients)c.ready=false;lobby(ws.room);
       } else if(m.type==='avatar') {ws.avatar=validAvatar(m.avatar);if(ws.room)lobby(ws.room);
       } else if(m.type==='room_map'&&ws.room?.host===ws.id&&!ws.room.world){
-        if(!pvpMapById(m.mapId))return;ws.room.mapId=m.mapId;for(const c of ws.room.clients)c.ready=false;lobby(ws.room);
+        if(!pvpMapById(m.mapId))return;
+        if(!mapFitsPlayers([...ws.room.clients,...ws.room.bots],m.mapId)){send(ws,{type:'error',message:'\u73a9\u5bb6\u4eba\u6570\u8d85\u51fa\u4e0a\u9650\uff0c\u65e0\u6cd5\u9009\u62e9\u8be5\u5730\u56fe'});return;}
+        ws.room.mapId=m.mapId;for(const c of ws.room.clients)c.ready=false;lobby(ws.room);
       } else if (m.type === "join") {
         if (ws.room) return;
         const name = String(m.room || "ROOM-01").slice(0, 32);
@@ -275,7 +279,7 @@ wss.on("connection", (ws, req) => {
         }
         if (
           room?.world ||
-          (room?.clients.size || 0) + (room?.bots.length || 0) >= ROOM_CAPACITY
+          (room?.clients.size || 0) + (room?.bots.length || 0) >= roomCapacity(room?.mapId)
         ) {
           send(ws, { type: "error", message: "房间正在作战或人数已满" });
           return;
@@ -305,7 +309,10 @@ wss.on("connection", (ws, req) => {
         room.clients.add(ws);
         lobby(room);
       } else if (m.type === "ready" && ws.room && !ws.room.world) {
-        if (ws.room.host !== ws.id) ws.ready = !ws.ready;
+        if (ws.room.host !== ws.id) {
+          if(!ws.ready&&!formationEligibility(data,formationLoadouts(data,ws.loadout),ws.room.rules,ws.team).available.length){send(ws,{type:'error',message:'\u7f16\u7ec4\u4e2d\u6ca1\u6709\u53ef\u7528\u5355\u4f4d\uff0c\u65e0\u6cd5\u51c6\u5907'});return;}
+          ws.ready = !ws.ready;
+        }
         lobby(ws.room);
       } else if (
         m.type === "start" &&
@@ -317,9 +324,10 @@ wss.on("connection", (ws, req) => {
           send(ws, { type: "error", message: "所有玩家准备后才能开始作战" });
           return;
         }
+        if(!mapFitsPlayers([...room.clients,...room.bots.map(b=>({...b,bot:true}))],room.mapId)||[0,1].some(t=>[...room.clients,...room.bots].filter(p=>p.team===t).length>teamCapacity(room.mapId))){send(ws,{type:'error',message:'Team capacity exceeded'});return;}
         const battleMap=pvpMapById(room.mapId)||NEWCITY_MAP;
         const rules=factionRules(room.rules);
-        if([...room.clients].some(c=>!formationLoadouts(data,c.loadout).some(l=>allowedInFactionBattle(unitData(data,l.unit).unit,rules,c.team)))){send(ws,{type:'error',message:'编组中没有符合房间阵营规则的单位'});return;}
+        if([...room.clients].some(c=>!formationEligibility(data,formationLoadouts(data,c.loadout),rules,c.team).available.length)){send(ws,{type:'error',message:'编组中没有符合房间规则的可用单位'});return;}
         if(room.bots.some(b=>!aiUnitCandidates(data,battleMap,rules,b.team).length)){send(ws,{type:'error',message:'当前子模式没有可用的AI单位'});return;}
         const world = new World(data, false, battleMap);
         world.match.factionRules=rules;

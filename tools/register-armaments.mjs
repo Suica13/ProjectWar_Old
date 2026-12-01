@@ -1,3 +1,4 @@
+import {importNativeMissilePresentation} from './native-missile-presentation.mjs';
 import {registerImportedShield} from './register-imported-shield.mjs';
 import {projectWarAttributes} from '../public/armament-compiler.js';
 import {initializeWeaponDefaults} from '../public/weapon-import-defaults.js';
@@ -11,6 +12,7 @@ export function registerModel(model){
  const c={unit:id,wip:true,allowedWeapons:[],handheldSlots:{},fixedSlots:{},kitMelee:{},kits:structuredClone(model.unit.weaponKits),kitSlots:model.kitSlots,kitMainSlots:model.kitMainSlots||{},actions:[],attributes:{}};
  const profile={layers:model.unit.layers,materials:model.unit.materials.textures,animations:model.animations,originalSlots:{},originalKitMelee:{},originalKitSlots:model.kitSlots,originalKitMainSlots:model.kitMainSlots||{}};
  function register(w){
+  importNativeMissilePresentation(w,path.join(root,'public/assets'));
   const kind=w.disabled?'empty':w.slot==='skill'?'action':w.changeHeldWeapon&&!w.id.startsWith('Common_Cqb')?'handheld':w.type==='melee'?'action':'fixed';
   if(kind==='handheld'&&w.type==='melee'){for(const f of fs.readdirSync(path.join(directory,'weapons'))){const e=JSON.parse(fs.readFileSync(path.join(directory,'weapons',f),'utf8'));if(e.sharedMelee&&e.weapon.id===w.id)return {key:e.id,kind};}}
   const existing=fs.readdirSync(path.join(directory,'weapons')).filter(f=>!f.includes('@')).map(f=>JSON.parse(fs.readFileSync(path.join(directory,'weapons',f),'utf8'))).find(e=>e.weapon.id===w.id&&((e.weapon.level||1)===(w.level||1)));

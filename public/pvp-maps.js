@@ -5,7 +5,7 @@ function seedRandom(seed){return()=>((seed=Math.imul(seed,1664525)+1013904223>>>
 function baseMap(id,name,environment){const bases=[];for(let team=0;team<2;team++)for(let i=0;i<3;i++)bases.push({id:`${id}-base-${team}-${i}`,owner:team,number:[2,1,3][i],name:String([2,1,3][i]),x:team?W-1500:1500,y:2400+i*4000,angle:team?Math.PI:0});return{id,name,environment,proceduralTheme:'orbital',width:W,height:H,columns:600,rows:400,tileWidth:32,tileHeight:32,tilesets:[],layers:[{tiles:[]}],sprites:[],obstacles:[],bases,spawns:[bases[1],bases[4]],points:[2400,6400,10000].map((y,i)=>({id:id+'-point-'+i,number:[2,1,3][i],name:String([2,1,3][i]),x:W/2,y,radius:220})),waterRegions:[],dryRegions:[],mountainRegions:[]};}
 function add(map,x,y,size,cell,hp=0,angle=0,shape=1){const id=map.id+'-cover-'+map.sprites.length;map.sprites.push({file:atlas,canopy:cell<2,atlasCell:cell,x,y,width:size,height:size*shape,pivotX:.5,pivotY:.5,angle,buildingId:hp?id:undefined});if(hp)map.obstacles.push({id,x,y,width:size*.62,height:size*shape*.62,angle,hp,nonBlocking:cell<2,material:cell<2?"tree":"structure"});}
 function safe(map,x,y,size){const clearance=size*.65+180;return ![...map.bases,...map.points].some(p=>Math.hypot(x-p.x,y-p.y)<clearance+480)&&![2400,6400,10400].some(road=>Math.abs(y-road)<clearance+180)&&Math.abs(x-W/2)>clearance+180;}
-export const ORBITAL_PVP_MAP=baseMap('ORBITAL_FRONT_3BASE','碎星战线 · 三基地','space');
+export const ORBITAL_PVP_MAP=baseMap('ORBITAL_FRONT_3BASE','[L]\u788e\u661f\u6218\u7ebf','space');
 {
  const m=ORBITAL_PVP_MAP,r=seedRandom(8803);
  for(let i=0;i<65;i++){const x=320+r()*8700,y=320+r()*(H-640),size=160+r()*360;if(!safe(m,x,y,size))continue;for(const xx of [x,W-x])add(m,xx,y,size,i%5===0?10:8+i%2,45000+i%4*15000,(r()-.5)*1.1);}

@@ -5,7 +5,7 @@
     "Common_Grenade_A",
     "ZN_Panzerfaust",
     "ZN_MMP80MG_Kai",
-    "ZN_360mmBazooka_Common_Shoot_A",
+    "ZN_380mmBazooka",
     "ZN_120mmMG_AntiAir",
     "ZN_MMP80MG_Kai_Burst3",
     "ZN_120mmMG_AntiAir_Burst3"
@@ -15,7 +15,7 @@
     "1": "Common_Grenade_A",
     "3": "ZN_Panzerfaust",
     "4": "ZN_MMP80MG_Kai",
-    "5": "ZN_360mmBazooka_Common_Shoot_A",
+    "5": "ZN_380mmBazooka",
     "6": "ZN_120mmMG_AntiAir",
     "7": "ZN_MMP80MG_Kai_Burst3",
     "8": "ZN_120mmMG_AntiAir_Burst3"
@@ -217,7 +217,7 @@
         "order": 2
       },
       {
-        "key": "ZN_360mmBazooka_Common_Shoot_A",
+        "key": "ZN_380mmBazooka",
         "role": "primary",
         "order": 3
       }

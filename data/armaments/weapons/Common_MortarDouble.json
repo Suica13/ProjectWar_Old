@@ -1,6 +1,6 @@
 {
   "id": "Common_MortarDouble",
-  "name": "迫击炮轰炸",
+  "name": "双重迫击炮轰炸",
   "sourceUnit": "RMV_1",
   "mountType": "action",
   "compatibleUnits": [
@@ -9,7 +9,7 @@
   ],
   "weapon": {
     "id": "Common_MortarDouble",
-    "name": "迫击炮轰炸",
+    "name": "双重迫击炮轰炸",
     "type": "shell",
     "min": 5,
     "max": 8,
@@ -121,7 +121,6 @@
       "space": 1
     },
     "muzzleEffects": [
-      "BZ_Fire_1",
       "BZ_Fire_1"
     ],
     "nativePayload": {
@@ -217,13 +216,13 @@
     },
     "localization": {
       "zh": {
-        "name": "头部火神炮"
+        "name": "双重迫击炮轰炸"
       },
       "ja": {
-        "name": "頭部バルカン"
+        "name": "二連装頭部バルカン"
       },
       "en": {
-        "name": "Head Vulcans"
+        "name": "Twin Head Vulcans"
       }
     },
     "requiredParts": [

@@ -19,7 +19,7 @@ export class AbilityPresentation{
   this.panel.hidden=!active&&!charging;
   this.panel.classList.toggle('active',active);
   this.label.textContent=active?`${spec?.name||a.systemId} ${Math.ceil(Math.max(0,a.systemUntil-time))}s`:`${spec?.name||'SYSTEM'} START`;
-  this.fill.style.width=`${100*(active?Math.max(0,(a.systemUntil-time)/SYSTEM_DURATION):(a.systemCharge||0))}%`;
+  this.fill.style.width=`${100*(active?Math.max(0,Math.min(1,(a.systemUntil-time)/(spec?.duration||SYSTEM_DURATION))):(a.systemCharge||0))}%`;
   const red=active&&spec?.type==='overdrive';this.canvas.hidden=!red;
   if(!red)return;
   const age=Math.max(0,time-a.systemStartedAt),frame=Math.floor(age*SYSTEM_FILTER_FPS)%SYSTEM_FILTER_FRAMES.length;

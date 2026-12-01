@@ -6924,5 +6924,19 @@
         "animationDuration": 1.4
       }
     ]
+  },
+  "melee_shield_claw": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_A_L",
+        "sourceWindup": 0.6,
+        "hitStart": 0.6,
+        "hitEnd": 0.9,
+        "playbackRate": 1,
+        "animationDuration": 2,
+        "strikes": 3
+      }
+    ]
   }
 }

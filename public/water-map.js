@@ -14,10 +14,10 @@ export function waterAt(map,actor){
  const contains=r=>actor.x>=r.x&&actor.x<r.x+r.width&&actor.y>=r.y&&actor.y<r.y+r.height;
  return (!!map?.waterRegions?.some(contains)||(map?.river&&riverDistance(map,actor.x,actor.y)<=map.river.width/2))&&!map?.dryRegions?.some(contains);
 }
-export function isSubmerged(map,actor){return !!waterAt(map,actor)&&(actor.elevation??1)<=-5;}
+export function isSubmerged(map,actor){return !!waterAt(map,actor)&&(actor.elevation??1)<=-15;}
 export function advanceHeight(map,a,dt,flightHeight=30){
  if(map?.environment==='space'&&!a.entryActive){a.verticalSpeed=0;a.elevation??=1;return false;}
- const previous=a.elevation??1,water=waterAt(map,a),floor=water?-5:1;
+ const previous=a.elevation??1,water=waterAt(map,a),floor=water?-15:1;
  if(a.flying&&!a.stun){a.verticalSpeed=0;a.elevation=previous+Math.min(45*dt,Math.max(-80*dt,flightHeight-previous));}
  else if(water){a.verticalSpeed=Math.max(-35,(a.verticalSpeed||0)-30*dt);a.elevation=Math.max(floor,previous+a.verticalSpeed*dt);if(a.elevation===floor)a.verticalSpeed=0;}
  else {a.verticalSpeed=0;const target=a.boosting&&!a.stun&&!a.tankMovement?5:1;a.elevation=previous+Math.min(45*dt,Math.max(-80*dt,target-previous));}

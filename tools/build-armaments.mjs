@@ -11,8 +11,8 @@ export function readArmory(directory=path.join(root,'data/armaments')){
 export function buildArmaments(){
  const target=path.join(root,'public/assets/rgm79.json'),output=compileArmaments(read(target),readArmory());
  const visuals=path.join(root,'data/visual-effects.json');if(fs.existsSync(visuals)){const custom=read(visuals);Object.assign(output.effects,custom.effects);output.presentation.deathTransition=custom.deathTransition;}
- const abilities=read(path.join(root,'data/unit-abilities.json'));Object.assign(output.effects,abilities.effects);
- for(const model of [output,...Object.values(output.roster)])model.unit.abilities=clone(abilities.units[model.unit.id]||[]);
+ const abilities=read(path.join(root,'data/unit-abilities.json')),armory=readArmory();Object.assign(output.effects,abilities.effects);
+ for(const model of [output,...Object.values(output.roster)]){model.unit.abilities=clone(armory.units[model.unit.id]?.attributes?.abilities??abilities.units[model.unit.id]??[]);model.unit.abilityOptions=clone(abilities.units[model.unit.id]||[]);}
  delete output.effects.Ground_Spark_Start;delete output.effects.Ground_Spark_End;
  fs.writeFileSync(target,JSON.stringify(output,null,2)+'\n');
  const catalog=path.join(root,'public/catalog.js');fs.writeFileSync(catalog,fs.readFileSync(catalog,'utf8').replace(/export const UNIT_IDS = \[[\s\S]*?\];/, 'export const UNIT_IDS = '+JSON.stringify([output.unit.id,...Object.keys(output.roster)],null,2)+';'));return output;

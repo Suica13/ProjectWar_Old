@@ -4,6 +4,7 @@ export function importTemplateKey(w){
  if(w.category==='machine_gun'&&(w.muzzle?.bone==='Head'||w.muzzle?.mounts?.some(m=>m.bone==='Head')))return 'head_vulcan_burst';
  if(w.category==='cannon'&&w.type!=='beam'&&w.muzzle?.mounts?.length===2&&w.muzzle.mounts.every(m=>m.bone))return 'cannon_shoulder_pair';
  if(/ArmGL/.test(w.id))return 'arm_grenade';
+ if(w.category==='he_machine_gun'||/120mmMG_AntiAir/.test(w.id||''))return 'ZN_120mmMG_AntiAir';
  if(w.category==='machine_gun')return 'EF_100mmMG';
  if(w.type==='beam'&&['beam_rifle','beam_gun','bazooka','cannon'].includes(w.category))return 'EF_GroundTypeBeamRifle';
  if(w.category==='missile')return 'EF_GroundTypeMissileLauncher';

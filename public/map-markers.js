@@ -10,7 +10,7 @@ export function drawMapMarker(ctx,x,y,r,base,number,color,selected=false){
   ctx.fillStyle="#fff";ctx.font=`bold ${Math.round(r*1.25)}px sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(number),0,base?r*.18:0);ctx.restore();
 }
 
-export function baseZoneRadius(map,base){return (base.radius??map.baseRadius??map.points?.[0]?.radius??200)*2;}
+export function baseZoneRadius(map,base){return (base.radius??map.baseRadius??map.points?.[0]?.radius??200)*2.5;}
 export function drawBaseZone(ctx,x,y,r,color){ctx.save();ctx.globalAlpha=.35;ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash([10,8]);ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.restore();}
 
 export function captureMarkerColor(p,team,time){

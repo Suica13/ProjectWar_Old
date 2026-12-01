@@ -13,9 +13,9 @@
     "sourceName": "Common_Grenade_A",
     "slot": "primary",
     "clip": "Common_Throw_A",
-    "damagePerShot": 3500,
+    "damagePerShot": 4000,
     "damageComponents": {
-      "shell": 3500
+      "shell": 4000
     },
     "hitsPerShot": 1,
     "attack": {
@@ -181,7 +181,7 @@
       "en": 0
     },
     "tuning": {
-      "magazine": 5,
+      "magazine": 2,
       "reload": 2,
       "interval": 1,
       "windup": 0,
@@ -211,27 +211,28 @@
     "displayIndex": 2,
     "template": "grenade",
     "accuracyDefaultsVersion": 1,
-    "costIncrement": 75,
+    "costIncrement": 50,
     "parameters": {
       "kind": "grenade",
       "interval": 1,
       "burstInterval": 0.1,
       "count": 1,
-      "damage": 3500,
+      "damage": 4000,
       "speed": 1200,
       "lifetime": 1.5625,
       "spread": 5,
-      "magazine": 5,
+      "magazine": 2,
       "reload": 2,
       "switchTime": 0.5,
       "reloadEN": 30,
       "shotEN": 0,
       "hold": 2,
       "explosionRadius": 150,
-      "explosionDamage": 3500,
+      "explosionDamage": 4000,
       "lock": 3,
       "turn": 160.42818263663048,
       "tracking": 1.5625,
+      "durability": 100,
       "vulnerable": [
         "melee",
         "vulcan"
@@ -255,14 +256,32 @@
     "shotHold": 2,
     "explicitLifetime": true,
     "fireMode": "semi",
-    "explosionDamage": 3500,
+    "explosionDamage": 4000,
     "editorOverrides": {
       "switchAnimation": true,
       "tuning.switchTime": 0.5
     },
     "boostSpeedPenalty": -15,
     "turnSpeedPenalty": -5,
-    "mobilityModifierVersion": 1
+    "mobilityModifierVersion": 1,
+    "damageProfile": {
+      "direct": {
+        "components": {
+          "shell": 4000
+        },
+        "dp": 300
+      },
+      "area": {
+        "components": {
+          "shell": 4000
+        },
+        "dp": 300
+      }
+    },
+    "explosionDamageComponents": {
+      "shell": 4000
+    },
+    "explosionDp": 300
   },
   "presentation": {
     "layers": [],

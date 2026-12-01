@@ -9,7 +9,7 @@ export function initializeAccuracy(w){
  else if(w.category==='cannon')spread=10;
  else if(w.category==='beam_rifle')spread=3;
  else if(w.category==='beam_gun')spread=5;
- else if(['machine_gun','bazooka','shell_shotgun','beam_shotgun','other'].includes(w.category))spread=5;
+ else if(['he_machine_gun','machine_gun','bazooka','shell_shotgun','beam_shotgun','other'].includes(w.category))spread=5;
  if(spread!==undefined){p.spreadAngle=spread;if(w.parameters)w.parameters.spread=spread;if(w.chargeSeconds){if(w.fullCharge)w.fullCharge.spread=spread;if(w.parameters)w.parameters.spread2=spread;}}
  w.accuracyDefaultsVersion=1;
 }

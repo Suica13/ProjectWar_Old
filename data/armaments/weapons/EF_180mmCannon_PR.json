@@ -1,11 +1,11 @@
 {
   "id": "EF_180mmCannon_PR",
-  "name": "180mm加农炮 · [A动画]",
+  "name": "单发180mm加农炮 · [A动画]",
   "sourceUnit": "RX_80PR_GroundType",
   "mountType": "handheld",
   "weapon": {
     "id": "EF_180mmCannon_PR",
-    "name": "180mm加农炮",
+    "name": "单发180mm加农炮",
     "sourceName": "EF_180mmCannon_PR",
     "slot": "primary",
     "clip": "Common_Shoot_A",
@@ -65,13 +65,13 @@
     "levelSource": "Units/BattleUnits/Weapon/Shell/EF_180mmCannon_PR.gw",
     "localization": {
       "zh": {
-        "name": "180mm加农炮"
+        "name": "单发180mm加农炮"
       },
       "en": {
-        "name": "180mm Cannon"
+        "name": "Single 180mm Cannon"
       },
       "ja": {
-        "name": "180mmキャノン"
+        "name": "単発180mmキャノン"
       }
     },
     "source": {

@@ -10701,7 +10701,7 @@
               "bone": "Head",
               "offset": {
                 "x": 3,
-                "y": 0
+                "y": -5
               },
               "alternatingOffsetX": -6
             }

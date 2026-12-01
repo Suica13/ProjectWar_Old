@@ -1,10 +1,10 @@
 {
   "id": "ZN_120mmMG",
-  "name": "120mm机枪 · [Two · Handed · A动画]",
+  "name": "120mm机枪 [TwoHand]",
   "sourceUnit": "MS_06F",
   "weapon": {
     "id": "ZN_120mmMG",
-    "name": "120mm机枪",
+    "name": "120mm机枪 [TwoHand]",
     "sourceName": "ZN_120mmMG",
     "slot": "primary",
     "clip": "Common_Shoot_Two_Handed_A",
@@ -145,10 +145,10 @@
         "name": "120mm机枪"
       },
       "en": {
-        "name": "120mm Machine Gun"
+        "name": "120mm MG [Two-Hand]"
       },
       "ja": {
-        "name": "120mmマシンガン"
+        "name": "120mmマシンガン [両手]"
       }
     },
     "source": {

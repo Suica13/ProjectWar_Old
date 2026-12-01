@@ -3,13 +3,13 @@
   "allowedWeapons": [
     "ZN_HeatSaber_AF",
     "ZN_MMP80MG_Common_Shoot_A",
-    "ZN_360mmBazooka_Common_Shoot_A",
+    "ZN_380mmBazooka",
     "ZN_MMP80MG_Burst3_Common_Shoot_A"
   ],
   "handheldSlots": {
     "0": "ZN_HeatSaber_AF",
     "1": "ZN_MMP80MG_Common_Shoot_A",
-    "3": "ZN_360mmBazooka_Common_Shoot_A",
+    "3": "ZN_380mmBazooka",
     "6": "ZN_MMP80MG_Burst3_Common_Shoot_A"
   },
   "fixedSlots": {
@@ -115,7 +115,16 @@
     "duel": {
       "boostRecoverSpeed": 25,
       "boostOverHeatRecoverSpeed": 35
-    }
+    },
+    "abilities": [
+      {
+        "id": "hover_movement",
+        "type": "passive",
+        "name": "气垫机能",
+        "icon": "units/MS_09/textures/HoverMove_1.png",
+        "description": "使用气垫移动动画与地面特效，推进移动时增加惯性。"
+      }
+    ]
   },
   "nativeBalanceSource": {
     "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_09D/MS_09D.ini",
@@ -170,7 +179,7 @@
         "order": 1
       },
       {
-        "key": "ZN_360mmBazooka_Common_Shoot_A",
+        "key": "ZN_380mmBazooka",
         "role": "primary",
         "order": 2
       },

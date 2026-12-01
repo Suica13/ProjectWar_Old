@@ -117,8 +117,6 @@
       "NelsonClass_Turret_BeamCannon_M3"
     ],
     "muzzleEffects": [
-      "Beam_Fire_1_Green",
-      "Beam_Fire_1_Green",
       "Beam_Fire_1_Green"
     ],
     "category": "cannon",
