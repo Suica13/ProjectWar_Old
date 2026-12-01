@@ -705,7 +705,7 @@ function drawThrusters(ctx, data, pose, a, time, crowded) {
   ctx.rotate(mount.rotation - Math.PI / 2);
   if (!crowded) ctx.globalCompositeOperation = "lighter";
   ctx.globalAlpha *= (a.opticalCloaked?.18:1);
-  ctx.globalAlpha *= (a.inSpace||data.battleMap?.environment==="space")?.4:.62;
+  ctx.globalAlpha *= (a.inSpace||data.battleMap?.environment==="space")?.5:.78;
 
   const pulse = 1 + 0.05 * Math.sin(time * 39) + 0.03 * Math.sin(time * 67);
   for (const nozzle of exhaustMounts(data.unit)) {
@@ -713,14 +713,14 @@ function drawThrusters(ctx, data, pose, a, time, crowded) {
     const length = 17 * pulse * (reversing ? 0.5 : 1) * ((permanentExhaust(data.unit)||a.inSpace||data.battleMap?.environment==="space")&&!a.boosting ? .6 : 1);
     ctx.save();
     ctx.translate(nozzle.y, nozzle.x);
-    ctx.scale(1.12*(nozzle.size||1),1.10*(nozzle.size||1));
+    ctx.scale(1.12*.75*(nozzle.size||1),1.10*1.25*(nozzle.size||1));
     if (crowded) {
       ctx.fillStyle = red?"#ff6476":"#71caff";
       ctx.beginPath();ctx.moveTo(0,-2);ctx.lineTo(-length,0);ctx.lineTo(0,2);ctx.fill();
       ctx.restore();continue;
     }
     const glow = ctx.createRadialGradient(-4, 0, 0, -4, 0, length * 0.55);
-    glow.addColorStop(0, red?"rgba(255,60,90,.2)":"rgba(110,220,255,.2)");
+    glow.addColorStop(0, red?"rgba(255,60,90,.28)":"rgba(110,220,255,.28)");
     glow.addColorStop(1, "rgba(50,120,255,0)");
     ctx.fillStyle = glow;
     ctx.fillRect(-length * 2, -length, length * 2, length * 2);
@@ -736,6 +736,20 @@ function drawThrusters(ctx, data, pose, a, time, crowded) {
     ctx.bezierCurveTo(-length * 0.8, 1, -length * 0.4, 3.2, 0, 1.7);
     ctx.closePath();
     ctx.fill();
+    // Nested hot gas streams: white core, colored sheath and gentle lateral turbulence.
+    const sway=Math.sin(time*24+nozzle.x*.7)*.35;
+    for(const [reach,width,opacity]of [[.86,1.2,.52],[.62,.65,.82]]){
+      const tip=length*reach,core=ctx.createLinearGradient(0,0,-tip,0);
+      core.addColorStop(0,'rgba(255,255,255,1)');
+      core.addColorStop(.35,red?'rgba(255,220,210,.95)':'rgba(220,250,255,.95)');
+      core.addColorStop(1,red?'rgba(255,90,100,0)':'rgba(90,190,255,0)');
+      ctx.save();ctx.globalAlpha*=opacity;ctx.fillStyle=core;ctx.beginPath();ctx.moveTo(0,-width);
+      ctx.bezierCurveTo(-tip*.25,-width*1.3+sway,-tip*.65,-width*.45-sway,-tip,sway*.4);
+      ctx.bezierCurveTo(-tip*.65,width*.45-sway,-tip*.25,width*1.3+sway,0,width);ctx.closePath();ctx.fill();ctx.restore();
+    }
+    // Small pressure knots break up the flat flame without extending its envelope.
+    ctx.save();ctx.fillStyle=red?'#ffe0d9':'#e5fcff';ctx.globalAlpha*=.16+.04*Math.sin(time*31);
+    for(const fraction of [.25,.48]){ctx.beginPath();ctx.ellipse(-length*fraction,sway*fraction,1.1,.55,0,0,Math.PI*2);ctx.fill();}ctx.restore();
     ctx.restore();
   }
   ctx.restore();

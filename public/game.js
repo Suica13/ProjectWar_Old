@@ -1,3 +1,4 @@
+import {smoothAltitudeZoom} from './altitude-camera.js';
 import {factionRules,allowedInFactionBattle} from './faction-rules.js';
 import {aiUnitCandidates} from './ai.js';
 import {updateClashHUD,drawClashSparks} from './melee-clash-ui.js';
@@ -108,7 +109,7 @@ async function applyRoomMap(mapId){const map=pvpMapById(mapId)||NEWCITY_MAP;if(!
 }
 
 function setBattleMap(map,canvas){waterEnvironment.clear();audio?.setUnderwater(false);data.battleMap=map;mapCanvas=canvas;radarTerrain=null;if(tacticalMap){tacticalMap.terrain=canvas;tacticalMap.close();}if(sortieUI)sortieUI.mapCanvas=canvas;}
-let cameraZoom = 0.5;
+let cameraZoom = 0.5, cameraBaseZoom = 0.5, cameraHeightFactor = 1;
 const cameraPan = { x: 0, y: 0 };
 const pointerAim = { x: 960, y: 380 };
 let mousePointer=null,touchAimAngle=null;
@@ -326,7 +327,7 @@ const touchControls = new TouchControls({
     if(action==='cycleMain'){const slots=mainSlots(unitData(data,me),me.kit);if(slots.length)slot=slots[(slots.indexOf(slot)+1)%slots.length];}
     if(action==='training'&&localWorld?.training){resetInput();trainingPanel.toggle();}
     if(action==='map'){resetInput();tacticalMap.show(null);tacticalMap.update(state,me);}
-    if(action==='zoomIn'||action==='zoomOut')cameraZoom=Math.max(MIN_ZOOM,Math.min(1.25,cameraZoom*(action==='zoomIn'?1.2:1/1.2)));
+    if(action==='zoomIn'||action==='zoomOut'){cameraBaseZoom=Math.max(MIN_ZOOM,Math.min(1.25,cameraBaseZoom*(action==='zoomIn'?1.2:1/1.2)));cameraZoom=cameraBaseZoom*cameraHeightFactor;}
   },
 });
 const touch = touchControls.input;
@@ -407,6 +408,7 @@ function resetBattlePresentation() {
   sortieUI?.close();
   lastHudState = lastEffectsState = undefined; hudAt = 0;
   spectator.target = spectator.death = cameraAnchor = null;
+  cameraZoom=cameraBaseZoom=.5;cameraHeightFactor=1;
   cameraPan.x = cameraPan.y = 0;
   lock = null; resetInput();
 }
@@ -777,7 +779,7 @@ async function startTraining(map=defaultBattleMap){
  localWorld=new TrainingWorld(data,id,{unit:base.profile.unit,kit:base.profile.kit},$('pilotName').value||'驾驶员');
  localWorld.actors.get(id).deploymentRoster=formationLoadouts(data,base.profile);
  localWorld.muzzle=(a,s)=>muzzlePosition(data,a,s,localWorld.time,TUNING.scale);
- localAccumulator=0;slot=localWorld.actors.get(id).slot;cameraZoom=.5;
+ localAccumulator=0;slot=localWorld.actors.get(id).slot;cameraZoom=cameraBaseZoom=.5;cameraHeightFactor=1;
  begin();acceptState(localWorld.snapshot({local:true}));
 }
 function returnToRoom(destination = "room") {
@@ -857,10 +859,11 @@ canvas.addEventListener(
   (e) => {
     if (!started || blocked()) return;
     e.preventDefault();
-    cameraZoom = Math.max(
+    cameraBaseZoom = Math.max(
       MIN_ZOOM,
-      Math.min(1.25, cameraZoom * Math.exp(-e.deltaY * 0.001)),
+      Math.min(1.25, cameraBaseZoom * Math.exp(-e.deltaY * 0.001)),
     );
+    cameraZoom=cameraBaseZoom*cameraHeightFactor;
   },
   { passive: false },
 );
@@ -1523,10 +1526,13 @@ function frame(now) {
       if(opening||cameraArrival<=2){
         const progress=Math.max(0,Math.min(1,cameraArrival/2));
         const eased=progress*progress*(3-2*progress);
-        cameraZoom=1.25+(.5-1.25)*eased;
+        cameraBaseZoom=1.25+(.5-1.25)*eased;
         cameraPan.x=cameraPan.y=0;
       }
-      if(cameraArrival>2&&cameraArrival<2.15)cameraZoom=.5;
+      if(cameraArrival>2&&cameraArrival<2.15)cameraBaseZoom=.5;
+      const observer=actors.find(a=>a.id===spectator.target)||me;
+      cameraHeightFactor=smoothAltitudeZoom(cameraHeightFactor,observer.elevation??1,dt);
+      cameraZoom=cameraBaseZoom*cameraHeightFactor;
       if (!state.match.ended && !opening) {
         const target = actors.find(a => a.id === me.lock && a.hp > 0);
         const lead = target ? lockAimPoint(unitData(data, me), me, target, me) : null;
@@ -1592,10 +1598,15 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 try {
+  const bootStage=text=>{const label=document.getElementById('bootStatus');if(label)label.textContent=text;};
+  bootStage('Loading unit data...');
   data = await loadUnitData();
+  bootStage('Loading battlefield...');
   mapCanvas = await loadBattleMap(data.battleMap);defaultBattleMap=data.battleMap;defaultMapCanvas=mapCanvas;
   tacticalMap=new TacticalMap(view,data,mapCanvas,request=>{artilleryRequest=request;mouseDown=false;send();});
+  bootStage('Loading unit textures...');
   images = await loadImages(data);
+  bootStage('Loading effects...');
   effectImages = await loadEffects(data);await waterEnvironment.load();
   audio = new BattleAudio(data);
   effects = new CombatEffects(data, effectImages, audio);
@@ -1605,6 +1616,7 @@ try {
   $("clipSelect").value = "Common_Idle";
   $("assetInfo").textContent =
     `${Object.keys(images).length} 张贴图 · ${Object.keys(data.unit.skeleton).length} 个骨骼挂点 · ${Object.keys(data.animations).length} 段动画`;
+  bootStage('Preparing interface...');
   $("serverAddress").value = await serverAddress();
   base = new BaseUI(data, images, {
     editorRefresh:async()=>{Object.assign(effectImages,await loadEffects(data));},
@@ -1797,6 +1809,7 @@ window.ProjectWar = {
           pan: { ...cameraPan },
           cursor: { ...cursor },
           zoom: cameraZoom,
+          baseZoom: cameraBaseZoom, heightFactor: cameraHeightFactor,
         }
       : null;
   },

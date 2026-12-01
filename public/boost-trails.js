@@ -15,11 +15,31 @@ export class BoostTrails{
    for(const [side,nozzle] of exhaustMounts(unit).entries()){
     const key=a.id+':'+side,x=a.x+(mount.x+nozzle.y*c-nozzle.x*s)*scale,y=a.y-(a.elevation||0)+(mount.y+nozzle.y*s+nozzle.x*c)*scale,previous=this.mounts.get(key);
     const connected=previous&&time-previous.t<.12&&Math.hypot(x-previous.x,y-previous.y)<150;
-    this.points.push({x,y,endX:connected?previous.x:x-c*(a.boosting?10:5),endY:connected?previous.y:y-s*(a.boosting?10:5),vx:-c*24,vy:-s*24,t:time,width:(nozzle.size||1)*4.5,life:a.inSpace&&!a.boosting?.5:.8,submerged:a.submerged,inSpace:a.inSpace,red:['overdrive','overboost'].includes(type)});
+    this.points.push({key,connected:!!connected,x,y,endX:connected?previous.x:x-c*(a.boosting?10:5),endY:connected?previous.y:y-s*(a.boosting?10:5),vx:-c*24,vy:-s*24,t:time,width:(nozzle.size||1)*4.5*1.25*1.5*1.25,life:(a.inSpace&&!a.boosting?.5:.8)*1.25,submerged:a.submerged,inSpace:a.inSpace,red:['overdrive','overboost'].includes(type)});
     this.mounts.set(key,{x,y,t:time,id:a.id});
    }
   }
   for(const id of this.last.keys())if(!active.has(id))this.last.delete(id);for(const [key,p] of this.mounts)if(!active.has(p.id))this.mounts.delete(key);if(this.points.length>500)this.points.splice(0,this.points.length-500);
  }
- draw(ctx,time){ctx.save();ctx.lineCap='round';ctx.lineWidth=2.2;for(const p of this.points){const age=time-p.t,t=age/p.life;ctx.globalAlpha=(1-t)*.35*(p.submerged?.64:1)*(p.inSpace?.65:1);ctx.lineWidth=p.width*(1-t*.65);ctx.strokeStyle=p.red?'#ff6371':'#9bdbff';ctx.beginPath();ctx.moveTo(p.x+p.vx*age,p.y+p.vy*age);ctx.lineTo(p.endX+p.vx*age,p.endY+p.vy*age);ctx.stroke();if(p.inSpace){ctx.fillStyle=ctx.strokeStyle;const spread=age*13;for(const side of [-1,1]){const phase=p.t*47+side*2,px=p.x+p.vx*age+Math.cos(phase)*spread,py=p.y+p.vy*age+Math.sin(phase)*spread;ctx.fillRect(px,py,1.5*(1-t)+.5,1.5*(1-t)+.5);}}}ctx.restore();}
+ draw(ctx,time){
+  ctx.save();const ribbons=new Map(),runs=[];
+  for(const p of this.points){let run=ribbons.get(p.key);if(!run||!p.connected||run.at(-1)?.red!==p.red||run.at(-1)?.submerged!==p.submerged){run=[];ribbons.set(p.key,run);runs.push(run);}run.push(p);}
+  const edge=points=>{for(let i=1;i<points.length-1;i++)ctx.quadraticCurveTo(points[i].x,points[i].y,(points[i].x+points[i+1].x)/2,(points[i].y+points[i+1].y)/2);const p=points.at(-1);ctx.lineTo(p.x,p.y);};
+  for(const run of runs){
+   const nodes=run.map(p=>{const age=Math.max(0,time-p.t),fade=Math.max(0,1-age/p.life);return {x:p.x+p.vx*age,y:p.y+p.vy*age,width:p.width*fade*.5,p,fade};});
+   if(nodes.length<2)continue;const first=nodes[0],last=nodes.at(-1),color=last.p.red?'#ff6371':'#9bdbff';
+   const gradient=ctx.createLinearGradient(first.x,first.y,last.x,last.y);gradient.addColorStop(0,'transparent');gradient.addColorStop(1,color);
+   ctx.fillStyle=gradient;ctx.globalAlpha=.35*last.fade*(last.p.submerged?.64:1)*(last.p.inSpace?.65:1);
+   const left=[],right=[];
+   for(let i=0;i<nodes.length;i++){
+    const p=nodes[i],before=nodes[Math.max(0,i-1)],after=nodes[Math.min(nodes.length-1,i+1)],dx=after.x-before.x,dy=after.y-before.y,length=Math.hypot(dx,dy)||1;
+    const width=p.width*Math.min(1,(i+1)/3),nx=-dy/length*width,ny=dx/length*width;
+    left.push({x:p.x+nx,y:p.y+ny});right.push({x:p.x-nx,y:p.y-ny});
+   }
+   ctx.beginPath();ctx.moveTo(first.x,first.y);edge(left);ctx.quadraticCurveTo(last.x,last.y,right.at(-1).x,right.at(-1).y);edge(right.reverse());ctx.closePath();ctx.fill();
+  }
+  // Keep sparse drifting particles in space; the continuous ribbon carries the motion.
+  for(const p of this.points){if(!p.inSpace)continue;const age=time-p.t,t=age/p.life;ctx.globalAlpha=Math.max(0,1-t)*.22*(p.submerged?.64:1);ctx.fillStyle=p.red?'#ff6371':'#9bdbff';for(const side of [-1,1]){const phase=p.t*47+side*2,spread=age*13;ctx.fillRect(p.x+p.vx*age+Math.cos(phase)*spread,p.y+p.vy*age+Math.sin(phase)*spread,1.5*(1-t)+.5,1.5*(1-t)+.5);}}
+  ctx.restore();
+ }
 }

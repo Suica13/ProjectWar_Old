@@ -13,7 +13,8 @@
     "PowerCar",
     "SupplyTruck",
     "VoLPHAU",
-    "VTOLTransport"
+    "VTOLTransport",
+    "MS_06T"
   ],
   "weapon": {
     "id": "none",

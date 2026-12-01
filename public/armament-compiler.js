@@ -52,6 +52,7 @@ export function compileArmaments(source,armory){
  const output=clone(source);output.shieldLibrary=clone(armory.shields);output.roster={...clone(armory.roster||{}),...output.roster};if(armory.music){output.music=clone(armory.music.battle);output.menuMusic=clone(armory.music.menu);}const models=[output,...Object.values(output.roster||{})];
  for(const model of models){
   const id=model.unit.id,c=armory.units[id],profile=armory.profiles[id];
+  if(model.unit.code)model.unit.code=model.unit.code.replaceAll("-","_");
   if(!c||!profile)throw Error(`Missing unit armament configuration: ${id}`);
   model.unit.layers=clone(profile.layers);model.unit.materials.textures=clone(profile.materials);model.animations=clone(profile.animations);
   if(c.attributes){const attributes=projectWarAttributes(c.attributes);if(attributes.duel)attributes.duel={...model.unit.duel,...attributes.duel};Object.assign(model.unit,attributes,{id});}

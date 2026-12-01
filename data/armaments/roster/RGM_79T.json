@@ -1,0 +1,5738 @@
+{
+  "unit": {
+    "schemaVersion": 2,
+    "id": "RGM_79T",
+    "code": "RGM_79T",
+    "source": {
+      "mod": "BattleOperation2",
+      "unit": "RGM-79T",
+      "referenceUnit": "RGM_79_E"
+    },
+    "materials": {
+      "textures": {
+        "EF_90mmMG.png": "../RGM_79_E/textures/EF_90mmMG.png",
+        "EF_HypeBazooka.png": "../../shared/equipment/eadec392c5adaa7206c2167b7064a61604ed59ca780e76246c946fc9e80892f4.png",
+        "EF_BeamSaber.png": "../../shared/equipment/0d860d2e854d968a73445abe34d99c8cb8747c71babfc47c86cfe4d279b02435.png",
+        "EF_LaterStandardTypeShield_RGM_79_E_B.png": "../RGM_79_E/textures/EF_LaterStandardTypeShield_RGM_79_E_B.png",
+        "RGM_79_E.png": "../RGM_79_E/textures/RGM_79_E.png",
+        "Boost_1.png": "../../shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+        "BoostReversing_1.png": "../../shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png",
+        "RGM_79T_Crotch_1.png": "textures/RGM_79T_Crotch_1.png",
+        "RGM_79T_Body_1.png": "textures/RGM_79T_Body_1.png",
+        "RGM_79T_ArmL_1.png": "textures/RGM_79T_ArmL_1.png",
+        "RGM_79T_ArmR_1.png": "textures/RGM_79T_ArmR_1.png",
+        "RGM_79T_ShoulderL_1.png": "textures/RGM_79T_ShoulderL_1.png",
+        "RGM_79T_ShoulderR_1.png": "textures/RGM_79T_ShoulderR_1.png",
+        "RGM_79T_Head_1.png": "textures/RGM_79T_Head_1.png",
+        "RGM_79T_Foot_1.png": "textures/RGM_79T_Foot_1.png",
+        "RGM_79T_LegL_1.png": "textures/RGM_79T_LegL_1.png",
+        "RGM_79T_LegR_1.png": "textures/RGM_79T_LegR_1.png",
+        "RGM_79T.png": "textures/RGM_79T.png"
+      },
+      "icon": "RGM_79T.png"
+    },
+    "skeleton": {
+      "Pelvis": {
+        "x": 0,
+        "y": 0
+      },
+      "Body": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftArm": {
+        "x": -9,
+        "y": 0
+      },
+      "RightArm": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftShoulder": {
+        "x": -9,
+        "y": 0
+      },
+      "RightShoulder": {
+        "x": 9,
+        "y": 0
+      },
+      "LeftWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "RightWeapon": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment12": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment13": {
+        "x": 0,
+        "y": 0
+      },
+      "Attachment15": {
+        "x": 0,
+        "y": 0
+      },
+      "Head": {
+        "x": 0,
+        "y": 0
+      },
+      "Eye": {
+        "x": 0,
+        "y": 0
+      },
+      "LeftFoot": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "LeftLeg": {
+        "x": -6,
+        "y": 0,
+        "endDirOffset": -8
+      },
+      "RightFoot": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      },
+      "RightLeg": {
+        "x": 6,
+        "y": 0,
+        "endDirOffset": 8
+      }
+    },
+    "layers": [
+      {
+        "name": "EF_HypeBazooka_NotUsing",
+        "texture": "EF_HypeBazooka.png",
+        "bone": "Pelvis",
+        "order": 0,
+        "scale": 0.7,
+        "scaleY": -1,
+        "rotation": 90,
+        "offset": {
+          "x": -1,
+          "y": -9
+        },
+        "visibleWhen": {
+          "kit": [
+            "kit_1"
+          ],
+          "weaponDisplayIndex": {
+            "not": 0
+          }
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      },
+      {
+        "name": "LeftFoot",
+        "texture": "RGM_79T_Foot_1.png",
+        "bone": "LeftFoot",
+        "order": 1,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "requiredParts": [
+          "leftLeg"
+        ],
+        "visibleWhen": {}
+      },
+      {
+        "name": "RightFoot",
+        "texture": "RGM_79T_Foot_1.png",
+        "bone": "RightFoot",
+        "order": 1,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "requiredParts": [
+          "rightLeg"
+        ],
+        "visibleWhen": {}
+      },
+      {
+        "name": "LeftLeg",
+        "texture": "RGM_79T_LegL_1.png",
+        "bone": "LeftLeg",
+        "order": 2,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "requiredParts": [
+          "leftLeg"
+        ],
+        "visibleWhen": {}
+      },
+      {
+        "name": "RightLeg",
+        "texture": "RGM_79T_LegR_1.png",
+        "bone": "RightLeg",
+        "order": 2,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "requiredParts": [
+          "rightLeg"
+        ],
+        "visibleWhen": {}
+      },
+      {
+        "name": "EF_90mmMG_NotUsing",
+        "texture": "EF_90mmMG.png",
+        "bone": "Pelvis",
+        "order": 3,
+        "scale": 0.75,
+        "rotation": -90,
+        "offset": {
+          "x": -1,
+          "y": -8.5
+        },
+        "visibleWhen": {
+          "kit": [
+            "kit_0"
+          ],
+          "weaponDisplayIndex": {
+            "not": 0
+          }
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      },
+      {
+        "name": "Crotch",
+        "texture": "RGM_79T_Crotch_1.png",
+        "bone": "Pelvis",
+        "order": 4,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {}
+      },
+      {
+        "name": "ArmL",
+        "texture": "RGM_79T_ArmL_1.png",
+        "bone": "LeftArm",
+        "order": 4,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "requiredParts": [
+          "leftArm"
+        ],
+        "visibleWhen": {}
+      },
+      {
+        "name": "ArmR",
+        "texture": "RGM_79T_ArmR_1.png",
+        "bone": "RightArm",
+        "order": 4,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "visibleWhen": {}
+      },
+      {
+        "name": "BoostReversing",
+        "texture": "BoostReversing_1.png",
+        "bone": "Body",
+        "order": 4,
+        "scale": 2,
+        "offset": {
+          "x": -2.5,
+          "y": -12
+        },
+        "scaleY": 1.5,
+        "rotation": 0,
+        "alpha": 0.75,
+        "frames": 3,
+        "frameFps": 12,
+        "frame": 0,
+        "visibleWhen": {
+          "sustainedThrust": true
+        },
+        "scaleX": 1,
+        "independentClock": true
+      },
+      {
+        "name": "Boost",
+        "texture": "Boost_1.png",
+        "bone": "Body",
+        "order": 4.1,
+        "scale": 2,
+        "offset": {
+          "x": -2.5,
+          "y": -7
+        },
+        "scaleY": 1.5,
+        "rotation": 0,
+        "alpha": 0.75,
+        "frames": 3,
+        "frameFps": 12,
+        "frame": 0,
+        "visibleWhen": {
+          "thrustActive": true
+        },
+        "independentClock": true
+      },
+      {
+        "name": "Body",
+        "texture": "RGM_79T_Body_1.png",
+        "bone": "Body",
+        "order": 5,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {}
+      },
+      {
+        "name": "EF_90mmMG",
+        "texture": "EF_90mmMG.png",
+        "bone": "RightArm",
+        "order": 5.5,
+        "scale": 0.85,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 12
+        },
+        "visibleWhen": {
+          "kit": [
+            "kit_0"
+          ],
+          "weaponDisplayIndex": 0
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      },
+      {
+        "name": "ShoulderL",
+        "texture": "RGM_79T_ShoulderL_1.png",
+        "bone": "LeftShoulder",
+        "order": 6,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "requiredParts": [
+          "leftArm"
+        ],
+        "visibleWhen": {}
+      },
+      {
+        "name": "ShoulderR",
+        "texture": "RGM_79T_ShoulderR_1.png",
+        "bone": "RightShoulder",
+        "order": 6,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "visibleWhen": {}
+      },
+      {
+        "name": "EF_HypeBazooka",
+        "texture": "EF_HypeBazooka.png",
+        "bone": "RightArm",
+        "order": 6.5,
+        "scale": 0.8,
+        "rotation": 0,
+        "offset": {
+          "x": 1,
+          "y": 7
+        },
+        "visibleWhen": {
+          "kit": [
+            "kit_1"
+          ],
+          "weaponDisplayIndex": 0
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      },
+      {
+        "name": "Shield",
+        "texture": "EF_LaterStandardTypeShield_RGM_79_E_B.png",
+        "bone": "LeftArm",
+        "order": 6.5,
+        "scale": 1,
+        "rotation": 10,
+        "offset": {
+          "x": -8,
+          "y": 6
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      {
+        "name": "Head",
+        "texture": "RGM_79T_Head_1.png",
+        "bone": "Head",
+        "order": 7,
+        "scale": 0.9,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {
+          "visorClosed": false
+        },
+        "requiredParts": [
+          "head"
+        ]
+      },
+      {
+        "name": "Head_Close",
+        "texture": "RGM_79T_Head_1.png",
+        "bone": "Head",
+        "order": 7,
+        "scale": 0.9,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {
+          "visorClosed": true
+        },
+        "requiredParts": [
+          "head"
+        ]
+      }
+    ],
+    "animations": {
+      "EnterPilot": "../../animations/EnterPilot.json",
+      "QuitPilot": "../../animations/QuitPilot.json",
+      "NoPilotIdle": "../../animations/NoPilotIdle.json",
+      "Common_Idle": "../../animations/Common_Idle__EMS_10.json",
+      "Common_Dodge_L": "../../animations/Common_Dodge_L.json",
+      "Common_Dodge_R": "../../animations/Common_Dodge_R.json",
+      "OnMoving": "../../animations/OnMoving.json",
+      "OnMovingReversing": "../../animations/OnMovingReversing.json",
+      "OnMovingWalk": "../../animations/OnMovingWalk.json",
+      "Guard": "../../animations/Guard__AMX_002.json",
+      "Common_Dead": "../../animations/Common_Dead__AMX_002.json",
+      "Common_Stun": "../../animations/Common_Stun__AMX_002.json",
+      "Common_Daze": "../../animations/Common_Daze__AMX_002.json",
+      "Common_Stagger": "../../animations/Common_Stagger__AMX_002.json",
+      "Common_Push_A": "../../animations/Common_Push_A__ApsarasII.json",
+      "Common_Shoot_A": "../../animations/Common_Shoot_A__AMX_002.json",
+      "Common_Shoot_A_FA": "../../animations/Common_Shoot_A_FA__AMX_002.json",
+      "Common_Melee_A": "../../animations/Common_Melee_A__FA_78_1.json",
+      "ImportedIdle": "../../animations/ImportedIdle.json"
+    },
+    "stats": {
+      "hp": 23500,
+      "en": 750,
+      "cost": 250,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 75,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 10,
+      "melee": 5,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 2.5,
+        "flat": 17.5
+      },
+      "beam": {
+        "percent": 2.5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 2.5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 2.5,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "id": "EF_LaterStandardTypeShield_RGM_79_E_B",
+      "hp": 10000,
+      "defenses": {
+        "beam": {
+          "flat": 0,
+          "percent": 0
+        },
+        "dp": {
+          "flat": 12.5,
+          "percent": 5
+        },
+        "melee": {
+          "flat": 75,
+          "percent": 2.5
+        },
+        "shell": {
+          "flat": 12.5,
+          "percent": 5
+        }
+      }
+    },
+    "sourceStats": {
+      "enBeforeReduction": 600,
+      "enCapacityMultiplier": 1,
+      "hp": 12500,
+      "walkSpeed": 0.65,
+      "boostSpeed": 1.25,
+      "turnSpeed": 1.55,
+      "reaction": 105,
+      "shooting": 110,
+      "melee": 105,
+      "nativeTags": [
+        "RGM_79_E",
+        "Unit",
+        "MS",
+        "EFSF",
+        "0079",
+        "UC"
+      ],
+      "nativeSkills": [],
+      "accuracy": 110,
+      "partStructuralStrength": 120,
+      "balanceStatus": "native-level",
+      "unitLevel": 650,
+      "tacticalMoveBeforeBonus": 4,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 50,
+        "air": 10,
+        "mountain": 100,
+        "atmosphere": 0
+      },
+      "sensors": {
+        "sight": 20,
+        "radar": 360,
+        "antiDetection": 0
+      },
+      "v17BaseHp": 12500,
+      "technologyEra": "0079T1",
+      "actionTurnSpeed": 1.55,
+      "mobilityMoveTarget": 5
+    },
+    "presentation": {
+      "shield": true,
+      "mapScale": 1,
+      "battleScale": 1,
+      "idle": "Common_Idle",
+      "move": "OnMoving",
+      "stagger": "Common_Stagger",
+      "dodge": "Common_Dodge_L",
+      "deathEffect": "Explosion_Ground_1",
+      "walk": "OnMovingWalk",
+      "movement": "boost",
+      "moveSoundKey": "moveSound"
+    },
+    "name": "吉姆训练型",
+    "faction": "EFSF",
+    "tags": [
+      "EFSF",
+      "0079T1"
+    ],
+    "localization": {
+      "zh": {
+        "name": "吉姆训练型",
+        "description": ""
+      },
+      "en": {
+        "name": "GM Trainer",
+        "description": ""
+      },
+      "ja": {
+        "name": "ジム・トレーナー",
+        "description": ""
+      }
+    },
+    "weapons": {
+      "Common_Push_A": {
+        "ref": "Common_Push_A__lv1",
+        "overrides": {
+          "attack": {
+            "steps": [
+              {
+                "animation": "Common_Push_A",
+                "delay": 0
+              },
+              {
+                "shots": 1,
+                "muzzleIndex": 0,
+                "partBreakModifier": 0.75,
+                "requiredParts": [],
+                "swingEffects": [
+                  "Cqb_Fire_2_Kick_White_R"
+                ],
+                "delay": 0.45
+              },
+              {
+                "delay": 1
+              }
+            ],
+            "startAnimation": "Common_Push_A"
+          },
+          "requiredParts": [],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Cqb/Common_Push_A.gw",
+            "barrelX": 0,
+            "barrelY": 0,
+            "cooldownSeconds": 3,
+            "barrels": [
+              {
+                "id": "Common_Push_A",
+                "x": 0,
+                "y": 0
+              }
+            ]
+          },
+          "muzzle": {
+            "bone": "Body",
+            "offset": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        },
+        "remove": [
+          "swingEffects"
+        ]
+      },
+      "EF_90mmMG": {
+        "ref": "EF_90mmMG__lv1",
+        "overrides": {
+          "requiredParts": [
+            "rightArm"
+          ],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Shell/EF_90mmMG.gw",
+            "barrels": [
+              {
+                "id": "EF_90mmMG",
+                "x": 8,
+                "y": 24
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "layer": "EF_90mmMG",
+                "point": {
+                  "x": -1.1764705882352933,
+                  "y": -14.117647058823529
+                }
+              }
+            ]
+          }
+        }
+      },
+      "EF_HypeBazooka": {
+        "ref": "EF_HypeBazooka__lv1",
+        "overrides": {
+          "requiredParts": [
+            "rightArm"
+          ],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Shell/EF_HypeBazooka.gw",
+            "barrels": [
+              {
+                "id": "EF_HypeBazooka",
+                "x": 10,
+                "y": 17
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "layer": "EF_HypeBazooka",
+                "point": {
+                  "x": 7.654042494670958e-16,
+                  "y": -12.5
+                }
+              }
+            ]
+          }
+        }
+      },
+      "EF_BeamSaber_A": {
+        "ref": "EF_BeamSaber_A__lv1",
+        "overrides": {
+          "attack": {
+            "steps": [
+              {
+                "animation": "Common_Melee_A",
+                "delay": 0
+              },
+              {
+                "weaponDisplayIndex": 1,
+                "delay": 0
+              },
+              {
+                "shots": 1,
+                "muzzleIndex": 0,
+                "partBreakModifier": 1.25,
+                "requiredParts": [],
+                "swingEffects": [
+                  "Cqb_Fire_1_Pink_R"
+                ],
+                "delay": 0.6
+              },
+              {
+                "delay": 1.4
+              }
+            ],
+            "startAnimation": "Common_Melee_A"
+          },
+          "requiredParts": [
+            "rightArm"
+          ],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_A.gw",
+            "barrels": [
+              {
+                "id": "EF_BeamSaber_A",
+                "x": 0,
+                "y": 0
+              }
+            ]
+          },
+          "muzzle": {
+            "bone": "Body",
+            "offset": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        },
+        "remove": [
+          "swingEffects"
+        ]
+      },
+      "Common_DoubleVulcan_MS": {
+        "ref": "Common_DoubleVulcan_MS__lv1",
+        "overrides": {
+          "requiredParts": [
+            "head"
+          ],
+          "source": {
+            "file": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MS.gw",
+            "barrels": [
+              {
+                "id": "Common_DoubleVulcan_MS",
+                "x": 3,
+                "y": 0
+              }
+            ]
+          },
+          "muzzle": {
+            "mounts": [
+              {
+                "bone": "Head",
+                "offset": {
+                  "x": 3,
+                  "y": 0
+                },
+                "alternatingOffsetX": -6
+              }
+            ]
+          }
+        }
+      }
+    },
+    "mechanics": [
+      {
+        "id": "movement",
+        "name": "地面移动",
+        "status": "implemented"
+      }
+    ],
+    "weaponKits": [
+      {
+        "id": "kit_0",
+        "name": "90mm机枪套件",
+        "cost": 0,
+        "localization": {
+          "zh": {
+            "name": "90mm机枪套件"
+          },
+          "en": {
+            "name": "90mm Machine Gun Kit"
+          },
+          "ja": {
+            "name": "90mmマシンガン装備"
+          }
+        },
+        "conversionBaseCost": 0,
+        "weapons": [
+          "EF_BeamSaber_A",
+          "EF_90mmMG_Burst3",
+          "Common_DoubleVulcan_MS"
+        ]
+      },
+      {
+        "id": "kit_1",
+        "name": "火箭筒套件",
+        "cost": 0,
+        "conversionBaseCost": 50,
+        "weapons": [
+          "EF_BeamSaber_A",
+          "EF_HypeBazooka",
+          "Common_DoubleVulcan_MS"
+        ]
+      }
+    ],
+    "description": "",
+    "costBalance": {
+      "nativeLevel": 650,
+      "levelMultiplier": 0.25,
+      "published": 175
+    },
+    "nativeLayoutRevision": 1,
+    "deferredWeapons": [],
+    "skills": [],
+    "nativeCombatRevision": 1,
+    "unitTags": [
+      "MS"
+    ],
+    "transport": {
+      "slotCost": 2,
+      "loadTags": [
+        "CanLoadInto",
+        "CanUseSFS"
+      ]
+    },
+    "hangars": [],
+    "refits": [],
+    "pilotForms": [],
+    "production": {
+      "enabled": true,
+      "refitFrom": []
+    },
+    "boostCapacity": 115,
+    "mobility": {
+      "moveSpeed": 0.75,
+      "boostSpeed": 1.4583333333333333,
+      "moveRotateSpeed": 115,
+      "boostRotateSpeed": 115,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 0.9,
+      "moveBackSpeedModifier": 0.8,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 0.85,
+      "boostBackSpeedModifier": 0.7,
+      "boostStartForceSpeed": 1.6666666666666667,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "worldScale": 240,
+      "shield": {
+        "shieldMoveSpeedPerBuff": 0.95,
+        "shieldBoostSpeedPerBuff": 0.95
+      },
+      "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79_E/RGM_79_E.ini"
+    },
+    "duel": {
+      "isSky": 0,
+      "groundHeight": 1,
+      "skyHeight": 10,
+      "altitudeAscendSpeed": 10,
+      "altitudeDescendSpeed": 10,
+      "unitSize": 0.25,
+      "visionRange": 75,
+      "lockRange": 75,
+      "radarRange": 100,
+      "maxHealth": 4500,
+      "structuralStrength": 100,
+      "headBreakable": 1,
+      "backpackBreakable": 1,
+      "armLBreakable": 1,
+      "armRBreakable": 1,
+      "legLBreakable": 1,
+      "legRBreakable": 1,
+      "showHeadSpriteAfterBroken": 0,
+      "showBackpackSpriteAfterBroken": 0,
+      "showArmLSpriteAfterBroken": 0,
+      "showArmRSpriteAfterBroken": 0,
+      "showLegLSpriteAfterBroken": 0,
+      "showLegRSpriteAfterBroken": 0,
+      "moveSpeed": 7.5,
+      "moveAccelerationTime": 0.1,
+      "moveFrontSpeedModifier": 1,
+      "moveSideSpeedModifier": 0.9,
+      "moveBackSpeedModifier": 0.8,
+      "moveRotateSpeed": 110,
+      "brakeSpeed": 4,
+      "boostSpeed": 15,
+      "boostRotateSpeed": 80,
+      "boostStartForceSpeed": 20,
+      "boostStartForceFromRest": 0,
+      "boostStartForceAccelerationTime": 0.1,
+      "boostStartForceHoldTime": 0.25,
+      "boostStartForceDecelerationTime": 0.1,
+      "boostFrontSpeedModifier": 1,
+      "boostSideSpeedModifier": 0.85,
+      "boostBackSpeedModifier": 0.7,
+      "boostUseCD": 1,
+      "boostFuelMax": 100,
+      "boostFuelStartUse": 20,
+      "boostFuelUsePerSecond": 10,
+      "boostRecoverSpeed": 25,
+      "boostOverHeatRecoverSpeed": 35,
+      "boostBlocked": 0,
+      "beamAtkPower": 105,
+      "shellAtkPower": 105,
+      "shootAtkPower": 105,
+      "cqbAtkPower": 105,
+      "beamDefPower": 10,
+      "beamDefPowerFixed": 60,
+      "shellDefPower": 10,
+      "shellDefPowerFixed": 60,
+      "cqbDefPowerFixed": 60,
+      "shootDefPower": 10,
+      "cqbDefPower": 10,
+      "defenseBlocked": 0,
+      "defenseModeShootFinalDefPower": 25,
+      "defenseModeCqbFinalDefPower": 25,
+      "defenseModeDpFinalDefPower": 25,
+      "dpDefPower": 10,
+      "dpDefPowerFixed": 10,
+      "dpMax": 1000,
+      "dazeThresholdRate": 0.75,
+      "staggerThresholdRate": 1,
+      "dpRecoverySpeed": 500,
+      "dpRecoveryDelay": 3,
+      "staggerRecoveryProtectionDuration": 3,
+      "dazeDuration": 1,
+      "staggerDuration": 2,
+      "worldScale": 26,
+      "source": "Assets/Features/Battle/Prefabs/BattleObject/Unit/Mech/RGM_79/Unit_RGM_79.prefab",
+      "shield": {
+        "m_ObjectHideFlags": 0,
+        "serializedVersion": 2,
+        "m_Layer": 6,
+        "m_NavMeshLayer": 0,
+        "m_StaticEditorFlags": 0,
+        "m_IsActive": 1,
+        "m_ConstrainProportionsScale": 0,
+        "m_Enabled": 1,
+        "m_EditorHideFlags": 0,
+        "shieldHealth": 1000,
+        "currentHealth": 0,
+        "shieldCoverage": 75,
+        "shieldBeamDefPower": 10,
+        "shieldBeamDefPowerFixed": 25,
+        "shieldShellDefPower": 25,
+        "shieldShellDefPowerFixed": 50,
+        "shieldCQBDefPowerFixed": 25,
+        "shieldShootDefPower": 10,
+        "shieldCQBDefPower": 10,
+        "shieldDpDefPower": 50,
+        "shieldDpDefPowerFixed": 50,
+        "shieldMoveSpeedPerBuff": 1,
+        "shieldMoveSpeedFixedBuff": -0.1,
+        "shieldBoostSpeedPerBuff": 1,
+        "shieldBoostSpeedFixedBuff": -0.2,
+        "shieldMoveRotatePerBuff": 1,
+        "shieldMoveRotateFixedBuff": -0.1,
+        "shieldBoostRotatePerBuff": 1,
+        "shieldBoostRotateFixedBuff": -0.2,
+        "shieldMoveBrakeSpeed": 1,
+        "shieldMoveBrakeFixedBuff": -0.5,
+        "shieldBoostBrakeSpeed": 1,
+        "shieldBoostBrakeFixedBuff": -1,
+        "m_CastShadows": 0,
+        "m_ReceiveShadows": 0,
+        "m_DynamicOccludee": 1,
+        "m_StaticShadowCaster": 0,
+        "m_MotionVectors": 1,
+        "m_LightProbeUsage": 1,
+        "m_ReflectionProbeUsage": 1,
+        "m_RayTracingMode": 0,
+        "m_RayTraceProcedural": 0,
+        "m_RayTracingAccelStructBuildFlagsOverride": 0,
+        "m_RayTracingAccelStructBuildFlags": 1,
+        "m_SmallMeshCulling": 1,
+        "m_ForceMeshLod": -1,
+        "m_MeshLodSelectionBias": 0,
+        "m_RenderingLayerMask": 1,
+        "m_RendererPriority": 0,
+        "m_ScaleInLightmap": 1,
+        "m_ReceiveGI": 1,
+        "m_PreserveUVs": 0,
+        "m_IgnoreNormalsForChartDetection": 0,
+        "m_ImportantGI": 0,
+        "m_StitchLightmapSeams": 1,
+        "m_SelectedEditorRenderState": 0,
+        "m_MinimumChartSize": 4,
+        "m_AutoUVMaxDistance": 0.5,
+        "m_AutoUVMaxAngle": 89,
+        "m_GlobalIlluminationMeshLod": 0,
+        "m_SortingLayerID": -743835169,
+        "m_SortingLayer": 5,
+        "m_SortingOrder": 65,
+        "m_MaskInteraction": 0,
+        "m_FlipX": 0,
+        "m_FlipY": 0,
+        "m_DrawMode": 0,
+        "m_AdaptiveModeThreshold": 0.5,
+        "m_SpriteTileMode": 0,
+        "m_WasSpriteAssigned": 1,
+        "m_SpriteSortPoint": 0
+      }
+    },
+    "combatRole": "general",
+    "balanceSource": "ProjectGreed",
+    "balanceStatus": "placeholder",
+    "rig": {
+      "version": 1,
+      "space": "legacy-model",
+      "animationSpace": "legacy-model"
+    },
+    "abilities": [],
+    "wip": false,
+    "defaultWeaponKit": "kit_0",
+    "aiWeaponKits": [
+      "kit_0",
+      "kit_1"
+    ],
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1
+  },
+  "animations": {},
+  "weapons": [],
+  "skills": [],
+  "kitSlots": {
+    "kit_0": 5,
+    "kit_1": 3
+  },
+  "kitMainSlots": {
+    "kit_0": [
+      0,
+      5
+    ],
+    "kit_1": [
+      0,
+      3
+    ]
+  },
+  "kitMelee": {
+    "kit_0": {
+      "id": "EF_BeamSaber_A",
+      "name": "光束军刀 · A",
+      "type": "melee",
+      "min": 1,
+      "max": 1,
+      "en": 0,
+      "sourceName": "EF_BeamSaber_A",
+      "slot": "secondary",
+      "clip": "Common_Melee_A",
+      "damagePerShot": 12500,
+      "damageComponents": {
+        "melee": 6250,
+        "meleeBeam": 6250
+      },
+      "hitsPerShot": 1,
+      "attack": {
+        "steps": [
+          {
+            "animation": "Common_Melee_A",
+            "delay": 0
+          },
+          {
+            "weaponDisplayIndex": 1,
+            "delay": 0
+          },
+          {
+            "shots": 1,
+            "muzzleIndex": 0,
+            "partBreakModifier": 1.25,
+            "requiredParts": [],
+            "swingEffects": [
+              "Cqb_Fire_1_Pink_R"
+            ],
+            "delay": 0.6
+          },
+          {
+            "delay": 1.4
+          }
+        ],
+        "startAnimation": "Common_Melee_A"
+      },
+      "partBreakModifier": 1.25,
+      "changeHeldWeapon": true,
+      "hitEffect": "Cqb_Hit_1",
+      "sound": {
+        "file": "../../sounds/BeamSaber_1.ogg",
+        "volume": 0.5
+      },
+      "targetModifiers": {
+        "air": 0.75,
+        "water": 0.75,
+        "ground": 1,
+        "space": 1
+      },
+      "category": "melee",
+      "nativePayload": {
+        "CqbDamage": 2500,
+        "CqbBeamDamage": 2500,
+        "DpDamage": 750,
+        "PartBreakModifier": 1.25,
+        "CockpitBreakModifier": 0.75,
+        "PilotDamageModifier": 1,
+        "PilotTrueDamage": 0,
+        "AntiSizeLargeDamage": 1.25,
+        "AntiSizeSmallDamage": 0.75,
+        "AntiBuilding": 1,
+        "AntiAqua": 0.75,
+        "AntiAir": 0.75,
+        "AntiLand": 1,
+        "AntiSpace": 1,
+        "HeightHitRange": 35,
+        "ProjectileSpeed": 0,
+        "ProjectileSpread": 0,
+        "ProjectileLife": 0.25,
+        "ProjectileAttackTimes": 2
+      },
+      "antiSize": {
+        "small": {
+          "damage": 0.75
+        },
+        "large": {
+          "damage": 1.25
+        }
+      },
+      "nativeTiming": {
+        "source": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_A.gw",
+        "barrel": "EF_BeamSaber_A",
+        "entry": "hiddenAction_EF_BeamSaber_A_Fire",
+        "cooldown": 3,
+        "duration": 2,
+        "firstShot": 0.6,
+        "lastShot": 0.6,
+        "firingEvents": 1,
+        "projectiles": 1,
+        "declaredEnergy": 0,
+        "energyMode": "perVolley",
+        "energyPerEmission": 0,
+        "energy": 0,
+        "actions": [
+          "hiddenAction_EF_BeamSaber_A_Fire",
+          "hiddenAction_SetAttackingOn",
+          "hiddenAction_SendEnemyTryAttack_Cqb",
+          "hiddenAction_EF_BeamSaber_A_SetWeaponIndex",
+          "hiddenAction_EF_BeamSaber_A_Step_1",
+          "hiddenAction_EF_BeamSaber_A_Fire_Step_1",
+          "hiddenAction_EF_BeamSaber_A_Fire_Step_2",
+          "hiddenAction_EF_BeamSaber_A_Fire_Step_Final",
+          "hiddenAction_SetAttackingOff"
+        ]
+      },
+      "displayIndex": 1,
+      "level": 1,
+      "levelSource": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_A.gw",
+      "source": {
+        "file": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_A.gw",
+        "barrelX": 0,
+        "barrelY": 0,
+        "barrels": [
+          {
+            "id": "EF_BeamSaber_A",
+            "x": 0,
+            "y": 0
+          }
+        ]
+      },
+      "localization": {
+        "zh": {
+          "name": "光束军刀_A"
+        }
+      },
+      "requiredParts": [
+        "rightArm"
+      ],
+      "muzzle": {
+        "bone": "Body",
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "legacyBalance": {
+        "damageComponents": {
+          "melee": 2500,
+          "meleeBeam": 2500
+        },
+        "damagePerShot": 5000,
+        "en": 0
+      },
+      "tuning": {
+        "magazine": 0,
+        "reload": 0,
+        "interval": 0.75,
+        "windup": 0,
+        "range": 140,
+        "speed": 0,
+        "switchTime": 0.35
+      },
+      "energyMode": "none",
+      "energyCost": 0,
+      "reloadEnergy": 0,
+      "infiniteAmmo": true,
+      "icon": "ui/weapon-icons/Cqb_1.png",
+      "template": "melee_A",
+      "meleeEffects": [
+        [
+          "Cqb_Fire_1_Pink_R"
+        ]
+      ],
+      "costIncrement": 25,
+      "damageProfile": {
+        "direct": {
+          "components": {
+            "melee": 6250,
+            "meleeBeam": 6250
+          },
+          "dp": 750
+        }
+      },
+      "boostLungeSpeedPercent": 50,
+      "boostLungeHeat": 10,
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "mobilityModifierVersion": 1,
+      "continuousFirePose": false,
+      "combos": [
+        {
+          "playOnFullBodyLayer": 0,
+          "attackSoundVolume": 0.15,
+          "effectStart": 0,
+          "effectPlaybackSpeed": 1,
+          "effectSkipSound": 0,
+          "hitEffectSkipSound": 0,
+          "hitFeedbackStrength": 1,
+          "hitboxStartFrame": 7,
+          "hitboxEndFrame": 23,
+          "comboAcceptStart": 0.5,
+          "comboHoldTime": 0.5,
+          "partBreakMultiplierPercent": 100,
+          "maxTargets": 2,
+          "damageFalloffRate": 1,
+          "additionalMovementStart": 0,
+          "additionalMovementEnd": 0.25,
+          "additionalMovementDirection": 0,
+          "additionalMovementBaseDistance": 2,
+          "additionalMovementMaxDistance": 4,
+          "additionalMovementSpeedFactor": 0.15,
+          "playBoostStartEffect": 0,
+          "clip": "Common_Melee_A",
+          "sourceWindup": 0.6,
+          "hitStart": 0.24,
+          "hitEnd": 0.44,
+          "playbackRate": 1.25,
+          "animationDuration": 1.3599999999999999,
+          "strikes": 1,
+          "beamDamage": 0,
+          "shellDamage": 0,
+          "cqbDamage": 6250,
+          "dpDamage": 750,
+          "swingEffects": [
+            "Cqb_Fire_1_Pink_R"
+          ],
+          "displayIndex": 1
+        }
+      ],
+      "clashFinish": {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Melee_F",
+        "sourceWindup": 0.3,
+        "hitStart": 0.18,
+        "hitEnd": 0.38,
+        "playbackRate": 1.25,
+        "animationDuration": 1.6,
+        "strikes": 1,
+        "displayIndex": 1,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ]
+      }
+    },
+    "kit_1": {
+      "id": "EF_BeamSaber_A",
+      "name": "光束军刀 · A",
+      "type": "melee",
+      "min": 1,
+      "max": 1,
+      "en": 0,
+      "sourceName": "EF_BeamSaber_A",
+      "slot": "secondary",
+      "clip": "Common_Melee_A",
+      "damagePerShot": 12500,
+      "damageComponents": {
+        "melee": 6250,
+        "meleeBeam": 6250
+      },
+      "hitsPerShot": 1,
+      "attack": {
+        "steps": [
+          {
+            "animation": "Common_Melee_A",
+            "delay": 0
+          },
+          {
+            "weaponDisplayIndex": 1,
+            "delay": 0
+          },
+          {
+            "shots": 1,
+            "muzzleIndex": 0,
+            "partBreakModifier": 1.25,
+            "requiredParts": [],
+            "swingEffects": [
+              "Cqb_Fire_1_Pink_R"
+            ],
+            "delay": 0.6
+          },
+          {
+            "delay": 1.4
+          }
+        ],
+        "startAnimation": "Common_Melee_A"
+      },
+      "partBreakModifier": 1.25,
+      "changeHeldWeapon": true,
+      "hitEffect": "Cqb_Hit_1",
+      "sound": {
+        "file": "../../sounds/BeamSaber_1.ogg",
+        "volume": 0.5
+      },
+      "targetModifiers": {
+        "air": 0.75,
+        "water": 0.75,
+        "ground": 1,
+        "space": 1
+      },
+      "category": "melee",
+      "nativePayload": {
+        "CqbDamage": 2500,
+        "CqbBeamDamage": 2500,
+        "DpDamage": 750,
+        "PartBreakModifier": 1.25,
+        "CockpitBreakModifier": 0.75,
+        "PilotDamageModifier": 1,
+        "PilotTrueDamage": 0,
+        "AntiSizeLargeDamage": 1.25,
+        "AntiSizeSmallDamage": 0.75,
+        "AntiBuilding": 1,
+        "AntiAqua": 0.75,
+        "AntiAir": 0.75,
+        "AntiLand": 1,
+        "AntiSpace": 1,
+        "HeightHitRange": 35,
+        "ProjectileSpeed": 0,
+        "ProjectileSpread": 0,
+        "ProjectileLife": 0.25,
+        "ProjectileAttackTimes": 2
+      },
+      "antiSize": {
+        "small": {
+          "damage": 0.75
+        },
+        "large": {
+          "damage": 1.25
+        }
+      },
+      "nativeTiming": {
+        "source": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_A.gw",
+        "barrel": "EF_BeamSaber_A",
+        "entry": "hiddenAction_EF_BeamSaber_A_Fire",
+        "cooldown": 3,
+        "duration": 2,
+        "firstShot": 0.6,
+        "lastShot": 0.6,
+        "firingEvents": 1,
+        "projectiles": 1,
+        "declaredEnergy": 0,
+        "energyMode": "perVolley",
+        "energyPerEmission": 0,
+        "energy": 0,
+        "actions": [
+          "hiddenAction_EF_BeamSaber_A_Fire",
+          "hiddenAction_SetAttackingOn",
+          "hiddenAction_SendEnemyTryAttack_Cqb",
+          "hiddenAction_EF_BeamSaber_A_SetWeaponIndex",
+          "hiddenAction_EF_BeamSaber_A_Step_1",
+          "hiddenAction_EF_BeamSaber_A_Fire_Step_1",
+          "hiddenAction_EF_BeamSaber_A_Fire_Step_2",
+          "hiddenAction_EF_BeamSaber_A_Fire_Step_Final",
+          "hiddenAction_SetAttackingOff"
+        ]
+      },
+      "displayIndex": 1,
+      "level": 1,
+      "levelSource": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_A.gw",
+      "source": {
+        "file": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_A.gw",
+        "barrelX": 0,
+        "barrelY": 0,
+        "barrels": [
+          {
+            "id": "EF_BeamSaber_A",
+            "x": 0,
+            "y": 0
+          }
+        ]
+      },
+      "localization": {
+        "zh": {
+          "name": "光束军刀_A"
+        }
+      },
+      "requiredParts": [
+        "rightArm"
+      ],
+      "muzzle": {
+        "bone": "Body",
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "legacyBalance": {
+        "damageComponents": {
+          "melee": 2500,
+          "meleeBeam": 2500
+        },
+        "damagePerShot": 5000,
+        "en": 0
+      },
+      "tuning": {
+        "magazine": 0,
+        "reload": 0,
+        "interval": 0.75,
+        "windup": 0,
+        "range": 140,
+        "speed": 0,
+        "switchTime": 0.35
+      },
+      "energyMode": "none",
+      "energyCost": 0,
+      "reloadEnergy": 0,
+      "infiniteAmmo": true,
+      "icon": "ui/weapon-icons/Cqb_1.png",
+      "template": "melee_A",
+      "meleeEffects": [
+        [
+          "Cqb_Fire_1_Pink_R"
+        ]
+      ],
+      "costIncrement": 25,
+      "damageProfile": {
+        "direct": {
+          "components": {
+            "melee": 6250,
+            "meleeBeam": 6250
+          },
+          "dp": 750
+        }
+      },
+      "boostLungeSpeedPercent": 50,
+      "boostLungeHeat": 10,
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "mobilityModifierVersion": 1,
+      "continuousFirePose": false,
+      "combos": [
+        {
+          "playOnFullBodyLayer": 0,
+          "attackSoundVolume": 0.15,
+          "effectStart": 0,
+          "effectPlaybackSpeed": 1,
+          "effectSkipSound": 0,
+          "hitEffectSkipSound": 0,
+          "hitFeedbackStrength": 1,
+          "hitboxStartFrame": 7,
+          "hitboxEndFrame": 23,
+          "comboAcceptStart": 0.5,
+          "comboHoldTime": 0.5,
+          "partBreakMultiplierPercent": 100,
+          "maxTargets": 2,
+          "damageFalloffRate": 1,
+          "additionalMovementStart": 0,
+          "additionalMovementEnd": 0.25,
+          "additionalMovementDirection": 0,
+          "additionalMovementBaseDistance": 2,
+          "additionalMovementMaxDistance": 4,
+          "additionalMovementSpeedFactor": 0.15,
+          "playBoostStartEffect": 0,
+          "clip": "Common_Melee_A",
+          "sourceWindup": 0.6,
+          "hitStart": 0.24,
+          "hitEnd": 0.44,
+          "playbackRate": 1.25,
+          "animationDuration": 1.3599999999999999,
+          "strikes": 1,
+          "beamDamage": 0,
+          "shellDamage": 0,
+          "cqbDamage": 6250,
+          "dpDamage": 750,
+          "swingEffects": [
+            "Cqb_Fire_1_Pink_R"
+          ],
+          "displayIndex": 1
+        }
+      ],
+      "clashFinish": {
+        "playOnFullBodyLayer": 0,
+        "attackSoundVolume": 0.15,
+        "effectStart": 0,
+        "effectPlaybackSpeed": 1,
+        "effectSkipSound": 0,
+        "hitEffectSkipSound": 0,
+        "hitFeedbackStrength": 1,
+        "hitboxStartFrame": 7,
+        "hitboxEndFrame": 23,
+        "comboAcceptStart": 0.5,
+        "comboHoldTime": 0.5,
+        "partBreakMultiplierPercent": 100,
+        "maxTargets": 2,
+        "damageFalloffRate": 1,
+        "additionalMovementStart": 0,
+        "additionalMovementEnd": 0.25,
+        "additionalMovementDirection": 0,
+        "additionalMovementBaseDistance": 2,
+        "additionalMovementMaxDistance": 4,
+        "additionalMovementSpeedFactor": 0.15,
+        "playBoostStartEffect": 0,
+        "clip": "Common_Melee_F",
+        "sourceWindup": 0.3,
+        "hitStart": 0.18,
+        "hitEnd": 0.38,
+        "playbackRate": 1.25,
+        "animationDuration": 1.6,
+        "strikes": 1,
+        "displayIndex": 1,
+        "swingEffects": [
+          "Cqb_Fire_1_Pink_R"
+        ]
+      }
+    }
+  },
+  "kitSecondarySlots": {
+    "kit_0": [
+      4
+    ],
+    "kit_1": [
+      4
+    ]
+  },
+  "kitActions": {
+    "kit_0": [],
+    "kit_1": []
+  },
+  "loadoutLibrary": {
+    "EF_BeamSaber_A": {
+      "weapon": {
+        "id": "EF_BeamSaber_A",
+        "name": "光束军刀 · A",
+        "type": "melee",
+        "min": 1,
+        "max": 1,
+        "en": 0,
+        "sourceName": "EF_BeamSaber_A",
+        "slot": "secondary",
+        "clip": "Common_Melee_A",
+        "damagePerShot": 12500,
+        "damageComponents": {
+          "melee": 6250,
+          "meleeBeam": 6250
+        },
+        "hitsPerShot": 1,
+        "attack": {
+          "steps": [
+            {
+              "animation": "Common_Melee_A",
+              "delay": 0
+            },
+            {
+              "weaponDisplayIndex": 1,
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1.25,
+              "requiredParts": [],
+              "swingEffects": [
+                "Cqb_Fire_1_Pink_R"
+              ],
+              "delay": 0.6
+            },
+            {
+              "delay": 1.4
+            }
+          ],
+          "startAnimation": "Common_Melee_A"
+        },
+        "partBreakModifier": 1.25,
+        "changeHeldWeapon": true,
+        "hitEffect": "Cqb_Hit_1",
+        "sound": {
+          "file": "../../sounds/BeamSaber_1.ogg",
+          "volume": 0.5
+        },
+        "targetModifiers": {
+          "air": 0.75,
+          "water": 0.75,
+          "ground": 1,
+          "space": 1
+        },
+        "category": "melee",
+        "nativePayload": {
+          "CqbDamage": 2500,
+          "CqbBeamDamage": 2500,
+          "DpDamage": 750,
+          "PartBreakModifier": 1.25,
+          "CockpitBreakModifier": 0.75,
+          "PilotDamageModifier": 1,
+          "PilotTrueDamage": 0,
+          "AntiSizeLargeDamage": 1.25,
+          "AntiSizeSmallDamage": 0.75,
+          "AntiBuilding": 1,
+          "AntiAqua": 0.75,
+          "AntiAir": 0.75,
+          "AntiLand": 1,
+          "AntiSpace": 1,
+          "HeightHitRange": 35,
+          "ProjectileSpeed": 0,
+          "ProjectileSpread": 0,
+          "ProjectileLife": 0.25,
+          "ProjectileAttackTimes": 2
+        },
+        "antiSize": {
+          "small": {
+            "damage": 0.75
+          },
+          "large": {
+            "damage": 1.25
+          }
+        },
+        "nativeTiming": {
+          "source": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_A.gw",
+          "barrel": "EF_BeamSaber_A",
+          "entry": "hiddenAction_EF_BeamSaber_A_Fire",
+          "cooldown": 3,
+          "duration": 2,
+          "firstShot": 0.6,
+          "lastShot": 0.6,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "declaredEnergy": 0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "hiddenAction_EF_BeamSaber_A_Fire",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SendEnemyTryAttack_Cqb",
+            "hiddenAction_EF_BeamSaber_A_SetWeaponIndex",
+            "hiddenAction_EF_BeamSaber_A_Step_1",
+            "hiddenAction_EF_BeamSaber_A_Fire_Step_1",
+            "hiddenAction_EF_BeamSaber_A_Fire_Step_2",
+            "hiddenAction_EF_BeamSaber_A_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff"
+          ]
+        },
+        "displayIndex": 1,
+        "level": 1,
+        "levelSource": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_A.gw",
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_A.gw",
+          "barrelX": 0,
+          "barrelY": 0,
+          "barrels": [
+            {
+              "id": "EF_BeamSaber_A",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "localization": {
+          "zh": {
+            "name": "光束军刀_A"
+          }
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "muzzle": {
+          "bone": "Body",
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "legacyBalance": {
+          "damageComponents": {
+            "melee": 2500,
+            "meleeBeam": 2500
+          },
+          "damagePerShot": 5000,
+          "en": 0
+        },
+        "tuning": {
+          "magazine": 0,
+          "reload": 0,
+          "interval": 0.75,
+          "windup": 0,
+          "range": 140,
+          "speed": 0,
+          "switchTime": 0.35
+        },
+        "energyMode": "none",
+        "energyCost": 0,
+        "reloadEnergy": 0,
+        "infiniteAmmo": true,
+        "icon": "ui/weapon-icons/Cqb_1.png",
+        "template": "melee_A",
+        "meleeEffects": [
+          [
+            "Cqb_Fire_1_Pink_R"
+          ]
+        ],
+        "costIncrement": 25,
+        "damageProfile": {
+          "direct": {
+            "components": {
+              "melee": 6250,
+              "meleeBeam": 6250
+            },
+            "dp": 750
+          }
+        },
+        "boostLungeSpeedPercent": 50,
+        "boostLungeHeat": 10,
+        "boostSpeedPenalty": -15,
+        "turnSpeedPenalty": -5,
+        "mobilityModifierVersion": 1,
+        "continuousFirePose": false,
+        "combos": [
+          {
+            "playOnFullBodyLayer": 0,
+            "attackSoundVolume": 0.15,
+            "effectStart": 0,
+            "effectPlaybackSpeed": 1,
+            "effectSkipSound": 0,
+            "hitEffectSkipSound": 0,
+            "hitFeedbackStrength": 1,
+            "hitboxStartFrame": 7,
+            "hitboxEndFrame": 23,
+            "comboAcceptStart": 0.5,
+            "comboHoldTime": 0.5,
+            "partBreakMultiplierPercent": 100,
+            "maxTargets": 2,
+            "damageFalloffRate": 1,
+            "additionalMovementStart": 0,
+            "additionalMovementEnd": 0.25,
+            "additionalMovementDirection": 0,
+            "additionalMovementBaseDistance": 2,
+            "additionalMovementMaxDistance": 4,
+            "additionalMovementSpeedFactor": 0.15,
+            "playBoostStartEffect": 0,
+            "clip": "Common_Melee_A",
+            "sourceWindup": 0.6,
+            "hitStart": 0.24,
+            "hitEnd": 0.44,
+            "playbackRate": 1.25,
+            "animationDuration": 1.3599999999999999,
+            "strikes": 1,
+            "beamDamage": 0,
+            "shellDamage": 0,
+            "cqbDamage": 6250,
+            "dpDamage": 750,
+            "swingEffects": [
+              "Cqb_Fire_1_Pink_R"
+            ],
+            "displayIndex": 1
+          }
+        ],
+        "clashFinish": {
+          "playOnFullBodyLayer": 0,
+          "attackSoundVolume": 0.15,
+          "effectStart": 0,
+          "effectPlaybackSpeed": 1,
+          "effectSkipSound": 0,
+          "hitEffectSkipSound": 0,
+          "hitFeedbackStrength": 1,
+          "hitboxStartFrame": 7,
+          "hitboxEndFrame": 23,
+          "comboAcceptStart": 0.5,
+          "comboHoldTime": 0.5,
+          "partBreakMultiplierPercent": 100,
+          "maxTargets": 2,
+          "damageFalloffRate": 1,
+          "additionalMovementStart": 0,
+          "additionalMovementEnd": 0.25,
+          "additionalMovementDirection": 0,
+          "additionalMovementBaseDistance": 2,
+          "additionalMovementMaxDistance": 4,
+          "additionalMovementSpeedFactor": 0.15,
+          "playBoostStartEffect": 0,
+          "clip": "Common_Melee_F",
+          "sourceWindup": 0.3,
+          "hitStart": 0.18,
+          "hitEnd": 0.38,
+          "playbackRate": 1.25,
+          "animationDuration": 1.6,
+          "strikes": 1,
+          "displayIndex": 1,
+          "swingEffects": [
+            "Cqb_Fire_1_Pink_R"
+          ]
+        }
+      },
+      "slot": 0,
+      "portable": true,
+      "replaceable": true,
+      "layers": [
+        "EF_BeamSaber_A"
+      ]
+    },
+    "EF_90mmMG": {
+      "weapon": {
+        "id": "EF_90mmMG",
+        "name": "90mm机枪前期型",
+        "clip": "Common_Shoot_A",
+        "slot": "primary",
+        "sourceName": "EF_90mmMG",
+        "attack": {
+          "steps": [
+            {
+              "weaponDisplayIndex": 0,
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.3
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "animation": "Common_Shoot_A_FA",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "animation": "Common_Shoot_A_FA",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "animation": "Common_Shoot_A_FA",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "animation": "Common_Shoot_A_FA",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "animation": "Common_Shoot_A_FA",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "animation": "Common_Shoot_A_FA",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "animation": "Common_Shoot_A_FA",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "animation": "Common_Shoot_A_FA",
+              "delay": 0
+            },
+            {
+              "delay": 0.3
+            }
+          ],
+          "startAnimation": null
+        },
+        "category": "machine_gun",
+        "nativeTiming": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_90mmMG.gw",
+          "barrel": "EF_90mmMG",
+          "entry": "hiddenAction_EF_90mmMG_Fire",
+          "cooldown": 2,
+          "duration": 1.4,
+          "firstShot": 0.3,
+          "lastShot": 1.0999999999999999,
+          "firingEvents": 9,
+          "projectiles": 9,
+          "declaredEnergy": 20,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 20,
+          "actions": [
+            "hiddenAction_EF_90mmMG_Fire",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SendEnemyTryAttack_Shoot",
+            "hiddenAction_EF_90mmMG_SetWeaponIndex",
+            "hiddenAction_EF_90mmMG_B9_Step_1",
+            "hiddenAction_EF_90mmMG_Fire_Step_1",
+            "hiddenAction_EF_90mmMG_Fire_Step_2",
+            "hiddenAction_EF_90mmMG_Fire_Step_3",
+            "hiddenAction_EF_90mmMG_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff"
+          ]
+        },
+        "changeHeldWeapon": true,
+        "displayIndex": 0,
+        "level": 1,
+        "levelSource": "Units/BattleUnits/Weapon/Shell/EF_90mmMG.gw",
+        "localization": {
+          "zh": {
+            "name": "90mm机枪前期型"
+          },
+          "en": {
+            "name": "90mm Machine Gun (Early Type)"
+          },
+          "ja": {
+            "name": "90mmマシンガン (前期型)"
+          }
+        },
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/EF_90mmMG.gw",
+          "barrelX": 8,
+          "barrelY": 24,
+          "barrels": [
+            {
+              "id": "EF_90mmMG",
+              "x": 8,
+              "y": 24
+            }
+          ]
+        },
+        "muzzle": {
+          "layer": "EF_90mmMG",
+          "point": {
+            "x": -1.1764705882352933,
+            "y": -14.117647058823529
+          }
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "icon": "ui/weapon-icons/MachineGun_1.png",
+        "template": "machine_gun_auto",
+        "type": "shell",
+        "min": 2,
+        "max": 3,
+        "en": 20,
+        "damagePerShot": 1000,
+        "damageComponents": {
+          "shell": 1000
+        },
+        "hitsPerShot": 1,
+        "partBreakModifier": 1,
+        "projectile": {
+          "texture": "../../projectiles/MG_1.png",
+          "scale": 0.5,
+          "speed": 75,
+          "forwardOffset": -10,
+          "rotation": 0,
+          "trail": {
+            "kind": "tracer",
+            "texture": "projectiles/MG_1.png",
+            "color": "#ffe4a0",
+            "lifetime": 0.065,
+            "alpha": 1,
+            "width": 3,
+            "glow": 4,
+            "opaque": true
+          },
+          "alpha": 1,
+          "spreadAngle": 3,
+          "groundTarget": false
+        },
+        "hitEffect": "MG_Hit_1",
+        "sound": {
+          "file": "../../sounds/MachineGun_1.ogg",
+          "volume": 0.3
+        },
+        "targetModifiers": {
+          "air": 1,
+          "water": 0.75,
+          "ground": 1,
+          "space": 1
+        },
+        "muzzleEffects": [
+          "MG_Fire_1"
+        ],
+        "nativePayload": {
+          "ShellDamage": 900,
+          "DpDamage": 75,
+          "PartBreakModifier": 1,
+          "CockpitBreakModifier": 1,
+          "PilotDamageModifier": 1,
+          "PilotTrueDamage": 0,
+          "AntiSizeLargeDamage": 1,
+          "AntiSizeSmallDamage": 0.75,
+          "AntiBuilding": 1,
+          "AntiAqua": 0.75,
+          "AntiAir": 1,
+          "AntiLand": 1,
+          "AntiSpace": 1,
+          "HeightChangeSpeed": 2,
+          "HeightHitRange": 20,
+          "ProjectileSpeed": 75,
+          "ProjectileSpread": 5,
+          "ProjectileLife": 25
+        },
+        "antiSize": {
+          "small": {
+            "damage": 0.75
+          },
+          "large": {
+            "damage": 1
+          }
+        },
+        "tuning": {
+          "magazine": 30,
+          "reload": 2.5,
+          "interval": 0.1,
+          "windup": 0,
+          "speed": 2000,
+          "range": 1500,
+          "switchTime": 0.5,
+          "lifetime": 1
+        },
+        "energyMode": "magazine",
+        "energyCost": 0,
+        "reloadEnergy": 60,
+        "infiniteAmmo": false,
+        "fireMode": "auto",
+        "presentationFamily": "machine_gun",
+        "balanceTemplate": "EF_100mmMG",
+        "balanceStatus": "template",
+        "accuracyDefaultsVersion": 1,
+        "costIncrement": 25,
+        "parameters": {
+          "kind": "mg_auto",
+          "interval": 0.1,
+          "burstInterval": 0.1,
+          "count": 1,
+          "damage": 1000,
+          "speed": 2000,
+          "lifetime": 1,
+          "spread": 3,
+          "magazine": 30,
+          "reload": 2.5,
+          "switchTime": 0.5,
+          "reloadEN": 60,
+          "shotEN": 0,
+          "hold": 2,
+          "explosionRadius": 0,
+          "explosionDamage": 900,
+          "lock": 3,
+          "turn": 160.42818263663048,
+          "tracking": 1.0416666666666667,
+          "vulnerable": [
+            "melee",
+            "vulcan"
+          ],
+          "pellets": 1,
+          "pelletSpread": 24,
+          "charge": 2,
+          "damage2": 1350,
+          "speed2": 2250,
+          "lifetime2": 1.0416666666666667,
+          "spread2": 5,
+          "heat": 30,
+          "heat2": 90,
+          "recovery": 7.5,
+          "overheatedRecovery": 10,
+          "scope": 45.7142857143,
+          "artilleryRange": 3200,
+          "fallTime": 3,
+          "fuse": 64
+        },
+        "shotHold": 2,
+        "explicitLifetime": true,
+        "pellets": 1,
+        "burst": {
+          "count": 1,
+          "interval": 0,
+          "cooldown": 0.1
+        },
+        "damageProfile": {
+          "direct": {
+            "components": {
+              "shell": 1000
+            },
+            "dp": 75
+          }
+        },
+        "boostSpeedPenalty": -15,
+        "turnSpeedPenalty": -5,
+        "mobilityModifierVersion": 1,
+        "continuousFirePose": false,
+        "readyDisplayIndex": 0
+      },
+      "slot": 1,
+      "portable": true,
+      "replaceable": true,
+      "layers": [
+        "EF_90mmMG_NotUsing",
+        "EF_90mmMG"
+      ]
+    },
+    "none": {
+      "weapon": {
+        "id": "none",
+        "name": "无固定副武器",
+        "disabled": true,
+        "en": 0,
+        "type": "shell",
+        "damageComponents": {
+          "shell": 0
+        },
+        "tuning": {
+          "magazine": 0,
+          "reload": 0,
+          "interval": 1,
+          "windup": 0,
+          "speed": 1,
+          "range": 1
+        },
+        "template": "disabled",
+        "costIncrement": 0,
+        "boostSpeedPenalty": 0,
+        "turnSpeedPenalty": 0,
+        "mobilityModifierVersion": 1,
+        "continuousFirePose": false,
+        "readyDisplayIndex": 0
+      },
+      "slot": 2,
+      "portable": false,
+      "replaceable": true,
+      "layers": []
+    },
+    "EF_HypeBazooka": {
+      "weapon": {
+        "id": "EF_HypeBazooka",
+        "name": "超级火箭筒前期型",
+        "sourceName": "EF_HypeBazooka",
+        "slot": "primary",
+        "clip": "Common_Shoot_A",
+        "attack": {
+          "steps": [
+            {
+              "weaponDisplayIndex": 0,
+              "delay": 0
+            },
+            {
+              "animation": "Common_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1.25,
+              "requiredParts": [],
+              "delay": 0.35
+            },
+            {
+              "delay": 0.3
+            }
+          ],
+          "startAnimation": null
+        },
+        "changeHeldWeapon": true,
+        "displayIndex": 0,
+        "nativeTiming": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_HypeBazooka.gw",
+          "barrel": "EF_HypeBazooka",
+          "entry": "hiddenAction_EF_HypeBazooka_Fire",
+          "cooldown": 4,
+          "duration": 0.6499999999999999,
+          "firstShot": 0.35,
+          "lastShot": 0.35,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "declaredEnergy": 55,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 55,
+          "actions": [
+            "hiddenAction_EF_HypeBazooka_Fire",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SendEnemyTryAttack_Shoot",
+            "hiddenAction_EF_HypeBazooka_SetWeaponIndex",
+            "hiddenAction_EF_HypeBazooka_B1_Step_1",
+            "hiddenAction_EF_HypeBazooka_Fire_Step_1",
+            "hiddenAction_EF_HypeBazooka_Fire_Step_2",
+            "hiddenAction_EF_HypeBazooka_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff"
+          ]
+        },
+        "category": "bazooka",
+        "level": 1,
+        "levelSource": "Units/BattleUnits/Weapon/Shell/EF_HypeBazooka.gw",
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/EF_HypeBazooka.gw",
+          "barrelX": 10,
+          "barrelY": 17,
+          "barrels": [
+            {
+              "id": "EF_HypeBazooka",
+              "x": 10,
+              "y": 17
+            }
+          ]
+        },
+        "muzzle": {
+          "layer": "EF_HypeBazooka",
+          "point": {
+            "x": 7.654042494670958e-16,
+            "y": -12.5
+          }
+        },
+        "localization": {
+          "zh": {
+            "name": "超级火箭筒前期型"
+          },
+          "ja": {
+            "name": "ハイパー・バズーカ (前期型)"
+          },
+          "en": {
+            "name": "Hyper Bazooka (Early Type)"
+          }
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "icon": "ui/weapon-icons/Bazooka_1.png",
+        "template": "bazooka_single",
+        "type": "shell",
+        "min": 2,
+        "max": 4,
+        "en": 55,
+        "damagePerShot": 8000,
+        "damageComponents": {
+          "shell": 8000
+        },
+        "hitsPerShot": 1,
+        "partBreakModifier": 1.25,
+        "projectile": {
+          "texture": "../../projectiles/Bazooka_1.png",
+          "scale": 1.15,
+          "speed": 55,
+          "forwardOffset": -5,
+          "rotation": 0,
+          "trail": {
+            "kind": "smoke",
+            "texture": "effects/trails/RocketTrailLine_1.png",
+            "color": "#dddddd",
+            "lifetime": 0.357,
+            "alpha": 0.45,
+            "width": 15.2,
+            "glow": 0
+          },
+          "spreadAngle": 5,
+          "groundTarget": false
+        },
+        "hitEffect": "Explosion_Hit_1",
+        "sound": {
+          "file": "../../sounds/Bazooka_1.ogg",
+          "volume": 0.4
+        },
+        "targetModifiers": {
+          "air": 0.75,
+          "water": 0.75,
+          "ground": 1,
+          "space": 1
+        },
+        "muzzleEffects": [
+          "BZ_Fire_1"
+        ],
+        "nativePayload": {
+          "ShellDamage": 7500,
+          "DpDamage": 450,
+          "PartBreakModifier": 1.25,
+          "CockpitBreakModifier": 0.75,
+          "PilotDamageModifier": 1,
+          "PilotTrueDamage": 0,
+          "AntiAqua": 0.75,
+          "AntiAir": 0.75,
+          "AntiLand": 1,
+          "AntiSpace": 1,
+          "AntiSizeLargeDamage": 1.25,
+          "AntiSizeSmallDamage": 0.75,
+          "AntiBuilding": 1.5,
+          "HeightChangeSpeed": 2,
+          "HeightHitRange": 20,
+          "ProjectileSpeed": 55,
+          "ProjectileSpread": 1,
+          "ProjectileExplosionRange": 59.61538461538461,
+          "ProjectileLife": 35,
+          "ProjectileBlastRange": 59.61538461538461,
+          "ProjectileBlastDamageModifier": 1,
+          "ProjectileBlastDpModifier": 1
+        },
+        "antiSize": {
+          "small": {
+            "damage": 0.75
+          },
+          "large": {
+            "damage": 1.25
+          }
+        },
+        "tuning": {
+          "magazine": 5,
+          "reload": 3.5,
+          "interval": 1.5,
+          "windup": 0.35,
+          "speed": 1350,
+          "range": 1500,
+          "switchTime": 0.5,
+          "lifetime": 1.5
+        },
+        "energyMode": "magazine",
+        "energyCost": 0,
+        "reloadEnergy": 165,
+        "infiniteAmmo": false,
+        "fireMode": "semi",
+        "presentationFamily": "bazooka",
+        "balanceTemplate": "EF_GroundTypeBazooka",
+        "balanceStatus": "template",
+        "accuracyDefaultsVersion": 1,
+        "costIncrement": 50,
+        "damageProfile": {
+          "direct": {
+            "components": {
+              "shell": 8000
+            },
+            "dp": 450
+          },
+          "area": {
+            "components": {
+              "shell": 2000
+            },
+            "dp": 450
+          }
+        },
+        "explosionDamage": 2000,
+        "explosionDamageComponents": {
+          "shell": 2000
+        },
+        "explosionDp": 450,
+        "parameters": {
+          "kind": "bazooka",
+          "interval": 1.5,
+          "burstInterval": 0.1,
+          "count": 1,
+          "damage": 8000,
+          "speed": 1350,
+          "lifetime": 1.5,
+          "spread": 5,
+          "magazine": 5,
+          "reload": 3.5,
+          "switchTime": 0.5,
+          "reloadEN": 165,
+          "shotEN": 0,
+          "hold": 2,
+          "explosionRadius": 155,
+          "explosionDamage": 2000,
+          "lock": 3,
+          "turn": 160.42818263663048,
+          "tracking": 1.4204545454545456,
+          "vulnerable": [
+            "melee",
+            "vulcan"
+          ],
+          "pellets": 8,
+          "pelletSpread": 24,
+          "charge": 2,
+          "damage2": 12000,
+          "speed2": 1650,
+          "lifetime2": 1.4204545454545456,
+          "spread2": 5,
+          "heat": 30,
+          "heat2": 90,
+          "recovery": 7.5,
+          "overheatedRecovery": 10,
+          "scope": 45.7142857143,
+          "artilleryRange": 3200,
+          "fallTime": 3,
+          "fuse": 64
+        },
+        "shotHold": 2,
+        "explicitLifetime": true,
+        "pellets": 1,
+        "burst": {
+          "count": 1,
+          "interval": 0,
+          "cooldown": 1.5
+        },
+        "editorOverrides": {
+          "tuning.interval": 1.5
+        },
+        "boostSpeedPenalty": -30,
+        "turnSpeedPenalty": -10,
+        "mobilityModifierVersion": 1,
+        "continuousFirePose": false,
+        "readyDisplayIndex": 0
+      },
+      "slot": 3,
+      "portable": true,
+      "replaceable": true,
+      "layers": [
+        "EF_HypeBazooka_NotUsing",
+        "EF_HypeBazooka"
+      ]
+    },
+    "Common_DoubleVulcan_MS": {
+      "weapon": {
+        "id": "Common_DoubleVulcan_MS",
+        "name": "头部火神炮",
+        "sourceName": "Common_DoubleVulcan_MS",
+        "slot": "primary",
+        "clip": null,
+        "attack": {
+          "steps": [
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            }
+          ],
+          "startAnimation": null
+        },
+        "changeHeldWeapon": false,
+        "nativeTiming": {
+          "source": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MS.gw",
+          "barrel": "Common_DoubleVulcan_MS",
+          "entry": "automatic_turret",
+          "cooldown": 4,
+          "duration": 1.5,
+          "firstShot": 0,
+          "lastShot": 1.5,
+          "firingEvents": 16,
+          "projectiles": 16,
+          "declaredEnergy": 0,
+          "energyMode": "perShot",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": []
+        },
+        "category": "machine_gun",
+        "rangeRole": "short_secondary",
+        "level": 1,
+        "levelSource": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MS.gw",
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/Common_DoubleVulcan_MS.gw",
+          "barrels": [
+            {
+              "id": "Common_DoubleVulcan_MS",
+              "x": 3,
+              "y": 0
+            }
+          ]
+        },
+        "muzzle": {
+          "bone": "Head",
+          "offset": {
+            "x": 3,
+            "y": 0
+          },
+          "alternatingOffsetX": -6
+        },
+        "localization": {
+          "zh": {
+            "name": "头部火神炮"
+          },
+          "ja": {
+            "name": "頭部バルカン"
+          },
+          "en": {
+            "name": "Head Vulcans"
+          }
+        },
+        "requiredParts": [
+          "head"
+        ],
+        "legacyBalance": {
+          "damageComponents": {
+            "shell": 150
+          },
+          "damagePerShot": 150,
+          "en": 0
+        },
+        "icon": "ui/weapon-icons/Ciws_1.png",
+        "switchAnimation": false,
+        "template": "head_vulcan_burst",
+        "balanceTemplate": "head_vulcan_burst",
+        "balanceStatus": "template",
+        "accuracyDefaultsVersion": 1,
+        "costIncrement": 0,
+        "type": "shell",
+        "min": 2,
+        "max": 3,
+        "en": 20,
+        "damagePerShot": 350,
+        "damageComponents": {
+          "shell": 350
+        },
+        "hitsPerShot": 1,
+        "partBreakModifier": 1,
+        "projectile": {
+          "texture": "../../projectiles/MG_1.png",
+          "scale": 0.25,
+          "speed": 90,
+          "forwardOffset": -10,
+          "rotation": 0,
+          "trail": {
+            "kind": "tracer",
+            "texture": "projectiles/MG_1.png",
+            "color": "#ffe4a0",
+            "lifetime": 0.0325,
+            "alpha": 1,
+            "width": 2,
+            "glow": 4,
+            "opaque": true
+          },
+          "alpha": 1,
+          "lengthScale": 0.5,
+          "spreadAngle": 5,
+          "groundTarget": false
+        },
+        "hitEffect": "MG_Hit_1",
+        "sound": {
+          "file": "../../sounds/Vulcan_1.ogg",
+          "volume": 0.2
+        },
+        "targetModifiers": {
+          "air": 1,
+          "water": 0.75,
+          "ground": 1,
+          "space": 1
+        },
+        "muzzleEffects": [
+          "MG_Fire_1"
+        ],
+        "nativePayload": {
+          "ShellDamage": 900,
+          "DpDamage": 35,
+          "PartBreakModifier": 1,
+          "CockpitBreakModifier": 1,
+          "PilotDamageModifier": 1,
+          "PilotTrueDamage": 0,
+          "AntiSizeLargeDamage": 1,
+          "AntiSizeSmallDamage": 0.75,
+          "AntiBuilding": 1,
+          "AntiAqua": 0.75,
+          "AntiAir": 1,
+          "AntiLand": 1,
+          "AntiSpace": 1,
+          "HeightChangeSpeed": 2,
+          "HeightHitRange": 20,
+          "ProjectileSpeed": 75,
+          "ProjectileSpread": 5,
+          "ProjectileLife": 25
+        },
+        "antiSize": {
+          "small": {
+            "damage": 0.75
+          },
+          "large": {
+            "damage": 1
+          }
+        },
+        "tuning": {
+          "magazine": 0,
+          "reload": 0,
+          "interval": 0.125,
+          "windup": 0.15,
+          "speed": 1250,
+          "range": 936,
+          "switchTime": 0.1,
+          "projectileSpeedMultiplier": 8,
+          "lifetime": 1
+        },
+        "energyMode": "magazine",
+        "energyCost": 0,
+        "reloadEnergy": 0,
+        "infiniteAmmo": true,
+        "fireMode": "semi",
+        "burst": {
+          "count": 16,
+          "interval": 0.1,
+          "cooldown": 0.125
+        },
+        "presentationFamily": "machine_gun",
+        "damageProfile": {
+          "direct": {
+            "components": {
+              "shell": 350
+            },
+            "dp": 35
+          }
+        },
+        "parameters": {
+          "kind": "head_vulcan",
+          "interval": 0.125,
+          "burstInterval": 0.1,
+          "count": 16,
+          "damage": 350,
+          "speed": 1250,
+          "lifetime": 1,
+          "spread": 5,
+          "magazine": 0,
+          "reload": 0,
+          "switchTime": 0.1,
+          "reloadEN": 0,
+          "shotEN": 0,
+          "hold": 2,
+          "explosionRadius": 0,
+          "explosionDamage": 500,
+          "lock": 3,
+          "turn": 160.42818263663048,
+          "tracking": 0.9375,
+          "vulnerable": [
+            "melee",
+            "vulcan"
+          ],
+          "pellets": 8,
+          "pelletSpread": 24,
+          "charge": 2,
+          "damage2": 750,
+          "speed2": 1560,
+          "lifetime2": 0.9375,
+          "spread2": 5,
+          "heat": 30,
+          "heat2": 90,
+          "recovery": 7.5,
+          "overheatedRecovery": 10,
+          "scope": 45.7142857143,
+          "artilleryRange": 3200,
+          "fallTime": 3,
+          "fuse": 64
+        },
+        "shotHold": 2,
+        "explicitLifetime": true,
+        "pellets": 1,
+        "fireCycle": [
+          {
+            "time": 0,
+            "barrel": 0
+          },
+          {
+            "time": 0.1,
+            "barrel": 1
+          },
+          {
+            "time": 0.2,
+            "barrel": 0
+          },
+          {
+            "time": 0.30000000000000004,
+            "barrel": 1
+          },
+          {
+            "time": 0.4,
+            "barrel": 0
+          },
+          {
+            "time": 0.5,
+            "barrel": 1
+          },
+          {
+            "time": 0.6000000000000001,
+            "barrel": 0
+          },
+          {
+            "time": 0.7000000000000001,
+            "barrel": 1
+          },
+          {
+            "time": 0.8,
+            "barrel": 0
+          },
+          {
+            "time": 0.9,
+            "barrel": 1
+          },
+          {
+            "time": 1,
+            "barrel": 0
+          },
+          {
+            "time": 1.1,
+            "barrel": 1
+          },
+          {
+            "time": 1.2000000000000002,
+            "barrel": 0
+          },
+          {
+            "time": 1.3,
+            "barrel": 1
+          },
+          {
+            "time": 1.4000000000000001,
+            "barrel": 0
+          },
+          {
+            "time": 1.5,
+            "barrel": 1
+          }
+        ],
+        "volley": {
+          "count": 16,
+          "interval": 0.1,
+          "schedule": [
+            {
+              "time": 0,
+              "barrel": 0
+            },
+            {
+              "time": 0.1,
+              "barrel": 1
+            },
+            {
+              "time": 0.2,
+              "barrel": 0
+            },
+            {
+              "time": 0.30000000000000004,
+              "barrel": 1
+            },
+            {
+              "time": 0.4,
+              "barrel": 0
+            },
+            {
+              "time": 0.5,
+              "barrel": 1
+            },
+            {
+              "time": 0.6000000000000001,
+              "barrel": 0
+            },
+            {
+              "time": 0.7000000000000001,
+              "barrel": 1
+            },
+            {
+              "time": 0.8,
+              "barrel": 0
+            },
+            {
+              "time": 0.9,
+              "barrel": 1
+            },
+            {
+              "time": 1,
+              "barrel": 0
+            },
+            {
+              "time": 1.1,
+              "barrel": 1
+            },
+            {
+              "time": 1.2000000000000002,
+              "barrel": 0
+            },
+            {
+              "time": 1.3,
+              "barrel": 1
+            },
+            {
+              "time": 1.4000000000000001,
+              "barrel": 0
+            },
+            {
+              "time": 1.5,
+              "barrel": 1
+            }
+          ]
+        },
+        "boostSpeedPenalty": 0,
+        "turnSpeedPenalty": 0,
+        "mobilityModifierVersion": 1,
+        "continuousFirePose": true,
+        "readyDisplayIndex": 0
+      },
+      "slot": 4,
+      "portable": false,
+      "replaceable": true,
+      "layers": []
+    },
+    "EF_90mmMG_Burst3": {
+      "weapon": {
+        "id": "EF_90mmMG_Burst3",
+        "name": "90mm机枪前期型（三连发）",
+        "clip": "Common_Shoot_A__Armory_EF_90mmMG_Burst3",
+        "slot": "primary",
+        "sourceName": "Armory_EF_90mmMG_Burst3_EF_90mmMG",
+        "attack": {
+          "steps": [
+            {
+              "weaponDisplayIndex": 0,
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.3
+            },
+            {
+              "animation": "Common_Shoot_A__Armory_EF_90mmMG_Burst3",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "animation": "Common_Shoot_A_FA__Armory_EF_90mmMG_Burst3",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "animation": "Common_Shoot_A_FA__Armory_EF_90mmMG_Burst3",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "animation": "Common_Shoot_A_FA__Armory_EF_90mmMG_Burst3",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "animation": "Common_Shoot_A_FA__Armory_EF_90mmMG_Burst3",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "animation": "Common_Shoot_A_FA__Armory_EF_90mmMG_Burst3",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "animation": "Common_Shoot_A_FA__Armory_EF_90mmMG_Burst3",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "animation": "Common_Shoot_A_FA__Armory_EF_90mmMG_Burst3",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "animation": "Common_Shoot_A_FA__Armory_EF_90mmMG_Burst3",
+              "delay": 0
+            },
+            {
+              "delay": 0.3
+            }
+          ],
+          "startAnimation": null
+        },
+        "category": "machine_gun",
+        "nativeTiming": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_90mmMG.gw",
+          "barrel": "Armory_EF_90mmMG_Burst3_EF_90mmMG",
+          "entry": "hiddenAction_EF_90mmMG_Fire",
+          "cooldown": 2,
+          "duration": 1.4,
+          "firstShot": 0.3,
+          "lastShot": 1.0999999999999999,
+          "firingEvents": 9,
+          "projectiles": 9,
+          "declaredEnergy": 20,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 20,
+          "actions": [
+            "hiddenAction_EF_90mmMG_Fire",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SendEnemyTryAttack_Shoot",
+            "hiddenAction_EF_90mmMG_SetWeaponIndex",
+            "hiddenAction_EF_90mmMG_B9_Step_1",
+            "hiddenAction_EF_90mmMG_Fire_Step_1",
+            "hiddenAction_EF_90mmMG_Fire_Step_2",
+            "hiddenAction_EF_90mmMG_Fire_Step_3",
+            "hiddenAction_EF_90mmMG_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff"
+          ]
+        },
+        "changeHeldWeapon": true,
+        "displayIndex": 0,
+        "level": 1,
+        "levelSource": "Units/BattleUnits/Weapon/Shell/EF_90mmMG.gw",
+        "localization": {
+          "zh": {
+            "name": "90mm机枪前期型（三连发）"
+          }
+        },
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/EF_90mmMG.gw",
+          "barrelX": 8,
+          "barrelY": 24,
+          "barrels": [
+            {
+              "id": "Armory_EF_90mmMG_Burst3_EF_90mmMG",
+              "x": 8,
+              "y": 24
+            }
+          ]
+        },
+        "muzzle": {
+          "layer": "Armory_EF_90mmMG_Burst3_EF_90mmMG",
+          "point": {
+            "x": -1.1764705882352933,
+            "y": -14.117647058823529
+          }
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "icon": "ui/weapon-icons/MachineGun_1.png",
+        "template": "machine_gun_auto",
+        "type": "shell",
+        "min": 2,
+        "max": 3,
+        "en": 20,
+        "damagePerShot": 1350,
+        "damageComponents": {
+          "shell": 1350
+        },
+        "hitsPerShot": 1,
+        "partBreakModifier": 1,
+        "projectile": {
+          "texture": "../../projectiles/MG_1.png",
+          "scale": 0.5,
+          "speed": 75,
+          "forwardOffset": -10,
+          "rotation": 0,
+          "trail": {
+            "kind": "tracer",
+            "texture": "projectiles/MG_1.png",
+            "color": "#ffe4a0",
+            "lifetime": 0.065,
+            "alpha": 1,
+            "width": 3,
+            "glow": 4,
+            "opaque": true
+          },
+          "alpha": 1,
+          "spreadAngle": 1,
+          "groundTarget": false
+        },
+        "hitEffect": "MG_Hit_1",
+        "sound": {
+          "file": "../../sounds/MachineGun_1.ogg",
+          "volume": 0.3
+        },
+        "targetModifiers": {
+          "air": 1,
+          "water": 0.75,
+          "ground": 1,
+          "space": 1
+        },
+        "muzzleEffects": [
+          "MG_Fire_1"
+        ],
+        "nativePayload": {
+          "ShellDamage": 900,
+          "DpDamage": 100,
+          "PartBreakModifier": 1,
+          "CockpitBreakModifier": 1,
+          "PilotDamageModifier": 1,
+          "PilotTrueDamage": 0,
+          "AntiSizeLargeDamage": 1,
+          "AntiSizeSmallDamage": 0.75,
+          "AntiBuilding": 1,
+          "AntiAqua": 0.75,
+          "AntiAir": 1,
+          "AntiLand": 1,
+          "AntiSpace": 1,
+          "HeightChangeSpeed": 2,
+          "HeightHitRange": 20,
+          "ProjectileSpeed": 75,
+          "ProjectileSpread": 5,
+          "ProjectileLife": 25
+        },
+        "antiSize": {
+          "small": {
+            "damage": 0.75
+          },
+          "large": {
+            "damage": 1
+          }
+        },
+        "tuning": {
+          "magazine": 30,
+          "reload": 2.5,
+          "interval": 0.25,
+          "windup": 0,
+          "speed": 2000,
+          "range": 1500,
+          "switchTime": 0.5,
+          "lifetime": 1
+        },
+        "energyMode": "magazine",
+        "energyCost": 0,
+        "reloadEnergy": 60,
+        "infiniteAmmo": false,
+        "fireMode": "burst",
+        "presentationFamily": "machine_gun",
+        "balanceTemplate": "EF_100mmMG",
+        "balanceStatus": "template",
+        "accuracyDefaultsVersion": 1,
+        "costIncrement": 25,
+        "parameters": {
+          "kind": "mg_burst",
+          "interval": 0.25,
+          "burstInterval": 0.1,
+          "count": 3,
+          "damage": 1350,
+          "speed": 2000,
+          "lifetime": 1,
+          "spread": 1,
+          "magazine": 30,
+          "reload": 2.5,
+          "switchTime": 0.5,
+          "reloadEN": 60,
+          "shotEN": 0,
+          "hold": 2,
+          "explosionRadius": 0,
+          "explosionDamage": 1100,
+          "lock": 3,
+          "turn": 160.42818263663048,
+          "tracking": 1.0416666666666667,
+          "vulnerable": [
+            "melee",
+            "vulcan"
+          ],
+          "pellets": 1,
+          "pelletSpread": 24,
+          "charge": 2,
+          "damage2": 1650,
+          "speed2": 2250,
+          "lifetime2": 1.0416666666666667,
+          "spread2": 3,
+          "heat": 30,
+          "heat2": 90,
+          "recovery": 7.5,
+          "overheatedRecovery": 10,
+          "scope": 45.7142857143,
+          "artilleryRange": 3200,
+          "fallTime": 3,
+          "fuse": 64
+        },
+        "shotHold": 2,
+        "explicitLifetime": true,
+        "pellets": 1,
+        "burst": {
+          "count": 3,
+          "interval": 0.1,
+          "cooldown": 0.25
+        },
+        "fireCycle": [
+          {
+            "time": 0,
+            "barrel": 0
+          },
+          {
+            "time": 0.1,
+            "barrel": 0
+          },
+          {
+            "time": 0.2,
+            "barrel": 0
+          }
+        ],
+        "volley": {
+          "count": 3,
+          "interval": 0.1,
+          "schedule": [
+            {
+              "time": 0,
+              "barrel": 0
+            },
+            {
+              "time": 0.1,
+              "barrel": 0
+            },
+            {
+              "time": 0.2,
+              "barrel": 0
+            }
+          ]
+        },
+        "burstRecovery": 0.25,
+        "damageProfile": {
+          "direct": {
+            "components": {
+              "shell": 1350
+            },
+            "dp": 100
+          }
+        },
+        "boostSpeedPenalty": -15,
+        "turnSpeedPenalty": -5,
+        "mobilityModifierVersion": 1,
+        "continuousFirePose": false,
+        "readyDisplayIndex": 0
+      },
+      "slot": 5,
+      "portable": true,
+      "replaceable": true,
+      "layers": [
+        "Armory_EF_90mmMG_Burst3_EF_90mmMG_NotUsing",
+        "Armory_EF_90mmMG_Burst3_EF_90mmMG"
+      ]
+    },
+    "EF_BeamSaber_AF": {
+      "weapon": {
+        "id": "EF_BeamSaber_AF_A",
+        "name": "光束军刀 · AF",
+        "type": "melee",
+        "min": 1,
+        "max": 1,
+        "en": 10,
+        "sourceName": "EF_BeamSaber_AF_A",
+        "slot": "secondary",
+        "clip": "Common_Melee_A__Armory_EF_BeamSaber_AF",
+        "damagePerShot": 12500,
+        "damageComponents": {
+          "melee": 6250,
+          "meleeBeam": 6250
+        },
+        "hitsPerShot": 1,
+        "attack": {
+          "steps": [
+            {
+              "animation": "Common_Melee_A__Armory_EF_BeamSaber_AF",
+              "delay": 0
+            },
+            {
+              "weaponDisplayIndex": 1,
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1.25,
+              "requiredParts": [],
+              "swingEffects": [
+                "Cqb_Fire_1_Pink_R"
+              ],
+              "delay": 0.6
+            },
+            {
+              "animation": "Common_Melee_F__Armory_EF_BeamSaber_AF",
+              "delay": 0.6
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 0,
+              "partBreakModifier": 1.25,
+              "requiredParts": [],
+              "swingEffects": [
+                "Cqb_Fire_1_Pink_L"
+              ],
+              "delay": 0.3
+            },
+            {
+              "delay": 1.4
+            }
+          ],
+          "startAnimation": "Common_Melee_A__Armory_EF_BeamSaber_AF"
+        },
+        "partBreakModifier": 1.25,
+        "changeHeldWeapon": true,
+        "hitEffect": "Cqb_Hit_1",
+        "sound": {
+          "file": "../../sounds/BeamSaber_1.ogg",
+          "volume": 0.5
+        },
+        "targetModifiers": {
+          "air": 0.75,
+          "water": 0.75,
+          "ground": 1,
+          "space": 1
+        },
+        "category": "melee",
+        "nativePayload": {
+          "CqbDamage": 2500,
+          "CqbBeamDamage": 2500,
+          "DpDamage": 750,
+          "PartBreakModifier": 1.25,
+          "CockpitBreakModifier": 0.75,
+          "PilotDamageModifier": 1,
+          "PilotTrueDamage": 0,
+          "AntiSizeLargeDamage": 1.25,
+          "AntiSizeSmallDamage": 0.75,
+          "AntiBuilding": 1,
+          "AntiAqua": 0.75,
+          "AntiAir": 0.75,
+          "AntiLand": 1,
+          "AntiSpace": 1,
+          "HeightHitRange": 35,
+          "ProjectileSpeed": 0,
+          "ProjectileSpread": 0,
+          "ProjectileLife": 0.25,
+          "ProjectileAttackTimes": 2
+        },
+        "antiSize": {
+          "small": {
+            "damage": 0.75
+          },
+          "large": {
+            "damage": 1.25
+          }
+        },
+        "nativeTiming": {
+          "source": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_AF.gw",
+          "barrel": "EF_BeamSaber_AF_A",
+          "entry": "hiddenAction_EF_BeamSaber_AF_Fire",
+          "cooldown": 3.5,
+          "duration": 2.9,
+          "firstShot": 0.6,
+          "lastShot": 1.5,
+          "firingEvents": 2,
+          "projectiles": 2,
+          "declaredEnergy": 0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "hiddenAction_EF_BeamSaber_AF_Fire",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SendEnemyTryAttack_Cqb",
+            "hiddenAction_EF_BeamSaber_AF_A_SetWeaponIndex",
+            "hiddenAction_EF_BeamSaber_AF_Step_1",
+            "hiddenAction_EF_BeamSaber_AF_Fire_Step_1",
+            "hiddenAction_EF_BeamSaber_AF_Fire_Step_2",
+            "hiddenAction_EF_BeamSaber_AF_Fire_Step_3",
+            "hiddenAction_EF_BeamSaber_AF_Fire_Step_4",
+            "hiddenAction_EF_BeamSaber_AF_Fire_Step_5",
+            "hiddenAction_EF_BeamSaber_AF_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff"
+          ]
+        },
+        "displayIndex": 1,
+        "level": 1,
+        "levelSource": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_AF.gw",
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_AF.gw",
+          "barrels": [
+            {
+              "id": "EF_BeamSaber_AF_A",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "localization": {
+          "zh": {
+            "name": "光束军刀_AF"
+          }
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "muzzle": {
+          "bone": "Body",
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "legacyBalance": {
+          "damageComponents": {
+            "melee": 2500,
+            "meleeBeam": 2500
+          },
+          "damagePerShot": 5000,
+          "en": 0
+        },
+        "tuning": {
+          "magazine": 0,
+          "reload": 0,
+          "interval": 1,
+          "windup": 0,
+          "range": 140,
+          "speed": 0,
+          "switchTime": 0.35
+        },
+        "energyMode": "none",
+        "energyCost": 0,
+        "reloadEnergy": 0,
+        "infiniteAmmo": true,
+        "icon": "ui/weapon-icons/Cqb_1.png",
+        "balanceStatus": "placeholder",
+        "template": "melee_A_F",
+        "meleeEffects": [
+          [
+            "Cqb_Fire_1_Pink_R"
+          ],
+          [
+            "Cqb_Fire_1_Pink_L"
+          ]
+        ],
+        "costIncrement": 75,
+        "damageProfile": {
+          "direct": {
+            "components": {
+              "melee": 6250,
+              "meleeBeam": 6250
+            },
+            "dp": 750
+          }
+        },
+        "boostLungeSpeedPercent": 50,
+        "boostLungeHeat": 10,
+        "boostSpeedPenalty": -15,
+        "turnSpeedPenalty": -5,
+        "mobilityModifierVersion": 1,
+        "continuousFirePose": false,
+        "combos": [
+          {
+            "playOnFullBodyLayer": 0,
+            "attackSoundVolume": 0.15,
+            "effectStart": 0,
+            "effectPlaybackSpeed": 1,
+            "effectSkipSound": 0,
+            "hitEffectSkipSound": 0,
+            "hitFeedbackStrength": 1,
+            "hitboxStartFrame": 7,
+            "hitboxEndFrame": 23,
+            "comboAcceptStart": 0.5,
+            "comboHoldTime": 0.5,
+            "partBreakMultiplierPercent": 100,
+            "maxTargets": 2,
+            "damageFalloffRate": 1,
+            "additionalMovementStart": 0,
+            "additionalMovementEnd": 0.25,
+            "additionalMovementDirection": 0,
+            "additionalMovementBaseDistance": 2,
+            "additionalMovementMaxDistance": 4,
+            "additionalMovementSpeedFactor": 0.15,
+            "playBoostStartEffect": 0,
+            "clip": "Common_Melee_A__Armory_EF_BeamSaber_AF",
+            "sourceWindup": 0.6,
+            "hitStart": 0.2,
+            "hitEnd": 0.4,
+            "playbackRate": 1.25,
+            "animationDuration": 1.3199999999999998,
+            "strikes": 1,
+            "beamDamage": 0,
+            "shellDamage": 0,
+            "cqbDamage": 6250,
+            "dpDamage": 750,
+            "swingEffects": [
+              "Cqb_Fire_1_Pink_R"
+            ],
+            "displayIndex": 1
+          },
+          {
+            "playOnFullBodyLayer": 0,
+            "attackSoundVolume": 0.15,
+            "effectStart": 0,
+            "effectPlaybackSpeed": 1,
+            "effectSkipSound": 0,
+            "hitEffectSkipSound": 0,
+            "hitFeedbackStrength": 1,
+            "hitboxStartFrame": 7,
+            "hitboxEndFrame": 23,
+            "comboAcceptStart": 0.5,
+            "comboHoldTime": 0.5,
+            "partBreakMultiplierPercent": 100,
+            "maxTargets": 2,
+            "damageFalloffRate": 1,
+            "additionalMovementStart": 0,
+            "additionalMovementEnd": 0.25,
+            "additionalMovementDirection": 0,
+            "additionalMovementBaseDistance": 2,
+            "additionalMovementMaxDistance": 4,
+            "additionalMovementSpeedFactor": 0.15,
+            "playBoostStartEffect": 0,
+            "clip": "Common_Melee_F__Armory_EF_BeamSaber_AF",
+            "sourceWindup": 0.30000000000000004,
+            "hitStart": 0.2,
+            "hitEnd": 0.4,
+            "playbackRate": 1.25,
+            "animationDuration": 1.5599999999999998,
+            "strikes": 1,
+            "beamDamage": 0,
+            "shellDamage": 0,
+            "cqbDamage": 6250,
+            "dpDamage": 750,
+            "swingEffects": [
+              "Cqb_Fire_1_Pink_L"
+            ],
+            "displayIndex": 1
+          }
+        ],
+        "clashFinish": {
+          "playOnFullBodyLayer": 0,
+          "attackSoundVolume": 0.15,
+          "effectStart": 0,
+          "effectPlaybackSpeed": 1,
+          "effectSkipSound": 0,
+          "hitEffectSkipSound": 0,
+          "hitFeedbackStrength": 1,
+          "hitboxStartFrame": 7,
+          "hitboxEndFrame": 23,
+          "comboAcceptStart": 0.5,
+          "comboHoldTime": 0.5,
+          "partBreakMultiplierPercent": 100,
+          "maxTargets": 2,
+          "damageFalloffRate": 1,
+          "additionalMovementStart": 0,
+          "additionalMovementEnd": 0.25,
+          "additionalMovementDirection": 0,
+          "additionalMovementBaseDistance": 2,
+          "additionalMovementMaxDistance": 4,
+          "additionalMovementSpeedFactor": 0.15,
+          "playBoostStartEffect": 0,
+          "clip": "Common_Melee_F__Armory_EF_BeamSaber_AF",
+          "sourceWindup": 0.3,
+          "hitStart": 0.18,
+          "hitEnd": 0.38,
+          "playbackRate": 1.25,
+          "animationDuration": 1.6,
+          "strikes": 1,
+          "displayIndex": 1,
+          "swingEffects": [
+            "Cqb_Fire_1_Pink_R"
+          ]
+        }
+      },
+      "slot": 6,
+      "portable": true,
+      "replaceable": true,
+      "layers": [
+        "Armory_EF_BeamSaber_AF_EF_BeamSaber_AF"
+      ]
+    }
+  },
+  "weaponLoadouts": {
+    "kit_0": {
+      "mainOrders": [
+        1,
+        2
+      ],
+      "secondaryOrders": [
+        1
+      ],
+      "main": [
+        "EF_BeamSaber_A",
+        "EF_90mmMG_Burst3"
+      ],
+      "secondary": [
+        "Common_DoubleVulcan_MS"
+      ],
+      "actions": []
+    },
+    "kit_1": {
+      "mainOrders": [
+        1,
+        2
+      ],
+      "secondaryOrders": [
+        1
+      ],
+      "main": [
+        "EF_BeamSaber_A",
+        "EF_HypeBazooka"
+      ],
+      "secondary": [
+        "Common_DoubleVulcan_MS"
+      ],
+      "actions": []
+    }
+  },
+  "weaponReplacements": {
+    "0": [
+      "EF_BeamSaber_AF",
+      "EF_BeamSaber_A"
+    ],
+    "1": [
+      "EF_90mmMG",
+      "EF_90mmMG_Burst3",
+      "EF_HypeBazooka"
+    ],
+    "2": []
+  },
+  "weaponAliases": {
+    "Common_DoubleVulcan_MS@MSM_04": "Common_DoubleVulcan_MS",
+    "Common_DoubleVulcan_MS@MS_06D": "Common_DoubleVulcan_MS",
+    "Common_DoubleVulcan_MS@MS_08TX": "Common_DoubleVulcan_MS",
+    "Common_DoubleVulcan_MS@RGM_79L": "Common_DoubleVulcan_MS",
+    "Common_DoubleVulcan_MS@RGM_79_Commander": "Common_DoubleVulcan_MS",
+    "Common_DoubleVulcan_MS@RGM_79_E": "Common_DoubleVulcan_MS",
+    "EF_90mmMG@RGM_79L": "EF_90mmMG",
+    "EF_90mmMG@RGM_79_Commander": "EF_90mmMG",
+    "EF_90mmMG@RGM_79_E": "EF_90mmMG",
+    "EF_90mmMG@RGM_79L_Burst3": "EF_90mmMG_Burst3",
+    "EF_90mmMG@RGM_79_Commander_Burst3": "EF_90mmMG_Burst3",
+    "EF_90mmMG@RGM_79_E_Burst3": "EF_90mmMG_Burst3",
+    "EF_HypeBazooka@RGM_79_Commander": "EF_HypeBazooka",
+    "EF_HypeBazooka@RGM_79_E": "EF_HypeBazooka",
+    "none@EMS_10": "none",
+    "none@EMS_10_1": "none",
+    "none@MSM_03": "none",
+    "none@MSM_04": "none",
+    "none@MS_05": "none",
+    "none@MS_05SP": "none",
+    "none@MS_06C": "none",
+    "none@MS_06D": "none",
+    "none@MS_06E": "none",
+    "none@MS_06F2_Commander": "none",
+    "none@MS_06F_MineLayer": "none",
+    "none@MS_06G": "none",
+    "none@MS_06JK": "none",
+    "none@MS_06M": "none",
+    "none@MS_06R_1": "none",
+    "none@MS_06R_1A": "none",
+    "none@MS_06S": "none",
+    "none@MS_06V": "none",
+    "none@MS_07A": "none",
+    "none@MS_07B": "none",
+    "none@MS_07B3": "none",
+    "none@MS_07H": "none",
+    "none@MS_07H8": "none",
+    "none@MS_08TX": "none",
+    "none@MS_08TX_Kai": "none",
+    "none@MS_09D": "none",
+    "none@MS_10": "none",
+    "none@MS_11": "none",
+    "none@MS_11S": "none",
+    "none@MS_12": "none",
+    "none@RGM_79DO": "none",
+    "none@RGM_79_Commander": "none",
+    "none@RGM_79_E": "none",
+    "none@RGM_79_G_SP": "none",
+    "none@RGM_79_G_SPACE": "none",
+    "none@RGM_79_G_WithBackpack": "none",
+    "none@RMV_1": "none",
+    "none@RTX_440": "none",
+    "none@RX_75": "none",
+    "none@RX_75R": "none",
+    "none@RX_77_3": "none",
+    "none@RX_77_3D": "none",
+    "none@RX_78XX": "none",
+    "none@RX_78_2": "none",
+    "none@RX_79_BD_1": "none",
+    "none@RX_79_BD_2": "none",
+    "none@RX_79_G_WithBackpack": "none",
+    "none@RX_80PR": "none",
+    "none@RX_80PR_GroundType": "none",
+    "none@YMT_05": "none",
+    "Common_DoubleVulcan_MS@GAT_01": "Common_DoubleVulcan_MS",
+    "Common_DoubleVulcan_MS@GAT_01D": "Common_DoubleVulcan_MS",
+    "Common_DoubleVulcan_MS@GAT_01D1": "Common_DoubleVulcan_MS",
+    "Common_DoubleVulcan_MS@GAT_01D1_AS": "Common_DoubleVulcan_MS",
+    "Common_DoubleVulcan_MS@GAT_01D_AS": "Common_DoubleVulcan_MS",
+    "none@ACV": "none",
+    "none@AgamemnonClass": "none",
+    "none@Agile": "none",
+    "none@AMF_101": "none",
+    "none@AMF_101C": "none",
+    "none@ArchangelClass": "none",
+    "none@Army_Squad_OMNI_CE71_N_G_A": "none",
+    "none@Army_Squad_ZAFT_CE71_N_G_A": "none",
+    "none@ConnectedArmoredVehicle": "none",
+    "none@DrakeClass": "none",
+    "none@FX_550": "none",
+    "none@F_7D": "none",
+    "none@GAT_01": "none",
+    "none@GAT_01D": "none",
+    "none@GAT_01D1": "none",
+    "none@GAT_01D1_AS": "none",
+    "none@GAT_01D_AS": "none",
+    "none@GAT_X102": "none",
+    "none@GAT_X102_AS": "none",
+    "none@GAT_X103": "none",
+    "none@GAT_X105": "none",
+    "none@GAT_X105_A": "none",
+    "none@GAT_X105_L": "none",
+    "none@GAT_X105_S": "none",
+    "none@GAT_X207": "none",
+    "none@GAT_X303": "none",
+    "none@Guul": "none",
+    "none@Infestus": "none",
+    "none@LaurasiaClass": "none",
+    "none@LinearArtillery": "none",
+    "none@LinearGunTank": "none",
+    "none@MarseilleIIIClass": "none",
+    "none@MissileCar_CE": "none",
+    "none@NazcaClass": "none",
+    "none@NelsonClass": "none",
+    "none@OMNI_MinigunAPC": "none",
+    "none@PatrolAircraft": "none",
+    "none@PowerCar": "none",
+    "none@SupplyTruck": "none",
+    "none@TFA_2": "none",
+    "none@TMF_A_802": "none",
+    "none@TS_MA2": "none",
+    "none@TS_MA2_H": "none",
+    "none@UMF_4A": "none",
+    "none@UMF_5": "none",
+    "none@UWMF_S_1": "none",
+    "none@VoLPHAU": "none",
+    "none@VTOLFighter": "none",
+    "none@VTOLTransport": "none",
+    "none@ZGMF_1017": "none",
+    "none@ZGMF_1017M": "none",
+    "none@ZGMF_1017_D": "none",
+    "none@ZGMF_1017_H": "none",
+    "none@ZGMF_515": "none",
+    "none@ZGMF_600": "none",
+    "none@ZGMF_LRR704B": "none",
+    "none@ZGMT_01": "none"
+  },
+  "shieldLibrary": {
+    "EF_EarlyStandardTypeShield_Black_B": {
+      "id": "EF_EarlyStandardTypeShield_Black_B",
+      "name": "EF_EarlyStandardTypeShield_Black_B",
+      "texture": "EF_EarlyStandardTypeShield_Black_B.png",
+      "textureHash": "dd0e279bc31d763913c6084724f7d187f553850271e942c894410cb9c8e76801",
+      "defenses": {
+        "beam": {
+          "flat": 12.5,
+          "percent": 2.5
+        },
+        "dp": {
+          "flat": 12.5,
+          "percent": 5
+        },
+        "melee": {
+          "flat": 75,
+          "percent": 2.5
+        },
+        "shell": {
+          "flat": 12.5,
+          "percent": 5
+        }
+      },
+      "hp": 12000,
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "costIncrement": 25,
+      "mobilityModifierVersion": 1,
+      "art": "units/RX_78_1/textures/EF_EarlyStandardTypeShield_Black_B.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "EF_EarlyStandardTypeShield_Black_B.png",
+        "bone": "LeftArm",
+        "order": 6.5,
+        "scale": 1,
+        "rotation": 10,
+        "offset": {
+          "x": -8,
+          "y": 6
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "category": "shield"
+    },
+    "EF_EarlyStandardTypeShield_Red_B": {
+      "id": "EF_EarlyStandardTypeShield_Red_B",
+      "name": "EF_EarlyStandardTypeShield_Red_B",
+      "texture": "EF_EarlyStandardTypeShield_Red_B.png",
+      "textureHash": "5d1b0618aaa91294f59a56ba0e5f577c5dcf833b0a0966ffa46bb1d7324b8a32",
+      "defenses": {
+        "beam": {
+          "flat": 0,
+          "percent": 0
+        },
+        "dp": {
+          "flat": 12.5,
+          "percent": 5
+        },
+        "melee": {
+          "flat": 75,
+          "percent": 2.5
+        },
+        "shell": {
+          "flat": 12.5,
+          "percent": 5
+        }
+      },
+      "hp": 8000,
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "costIncrement": 25,
+      "mobilityModifierVersion": 1,
+      "art": "units/RGM_79/../../shared/equipment/5d1b0618aaa91294f59a56ba0e5f577c5dcf833b0a0966ffa46bb1d7324b8a32.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "EF_EarlyStandardTypeShield_Red_B.png",
+        "bone": "LeftArm",
+        "order": 6.5,
+        "scale": 1,
+        "rotation": 10,
+        "offset": {
+          "x": -8,
+          "y": 6
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "category": "shield"
+    },
+    "EF_GroundTypeShieldKai_PR": {
+      "id": "EF_GroundTypeShieldKai_PR",
+      "name": "EF_GroundTypeShieldKai_PR",
+      "texture": "EF_GroundTypeShieldKai_PR.png",
+      "textureHash": "1ed8f220d1aa34fd5ea9c33108866660c65d11e2df03cfc131cafbf03a982c51",
+      "defenses": {
+        "beam": {
+          "flat": 0,
+          "percent": 0
+        },
+        "dp": {
+          "flat": 12.5,
+          "percent": 5
+        },
+        "melee": {
+          "flat": 75,
+          "percent": 2.5
+        },
+        "shell": {
+          "flat": 12.5,
+          "percent": 5
+        }
+      },
+      "hp": 10000,
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "costIncrement": 25,
+      "mobilityModifierVersion": 1,
+      "art": "units/RX_80PR/../../shared/equipment/1ed8f220d1aa34fd5ea9c33108866660c65d11e2df03cfc131cafbf03a982c51.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "EF_GroundTypeShieldKai_PR.png",
+        "bone": "LeftArm",
+        "order": 6.5,
+        "scale": 0.8,
+        "rotation": 5,
+        "offset": {
+          "x": -6,
+          "y": 8
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "category": "shield"
+    },
+    "EF_GroundTypeShield_B": {
+      "id": "EF_GroundTypeShield_B",
+      "name": "EF_GroundTypeShield_B",
+      "texture": "EF_GroundTypeShield_B.png",
+      "textureHash": "26f108e7e0854ea818199c2f1774c923fc3a77630310574c082911cb71dae9e5",
+      "defenses": {
+        "beam": {
+          "flat": 0,
+          "percent": 0
+        },
+        "dp": {
+          "flat": 12.5,
+          "percent": 5
+        },
+        "melee": {
+          "flat": 75,
+          "percent": 2.5
+        },
+        "shell": {
+          "flat": 12.5,
+          "percent": 5
+        }
+      },
+      "hp": 10000,
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "costIncrement": 25,
+      "mobilityModifierVersion": 1,
+      "art": "units/RX_79_G/../../shared/equipment/26f108e7e0854ea818199c2f1774c923fc3a77630310574c082911cb71dae9e5.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "EF_GroundTypeShield_B.png",
+        "bone": "LeftArm",
+        "order": 5.5,
+        "scale": 1,
+        "rotation": 20,
+        "offset": {
+          "x": -6,
+          "y": 4
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "category": "shield"
+    },
+    "EF_GroundTypeShield_Blue_B": {
+      "id": "EF_GroundTypeShield_Blue_B",
+      "name": "EF_GroundTypeShield_Blue_B",
+      "texture": "EF_GroundTypeShield_Blue_B.png",
+      "textureHash": "90843738d5de2a3e49d774af42bfc98d46be862a55870dae5af08c79098d68d1",
+      "defenses": {
+        "beam": {
+          "flat": 0,
+          "percent": 0
+        },
+        "dp": {
+          "flat": 12.5,
+          "percent": 5
+        },
+        "melee": {
+          "flat": 75,
+          "percent": 2.5
+        },
+        "shell": {
+          "flat": 12.5,
+          "percent": 5
+        }
+      },
+      "hp": 10000,
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "costIncrement": 25,
+      "mobilityModifierVersion": 1,
+      "art": "units/RX_79_BD_1/../../shared/equipment/90843738d5de2a3e49d774af42bfc98d46be862a55870dae5af08c79098d68d1.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "EF_GroundTypeShield_Blue_B.png",
+        "bone": "LeftArm",
+        "order": 5.5,
+        "scale": 1,
+        "rotation": 20,
+        "offset": {
+          "x": -6,
+          "y": 4
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "category": "shield"
+    },
+    "EF_GroundTypeShield_Brown_B": {
+      "id": "EF_GroundTypeShield_Brown_B",
+      "name": "EF_GroundTypeShield_Brown_B",
+      "texture": "EF_GroundTypeShield_Brown_B.png",
+      "textureHash": "d2bd51cd6ad8eac287cbe4e2dc73a923433b288e8eb3896bc3481a5eaf3ec476",
+      "defenses": {
+        "beam": {
+          "flat": 0,
+          "percent": 0
+        },
+        "dp": {
+          "flat": 12.5,
+          "percent": 5
+        },
+        "melee": {
+          "flat": 75,
+          "percent": 2.5
+        },
+        "shell": {
+          "flat": 12.5,
+          "percent": 5
+        }
+      },
+      "hp": 5000,
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "costIncrement": 25,
+      "mobilityModifierVersion": 1,
+      "art": "units/RGM_79_G/../../shared/equipment/d2bd51cd6ad8eac287cbe4e2dc73a923433b288e8eb3896bc3481a5eaf3ec476.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "EF_GroundTypeShield_Brown_B.png",
+        "bone": "LeftArm",
+        "order": 5.5,
+        "scale": 1,
+        "rotation": 15,
+        "offset": {
+          "x": -6,
+          "y": 4
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "category": "shield"
+    },
+    "EF_GroundTypeShield_B_Red": {
+      "id": "EF_GroundTypeShield_B_Red",
+      "name": "EF_GroundTypeShield_B_Red",
+      "texture": "EF_GroundTypeShield_B_Red.png",
+      "textureHash": "7e3be476addc755b3fa1319e6d3c91a7c035b13819d99f14de9345d8b9c3197b",
+      "defenses": {
+        "beam": {
+          "flat": 0,
+          "percent": 0
+        },
+        "dp": {
+          "flat": 12.5,
+          "percent": 5
+        },
+        "melee": {
+          "flat": 75,
+          "percent": 2.5
+        },
+        "shell": {
+          "flat": 12.5,
+          "percent": 5
+        }
+      },
+      "hp": 10000,
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "costIncrement": 25,
+      "mobilityModifierVersion": 1,
+      "art": "units/RGM_79_G_SPACE/textures/EF_GroundTypeShield_B_Red.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "EF_GroundTypeShield_B_Red.png",
+        "bone": "LeftArm",
+        "order": 5.5,
+        "scale": 1,
+        "rotation": 15,
+        "offset": {
+          "x": -6,
+          "y": 4
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "category": "shield"
+    },
+    "EF_GroundTypeShield_Green_B": {
+      "id": "EF_GroundTypeShield_Green_B",
+      "name": "EF_GroundTypeShield_Green_B",
+      "texture": "EF_GroundTypeShield_Green_B.png",
+      "textureHash": "a251165b3330348e69581354ae3c3f3a5fa7108584e759cdcf9d24153479f13f",
+      "defenses": {
+        "beam": {
+          "flat": 0,
+          "percent": 0
+        },
+        "dp": {
+          "flat": 12.5,
+          "percent": 5
+        },
+        "melee": {
+          "flat": 75,
+          "percent": 2.5
+        },
+        "shell": {
+          "flat": 12.5,
+          "percent": 5
+        }
+      },
+      "hp": 7500,
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "costIncrement": 25,
+      "mobilityModifierVersion": 1,
+      "art": "units/RGM_79_G_SP/textures/EF_GroundTypeShield_Green_B.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "EF_GroundTypeShield_Green_B.png",
+        "bone": "LeftArm",
+        "order": 5.5,
+        "scale": 1,
+        "rotation": 15,
+        "offset": {
+          "x": -6,
+          "y": 4
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "category": "shield"
+    },
+    "EF_GroundTypeShield_Orange_B": {
+      "id": "EF_GroundTypeShield_Orange_B",
+      "name": "EF_GroundTypeShield_Orange_B",
+      "texture": "EF_GroundTypeShield_Orange_B.png",
+      "textureHash": "176029e2d4583b08684efd5b5e62ab6940cbbdc262157d13af391fb74200350c",
+      "defenses": {
+        "beam": {
+          "flat": 0,
+          "percent": 0
+        },
+        "dp": {
+          "flat": 12.5,
+          "percent": 5
+        },
+        "melee": {
+          "flat": 75,
+          "percent": 2.5
+        },
+        "shell": {
+          "flat": 12.5,
+          "percent": 5
+        }
+      },
+      "hp": 10000,
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "costIncrement": 25,
+      "mobilityModifierVersion": 1,
+      "art": "units/RGM_79L/textures/EF_GroundTypeShield_Orange_B.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "EF_GroundTypeShield_Orange_B.png",
+        "bone": "LeftArm",
+        "order": 6.5,
+        "offset": {
+          "x": -6.5,
+          "y": 2
+        },
+        "scale": 1,
+        "rotation": 20,
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "category": "shield"
+    },
+    "EF_GroundTypeShield_SW_B": {
+      "id": "EF_GroundTypeShield_SW_B",
+      "name": "EF_GroundTypeShield_SW_B",
+      "texture": "EF_GroundTypeShield_SW_B.png",
+      "textureHash": "bf2a147b0c13f93b65a6cac2974f274d51951beae54f61b54e394f84f526276a",
+      "defenses": {
+        "beam": {
+          "flat": 0,
+          "percent": 0
+        },
+        "dp": {
+          "flat": 12.5,
+          "percent": 5
+        },
+        "melee": {
+          "flat": 75,
+          "percent": 2.5
+        },
+        "shell": {
+          "flat": 12.5,
+          "percent": 5
+        }
+      },
+      "hp": 10000,
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "costIncrement": 25,
+      "mobilityModifierVersion": 1,
+      "art": "units/RX_77_3D/textures/EF_GroundTypeShield_SW_B.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "EF_GroundTypeShield_SW_B.png",
+        "bone": "LeftArm",
+        "order": 5.5,
+        "scale": 1,
+        "rotation": 20,
+        "offset": {
+          "x": -6,
+          "y": 4
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "category": "shield"
+    },
+    "EF_LaterStandardTypeShield_Blue_B": {
+      "id": "EF_LaterStandardTypeShield_Blue_B",
+      "name": "EF_LaterStandardTypeShield_Blue_B",
+      "texture": "EF_LaterStandardTypeShield_Blue_B.png",
+      "textureHash": "6c16187cc79553e2459a1b0646c6bf0c83d0164e491bc6977f6fccad53ddf9de",
+      "defenses": {
+        "beam": {
+          "flat": 0,
+          "percent": 0
+        },
+        "dp": {
+          "flat": 12.5,
+          "percent": 5
+        },
+        "melee": {
+          "flat": 75,
+          "percent": 2.5
+        },
+        "shell": {
+          "flat": 12.5,
+          "percent": 5
+        }
+      },
+      "hp": 10000,
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "costIncrement": 25,
+      "mobilityModifierVersion": 1,
+      "art": "units/RGM_79DO/textures/EF_LaterStandardTypeShield_Blue_B.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "EF_LaterStandardTypeShield_Blue_B.png",
+        "bone": "LeftArm",
+        "order": 6.5,
+        "scale": 1,
+        "rotation": 10,
+        "offset": {
+          "x": -8,
+          "y": 6
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "category": "shield"
+    },
+    "EF_LaterStandardTypeShield_RGM_79_E_B": {
+      "id": "EF_LaterStandardTypeShield_RGM_79_E_B",
+      "name": "EF_LaterStandardTypeShield_RGM_79_E_B",
+      "texture": "EF_LaterStandardTypeShield_RGM_79_E_B.png",
+      "textureHash": "5dabde724a0184c72c1a0cd37223aad7a3b00f592fdfd01d67af2fde2aab738e",
+      "defenses": {
+        "beam": {
+          "flat": 0,
+          "percent": 0
+        },
+        "dp": {
+          "flat": 12.5,
+          "percent": 5
+        },
+        "melee": {
+          "flat": 75,
+          "percent": 2.5
+        },
+        "shell": {
+          "flat": 12.5,
+          "percent": 5
+        }
+      },
+      "hp": 10000,
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "costIncrement": 25,
+      "mobilityModifierVersion": 1,
+      "art": "units/RGM_79_E/textures/EF_LaterStandardTypeShield_RGM_79_E_B.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "EF_LaterStandardTypeShield_RGM_79_E_B.png",
+        "bone": "LeftArm",
+        "order": 6.5,
+        "scale": 1,
+        "rotation": 10,
+        "offset": {
+          "x": -8,
+          "y": 6
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "category": "shield"
+    },
+    "EF_LaterTypeShield_BD_2": {
+      "id": "EF_LaterTypeShield_BD_2",
+      "name": "EF_LaterTypeShield_BD_2",
+      "texture": "EF_LaterTypeShield_BD_2.png",
+      "textureHash": "f48dbb96f1cad9fdd9104d823b9aab84deff70e2cf4610ea954b56bc3dacb54d",
+      "defenses": {
+        "beam": {
+          "flat": 17.5,
+          "percent": 2.5
+        },
+        "dp": {
+          "flat": 12.5,
+          "percent": 5
+        },
+        "melee": {
+          "flat": 87.5,
+          "percent": 2.5
+        },
+        "shell": {
+          "flat": 17.5,
+          "percent": 5
+        }
+      },
+      "hp": 10000,
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "costIncrement": 25,
+      "mobilityModifierVersion": 1,
+      "art": "units/RX_79_BD_2/../../shared/equipment/f48dbb96f1cad9fdd9104d823b9aab84deff70e2cf4610ea954b56bc3dacb54d.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "EF_LaterTypeShield_BD_2.png",
+        "bone": "LeftArm",
+        "order": 6.5,
+        "scale": 1,
+        "rotation": 12,
+        "offset": {
+          "x": -5,
+          "y": 7
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "category": "shield"
+    },
+    "ZN_EMS_10_1_Shield": {
+      "id": "ZN_EMS_10_1_Shield",
+      "name": "ZN_EMS_10_1_Shield",
+      "texture": "ZN_EMS_10_1_Shield.png",
+      "textureHash": "7a0c4d31a279811e579d8943bc58a7d73495f1773dec5dce103ecde380fdadef",
+      "defenses": {
+        "beam": {
+          "flat": 0,
+          "percent": 0
+        },
+        "dp": {
+          "flat": 12.5,
+          "percent": 5
+        },
+        "melee": {
+          "flat": 75,
+          "percent": 2.5
+        },
+        "shell": {
+          "flat": 12.5,
+          "percent": 5
+        }
+      },
+      "hp": 10000,
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "costIncrement": 25,
+      "mobilityModifierVersion": 1,
+      "art": "units/EMS_10_1/textures/ZN_EMS_10_1_Shield.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "ZN_EMS_10_1_Shield.png",
+        "bone": "LeftShoulder",
+        "order": 6,
+        "rotation": 0,
+        "offset": {
+          "x": -8,
+          "y": 2
+        },
+        "visibleWhen": {
+          "shieldVisible": true,
+          "weaponDisplayIndex": {
+            "not": 2
+          }
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "category": "shield"
+    },
+    "ZN_EMS_10_Shield": {
+      "id": "ZN_EMS_10_Shield",
+      "name": "ZN_EMS_10_Shield",
+      "texture": "ZN_EMS_10_Shield.png",
+      "textureHash": "ff33609646f9bc9fa8d6ce34a99e5f39e577f92aa607cf325f5c131630564b25",
+      "defenses": {
+        "beam": {
+          "flat": 0,
+          "percent": 0
+        },
+        "dp": {
+          "flat": 12.5,
+          "percent": 5
+        },
+        "melee": {
+          "flat": 75,
+          "percent": 2.5
+        },
+        "shell": {
+          "flat": 12.5,
+          "percent": 5
+        }
+      },
+      "hp": 10000,
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "costIncrement": 25,
+      "mobilityModifierVersion": 1,
+      "art": "units/EMS_10/textures/ZN_EMS_10_Shield.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "ZN_EMS_10_Shield.png",
+        "bone": "LeftShoulder",
+        "order": 6,
+        "rotation": 20,
+        "offset": {
+          "x": -8,
+          "y": 2
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "category": "shield"
+    },
+    "ZN_EMS_10_Shield_WithPanzerfaust": {
+      "id": "ZN_EMS_10_Shield_WithPanzerfaust",
+      "name": "ZN_EMS_10_Shield_WithPanzerfaust",
+      "texture": "ZN_EMS_10_Shield_WithPanzerfaust.png",
+      "textureHash": "3d7a10579cac97321bab074fa2a38c5f7840e00ce9921a10f5b2deca582a720e",
+      "defenses": {
+        "beam": {
+          "flat": 0,
+          "percent": 0
+        },
+        "dp": {
+          "flat": 12.5,
+          "percent": 5
+        },
+        "melee": {
+          "flat": 75,
+          "percent": 2.5
+        },
+        "shell": {
+          "flat": 12.5,
+          "percent": 5
+        }
+      },
+      "hp": 10000,
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "costIncrement": 25,
+      "mobilityModifierVersion": 1,
+      "art": "units/EMS_10/textures/ZN_EMS_10_Shield_WithPanzerfaust.png",
+      "layer": {
+        "name": "Shield_WithPanzerfaust",
+        "texture": "ZN_EMS_10_Shield_WithPanzerfaust.png",
+        "bone": "LeftShoulder",
+        "order": 6,
+        "rotation": 20,
+        "offset": {
+          "x": -8,
+          "y": 2
+        },
+        "requiredParts": [
+          "leftArm"
+        ],
+        "visibleWhen": {
+          "shieldVisible": true
+        }
+      },
+      "category": "shield"
+    },
+    "ZN_GattlingShield_Blue": {
+      "id": "ZN_GattlingShield_Blue",
+      "name": "ZN_GattlingShield_Blue",
+      "texture": "ZN_GattlingShield_Blue.png",
+      "textureHash": "7329287f10230fc2248ce5c15efdc003c28ccdc131b29f7f45b6c6ac1609dafa",
+      "defenses": {
+        "beam": {
+          "flat": 0,
+          "percent": 0
+        },
+        "dp": {
+          "flat": 12.5,
+          "percent": 5
+        },
+        "melee": {
+          "flat": 75,
+          "percent": 2.5
+        },
+        "shell": {
+          "flat": 12.5,
+          "percent": 5
+        }
+      },
+      "hp": 10000,
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "costIncrement": 25,
+      "weapons": [
+        "ZN_MS_07B3_Minigun"
+      ],
+      "mobilityModifierVersion": 1,
+      "art": "units/MS_07B3/../../shared/equipment/7329287f10230fc2248ce5c15efdc003c28ccdc131b29f7f45b6c6ac1609dafa.png",
+      "layer": {
+        "name": "ZN_MS_07B3_Minigun",
+        "texture": "ZN_GattlingShield_Blue.png",
+        "bone": "LeftArm",
+        "order": 5.5,
+        "scale": 1,
+        "rotation": 0,
+        "offset": {
+          "x": -8,
+          "y": 27
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "category": "shield"
+    },
+    "ZN_GattlingShield_Brown": {
+      "id": "ZN_GattlingShield_Brown",
+      "name": "ZN_GattlingShield_Brown",
+      "texture": "ZN_GattlingShield_Brown.png",
+      "textureHash": "90956df7337e02114d856458016ad09e68e3f878c083dccc40cd43e39bad0087",
+      "defenses": {
+        "beam": {
+          "flat": 0,
+          "percent": 0
+        },
+        "dp": {
+          "flat": 12.5,
+          "percent": 5
+        },
+        "melee": {
+          "flat": 75,
+          "percent": 2.5
+        },
+        "shell": {
+          "flat": 12.5,
+          "percent": 5
+        }
+      },
+      "hp": 10000,
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "costIncrement": 25,
+      "weapons": [
+        "ZN_MS_07B3_Minigun_Common_Shoot_A_L"
+      ],
+      "mobilityModifierVersion": 1,
+      "art": "units/MS_07H8/../../shared/equipment/90956df7337e02114d856458016ad09e68e3f878c083dccc40cd43e39bad0087.png",
+      "layer": {
+        "name": "ZN_MS_07B3_Minigun",
+        "texture": "ZN_GattlingShield_Brown.png",
+        "bone": "LeftArm",
+        "order": 5.5,
+        "scale": 1,
+        "rotation": 0,
+        "offset": {
+          "x": -8,
+          "y": 27
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "category": "shield"
+    },
+    "ZN_MS_07B_Shield_B": {
+      "id": "ZN_MS_07B_Shield_B",
+      "name": "ZN_MS_07B_Shield_B",
+      "texture": "ZN_MS_07B_Shield_B.png",
+      "textureHash": "f03fc67229479bf78eda6466f9ace719fa2a8a5c5657aa4f397021c7befe9dc8",
+      "defenses": {
+        "beam": {
+          "flat": 0,
+          "percent": 0
+        },
+        "dp": {
+          "flat": 12.5,
+          "percent": 5
+        },
+        "melee": {
+          "flat": 75,
+          "percent": 2.5
+        },
+        "shell": {
+          "flat": 12.5,
+          "percent": 5
+        }
+      },
+      "hp": 10000,
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "costIncrement": 25,
+      "mobilityModifierVersion": 1,
+      "art": "units/MS_07B/textures/ZN_MS_07B_Shield_B.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "ZN_MS_07B_Shield_B.png",
+        "bone": "LeftArm",
+        "order": 6.5,
+        "scale": 1,
+        "rotation": 15,
+        "offset": {
+          "x": -7.5,
+          "y": 8.5
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "category": "shield"
+    },
+    "ZN_MS_14A_Shield": {
+      "id": "ZN_MS_14A_Shield",
+      "name": "ZN_MS_14A_Shield",
+      "texture": "ZN_MS_14A_Shield.png",
+      "textureHash": "bd1662e2c9dcaab3351e2af0ecc165fdf3eee9ce5cdfb596260bbb3ff34d423a",
+      "defenses": {
+        "beam": {
+          "flat": 17.5,
+          "percent": 2.5
+        },
+        "dp": {
+          "flat": 12.5,
+          "percent": 5
+        },
+        "melee": {
+          "flat": 87.5,
+          "percent": 2.5
+        },
+        "shell": {
+          "flat": 17.5,
+          "percent": 5
+        }
+      },
+      "hp": 9000,
+      "hitbox": {
+        "width": 62,
+        "length": 14
+      },
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "costIncrement": 25,
+      "mobilityModifierVersion": 1,
+      "art": "units/MS_14A/textures/ZN_MS_14A_Shield.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "ZN_MS_14A_Shield.png",
+        "bone": "LeftArm",
+        "order": 6.5,
+        "scale": 1.25,
+        "rotation": -10,
+        "offset": {
+          "x": -5,
+          "y": 8
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "category": "shield"
+    },
+    "EF_GroundTypeShield_Ez8_B": {
+      "id": "EF_GroundTypeShield_Ez8_B",
+      "name": "EF_GroundTypeShield_Ez8_B",
+      "texture": "EF_GroundTypeShield_Ez8_B.png",
+      "textureHash": "898f77743ad3a5301736edd598016f7be90cda7fa5fdf68adb16ff080cdae9d4",
+      "art": "units/RX_79_G_Ez8/textures/EF_GroundTypeShield_Ez8_B.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "EF_GroundTypeShield_Ez8_B.png",
+        "bone": "LeftArm",
+        "order": 5.5,
+        "scale": 1,
+        "rotation": 15,
+        "offset": {
+          "x": -6,
+          "y": 4
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 5,
+          "flat": 12.5
+        },
+        "beam": {
+          "percent": 0,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 2.5,
+          "flat": 75
+        },
+        "dp": {
+          "percent": 5,
+          "flat": 12.5
+        }
+      },
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "costIncrement": 25,
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "mobilityModifierVersion": 1,
+      "category": "shield"
+    },
+    "EF_LateStandardTypeShield_BD_3": {
+      "id": "EF_LateStandardTypeShield_BD_3",
+      "name": "EF_LateStandardTypeShield_BD_3",
+      "texture": "EF_LateStandardTypeShield_BD_3.png",
+      "textureHash": "babb857b52ad87a4db1a54b31df28a35bbef196f79c17480f5c19d50e241b656",
+      "art": "units/RX_79_BD_3/../../shared/equipment/babb857b52ad87a4db1a54b31df28a35bbef196f79c17480f5c19d50e241b656.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "EF_LateStandardTypeShield_BD_3.png",
+        "bone": "LeftArm",
+        "order": 6.5,
+        "scale": 1,
+        "rotation": 10,
+        "offset": {
+          "x": -7,
+          "y": 6
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 5,
+          "flat": 17.5
+        },
+        "beam": {
+          "percent": 2.5,
+          "flat": 17.5
+        },
+        "melee": {
+          "percent": 2.5,
+          "flat": 87.5
+        },
+        "dp": {
+          "percent": 5,
+          "flat": 12.5
+        }
+      },
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "costIncrement": 25,
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "mobilityModifierVersion": 1,
+      "category": "shield"
+    },
+    "EF_RGM_79F_Shield": {
+      "id": "EF_RGM_79F_Shield",
+      "name": "EF_RGM_79F_Shield",
+      "texture": "EF_RGM_79F_Shield.png",
+      "textureHash": "7274fda92dde8e39da0c80e6ac24f8cfd60edc7771450bb6314e510502a244fe",
+      "art": "units/RGM_79F/textures/EF_RGM_79F_Shield.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "EF_RGM_79F_Shield.png",
+        "bone": "LeftArm",
+        "order": 4.5,
+        "scale": 1,
+        "rotation": 0,
+        "offset": {
+          "x": -3,
+          "y": 3
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 5,
+          "flat": 12.5
+        },
+        "beam": {
+          "percent": 0,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 2.5,
+          "flat": 75
+        },
+        "dp": {
+          "percent": 5,
+          "flat": 12.5
+        }
+      },
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "costIncrement": 25,
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "mobilityModifierVersion": 1,
+      "category": "shield"
+    },
+    "EF_RX_78_4_Shield": {
+      "id": "EF_RX_78_4_Shield",
+      "name": "EF_RX_78_4_Shield",
+      "texture": "EF_RX_78_4_Shield.png",
+      "textureHash": "f81be2fea0e7e21c4d0c8594bc099dda32d3fc1fda17d32a1f6faee5b2e8ff77",
+      "art": "units/RX_78_4/textures/EF_RX_78_4_Shield.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "EF_RX_78_4_Shield.png",
+        "bone": "LeftArm",
+        "order": 6.5,
+        "scale": 1,
+        "rotation": 10,
+        "offset": {
+          "x": -7,
+          "y": 6
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 5,
+          "flat": 12.5
+        },
+        "beam": {
+          "percent": 2.5,
+          "flat": 12.5
+        },
+        "melee": {
+          "percent": 2.5,
+          "flat": 75
+        },
+        "dp": {
+          "percent": 5,
+          "flat": 12.5
+        }
+      },
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "costIncrement": 25,
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "mobilityModifierVersion": 1,
+      "category": "shield"
+    },
+    "EF_RX_78_5_Shield": {
+      "id": "EF_RX_78_5_Shield",
+      "name": "EF_RX_78_5_Shield",
+      "texture": "EF_RX_78_5_Shield.png",
+      "textureHash": "7339ff165367f51b0581c2781baafc576fb8c9a659074d1b134a000daa3ee3d4",
+      "art": "units/RX_78_5/textures/EF_RX_78_5_Shield.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "EF_RX_78_5_Shield.png",
+        "bone": "LeftArm",
+        "order": 6.5,
+        "scale": 1,
+        "rotation": 10,
+        "offset": {
+          "x": -7,
+          "y": 6
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 5,
+          "flat": 12.5
+        },
+        "beam": {
+          "percent": 2.5,
+          "flat": 12.5
+        },
+        "melee": {
+          "percent": 2.5,
+          "flat": 75
+        },
+        "dp": {
+          "percent": 5,
+          "flat": 12.5
+        }
+      },
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "costIncrement": 25,
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "mobilityModifierVersion": 1,
+      "category": "shield"
+    },
+    "GAT_X105_Sword_Shield_1": {
+      "id": "GAT_X105_Sword_Shield_1",
+      "name": "GAT_X105_Sword_Shield_1",
+      "texture": "GAT_X105_Sword_Shield_1.png",
+      "textureHash": "23c3af56a165f4ec06665bc67cc3c7a4387a14a2ec6de0b4709bba805c75e21b",
+      "art": "units/GAT_X105_S/../../shared/equipment/23c3af56a165f4ec06665bc67cc3c7a4387a14a2ec6de0b4709bba805c75e21b.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "GAT_X105_Sword_Shield_1.png",
+        "bone": "LeftArm",
+        "order": 3.1,
+        "scale": 0.85,
+        "rotation": 0,
+        "offset": {
+          "x": -1,
+          "y": 0
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 5,
+          "flat": 12.5
+        },
+        "beam": {
+          "percent": 5,
+          "flat": 12.5
+        },
+        "melee": {
+          "percent": 2.5,
+          "flat": 75
+        },
+        "dp": {
+          "percent": 5,
+          "flat": 12.5
+        }
+      },
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "costIncrement": 25,
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "mobilityModifierVersion": 1,
+      "category": "shield"
+    },
+    "OMNI_GAT-X102_Shield": {
+      "id": "OMNI_GAT-X102_Shield",
+      "name": "OMNI_GAT-X102_Shield",
+      "texture": "OMNI_GAT-X102_Shield.png",
+      "textureHash": "4dc2ef2af3ec5108f9177f4d04371eabfa711e982522466b1fc77ec87f2c8030",
+      "art": "units/GAT_X102/../../shared/equipment/4dc2ef2af3ec5108f9177f4d04371eabfa711e982522466b1fc77ec87f2c8030.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "OMNI_GAT-X102_Shield.png",
+        "bone": "LeftArm",
+        "order": 6,
+        "scale": 0.85,
+        "rotation": 0,
+        "offset": {
+          "x": -5.5,
+          "y": 6
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 5,
+          "flat": 12.5
+        },
+        "beam": {
+          "percent": 5,
+          "flat": 12.5
+        },
+        "melee": {
+          "percent": 2.5,
+          "flat": 75
+        },
+        "dp": {
+          "percent": 5,
+          "flat": 12.5
+        }
+      },
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "costIncrement": 25,
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "mobilityModifierVersion": 1,
+      "category": "shield"
+    },
+    "OMNI_GAT-X105_Shield": {
+      "id": "OMNI_GAT-X105_Shield",
+      "name": "OMNI_GAT-X105_Shield",
+      "texture": "OMNI_GAT-X105_Shield.png",
+      "textureHash": "46111791817ae6c987a932ea21facd72e3cedf6780991c9fff6dc31c4f607fb8",
+      "art": "units/FX_550/../../shared/equipment/46111791817ae6c987a932ea21facd72e3cedf6780991c9fff6dc31c4f607fb8.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "OMNI_GAT-X105_Shield.png",
+        "bone": "Body",
+        "order": 5,
+        "scale": 0.75,
+        "rotation": 0,
+        "offset": {
+          "x": -19,
+          "y": -12
+        },
+        "visibleWhen": {
+          "shieldVisible": true,
+          "kit": [
+            "main_1"
+          ]
+        }
+      },
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 0.5,
+          "flat": 0
+        }
+      },
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "costIncrement": 25,
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "mobilityModifierVersion": 1,
+      "category": "shield"
+    },
+    "OMNI_GAT-X207_Shield_NoPS": {
+      "id": "OMNI_GAT-X207_Shield_NoPS",
+      "name": "OMNI_GAT-X207_Shield_NoPS",
+      "texture": "OMNI_GAT-X207_Shield_NoPS.png",
+      "textureHash": "2f4aaed09679bd42c7ca3fef81943f697fa633d3defa7cc2452d40f521b77969",
+      "art": "units/GAT_X207/textures/OMNI_GAT-X207_Shield_NoPS.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "OMNI_GAT-X207_Shield_NoPS.png",
+        "bone": "RightArm",
+        "order": 6.5,
+        "scale": 0.6,
+        "rotation": 0,
+        "alpha": 1,
+        "offset": {
+          "x": 3,
+          "y": 8
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      },
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 0.5,
+          "flat": 0
+        }
+      },
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "costIncrement": 25,
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "mobilityModifierVersion": 1,
+      "phaseArt": "units/GAT_X207/textures/OMNI_GAT-X207_Shield_PS.png",
+      "phaseLayer": {
+        "name": "Shield_PS",
+        "texture": "OMNI_GAT-X207_Shield_PS.png",
+        "bone": "RightArm",
+        "order": 5.5,
+        "scale": 0.6,
+        "rotation": 0,
+        "alpha": 1,
+        "offset": {
+          "x": 3,
+          "y": 8
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "visibleWhen": {
+          "phaseShiftActive": true
+        }
+      },
+      "category": "shield"
+    },
+    "OMNI_GAT-X303_Shield_NoPS": {
+      "id": "OMNI_GAT-X303_Shield_NoPS",
+      "name": "OMNI_GAT-X303_Shield_NoPS",
+      "texture": "OMNI_GAT-X303_Shield_NoPS.png",
+      "textureHash": "135bfa1aa34a0e22397892a79bb40b1ba328868ea41081151fb0bc588f5fb256",
+      "art": "units/GAT_X303/textures/OMNI_GAT-X303_Shield_NoPS.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "OMNI_GAT-X303_Shield_NoPS.png",
+        "bone": "LeftArm",
+        "order": 6.5,
+        "scale": 0.85,
+        "rotation": 5,
+        "offset": {
+          "x": -5,
+          "y": 7
+        },
+        "visibleWhen": {
+          "shieldVisible": true,
+          "phaseShiftActive": false
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 5,
+          "flat": 12.5
+        },
+        "beam": {
+          "percent": 5,
+          "flat": 12.5
+        },
+        "melee": {
+          "percent": 2.5,
+          "flat": 75
+        },
+        "dp": {
+          "percent": 5,
+          "flat": 12.5
+        }
+      },
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "costIncrement": 25,
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "mobilityModifierVersion": 1,
+      "phaseArt": "units/GAT_X303/textures/OMNI_GAT-X303_Shield_PS.png",
+      "phaseLayer": {
+        "name": "Shield_PS",
+        "texture": "OMNI_GAT-X303_Shield_PS.png",
+        "bone": "LeftArm",
+        "order": 5.5,
+        "scale": 0.85,
+        "rotation": 5,
+        "offset": {
+          "x": -5,
+          "y": 7
+        },
+        "requiredParts": [
+          "leftArm"
+        ],
+        "visibleWhen": {
+          "shieldVisible": true,
+          "phaseShiftActive": true
+        }
+      },
+      "category": "shield"
+    },
+    "OMNI_GAT_01D1_Shield_B": {
+      "id": "OMNI_GAT_01D1_Shield_B",
+      "name": "OMNI_GAT_01D1_Shield_B",
+      "texture": "OMNI_GAT_01D1_Shield_B.png",
+      "textureHash": "ab3befa09802689c8fcf30f467c2f24707abf6a48a0d98d690d6d5e4a56790c7",
+      "art": "units/GAT_01D1/../../shared/equipment/ab3befa09802689c8fcf30f467c2f24707abf6a48a0d98d690d6d5e4a56790c7.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "OMNI_GAT_01D1_Shield_B.png",
+        "bone": "LeftArm",
+        "order": 6.5,
+        "scale": 0.75,
+        "rotation": 0,
+        "offset": {
+          "x": -7,
+          "y": 8
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 5,
+          "flat": 12.5
+        },
+        "beam": {
+          "percent": 5,
+          "flat": 25
+        },
+        "melee": {
+          "percent": 2.5,
+          "flat": 50
+        },
+        "dp": {
+          "percent": 5,
+          "flat": 12.5
+        }
+      },
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "costIncrement": 25,
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "mobilityModifierVersion": 1,
+      "category": "shield"
+    },
+    "OMNI_GAT_01_Shield_B": {
+      "id": "OMNI_GAT_01_Shield_B",
+      "name": "OMNI_GAT_01_Shield_B",
+      "texture": "OMNI_GAT_01_Shield_B.png",
+      "textureHash": "6cbaecfaa37422dc00d121d5012349dc1edd37a1ab32d2e74ed8c83acebc9ea5",
+      "art": "units/GAT_01/../../shared/equipment/6cbaecfaa37422dc00d121d5012349dc1edd37a1ab32d2e74ed8c83acebc9ea5.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "OMNI_GAT_01_Shield_B.png",
+        "bone": "LeftArm",
+        "order": 6.5,
+        "scale": 0.75,
+        "rotation": 0,
+        "offset": {
+          "x": -7,
+          "y": 8
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 5,
+          "flat": 12.5
+        },
+        "beam": {
+          "percent": 5,
+          "flat": 25
+        },
+        "melee": {
+          "percent": 2.5,
+          "flat": 50
+        },
+        "dp": {
+          "percent": 5,
+          "flat": 12.5
+        }
+      },
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "costIncrement": 25,
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "mobilityModifierVersion": 1,
+      "category": "shield"
+    },
+    "ZAFT_ZGMF_600_Shield_B": {
+      "id": "ZAFT_ZGMF_600_Shield_B",
+      "name": "ZAFT_ZGMF_600_Shield_B",
+      "texture": "ZAFT_ZGMF_600_Shield_B.png",
+      "textureHash": "daa589bc36f2db21200cd296585459ae093ad57c992436af5fca884c4c2a640c",
+      "art": "units/ZGMF_600/textures/ZAFT_ZGMF_600_Shield_B.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "ZAFT_ZGMF_600_Shield_B.png",
+        "bone": "LeftArm",
+        "order": 4.5,
+        "scale": 0.85,
+        "rotation": 0,
+        "offset": {
+          "x": -7,
+          "y": 7
+        },
+        "visibleWhen": {
+          "shieldVisible": true,
+          "weaponDisplayIndex": {
+            "not": 1
+          }
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 5,
+          "flat": 17.5
+        },
+        "beam": {
+          "percent": 2.5,
+          "flat": 17.5
+        },
+        "melee": {
+          "percent": 2.5,
+          "flat": 87.5
+        },
+        "dp": {
+          "percent": 5,
+          "flat": 12.5
+        }
+      },
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "costIncrement": 25,
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "mobilityModifierVersion": 1,
+      "category": "shield"
+    },
+    "ZGMF_515_Shield": {
+      "id": "ZGMF_515_Shield",
+      "name": "ZGMF_515_Shield",
+      "texture": "ZGMF_515_Shield.png",
+      "textureHash": "7235792c23f5b25530dde6e858c9617bc19824729f636520dc2b1fe89f2fd87e",
+      "art": "units/ZGMF_515/textures/ZGMF_515_Shield.png",
+      "layer": {
+        "name": "Shield",
+        "texture": "ZGMF_515_Shield.png",
+        "bone": "LeftArm",
+        "order": 4.5,
+        "scale": 0.75,
+        "rotation": 0,
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "visibleWhen": {
+          "shieldVisible": true
+        },
+        "requiredParts": [
+          "leftArm"
+        ]
+      },
+      "hp": 10000,
+      "defenses": {
+        "shell": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 0.5,
+          "flat": 0
+        }
+      },
+      "hitbox": {
+        "width": 14,
+        "length": 62
+      },
+      "costIncrement": 25,
+      "boostSpeedPenalty": -15,
+      "turnSpeedPenalty": -5,
+      "mobilityModifierVersion": 1,
+      "category": "shield"
+    }
+  },
+  "shieldEquipment": {
+    "default": "EF_LaterStandardTypeShield_RGM_79_E_B",
+    "candidates": [
+      "EF_LaterStandardTypeShield_RGM_79_E_B"
+    ]
+  },
+  "transformLoadouts": {},
+  "transformReplacements": {},
+  "shieldWeaponSlots": [],
+  "secondaryReplacements": {},
+  "transformSecondaryReplacements": {},
+  "equipmentVisualGroups": []
+}

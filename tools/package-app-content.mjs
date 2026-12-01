@@ -12,7 +12,7 @@ fs.writeFileSync(path.join(dest,'assets/rgm79.json'),JSON.stringify(data));
 const ids=[data.unit.id,...Object.keys(data.roster)];
 const catalog=fs.readFileSync(path.join(dest,'catalog.js'),'utf8').replace(/export const UNIT_IDS = \[[\s\S]*?\];/,'export const UNIT_IDS = '+JSON.stringify(ids)+';');
 fs.writeFileSync(path.join(dest,'catalog.js'),catalog);
-fs.writeFileSync(path.join(dest,'unit-editor.js'),'export function mountUnitEditor(){};export const isDeveloperBuild=()=>false;');
+fs.writeFileSync(path.join(dest,'unit-editor.js'),'export function mountUnitEditor(){};export function renderWeaponLibrary(){};export const isDeveloperBuild=()=>false;');
 let html=fs.readFileSync(path.join(dest,'index.html'),'utf8').replace(/(<meta name="application-version" content=")[^"]*/,`$1${version}`).replace(/<title>.*?<\/title>/,`<title>ProjectWar ${version}</title>`);
 fs.writeFileSync(path.join(dest,'index.html'),html);
 console.log('App content '+version+': '+ids.length+' released units');

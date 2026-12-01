@@ -1,3 +1,4 @@
+import {resultsMarkup,resultsStyle,renderBattleResults} from './battle-results.js';
 import {allowedInFactionBattle} from './faction-rules.js';
 import {installMapRadar,refreshMapRadar,DeploymentMapZoom} from './map-radar.js';
 import {equipmentName} from './weapon-loadout.js';
@@ -90,6 +91,7 @@ export class SortieUI {
       #sortieUnitInfo{position:absolute;z-index:35;inset:18% 25%;background:#092630;border:2px solid #5ed8df;padding:25px;color:#e2f8ff;overflow:auto;font-size:22px}#sortieUnitInfo[hidden]{display:none}#sortieUnitInfo button{float:right;padding:10px 24px;background:#185769;color:white;border:1px solid #71c8d4}
       @media(max-width:850px){#sortieOverlay{inset:8px;padding:12px}.sortie-layout{gap:10px}#sortieCards{grid-template-columns:1fr}#sortieCards button{min-height:100px;font-size:16px}#sortieCards img{width:60px;height:60px}.sortie-tags b{font-size:14px}#sortieOverlay h3{font-size:18px;padding:5px}.sortie-map-panel footer{font-size:12px}#sortieUnitInfo{inset:12% 8%}}
 `;
+    style.textContent += resultsStyle;
     document.head.append(style);
     document.getElementById("viewport").insertAdjacentHTML(
       "beforeend",
@@ -97,10 +99,11 @@ export class SortieUI {
       <section id="sortieOverlay" hidden><h2>选择出击地点</h2><div class="sortie-layout"><div class="sortie-left"><section class="sortie-map-panel"><h3>战场地图</h3><div class="deployment-map-shell"><div class="deployment-map-scroll"><canvas id="deploymentMap" width="1100" height="820"></canvas></div></div><footer>⌖ 绿色准星：当前出击位置　 ▣ 主基地　 ○ 据点</footer></section><section class="sortie-wip" aria-label="待开发区域">开发中</section></div><div class="sortie-right"><section class="sortie-units"><h3>可选单位（4）</h3><div id="sortieCards"></div></section><section class="sortie-chat"><h3>房间通讯</h3><div id="sortieChatLog"></div><form id="sortieChatForm"><input maxlength="180" placeholder="输入房间消息…"><button>发送</button></form></section></div></div><button id="confirmDeployment">确认出击</button></section>
       <button id="redeploy" hidden>打开重新出击面板</button><div id="killFeed"></div>
       <div id="battleFade" hidden></div><div id="battleStartCutin" hidden>开始作战</div><div id="selectionCountdown" hidden></div><div id="resultCutin" hidden><strong></strong></div><div id="killToast" hidden></div>
-      <section id="resultsOverlay" hidden><h1>战斗结束</h1><div id="resultTeams"></div><table><thead><tr><th>队伍</th><th>玩家</th><th>击杀</th><th>死亡</th><th>助攻</th><th>积分</th></tr></thead><tbody></tbody></table><p id="returnCountdown"></p><button id="returnLobby" hidden>返回房间</button></section>`,
+      ${resultsMarkup}`,
     );
     this.panelInfo=document.createElement('section');this.panelInfo.id='sortieUnitInfo';this.panelInfo.hidden=true;document.getElementById('viewport').append(this.panelInfo);
     document.getElementById('sortieChatForm').onsubmit=e=>{e.preventDefault();const input=e.currentTarget.querySelector('input'),text=input.value.trim();if(text)this.actions.sendChat?.(text);input.value='';};
+    document.getElementById('resultsChatForm').onsubmit=e=>{e.preventDefault();const input=e.currentTarget.querySelector('input'),text=input.value.trim();if(text)this.actions.sendChat?.(text);input.value='';};
     this.cutin = document.getElementById("resultCutin");
     document.getElementById("returnLobby").onclick = () =>
       this.actions.returnLobby?.();
@@ -220,7 +223,9 @@ export class SortieUI {
     this.cutin.querySelector("strong").textContent = "";
     delete this.cutin.dataset.result;
     this.results.querySelector("h1").textContent = "";
-    this.results.querySelector("tbody").replaceChildren();
+    for(const body of this.results.querySelectorAll("tbody"))body.replaceChildren();
+    this.results.resultsKey=null;this.results.resultsLocated=false;
+    const resultChat=this.results.querySelector("#resultsChatLog");resultChat.replaceChildren();delete resultChat.chatKey;this.results.querySelector("#resultsChatForm input").value="";
     for (const id of ["resultTeams","returnCountdown","killToast","sortieCards"])
       document.getElementById(id).replaceChildren();
     document.getElementById("returnLobby").hidden = true;
@@ -299,45 +304,7 @@ export class SortieUI {
       !ended || elapsed < 5 || !this.actions.isHost?.();
     if (ended) {
       this.panel.hidden = this.button.hidden = true;
-      this.results.querySelector("h1").textContent = verdict;
-      const teams = document.getElementById("resultTeams");
-      teams.replaceChildren();
-      for (let team = 0; team < 2; team++) {
-        const row = document.createElement("div"),
-          fill = document.createElement("i"),
-          label = document.createElement("span"),
-          value = document.createElement("b");
-        row.className = "result-team";
-        fill.style.width = `${Math.max(0, Math.min(100, state.match.gauge[team] / (state.match.maxGauge?.[team]??5000)*100))}%`;
-        label.textContent = `${team ? "B" : "A"}  ${winner == null ? "\u5e73\u5c40" : winner === team ? "\u80dc\u5229" : "\u5931\u8d25"}`;
-        value.textContent = `${Math.round(state.match.gauge[team])} / ${Math.round(state.match.maxGauge?.[team]??5000)}`;
-        row.append(fill, label, value);
-        teams.append(row);
-      }
-      const body = this.results.querySelector("tbody");
-      body.replaceChildren();
-      for (const a of [...state.actors].sort(
-        (a, b) =>
-          a.team - b.team || (b.score||0) - (a.score||0) || b.kills - a.kills,
-      )) {
-        const row = document.createElement("tr");
-        row.style.color = a.team ? "#ff8c93" : "#82cfff";
-        for (const value of [
-          a.team ? "B" : "A",
-          a.name || a.id,
-          a.kills,
-          a.deaths || 0,
-          a.assists || 0,
-          a.score || 0,
-        ]) {
-          const td = document.createElement("td");
-          if(value===(a.name||a.id))td.translate=false;td.textContent = value;
-          row.append(td);
-        }
-        body.append(row);
-      }
-      document.getElementById("returnCountdown").textContent =
-        `${Math.ceil(state.match.returnRemaining ?? 30)} 秒后返回房间`;
+      renderBattleResults(this.results,state,me,verdict,!!this.actions.isHost?.());
     } else if(preparing){
       this.button.hidden=true;
       if(selection){if(this.panel.hidden)this.open();}else this.panel.hidden=true;

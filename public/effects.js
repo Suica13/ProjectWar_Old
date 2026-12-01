@@ -50,6 +50,14 @@ export function eventEffects(data, event) {
     return [data.unit.presentation.deathEffect];
   return [];
 }
+// Head-mounted guns use their animated muzzle directly, without body-relative FX offsets.
+export function headMuzzleEffectPlacement(model,actor,slot,barrel,time){
+ const w=model.weapons[slot],raw=w?.muzzle;
+ const mount=raw?.mounts?.[(barrel||0)%raw.mounts.length]||raw;
+ if(mount?.bone!=='Head'||mount.layer)return null;
+ const pose=actorLocalPose(model,actor,time),head=transform(model.unit,{bone:'Head'},actor.angle,pose);
+ return {angle:head.rotation-Math.PI/2,scale:TUNING.scale*elevationScale(actor)*.5,anchored:true};
+}
 export async function loadEffects(data) {
   const files = new Set(
     Object.values(data.effects).map((e) => "effects/" + e.texture),
@@ -377,6 +385,8 @@ export class CombatEffects {
           if (!e.secondary && e.slot !== 2 && actor.slot !== e.slot) continue;
           point = fireMuzzle(actor,e);
           const model=unitData(this.data,actor);angle = vehicleFireAngle(model.unit,{...actor,shotBarrels:{...actor.shotBarrels,[e.slot]:e.primaryBarrel}},model.weapons[e.slot],e.slot);
+          const head=headMuzzleEffectPlacement(model,actor,e.slot,e.primaryBarrel,actor.renderTime??time);
+          if(head){angle=head.angle;anchorScale=head.scale;anchored=head.anchored;}
         }
         ctx.save();ctx.globalAlpha*=isSubmerged(this.data.battleMap,actor||e)?.64:1;
         if (

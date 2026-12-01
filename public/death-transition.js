@@ -6,14 +6,15 @@ export function deathTransitionState(data,actor,time){
  if(time<deathStart)return null;
  const start=actor.explosionAt??deathStart+(data.presentation.deathDelay||0),age=time-start;
  const exploded=actor.exploded!==false&&age>=0;
- const fadeStart=config.duration+config.hold,end=fadeStart+config.fade;
+ const playbackSpeed=1.25,duration=config.duration/playbackSpeed;
+ const fadeStart=duration+config.hold,end=fadeStart+config.fade;
  let frame=null;
- if(exploded&&age<config.duration){let elapsed=0;for(let i=0;i<config.frames;i++){elapsed+=config.frameDurations?.[i]??config.duration/config.frames;if(age<elapsed){frame=i;break;}}}
- const darkness=!exploded?0:age<config.duration?Math.min(1,age/config.duration):age<fadeStart?1:Math.max(0,1-(age-fadeStart)/config.fade);
+ if(exploded&&age<duration){let elapsed=0;for(let i=0;i<config.frames;i++){elapsed+=(config.frameDurations?.[i]??config.duration/config.frames)/playbackSpeed;if(age<elapsed){frame=i;break;}}}
+ const darkness=!exploded?0:age<duration?Math.min(1,age/duration):age<fadeStart?1:Math.max(0,1-(age-fadeStart)/config.fade);
  const cracks=config.crackTextures||[];
  let seed=Math.round(deathStart*1000);for(const c of String(actor.id??''))seed=(Math.imul(seed,31)+c.charCodeAt(0))|0;
  const crackTexture=cracks[(seed>>>0)%cracks.length];
- const crackAlpha=exploded&&age>=config.duration?0:Math.min(1,(time-deathStart)/(config.crackFade||.35));
+ const crackAlpha=exploded&&age>=duration?0:Math.min(1,(time-deathStart)/(config.crackFade||.35));
  return {age,frame,darkness,crackTexture,crackAlpha,canSpectate:exploded&&age>=fadeStart,finished:exploded&&age>=end};
 }
 export function drawDeathTransition(ctx,data,images,actor,time,width,height){

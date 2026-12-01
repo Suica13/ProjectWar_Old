@@ -14,7 +14,7 @@ test('splash transitions persist at world positions and expire without repeated 
  a.x=400;env.update(WATER_TEST_MAP,[a],.3,audio,a);assert.equal(sounds.length,2);env.update(WATER_TEST_MAP,[a],2,audio,a);assert.equal(env.splashes.length,0);
 });
 test('boost trail lingers after release without following actor; underwater generates no dust',()=>{
- const w=new World(data,false),a=w.add('p');a.boosting=true;const trails=new BoostTrails();trails.update(data,[a],1,true,()=>true);assert.ok(trails.points.length);const origin=trails.points[0].x;a.boosting=false;a.x+=500;trails.update(data,[a],1.4,true,()=>true);assert.equal(trails.points[0].x,origin);trails.update(data,[a],1.8,true,()=>true);assert.equal(trails.points.length,0);
+ const w=new World(data,false),a=w.add('p');a.boosting=true;const trails=new BoostTrails();trails.update(data,[a],1,true,()=>true);assert.ok(trails.points.length);const origin=trails.points[0].x;a.boosting=false;a.x+=500;trails.update(data,[a],1.4,true,()=>true);assert.equal(trails.points[0].x,origin);trails.update(data,[a],1.8,true,()=>true);assert.ok(trails.points.length>0);assert.equal(trails.points[0].life,1);trails.update(data,[a],2.01,true,()=>true);assert.equal(trails.points.length,0);
  const dust=new GroundParticles();a.boosting=true;a.submerged=true;dust.update([a],1,true);dust.update([a],1.2,true);assert.equal(dust.dust.length,0);
 });
 

@@ -7,10 +7,10 @@ test('tank moving sound follows fixed cadence and fades on stopping; space uses 
 
  test('space exhaust connects world positions and preserves emitted system color',async()=>{
  const {BoostTrails}=await import('../public/boost-trails.js'),d=structuredClone(data),{a}=world('space');d.unit.abilities=[{id:'EXAM',type:'overdrive'},{id:'HADES',type:'overdrive'},{id:'OVERBOOST',type:'overboost'}];a.inSpace=true;a.moving=true;
- const trails=new BoostTrails();trails.update(d,[a],1,true,()=>true);const first={...trails.points[0]};assert.equal(first.red,false);assert.ok(first.life>0);
+ const trails=new BoostTrails();trails.update(d,[a],1,true,()=>true);const first={...trails.points[0]};assert.equal(first.red,false);assert.equal(first.life,.625);assert.equal(first.width,4.5*1.25*1.5*1.25);
  a.x+=30;a.boosting=true;a.systemId='EXAM';trails.update(d,[a],1.05,true,()=>true);assert.equal(trails.points[2].endX,first.x);assert.equal(trails.points[0].x,first.x);assert.equal(trails.points[2].red,true);assert.ok(trails.points[2].life>first.life);
  for(const id of ['HADES','OVERBOOST']){a.systemId=id;trails.update(d,[a],trails.time+.05,true,()=>true);assert.equal(trails.points.at(-1).red,true);}
- a.moving=false;a.boosting=true;trails.update(d,[a],2,true,()=>true);assert.equal(trails.points.length,0);assert.equal(trails.mounts.size,0);
+ a.moving=false;a.boosting=true;trails.update(d,[a],2,true,()=>true);assert.ok(trails.points.length>0);trails.update(d,[a],2.2,true,()=>true);assert.equal(trails.points.length,0);assert.equal(trails.mounts.size,0);
  });
 
 test('space turning is 25 percent faster and all hover textures stay hidden',async()=>{

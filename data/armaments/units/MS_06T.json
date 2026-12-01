@@ -1,0 +1,287 @@
+{
+  "unit": "MS_06T",
+  "allowedWeapons": [
+    "ZN_HeatHawk_A",
+    "ZN_120mmMG",
+    "ZN_270mmBazooka",
+    "ZN_120mmMG_Burst3",
+    "ZN_120mmMGShortVer_Burst3",
+    "ZN_HeatHawk_AF"
+  ],
+  "handheldSlots": {
+    "0": "ZN_HeatHawk_A",
+    "1": "ZN_120mmMG",
+    "3": "ZN_270mmBazooka",
+    "4": "ZN_120mmMG_Burst3",
+    "5": "ZN_120mmMGShortVer_Burst3",
+    "6": "ZN_HeatHawk_AF"
+  },
+  "fixedSlots": {
+    "2": "Empty"
+  },
+  "kitMelee": {},
+  "kits": [
+    {
+      "id": "machine_gun",
+      "name": "120mm机枪套件",
+      "cost": 0,
+      "localization": {
+        "zh": {
+          "name": "120mm机枪套件"
+        },
+        "en": {
+          "name": "120mm Machine Gun Kit"
+        },
+        "ja": {
+          "name": "120mmマシンガン装備"
+        }
+      }
+    },
+    {
+      "id": "bazooka",
+      "name": "270mm火箭筒套件",
+      "cost": 50,
+      "localization": {
+        "zh": {
+          "name": "270mm火箭筒套件"
+        },
+        "en": {
+          "name": "270mm Bazooka Kit"
+        },
+        "ja": {
+          "name": "270mmバズーカ装備"
+        }
+      }
+    }
+  ],
+  "kitSlots": {
+    "machine_gun": 1,
+    "bazooka": 3
+  },
+  "kitMainSlots": {},
+  "actions": [],
+  "attributes": {
+    "name": "扎古训练型",
+    "stats": {
+      "hp": 23500,
+      "en": 675,
+      "cost": 200,
+      "adaptability": {
+        "ground": 100,
+        "space": 100,
+        "water": 75,
+        "air": 10,
+        "atmosphere": 0
+      }
+    },
+    "attackBonuses": {
+      "shooting": 10,
+      "melee": 0,
+      "shell": 0,
+      "beam": 0
+    },
+    "defenses": {
+      "shell": {
+        "percent": 5,
+        "flat": 17.5
+      },
+      "beam": {
+        "percent": 2.5,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 2.5,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 2.5,
+        "flat": 0
+      }
+    },
+    "shield": {
+      "hp": 0,
+      "defenses": {
+        "shell": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "beam": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "melee": {
+          "percent": 0.5,
+          "flat": 0
+        },
+        "dp": {
+          "percent": 0.5,
+          "flat": 0
+        }
+      }
+    },
+    "boostCapacity": 100,
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1,
+    "duel": {
+      "boostRecoverSpeed": 25,
+      "boostOverHeatRecoverSpeed": 35
+    }
+  },
+  "nativeBalanceSource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06F/MS_06F.ini",
+    "hp": 15000
+  },
+  "kitSecondarySlots": {},
+  "mobility": {
+    "moveSpeed": 0.6666666666666666,
+    "boostSpeed": 1.3541666666666665,
+    "moveRotateSpeed": 110,
+    "boostRotateSpeed": 110,
+    "moveAccelerationTime": 0.1,
+    "moveFrontSpeedModifier": 1,
+    "moveSideSpeedModifier": 0.9,
+    "moveBackSpeedModifier": 0.8,
+    "boostFrontSpeedModifier": 1,
+    "boostSideSpeedModifier": 0.85,
+    "boostBackSpeedModifier": 0.7,
+    "boostStartForceSpeed": 1.4666666666666668,
+    "boostStartForceFromRest": 0,
+    "boostStartForceAccelerationTime": 0.1,
+    "boostStartForceHoldTime": 0.25,
+    "boostStartForceDecelerationTime": 0.1,
+    "worldScale": 240,
+    "shield": {
+      "shieldMoveSpeedPerBuff": 1,
+      "shieldBoostSpeedPerBuff": 1
+    },
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06F/MS_06F.ini"
+  },
+  "nativeMobilitySource": {
+    "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06F/MS_06F.ini",
+    "baseMoveSpeed": 0.55,
+    "boostMoveSpeed": 1.1,
+    "baseTurnSpeed": 1.5,
+    "shieldSpeed": 1
+  },
+  "wip": true,
+  "kitEquipment": {
+    "machine_gun": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_Burst3",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "__preset_player": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_Burst3",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "__preset_ai_0": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_Burst3",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "__preset_ai_1": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_270mmBazooka",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "bazooka": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_270mmBazooka",
+        "role": "primary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "ZN_HeatHawk_A",
+      "ZN_HeatHawk_AF"
+    ],
+    "1": [
+      "ZN_120mmMG",
+      "ZN_120mmMG_Burst3",
+      "ZN_270mmBazooka"
+    ],
+    "2": []
+  },
+  "acquisitionPreset": [
+    {
+      "key": "ZN_HeatHawk_A",
+      "role": "primary",
+      "order": 1
+    },
+    {
+      "key": "ZN_120mmMG_Burst3",
+      "role": "primary",
+      "order": 2
+    }
+  ],
+  "aiPresets": [
+    {
+      "name": "120mm机枪套件",
+      "rows": [
+        {
+          "key": "ZN_HeatHawk_A",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "ZN_120mmMG_Burst3",
+          "role": "primary",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "name": "270mm火箭筒套件",
+      "rows": [
+        {
+          "key": "ZN_HeatHawk_A",
+          "role": "primary",
+          "order": 1
+        },
+        {
+          "key": "ZN_270mmBazooka",
+          "role": "primary",
+          "order": 2
+        }
+      ]
+    }
+  ]
+}
