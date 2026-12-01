@@ -329,7 +329,7 @@ export class SortieUI {
           a.score || 0,
         ]) {
           const td = document.createElement("td");
-          td.textContent = value;
+          if(value===(a.name||a.id))td.translate=false;td.textContent = value;
           row.append(td);
         }
         body.append(row);
@@ -372,7 +372,7 @@ export class SortieUI {
       const row = document.createElement("div");
       const name = (value, team) => {
         const s = document.createElement("span");
-        s.textContent = value;
+        s.translate=false;s.textContent = value;
         s.style.color = team ? "#ff7d86" : "#72c7ff";
         return s;
       };

@@ -1,3 +1,4 @@
+import {matchesLocalized,translate,language} from './i18n.js';
 import {tagLabel,slotLabel} from './player-labels.js';
 import {signedModifier,reducedTurnSpeed} from './equipment-penalties.js';
 import {shieldWeaponAvailable,shieldWeaponLabel} from './shield-weapons.js';
@@ -528,8 +529,8 @@ export class BaseUI {
     {
       const own=this.unitFilters||{};
       const role=pick!==null?$("formationFilter").value:own.role,query=(pick!==null?$("formationSearch").value:own.query||"").trim().toLocaleLowerCase(),sort=pick!==null?$("formationSort").value:own.sort;
-      entries=entries.filter(([serial,id])=>{const u=unitData(this.data,id).unit;return (pick!==null||((!own.faction||(u.tags||[]).includes(own.faction))&&(!own.era||(u.tags||[]).includes(own.era))))&&(!role||u.combatRole===role)&&(!query||`${u.name} ${id}`.toLocaleLowerCase().includes(query));});
-      entries.sort((a,b)=>{const x=unitData(this.data,a[1]).unit,y=unitData(this.data,b[1]).unit;return Number(!!x.wip)-Number(!!y.wip)||(sort==="cost-up"?loadoutCost(this.data,a[1],a[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[a[1]])-loadoutCost(this.data,b[1],b[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[b[1]]):sort==="cost-down"?loadoutCost(this.data,b[1],b[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[b[1]])-loadoutCost(this.data,a[1],a[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[a[1]]):sort==="name"?x.name.localeCompare(y.name,"zh-CN"):a[0]-b[0]);});
+      entries=entries.filter(([serial,id])=>{const u=unitData(this.data,id).unit;return (pick!==null||((!own.faction||(u.tags||[]).includes(own.faction))&&(!own.era||(u.tags||[]).includes(own.era))))&&(!role||u.combatRole===role)&&(!query||matchesLocalized(query,u.name,id));});
+      entries.sort((a,b)=>{const x=unitData(this.data,a[1]).unit,y=unitData(this.data,b[1]).unit;return Number(!!x.wip)-Number(!!y.wip)||(sort==="cost-up"?loadoutCost(this.data,a[1],a[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[a[1]])-loadoutCost(this.data,b[1],b[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[b[1]]):sort==="cost-down"?loadoutCost(this.data,b[1],b[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[b[1]])-loadoutCost(this.data,a[1],a[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[a[1]]):sort==="name"?translate(x.name).localeCompare(translate(y.name),language()):a[0]-b[0]);});
     }
     for(const [serial,id] of entries){
       const u=unitData(this.data,id).unit,selected=id===this.profile.unit;
@@ -641,7 +642,7 @@ export class BaseUI {
     const list=document.createElement('div');list.className='formation-preset-list';
     const render=()=>{list.replaceChildren();for(const f of this.profile.formations){
       const row=document.createElement('div');row.className='formation-preset-row';row.dataset.formationId=f.id;
-      const info=document.createElement('div'),name=document.createElement('strong'),details=document.createElement('small');name.textContent=f.name;
+      const info=document.createElement('div'),name=document.createElement('strong'),details=document.createElement('small');name.translate=false;name.textContent=f.name;
       const current=f.id===this.profile.activeFormation;row.classList.toggle('current',current);
       const total=f.formation.reduce((sum,id,i)=>sum+(id?loadoutCost(this.data,id,f.formationKits[i]):0),0);
       details.textContent=`${f.formation.filter(Boolean).length}/4 单位 · 费用 ${total}`;info.append(name,details);
@@ -881,7 +882,7 @@ export class BaseUI {
         `${room.players + (room.bots || 0)}/${ROOM_CAPACITY}${room.bots ? " · AI " + room.bots : ""}`,
       ]) {
         const td = document.createElement("td");
-        td.textContent = text;
+        if(text===room.name)td.translate=false;td.textContent = text;
         row.append(td);
       }
       const b = document.createElement("button");

@@ -2156,8 +2156,8 @@ header .mission {
 .custom-card-body strong {font-size:21px;color:#edfaff;}
 .custom-card-id {font-size:13px;color:#94b7ca;letter-spacing:1px;}
 .custom-card-identity {display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:#a9c2cd;}
-.custom-card-identity [data-faction="EFSF"] {color:#84cfff;}
-.custom-card-identity [data-faction="ZEON"] {color:#ff9898;}
+.custom-card-identity :is([data-faction="EFSF"],[data-faction="OMNI"]) {color:#84cfff;}
+.custom-card-identity :is([data-faction="ZEON"],[data-faction="ZAFT"]) {color:#ff9898;}
 .custom-card-tags {display:flex;gap:5px;align-items:center;font-size:12px;}
 .custom-card-tags>span {padding:2px 6px;background:#071b2a;border:1px solid #426678;color:#addae5;}
 .custom-card-cost {margin-left:auto;color:#eed68a;white-space:nowrap;}
@@ -2337,7 +2337,7 @@ header .mission {
 .formation-drag-source.dragging{opacity:.45;cursor:grabbing;}
 .formation-drag-source{-webkit-user-drag:element;}.warehouse-tools input,.warehouse-tools select{height:42px;padding:8px 12px;background:#0b1c28;color:#d9edf7;border:1px solid #557b90;font-size:17px;}
 .warehouse-card{padding:0;gap:0;background:#0d2230;}.warehouse-name{height:48px;flex:none;padding:6px 10px;background:linear-gradient(90deg,#30596d,#193340);border-bottom:1px solid #526e7e;}.warehouse-name strong{font-size:18px;}.warehouse-name b{border:1px solid #bda25b;color:#ffe2a0;padding:3px 7px;border-radius:3px;font-size:17px;}.warehouse-name canvas{width:28px;height:28px;}
-.warehouse-preview{margin:10px 10px 0;border:1px solid #5a7786;min-height:70px;}.warehouse-tags{position:absolute;left:6px;top:6px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;pointer-events:none;}.warehouse-tags span{background:#101a2cdd;border:1px solid #9397bf;color:#d0d1ff;padding:2px 6px;font-size:14px;}.warehouse-tags [data-tag="EFSF"]{border-color:#63badc;color:#b9eeff;}.warehouse-tags [data-tag="ZEON"]{border-color:#cc646c;color:#ffbec3;}.warehouse-terrains{position:absolute;right:6px;bottom:6px;display:flex;gap:5px;}.warehouse-terrains span{padding:3px 7px;border:1px solid #c6a576;background:#8e581b;color:#fff;font-size:15px;}.warehouse-terrains .space{background:#633973;border-color:#b993cc;}.warehouse-terrains .inactive{opacity:.3;}.warehouse-bar,.warehouse-status{height:23px;line-height:21px;text-align:center;font-size:14px;color:#fff;border:1px solid #579390;background:#197966;}.warehouse-pilot img,.warehouse-pilot i{width:48px;height:48px;object-fit:cover;border:1px solid #638797;background:#173645;}
+.warehouse-preview{margin:10px 10px 0;border:1px solid #5a7786;min-height:70px;}.warehouse-tags{position:absolute;left:6px;top:6px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;pointer-events:none;}.warehouse-tags span{background:#101a2cdd;border:1px solid #9397bf;color:#d0d1ff;padding:2px 6px;font-size:14px;}.warehouse-tags :is([data-tag="EFSF"],[data-tag="OMNI"]){border-color:#63badc;color:#b9eeff;}.warehouse-tags :is([data-tag="ZEON"],[data-tag="ZAFT"]){border-color:#cc646c;color:#ffbec3;}.warehouse-terrains{position:absolute;right:6px;bottom:6px;display:flex;gap:5px;}.warehouse-terrains span{padding:3px 7px;border:1px solid #c6a576;background:#8e581b;color:#fff;font-size:15px;}.warehouse-terrains .space{background:#633973;border-color:#b993cc;}.warehouse-terrains .inactive{opacity:.3;}.warehouse-bar,.warehouse-status{height:23px;line-height:21px;text-align:center;font-size:14px;color:#fff;border:1px solid #579390;background:#197966;}.warehouse-pilot img,.warehouse-pilot i{width:48px;height:48px;object-fit:cover;border:1px solid #638797;background:#173645;}
 
 /* Navigation already identifies the active page. */
 #start .base-heading{display:none;}
@@ -3176,7 +3176,7 @@ header .mission {
 
 #battleMenu #audioSettings input{width:100px;min-width:30px;flex:1}#battleMenu .settings-section label>span{font-size:16px;min-width:0}#battleMenu .settings-section input[type=checkbox]{flex-shrink:0}
 
-@media(min-width:651px){.settings-section:first-child{grid-row:span 3}.settings-section:not(:first-child){grid-column:2}}
+@media(min-width:651px){.settings-section.language-settings{grid-column:1 / -1}.settings-section:nth-child(2){grid-column:1;grid-row:span 3}.settings-section:nth-child(n+3){grid-column:2}}
 #settingsStorage button{max-width:100%;white-space:normal;overflow-wrap:anywhere}.settings-actions{flex-shrink:0}
 
 .ship-fire-control{padding:8px;border:1px solid #43818b;background:#102730eF;max-height:220px;overflow:auto;min-width:0;font-size:12px}
@@ -3212,3 +3212,29 @@ header .mission {
 .telemetry #hpText{letter-spacing:1px;text-shadow:0 2px 3px #061923;}
 .telemetry #hpBar{background:linear-gradient(110deg,#2b899d,#69c7d4);}
 .telemetry .energy-track{clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);}
+
+/* Localized labels may be longer; keep controls usable at narrow widths. */
+.language-settings button{width:100%;white-space:normal}.language-settings select{max-width:100%;min-width:0}.settings-section label{min-width:0}.settings-section label>span{min-width:0;overflow-wrap:anywhere}
+html:not([lang="zh-CN"]) .custom-performance>div>span{font-size:12px;overflow-wrap:anywhere}
+html:not([lang="zh-CN"]) .weapon-stat-grid dt{overflow-wrap:anywhere}
+
+#languageOptions label{flex-wrap:wrap;align-items:center}#languageOptions select{flex:1;min-width:160px;max-width:100%}#languageOptions label>span{flex-shrink:0;white-space:nowrap}
+
+@media(max-width:1100px){
+ #customizePanel .custom-banner>strong{display:none}
+ #customizePanel .custom-banner button{font-size:12px;padding:6px 8px;min-width:0}
+ #customizePanel .hangar-layout{grid-template-columns:minmax(155px,.7fr) minmax(0,1.8fr);gap:8px}
+ #customizePanel .custom-equipment .equipment-content{grid-template-columns:minmax(120px,.8fr) minmax(0,1.2fr)}
+ #customizePanel .armament-tabs{padding:6px;gap:5px}
+ #customizePanel .armament-tabs button{min-width:0;padding:7px 3px;font-size:13px}
+ #customizePanel .custom-panel-title{font-size:13px;padding:8px}
+ #customizePanel .custom-panel-title>span{display:none}
+ #customizePanel .unit-info-tabs{gap:3px;padding:5px}
+ #customizePanel .unit-info-tabs button{font-size:10px;padding:6px 2px;min-width:0}
+ #customizePanel .warehouse-tags{max-width:calc(100% - 12px)}
+ #customizePanel .warehouse-tags span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;box-sizing:border-box}
+ #customizePanel .custom-equipment .armament-card{padding-left:38px;padding-right:23px}
+ #customizePanel .custom-equipment .armament-icon{width:27px}
+ #customizePanel .weapon-stat-grid{gap:4px}
+ #customizePanel .weapon-stat-grid dt{font-size:11px}
+}

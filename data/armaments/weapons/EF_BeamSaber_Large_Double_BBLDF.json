@@ -1,10 +1,10 @@
 {
   "id": "EF_BeamSaber_Large_Double_BBLDF",
-  "name": "鍏夋潫鍐涘垁",
+  "name": "大型光束军刀 · 双持 · BBLDF",
   "sourceUnit": "RGM_79",
   "weapon": {
     "id": "EF_BeamSaber_Large_Double_BBLDF",
-    "name": "鍏夋潫鍐涘垁",
+    "name": "大型光束军刀 · 双持 · BBLDF",
     "type": "melee",
     "min": 1,
     "max": 1,

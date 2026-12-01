@@ -144,8 +144,8 @@ export class LobbyUI {
     if(!room.players.some(p=>p.bot)&&this.currentRoom?.players.some(p=>p.bot))this.teamPages=[0,0];
     this.currentRoom=room;this.currentId=id;
 
-    $("currentRoomName").textContent =
-      `${room.local ? "离线房间" : "多人房间"} / ${room.name}`;
+    const roomTitle=document.createElement('span');roomTitle.translate=false;roomTitle.textContent=room.name;
+    $("currentRoomName").replaceChildren(document.createTextNode((room.local?'离线房间':'多人房间')+' / '),roomTitle);
     if(this.roomKey!==room.name){this.teamPages=[0,0];this.roomKey=room.name;}
     $("roomPopulation").textContent=`房间人数 ${room.players.length} / ${TEAM_CAPACITY*2}`;
     $("roomStrength").textContent=String(initialTeamStrength(room.players));
@@ -170,8 +170,7 @@ export class LobbyUI {
         const icon = document.createElement("img");
         icon.src = avatarURL(player.avatar);
         const name = document.createElement("strong");
-        name.textContent =
-          player.name + (player.id === room.host ? " · 房主" : "");
+        const playerName=document.createElement("span");playerName.translate=false;playerName.textContent=player.name;name.append(playerName);if(player.id===room.host)name.append(" · 房主");
         const info = document.createElement("small");
         const status=player.disconnected?'disconnected':player.id===room.host?'host':player.ready?'ready':'waiting';
         row.dataset.readyState=status;

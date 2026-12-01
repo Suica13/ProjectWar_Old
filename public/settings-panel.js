@@ -1,3 +1,4 @@
+import {installLanguageSettings} from './i18n.js';
 export function organizeSettings(host){
  const grid=document.createElement('div');grid.className='settings-grid';
  const group=(title,description)=>{const section=document.createElement('section');section.className='settings-section';const h=document.createElement('h3'),p=document.createElement('p');h.textContent=title;p.textContent=description;section.append(h,p);grid.append(section);return section;};
@@ -10,5 +11,5 @@ export function organizeSettings(host){
  const storage=document.createElement('div');storage.id='settingsStorage';controls.append(storage);const existing=document.getElementById('profileDirectory');if(existing)storage.append(existing);
  move('debugHitboxes',debug);debug.append(document.getElementById('inspect'));
  for(const input of sound.querySelectorAll('input[type=range]')){const output=document.createElement('output');const update=()=>output.textContent=Math.round(Number(input.value)*100)+'%';input.addEventListener('input',update);update();input.parentElement.append(output);}
- const footer=document.createElement('footer');footer.className='settings-actions';footer.append(document.getElementById('leaveBattle'));host.append(grid,footer);
+ const footer=document.createElement('footer');footer.className='settings-actions';footer.append(document.getElementById('leaveBattle'));host.append(grid,footer);installLanguageSettings(grid);
 }

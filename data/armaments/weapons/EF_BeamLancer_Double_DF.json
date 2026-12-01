@@ -1,10 +1,10 @@
 {
   "id": "EF_BeamLancer_Double_DF",
-  "name": "鍏夋潫闀跨煕 · 鍙屾寔 · DF",
+  "name": "光束长矛 · 双持 · DF",
   "sourceUnit": "RX_78_1",
   "weapon": {
     "id": "EF_BeamLancer_Double_DF",
-    "name": "鍏夋潫闀跨煕 · 鍙屾寔 · DF",
+    "name": "光束长矛 · 双持 · DF",
     "type": "melee",
     "min": 1,
     "max": 1,

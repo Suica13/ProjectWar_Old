@@ -82,6 +82,7 @@ function chooseWeaponIcon(entry,onchange){
  const close=el('button','取消');close.onclick=()=>dialog.close();dialog.append(el('h3','更换武器图标'),el('p','同一武器库条目的所有使用单位共享此图标。'),search,list,close);search.oninput=render;dialog.onclose=()=>dialog.remove();document.body.append(dialog);render();dialog.showModal();
 }
 export function mountUnitEditor(base){
+ document.getElementById('customizePanel').dataset.i18nSkip=String(editing);
  if(!config)return;
  // Older developer services and cached packs may omit the shield catalog.
  prepareShields(saved,base.data);if(draft)prepareShields(draft,base.data);

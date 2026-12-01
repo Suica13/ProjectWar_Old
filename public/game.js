@@ -1,3 +1,4 @@
+import {translate,installLocalization} from './i18n.js';
 import {serverMessage} from './player-labels.js';
 import {phaseSpec,phaseActive,cloakSpec} from './phase-shift.js';
 import {updateShipPanel} from './ship-fire-control-ui.js';
@@ -291,6 +292,7 @@ $("dynamicShadows").onchange = (e) => {
   saveSettings();
 };
 organizeSettings($("battleMenu"));
+installLocalization();
 const blocked = () =>
   (localWorld ? state?.actors.find(a=>a.id===id)?.entryActive : localMotion?.settleEntry(id,performance.now(),timeline.presentationTime(performance.now()))?.entryActive) ||
   (state?.match.phase && state.match.phase!=="active") ||
@@ -443,7 +445,13 @@ function refreshChat() {
 }
 function chat(name, message) {
   const line = document.createElement("div");
-  line.textContent = `${name}: ${message}`;
+  line.translate=false;
+  if(name==='系统'){
+    const label=document.createElement('span');label.textContent='系统';label.translate=true;
+    const match=message.match(/^(.*) (加入了房间|退出了房间)$/);
+    if(match){const who=document.createElement('span');who.textContent=match[1];who.translate=false;const action=document.createElement('span');action.textContent=' '+match[2];action.translate=true;line.translate=true;line.append(label,': ',who,action);}
+    else line.textContent=`${translate(name)}: ${message}`;
+  }else line.textContent = `${name}: ${message}`;
   $("chatLog").append(line);
   if (started) { chatUntil = performance.now() + 5300; audio?.notifyChat(); refreshChat(); }
   while ($("chatLog").children.length > 60) $("chatLog").firstChild.remove();
@@ -545,7 +553,7 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
       room = m;
       await applyRoomMap(m.mapId);
       if (enteringRoom) base.go("room");
-      $("menuNotice").textContent = m.name;
+      const roomLabel=document.createElement('span');roomLabel.translate=false;roomLabel.textContent=m.name;$("menuNotice").replaceChildren(roomLabel);
       renderRoom(m);
     }
     if (m.type === "rooms") {
@@ -962,11 +970,11 @@ $("inspect").onclick = () => {
   $("inspector").showModal();
 };
 $("closeInspect").onclick = () => $("inspector").close();
-function text(t, x, y, size = 16, color = "#aec8d1", align = "center") {
+function text(t, x, y, size = 16, color = "#aec8d1", align = "center", localize = true) {
   ctx.font = `${size}px "Segoe UI","Microsoft YaHei",sans-serif`;
   ctx.fillStyle = color;
   ctx.textAlign = align;
-  ctx.fillText(t, x, y);
+  ctx.fillText(localize?translate(t):t, x, y);
 }
 function screen(a, me) {
   return {
@@ -1241,7 +1249,7 @@ function drawWorld(me, actors, time) {
       p.x,
       p.y - 78,
       13,
-      a.team === 0 ? "#72c7ff" : "#ff7d86",
+      a.team === 0 ? "#72c7ff" : "#ff7d86", "center", a.id.startsWith("training-enemy-"),
     );
     drawRoleBadge(ctx, unitData(data, a).unit.combatRole, p.x - 68, p.y - 74);
     if (a.id === me.lock) {
@@ -1780,7 +1788,7 @@ window.ProjectWar = {
 document.getElementById("clientVersion").textContent = "v" + (globalThis.ProjectWarPack?.version || document.querySelector('meta[name="application-version"]').content);
 
 function setWeaponName(el,name){
- const layout=W+':'+H;if(el.dataset.name===name&&el.dataset.nameLayout===layout)return;
+ name=translate(name);const layout=W+':'+H;if(el.dataset.name===name&&el.dataset.nameLayout===layout)return;
  el.dataset.nameLayout=layout;
  if(el.dataset.name!==name){el.dataset.name=name;el.replaceChildren(Object.assign(document.createElement('span'),{className:'weapon-name-text',textContent:name}));}
  const text=el.firstElementChild;if(!text)return;
