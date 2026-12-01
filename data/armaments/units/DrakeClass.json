@@ -4,9 +4,9 @@
   "allowedWeapons": [],
   "handheldSlots": {},
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@DrakeClass",
+    "0": "Common_Cqb_BF_B",
     "1": "DrakeClass_Turret_AMS",
-    "2": "none@DrakeClass",
+    "2": "none",
     "3": "DrakeClass_Turret_MS",
     "4": "DrakeClass_Turret_MG"
   },
@@ -29,9 +29,7 @@
       4
     ]
   },
-  "actions": [
-    "Common_Push_A@DrakeClass"
-  ],
+  "actions": [],
   "attributes": {
     "name": "德雷克级",
     "stats": {
@@ -124,5 +122,32 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "DrakeClass_Turret_AMS",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "DrakeClass_Turret_MS",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "DrakeClass_Turret_MG",
+        "role": "primary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
   }
 }

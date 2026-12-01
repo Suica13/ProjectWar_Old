@@ -1,3 +1,4 @@
+import {validateAnimation} from '../public/animation-editor-model.js';
 import {createEquipmentVariant,assertVariantDeletion} from '../public/equipment-variants.js';
 ﻿import fs from 'node:fs';import path from 'node:path';import {createHash,randomBytes} from 'node:crypto';
 import {Worker} from 'node:worker_threads';
@@ -31,6 +32,7 @@ export function editorStore(root,saveToken=randomBytes(32).toString('hex')){
     next[section][id]=value;pending.push({file:path.join(directory,section,id+'.json'),value:JSON.stringify(value,null,2)+'\n'});
    }
    for(const c of Object.values(next.units))for(const key of ['hp','en','cost'])if(!Number.isFinite(c.attributes.stats[key])||c.attributes.stats[key]<0)throw Error('Invalid '+key);
+   for(const c of Object.values(next.units))for(const clip of Object.values(c.attributes.animationOverrides||{}))validateAnimation(clip);
    const runtime=compileArmaments(JSON.parse(fs.readFileSync(runtimeFile,'utf8')),next);
    pending.push({file:runtimeFile,value:JSON.stringify(runtime,null,2)+'\n'});
    const written=[];try{for(const entry of pending){entry.previous=fs.existsSync(entry.file)?fs.readFileSync(entry.file):null;if(entry.remove){fs.unlinkSync(entry.file);written.push(entry);continue;}fs.writeFileSync(entry.file+'.editor-tmp',entry.value);fs.renameSync(entry.file+'.editor-tmp',entry.file);written.push(entry);}}

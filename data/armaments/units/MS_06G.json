@@ -73,9 +73,7 @@
       4
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "扎古II陆战高机动型",
     "stats": {
@@ -198,11 +196,6 @@
         "key": "Common_Grenade_A",
         "role": "primary",
         "order": 3
-      },
-      {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 1
       }
     ],
     "__preset_player": [
@@ -220,11 +213,6 @@
         "key": "Common_Grenade_A",
         "role": "primary",
         "order": 3
-      },
-      {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 1
       }
     ],
     "__preset_ai_0": [
@@ -242,11 +230,6 @@
         "key": "Common_Grenade_A",
         "role": "primary",
         "order": 3
-      },
-      {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 1
       }
     ],
     "__preset_ai_1": [
@@ -264,11 +247,6 @@
         "key": "Common_Grenade_A",
         "role": "primary",
         "order": 3
-      },
-      {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 1
       }
     ],
     "__preset_ai_2": [
@@ -286,11 +264,30 @@
         "key": "Common_Grenade_A",
         "role": "primary",
         "order": 3
+      }
+    ],
+    "kit_1": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
       },
       {
-        "key": "Common_Push_A",
-        "role": "secondary",
+        "key": "ZN_360mmBazooka_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "kit_2": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
         "order": 1
+      },
+      {
+        "key": "ZN_4XMSL",
+        "role": "primary",
+        "order": 2
       }
     ]
   },
@@ -308,7 +305,8 @@
     "2": [
       "Reserved_primary_3",
       "Common_Grenade_A"
-    ]
+    ],
+    "3": []
   },
   "acquisitionPreset": [
     {
@@ -325,11 +323,6 @@
       "key": "Common_Grenade_A",
       "role": "primary",
       "order": 3
-    },
-    {
-      "key": "Common_Push_A",
-      "role": "secondary",
-      "order": 1
     }
   ],
   "aiPresets": [
@@ -350,11 +343,6 @@
           "key": "Common_Grenade_A",
           "role": "primary",
           "order": 3
-        },
-        {
-          "key": "Common_Push_A",
-          "role": "secondary",
-          "order": 1
         }
       ]
     },
@@ -375,11 +363,6 @@
           "key": "Common_Grenade_A",
           "role": "primary",
           "order": 3
-        },
-        {
-          "key": "Common_Push_A",
-          "role": "secondary",
-          "order": 1
         }
       ]
     },
@@ -400,11 +383,6 @@
           "key": "Common_Grenade_A",
           "role": "primary",
           "order": 3
-        },
-        {
-          "key": "Common_Push_A",
-          "role": "secondary",
-          "order": 1
         }
       ]
     }

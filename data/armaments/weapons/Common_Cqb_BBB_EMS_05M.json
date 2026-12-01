@@ -16,9 +16,10 @@
     "sourceName": "Common_Cqb_BBB_EMS_05M",
     "slot": "secondary",
     "clip": "Common_Melee_B",
-    "damagePerShot": 5000,
+    "damagePerShot": 7500,
     "damageComponents": {
-      "melee": 5000
+      "melee": 3750,
+      "meleeShell": 3750
     },
     "hitsPerShot": 1,
     "attack": {
@@ -84,7 +85,7 @@
     "nativePayload": {
       "CqbDamage": 1500,
       "CqbShellDamage": 1500,
-      "DpDamage": 300,
+      "DpDamage": 450,
       "WeaponAccuracy": 125,
       "PartBreakModifier": 0.5,
       "CockpitBreakModifier": 1,
@@ -192,20 +193,22 @@
     "reloadEnergy": 0,
     "infiniteAmmo": true,
     "icon": "ui/weapon-icons/Cqb_1.png",
-    "template": "native_import_Common_Cqb_BBB_EMS_05M",
+    "template": "melee_native_Common_Cqb_BBB_EMS_05M",
     "meleeEffects": [
       [
-        "Cqb_Fire_1_Pink_R"
+        "Cqb_Fire_2_White_R_S",
+        "Cqb_Fire_2_White_R_S",
+        "Cqb_Fire_2_White_R_S"
       ]
     ],
     "costIncrement": 25,
     "damageProfile": {
       "direct": {
         "components": {
-          "melee": 6250,
-          "meleeBeam": 6250
+          "melee": 3750,
+          "meleeShell": 3750
         },
-        "dp": 750
+        "dp": 450
       }
     },
     "boostLungeSpeedPercent": 50,
@@ -259,7 +262,8 @@
     "hitMultiplier": 1,
     "hitBonus": 0,
     "actionCost": 2,
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "balanceReference": "native-melee-x2.5"
   },
   "presentation": {
     "layers": [],

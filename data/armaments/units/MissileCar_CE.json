@@ -4,9 +4,9 @@
   "allowedWeapons": [],
   "handheldSlots": {},
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@MissileCar_CE",
+    "0": "Common_Cqb_BF_B",
     "1": "Common_DoubleMS_MissileCar",
-    "2": "none@MissileCar_CE"
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -25,9 +25,7 @@
       1
     ]
   },
-  "actions": [
-    "Common_Push_A@MissileCar_CE"
-  ],
+  "actions": [],
   "attributes": {
     "name": "导弹车[CE]",
     "stats": {
@@ -120,5 +118,22 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleMS_MissileCar",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "1": []
   }
 }

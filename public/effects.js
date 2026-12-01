@@ -1,3 +1,4 @@
+import {beamMelee} from './melee-blade.js';
 import {phaseActive} from './phase-shift.js';
 import {exhaustMounts} from './propulsion-mounts.js';
 import {transform,actorLocalPose} from './skeleton.js';
@@ -31,10 +32,12 @@ export function eventEffects(data, event) {
   if(event.type==='systemStart'){const spec=data.unit.abilities?.find(a=>a.id===event.ability);return spec&&spec.type!=='overdrive'?[spec.effect]:[];}
   if(event.type==='transformToggle')return data.unit.abilities?.filter(a=>a.type==='transform').map(a=>a.effect)||[];
   if(event.type==='flightToggle')return data.unit.abilities?.filter(a=>a.type==='flight').map(a=>a.effect)||[];
-  if(event.type==='meleeStart')return data.weapons[event.slot]?.startEffects||[];
+  if(event.type==='meleeClashWin')return ['Beam_Charge_4_Pink'];
+  if(event.type==='meleeStart')return beamMelee(data.weapons[event.slot])?[]:data.weapons[event.slot]?.startEffects||[];
   if (event.type === "boostStart") return ["Boost_Start"];
   if (event.type === "fire") {
     const w = event.skill ? data.skills[0] : data.weapons[event.slot];
+    if(beamMelee(w))return [];
     return event.skill || isMeleeSlot(data,event.slot)
       ? (event.counter?w.counter?.stage:w.combos?.[event.comboIndex || 0])?.swingEffects ||
           (w.attack?.steps || []).flatMap((s) => s.swingEffects || [])
@@ -225,6 +228,8 @@ export class CombatEffects {
     for (const e of events)
       if (!this.seen.has(e.id)) {
         this.seen.set(e.id, time);
+        if(enabled&&time-e.t<.5&&['meleeClash','meleeClashWin','meleeClashDraw'].includes(e.type))
+          this.audio.play(this.data.audio[e.type],e,listener);
         this.events.set(e.id, { ...e, soundPlayed: false });
         if (
           enabled &&
@@ -357,7 +362,7 @@ export class CombatEffects {
         // Death events retain their world position after the wreck moves or respawns.
         if(e.type==='destroy'&&this.data.battleMap?.environment==='space')point={x:e.x+(e.entryOffsetX||0),y:e.y+(e.entryOffsetY||0)-(e.elevation||0)};
         if (e.type === "stun" && actor) point = actor;
-        if(e.type==='meleeStart'&&actor?.hp>0){point={x:actor.x+(actor.entryOffsetX||0),y:actor.y+(actor.entryOffsetY||0)-(actor.elevation||0)};angle=0;}
+        if((e.type==='meleeStart'||e.type==='meleeClashWin')&&actor?.hp>0){point={x:actor.x+(actor.entryOffsetX||0),y:actor.y+(actor.entryOffsetY||0)-(actor.elevation||0)};angle=0;}
         if (e.type === "fire" && (e.skill || isMeleeSlot(unitData(this.data,e),e.slot)) && actor?.hp > 0) {
           point = e.counter?{x:actor.x+(actor.entryOffsetX||0),y:actor.y+(actor.entryOffsetY||0)-(actor.elevation||0)}:actor;
           angle = actor.angle;

@@ -75,9 +75,7 @@
       6
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "扎古II后期型[指挥官机]",
     "stats": {
@@ -183,5 +181,67 @@
     "baseTurnSpeed": 1.7,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": true,
+  "kitEquipment": {
+    "kit_2": [
+      {
+        "key": "ZN_HeatHawk_F",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "Common_Grenade_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_Panzerfaust",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "ZN_MMP80MG_Kai",
+        "role": "primary",
+        "order": 4
+      }
+    ],
+    "kit_3": [
+      {
+        "key": "ZN_HeatHawk_F",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "Common_Grenade_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_360mmBazooka_Common_Shoot_A",
+        "role": "primary",
+        "order": 3
+      }
+    ],
+    "kit_4": [
+      {
+        "key": "ZN_HeatHawk_F",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "Common_Grenade_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_120mmMG_AntiAir",
+        "role": "primary",
+        "order": 3
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "3": [],
+    "4": []
+  }
 }

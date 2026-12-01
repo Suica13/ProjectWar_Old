@@ -3996,5 +3996,101 @@
         }
       }
     }
-  ]
+  ],
+  "weaponAdapters": {
+    "Common_Cqb_BF_B": {
+      "weapon": {
+        "muzzle": {
+          "bone": "Body",
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "displayIndex": 1,
+        "requiredParts": [
+          "rightArm"
+        ]
+      }
+    },
+    "Common_DoubleMS_TS_MA2": {
+      "weapon": {
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 3,
+                "y": -3
+              }
+            },
+            {
+              "bone": "Body",
+              "offset": {
+                "x": -3,
+                "y": -3
+              }
+            }
+          ]
+        },
+        "displayIndex": 0,
+        "readyDisplayIndex": 0,
+        "requiredParts": []
+      }
+    },
+    "Common_DoubleMS_TS_MA2_L": {
+      "weapon": {
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 3,
+                "y": -3
+              }
+            },
+            {
+              "bone": "Body",
+              "offset": {
+                "x": -3,
+                "y": -3
+              }
+            }
+          ]
+        },
+        "displayIndex": 0,
+        "readyDisplayIndex": 0,
+        "requiredParts": []
+      }
+    },
+    "Common_DoubleVulcan_FF_6": {
+      "weapon": {
+        "readyDisplayIndex": 0,
+        "requiredParts": []
+      }
+    },
+    "Common_DoubleVulcan_FF_6_L": {
+      "weapon": {
+        "readyDisplayIndex": 0,
+        "requiredParts": []
+      }
+    },
+    "Common_Push_A": {
+      "weapon": {
+        "muzzle": {
+          "bone": "Body",
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "requiredParts": []
+      }
+    },
+    "none": {
+      "weapon": {
+        "readyDisplayIndex": 0
+      }
+    }
+  }
 }

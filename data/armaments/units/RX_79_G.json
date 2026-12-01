@@ -133,9 +133,7 @@
       6
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "陆战型高达",
     "stats": {
@@ -240,5 +238,95 @@
   "shieldId": "EF_GroundTypeShield_B",
   "shieldBindings": {
     "EF_GroundTypeShield_B.png": "EF_GroundTypeShield_B"
+  },
+  "kitEquipment": {
+    "machine_gun": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_100mmMG_Lv2",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_SingleVulcan_RX_79_G",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "bazooka": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_GroundTypeBazooka_Lv2",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_SingleVulcan_RX_79_G",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "beam_rifle": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_GroundTypeBeamRifle",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_SingleVulcan_RX_79_G",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "cannon": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_180mmCannon_Lv2",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_SingleVulcan_RX_79_G",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "missile_launcher": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_GroundTypeMissileLauncher_Lv2",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_SingleVulcan_RX_79_G",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
   }
 }

@@ -1,3 +1,4 @@
+import {registerImportedShield} from './register-imported-shield.mjs';
 import {projectWarAttributes} from '../public/armament-compiler.js';
 import {initializeWeaponDefaults} from '../public/weapon-import-defaults.js';
 import fs from 'node:fs';import path from 'node:path';
@@ -11,6 +12,8 @@ export function registerModel(model){
  function register(w){
   const kind=w.disabled?'empty':w.slot==='skill'?'action':w.changeHeldWeapon&&!w.id.startsWith('Common_Cqb')?'handheld':w.type==='melee'?'action':'fixed';
   if(kind==='handheld'&&w.type==='melee'){for(const f of fs.readdirSync(path.join(directory,'weapons'))){const e=JSON.parse(fs.readFileSync(path.join(directory,'weapons',f),'utf8'));if(e.sharedMelee&&e.weapon.id===w.id)return {key:e.id,kind};}}
+  const existing=fs.readdirSync(path.join(directory,'weapons')).filter(f=>!f.includes('@')).map(f=>JSON.parse(fs.readFileSync(path.join(directory,'weapons',f),'utf8'))).find(e=>e.weapon.id===w.id&&((e.weapon.level||1)===(w.level||1)));
+  if(existing){profile.weaponAdapters??={};profile.weaponAdapters[existing.id]={weapon:{...(existing.mountType==='handheld'?{}:{muzzle:structuredClone(w.muzzle)}),displayIndex:w.displayIndex,readyDisplayIndex:w.readyDisplayIndex}};if(existing.compatibleUnits&&!existing.compatibleUnits.includes(id)){existing.compatibleUnits.push(id);save(path.join(directory,'weapons',existing.id+'.json'),existing);}return {key:existing.id,kind:existing.mountType};}
   let key=w.id,weapon=structuredClone(w);if(kind==='fixed'){weapon.switchAnimation=false;weapon.tuning.switchTime=.1;}
   if(fs.existsSync(path.join(directory,'weapons',key+'.json')))key+='@'+id;
   const candidates=kind==='handheld'?model.unit.layers.filter(l=>l.name===w.muzzle?.layer||w.muzzle?.mounts?.some(m=>m.layer===l.name)||l.name===w.id||(w.type==='melee'&&!l.name.startsWith('Body_')&&l.visibleWhen?.weaponDisplayIndex===w.displayIndex&&(!l.visibleWhen.heldWeapon||l.visibleWhen.heldWeapon===w.id)&&!l.texture.startsWith(id+'_'))||l.visibleWhen?.heldWeapon===w.id):[];
@@ -20,11 +23,13 @@ export function registerModel(model){
   initializeWeaponDefaults(entry,JSON.parse(fs.readFileSync(path.join(directory,'templates.json'),'utf8')).importDefaults);
   save(path.join(directory,'weapons',key+'.json'),entry);return {key,kind};
  }
- for(const [slot,w] of model.weapons.entries()){const {key,kind}=register(w);if(kind==='handheld'){c.handheldSlots[slot]=key;c.allowedWeapons.push(key);profile.originalSlots[slot]=key;}else c.fixedSlots[slot]=key;}
- c.actions=model.skills.map(w=>register(w).key);
+ for(const [slot,w] of model.weapons.entries()){if(/^Common_Push/.test(w.id))continue;const {key,kind}=register(w);if(kind==='handheld'){c.handheldSlots[slot]=key;c.allowedWeapons.push(key);profile.originalSlots[slot]=key;}else c.fixedSlots[slot]=key;}
+ for(const w of model.skills){if(/^Common_Push/.test(w.id))continue;const {key}=register(w);c.actions.push(key);}
+
  for(const kit of c.kits)delete kit.weapons;profile.originalKits=c.kits;
  for(const key of ['name','stats','attackBonuses','defenses','shield','boostCapacity','mobility','combatRole','resistanceImportVersion','durabilityImportVersion','energyImportVersion'])if(model.unit[key]!=null)c.attributes[key]=model.unit[key];
  c.attributes={...c.attributes,...projectWarAttributes(c.attributes)};
+ registerImportedShield(c,profile);
  save(file,c);save(path.join(directory,'profiles',id+'.json'),profile);
  const blueprint=structuredClone(model);blueprint.weapons=[];blueprint.skills=[];blueprint.animations={};save(path.join(directory,'roster',id+'.json'),blueprint);
 }

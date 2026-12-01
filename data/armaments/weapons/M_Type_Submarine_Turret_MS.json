@@ -4,7 +4,8 @@
   "sourceUnit": "M_Type_Submarine",
   "mountType": "handheld",
   "compatibleUnits": [
-    "M_Type_Submarine"
+    "M_Type_Submarine",
+    "M_Type_Submarine_ZEON"
   ],
   "weapon": {
     "name": "舰载导弹发射器",

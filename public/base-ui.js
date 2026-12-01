@@ -1,3 +1,6 @@
+import {unitRadarRatings} from './unit-radar.js';
+import {factionMatches} from './faction-rules.js';
+import {installFactionFilter} from './faction-filter.js';
 import {matchesLocalized,translate,language} from './i18n.js';
 import {tagLabel,slotLabel} from './player-labels.js';
 import {signedModifier,reducedTurnSpeed} from './equipment-penalties.js';
@@ -228,6 +231,7 @@ export class BaseUI {
     const options=(id,values,value)=>{for(const [key,label] of values)$(id).add(new Option(label,key));$(id).value=value;};
     const tags=inventoryUnits(this.profile).flatMap(id=>unitData(this.data,id).unit.tags||[]);
     options("unitFaction",[["","\u5168\u90e8\u9635\u8425"],...[...new Set(tags.filter(t=>['EFSF','ZEON','PMC','OMNI','ZAFT','ORB'].includes(t)))].map(t=>[t,{EFSF:'\u5730\u7403\u8054\u90a6',ZEON:'\u5409\u7fc1',PMC:'民间军事公司',OMNI:'地球联合军',ZAFT:'扎夫特',ORB:'奥布'}[t]])],filters.faction);
+    installFactionFilter($("unitFaction"),tags);
     options("unitEra",[["","\u5168\u90e8\u5e74\u4ee3"],...[...new Set(tags.filter(t=>/^(?:\d{4}T\d+|(?:CE|UC)_\d{4}_T\d+)$/.test(t)))].sort().map(t=>[t,tagLabel(t)])],filters.era);
     options("unitRole",[["","\u5168\u90e8\u5c5e\u6027"],["raid","\u7a81\u51fb"],["general","\u6cdb\u7528"],["support","\u652f\u63f4"],["normal","\u4e00\u822c"]],filters.role);
     options("unitSort",[["stock","\u5e93\u5b58\u987a\u5e8f"],["cost-up","费用 \u4f4e\u5230\u9ad8"],["cost-down","费用 \u9ad8\u5230\u4f4e"],["name","\u540d\u79f0\u6392\u5e8f"]],filters.sort);
@@ -242,24 +246,15 @@ export class BaseUI {
     const infoTabs = document.createElement("div");
     infoTabs.className = "unit-info-tabs";
     stats.before(infoTabs);
-    const roster = UNIT_IDS.map(id=>unitData(this.data,id).unit);
-    const walk=v=>v.mobility?v.mobility.moveSpeed*v.mobility.worldScale:v.sourceStats.walkSpeed*240;
+    const roster=UNIT_IDS.map(id=>unitData(this.data,id).unit);
     const boost=v=>Math.max(0,(v.mobility?v.mobility.boostSpeed*v.mobility.worldScale:v.sourceStats.boostSpeed*240)+(v.equipmentBoostSpeedPenalty||0));
-    // Weighted roster-relative ratings; raw values remain on the performance tab.
-    const rating=(v,parts)=>Math.round(100*parts.reduce((sum,[get,weight])=>sum+weight*Math.max(0,get(v))/Math.max(1,...roster.map(get)),0)/parts.reduce((sum,[,weight])=>sum+weight,0));
-    const axes = [
-      ["\u8010\u4e45",v=>rating(v,[[x=>x.stats.hp,.8],[x=>x.shield.hp,.2]])],
-      ["\u673a\u52a8",v=>rating(v,[[walk,.65],[x=>reducedTurnSpeed(x,x.mobility?.moveRotateSpeed??110),.35]])],
-      ["\u653b\u51fb",v=>rating(v,[[x=>100+x.attackBonuses.shooting,.35],[x=>100+x.attackBonuses.beam,.075],[x=>100+x.attackBonuses.shell,.075],[x=>100+x.attackBonuses.melee,.5]])],
-      ["\u7eed\u822a",v=>rating(v,[[x=>x.stats.en,1]])],
-      ["\u9632\u5fa1",v=>rating(v,[[x=>['shell','beam','melee','dp'].reduce((n,k)=>n+(x.defenses[k]?.percent??0),0),.7],[x=>['shell','beam','melee','dp'].reduce((n,k)=>n+(x.defenses[k]?.flat??0),0),.3]])],
-      ["\u63a8\u8fdb",v=>rating(v,[[boost,.4],[x=>x.boostCapacity??100,.4],[x=>x.duel?.boostRecoverSpeed??25,.2]])],
-    ];
+    const radarScores=unitRadarRatings(u,unitData(this.data,'RX_78_2').unit);
+    const axes=['\u8010\u4e45','\u673a\u52a8','\u653b\u51fb','\u7eed\u822a','\u9632\u5fa1','\u63a8\u8fdb'].map((label,i)=>[label,()=>radarScores[i]]);
     const point=(i,r)=>[200+Math.cos(-Math.PI/2+i*Math.PI/3)*r,160+Math.sin(-Math.PI/2+i*Math.PI/3)*r];
     const polygon=r=>axes.map((_,i)=>point(i,r).join(",")).join(" ");
     const values=axes.map(([,get],i)=>point(i,100*Math.max(0,Math.min(1,(get(u)||0)/100))).join(",")).join(" ");
     stats.className="unit-radar";
-    stats.innerHTML=`<svg viewBox="0 0 400 320" role="img" aria-label="\u5355\u4f4d\u516d\u7ef4\u56fe">
+    stats.innerHTML=`<svg viewBox="0 0 400 320" title="RX-78-2 &#215;3 = 100" role="img" aria-label="\u5355\u4f4d\u516d\u7ef4\u56fe">
       ${[.25,.5,.75,1].map(r=>`<polygon class="radar-grid" points="${polygon(100*r)}"/>`).join("")}
       ${axes.map((_,i)=>{const [x,y]=point(i,100);return `<line class="radar-grid" x1="200" y1="160" x2="${x}" y2="${y}"/>`}).join("")}
       <polygon class="radar-values" points="${values}"/>
@@ -529,7 +524,7 @@ export class BaseUI {
     {
       const own=this.unitFilters||{};
       const role=pick!==null?$("formationFilter").value:own.role,query=(pick!==null?$("formationSearch").value:own.query||"").trim().toLocaleLowerCase(),sort=pick!==null?$("formationSort").value:own.sort;
-      entries=entries.filter(([serial,id])=>{const u=unitData(this.data,id).unit;return (pick!==null||((!own.faction||(u.tags||[]).includes(own.faction))&&(!own.era||(u.tags||[]).includes(own.era))))&&(!role||u.combatRole===role)&&(!query||matchesLocalized(query,u.name,id));});
+      entries=entries.filter(([serial,id])=>{const u=unitData(this.data,id).unit;return (pick!==null||(factionMatches(u,own.faction)&&(!own.era||(u.tags||[]).includes(own.era))))&&(!role||u.combatRole===role)&&(!query||matchesLocalized(query,u.name,id));});
       entries.sort((a,b)=>{const x=unitData(this.data,a[1]).unit,y=unitData(this.data,b[1]).unit;return Number(!!x.wip)-Number(!!y.wip)||(sort==="cost-up"?loadoutCost(this.data,a[1],a[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[a[1]])-loadoutCost(this.data,b[1],b[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[b[1]]):sort==="cost-down"?loadoutCost(this.data,b[1],b[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[b[1]])-loadoutCost(this.data,a[1],a[1]===this.profile.unit?this.profile.kit:this.profile.loadouts?.[a[1]]):sort==="name"?translate(x.name).localeCompare(translate(y.name),language()):a[0]-b[0]);});
     }
     for(const [serial,id] of entries){

@@ -102,5 +102,24 @@
     "worldScale": 240,
     "shield": {},
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "FalmerClass_Turret_BeamCannon",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "FalmerClass_Turret_MS",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "FalmerClass_Turret_AMS",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
   }
 }

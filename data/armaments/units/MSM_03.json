@@ -28,9 +28,7 @@
       4
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "战蟹",
     "stats": {
@@ -141,5 +139,27 @@
     "baseTurnSpeed": 1.5,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": true,
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_Double_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MSM_03_ChestBeam",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MSM_03_SMS",
+        "role": "secondary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "1": []
+  }
 }

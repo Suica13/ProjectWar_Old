@@ -2,17 +2,17 @@
   "unit": "Thoroughbred",
   "wip": true,
   "allowedWeapons": [
-    "PegasusClass_Turret_Cannon@Thoroughbred",
-    "PegasusClass_Turret_MegaBeamCannon@Thoroughbred"
+    "PegasusClass_Turret_Cannon",
+    "PegasusClass_Turret_MegaBeamCannon"
   ],
   "handheldSlots": {
-    "1": "PegasusClass_Turret_Cannon@Thoroughbred",
-    "3": "PegasusClass_Turret_MegaBeamCannon@Thoroughbred"
+    "1": "PegasusClass_Turret_Cannon",
+    "3": "PegasusClass_Turret_MegaBeamCannon"
   },
   "fixedSlots": {
     "0": "Empty",
-    "2": "PegasusClass_Turret_AA@Thoroughbred",
-    "4": "PegasusClass_Turret_AMS@Thoroughbred"
+    "2": "PegasusClass_Turret_AA",
+    "4": "PegasusClass_Turret_AMS"
   },
   "kitMelee": {},
   "kits": [
@@ -104,5 +104,29 @@
     "worldScale": 240,
     "shield": {},
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "PegasusClass_Turret_Cannon",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "PegasusClass_Turret_MegaBeamCannon",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "PegasusClass_Turret_AA",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "PegasusClass_Turret_AMS",
+        "role": "secondary",
+        "order": 2
+      }
+    ]
   }
 }

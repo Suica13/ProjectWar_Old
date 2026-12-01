@@ -1,0 +1,52 @@
+{
+  "id": "OMNI_GAT-X102_Shield",
+  "name": "OMNI_GAT-X102_Shield",
+  "texture": "OMNI_GAT-X102_Shield.png",
+  "textureHash": "4dc2ef2af3ec5108f9177f4d04371eabfa711e982522466b1fc77ec87f2c8030",
+  "art": "shared/equipment/4dc2ef2af3ec5108f9177f4d04371eabfa711e982522466b1fc77ec87f2c8030.png",
+  "layer": {
+    "name": "Shield",
+    "texture": "OMNI_GAT-X102_Shield.png",
+    "bone": "LeftArm",
+    "order": 6,
+    "scale": 0.85,
+    "rotation": 0,
+    "offset": {
+      "x": -5.5,
+      "y": 6
+    },
+    "visibleWhen": {
+      "shieldVisible": true
+    },
+    "requiredParts": [
+      "leftArm"
+    ]
+  },
+  "hp": 10000,
+  "defenses": {
+    "shell": {
+      "percent": 5,
+      "flat": 12.5
+    },
+    "beam": {
+      "percent": 5,
+      "flat": 12.5
+    },
+    "melee": {
+      "percent": 2.5,
+      "flat": 75
+    },
+    "dp": {
+      "percent": 5,
+      "flat": 12.5
+    }
+  },
+  "hitbox": {
+    "width": 14,
+    "length": 62
+  },
+  "costIncrement": 25,
+  "boostSpeedPenalty": -15,
+  "turnSpeedPenalty": -5,
+  "mobilityModifierVersion": 1
+}

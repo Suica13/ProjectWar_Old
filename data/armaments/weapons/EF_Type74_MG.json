@@ -4,7 +4,8 @@
   "sourceUnit": "Type74",
   "mountType": "handheld",
   "compatibleUnits": [
-    "Type74"
+    "Type74",
+    "Type74Kai"
   ],
   "weapon": {
     "name": "机枪",

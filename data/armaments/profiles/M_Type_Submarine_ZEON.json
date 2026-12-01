@@ -105,7 +105,7 @@
     }
   },
   "originalSlots": {
-    "1": "M_Type_Submarine_Turret_MS@M_Type_Submarine_ZEON"
+    "1": "M_Type_Submarine_Turret_MS"
   },
   "originalKitMelee": {},
   "originalKitSlots": {
@@ -122,5 +122,49 @@
       "name": "标准装备",
       "cost": 0
     }
-  ]
+  ],
+  "weaponAdapters": {
+    "M_Type_Submarine_Turret_AMS": {
+      "weapon": {
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_M_Type_Submarine_Turret_AMS_L1",
+              "offset": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            {
+              "bone": "Turret_M_Type_Submarine_Turret_AMS_R1",
+              "offset": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            {
+              "bone": "Turret_M_Type_Submarine_Turret_AMS_L2",
+              "offset": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            {
+              "bone": "Turret_M_Type_Submarine_Turret_AMS_R2",
+              "offset": {
+                "x": 0,
+                "y": 0
+              }
+            }
+          ]
+        },
+        "requiredParts": []
+      }
+    },
+    "M_Type_Submarine_Turret_MS": {
+      "weapon": {
+        "requiredParts": []
+      }
+    }
+  }
 }

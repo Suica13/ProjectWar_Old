@@ -90,9 +90,7 @@
       8
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "钢加农重装型D",
     "stats": {
@@ -197,5 +195,106 @@
   "shieldId": "EF_GroundTypeShield_SW_B",
   "shieldBindings": {
     "EF_GroundTypeShield_SW_B.png": "EF_GroundTypeShield_SW_B"
+  },
+  "kitEquipment": {
+    "kit_4": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleCannon",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "EF_RX_77_2_BR",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Grenade_B",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "Common_MortarDouble_Lv2",
+        "role": "primary",
+        "order": 4
+      }
+    ],
+    "kit_6": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleCannon",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "EF_90mmMG_Lv2",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Grenade_B",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "Common_MortarDouble_Lv2",
+        "role": "primary",
+        "order": 4
+      }
+    ],
+    "kit_5": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleCannon",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "EF_BalzacBazooka",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Grenade_B",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "Common_MortarDouble_Lv2",
+        "role": "primary",
+        "order": 4
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "4": []
   }
 }

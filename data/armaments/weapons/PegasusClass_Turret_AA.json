@@ -4,7 +4,10 @@
   "sourceUnit": "PegasusClass",
   "mountType": "fixed",
   "compatibleUnits": [
-    "PegasusClass"
+    "PegasusClass",
+    "BlancRival",
+    "Thoroughbred",
+    "WhiteBase"
   ],
   "weapon": {
     "name": "对空机枪",

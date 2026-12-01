@@ -1,14 +1,11 @@
 {
   "unit": "ZN_APC",
   "wip": true,
-  "allowedWeapons": [
-    "ZN_APC_MG@ZN_APC"
-  ],
-  "handheldSlots": {
-    "1": "ZN_APC_MG@ZN_APC"
-  },
+  "allowedWeapons": [],
+  "handheldSlots": {},
   "fixedSlots": {
     "0": "Empty",
+    "1": "ZN_APC_MG",
     "2": "Empty"
   },
   "kitMelee": {},
@@ -97,5 +94,14 @@
     "worldScale": 240,
     "shield": {},
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "ZN_APC_MG",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
   }
 }

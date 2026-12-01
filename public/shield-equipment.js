@@ -23,12 +23,14 @@ export function applyShield(model,key){
  if(!model.shieldEquipment)return model;
  const s=key?model.shieldLibrary?.[key]:null;
  if(key&&!s)throw Error('Unknown shield '+key);
- const native=model.unit.layers.filter(l=>l.visibleWhen?.shieldVisible);
- const layers=model.unit.layers.filter(l=>!l.visibleWhen?.shieldVisible);
+ const isShield=l=>l.visibleWhen?.shieldVisible||l.name==='Shield_PS';
+ const native=model.unit.layers.filter(l=>isShield(l)&&l.visibleWhen?.phaseShiftActive!==true);
+ const layers=model.unit.layers.filter(l=>!isShield(l));
  if(s){const layer=clone(native[0]||s.layer);if(layer){
   if(!model.unit.skeleton?.[layer.bone]&&!native.length)layer.bone=model.unit.skeleton?.LeftArm?'LeftArm':'Body';
   layer.name=native[0]?.name||'Equipped_Shield';layer.texture='Shield_'+key;layer.shieldId=key;layer.shieldHitbox=clone(s.hitbox);layer.hidden=false;
-  layer.visibleWhen={shieldVisible:true};layers.push(layer);
+  layer.visibleWhen={shieldVisible:true,...(s.phaseArt?{phaseShiftActive:false}:{})};layers.push(layer);
+  if(s.phaseArt){const phase=clone(layer);phase.name=layer.name+'_PS';phase.texture='Shield_'+key+'_PS';phase.visibleWhen={shieldVisible:true,phaseShiftActive:true};layers.push(phase);}
  }}
  return {...model,unit:{...model.unit,layers,shield:s?{id:key,hp:s.hp,defenses:clone(s.defenses)}:{hp:0,defenses:{}}}};
 }

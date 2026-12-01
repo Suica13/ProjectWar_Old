@@ -51,6 +51,8 @@ test(
         }),
       );
       await waitFor(()=>a.messages?.filter(m=>m.type==="room").at(-1)?.players.length===2);
+      a.send(JSON.stringify({type:"room_rules",rules:{submode:"order",factionRestriction:false}}));
+      await waitFor(()=>a.messages?.filter(m=>m.type==="room").at(-1)?.rules?.factionRestriction===false);
       b.send(JSON.stringify({ type: "add_bot", team: 0 }));
       await new Promise((r) => setTimeout(r, 40));
       assert.equal(

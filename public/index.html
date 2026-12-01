@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="application-version" content="0.3.32" />
-    <title>ProjectWar 0.3.32</title>
+    <meta name="application-version" content="0.3.33" />
+    <title>ProjectWar 0.3.33</title>
     <style id="boot-style">
       html[data-boot] { background:#080f17; }
       html[data-boot] #viewport { visibility:hidden!important; pointer-events:none!important; }
@@ -123,9 +123,9 @@
           PROJECT WAR<small>战术作战</small>
         </div>
         <div class="shell-primary">
-          <button data-section="lobby" aria-pressed="true">大厅<small>作战大厅</small></button
-          ><button data-section="base" aria-pressed="false">基地<small>基地设施</small></button>
-        <button data-section="contact" disabled aria-pressed="false" title="&#26242;&#26410;&#24320;&#25918;">&#32852;&#32476;<small>联络中心</small></button><button data-section="catalog" aria-pressed="false">&#22270;&#37492;<small>单位图鉴</small></button>
+          <button data-section="lobby" aria-pressed="true">大厅<small translate="no">BATTLE LOBBY</small></button
+          ><button data-section="base" aria-pressed="false">基地<small translate="no">BASE FACILITIES</small></button>
+        <button data-section="contact" disabled aria-pressed="false" title="&#26242;&#26410;&#24320;&#25918;">&#32852;&#32476;<small translate="no">CONTACT CENTER</small></button><button data-section="catalog" aria-pressed="false">&#22270;&#37492;<small translate="no">UNIT CATALOG</small></button>
         </div>
         <nav id="baseNav">
           <button data-page="lobby" aria-pressed="true">作战大厅 <small>作战大厅</small></button>
@@ -188,14 +188,17 @@
             <header class="room-heading"><h2 id="currentRoomName"></h2><span id="roomPopulation"></span></header>
             <div class="room-main"><div id="roomSeats"><div id="roster"></div><button id="addAllyAI">+ AI</button><button id="addEnemyAI">+ AI</button></div></div>
             <aside id="roomSettings">
-              <h3>作战设置</h3><label class="room-rule">游戏模式<strong>战力战</strong></label>
+              <h3>作战设置</h3><label class="room-rule">游戏模式<strong>阵营战</strong></label>
+              <label class="room-rule">子模式<select id="roomSubmode"><option value="order">守序 vs 反抗</option><option value="UC0079">UC0079</option><option value="CE0071" disabled>CE0071 · 未开放</option></select></label>
+              <div id="roomFactionSummary"></div>
               <canvas id="roomMapPreview" width="560" height="360"></canvas>
               <div class="room-map-caption"><strong id="roomMapName">城市对战</strong><span>地图</span></div>
               <dl><dt>费用 上限</dt><dd>不限</dd><dt>战斗时间</dt><dd>10 分钟</dd><dt>初始战力</dt><dd id="roomStrength">2000 × 参战人数</dd><dt>复活倍率</dt><dd>100%</dd></dl>
+              <label class="room-rule">阵营限制<select id="roomFactionRestriction"><option value="on">开启</option><option value="off">关闭</option></select></label>
               <button id="roomDetails" type="button">⚙　详细设置</button>
               <small class="room-rule-note">AI 普通 · 友军伤害关闭</small>
             </aside>
-            <div class="roomActions"><button id="leaveRoom">退出房间</button><span id="roomFooterSummary">战力战 / 城市对战</span><button id="removeAllAI">移除全部 AI</button><button id="roomFormation">确认编组</button><button id="ready">准备</button><button id="sortie">开始作战</button></div>
+            <div class="roomActions"><button id="leaveRoom">退出房间</button><span id="roomFooterSummary">阵营战 / 城市对战</span><button id="removeAllAI">移除全部 AI</button><button id="roomFormation">确认编组</button><button id="ready">准备</button><button id="sortie">开始作战</button></div>
             <dialog id="roomRulesDialog"><h2>作战规则</h2><dl><dt>队伍容量</dt><dd>25 人 / 队</dd><dt>战斗时间</dt><dd>10 分钟</dd><dt>初始战力</dt><dd>2000 × 参战人数</dd><dt>单位复活</dt><dd>按单位费用 × 0.2 秒计算</dd><dt>阵亡等待</dt><dd>10 秒</dd><dt>AI 难度</dt><dd>普通</dd></dl><button data-close="roomRulesDialog">关闭</button></dialog>
           </div>
         </section>

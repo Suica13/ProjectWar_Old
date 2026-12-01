@@ -28,9 +28,7 @@
       4
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "量产型钢坦克",
     "stats": {
@@ -159,17 +157,40 @@
         "key": "EF_RX_75R_DoubleMG",
         "role": "secondary",
         "order": 2
-      },
-      {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 3
       }
     ]
   },
   "transformedWeaponSlots": {
     "0": [
       "Common_MortarDouble_RX_75R"
+    ],
+    "1": []
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BF_B_Common_Idle",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_RX_75R_Cannon",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "EF_RX_75R_DoubleMG",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "Common_MortarDouble_RX_75R",
+        "role": "primary",
+        "order": 2
+      }
     ]
+  },
+  "mainWeaponSlots": {
+    "2": []
   }
 }

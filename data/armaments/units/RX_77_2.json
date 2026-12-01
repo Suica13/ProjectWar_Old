@@ -68,9 +68,7 @@
       4
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "钢加农",
     "stats": {
@@ -213,11 +211,28 @@
         "key": "Common_DoubleVulcan_MS_Lv2",
         "role": "secondary",
         "order": 2
+      }
+    ],
+    "kit_4": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
       },
       {
-        "key": "Common_Push_A",
+        "key": "EF_RX_77_2_BR",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "EF_RX_77_2_MS",
         "role": "secondary",
-        "order": 3
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "secondary",
+        "order": 2
       }
     ]
   },
@@ -257,6 +272,7 @@
     "2": [
       "Common_MortarDouble_Lv2",
       "Reserved_primary_3"
-    ]
+    ],
+    "3": []
   }
 }

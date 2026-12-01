@@ -7842,5 +7842,12 @@
       "name": "导弹发射器套件",
       "cost": 0
     }
-  ]
+  ],
+  "weaponAdapters": {
+    "none": {
+      "weapon": {
+        "readyDisplayIndex": 0
+      }
+    }
+  }
 }

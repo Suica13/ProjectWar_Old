@@ -1,0 +1,55 @@
+{
+  "id": "ZAFT_ZGMF_600_Shield_B",
+  "name": "ZAFT_ZGMF_600_Shield_B",
+  "texture": "ZAFT_ZGMF_600_Shield_B.png",
+  "textureHash": "daa589bc36f2db21200cd296585459ae093ad57c992436af5fca884c4c2a640c",
+  "art": "units/ZGMF_600/textures/ZAFT_ZGMF_600_Shield_B.png",
+  "layer": {
+    "name": "Shield",
+    "texture": "ZAFT_ZGMF_600_Shield_B.png",
+    "bone": "LeftArm",
+    "order": 4.5,
+    "scale": 0.85,
+    "rotation": 0,
+    "offset": {
+      "x": -7,
+      "y": 7
+    },
+    "visibleWhen": {
+      "shieldVisible": true,
+      "weaponDisplayIndex": {
+        "not": 1
+      }
+    },
+    "requiredParts": [
+      "leftArm"
+    ]
+  },
+  "hp": 10000,
+  "defenses": {
+    "shell": {
+      "percent": 5,
+      "flat": 17.5
+    },
+    "beam": {
+      "percent": 2.5,
+      "flat": 17.5
+    },
+    "melee": {
+      "percent": 2.5,
+      "flat": 87.5
+    },
+    "dp": {
+      "percent": 5,
+      "flat": 12.5
+    }
+  },
+  "hitbox": {
+    "width": 14,
+    "length": 62
+  },
+  "costIncrement": 25,
+  "boostSpeedPenalty": -15,
+  "turnSpeedPenalty": -5,
+  "mobilityModifierVersion": 1
+}

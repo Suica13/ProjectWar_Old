@@ -4,7 +4,9 @@
   "sourceUnit": "PegasusClass",
   "mountType": "handheld",
   "compatibleUnits": [
-    "PegasusClass"
+    "PegasusClass",
+    "Thoroughbred",
+    "WhiteBase"
   ],
   "weapon": {
     "name": "舰载光束炮",

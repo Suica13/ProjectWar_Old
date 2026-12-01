@@ -10,6 +10,13 @@ export function audioPath(file) {
 export class BattleAudio {
   constructor(data) {
     this.data = data;this.data.audio.tankMovement=TANK_SOUND;
+    Object.assign(this.data.audio,{
+      meleeClash:{file:'sounds/Cqb_Hit_1.ogg',volume:.45},
+      meleeClashLoop:{file:'sounds/Stun_1.ogg',volume:.22},
+      meleeClashWin:{...data.audio.chargeReady,file:'sounds/MeleeSuppressionSuccess.wav'},
+      meleeClashDraw:{file:'sounds/Daze_1.ogg',volume:.45},
+    });
+    this.clashLoops=new Map();
     this.context = null;
     this.buffers = new Map();
     this.steps = new Map();
@@ -139,6 +146,17 @@ export class BattleAudio {
       this.counts.dryFire++;
   }
   update(actors, listener, time, enabled) {
+    const activeClashes=new Set();
+    for(const a of actors){
+      const c=a.clash;if(!enabled||!c||activeClashes.has(c.id)||a.hp<=0||a.stun)continue;
+      const other=actors.find(b=>b.id===c.other);if(!other?.clash||other.clash.id!==c.id||other.hp<=0||other.stun)continue;
+      const point={x:a.x+c.contactX,y:a.y+c.contactY},distance=listener?Math.hypot(point.x-listener.x,point.y-listener.y):0;
+      if(distance>1500)continue;activeClashes.add(c.id);
+      if(!this.clashLoops.has(c.id)){const voice=this.play(this.data.audio.meleeClashLoop,point,listener,1,true);if(voice)this.clashLoops.set(c.id,voice);}
+      const voice=this.clashLoops.get(c.id);
+      if(voice&&this.context){voice.gain.gain.setTargetAtTime(this.data.audio.meleeClashLoop.volume*volume('sfx')/(1+(distance/650)**2),this.context.currentTime,.03);voice.pan.pan.setTargetAtTime(listener?Math.max(-.85,Math.min(.85,(point.x-listener.x)/900)):0,this.context.currentTime,.03);}
+    }
+    for(const [id,voice]of this.clashLoops)if(!activeClashes.has(id)){voice.stop();this.clashLoops.delete(id);}
     const threatened =
       enabled &&
       listener?.hp > 0 &&
@@ -248,6 +266,8 @@ export class BattleAudio {
     this.wasThreatened = false;
     for (const s of this.steps.values()) s.voice?.stop();
     for (const v of this.loops.values()) v.stop();
+    for(const voice of this.clashLoops.values())voice.stop();
+    this.clashLoops.clear();
     this.steps.clear();
     this.loops.clear();
   }

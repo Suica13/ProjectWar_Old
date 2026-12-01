@@ -64,9 +64,7 @@
       1
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "轻装吉姆",
     "stats": {
@@ -162,5 +160,44 @@
   "shieldId": "EF_GroundTypeShield_Orange_B",
   "shieldBindings": {
     "EF_GroundTypeShield_Orange_B.png": "EF_GroundTypeShield_Orange_B"
+  },
+  "kitEquipment": {
+    "beam_gun": [
+      {
+        "key": "EF_BeamSaber_BF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_BOWA_BeamGun",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "machine_gun": [
+      {
+        "key": "EF_BeamSaber_BF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_90mmMG",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
   }
 }

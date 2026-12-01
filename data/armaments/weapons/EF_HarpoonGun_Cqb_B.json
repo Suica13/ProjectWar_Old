@@ -13,9 +13,10 @@
     "sourceName": "EF_HarpoonGun_Cqb_B",
     "slot": "secondary",
     "clip": "Common_Melee_B",
-    "damagePerShot": 5000,
+    "damagePerShot": 13750,
     "damageComponents": {
-      "melee": 5000
+      "melee": 6875,
+      "meleeShell": 6875
     },
     "hitsPerShot": 1,
     "attack": {
@@ -61,7 +62,7 @@
     "nativePayload": {
       "CqbDamage": 2750,
       "CqbShellDamage": 2750,
-      "DpDamage": 300,
+      "DpDamage": 750,
       "WeaponAccuracy": 125,
       "PartBreakModifier": 0.75,
       "CockpitBreakModifier": 1.25,
@@ -168,18 +169,18 @@
     "reloadEnergy": 0,
     "infiniteAmmo": true,
     "icon": "ui/weapon-icons/Cqb_1.png",
-    "template": "native_import_EF_HarpoonGun_Cqb_B",
+    "template": "melee_native_EF_HarpoonGun_Cqb_B",
     "meleeEffects": [
       [
-        "Cqb_Fire_1_Pink_R"
+        "Cqb_Fire_2_White_R"
       ]
     ],
     "costIncrement": 25,
     "damageProfile": {
       "direct": {
         "components": {
-          "melee": 6250,
-          "meleeBeam": 6250
+          "melee": 6875,
+          "meleeShell": 6875
         },
         "dp": 750
       }
@@ -235,7 +236,8 @@
     "hitMultiplier": 1,
     "hitBonus": 0,
     "actionCost": 2,
-    "balanceStatus": "placeholder"
+    "balanceStatus": "placeholder",
+    "balanceReference": "native-melee-x2.5"
   },
   "presentation": {
     "layers": [],

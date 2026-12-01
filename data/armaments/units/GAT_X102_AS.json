@@ -3,19 +3,19 @@
   "wip": true,
   "allowedWeapons": [
     "EF_BeamSaber_A",
-    "OMNI_GAT_X102_BR@GAT_X102_AS",
+    "OMNI_GAT_X102_BR",
     "EF_BeamSaber_A_Lv2"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_A",
-    "4": "OMNI_GAT_X102_BR@GAT_X102_AS",
+    "4": "OMNI_GAT_X102_BR",
     "7": "EF_BeamSaber_A_Lv2"
   },
   "fixedSlots": {
-    "1": "Common_Railgun@GAT_X102_AS",
-    "2": "none@GAT_X102_AS",
+    "1": "Common_Railgun_Lv2",
+    "2": "none",
     "3": "OMNI_GAT_X102_AS_MS",
-    "5": "Common_DoubleVulcan_MS@GAT_X102_AS",
+    "5": "Common_DoubleVulcan_MS_Lv2",
     "6": "PhaseShiftSwitch"
   },
   "kitMelee": {},
@@ -38,9 +38,7 @@
       5
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "决斗高达[AS]",
     "stats": {
@@ -105,6 +103,10 @@
       }
     },
     "boostCapacity": 115,
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1,
     "mobility": {
       "moveSpeed": 0.7541666666666667,
       "boostSpeed": 1.6083333333333332,
@@ -128,11 +130,7 @@
         "shieldBoostSpeedPerBuff": 0.95
       },
       "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
-    },
-    "combatRole": "general",
-    "resistanceImportVersion": 1,
-    "durabilityImportVersion": 1,
-    "energyImportVersion": 1
+    }
   },
   "kitEquipment": {
     "standard": [
@@ -142,17 +140,17 @@
         "order": 1
       },
       {
-        "key": "OMNI_GAT_X102_BR@GAT_X102_AS",
+        "key": "OMNI_GAT_X102_BR",
         "role": "primary",
         "order": 2
       },
       {
-        "key": "Common_DoubleVulcan_MS@GAT_X102_AS",
+        "key": "Common_DoubleVulcan_MS_Lv2",
         "role": "primary",
         "order": 3
       },
       {
-        "key": "Common_Railgun@GAT_X102_AS",
+        "key": "Common_Railgun_Lv2",
         "role": "secondary",
         "order": 1
       },
@@ -170,14 +168,17 @@
   },
   "secondaryWeaponSlots": {
     "2": [
-      "PhaseShiftSwitch",
-      "Common_Push_A"
+      "PhaseShiftSwitch"
     ]
   },
   "mainWeaponSlots": {
     "0": [
-      "Common_Push_A",
       "EF_BeamSaber_A_Lv2"
     ]
-  }
+  },
+  "shieldId": "OMNI_GAT-X102_Shield",
+  "shieldCandidates": [
+    "OMNI_GAT-X102_Shield"
+  ],
+  "defaultShield": "OMNI_GAT-X102_Shield"
 }

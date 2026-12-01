@@ -2,11 +2,11 @@
   "unit": "GallopClass",
   "wip": true,
   "allowedWeapons": [
-    "Common_Turret_Mortar_DabudeClass@GallopClass",
+    "Common_Turret_Mortar_DabudeClass",
     "GallopClass_Turret_Cannon"
   ],
   "handheldSlots": {
-    "1": "Common_Turret_Mortar_DabudeClass@GallopClass",
+    "1": "Common_Turret_Mortar_DabudeClass",
     "3": "GallopClass_Turret_Cannon"
   },
   "fixedSlots": {
@@ -102,5 +102,24 @@
     "worldScale": 240,
     "shield": {},
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Turret_Mortar_DabudeClass",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "GallopClass_Turret_Cannon",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "GallopClass_Turret_AA",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
   }
 }

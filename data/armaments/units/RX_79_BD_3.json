@@ -2,14 +2,13 @@
   "unit": "RX_79_BD_3",
   "wip": true,
   "allowedWeapons": [
-    "EF_BeamSaber_BF_B@RX_79_BD_3",
     "EF_GroundTypeBeamRifle_LateType"
   ],
   "handheldSlots": {
-    "0": "EF_BeamSaber_BF_B@RX_79_BD_3",
     "1": "EF_GroundTypeBeamRifle_LateType"
   },
   "fixedSlots": {
+    "0": "EF_BeamSaber_BF_B_Lv2",
     "2": "Empty",
     "3": "EF_RX_79_BD_ChestMS_Line",
     "4": "EF_RX_79_BD_ChestMS_Line_R",
@@ -37,9 +36,7 @@
       7
     ]
   },
-  "actions": [
-    "Common_Push_A@RX_79_BD_3"
-  ],
+  "actions": [],
   "attributes": {
     "name": "苍蓝宿命三号机",
     "stats": {
@@ -136,5 +133,42 @@
       "shieldBoostSpeedPerBuff": 0.95
     },
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_79_BD_3/RX_79_BD_3.ini"
+  },
+  "shieldId": "EF_LateStandardTypeShield_BD_3",
+  "shieldCandidates": [
+    "EF_LateStandardTypeShield_BD_3"
+  ],
+  "defaultShield": "EF_LateStandardTypeShield_BD_3",
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "EF_BeamSaber_BF_B_Lv2",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_GroundTypeBeamRifle_LateType",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "EF_RX_79_BD_ChestMS_Line",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "EF_RX_79_BD_ChestMG",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "primary",
+        "order": 3
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "3": []
   }
 }

@@ -27,9 +27,7 @@
       3
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "钢坦克II",
     "stats": {
@@ -141,5 +139,32 @@
     "baseTurnSpeed": 1.35,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": true,
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BF_B_Common_Idle",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_RMV_1_Cannon",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "EF_RMV_1_DoubleMS",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "Common_MortarDouble_Common_Cannon_Shoot_A",
+        "role": "primary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
+  }
 }

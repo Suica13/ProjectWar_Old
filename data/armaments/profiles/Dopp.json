@@ -1844,8 +1844,8 @@
     }
   },
   "originalSlots": {
-    "1": "Common_DoubleVulcan_Dopp@Dopp",
-    "3": "Common_DoubleMS_Dopp@Dopp"
+    "1": "Common_DoubleVulcan_Dopp",
+    "3": "Common_DoubleMS_Dopp"
   },
   "originalKitMelee": {},
   "originalKitSlots": {
@@ -1863,5 +1863,19 @@
       "name": "标准装备",
       "cost": 0
     }
-  ]
+  ],
+  "weaponAdapters": {
+    "Common_DoubleMS_Dopp": {
+      "weapon": {
+        "displayIndex": 0,
+        "requiredParts": []
+      }
+    },
+    "Common_DoubleVulcan_Dopp": {
+      "weapon": {
+        "displayIndex": 0,
+        "requiredParts": []
+      }
+    }
+  }
 }

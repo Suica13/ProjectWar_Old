@@ -52,3 +52,10 @@ export function drawBladeGlow(ctx,image,layer,time,surface=false){
  }
  ctx.restore();
 }
+
+// A double-ended saber is held between its blades, not at a blade tip.
+export const centerGrip=(weapon,layer)=>/TwinBeamSword/.test(weapon?.id||'')||/TwinBeamSword/.test(layer?.texture||'');
+export function meleeGrip(weapon,layer,ends){
+ if(!ends)return null;
+ return centerGrip(weapon,layer)?[(ends[0][0]+ends[1][0])/2,(ends[0][1]+ends[1][1])/2]:ends[1];
+}

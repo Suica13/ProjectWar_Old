@@ -54,9 +54,7 @@
       4
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "老虎飞行实验型",
     "stats": {
@@ -166,5 +164,39 @@
     "baseTurnSpeed": 1.5,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": true,
+  "kitEquipment": {
+    "kit_1": [
+      {
+        "key": "Common_Cqb_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MS_07B_HandMG",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "kit_2": [
+      {
+        "key": "Common_Cqb_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_270mmBazooka",
+        "role": "primary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
+  }
 }

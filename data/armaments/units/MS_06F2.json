@@ -89,9 +89,7 @@
       4
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "扎古II F2后期型",
     "stats": {
@@ -197,5 +195,46 @@
     "baseTurnSpeed": 1.5,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": true,
+  "kitEquipment": {
+    "machine_gun": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_Lv2_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "bazooka": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_360mmBazooka_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "anti_air": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_AntiAir",
+        "role": "primary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
+  }
 }

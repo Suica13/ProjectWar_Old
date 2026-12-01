@@ -33,9 +33,7 @@
       4
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "伊芙利特改",
     "stats": {
@@ -146,5 +144,32 @@
     "baseTurnSpeed": 1.75,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": true,
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "ZN_HeatSword_Double_DBDF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_Shotgun",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_ArmGL",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MS_08TX_Kai_LegMS",
+        "role": "secondary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
+  }
 }

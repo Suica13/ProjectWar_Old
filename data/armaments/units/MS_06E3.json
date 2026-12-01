@@ -32,9 +32,7 @@
       3
     ]
   },
-  "actions": [
-    "Common_Push_A@MS_06E3"
-  ],
+  "actions": [],
   "attributes": {
     "name": "扎古强行侦查型E3",
     "stats": {
@@ -131,5 +129,27 @@
       "shieldBoostSpeedPerBuff": 0.95
     },
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06E3/MS_06E3.ini"
+  },
+  "kitEquipment": {
+    "kit_0": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_AntiAir",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_Panzerfaust",
+        "role": "primary",
+        "order": 3
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "3": []
   }
 }

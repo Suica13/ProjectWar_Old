@@ -4,14 +4,13 @@
   "allowedWeapons": [],
   "handheldSlots": {},
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@TFA_2",
+    "0": "Common_Cqb_BF_B",
     "1": "Common_DoubleCannon_TFA_2",
-    "2": "none@TFA_2",
+    "2": "none",
     "3": "Common_DoubleCannon_TFA_2_L",
     "4": "ZAFT_TFA_2_MG",
     "5": "ZAFT_TFA_2_DMG_L",
-    "6": "Common_DoubleVulcan_MS_TFA_2",
-    "7": "Common_Push_A"
+    "6": "Common_DoubleVulcan_MS_TFA_2"
   },
   "kitMelee": {},
   "kits": [
@@ -34,7 +33,7 @@
     ]
   },
   "actions": [
-    "Common_MortarDouble@TFA_2"
+    "Common_MortarDouble"
   ],
   "attributes": {
     "name": "扎乌特",
@@ -130,8 +129,40 @@
     "energyImportVersion": 1
   },
   "mainWeaponSlots": {
-    "0": [
-      "Common_Push_A"
+    "0": []
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleCannon_TFA_2",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "ZAFT_TFA_2_MG",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "ZAFT_TFA_2_DMG_L",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_TFA_2",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_MortarDouble",
+        "role": "secondary",
+        "order": 3
+      }
     ]
   }
 }

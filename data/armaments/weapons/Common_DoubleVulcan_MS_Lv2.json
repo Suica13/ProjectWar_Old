@@ -13,7 +13,16 @@
     "RX_79_BD_1",
     "RX_79_BD_2",
     "RX_80PR",
-    "RX_80PR_GroundType"
+    "RX_80PR_GroundType",
+    "GAT_X102",
+    "GAT_X102_AS",
+    "GAT_X103",
+    "GAT_X105",
+    "GAT_X105_A",
+    "GAT_X105_L",
+    "GAT_X105_S",
+    "GAT_X207",
+    "GAT_X303"
   ],
   "weapon": {
     "id": "Common_DoubleVulcan_MS",

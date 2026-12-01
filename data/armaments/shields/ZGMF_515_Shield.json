@@ -1,0 +1,52 @@
+{
+  "id": "ZGMF_515_Shield",
+  "name": "ZGMF_515_Shield",
+  "texture": "ZGMF_515_Shield.png",
+  "textureHash": "7235792c23f5b25530dde6e858c9617bc19824729f636520dc2b1fe89f2fd87e",
+  "art": "units/ZGMF_515/textures/ZGMF_515_Shield.png",
+  "layer": {
+    "name": "Shield",
+    "texture": "ZGMF_515_Shield.png",
+    "bone": "LeftArm",
+    "order": 4.5,
+    "scale": 0.75,
+    "rotation": 0,
+    "offset": {
+      "x": 0,
+      "y": 0
+    },
+    "visibleWhen": {
+      "shieldVisible": true
+    },
+    "requiredParts": [
+      "leftArm"
+    ]
+  },
+  "hp": 10000,
+  "defenses": {
+    "shell": {
+      "percent": 0.5,
+      "flat": 0
+    },
+    "beam": {
+      "percent": 0.5,
+      "flat": 0
+    },
+    "melee": {
+      "percent": 0.5,
+      "flat": 0
+    },
+    "dp": {
+      "percent": 0.5,
+      "flat": 0
+    }
+  },
+  "hitbox": {
+    "width": 14,
+    "length": 62
+  },
+  "costIncrement": 25,
+  "boostSpeedPenalty": -15,
+  "turnSpeedPenalty": -5,
+  "mobilityModifierVersion": 1
+}

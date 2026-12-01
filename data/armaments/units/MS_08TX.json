@@ -77,9 +77,7 @@
       5
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "伊芙利特",
     "stats": {
@@ -217,11 +215,40 @@
         "key": "Common_DoubleVulcan_MS",
         "role": "secondary",
         "order": 1
+      }
+    ],
+    "kit_1": [
+      {
+        "key": "ZN_HeatSword_AF",
+        "role": "primary",
+        "order": 1
       },
       {
-        "key": "Common_Push_A",
-        "role": "secondary",
+        "key": "ZN_MMP80MG_Common_Shoot_A",
+        "role": "primary",
         "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "kit_2": [
+      {
+        "key": "ZN_HeatSword_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_360mmBazooka_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS",
+        "role": "secondary",
+        "order": 1
       }
     ]
   },
@@ -239,6 +266,7 @@
     "2": [
       "Common_Grenade_A",
       "Reserved_primary_3"
-    ]
+    ],
+    "3": []
   }
 }

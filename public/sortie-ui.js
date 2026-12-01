@@ -1,3 +1,4 @@
+import {allowedInFactionBattle} from './faction-rules.js';
 import {installMapRadar,refreshMapRadar,DeploymentMapZoom} from './map-radar.js';
 import {equipmentName} from './weapon-loadout.js';
 import {mapBases,resolveDeployment} from './deployment-points.js';
@@ -132,7 +133,7 @@ export class SortieUI {
       }
     };
   }
-  available(){return (this.me?.deploymentRoster??formationLoadouts(this.data,this.base.profile)).map((c,formationSlot)=>({...c,formationSlot})).filter(c=>c.unit&&(this.me?.unitReadyAt?.[c.formationSlot]||0)<=(this.time||0));}
+  available(){return (this.me?.deploymentRoster??formationLoadouts(this.data,this.base.profile)).map((c,formationSlot)=>({...c,formationSlot})).filter(c=>c.unit&&allowedInFactionBattle(unitData(this.data,c.unit).unit,this.lastState?.match.factionRules,this.me?.team)&&(this.me?.unitReadyAt?.[c.formationSlot]||0)<=(this.time||0));}
   syncChoice(){if(this.phase!=="selection")this.actions.selectDeployment?.({unit:this.selected,kit:this.kit(this.selected),formationSlot:this.selectedIndex},this.spawnId);}
   kit(id, index = this.selectedIndex) {
     const roster = this.me?.deploymentRoster || formationLoadouts(this.data,this.base.profile);
@@ -264,8 +265,9 @@ export class SortieUI {
     if(me.hp<=0&&!choices.some(c=>c.formationSlot===this.selectedIndex)&&available){this.selectedIndex=choices[0].formationSlot;this.selected=choices[0].unit;this.syncChoice();}
     for(const card of document.querySelectorAll("#sortieCards button")){
       const index=Number(card.dataset.formationSlot),left=Math.max(0,(me.unitReadyAt?.[index]||0)-state.time);
-      card.disabled=left>0;card.classList.toggle("selected",index===this.selectedIndex);
-      card.querySelector(".unit-ready-countdown").textContent=left>0?`\u6574\u5907\u4e2d ${Math.ceil(left)}秒`:"";
+      const blocked=!allowedInFactionBattle(unitData(this.data,card.dataset.unit).unit,state.match.factionRules,me.team);
+      card.disabled=left>0||blocked;card.classList.toggle("selected",index===this.selectedIndex);
+      card.querySelector(".unit-ready-countdown").textContent=blocked?"不符合阵营规则":left>0?`\u6574\u5907\u4e2d ${Math.ceil(left)}秒`:"";
     }
     if(!selection&&me.hp<=0&&me.dead<=0&&available&&this.readyDeath!==me.clipStart){this.readyDeath=me.clipStart;this.syncChoice();}
     confirm.disabled=selection||!available||me.dead>0;confirm.classList.toggle("opening",selection&&available);

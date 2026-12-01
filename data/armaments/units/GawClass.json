@@ -104,5 +104,29 @@
     "worldScale": 240,
     "shield": {},
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "GawClass_Turret_BeamCannon",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "GawClass_Turret_MS",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "GawClass_Turret_AA",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "GawClass_Turret_Bomb",
+        "role": "secondary",
+        "order": 2
+      }
+    ]
   }
 }

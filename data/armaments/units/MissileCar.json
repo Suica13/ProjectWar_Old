@@ -1,14 +1,11 @@
 {
   "unit": "MissileCar",
   "wip": true,
-  "allowedWeapons": [
-    "Common_DoubleMS_MissileCar@MissileCar"
-  ],
-  "handheldSlots": {
-    "1": "Common_DoubleMS_MissileCar@MissileCar"
-  },
+  "allowedWeapons": [],
+  "handheldSlots": {},
   "fixedSlots": {
     "0": "Empty",
+    "1": "Common_DoubleMS_MissileCar",
     "2": "Empty"
   },
   "kitMelee": {},
@@ -97,5 +94,14 @@
     "worldScale": 240,
     "shield": {},
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_DoubleMS_MissileCar",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
   }
 }

@@ -4,9 +4,9 @@
   "allowedWeapons": [],
   "handheldSlots": {},
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@LinearGunTank",
+    "0": "Common_Cqb_BF_B",
     "1": "OMNI_LinearGunTank_Cannon",
-    "2": "none@LinearGunTank"
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -25,9 +25,7 @@
       1
     ]
   },
-  "actions": [
-    "Common_Push_A@LinearGunTank"
-  ],
+  "actions": [],
   "attributes": {
     "name": "线性炮坦克",
     "stats": {
@@ -120,5 +118,22 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "OMNI_LinearGunTank_Cannon",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "1": []
   }
 }

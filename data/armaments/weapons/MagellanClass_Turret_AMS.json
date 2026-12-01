@@ -4,7 +4,8 @@
   "sourceUnit": "MagellanClass",
   "mountType": "fixed",
   "compatibleUnits": [
-    "MagellanClass"
+    "MagellanClass",
+    "MagellanClass_Green"
   ],
   "weapon": {
     "name": "反MS导弹",

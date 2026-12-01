@@ -12,7 +12,7 @@
     "3": "ZAFT_AMF_101_SG"
   },
   "fixedSlots": {
-    "2": "none@AMF_101"
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -32,9 +32,7 @@
       3
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "迪恩",
     "stats": {
@@ -130,8 +128,27 @@
   },
   "mainWeaponSlots": {
     "0": [
-      "Common_Push_A",
       "CloseCombat_B"
+    ],
+    "3": []
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "CloseCombat_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZAFT_AMF_101_MG",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZAFT_AMF_101_SG",
+        "role": "primary",
+        "order": 3
+      }
     ]
   }
 }

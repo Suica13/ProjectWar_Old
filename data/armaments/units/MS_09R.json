@@ -64,9 +64,7 @@
       1
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "力克大魔",
     "stats": {
@@ -179,5 +177,44 @@
     "baseTurnSpeed": 1.25,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": true,
+  "kitEquipment": {
+    "bazooka": [
+      {
+        "key": "ZN_HeatSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_380mmBazooka",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_09_ChestBeam",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "machine_gun": [
+      {
+        "key": "ZN_HeatSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_09_ChestBeam",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
+  }
 }

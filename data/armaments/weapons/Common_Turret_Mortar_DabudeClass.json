@@ -4,7 +4,8 @@
   "sourceUnit": "DabudeClass",
   "mountType": "handheld",
   "compatibleUnits": [
-    "DabudeClass"
+    "DabudeClass",
+    "GallopClass"
   ],
   "weapon": {
     "name": "迫击炮轰炸",

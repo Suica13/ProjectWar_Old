@@ -1,3 +1,4 @@
+import {factionRules,teamFactionName} from './faction-rules.js';
 import { TEAM_CAPACITY, initialTeamStrength } from "./room-limits.js";
 import { clientConfig, serverEndpoint, assetUrl } from "./assets.js";
 import {avatarURL} from "./player-avatar.js";
@@ -39,6 +40,7 @@ export class LobbyUI {
     $("addEnemyAI").onclick = () => actions.addBot(1);
     $("addAllyAI").onclick = () => actions.addBot(0);
     $("removeAllAI").onclick=()=>actions.removeAllBots();
+    for(const key of ['roomSubmode','roomFactionRestriction'])$(key).onchange=()=>actions.rules({submode:$('roomSubmode').value,factionRestriction:$('roomFactionRestriction').value==='on'});
     this.teamPages=[0,0];
     $("roomDetails").onclick=()=>$("roomRulesDialog").showModal();
     const canvas=$("roomMapPreview"),ctx=canvas.getContext('2d');
@@ -46,7 +48,7 @@ export class LobbyUI {
     ctx.fillStyle='#0b1c25';ctx.fillRect(0,0,canvas.width,canvas.height);
     ctx.drawImage(mapCanvas,(canvas.width-mapCanvas.width*ratio)/2,(canvas.height-mapCanvas.height*ratio)/2,mapCanvas.width*ratio,mapCanvas.height*ratio);
     $("roomMapName").textContent=data.battleMap?.name||'城市对战';
-    $("roomFooterSummary").textContent='战力战 / '+($("roomMapName").textContent);
+    $("roomFooterSummary").textContent='阵营战 / '+($("roomMapName").textContent);
     this.configReady = clientConfig().then((config) => {
       this.config = config;
       this.buildPresets();
@@ -143,6 +145,11 @@ export class LobbyUI {
     this.memberRoom=room.name;this.members=new Map(room.players.filter(p=>!p.bot).map(p=>[p.id,p.name]));
     if(!room.players.some(p=>p.bot)&&this.currentRoom?.players.some(p=>p.bot))this.teamPages=[0,0];
     this.currentRoom=room;this.currentId=id;
+    const rules=factionRules(room.rules);$('roomSubmode').value=rules.submode;$('roomFactionRestriction').value=rules.factionRestriction?'on':'off';
+    for(const key of ['roomSubmode','roomFactionRestriction'])$(key).disabled=room.host!==id||room.playing;
+    $('roomFactionSummary').replaceChildren();for(const team of [0,1]){const label=document.createElement('span');label.className='faction-team-'+team;label.textContent=`${team?'♜ B':'◇ A'}队：${teamFactionName(rules,team)}`;$('roomFactionSummary').append(label);}
+    const note=document.createElement('small');note.textContent=rules.factionRestriction?'仅可使用所属阵营单位':'阵营限制关闭';$('roomFactionSummary').append(note);
+
 
     const roomTitle=document.createElement('span');roomTitle.translate=false;roomTitle.textContent=room.name;
     $("currentRoomName").replaceChildren(document.createTextNode((room.local?'离线房间':'多人房间')+' / '),roomTitle);
@@ -161,6 +168,7 @@ export class LobbyUI {
       join.disabled=room.playing || room.players.find(p=>p.id===id)?.team===team || room.players.filter(p=>p.team===team).length>=TEAM_CAPACITY;
       join.onclick=()=>this.actions.joinTeam(team);
       const add=this.aiButtons[team];add.textContent="+ AI";
+      const badge=document.createElement('span');badge.className='team-faction-badge';badge.textContent=teamFactionName(rules,team);h.append(badge);
       header.append(h,join,add,this.fillAIButtons[team]);group.append(header);
       const list=document.createElement("div");list.className="team-members";group.append(list);
       const players=room.players.filter(p=>p.team===team),page=this.teamPages[team],pageSize=6;

@@ -58,9 +58,7 @@
       3
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "扎尼",
     "stats": {
@@ -178,11 +176,6 @@
         "key": "EF_100mmMG",
         "role": "primary",
         "order": 2
-      },
-      {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 1
       }
     ],
     "__preset_player": [
@@ -195,11 +188,6 @@
         "key": "EF_100mmMG",
         "role": "primary",
         "order": 2
-      },
-      {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 1
       }
     ],
     "__preset_ai_0": [
@@ -212,11 +200,6 @@
         "key": "EF_100mmMG",
         "role": "primary",
         "order": 2
-      },
-      {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 1
       }
     ],
     "__preset_ai_1": [
@@ -229,11 +212,18 @@
         "key": "EF_180mmCannon",
         "role": "primary",
         "order": 2
+      }
+    ],
+    "kit_1": [
+      {
+        "key": "Common_Cqb_A",
+        "role": "primary",
+        "order": 1
       },
       {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 1
+        "key": "EF_RFF_06_Cannon",
+        "role": "primary",
+        "order": 2
       }
     ]
   },
@@ -258,11 +248,6 @@
       "key": "EF_100mmMG",
       "role": "primary",
       "order": 2
-    },
-    {
-      "key": "Common_Push_A",
-      "role": "secondary",
-      "order": 1
     }
   ],
   "aiPresets": [
@@ -278,11 +263,6 @@
           "key": "EF_100mmMG",
           "role": "primary",
           "order": 2
-        },
-        {
-          "key": "Common_Push_A",
-          "role": "secondary",
-          "order": 1
         }
       ]
     },
@@ -298,11 +278,6 @@
           "key": "EF_180mmCannon",
           "role": "primary",
           "order": 2
-        },
-        {
-          "key": "Common_Push_A",
-          "role": "secondary",
-          "order": 1
         }
       ]
     }

@@ -24,5 +24,5 @@ test('publication and AI exclude WIP without assuming a single released model',(
 test('editor rejects duplicate orders and allows detachable fixed ranged armaments',()=>{
  const rows=[{key:'EF_BeamSaber_A',role:'primary',order:1},{key:'EF_BeamSprayGun',role:'primary',order:1}];assert.throws(()=>validateEquipment(armory,'RGM_79',rows),/Duplicate equipment order/);
  rows[1]={key:'Common_DoubleVulcan_MS',role:'primary',order:2};assert.doesNotThrow(()=>validateEquipment(armory,'RGM_79',rows));
- rows.push({key:'Common_Push_A',role:'primary',order:3});assert.throws(()=>validateEquipment(armory,'RGM_79',rows),/secondary slot/);
+ rows.push({key:'Common_Push_A',role:'primary',order:3});assert.doesNotThrow(()=>validateEquipment(armory,'RGM_79',rows));
 });

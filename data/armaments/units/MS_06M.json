@@ -30,9 +30,7 @@
       3
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "水中型扎古",
     "stats": {
@@ -159,12 +157,10 @@
         "key": "ZN_MS_06M_SMS",
         "role": "secondary",
         "order": 1
-      },
-      {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 2
       }
     ]
+  },
+  "mainWeaponSlots": {
+    "2": []
   }
 }

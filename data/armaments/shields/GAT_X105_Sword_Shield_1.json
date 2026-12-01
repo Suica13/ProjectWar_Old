@@ -1,0 +1,52 @@
+{
+  "id": "GAT_X105_Sword_Shield_1",
+  "name": "GAT_X105_Sword_Shield_1",
+  "texture": "GAT_X105_Sword_Shield_1.png",
+  "textureHash": "23c3af56a165f4ec06665bc67cc3c7a4387a14a2ec6de0b4709bba805c75e21b",
+  "art": "shared/equipment/23c3af56a165f4ec06665bc67cc3c7a4387a14a2ec6de0b4709bba805c75e21b.png",
+  "layer": {
+    "name": "Shield",
+    "texture": "GAT_X105_Sword_Shield_1.png",
+    "bone": "LeftArm",
+    "order": 3.1,
+    "scale": 0.85,
+    "rotation": 0,
+    "offset": {
+      "x": -1,
+      "y": 0
+    },
+    "visibleWhen": {
+      "shieldVisible": true
+    },
+    "requiredParts": [
+      "leftArm"
+    ]
+  },
+  "hp": 10000,
+  "defenses": {
+    "shell": {
+      "percent": 5,
+      "flat": 12.5
+    },
+    "beam": {
+      "percent": 5,
+      "flat": 12.5
+    },
+    "melee": {
+      "percent": 2.5,
+      "flat": 75
+    },
+    "dp": {
+      "percent": 5,
+      "flat": 12.5
+    }
+  },
+  "hitbox": {
+    "width": 14,
+    "length": 62
+  },
+  "costIncrement": 25,
+  "boostSpeedPenalty": -15,
+  "turnSpeedPenalty": -5,
+  "mobilityModifierVersion": 1
+}

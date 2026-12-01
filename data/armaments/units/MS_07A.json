@@ -78,9 +78,7 @@
       4
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "老虎 A型",
     "stats": {
@@ -186,5 +184,46 @@
     "baseTurnSpeed": 1.5,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": true,
+  "kitEquipment": {
+    "kit_0": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "kit_1": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_270mmBazooka",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "kit_2": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_AntiAir",
+        "role": "primary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
+  }
 }

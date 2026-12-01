@@ -92,9 +92,7 @@
       8
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "苍白骑士[陆战重装备规格]",
     "stats": {
@@ -199,5 +197,106 @@
   "shieldId": "EF_GroundTypeShieldKai_PR",
   "shieldBindings": {
     "EF_GroundTypeShieldKai_PR.png": "EF_GroundTypeShieldKai_PR"
+  },
+  "kitEquipment": {
+    "kit_0": [
+      {
+        "key": "EF_BeamSaber_AF_Fast_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_90mmMG_Lv2",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_ArmBR_Pink",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "EF_180mmCannon_PR",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "EF_RX_80PR_LegMS",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "primary",
+        "order": 4
+      }
+    ],
+    "kit_2": [
+      {
+        "key": "EF_BeamSaber_AF_Fast_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_GroundTypeBazooka_Lv2",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_ArmBR_Pink",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "EF_180mmCannon_PR",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "EF_RX_80PR_LegMS",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "primary",
+        "order": 4
+      }
+    ],
+    "kit_1": [
+      {
+        "key": "EF_BeamSaber_AF_Fast_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_GroundTypeBeamRifle",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_ArmBR_Pink",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "EF_180mmCannon_PR",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "EF_RX_80PR_LegMS",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "primary",
+        "order": 4
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "4": []
   }
 }

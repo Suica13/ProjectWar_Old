@@ -56,9 +56,7 @@
       4
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "兹达",
     "stats": {
@@ -155,5 +153,44 @@
   "shieldBindings": {
     "ZN_EMS_10_Shield.png": "ZN_EMS_10_Shield",
     "ZN_EMS_10_Shield_WithPanzerfaust.png": "ZN_EMS_10_Shield_WithPanzerfaust"
+  },
+  "kitEquipment": {
+    "kit_0": [
+      {
+        "key": "ZN_HeatHawk_F",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_Lv2_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_Panzerfaust_Orange",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "kit_1": [
+      {
+        "key": "ZN_HeatHawk_F",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_270mmBazooka",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_Panzerfaust_Orange",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
   }
 }

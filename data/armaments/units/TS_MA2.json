@@ -1,14 +1,18 @@
 {
   "unit": "TS_MA2",
   "wip": true,
-  "allowedWeapons": [],
-  "handheldSlots": {},
+  "allowedWeapons": [
+    "Common_DoubleVulcan_FF_6",
+    "Common_DoubleVulcan_FF_6_L"
+  ],
+  "handheldSlots": {
+    "3": "Common_DoubleVulcan_FF_6",
+    "4": "Common_DoubleVulcan_FF_6_L"
+  },
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@TS_MA2",
+    "0": "Common_Cqb_BF_B",
     "1": "OMNI_TS_MA2_LinearGun",
-    "2": "none@TS_MA2",
-    "3": "Common_DoubleVulcan_FF_6@TS_MA2",
-    "4": "Common_DoubleVulcan_FF_6_L@TS_MA2",
+    "2": "none",
     "5": "Common_DoubleMS_TS_MA2",
     "6": "Common_DoubleMS_TS_MA2_L"
   },
@@ -31,9 +35,7 @@
       5
     ]
   },
-  "actions": [
-    "Common_Push_A@TS_MA2"
-  ],
+  "actions": [],
   "attributes": {
     "name": "莫比乌斯",
     "stats": {
@@ -126,5 +128,32 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "OMNI_TS_MA2_LinearGun",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleVulcan_FF_6",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleMS_TS_MA2",
+        "role": "secondary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
   }
 }

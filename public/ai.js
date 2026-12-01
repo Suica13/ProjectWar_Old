@@ -1,10 +1,11 @@
+import {allowedInFactionBattle} from './faction-rules.js';
 ﻿import {isMeleeSlot} from './weapon-state.js';
 import {mainSlots} from './catalog.js';
 import {MinHeap,SpatialGrid} from './spatial-grid.js';
 import { circleHitsMap, mapRayHit, mapRayContact, nearestBuildingPoint, mapMovementRayHit } from "./battle-map.js";
-export function aiUnitCandidates(data,map=data.battleMap){return [data,...Object.values(data.roster||{})].filter(m=>!m.unit.wip&&(map?.environment!=='space'||m.unit.stats.adaptability?.space>=90)).map(m=>m.unit.id);}
-export function randomBot(data, serial, team = 1, random = Math.random, map=data.battleMap) {
-  const candidates=aiUnitCandidates(data,map);if(!candidates.length)throw Error('No non-WIP units available for AI');
+export function aiUnitCandidates(data,map=data.battleMap,rules=null,team=0){return [data,...Object.values(data.roster||{})].filter(m=>allowedInFactionBattle(m.unit,rules,team)&&!m.unit.wip&&(map?.environment!=='space'||m.unit.stats.adaptability?.space>=90)).map(m=>m.unit.id);}
+export function randomBot(data, serial, team = 1, random = Math.random, map=data.battleMap, rules=null) {
+  const candidates=aiUnitCandidates(data,map,rules,team);if(!candidates.length)throw Error('No non-WIP units available for AI');
   const pick = () => {
   const unit=candidates[Math.min(candidates.length-1,Math.floor(random()*candidates.length))];
   const model = unit === data.unit.id ? data : data.roster[unit];
@@ -403,9 +404,9 @@ function decideBotInput(world, a, model) {
 }
 
 // Revalidate at launch too: room maps can change after bots were added.
-export function adaptBotLoadout(data,bot,map){
- const candidates=aiUnitCandidates(data,map),allowed=new Set(candidates);
+export function adaptBotLoadout(data,bot,map,rules=null){
+ const candidates=aiUnitCandidates(data,map,rules,bot.team),allowed=new Set(candidates);
  const ids=bot.loadout?.formation||[bot.loadout?.unit];
- if(ids.some(id=>!allowed.has(id)))bot.loadout=randomBot(data,0,bot.team,Math.random,map).loadout;
+ if(ids.some(id=>!allowed.has(id)))bot.loadout=randomBot(data,0,bot.team,Math.random,map,rules).loadout;
  return bot.loadout;
 }

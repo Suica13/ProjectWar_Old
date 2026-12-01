@@ -4,9 +4,9 @@
   "allowedWeapons": [],
   "handheldSlots": {},
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@PatrolAircraft",
-    "1": "Empty@PatrolAircraft",
-    "2": "none@PatrolAircraft"
+    "0": "Common_Cqb_BF_B",
+    "1": "Empty",
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -25,9 +25,7 @@
       1
     ]
   },
-  "actions": [
-    "Common_Push_A@PatrolAircraft"
-  ],
+  "actions": [],
   "attributes": {
     "name": "巡逻机",
     "stats": {
@@ -120,5 +118,17 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "1": []
   }
 }

@@ -102,9 +102,7 @@
       6
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "陆战型吉姆[武器货柜]",
     "stats": {
@@ -206,11 +204,6 @@
         "key": "EF_GroundTypeMissileLauncher",
         "role": "primary",
         "order": 3
-      },
-      {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 1
       }
     ],
     "__preset_player": [
@@ -228,11 +221,6 @@
         "key": "EF_GroundTypeBazooka",
         "role": "primary",
         "order": 3
-      },
-      {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 1
       }
     ],
     "__preset_ai_0": [
@@ -250,11 +238,6 @@
         "key": "EF_GroundTypeBazooka",
         "role": "primary",
         "order": 3
-      },
-      {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 1
       }
     ],
     "__preset_ai_1": [
@@ -272,11 +255,6 @@
         "key": "EF_GroundTypeMissileLauncher",
         "role": "primary",
         "order": 3
-      },
-      {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 1
       }
     ],
     "__preset_ai_2": [
@@ -294,11 +272,54 @@
         "key": "EF_180mmCannon",
         "role": "primary",
         "order": 3
+      }
+    ],
+    "kit_0": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
       },
       {
-        "key": "Common_Push_A",
-        "role": "secondary",
+        "key": "EF_GroundTypeBazooka",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "kit_2": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
         "order": 1
+      },
+      {
+        "key": "EF_GroundTypeBeamRifle",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "kit_3": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_180mmCannon",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "kit_4": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_GroundTypeMissileLauncher",
+        "role": "primary",
+        "order": 2
       }
     ]
   },
@@ -313,7 +334,8 @@
       "EF_GroundTypeBazooka",
       "EF_GroundTypeMissileLauncher",
       "EF_180mmCannon"
-    ]
+    ],
+    "3": []
   },
   "acquisitionPreset": [
     {
@@ -330,11 +352,6 @@
       "key": "EF_GroundTypeBazooka",
       "role": "primary",
       "order": 3
-    },
-    {
-      "key": "Common_Push_A",
-      "role": "secondary",
-      "order": 1
     }
   ],
   "aiPresets": [
@@ -355,11 +372,6 @@
           "key": "EF_GroundTypeBazooka",
           "role": "primary",
           "order": 3
-        },
-        {
-          "key": "Common_Push_A",
-          "role": "secondary",
-          "order": 1
         }
       ]
     },
@@ -380,11 +392,6 @@
           "key": "EF_GroundTypeMissileLauncher",
           "role": "primary",
           "order": 3
-        },
-        {
-          "key": "Common_Push_A",
-          "role": "secondary",
-          "order": 1
         }
       ]
     },
@@ -405,11 +412,6 @@
           "key": "EF_180mmCannon",
           "role": "primary",
           "order": 3
-        },
-        {
-          "key": "Common_Push_A",
-          "role": "secondary",
-          "order": 1
         }
       ]
     }

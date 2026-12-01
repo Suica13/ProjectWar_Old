@@ -33,9 +33,7 @@
       7
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "强袭型钢坦克",
     "stats": {
@@ -171,11 +169,6 @@
         "key": "Common_Cannon_NoStop",
         "role": "secondary",
         "order": 2
-      },
-      {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 3
       }
     ]
   },
@@ -185,6 +178,44 @@
     ],
     "1": [
       "EF_RTX_440_Flamethrower"
+    ],
+    "2": []
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BF_B_Common_Idle",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_RTX_440_Rocket",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_Cannon_NoStop",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "EF_RTX_440_HandGun",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "EF_RTX_440_Flamethrower",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_Mortar_Bombing_MS",
+        "role": "primary",
+        "order": 4
+      }
     ]
+  },
+  "mainWeaponSlots": {
+    "4": []
   }
 }

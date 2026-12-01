@@ -55,9 +55,7 @@
       4
     ]
   },
-  "actions": [
-    "Common_Push_A@YMS_09"
-  ],
+  "actions": [],
   "attributes": {
     "name": "试作型大魔",
     "stats": {
@@ -154,5 +152,44 @@
       "shieldBoostSpeedPerBuff": 0.95
     },
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/YMS_09/YMS_09.ini"
+  },
+  "kitEquipment": {
+    "kit_1": [
+      {
+        "key": "ZN_HeatSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_360mmBazooka_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_09_ChestBeam",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "kit_0": [
+      {
+        "key": "ZN_HeatSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_09_ChestBeam",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
   }
 }

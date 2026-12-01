@@ -51,9 +51,7 @@
       3
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "机动扎古[指挥官式样]",
     "stats": {
@@ -163,6 +161,33 @@
   "mainWeaponSlots": {
     "0": [
       "EF_BeamSaber_F_Yellow"
+    ],
+    "2": []
+  },
+  "kitEquipment": {
+    "kit_0": [
+      {
+        "key": "EF_BeamSaber_F_Yellow",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_ACT_Zaku_MG",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "kit_1": [
+      {
+        "key": "EF_BeamSaber_F_Yellow",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_ACT_Zaku_BR",
+        "role": "primary",
+        "order": 2
+      }
     ]
   }
 }

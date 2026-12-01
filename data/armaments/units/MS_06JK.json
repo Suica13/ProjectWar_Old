@@ -58,9 +58,7 @@
       5
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "扎古半加农",
     "stats": {
@@ -173,5 +171,44 @@
     "baseTurnSpeed": 1.5,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": true,
+  "kitEquipment": {
+    "kit_0": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_AntiAir",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_06JK_Gatling",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "kit_1": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MS_06K_BigGun",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_06JK_Gatling",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
+  }
 }

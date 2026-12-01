@@ -99,8 +99,9 @@ export class LocalMotion {
    const disabled=a.hp<=0||!!a.stun,wasDisabled=old.hp<=0||!!old.stun;
    const own=disabled?disabledMotionState(old):pilotState(old),input=old.input;
    own.en=Math.max(0,(own.en??old.en)-Math.max(0,(a.psEnergySpent||0)-(old.psEnergySeen||0)));own.psEnergySeen=a.psEnergySpent||0;if(a.cloakBrokenAt>=(old.cloakStartedAt??Infinity))own.opticalCloaked=false;
+   const oldClash=old.clash,oldClashTaps=old.clashTapCount||0;
    const oldClip=old.clip,oldClipStart=old.clipStart;
-   if(disabled)own.disabledMotion=wasDisabled?structuredClone(old.disabledMotion):{x:old.vx||0,y:old.vy||0};
+   if(disabled)own.disabledMotion=(a.counterRevision||0)!==(this.author?.counterRevision||0)&&a.disabledMotion?structuredClone(a.disabledMotion):wasDisabled?structuredClone(old.disabledMotion):{x:old.vx||0,y:old.vy||0};
    // Preserve local action edge state along with pilot-owned fields.
    for(const k of ['shipAimPending','secondarySwitchPending','transformPending','firePressPending','flightPending','reloadPending','secondaryHeld','secondaryPending','skillPending','meleeBuffered','chargeReleasePending'])own[k]=old[k];
    if(a.entryActive){for(const k of ['entryActive','entryStartedAt','entryLandedAt','entryOffsetX','entryOffsetY'])own[k]=old[k];}
@@ -111,6 +112,8 @@ export class LocalMotion {
    }
    const protection=old.spawnProtectedUntil===0?0:a.spawnProtectedUntil;
    Object.assign(old,structuredClone(a),own,{input,spawnProtectedUntil:protection});
+   if(a.clash){Object.assign(old,pilotState(a,this.world.time-state.time));old.clash=structuredClone(a.clash);old.clashTapCount=oldClash?.id===a.clash.id?oldClashTaps:0;this.shots=[];this.events=[];this.contacts=[];}
+
    if(a.systemForcedEndAt!=null&&a.systemForcedEndAt+this.world.time-state.time>=(own.systemStartedAt||0)){old.systemId=null;old.systemCharge=0;}
    if(a.burnUntil)old.burnUntil=a.burnUntil+this.world.time-state.time;
    if(disabled){old.clip=a.clip;if(this.author?.clipStart===a.clipStart&&oldClip===a.clip)old.clipStart=oldClipStart;else old.clipStart=this.world.time;old.attack=null;old.charging=false;old.missileLockProgress=0;this.world.freezeMotion(old);this.shots=[];this.events=[];this.contacts=[];}
@@ -148,12 +151,12 @@ export class LocalMotion {
   return ++this.seq;
  }
  packet(id){
-  const a=this.world?.actors.get(id);if(!a||a.entryActive||a.awaitingSortie)return undefined;
+  const a=this.world?.actors.get(id);if(!a||a.entryActive||(a.awaitingSortie&&(a.hp>0||a.exploded)))return undefined;
   if(a.hp<=0||a.stun){
    this.shots=[];this.events=[];this.contacts=[];
-   return {seq:++this.seq,time:this.world.time,deployedAt:a.deployedAt,disabled:{kind:a.hp<=0?'dead':'stun',clipStart:this.author.clipStart,stunUntil:this.author.stunUntil},state:disabledMotionState(a)};
+   return {seq:++this.seq,time:this.world.time,deployedAt:a.deployedAt,counterRevision:a.counterRevision||0,disabled:{kind:a.hp<=0?'dead':'stun',clipStart:this.author.clipStart,stunUntil:this.author.stunUntil},state:disabledMotionState(a)};
   }
-  const result={seq:++this.seq,time:this.world.time,deployedAt:a.deployedAt,counterRevision:a.counterRevision||0,state:pilotState(a),shots:this.shots,events:this.events,contacts:this.contacts};
+  const result={seq:++this.seq,time:this.world.time,deployedAt:a.deployedAt,counterRevision:a.counterRevision||0,clash:a.clash?{id:a.clash.id,presses:a.clashTapCount||0}:null,state:pilotState(a),shots:this.shots,events:this.events,contacts:this.contacts};
   this.shots=[];this.events=[];this.contacts=[];return result;
  }
  drainFeedback(){const events=this.feedback;this.feedback=[];return events;}

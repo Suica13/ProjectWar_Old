@@ -1,3 +1,4 @@
+import {ENABLED_SUBMODES,factionRules,allowedInFactionBattle} from './public/faction-rules.js';
 import {pvpMapById} from './public/pvp-map-catalog.js';
 import {validAvatar} from './public/player-avatar.js';
 import {NEWCITY_MAP} from './public/newcity-map.js';
@@ -7,14 +8,14 @@ import { ROOM_CAPACITY, TEAM_CAPACITY } from "./public/room-limits.js";
 import { stateDelta, flightDelta } from "./public/state-stream.js";
 import { randomBytes } from "node:crypto";
 import { teamSpawn } from "./public/battle-map.js";
-import { normalizeLoadout, normalizeFormation, formationLoadouts, normalizeInventory } from "./public/catalog.js";
+import { unitData, normalizeLoadout, normalizeFormation, formationLoadouts, normalizeInventory } from "./public/catalog.js";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { WebSocketServer, WebSocket } from "ws";
 import { World, TUNING } from "./public/simulation.js";
 import { muzzlePosition } from "./public/skeleton.js";
-import { randomBot,adaptBotLoadout } from "./public/ai.js";
+import { randomBot,adaptBotLoadout,aiUnitCandidates } from "./public/ai.js";
 const version = JSON.parse(fs.readFileSync(new URL("./package.json",import.meta.url),"utf8")).version;
 const root = path.join(import.meta.dirname, "public");
 const data = JSON.parse(
@@ -95,6 +96,7 @@ function lobby(room) {
     type: "room",
     name: room.name,
     mapId:room.mapId||NEWCITY_MAP.id,
+    rules:factionRules(room.rules),
     host: room.host,
     playing: !!room.world,
     players: [
@@ -233,7 +235,8 @@ wss.on("connection", (ws, req) => {
           members.filter((p) => p.team === team).length < TEAM_CAPACITY
         ) {
           const count=m.type==="fill_bots"?Math.min(ROOM_CAPACITY-members.length,TEAM_CAPACITY-members.filter(p=>p.team===team).length):1;
-          for(let n=0;n<count;n++)ws.room.bots.push(randomBot(data, ++serial, team,Math.random,pvpMapById(ws.room.mapId)||NEWCITY_MAP));
+          if(!aiUnitCandidates(data,pvpMapById(ws.room.mapId)||NEWCITY_MAP,factionRules(ws.room.rules),team).length){send(ws,{type:'error',message:'当前子模式没有可用的AI单位'});return;}
+          for(let n=0;n<count;n++)ws.room.bots.push(randomBot(data, ++serial, team,Math.random,pvpMapById(ws.room.mapId)||NEWCITY_MAP,factionRules(ws.room.rules)));
           for (const c of ws.room.clients) c.ready = false;
           lobby(ws.room);
         }
@@ -256,6 +259,9 @@ wss.on("connection", (ws, req) => {
         ws.loadout = loadout(m.loadout);
         ws.ready = false;
         lobby(ws.room);
+      } else if(m.type==='room_rules'&&ws.room?.host===ws.id&&!ws.room.world){
+        if(!ENABLED_SUBMODES.includes(m.rules?.submode)){send(ws,{type:'error',message:'该子模式尚未开放'});return;}
+        ws.room.rules=factionRules(m.rules);for(const c of ws.room.clients)c.ready=false;lobby(ws.room);
       } else if(m.type==='avatar') {ws.avatar=validAvatar(m.avatar);if(ws.room)lobby(ws.room);
       } else if(m.type==='room_map'&&ws.room?.host===ws.id&&!ws.room.world){
         if(!pvpMapById(m.mapId))return;ws.room.mapId=m.mapId;for(const c of ws.room.clients)c.ready=false;lobby(ws.room);
@@ -277,6 +283,7 @@ wss.on("connection", (ws, req) => {
         if (!room) {
           room = {
             name,
+            rules:factionRules(),
             host: ws.id,
             clients: new Set(),
             bots: [],
@@ -311,7 +318,11 @@ wss.on("connection", (ws, req) => {
           return;
         }
         const battleMap=pvpMapById(room.mapId)||NEWCITY_MAP;
+        const rules=factionRules(room.rules);
+        if([...room.clients].some(c=>!formationLoadouts(data,c.loadout).some(l=>allowedInFactionBattle(unitData(data,l.unit).unit,rules,c.team)))){send(ws,{type:'error',message:'编组中没有符合房间阵营规则的单位'});return;}
+        if(room.bots.some(b=>!aiUnitCandidates(data,battleMap,rules,b.team).length)){send(ws,{type:'error',message:'当前子模式没有可用的AI单位'});return;}
         const world = new World(data, false, battleMap);
+        world.match.factionRules=rules;
         room.world = world;
         world.muzzle = (a, slot) =>
           muzzlePosition(data, a, slot, world.time, TUNING.scale);
@@ -328,7 +339,7 @@ wss.on("connection", (ws, req) => {
           world.awaitDeployment(a);
         }
         for (const bot of room.bots) {
-          adaptBotLoadout(data,bot,battleMap);
+          adaptBotLoadout(data,bot,battleMap,rules);
           const a = world.add(bot.id, true);
           a.team = bot.team;
           world.equip(a, bot.loadout);

@@ -4,9 +4,9 @@
   "allowedWeapons": [],
   "handheldSlots": {},
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@NelsonClass",
+    "0": "Common_Cqb_BF_B",
     "1": "NelsonClass_Turret_BeamCannon",
-    "2": "none@NelsonClass",
+    "2": "none",
     "3": "NelsonClass_Turret_AA",
     "4": "NelsonClass_Turret_MS"
   },
@@ -29,9 +29,7 @@
       4
     ]
   },
-  "actions": [
-    "Common_Push_A@NelsonClass"
-  ],
+  "actions": [],
   "attributes": {
     "name": "纳尔逊级",
     "stats": {
@@ -124,5 +122,32 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "NelsonClass_Turret_BeamCannon",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "NelsonClass_Turret_AA",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "NelsonClass_Turret_MS",
+        "role": "primary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
   }
 }

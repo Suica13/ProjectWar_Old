@@ -38,7 +38,18 @@ export class MeleeTrails{
    ctx.fillStyle=cross?'#050b10':track.color;
    for(let i=1;i<track.points.length;i++){
     const p=track.points[i-1],q=track.points[i];ctx.globalAlpha=(track.beam?.3:.16)*Math.max(0,1-(time-p.t)/.16)*(cross?.38:wet?.64:1);
+    if(track.beam&&!cross){const gradient=ctx.createLinearGradient(p.ends[0].x,p.ends[0].y,p.ends[1].x,p.ends[1].y);gradient.addColorStop(0,'transparent');gradient.addColorStop(.5,track.color);gradient.addColorStop(1,track.color);ctx.fillStyle=gradient;}
     ctx.beginPath();ctx.moveTo(p.ends[0].x,p.ends[0].y);ctx.lineTo(p.ends[1].x,p.ends[1].y);ctx.lineTo(q.ends[1].x,q.ends[1].y);ctx.lineTo(q.ends[0].x,q.ends[0].y);ctx.closePath();ctx.fill();
+    if(track.beam&&!cross){
+     // Narrow luminous rim over a fading translucent ribbon. No canvas blur or particles.
+     const fade=Math.max(0,1-(time-p.t)/.16)*(wet?.64:1);
+     ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
+     for(const [width,alpha,color]of [[4,.13,track.color],[1.2,.48,'#fff5ee']]){
+      ctx.lineWidth=width;ctx.strokeStyle=color;ctx.globalAlpha=fade*alpha;
+      ctx.beginPath();ctx.moveTo(p.ends[1].x,p.ends[1].y);ctx.lineTo(q.ends[1].x,q.ends[1].y);ctx.stroke();
+     }
+     ctx.globalCompositeOperation='source-over';
+    }
    }
   }
   ctx.restore();if(!record.tracks.size)this.actors.delete(a.id);

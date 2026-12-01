@@ -82,9 +82,7 @@
       6
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "精灵高达",
     "stats": {
@@ -221,9 +219,26 @@
         "order": 1
       },
       {
-        "key": "Common_Push_A",
-        "role": "secondary",
+        "key": "EF_BeamDagger_Double_AALDE",
+        "role": "primary",
+        "order": 4
+      }
+    ],
+    "kit_1": [
+      {
+        "key": "EF_BeamDagger_Double_AALDF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_75mmMG_Double",
+        "role": "primary",
         "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "secondary",
+        "order": 1
       }
     ]
   },
@@ -235,6 +250,8 @@
       "GBO2_Common_Kick_A_Lv2_Extended",
       "EF_BeamDagger_Double_DG",
       "EF_BeamDagger_Double_DG_Lv2"
-    ]
+    ],
+    "2": [],
+    "4": []
   }
 }

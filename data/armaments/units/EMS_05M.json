@@ -28,9 +28,7 @@
       4
     ]
   },
-  "actions": [
-    "Common_Push_A@EMS_05M"
-  ],
+  "actions": [],
   "attributes": {
     "name": "阿格武装型",
     "stats": {
@@ -127,5 +125,27 @@
       "shieldBoostSpeedPerBuff": 0.95
     },
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/EMS_05M/EMS_05M.ini"
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BBB_EMS_05M",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_EMS_05M_TMS",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "ZN_EMS_05M_MS",
+        "role": "secondary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "1": []
   }
 }

@@ -2,10 +2,10 @@
   "unit": "Type74Kai",
   "wip": true,
   "allowedWeapons": [
-    "EF_Type74_MG@Type74Kai"
+    "EF_Type74_MG"
   ],
   "handheldSlots": {
-    "1": "EF_Type74_MG@Type74Kai"
+    "1": "EF_Type74_MG"
   },
   "fixedSlots": {
     "0": "Empty",
@@ -97,5 +97,14 @@
     "worldScale": 240,
     "shield": {},
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "EF_Type74_MG",
+        "role": "primary",
+        "order": 1
+      }
+    ]
   }
 }

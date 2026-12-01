@@ -13,10 +13,6 @@
     "sourceName": "ZAFT_AMF_101_SG",
     "slot": "primary",
     "clip": "Common_Shoot_A_L",
-    "damagePerShot": 1500,
-    "damageComponents": {
-      "shell": 1500
-    },
     "hitsPerShot": 1,
     "attack": {
       "steps": [
@@ -49,7 +45,7 @@
       "speed": 55,
       "forwardOffset": -10,
       "rotation": 0,
-      "spreadDegrees": 18,
+      "spreadDegrees": 9,
       "trail": {
         "kind": "tracer",
         "texture": "projectiles/MG_1.png",
@@ -59,7 +55,11 @@
         "width": 3,
         "glow": 4,
         "opaque": true
-      }
+      },
+      "alpha": 1,
+      "spreadAngle": 2.5,
+      "groundTarget": false,
+      "speedVariation": 0.25
     },
     "hitEffect": "MG_Hit_1_S",
     "sound": {
@@ -75,31 +75,6 @@
     "muzzleEffects": [
       "BZ_Fire_1_S"
     ],
-    "nativePayload": {
-      "offsetRandomDir": 9,
-      "ShellDamage": 400,
-      "ShellAPDamage": 200,
-      "DpDamage": 300,
-      "WeaponAccuracy": 95,
-      "PartBreakModifier": 1,
-      "CockpitBreakModifier": 1,
-      "PilotDamageModifier": 1,
-      "PilotTrueDamage": 0,
-      "AntiSizeLargeDamage": 1,
-      "AntiSizeSmallDamage": 0.75,
-      "AntiSizeLargeAccuracy": 1,
-      "AntiSizeSmallAccuracy": 0.75,
-      "AntiBuilding": 1,
-      "AntiAqua": 0.75,
-      "AntiAir": 1,
-      "AntiLand": 1,
-      "AntiSpace": 1,
-      "HeightChangeSpeed": 2,
-      "HeightHitRange": 20,
-      "ProjectileSpeed": 55,
-      "ProjectileSpread": 2,
-      "ProjectileLife": 12
-    },
     "antiSize": {
       "small": {
         "damage": 0.75,
@@ -183,6 +158,55 @@
       "damagePerShot": 150,
       "en": 0
     },
+    "switchAnimation": true,
+    "displayIndex": 0,
+    "nativeProjectile": "Projectile_ShellShotGun",
+    "weaponClass": "shell_shotgun",
+    "balanceStatus": "reference",
+    "costIncrement": 25,
+    "editorOverrides": {
+      "projectile.speedVariation": 0.25,
+      "tuning.lifetime": 1.125,
+      "explicitLifetime": true,
+      "tuning.switchTime": 0.5
+    },
+    "boostSpeedPenalty": -15,
+    "turnSpeedPenalty": -5,
+    "mobilityModifierVersion": 1,
+    "continuousFirePose": false,
+    "readyDisplayIndex": 0,
+    "hit": 95,
+    "sourceHit": 95,
+    "hitMultiplier": 1,
+    "hitBonus": 0,
+    "actionCost": 2,
+    "damagePerShot": 1200,
+    "damageComponents": {
+      "shell": 600,
+      "shellAP": 600
+    },
+    "nativePayload": {
+      "offsetRandomDir": 9,
+      "ShellDamage": 600,
+      "ShellAPDamage": 600,
+      "DpDamage": 300,
+      "PartBreakModifier": 1,
+      "CockpitBreakModifier": 1,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiSizeLargeDamage": 1,
+      "AntiSizeSmallDamage": 0.75,
+      "AntiBuilding": 1,
+      "AntiAqua": 0.75,
+      "AntiAir": 1,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "HeightChangeSpeed": 2,
+      "HeightHitRange": 20,
+      "ProjectileSpeed": 55,
+      "ProjectileSpread": 2,
+      "ProjectileLife": 12
+    },
     "tuning": {
       "magazine": 5,
       "reload": 2,
@@ -195,20 +219,16 @@
       "lifetime": 1.125
     },
     "energyMode": "magazine",
-    "pellets": 8,
     "energyCost": 0,
     "reloadEnergy": 30,
     "infiniteAmmo": false,
-    "icon": "ui/weapon-icons/Ciws_1.png",
-    "switchAnimation": true,
-    "displayIndex": 0,
-    "nativeProjectile": "Projectile_ShellShotGun",
-    "weaponClass": "shell_shotgun",
-    "balanceStatus": "placeholder",
-    "template": "shell_shotgun",
     "fireMode": "semi",
-    "accuracyDefaultsVersion": 1,
-    "costIncrement": 25,
+    "pellets": 8,
+    "burst": {
+      "count": 1,
+      "interval": 0,
+      "cooldown": 1
+    },
     "parameters": {
       "kind": "shotgun",
       "interval": 1,
@@ -251,28 +271,11 @@
     },
     "shotHold": 2,
     "explicitLifetime": true,
-    "editorOverrides": {
-      "projectile.speedVariation": 0.25,
-      "tuning.lifetime": 1.125,
-      "explicitLifetime": true,
-      "tuning.switchTime": 0.5
-    },
-    "boostSpeedPenalty": -15,
-    "turnSpeedPenalty": -5,
-    "mobilityModifierVersion": 1,
-    "continuousFirePose": false,
-    "readyDisplayIndex": 0,
+    "accuracyDefaultsVersion": 1,
+    "template": "shell_shotgun",
     "presentationFamily": "shell_shotgun",
-    "burst": {
-      "count": 1,
-      "interval": 0,
-      "cooldown": 1
-    },
-    "hit": 95,
-    "sourceHit": 95,
-    "hitMultiplier": 1,
-    "hitBonus": 0,
-    "actionCost": 2
+    "icon": "ui/weapon-icons/Ciws_1.png",
+    "balanceReference": "ZN_Shotgun"
   },
   "presentation": {
     "layers": [
@@ -748,5 +751,6 @@
     "textures": {
       "ZAFT_AMF_101_SG.png": "shared/equipment/89f7684501e1e8c50a4c4d8cb450b0ed7bc4edffb8ef50fb933929f0191cfb02.png"
     }
-  }
+  },
+  "compatibleUnits": []
 }

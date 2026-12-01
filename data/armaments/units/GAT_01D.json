@@ -12,8 +12,8 @@
     "3": "OMNI_GAT_X102_BR_GL"
   },
   "fixedSlots": {
-    "2": "none@GAT_01D",
-    "4": "Common_DoubleVulcan_MS@GAT_01D"
+    "2": "none",
+    "4": "Common_DoubleVulcan_MS"
   },
   "kitMelee": {},
   "kits": [
@@ -34,9 +34,7 @@
       4
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "长刃",
     "stats": {
@@ -101,6 +99,10 @@
       }
     },
     "boostCapacity": 115,
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1,
     "mobility": {
       "moveSpeed": 0.7541666666666667,
       "boostSpeed": 1.6083333333333332,
@@ -124,16 +126,41 @@
         "shieldBoostSpeedPerBuff": 0.95
       },
       "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
-    },
-    "combatRole": "general",
-    "resistanceImportVersion": 1,
-    "durabilityImportVersion": 1,
-    "energyImportVersion": 1
+    }
   },
   "mainWeaponSlots": {
     "0": [
-      "Common_Push_A",
       "EF_BeamSaber_F"
+    ],
+    "3": []
+  },
+  "shieldId": "OMNI_GAT_01_Shield_B",
+  "shieldCandidates": [
+    "OMNI_GAT_01_Shield_B"
+  ],
+  "defaultShield": "OMNI_GAT_01_Shield_B",
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "EF_BeamSaber_F",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "OMNI_GAT_X102_BR",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "OMNI_GAT_X102_BR_GL",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_DoubleVulcan_MS",
+        "role": "secondary",
+        "order": 1
+      }
     ]
   }
 }

@@ -8818,8 +8818,8 @@
     }
   },
   "originalSlots": {
-    "1": "ZN_120mmMG@MP_02A",
-    "3": "ZN_270mmBazooka@MP_02A",
+    "1": "ZN_120mmMG",
+    "3": "ZN_270mmBazooka",
     "4": "ZN_MP_02A_MS"
   },
   "originalKitMelee": {},
@@ -8839,5 +8839,19 @@
       "name": "标准装备",
       "cost": 0
     }
-  ]
+  ],
+  "weaponAdapters": {
+    "ZN_120mmMG": {
+      "weapon": {
+        "displayIndex": 0,
+        "requiredParts": []
+      }
+    },
+    "ZN_270mmBazooka": {
+      "weapon": {
+        "displayIndex": 0,
+        "requiredParts": []
+      }
+    }
+  }
 }

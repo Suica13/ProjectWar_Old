@@ -1836,7 +1836,7 @@
     }
   },
   "originalSlots": {
-    "1": "Common_DoubleVulcan_MTank@MTank",
+    "1": "Common_DoubleVulcan_MTank",
     "3": "ZN_MTank_Cannon"
   },
   "originalKitMelee": {},
@@ -1855,5 +1855,23 @@
       "name": "标准装备",
       "cost": 0
     }
-  ]
+  ],
+  "weaponAdapters": {
+    "Common_DoubleVulcan_MTank": {
+      "weapon": {
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 0,
+                "y": 15
+              }
+            }
+          ]
+        },
+        "requiredParts": []
+      }
+    }
+  }
 }

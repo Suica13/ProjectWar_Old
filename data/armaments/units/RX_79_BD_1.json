@@ -77,9 +77,7 @@
       8
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "苍蓝宿命一号机",
     "stats": {
@@ -183,6 +181,63 @@
   "mainWeaponSlots": {
     "0": [
       "CloseCombat_BL"
+    ],
+    "3": []
+  },
+  "kitEquipment": {
+    "kit_0": [
+      {
+        "key": "EF_BeamSaber_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_100mmMG_Blue",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "EF_RX_79_BD_ChestMS_Line",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "EF_RX_79_BD_ChestMG",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "primary",
+        "order": 3
+      }
+    ],
+    "kit_1": [
+      {
+        "key": "EF_BeamSaber_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_GroundTypeBeamRifle_Blue",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "EF_RX_79_BD_ChestMS_Line",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "EF_RX_79_BD_ChestMG",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "primary",
+        "order": 3
+      }
     ]
   }
 }

@@ -3870,5 +3870,42 @@
       "name": "标准套件",
       "cost": 0
     }
-  ]
+  ],
+  "weaponAdapters": {
+    "Common_Cqb_BF_B": {
+      "weapon": {
+        "muzzle": {
+          "bone": "Body",
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "displayIndex": 1,
+        "requiredParts": [
+          "rightArm"
+        ]
+      }
+    },
+    "Common_Push_A": {
+      "weapon": {
+        "muzzle": {
+          "bone": "Body",
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "requiredParts": []
+      }
+    },
+    "Empty": {
+      "weapon": {}
+    },
+    "none": {
+      "weapon": {
+        "readyDisplayIndex": 0
+      }
+    }
+  }
 }

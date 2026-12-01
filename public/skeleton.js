@@ -1,8 +1,9 @@
+import {CLASH_ANIMATION,defaultClashAnimation} from './animation-editor-model.js';
 import {phaseActive} from './phase-shift.js';
 import {exhaustMounts,permanentExhaust} from './propulsion-mounts.js';
 import {vehiclePose} from './vehicle-controller.js';
 import {meleeTexture} from './melee-texture.js';
-import {drawBladeGlow,beamMelee,meleeLayer} from './melee-blade.js';
+import {blade,drawBladeGlow,beamMelee,meleeLayer,meleeGrip} from './melee-blade.js';
 import {waterAt} from './water-map.js';
 import {elevationScale} from './elevation-presentation.js';
 import {isSubmerged} from './water-map.js';
@@ -94,7 +95,7 @@ export function transform(unit, layer, angle, pose) {
 }
 export function actorPose(data, a, time) {
   const clip = data.animations[meleeAction(data,a) ? "Common_Idle" : a.clip],
-    elapsed = Math.max(0, time - a.clipStart);
+    elapsed = a.clip==='Common_Idle'&&!a.preview&&time<(a.idleSuppressedUntil||0)?0:Math.max(0, time - a.clipStart);
   const pose = sample(
     clip,
     clip
@@ -123,6 +124,21 @@ export function runtimePose(data, key, elapsed, loop = false) {
   );
 }
 export function actorLocalPose(data, a, time) {
+  const animationModel=unitData(data,a);
+  if(a.clash&&a.hp>0){
+    const clip=animationModel.unit.animationOverrides?.[CLASH_ANIMATION]||defaultClashAnimation;
+    const age=Math.max(0,time-a.clash.startedAt),pose=sample(clip,clip.loop?age%clip.duration:Math.min(age,clip.duration));
+    if(clip.space==='local')pose.$space='local';
+    return animationModel.unit.rig?.version===2&&clip.space!=='local'?localizePose(animationModel.unit,pose):pose;
+  }
+  const customKey=a.preview?a.clip:a.hp<=0?'Common_Dead':a.stun?a.clip:a.attack?a.clip:a.guarding?'Guard':a.moving||a.boosting?(animationModel.unit.rig?.version===1?(a.boosting?'OnMoving':'OnMovingWalk'):locomotionKey(a)):'Common_Idle';
+  const override=animationModel.unit.animationOverrides?.[customKey];
+  if(override){
+    const age=customKey==='Common_Idle'&&time<(a.idleSuppressedUntil||0)?0:Math.max(0,time-a.clipStart),pose=sample(override,override.loop?age%override.duration:Math.min(age,override.duration));
+    if(override.space==='local')pose.$space='local';
+    return animationModel.unit.rig?.version===2&&override.space!=='local'?localizePose(animationModel.unit,pose):pose;
+  }
+
   if(a.counterStance&&!a.attack&&!a.stun&&a.hp>0)return actorLocalPose(data,{...a,counterStance:null,guarding:true},time);
   data = unitData(data, a);
   if(data.unit.vehicleController)return vehiclePose(data.unit,a);
@@ -191,7 +207,7 @@ export function actorLocalPose(data, a, time) {
   let pose = runtimePose(
     data,
     key,
-    a.preview ? elapsed : locomotionElapsed,
+    a.preview ? elapsed : key==='Common_Idle'&&time<(a.idleSuppressedUntil||0)?0:locomotionElapsed,
     !!a.preview || (!a.stun && a.hp > 0 && !a.boosting),
   );
   if (a.hp <= 0 || a.stun || a.preview) return pose;
@@ -322,7 +338,7 @@ export function originalPose(data, a, time) {
   );
   let once = a.hp <= 0 || !!a.stun;
   const locomotion = data.animations[key] || data.animations.Common_Idle;
-  const restingPose = sample(locomotion, elapsed % locomotion.duration);
+  const restingPose = sample(locomotion, key==='Common_Idle'&&!a.preview&&time<(a.idleSuppressedUntil||0)?0:elapsed % locomotion.duration);
   let shotAge = null;
 
   const shotHold = data.weapons[a.slot]?.shotHold??2;
@@ -364,7 +380,7 @@ export function originalPose(data, a, time) {
   const clip = data.animations[key] || data.animations.Common_Idle;
   let pose = sample(
     clip,
-    once ? Math.min(elapsed, clip.duration) : elapsed % clip.duration,
+    key==='Common_Idle'&&!a.preview&&time<(a.idleSuppressedUntil||0)?0:once ? Math.min(elapsed, clip.duration) : elapsed % clip.duration,
   );
   if (a.attack?.skill) {
     const age = Math.max(0, time - a.clipStart);
@@ -556,7 +572,7 @@ function visibilityVariables(a,data,time){
   const onLand=a.unitId==="MS_09"&&!a.inSpace&&!a.entryActive&&(a.elevation||0)>=0&&(a.elevation||0)<=8&&!a.environmentSubmerged&&!waterAt(data?.battleMap,a)&&data?.battleMap?.environment!=="space";
   return {
     kit: a.transformed ? (data.unit.abilities?.find(s=>s.type==='transform')?.form.kitMap?.[data.equipmentSpec?.legacy||a.kit]||data.unit.abilities?.find(s=>s.type==='transform')?.form.defaultKit||a.kit) : a.kit || "beam_spray",
-    heldAttacking:!!a.attack||!!a.charging||!!a.scoped||timeSinceShot(a,time)<(data.weapons[a.slot]?.shotHold??2)||displayedWeaponSlot(a,data,time)===a.secondarySlot&&time<(a.secondaryClipUntil||0),
+    heldAttacking:!!a.clash||!!a.attack||!!a.charging||!!a.scoped||timeSinceShot(a,time)<(data.weapons[a.slot]?.shotHold??2)||displayedWeaponSlot(a,data,time)===a.secondarySlot&&time<(a.secondaryClipUntil||0),
     heldWeapon:
       data?.weapons[displayedWeaponSlot(a,data,time)]?.id,
     weaponDisplayIndex:weaponDisplayIndex(a,data,time),
@@ -647,6 +663,15 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
     const frame = layer.frameFps
       ? Math.floor(time * layer.frameFps) % frames
       : layer.frame || 0;
+    if(a.clash&&meleeLayer(layer,held)&&layer.bone==='RightWeapon'){
+      const grip=meleeGrip(held,layer,blade(img,{...layer,frame},false)?.ends);
+      if(grip){
+        const hand=renderTransform(data.unit,{bone:'RightArm',offset:{x:0,y:7}},a.angle,pose);
+        const c=Math.cos(t.rotation),s=Math.sin(t.rotation);
+        t.x=hand.x-grip[0]*t.scaleX*c+grip[1]*t.scaleY*s;
+        t.y=hand.y-grip[0]*t.scaleX*s-grip[1]*t.scaleY*c;
+      }
+    }
     const glow=glowing&&meleeLayer(layer,held);
     if(ctx.drawLayer&&!glow){
       const hover=(a.unitId==="MS_09"&&(layer.visibleWhen?.moving||layer.visibleWhen?.sustainedThrust)?.9:1);

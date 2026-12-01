@@ -99,38 +99,33 @@
     "requiredParts": [
       "leftArm"
     ],
-    "icon": "ui/weapon-icons/BeamRifle_1.png",
     "mergedPositions": [
       "EF_RGM_79DO_BR",
       "EF_RGM_79DO_BR_R"
     ],
-    "balanceStatus": "placeholder",
-    "template": "beam_rifle_single",
+    "balanceStatus": "reference",
     "type": "beam",
     "min": 2,
     "max": 3,
     "en": 10,
-    "damagePerShot": 1500,
-    "damageComponents": {
-      "beam": 1500
-    },
     "hitsPerShot": 1,
     "partBreakModifier": 1,
     "projectile": {
       "texture": "../../projectiles/Beam_2_Green.png",
       "scale": 1,
-      "speed": 85,
+      "speed": 75,
       "forwardOffset": -7.5,
       "rotation": 0,
       "trail": {
         "kind": "beam",
-        "texture": "effects/trails/Beam_TrailLine_1_Yellow.png",
-        "color": "#ffe16b",
+        "texture": "effects/trails/Beam_TrailLine_1_Pink.png",
+        "color": "#70ec93",
         "lifetime": 0.16666666666666666,
         "alpha": 0.35,
         "width": 11,
         "glow": 16
-      }
+      },
+      "spreadAngle": 3
     },
     "hitEffect": "Beam_Hit_2_Green",
     "sound": {
@@ -146,29 +141,6 @@
     "muzzleEffects": [
       "Beam_Fire_1_Green"
     ],
-    "nativePayload": {
-      "BeamDamage": 7500,
-      "DpDamage": 300,
-      "WeaponAccuracy": 90,
-      "PartBreakModifier": 1,
-      "CockpitBreakModifier": 1,
-      "PilotDamageModifier": 1,
-      "PilotTrueDamage": 0,
-      "AntiSizeLargeDamage": 1,
-      "AntiSizeSmallDamage": 0.75,
-      "AntiSizeLargeAccuracy": 1,
-      "AntiSizeSmallAccuracy": 0.75,
-      "AntiBuilding": 1,
-      "AntiAqua": 0.5,
-      "AntiAir": 0.75,
-      "AntiLand": 1,
-      "AntiSpace": 1,
-      "HeightChangeSpeed": 2,
-      "HeightHitRange": 25,
-      "ProjectileSpeed": 85,
-      "ProjectileSpread": 1,
-      "ProjectileLife": 30
-    },
     "antiSize": {
       "small": {
         "damage": 0.75,
@@ -179,37 +151,12 @@
         "accuracy": 1
       }
     },
-    "tuning": {
-      "magazine": 0,
-      "reload": 0,
-      "interval": 1,
-      "windup": 0,
-      "speed": 1200,
-      "range": 1500,
-      "switchTime": 0.5,
-      "lifetime": 1.0416666666666665
-    },
-    "energyMode": "heat",
-    "energyCost": 10,
-    "reloadEnergy": 0,
-    "infiniteAmmo": true,
-    "heat": {
-      "perShot": 30,
-      "recovery": 7.5,
-      "overheatRecovery": 10
-    },
-    "fireMode": "semi",
-    "pellets": 1,
-    "presentationFamily": "beam",
-    "balanceTemplate": "EF_GroundTypeBeamRifle",
-    "accuracyDefaultsVersion": 1,
     "costIncrement": 0,
     "editorOverrides": {
       "tuning.speed": 2250,
       "tuning.lifetime": 1.0416666666666665,
       "explicitLifetime": true
     },
-    "explicitLifetime": true,
     "boostSpeedPenalty": 0,
     "turnSpeedPenalty": 0,
     "mobilityModifierVersion": 1,
@@ -219,7 +166,59 @@
     "sourceHit": 90,
     "hitMultiplier": 1,
     "hitBonus": 0,
-    "actionCost": 2
+    "actionCost": 2,
+    "damagePerShot": 7000,
+    "damageComponents": {
+      "beam": 7000
+    },
+    "nativePayload": {
+      "BeamDamage": 7000,
+      "DpDamage": 312.5,
+      "PartBreakModifier": 1,
+      "CockpitBreakModifier": 1,
+      "PilotDamageModifier": 1,
+      "PilotTrueDamage": 0,
+      "AntiSizeLargeDamage": 1,
+      "AntiSizeSmallDamage": 0.75,
+      "AntiBuilding": 1,
+      "AntiAqua": 0.5,
+      "AntiAir": 0.75,
+      "AntiLand": 1,
+      "AntiSpace": 1,
+      "HeightChangeSpeed": 2,
+      "HeightHitRange": 25,
+      "ProjectileSpeed": 75,
+      "ProjectileSpread": 1,
+      "ProjectileLife": 30
+    },
+    "tuning": {
+      "magazine": 0,
+      "reload": 0,
+      "interval": 0.75,
+      "windup": 0.25,
+      "speed": 2250,
+      "range": 1500,
+      "switchTime": 0.5,
+      "lifetime": 1.0416666666666665
+    },
+    "energyMode": "heat",
+    "energyCost": 40,
+    "reloadEnergy": 0,
+    "infiniteAmmo": true,
+    "heat": {
+      "perShot": 30,
+      "recovery": 7.5,
+      "overheatRecovery": 10
+    },
+    "fireMode": "semi",
+    "pellets": 1,
+    "explicitLifetime": true,
+    "accuracyDefaultsVersion": 1,
+    "template": "beam_rifle_single",
+    "balanceTemplate": "EF_GroundTypeBeamRifle",
+    "presentationFamily": "beam",
+    "icon": "ui/weapon-icons/BeamRifle_1.png",
+    "balanceReference": "EF_GroundTypeBeamRifle"
   },
   "presentation": {
     "layers": [

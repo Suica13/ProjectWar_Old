@@ -1,14 +1,11 @@
 {
   "unit": "Army_Squad_ZEON_0079_N_G_A",
   "wip": true,
-  "allowedWeapons": [
-    "Squad_Combined_Weapons@Army_Squad_ZEON_0079_N_G_A"
-  ],
-  "handheldSlots": {
-    "1": "Squad_Combined_Weapons@Army_Squad_ZEON_0079_N_G_A"
-  },
+  "allowedWeapons": [],
+  "handheldSlots": {},
   "fixedSlots": {
     "0": "Empty",
+    "1": "Squad_Combined_Weapons",
     "2": "Empty"
   },
   "kitMelee": {},
@@ -97,5 +94,14 @@
     "worldScale": 240,
     "shield": {},
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Squad_Combined_Weapons",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
   }
 }

@@ -37,9 +37,7 @@
       7
     ]
   },
-  "actions": [
-    "Common_Push_A@RX_79_BD_2_NMBS"
-  ],
+  "actions": [],
   "attributes": {
     "name": "苍蓝宿命二号机[尼姆巴斯]",
     "stats": {
@@ -136,5 +134,42 @@
       "shieldBoostSpeedPerBuff": 0.95
     },
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_79_BD_2/RX_79_BD_2_NMBS.ini"
+  },
+  "shieldId": "EF_LaterTypeShield_BD_2",
+  "shieldCandidates": [
+    "EF_LaterTypeShield_BD_2"
+  ],
+  "defaultShield": "EF_LaterTypeShield_BD_2",
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "EF_BeamSaber_Double_AALDF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_GroundTypeBeamRifle_Blue",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "EF_RX_79_BD_ChestMS_Line",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "EF_RX_79_BD_ChestMG",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "primary",
+        "order": 3
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "3": []
   }
 }

@@ -1857,7 +1857,7 @@
     }
   },
   "originalSlots": {
-    "1": "EF_Type74_MG@Type74Kai"
+    "1": "EF_Type74_MG"
   },
   "originalKitMelee": {},
   "originalKitSlots": {
@@ -1874,5 +1874,12 @@
       "name": "标准装备",
       "cost": 0
     }
-  ]
+  ],
+  "weaponAdapters": {
+    "EF_Type74_MG": {
+      "weapon": {
+        "requiredParts": []
+      }
+    }
+  }
 }

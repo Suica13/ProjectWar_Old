@@ -87,9 +87,7 @@
       4
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "扎古II J型",
     "stats": {
@@ -222,11 +220,6 @@
         "key": "ZN_MS_06J_LegMS",
         "role": "secondary",
         "order": 1
-      },
-      {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 2
       }
     ],
     "__preset_player": [
@@ -244,11 +237,6 @@
         "key": "ZN_MS_06J_LegMS",
         "role": "secondary",
         "order": 1
-      },
-      {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 2
       }
     ],
     "__preset_ai_0": [
@@ -266,11 +254,6 @@
         "key": "ZN_MS_06J_LegMS",
         "role": "secondary",
         "order": 1
-      },
-      {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 2
       }
     ],
     "__preset_ai_1": [
@@ -288,11 +271,6 @@
         "key": "ZN_MS_06J_LegMS",
         "role": "secondary",
         "order": 1
-      },
-      {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 2
       }
     ],
     "__preset_ai_2": [
@@ -310,11 +288,40 @@
         "key": "ZN_MS_06J_LegMS",
         "role": "secondary",
         "order": 1
+      }
+    ],
+    "bazooka": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
       },
       {
-        "key": "Common_Push_A",
-        "role": "secondary",
+        "key": "ZN_270mmBazooka",
+        "role": "primary",
         "order": 2
+      },
+      {
+        "key": "ZN_MS_06J_LegMS",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "magella_cannon": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MagellaCannon",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_06J_LegMS",
+        "role": "secondary",
+        "order": 1
       }
     ]
   },
@@ -324,7 +331,8 @@
       "ZN_120mmMG_Burst3_Common_Shoot_A",
       "ZN_270mmBazooka",
       "ZN_MagellaCannon"
-    ]
+    ],
+    "2": []
   },
   "acquisitionPreset": [
     {
@@ -341,11 +349,6 @@
       "key": "ZN_MS_06J_LegMS",
       "role": "secondary",
       "order": 1
-    },
-    {
-      "key": "Common_Push_A",
-      "role": "secondary",
-      "order": 2
     }
   ],
   "aiPresets": [
@@ -366,11 +369,6 @@
           "key": "ZN_MS_06J_LegMS",
           "role": "secondary",
           "order": 1
-        },
-        {
-          "key": "Common_Push_A",
-          "role": "secondary",
-          "order": 2
         }
       ]
     },
@@ -391,11 +389,6 @@
           "key": "ZN_MS_06J_LegMS",
           "role": "secondary",
           "order": 1
-        },
-        {
-          "key": "Common_Push_A",
-          "role": "secondary",
-          "order": 2
         }
       ]
     },
@@ -416,11 +409,6 @@
           "key": "ZN_MS_06J_LegMS",
           "role": "secondary",
           "order": 1
-        },
-        {
-          "key": "Common_Push_A",
-          "role": "secondary",
-          "order": 2
         }
       ]
     }

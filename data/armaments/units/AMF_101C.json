@@ -2,17 +2,17 @@
   "unit": "AMF_101C",
   "wip": true,
   "allowedWeapons": [
-    "ZAFT_AMF_101_MG@AMF_101C",
-    "ZAFT_AMF_101_SG@AMF_101C",
+    "ZAFT_AMF_101_MG",
+    "ZAFT_AMF_101_SG",
     "CloseCombat_B"
   ],
   "handheldSlots": {
     "0": "CloseCombat_B",
-    "1": "ZAFT_AMF_101_MG@AMF_101C",
-    "3": "ZAFT_AMF_101_SG@AMF_101C"
+    "1": "ZAFT_AMF_101_MG",
+    "3": "ZAFT_AMF_101_SG"
   },
   "fixedSlots": {
-    "2": "none@AMF_101C"
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -32,9 +32,7 @@
       3
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "AWCS迪恩",
     "stats": {
@@ -130,8 +128,27 @@
   },
   "mainWeaponSlots": {
     "0": [
-      "Common_Push_A",
       "CloseCombat_B"
+    ],
+    "3": []
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "CloseCombat_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZAFT_AMF_101_MG",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZAFT_AMF_101_SG",
+        "role": "primary",
+        "order": 3
+      }
     ]
   }
 }

@@ -715,6 +715,8 @@
       "shell": 575
     }
   },
-  "compatibleUnits": [],
+  "compatibleUnits": [
+    "MP_02A"
+  ],
   "libraryNumber": 243
 }

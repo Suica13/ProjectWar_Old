@@ -12,7 +12,7 @@
     "3": "EF_BeamSaber_AL_Lv2"
   },
   "fixedSlots": {
-    "2": "none@ZGMF_600"
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -31,9 +31,7 @@
       1
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "盖茨",
     "stats": {
@@ -98,6 +96,10 @@
       }
     },
     "boostCapacity": 115,
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1,
     "mobility": {
       "moveSpeed": 0.7541666666666667,
       "boostSpeed": 1.6083333333333332,
@@ -121,16 +123,31 @@
         "shieldBoostSpeedPerBuff": 0.95
       },
       "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
-    },
-    "combatRole": "general",
-    "resistanceImportVersion": 1,
-    "durabilityImportVersion": 1,
-    "energyImportVersion": 1
+    }
   },
   "mainWeaponSlots": {
     "0": [
-      "Common_Push_A",
       "EF_BeamSaber_AL_Lv2"
+    ],
+    "2": []
+  },
+  "shieldId": "ZAFT_ZGMF_600_Shield_B",
+  "shieldCandidates": [
+    "ZAFT_ZGMF_600_Shield_B"
+  ],
+  "defaultShield": "ZAFT_ZGMF_600_Shield_B",
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "EF_BeamSaber_AL",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZAFT_ZGMF_600_BR",
+        "role": "primary",
+        "order": 2
+      }
     ]
   }
 }

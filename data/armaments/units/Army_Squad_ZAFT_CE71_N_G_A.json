@@ -4,9 +4,9 @@
   "allowedWeapons": [],
   "handheldSlots": {},
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@Army_Squad_ZAFT_CE71_N_G_A",
-    "1": "Squad_Combined_Weapons@Army_Squad_ZAFT_CE71_N_G_A",
-    "2": "none@Army_Squad_ZAFT_CE71_N_G_A"
+    "0": "Common_Cqb_BF_B",
+    "1": "Squad_Combined_Weapons",
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -25,9 +25,7 @@
       1
     ]
   },
-  "actions": [
-    "Common_Push_A@Army_Squad_ZAFT_CE71_N_G_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "步兵班[扎夫特][CE71]",
     "stats": {
@@ -120,5 +118,22 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "Squad_Combined_Weapons",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "1": []
   }
 }

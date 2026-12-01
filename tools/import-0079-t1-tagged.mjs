@@ -1,4 +1,5 @@
-﻿import fs from 'node:fs';import path from 'node:path';import {registerModel} from './register-armaments.mjs';
+import {referenceWeaponKey,alignReferenceWeapon} from '../public/import-weapon-reference.js';
+import fs from 'node:fs';import path from 'node:path';import {registerModel} from './register-armaments.mjs';
 const source='F:/ProjectGreed',target='public/assets',read=p=>JSON.parse(fs.readFileSync(p)),data=read(target+'/rgm79.json'),definitions=read(source+'/assets/weapons.json').definitions,effects=read(source+'/assets/effects/effects.json'),tree=read(source+'/shared/development-tree.json');
 const merge=(a,b)=>{const out=structuredClone(a||{});for(const [k,v] of Object.entries(b||{}))out[k]=v&&typeof v==='object'&&!Array.isArray(v)?merge(out[k],v):v;return out;};
 const copy=(src,dest)=>{fs.mkdirSync(path.dirname(target+'/'+dest),{recursive:true});fs.copyFileSync(src,target+'/'+dest);};
@@ -22,6 +23,7 @@ for(const id of candidates){
   if(w.projectile){w.projectile={...w.projectile,trail:structuredClone(template.projectile?.trail||data.weapons[3].projectile.trail)};w.tuning.speed=1200;w.tuning.range=1500;if(w.category==='missile'){w.lockSeconds=2;w.projectile.homingTurnRate=2.8;}for(const file of [w.projectile.texture])if(file)copy(path.resolve(dir,file),file.replace('../../',''));}
   if(w.sound?.file)copy(path.resolve(dir,w.sound.file),w.sound.file.replace('../../',''));
   for(const key of [w.hitEffect,...(w.muzzleEffects||[]),...(w.attack?.steps||[]).flatMap(s=>s.swingEffects||[])].filter(Boolean)){const e=effects[key];if(!e)continue;data.effects[key]={...e,duration:e.duration??(e.endFrame-e.startFrame+1)/e.fps};copy(path.join(source,'assets/effects',e.texture),'effects/'+e.texture);for(const s of e.sounds||[])copy(path.resolve(source,'assets/effects',s.file),s.file.replace('../',''));}
+  const reference=referenceWeaponKey(w),file=reference&&'data/armaments/weapons/'+reference+'.json';if(file&&fs.existsSync(file))alignReferenceWeapon({weapon:w},read(file));
   return w;
  };
  const all=Object.keys(unit.weapons).map(weapon),melee=all.find(w=>w.type==='melee'&&w.slot!=='skill')||{...structuredClone(data.roster.RX_77_2.weapons[0]),clip:animations.Common_Melee_B?'Common_Melee_B':'Common_Idle',combos:[{...data.weapons[0].combos[0],clip:animations.Common_Melee_B?'Common_Melee_B':'Common_Idle'}]};

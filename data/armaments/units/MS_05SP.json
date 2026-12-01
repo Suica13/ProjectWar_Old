@@ -42,9 +42,7 @@
       4
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "扎古狙击型",
     "stats": {
@@ -152,5 +150,40 @@
     "baseTurnSpeed": 1.35,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": true,
+  "kitEquipment": {
+    "kit_2": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_LongRangeBeamSniperRifle",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_105mmMG",
+        "role": "primary",
+        "order": 3
+      }
+    ],
+    "special_ZN_LongRangeBeamSniperRifle_Sniper_Aim": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_LongRangeBeamSniperRifle",
+        "role": "primary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": [],
+    "3": []
+  }
 }

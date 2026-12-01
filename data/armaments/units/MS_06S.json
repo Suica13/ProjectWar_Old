@@ -59,9 +59,7 @@
       4
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "扎古II S型",
     "stats": {
@@ -171,6 +169,43 @@
   "mainWeaponSlots": {
     "0": [
       "GBO2_Common_Kick_A_L"
+    ],
+    "3": []
+  },
+  "kitEquipment": {
+    "kit_1": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "Common_Grenade_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_120mmMG",
+        "role": "primary",
+        "order": 3
+      }
+    ],
+    "kit_2": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "Common_Grenade_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_270mmBazooka",
+        "role": "primary",
+        "order": 3
+      }
     ]
   }
 }

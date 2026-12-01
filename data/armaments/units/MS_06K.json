@@ -63,9 +63,7 @@
       3
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "扎古加农",
     "stats": {
@@ -178,5 +176,44 @@
     "baseTurnSpeed": 1,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": true,
+  "kitEquipment": {
+    "machine_gun": [
+      {
+        "key": "Common_Cqb_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Cannon_AntiAir",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "big_gun": [
+      {
+        "key": "Common_Cqb_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MS_06K_BigGun",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Cannon_AntiAir",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
+  }
 }

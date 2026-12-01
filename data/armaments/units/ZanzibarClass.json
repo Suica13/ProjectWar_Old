@@ -104,5 +104,29 @@
     "worldScale": 240,
     "shield": {},
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "ZanzibarClass_Turret_Cannon",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZanzibarClass_Turret_MegaBeamCannon",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZanzibarClass_Turret_AA",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "ZanzibarClass_Turret_AMS",
+        "role": "secondary",
+        "order": 2
+      }
+    ]
   }
 }

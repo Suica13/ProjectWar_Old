@@ -31,9 +31,7 @@
       5
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "扎古坦克",
     "stats": {
@@ -165,17 +163,40 @@
         "key": "Common_DoubleVulcan_MTank",
         "role": "secondary",
         "order": 2
-      },
-      {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 3
       }
     ]
   },
   "transformedWeaponSlots": {
     "0": [
       "ZN_MS_06V_MG"
+    ],
+    "1": []
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BF_B_Common_Idle",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MS_06V_Cannon",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleVulcan_MTank",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_06V_MG",
+        "role": "primary",
+        "order": 2
+      }
     ]
+  },
+  "mainWeaponSlots": {
+    "2": []
   }
 }

@@ -1,0 +1,73 @@
+{
+  "id": "OMNI_GAT-X303_Shield_NoPS",
+  "name": "OMNI_GAT-X303_Shield_NoPS",
+  "texture": "OMNI_GAT-X303_Shield_NoPS.png",
+  "textureHash": "135bfa1aa34a0e22397892a79bb40b1ba328868ea41081151fb0bc588f5fb256",
+  "art": "units/GAT_X303/textures/OMNI_GAT-X303_Shield_NoPS.png",
+  "layer": {
+    "name": "Shield",
+    "texture": "OMNI_GAT-X303_Shield_NoPS.png",
+    "bone": "LeftArm",
+    "order": 6.5,
+    "scale": 0.85,
+    "rotation": 5,
+    "offset": {
+      "x": -5,
+      "y": 7
+    },
+    "visibleWhen": {
+      "shieldVisible": true,
+      "phaseShiftActive": false
+    },
+    "requiredParts": [
+      "leftArm"
+    ]
+  },
+  "hp": 10000,
+  "defenses": {
+    "shell": {
+      "percent": 5,
+      "flat": 12.5
+    },
+    "beam": {
+      "percent": 5,
+      "flat": 12.5
+    },
+    "melee": {
+      "percent": 2.5,
+      "flat": 75
+    },
+    "dp": {
+      "percent": 5,
+      "flat": 12.5
+    }
+  },
+  "hitbox": {
+    "width": 14,
+    "length": 62
+  },
+  "costIncrement": 25,
+  "boostSpeedPenalty": -15,
+  "turnSpeedPenalty": -5,
+  "mobilityModifierVersion": 1,
+  "phaseArt": "units/GAT_X303/textures/OMNI_GAT-X303_Shield_PS.png",
+  "phaseLayer": {
+    "name": "Shield_PS",
+    "texture": "OMNI_GAT-X303_Shield_PS.png",
+    "bone": "LeftArm",
+    "order": 5.5,
+    "scale": 0.85,
+    "rotation": 5,
+    "offset": {
+      "x": -5,
+      "y": 7
+    },
+    "requiredParts": [
+      "leftArm"
+    ],
+    "visibleWhen": {
+      "shieldVisible": true,
+      "phaseShiftActive": true
+    }
+  }
+}

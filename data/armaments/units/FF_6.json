@@ -2,12 +2,12 @@
   "unit": "FF_6",
   "wip": true,
   "allowedWeapons": [
-    "Common_DoubleVulcan_FF_6@FF_6",
-    "Common_DoubleMS_FF_6@FF_6"
+    "Common_DoubleVulcan_FF_6",
+    "Common_DoubleMS_FF_6"
   ],
   "handheldSlots": {
-    "1": "Common_DoubleVulcan_FF_6@FF_6",
-    "3": "Common_DoubleMS_FF_6@FF_6"
+    "1": "Common_DoubleVulcan_FF_6",
+    "3": "Common_DoubleMS_FF_6"
   },
   "fixedSlots": {
     "0": "Empty",
@@ -100,5 +100,19 @@
     "worldScale": 240,
     "shield": {},
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_DoubleVulcan_FF_6",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleMS_FF_6",
+        "role": "primary",
+        "order": 2
+      }
+    ]
   }
 }

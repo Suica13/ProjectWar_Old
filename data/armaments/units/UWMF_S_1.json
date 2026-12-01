@@ -10,7 +10,7 @@
     "1": "ZAFT_UWMF_S_1_MSL"
   },
   "fixedSlots": {
-    "2": "none@UWMF_S_1"
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -29,9 +29,7 @@
       1
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "水中用型金恩",
     "stats": {
@@ -127,8 +125,22 @@
   },
   "mainWeaponSlots": {
     "0": [
-      "Common_Push_A",
       "CloseCombat_B"
+    ],
+    "2": []
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "CloseCombat_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZAFT_UWMF_S_1_MSL",
+        "role": "primary",
+        "order": 2
+      }
     ]
   }
 }

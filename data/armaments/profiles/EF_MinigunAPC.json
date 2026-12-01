@@ -1837,7 +1837,7 @@
     }
   },
   "originalSlots": {
-    "1": "EF_MinigunAPC_MG@EF_MinigunAPC"
+    "1": "EF_MinigunAPC_MG"
   },
   "originalKitMelee": {},
   "originalKitSlots": {
@@ -1854,5 +1854,23 @@
       "name": "标准装备",
       "cost": 0
     }
-  ]
+  ],
+  "weaponAdapters": {
+    "EF_MinigunAPC_MG": {
+      "weapon": {
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_EF_MinigunAPC_MG",
+              "offset": {
+                "x": 0.5,
+                "y": 22
+              }
+            }
+          ]
+        },
+        "requiredParts": []
+      }
+    }
+  }
 }

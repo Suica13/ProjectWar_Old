@@ -66,9 +66,7 @@
       5
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "高达",
     "stats": {
@@ -172,7 +170,8 @@
     "0": [
       "EF_BeamSaber_Double_AALDF",
       "EF_BeamSaber_AF"
-    ]
+    ],
+    "2": []
   },
   "kitEquipment": {
     "kit_1": [
@@ -190,11 +189,40 @@
         "key": "Common_DoubleVulcan_MS_Lv2",
         "role": "secondary",
         "order": 1
+      }
+    ],
+    "kit_0": [
+      {
+        "key": "EF_BeamSaber_AF",
+        "role": "primary",
+        "order": 1
       },
       {
-        "key": "Common_Push_A",
-        "role": "secondary",
+        "key": "EF_HypeBazooka_Lv2",
+        "role": "primary",
         "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "main_2": [
+      {
+        "key": "EF_BeamSaber_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_SHM",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "secondary",
+        "order": 1
       }
     ]
   }

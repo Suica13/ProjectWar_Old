@@ -5,14 +5,16 @@
     "ZN_MS_14_BR",
     "ZN_360mmBazooka",
     "ZN_MMP80MG",
-    "ZN_MMP80MG_Burst3"
+    "ZN_MMP80MG_Burst3",
+    "ZN_TwinBeamSword_AF"
   ],
   "handheldSlots": {
     "0": "ZN_TwinBeamSword_A",
     "1": "ZN_MS_14_BR",
     "3": "ZN_360mmBazooka",
     "4": "ZN_MMP80MG",
-    "5": "ZN_MMP80MG_Burst3"
+    "5": "ZN_MMP80MG_Burst3",
+    "6": "ZN_TwinBeamSword_AF"
   },
   "fixedSlots": {
     "2": "Empty"
@@ -74,9 +76,7 @@
     "machine_gun": 4
   },
   "kitMainSlots": {},
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "格鲁古古",
     "stats": {
@@ -165,5 +165,50 @@
   "shieldId": "ZN_MS_14A_Shield",
   "shieldBindings": {
     "ZN_MS_14A_Shield.png": "ZN_MS_14A_Shield"
+  },
+  "kitEquipment": {
+    "beam_rifle": [
+      {
+        "key": "ZN_TwinBeamSword_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MS_14_BR",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "bazooka": [
+      {
+        "key": "ZN_TwinBeamSword_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_360mmBazooka",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "machine_gun": [
+      {
+        "key": "ZN_TwinBeamSword_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MMP80MG",
+        "role": "primary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "0": [
+      "ZN_TwinBeamSword_AF",
+      "ZN_TwinBeamSword_A"
+    ],
+    "2": []
   }
 }

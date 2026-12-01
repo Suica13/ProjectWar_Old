@@ -1,3 +1,6 @@
+import {factionRules,allowedInFactionBattle} from './faction-rules.js';
+import {aiUnitCandidates} from './ai.js';
+import {updateClashHUD,drawClashSparks} from './melee-clash-ui.js';
 import {translate,installLocalization} from './i18n.js';
 import {serverMessage} from './player-labels.js';
 import {phaseSpec,phaseActive,cloakSpec} from './phase-shift.js';
@@ -101,7 +104,7 @@ const roomMapCache=new Map();
 async function applyRoomMap(mapId){const map=pvpMapById(mapId)||NEWCITY_MAP;if(!map)return;
  if(data.battleMap===map&&$('roomMapPreview').dataset.mapId===map.id)return;
  let canvas=map===defaultBattleMap?defaultMapCanvas:roomMapCache.get(map.id);if(!canvas){canvas=await loadBattleMap(map);roomMapCache.set(map.id,canvas);}setBattleMap(map,canvas);
- const preview=$('roomMapPreview');preview.dataset.mapId=map.id;const ctx=preview.getContext('2d'),ratio=Math.min(preview.width/canvas.width,preview.height/canvas.height);ctx.fillStyle='#0b1c25';ctx.fillRect(0,0,preview.width,preview.height);ctx.drawImage(canvas,(preview.width-canvas.width*ratio)/2,(preview.height-canvas.height*ratio)/2,canvas.width*ratio,canvas.height*ratio);$('roomMapName').textContent=map.name||'默认城市';$('roomFooterSummary').textContent='战力战 / '+(map.name||'默认城市');
+ const preview=$('roomMapPreview');preview.dataset.mapId=map.id;const ctx=preview.getContext('2d'),ratio=Math.min(preview.width/canvas.width,preview.height/canvas.height);ctx.fillStyle='#0b1c25';ctx.fillRect(0,0,preview.width,preview.height);ctx.drawImage(canvas,(preview.width-canvas.width*ratio)/2,(preview.height-canvas.height*ratio)/2,canvas.width*ratio,canvas.height*ratio);$('roomMapName').textContent=map.name||'默认城市';$('roomFooterSummary').textContent='阵营战 / '+(map.name||'默认城市');
 }
 
 function setBattleMap(map,canvas){waterEnvironment.clear();audio?.setUnderwater(false);data.battleMap=map;mapCanvas=canvas;radarTerrain=null;if(tacticalMap){tacticalMap.terrain=canvas;tacticalMap.close();}if(sortieUI)sortieUI.mapCanvas=canvas;}
@@ -718,6 +721,7 @@ async function createOfflineRoom(name, botCount = 0) {
   id = "local-pilot";
   room = {
     local: true,
+    rules:factionRules(),
     mapId: NEWCITY_MAP.id,
     name,
     host: id,
@@ -734,7 +738,7 @@ async function createOfflineRoom(name, botCount = 0) {
     ],
   };
   for (let i = 0; i < botCount; i++)
-    room.players.push(randomBot(data, ++botSerial));
+    room.players.push(randomBot(data, ++botSerial,1,Math.random,data.battleMap,factionRules(room.rules)));
   await applyRoomMap(NEWCITY_MAP.id);
   renderRoom(room);
   base.go("room");
@@ -742,9 +746,13 @@ async function createOfflineRoom(name, botCount = 0) {
 function startLocal() {
   if (!room?.local || !room.players.every((p) => p.id === room.host || p.ready))
     return;
+  const rules=factionRules(room.rules);
+  if(room.players.some(p=>!p.bot&&!formationLoadouts(data,p.loadout).some(c=>allowedInFactionBattle(unitData(data,c.unit).unit,rules,p.team)))){chat('系统','编组中没有符合房间阵营规则的单位');return;}
+  if(room.players.some(p=>p.bot&&!aiUnitCandidates(data,data.battleMap,rules,p.team).length)){chat('系统','当前子模式没有可用的AI单位');return;}
   localWorld = new World(data, false, data.battleMap);
+  localWorld.match.factionRules=rules;
   for (const p of room.players) {
-    if(p.bot)adaptBotLoadout(data,p,data.battleMap);
+    if(p.bot)adaptBotLoadout(data,p,data.battleMap,rules);
     const a = localWorld.add(p.id, !!p.bot);
     a.team = p.team;
     localWorld.equip(a, p.loadout);
@@ -983,6 +991,7 @@ function screen(a, me) {
   };
 }
 function updateHud(me) {
+  updateClashHUD(view,data,state.match.ended?null:me,state.actors,state.time);
   const model = unitData(data, me);
   updateShipPanel(model,me,me.renderTime??state.time);
   const sub=me.secondarySlot??2;
@@ -1228,6 +1237,7 @@ function drawWorld(me, actors, time) {
   }
   waterEnvironment.draw(ctx,time);
   effects.draw(ctx, actors, time, me, started && !document.hidden, visible, crowded);
+  drawClashSparks(ctx,actors,time,visible);
   if(settings.debug)for(const actor of state.actors)if(visible(actor))drawShieldBoxes(ctx,unitData(data,actor),actor,state.time);
   ctx.restore();
   waterEnvironment.overlay(ctx,time,W,H,underwater);
@@ -1372,7 +1382,8 @@ function drawWorld(me, actors, time) {
   }
   drawMotionFeedback(ctx, me, time, screen(me, me), state.match.ended,W,H);
   // North-up radar follows the player, independent of camera zoom.
-  const radar = { x: 44, y: 36, size: 250, range: 1000 };
+  const radar = { x: 44, y: 36, size: 275, range: Math.max(W,H)/(2*MIN_ZOOM) };
+  const radarCenter=radar.size/2,radarRadius=radarCenter-5;
   ctx.fillStyle = "#0a1722df";
   ctx.fillRect(radar.x, radar.y, radar.size, radar.size);
   ctx.strokeStyle = "#52707b";
@@ -1382,19 +1393,19 @@ function drawWorld(me, actors, time) {
   ctx.rect(radar.x + 3, radar.y + 3, radar.size - 6, radar.size - 6);
   ctx.clip();
   ctx.globalAlpha = 0.7;
-  radarTerrain = scaledMap(mapCanvas,radarTerrain,120/radar.range);
+  radarTerrain = scaledMap(mapCanvas,radarTerrain,radarRadius/radar.range);
   ctx.drawImage(
     radarTerrain,
-    radar.x + 125 - (me.x / radar.range) * 120,
-    radar.y + 125 - (me.y / radar.range) * 120,
-    (data.battleMap.width / radar.range) * 120,
-    (data.battleMap.height / radar.range) * 120,
+    radar.x + radarCenter - (me.x / radar.range) * radarRadius,
+    radar.y + radarCenter - (me.y / radar.range) * radarRadius,
+    (data.battleMap.width / radar.range) * radarRadius,
+    (data.battleMap.height / radar.range) * radarRadius,
   );
   ctx.globalAlpha = 1;
-  for(const p of mapMarkers(data.battleMap,state.points))drawMapMarker(ctx,radar.x+125+(p.x-me.x)/radar.range*120,radar.y+125+(p.y-me.y)/radar.range*120,11,p.base,p.number,p.owner==null?"#bbb":p.owner===me.team?"#65cfff":"#ff707b");
+  for(const p of mapMarkers(data.battleMap,state.points))drawMapMarker(ctx,radar.x+radarCenter+(p.x-me.x)/radar.range*radarRadius,radar.y+radarCenter+(p.y-me.y)/radar.range*radarRadius,11,p.base,p.number,p.owner==null?"#bbb":p.owner===me.team?"#65cfff":"#ff707b");
   for (const a of actors.filter((a) => a.hp > 0)) {
-    const x = radar.x + 125 + ((a.x - me.x) / radar.range) * 120,
-      y = radar.y + 125 + ((a.y - me.y) / radar.range) * 120;
+    const x = radar.x + radarCenter + ((a.x - me.x) / radar.range) * radarRadius,
+      y = radar.y + radarCenter + ((a.y - me.y) / radar.range) * radarRadius;
     ctx.fillStyle =
       a.id === id ? "#61ef91" : a.team === me.team ? "#65aaff" : "#ff5757";
     ctx.beginPath();
@@ -1402,7 +1413,7 @@ function drawWorld(me, actors, time) {
     ctx.fill();
   }
   ctx.restore();
-  text("北 / 雷达", 169, 309, 13);
+  text("北 / 雷达", radar.x+radarCenter, radar.y+radar.size+23, 13);
   for (const enemy of actors.filter(
     (a) => a.hp > 0 && a.team !== me.team && a.lock === me.id,
   )) {
@@ -1621,6 +1632,11 @@ try {
     disconnect: () => leave(),
     create: (name, offline) =>
       offline ? createOfflineRoom(name) : joinRoom(name, true),
+    rules: value=>{
+      if(!room||room.host!==id||room.playing)return;
+      if(room.local){room.rules=factionRules(value);for(const p of room.players)if(!p.bot)p.ready=false;renderRoom(room);}
+      else transmit({type:'room_rules',rules:factionRules(value)});
+    },
     joinTeam: (team) => {
       if(room?.local){
         if(room.playing || room.players.filter(p=>p.team===team).length>=TEAM_CAPACITY)return;
@@ -1635,8 +1651,9 @@ try {
           room.players.filter((p) => p.team === team).length >= TEAM_CAPACITY
         )
           return;
+        if(!aiUnitCandidates(data,data.battleMap,factionRules(room.rules),team).length){chat('系统','当前子模式没有可用的AI单位');return;}
         const count=fill?Math.min(ROOM_CAPACITY-room.players.length,TEAM_CAPACITY-room.players.filter(p=>p.team===team).length):1;
-        for(let n=0;n<count;n++)room.players.push(randomBot(data, ++botSerial, team));
+        for(let n=0;n<count;n++)room.players.push(randomBot(data, ++botSerial, team,Math.random,data.battleMap,factionRules(room.rules)));
         room.players.find((p) => p.id === id).ready = false;
         renderRoom(room);
       } else transmit({ type: fill ? "fill_bots" : "add_bot", team });

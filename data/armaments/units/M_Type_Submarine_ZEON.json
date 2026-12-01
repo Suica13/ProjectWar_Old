@@ -2,14 +2,14 @@
   "unit": "M_Type_Submarine_ZEON",
   "wip": true,
   "allowedWeapons": [
-    "M_Type_Submarine_Turret_MS@M_Type_Submarine_ZEON"
+    "M_Type_Submarine_Turret_MS"
   ],
   "handheldSlots": {
-    "1": "M_Type_Submarine_Turret_MS@M_Type_Submarine_ZEON"
+    "1": "M_Type_Submarine_Turret_MS"
   },
   "fixedSlots": {
     "0": "Empty",
-    "2": "M_Type_Submarine_Turret_AMS@M_Type_Submarine_ZEON"
+    "2": "M_Type_Submarine_Turret_AMS"
   },
   "kitMelee": {},
   "kits": [
@@ -99,5 +99,19 @@
     "worldScale": 240,
     "shield": {},
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "M_Type_Submarine_Turret_MS",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "M_Type_Submarine_Turret_AMS",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
   }
 }

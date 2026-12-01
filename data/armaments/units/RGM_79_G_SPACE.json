@@ -100,9 +100,7 @@
       6
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "先行量产型吉姆(宇宙式样)",
     "stats": {
@@ -191,5 +189,70 @@
   "shieldId": "EF_GroundTypeShield_B_Red",
   "shieldBindings": {
     "EF_GroundTypeShield_B_Red.png": "EF_GroundTypeShield_B_Red"
+  },
+  "kitEquipment": {
+    "kit_1": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_100mmMG",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "kit_0": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_GroundTypeBazooka",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "kit_2": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_GroundTypeBeamRifle",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "kit_3": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_180mmCannon",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "kit_4": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_GroundTypeMissileLauncher",
+        "role": "primary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
   }
 }

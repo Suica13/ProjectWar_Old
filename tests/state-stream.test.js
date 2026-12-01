@@ -44,6 +44,7 @@ for(const stream of [1,2])test(`stream ${stream}: 2v2 slow receiver has bounded 
       await once(ws,"open");
       send(ws,{type:"join",room:"sync",create:i===0,loadout:{unit:"RGM_79",kit:"beam_spray",inventory:{RGM_79:2},formation:["RGM_79","RGM_79","RX_77_2","MS_09"],formationKits:["beam_spray","bazooka","kit_4","machine_gun"]}});
       await until(()=>ws.room);
+      if(!i){send(ws,{type:"room_rules",rules:{submode:"order",factionRestriction:false}});await until(()=>ws.room.rules?.factionRestriction===false);}
       if(i) send(ws,{type:"ready"});
     }
     const [host,,,slow]=peers;

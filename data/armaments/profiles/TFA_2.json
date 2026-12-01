@@ -7985,5 +7985,53 @@
       "name": "标准套件",
       "cost": 0
     }
-  ]
+  ],
+  "weaponAdapters": {
+    "Common_Cqb_BF_B": {
+      "weapon": {
+        "muzzle": {
+          "bone": "Body",
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "displayIndex": 1,
+        "requiredParts": [
+          "rightArm"
+        ]
+      }
+    },
+    "Common_MortarDouble": {
+      "weapon": {
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 7,
+                "y": 0
+              }
+            },
+            {
+              "bone": "Body",
+              "offset": {
+                "x": -7,
+                "y": 0
+              }
+            }
+          ]
+        },
+        "readyDisplayIndex": 0,
+        "requiredParts": [
+          "rightArm"
+        ]
+      }
+    },
+    "none": {
+      "weapon": {
+        "readyDisplayIndex": 0
+      }
+    }
+  }
 }

@@ -52,9 +52,7 @@
       3
     ]
   },
-  "actions": [
-    "Common_Push_A@MS_05S"
-  ],
+  "actions": [],
   "attributes": {
     "name": "旧扎古[指挥官式样]",
     "stats": {
@@ -151,5 +149,34 @@
       "shieldBoostSpeedPerBuff": 0.95
     },
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_05/MS_05S.ini"
+  },
+  "kitEquipment": {
+    "kit_0": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_105mmMG",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "kit_1": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_270mmBazookaEarly",
+        "role": "primary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
   }
 }

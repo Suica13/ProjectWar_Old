@@ -4,9 +4,9 @@
   "allowedWeapons": [],
   "handheldSlots": {},
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@Agile",
+    "0": "Common_Cqb_BF_B",
     "1": "Common_DoubleMS_ZN_Heli",
-    "2": "none@Agile",
+    "2": "none",
     "3": "Common_Vulcan_ZN_Heli"
   },
   "kitMelee": {},
@@ -27,9 +27,7 @@
       3
     ]
   },
-  "actions": [
-    "Common_Push_A@Agile"
-  ],
+  "actions": [],
   "attributes": {
     "name": "阿吉利",
     "stats": {
@@ -122,5 +120,27 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleMS_ZN_Heli",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_Vulcan_ZN_Heli",
+        "role": "secondary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "1": []
   }
 }

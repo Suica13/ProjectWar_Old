@@ -4,9 +4,9 @@
   "allowedWeapons": [],
   "handheldSlots": {},
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@ArchangelClass",
+    "0": "Common_Cqb_BF_B",
     "1": "ArchangelClass_Turret_BeamCannon",
-    "2": "none@ArchangelClass",
+    "2": "none",
     "3": "ArchangelClass_Turret_Railgun",
     "4": "ArchangelClass_Turret_MS",
     "5": "ArchangelClass_Turret_AA"
@@ -31,9 +31,7 @@
       5
     ]
   },
-  "actions": [
-    "Common_Push_A@ArchangelClass"
-  ],
+  "actions": [],
   "attributes": {
     "name": "大天使号",
     "stats": {
@@ -126,5 +124,37 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ArchangelClass_Turret_BeamCannon",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "ArchangelClass_Turret_Railgun",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "ArchangelClass_Turret_MS",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ArchangelClass_Turret_AA",
+        "role": "primary",
+        "order": 3
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "3": []
   }
 }

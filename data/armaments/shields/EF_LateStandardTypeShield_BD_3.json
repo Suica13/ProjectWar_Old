@@ -1,0 +1,52 @@
+{
+  "id": "EF_LateStandardTypeShield_BD_3",
+  "name": "EF_LateStandardTypeShield_BD_3",
+  "texture": "EF_LateStandardTypeShield_BD_3.png",
+  "textureHash": "babb857b52ad87a4db1a54b31df28a35bbef196f79c17480f5c19d50e241b656",
+  "art": "shared/equipment/babb857b52ad87a4db1a54b31df28a35bbef196f79c17480f5c19d50e241b656.png",
+  "layer": {
+    "name": "Shield",
+    "texture": "EF_LateStandardTypeShield_BD_3.png",
+    "bone": "LeftArm",
+    "order": 6.5,
+    "scale": 1,
+    "rotation": 10,
+    "offset": {
+      "x": -7,
+      "y": 6
+    },
+    "visibleWhen": {
+      "shieldVisible": true
+    },
+    "requiredParts": [
+      "leftArm"
+    ]
+  },
+  "hp": 10000,
+  "defenses": {
+    "shell": {
+      "percent": 5,
+      "flat": 17.5
+    },
+    "beam": {
+      "percent": 2.5,
+      "flat": 17.5
+    },
+    "melee": {
+      "percent": 2.5,
+      "flat": 87.5
+    },
+    "dp": {
+      "percent": 5,
+      "flat": 12.5
+    }
+  },
+  "hitbox": {
+    "width": 14,
+    "length": 62
+  },
+  "costIncrement": 25,
+  "boostSpeedPenalty": -15,
+  "turnSpeedPenalty": -5,
+  "mobilityModifierVersion": 1
+}

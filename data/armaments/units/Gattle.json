@@ -100,5 +100,19 @@
     "worldScale": 240,
     "shield": {},
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_DoubleVulcan_Gattle",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleMS_Gattle",
+        "role": "primary",
+        "order": 2
+      }
+    ]
   }
 }

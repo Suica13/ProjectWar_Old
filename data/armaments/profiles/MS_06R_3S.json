@@ -10361,6 +10361,18 @@
           ]
         }
       }
+    },
+    "Common_Push_A": {
+      "weapon": {
+        "muzzle": {
+          "bone": "Body",
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "requiredParts": []
+      }
     }
   }
 }

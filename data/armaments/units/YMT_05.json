@@ -33,9 +33,7 @@
       4
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "斗狼",
     "stats": {
@@ -160,22 +158,48 @@
         "key": "ZN_YMT_05_MainCannon_HE",
         "role": "secondary",
         "order": 1
-      },
-      {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 2
       }
     ]
   },
   "transformedWeaponSlots": {
     "0": [
       "ZN_YMT_05_MainCannon_AP"
-    ]
+    ],
+    "1": []
   },
   "mainWeaponSlots": {
     "0": [
       "CloseCombat_A"
+    ],
+    "3": []
+  },
+  "kitEquipment": {
+    "kit_3": [
+      {
+        "key": "Common_Cqb_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_YMT_05_MainCannon_AP",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "ZN_YMT_05_MainCannon_HE",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "ZN_105mmMG_L",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Mortar_Bombing_Shell_Napalm_Common_Cannon_Shoot_A",
+        "role": "primary",
+        "order": 3
+      }
     ]
   }
 }

@@ -61,9 +61,7 @@
       6
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "扎古沙漠型",
     "stats": {
@@ -178,5 +176,54 @@
     "baseTurnSpeed": 1.5,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": true,
+  "kitEquipment": {
+    "kit_0": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMGShortVer",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_06D_HandMS",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleVulcan_MS",
+        "role": "secondary",
+        "order": 2
+      }
+    ],
+    "kit_1": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MS_06K_BigGun",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_06D_HandMS",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleVulcan_MS",
+        "role": "secondary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
+  }
 }

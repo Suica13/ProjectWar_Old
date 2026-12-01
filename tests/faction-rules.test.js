@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {factionRules,factionMatches,allowedInFactionBattle,ENABLED_SUBMODES} from '../public/faction-rules.js';
+import {aiUnitCandidates} from '../public/ai.js';
+const unit=(id,tags,wip=false)=>({unit:{id,tags,wip,stats:{adaptability:{space:100}}}});
+const fed=unit('fed',['EFSF','0079T1']),zeon=unit('zeon',['ZEON','0079T1']),omni=unit('omni',['OMNI','CE_0071_T1'],true),zaft=unit('zaft',['ZAFT','CE_0071_T1'],true);
+test('default rules restrict factions and CE0071 remains reserved but locked',()=>{assert.deepEqual(factionRules(),{submode:'order',factionRestriction:true});assert.ok(!ENABLED_SUBMODES.includes('CE0071'));assert.equal(factionRules({submode:'CE0071'}).submode,'order');});
+test('faction groups include both eras and preserve individual filters',()=>{assert.ok(factionMatches(omni.unit,'order'));assert.ok(factionMatches(zaft.unit,'rebellion'));assert.ok(!factionMatches(zeon.unit,'order'));assert.ok(!factionMatches(omni.unit,'EFSF'));});
+test('team restrictions and era restrictions remain separate',()=>{assert.ok(allowedInFactionBattle(fed.unit,{},0));assert.ok(!allowedInFactionBattle(fed.unit,{},1));assert.ok(allowedInFactionBattle(zeon.unit,{},1));assert.ok(allowedInFactionBattle(omni.unit,{},0));assert.ok(!allowedInFactionBattle(omni.unit,{submode:'UC0079',factionRestriction:false},0));assert.ok(allowedInFactionBattle(fed.unit,{submode:'UC0079',factionRestriction:false},1));assert.ok(allowedInFactionBattle(fed.unit,null,1));});
+test('AI respects team factions and excludes WIP even in unrestricted rooms',()=>{const data={...fed,roster:{zeon,omni,zaft}};assert.deepEqual(aiUnitCandidates(data,{}, {},0),['fed']);assert.deepEqual(aiUnitCandidates(data,{}, {},1),['zeon']);assert.deepEqual(aiUnitCandidates(data,{}, {factionRestriction:false},1),['fed','zeon']);});

@@ -4,9 +4,9 @@
   "allowedWeapons": [],
   "handheldSlots": {},
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@OMNI_MinigunAPC",
+    "0": "Common_Cqb_BF_B",
     "1": "EF_MinigunAPC_MG",
-    "2": "none@OMNI_MinigunAPC"
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -25,9 +25,7 @@
       1
     ]
   },
-  "actions": [
-    "Common_Push_A@OMNI_MinigunAPC"
-  ],
+  "actions": [],
   "attributes": {
     "name": "加特林装甲车[CE]",
     "stats": {
@@ -120,5 +118,22 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_MinigunAPC_MG",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "1": []
   }
 }

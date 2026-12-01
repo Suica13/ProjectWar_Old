@@ -31,9 +31,7 @@
       3
     ]
   },
-  "actions": [
-    "Common_Push_A@RGM_79U"
-  ],
+  "actions": [],
   "attributes": {
     "name": "吉姆海防型",
     "stats": {
@@ -130,5 +128,27 @@
       "shieldBoostSpeedPerBuff": 0.95
     },
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79U/RGM_79U.ini"
+  },
+  "kitEquipment": {
+    "main_0": [
+      {
+        "key": "EF_HarpoonGun_Cqb_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_HarpoonGun",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
   }
 }

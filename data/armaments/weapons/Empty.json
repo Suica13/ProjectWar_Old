@@ -6,7 +6,14 @@
   "compatibleUnits": [
     "MS_06F",
     "RGM_79_G",
-    "MS_14A"
+    "MS_14A",
+    "ACV",
+    "MarseilleIIIClass",
+    "PatrolAircraft",
+    "PowerCar",
+    "SupplyTruck",
+    "VoLPHAU",
+    "VTOLTransport"
   ],
   "weapon": {
     "id": "none",

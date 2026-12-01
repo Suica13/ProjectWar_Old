@@ -4,7 +4,7 @@ import {recoverSystemHp,systemAbility} from "./unit-abilities.js";
 import { unitData } from "./catalog.js";
 
 // These fields belong to the pilot. Damage, deployment and match state do not.
-export const PILOT_FIELDS = (`psRequested psToggleReady opticalCloaked opticalReady opticalHeld cloakStartedAt psEnergySeen shipAimMode shipAimPoint shipAimHeld turretTargets vehicleAim turretAngles vehicleSweep x y angle vx vy moveVX moveVY moveAngle moving walkStart walkSpeed restPoseUntil
+export const PILOT_FIELDS = (`psRequested psToggleReady opticalCloaked opticalReady opticalHeld cloakStartedAt psEnergySeen shipAimMode shipAimPoint shipAimHeld turretTargets vehicleAim turretAngles vehicleSweep x y angle vx vy moveVX moveVY moveAngle moving walkStart walkSpeed idleSuppressedUntil restPoseUntil
 systemId systemStartedAt systemUntil systemReady systemCharge systemHeld flying flightHeld flightReady boosting boostHeld boostAge boostCooldown heat overheated elevation verticalSpeed guarding
 artillery artilleryNonce secondaryClip secondaryClipStart secondaryClipUntil secondarySlot transformed transformReady slot switchSlot switchStart switchUntil clip clipStart clipOnce animationEnd locomotion locomotionStart
 formSelections sharedWeaponState scoped secondaryReload secondaryReloadSlot secondaryReloadStart lastMeleeSlot attack comboIndex meleeTransition lastMeleeEnd lastMeleeCombo lastMeleeCounter counterStance lastAttackSkill
@@ -12,7 +12,7 @@ shotBarrels ammo en spareMagazines weaponHeat weaponHeatLocked weaponCooling wea
 cooldown reload reloadSlot reloadStart secondaryReady secondaryRemaining secondaryNext secondaryBarrel
 primaryRemaining primaryNext primaryBurstSlot primaryGuidanceTarget primaryBarrel
 secondaryLockTarget secondaryLockProgress secondaryLockSlot secondaryCharging secondaryChargeElapsed secondaryChargeSlot secondaryChargeFullAt secondaryChargeMultiplier lock missileLockTarget missileLockProgress charging chargeElapsed chargeFullAt lastEnergyUse skillReady`).split(/\s+/);
-const TIMES = new Set(`psToggleReady opticalReady cloakStartedAt restPoseUntil secondaryReloadStart secondaryClipStart secondaryClipUntil systemStartedAt systemUntil systemReady flightReady transformReady walkStart switchStart switchUntil clipStart animationEnd locomotionStart lastMeleeEnd reloadStart secondaryReady secondaryNext primaryNext secondaryChargeFullAt chargeFullAt lastEnergyUse skillReady`.split(' '));
+const TIMES = new Set(`psToggleReady opticalReady cloakStartedAt idleSuppressedUntil restPoseUntil secondaryReloadStart secondaryClipStart secondaryClipUntil systemStartedAt systemUntil systemReady flightReady transformReady walkStart switchStart switchUntil clipStart animationEnd locomotionStart lastMeleeEnd reloadStart secondaryReady secondaryNext primaryNext secondaryChargeFullAt chargeFullAt lastEnergyUse skillReady`.split(' '));
 export const PILOT_EVENTS = new Set(['meleeStart','transformToggle','systemStart','systemEnd','flightToggle','fire','boostStart','landing','dryFire','reloadStart','reloadEnd','switchMelee','switchRanged','chargeStart','chargeReady','missileLockReady']);
 export function pilotState(actor, offset=0) {
  const out={};
@@ -27,16 +27,22 @@ export function pilotState(actor, offset=0) {
  return out;
 }
 // Incapacitated pilots retain motion ownership, never combat/outcome ownership.
-export const DISABLED_MOTION_FIELDS='x y angle vx vy moveVX moveVY moveAngle moving boosting walkSpeed elevation verticalSpeed disabledMotion'.split(' ');
+export const DISABLED_MOTION_FIELDS='x y angle vx vy moveVX moveVY moveAngle moving boosting walkSpeed elevation verticalSpeed disabledMotion heat overheated'.split(' ');
 export function disabledMotionState(a){return Object.fromEntries(DISABLED_MOTION_FIELDS.filter(k=>a[k]!==undefined).map(k=>[k,structuredClone(a[k])]));}
 export function receivePilot(world,id,packet) {
  const a=world.actors.get(id);
- if(!a||a.bot||a.awaitingSortie||a.entryActive||world.match.ended||world.match.phase&&world.match.phase!=='active')return false;
+ if(!a||a.bot||(a.awaitingSortie&&(a.hp>0||a.exploded))||a.entryActive||world.match.ended||world.match.phase&&world.match.phase!=='active')return false;
  if(!packet||!Number.isFinite(packet.time)||!Number.isSafeInteger(packet.seq)||packet.seq<=(a.pilotSeq??-1)||packet.deployedAt!==a.deployedAt)return false;
  const control=packet.state;
  if(!control||!['x','y','angle'].every(k=>Number.isFinite(control[k])))return false;
+
+ if(a.clash){
+  if(packet.clash?.id===a.clash.id&&Number.isSafeInteger(packet.clash.presses)&&packet.clash.presses>=0&&packet.clash.presses<=1000)a.clashTapCount=Math.max(a.clashTapCount||0,packet.clash.presses);
+  a.pilotSeq=packet.seq;a.clientControlled=true;return true;
+ }
  const disabled=a.hp<=0?'dead':a.stun?'stun':null;
  if(disabled||packet.disabled){
+  if((packet.counterRevision||0)!==(a.counterRevision||0))return false;
   if(!disabled||packet.disabled?.kind!==disabled||packet.disabled.clipStart!==a.clipStart||(disabled==='stun'&&packet.disabled.stunUntil!==a.stunUntil))return false;
   const motion=disabledMotionState(control);
   for(const [key,value]of Object.entries(motion))if(key==='disabledMotion'?value!=null&&![value.x,value.y].every(Number.isFinite):typeof value==='number'&&!Number.isFinite(value))return false;

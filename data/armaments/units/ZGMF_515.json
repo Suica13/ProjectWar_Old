@@ -4,15 +4,15 @@
   "allowedWeapons": [
     "ZAFT_ZGMF_1017_SB_BF_B",
     "ZAFT_ZGMF_515_Minigun",
-    "ZAFT_ZGMF_1017_MG@ZGMF_515"
+    "ZAFT_ZGMF_1017_MG"
   ],
   "handheldSlots": {
     "0": "ZAFT_ZGMF_1017_SB_BF_B",
     "1": "ZAFT_ZGMF_515_Minigun",
-    "3": "ZAFT_ZGMF_1017_MG@ZGMF_515"
+    "3": "ZAFT_ZGMF_1017_MG"
   },
   "fixedSlots": {
-    "2": "none@ZGMF_515"
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -32,9 +32,7 @@
       3
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "希古",
     "stats": {
@@ -99,6 +97,10 @@
       }
     },
     "boostCapacity": 115,
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1,
     "mobility": {
       "moveSpeed": 0.7541666666666667,
       "boostSpeed": 1.6083333333333332,
@@ -122,16 +124,36 @@
         "shieldBoostSpeedPerBuff": 0.95
       },
       "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
-    },
-    "combatRole": "general",
-    "resistanceImportVersion": 1,
-    "durabilityImportVersion": 1,
-    "energyImportVersion": 1
+    }
   },
   "mainWeaponSlots": {
     "0": [
-      "Common_Push_A",
       "ZAFT_ZGMF_1017_SB_BF_B"
+    ],
+    "3": []
+  },
+  "shieldId": "ZGMF_515_Shield",
+  "shieldCandidates": [
+    "ZGMF_515_Shield"
+  ],
+  "defaultShield": "ZGMF_515_Shield",
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "ZAFT_ZGMF_1017_SB_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZAFT_ZGMF_515_Minigun",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZAFT_ZGMF_1017_MG",
+        "role": "primary",
+        "order": 3
+      }
     ]
   }
 }

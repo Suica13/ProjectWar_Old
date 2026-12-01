@@ -1,3 +1,4 @@
+import {defaultClashAnimation} from '../public/animation-editor-model.js';
 import {createEquipmentVariant} from '../public/equipment-variants.js';
 import {equipmentFor} from '../public/editor-model.js';
 ﻿import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import os from 'node:os';
@@ -6,7 +7,7 @@ test('local editor overwrites source and runtime, rejects stale edits and unauth
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'projectwar-editor-'));
  let server;try{
  fs.cpSync('data/armaments',path.join(root,'data/armaments'),{recursive:true});fs.mkdirSync(path.join(root,'public/assets'),{recursive:true});fs.copyFileSync('public/assets/rgm79.json',path.join(root,'public/assets/rgm79.json'));
- const store=editorStore(root),data=store.data(),unit=structuredClone(data.armory.units.RGM_79);unit.attributes.stats.hp=43210;
+ const store=editorStore(root),data=store.data(),unit=structuredClone(data.armory.units.RGM_79);unit.attributes.stats.hp=43210;unit.attributes.animationOverrides={Melee_Clash:structuredClone(defaultClashAnimation)};unit.attributes.animationOverrides.Melee_Clash.curves.RightArm.dir[0][1]=17;
  unit.acquisitionPreset=equipmentFor(data.armory,'RGM_79',unit.kits[0].id);assert.ok(unit.acquisitionPreset.some(r=>r.role==='secondary'&&/Common_Push/.test(r.key)));assert.ok(unit.acquisitionPreset.every(r=>r.role!=='action'));unit.aiPresets=[{name:'测试预设',rows:structuredClone(unit.acquisitionPreset)}];
  const shield=structuredClone(data.armory.shields[unit.shieldId]);shield.hp=15432;shield.hitbox.width=18;
  const weapon=structuredClone(data.armory.weapons.EF_HypeBazooka);weapon.weapon.damageProfile={direct:{components:{shell:123,beam:456},dp:321},area:{components:{beam:333},dp:222}};
@@ -16,7 +17,7 @@ test('local editor overwrites source and runtime, rejects stale edits and unauth
  const response=await post(body);assert.equal(response.status,200);const result=await response.json();assert.notEqual(result.revision,data.revision);
  assert.equal(JSON.parse(fs.readFileSync(path.join(root,'data/armaments/units/RGM_79.json'))).attributes.stats.hp,43210);
  assert.equal(JSON.parse(fs.readFileSync(path.join(root,'public/assets/rgm79.json'))).unit.stats.hp,43210);
- const runtime=JSON.parse(fs.readFileSync(path.join(root,'public/assets/rgm79.json')));assert.equal(runtime.unit.shield.hp,15432);assert.equal(runtime.roster.RGM_79_Commander.unit.shield.hp,15432);assert.equal(store.data().armory.shields[unit.shieldId].hitbox.width,18);assert.equal(runtime.unit.defaultWeaponKit,'__preset_player');assert.ok(runtime.weaponLoadouts.__preset_player.secondary.some(k=>/Common_Push/.test(k)));assert.deepEqual(runtime.weaponLoadouts.__preset_player.actions,[]);assert.deepEqual(runtime.unit.aiWeaponKits,['__preset_ai_0']);assert.equal(runtime.loadoutLibrary.EF_HypeBazooka.weapon.explosionDp,222);assert.equal(runtime.loadoutLibrary.EF_HypeBazooka.weapon.nativePayload.DpDamage,321);
+ const runtime=JSON.parse(fs.readFileSync(path.join(root,'public/assets/rgm79.json')));assert.equal(runtime.unit.shield.hp,15432);assert.equal(runtime.unit.animationOverrides.Melee_Clash.curves.RightArm.dir[0][1],17);assert.equal(runtime.roster.RGM_79_Commander.unit.shield.hp,15432);assert.equal(store.data().armory.shields[unit.shieldId].hitbox.width,18);assert.equal(runtime.unit.defaultWeaponKit,'__preset_player');assert.ok(runtime.weaponLoadouts.__preset_player.secondary.some(k=>/Common_Push/.test(k)));assert.deepEqual(runtime.weaponLoadouts.__preset_player.actions,[]);assert.deepEqual(runtime.unit.aiWeaponKits,['__preset_ai_0']);assert.equal(runtime.loadoutLibrary.EF_HypeBazooka.weapon.explosionDp,222);assert.equal(runtime.loadoutLibrary.EF_HypeBazooka.weapon.nativePayload.DpDamage,321);
  assert.equal(store.data().armory.units.RGM_79.aiPresets[0].name,'测试预设');
  assert.equal((await post(body)).status,409);
  unit.attributes.stats.hp=44000;body.revision=result.revision;assert.equal((await post(body)).status,200);

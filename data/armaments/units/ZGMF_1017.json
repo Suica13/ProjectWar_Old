@@ -3,18 +3,17 @@
   "wip": true,
   "allowedWeapons": [
     "ZAFT_ZGMF_1017_SB_A",
-    "ZAFT_ZGMF_1017_MG@ZGMF_1017",
-    "ZAFT_ZGMF_1017_BZ",
-    "ZAFT_ZGMF_1017_SB_A"
+    "ZAFT_ZGMF_1017_MG",
+    "ZAFT_ZGMF_1017_BZ"
   ],
   "handheldSlots": {
     "0": "ZAFT_ZGMF_1017_SB_A",
-    "4": "ZAFT_ZGMF_1017_MG@ZGMF_1017",
+    "4": "ZAFT_ZGMF_1017_MG",
     "5": "ZAFT_ZGMF_1017_BZ"
   },
   "fixedSlots": {
     "1": "ZAFT_ZGMF_1017_LegMS",
-    "2": "none@ZGMF_1017",
+    "2": "none",
     "3": "ZAFT_ZGMF_1017_LegMS_L"
   },
   "kitMelee": {},
@@ -65,9 +64,7 @@
       1
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "金恩",
     "stats": {
@@ -163,8 +160,47 @@
   },
   "mainWeaponSlots": {
     "0": [
-      "Common_Push_A",
       "ZAFT_ZGMF_1017_SB_A"
+    ],
+    "1": [],
+    "2": []
+  },
+  "kitEquipment": {
+    "kit_2": [
+      {
+        "key": "ZAFT_ZGMF_1017_SB_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZAFT_ZGMF_1017_MG",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "kit_3": [
+      {
+        "key": "ZAFT_ZGMF_1017_SB_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZAFT_ZGMF_1017_BZ",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "kit_0": [
+      {
+        "key": "ZAFT_ZGMF_1017_SB_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZAFT_ZGMF_1017_LegMS",
+        "role": "secondary",
+        "order": 1
+      }
     ]
   }
 }

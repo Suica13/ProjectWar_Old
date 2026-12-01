@@ -1877,7 +1877,7 @@
     }
   },
   "originalSlots": {
-    "1": "Squad_Combined_Weapons@Army_Squad_EFSF_0079_N_G_A"
+    "1": "Squad_Combined_Weapons"
   },
   "originalKitMelee": {},
   "originalKitSlots": {
@@ -1894,5 +1894,72 @@
       "name": "标准装备",
       "cost": 0
     }
-  ]
+  ],
+  "weaponAdapters": {
+    "Squad_Combined_Weapons": {
+      "weapon": {
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Member1",
+              "offset": {
+                "x": 4,
+                "y": 2
+              }
+            },
+            {
+              "bone": "Member2",
+              "offset": {
+                "x": -6,
+                "y": -7
+              }
+            },
+            {
+              "bone": "Member3",
+              "offset": {
+                "x": 6,
+                "y": -7
+              }
+            },
+            {
+              "bone": "Member4",
+              "offset": {
+                "x": 14,
+                "y": -2
+              }
+            },
+            {
+              "bone": "Member5",
+              "offset": {
+                "x": -14,
+                "y": -2
+              }
+            },
+            {
+              "bone": "Member6",
+              "offset": {
+                "x": -11,
+                "y": 10
+              }
+            },
+            {
+              "bone": "Member7",
+              "offset": {
+                "x": 1,
+                "y": 14
+              }
+            },
+            {
+              "bone": "Member8",
+              "offset": {
+                "x": 13,
+                "y": 10
+              }
+            }
+          ]
+        },
+        "requiredParts": []
+      }
+    }
+  }
 }

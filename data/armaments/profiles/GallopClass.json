@@ -129,7 +129,7 @@
     }
   },
   "originalSlots": {
-    "1": "Common_Turret_Mortar_DabudeClass@GallopClass",
+    "1": "Common_Turret_Mortar_DabudeClass",
     "3": "GallopClass_Turret_Cannon"
   },
   "originalKitMelee": {},
@@ -148,5 +148,12 @@
       "name": "标准装备",
       "cost": 0
     }
-  ]
+  ],
+  "weaponAdapters": {
+    "Common_Turret_Mortar_DabudeClass": {
+      "weapon": {
+        "requiredParts": []
+      }
+    }
+  }
 }

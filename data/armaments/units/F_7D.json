@@ -14,8 +14,8 @@
     "5": "Common_DoubleMS_FF_6_L"
   },
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@F_7D",
-    "2": "none@F_7D"
+    "0": "Common_Cqb_BF_B",
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -35,9 +35,7 @@
       4
     ]
   },
-  "actions": [
-    "Common_Push_A@F_7D"
-  ],
+  "actions": [],
   "attributes": {
     "name": "先锋",
     "stats": {
@@ -130,5 +128,27 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleVulcan_FF_6",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleMS_FF_6",
+        "role": "primary",
+        "order": 3
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "3": []
   }
 }

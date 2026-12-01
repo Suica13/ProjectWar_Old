@@ -1844,7 +1844,7 @@
     }
   },
   "originalSlots": {
-    "1": "Common_DoubleMS_DodaiYS@DodaiYS"
+    "1": "Common_DoubleMS_DodaiYS"
   },
   "originalKitMelee": {},
   "originalKitSlots": {
@@ -1861,5 +1861,13 @@
       "name": "标准装备",
       "cost": 0
     }
-  ]
+  ],
+  "weaponAdapters": {
+    "Common_DoubleMS_DodaiYS": {
+      "weapon": {
+        "displayIndex": 0,
+        "requiredParts": []
+      }
+    }
+  }
 }

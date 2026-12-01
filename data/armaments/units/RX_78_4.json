@@ -3,18 +3,18 @@
   "wip": true,
   "allowedWeapons": [
     "EF_BeamSaber_AF_Fast_A",
-    "EF_HypeBazooka@RX_78_4",
+    "EF_HypeBazooka_Lv2",
     "EF_HyperBeamRifle"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_AF_Fast_A",
-    "1": "EF_HypeBazooka@RX_78_4",
+    "1": "EF_HypeBazooka_Lv2",
     "3": "EF_HyperBeamRifle"
   },
   "fixedSlots": {
     "2": "Empty",
-    "4": "Common_ArmBR_Pink@RX_78_4",
-    "5": "Common_ArmBR_Pink_L@RX_78_4",
+    "4": "Common_ArmBR_Pink_Lv2",
+    "5": "Common_ArmBR_Pink_L_Lv2",
     "6": "Common_DoubleVulcan_MS_Lv2"
   },
   "kitMelee": {},
@@ -59,9 +59,7 @@
       6
     ]
   },
-  "actions": [
-    "Common_Push_A@RX_78_4"
-  ],
+  "actions": [],
   "attributes": {
     "name": "高达4号机",
     "stats": {
@@ -158,5 +156,59 @@
       "shieldBoostSpeedPerBuff": 0.95
     },
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_78_4/RX_78_4.ini"
+  },
+  "shieldId": "EF_RX_78_4_Shield",
+  "shieldCandidates": [
+    "EF_RX_78_4_Shield"
+  ],
+  "defaultShield": "EF_RX_78_4_Shield",
+  "kitEquipment": {
+    "kit_1": [
+      {
+        "key": "EF_BeamSaber_AF_Fast_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_HyperBeamRifle",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_ArmBR_Pink_Lv2",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "secondary",
+        "order": 2
+      }
+    ],
+    "kit_0": [
+      {
+        "key": "EF_BeamSaber_AF_Fast_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_HypeBazooka_Lv2",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_ArmBR_Pink_Lv2",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "secondary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
   }
 }

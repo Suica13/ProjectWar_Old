@@ -2,12 +2,12 @@
   "unit": "Dopp",
   "wip": true,
   "allowedWeapons": [
-    "Common_DoubleVulcan_Dopp@Dopp",
-    "Common_DoubleMS_Dopp@Dopp"
+    "Common_DoubleVulcan_Dopp",
+    "Common_DoubleMS_Dopp"
   ],
   "handheldSlots": {
-    "1": "Common_DoubleVulcan_Dopp@Dopp",
-    "3": "Common_DoubleMS_Dopp@Dopp"
+    "1": "Common_DoubleVulcan_Dopp",
+    "3": "Common_DoubleMS_Dopp"
   },
   "fixedSlots": {
     "0": "Empty",
@@ -100,5 +100,19 @@
     "worldScale": 240,
     "shield": {},
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_DoubleVulcan_Dopp",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleMS_Dopp",
+        "role": "primary",
+        "order": 2
+      }
+    ]
   }
 }

@@ -82,9 +82,7 @@
     "bazooka": 4
   },
   "kitMainSlots": {},
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "吉姆",
     "stats": {
@@ -196,11 +194,40 @@
         "key": "Common_DoubleVulcan_MS",
         "role": "secondary",
         "order": 1
+      }
+    ],
+    "machine_gun": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
       },
       {
-        "key": "Common_Push_A",
-        "role": "secondary",
+        "key": "EF_90mmMG",
+        "role": "primary",
         "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "bazooka": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_HypeBazooka",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS",
+        "role": "secondary",
+        "order": 1
       }
     ]
   },
@@ -209,7 +236,8 @@
       "EF_BeamSaber_A",
       "EF_BeamSaber_AF",
       "EF_BeamSaber_Double_AALDF"
-    ]
+    ],
+    "2": []
   },
   "shieldId": "EF_EarlyStandardTypeShield_Red_B",
   "shieldBindings": {

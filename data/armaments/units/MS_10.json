@@ -63,9 +63,7 @@
       8
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "培曾·多瓦吉",
     "stats": {
@@ -181,5 +179,67 @@
     "baseTurnSpeed": 1.45,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": true,
+  "kitEquipment": {
+    "kit_0": [
+      {
+        "key": "ZN_HeatSaber_F",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_360mmBazooka_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_09_ChestBeam",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "kit_1": [
+      {
+        "key": "ZN_HeatSaber_F",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_BeamBazooka",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_09_ChestBeam",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "kit_2": [
+      {
+        "key": "ZN_HeatSaber_F",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MS_10_MS_AMS",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_10_MS_MS",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "ZN_MS_09_ChestBeam",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": [],
+    "3": []
+  }
 }

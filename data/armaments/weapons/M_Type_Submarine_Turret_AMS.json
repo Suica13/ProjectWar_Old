@@ -4,7 +4,8 @@
   "sourceUnit": "M_Type_Submarine",
   "mountType": "fixed",
   "compatibleUnits": [
-    "M_Type_Submarine"
+    "M_Type_Submarine",
+    "M_Type_Submarine_ZEON"
   ],
   "weapon": {
     "name": "反MS导弹",

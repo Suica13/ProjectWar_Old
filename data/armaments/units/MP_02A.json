@@ -2,13 +2,13 @@
   "unit": "MP_02A",
   "wip": true,
   "allowedWeapons": [
-    "ZN_120mmMG@MP_02A",
-    "ZN_270mmBazooka@MP_02A",
+    "ZN_120mmMG",
+    "ZN_270mmBazooka",
     "ZN_MP_02A_MS"
   ],
   "handheldSlots": {
-    "1": "ZN_120mmMG@MP_02A",
-    "3": "ZN_270mmBazooka@MP_02A",
+    "1": "ZN_120mmMG",
+    "3": "ZN_270mmBazooka",
     "4": "ZN_MP_02A_MS"
   },
   "fixedSlots": {
@@ -103,5 +103,24 @@
     "worldScale": 240,
     "shield": {},
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "ZN_120mmMG",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_270mmBazooka",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MP_02A_MS",
+        "role": "primary",
+        "order": 3
+      }
+    ]
   }
 }

@@ -1844,8 +1844,8 @@
     }
   },
   "originalSlots": {
-    "1": "Common_DoubleVulcan_FF_6@FF_6",
-    "3": "Common_DoubleMS_FF_6@FF_6"
+    "1": "Common_DoubleVulcan_FF_6",
+    "3": "Common_DoubleMS_FF_6"
   },
   "originalKitMelee": {},
   "originalKitSlots": {
@@ -1863,5 +1863,19 @@
       "name": "标准装备",
       "cost": 0
     }
-  ]
+  ],
+  "weaponAdapters": {
+    "Common_DoubleMS_FF_6": {
+      "weapon": {
+        "displayIndex": 0,
+        "requiredParts": []
+      }
+    },
+    "Common_DoubleVulcan_FF_6": {
+      "weapon": {
+        "displayIndex": 0,
+        "requiredParts": []
+      }
+    }
+  }
 }

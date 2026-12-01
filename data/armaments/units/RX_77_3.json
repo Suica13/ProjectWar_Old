@@ -72,9 +72,7 @@
       7
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "钢加农重装型",
     "stats": {
@@ -190,5 +188,70 @@
     "baseTurnSpeed": 1.5,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": true,
+  "kitEquipment": {
+    "kit_2": [
+      {
+        "key": "Common_Cqb_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleCannon_B2",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "EF_RX_77_2_BR",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Grenade_B",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "Common_MortarDouble_B4_Lv2",
+        "role": "primary",
+        "order": 4
+      }
+    ],
+    "kit_4": [
+      {
+        "key": "Common_Cqb_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_RX_77_4_BeamCannon",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "EF_RX_77_2_BR",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Grenade_B",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "secondary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "3": [],
+    "4": []
+  }
 }

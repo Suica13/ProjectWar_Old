@@ -2,10 +2,10 @@
   "unit": "DodaiYS",
   "wip": true,
   "allowedWeapons": [
-    "Common_DoubleMS_DodaiYS@DodaiYS"
+    "Common_DoubleMS_DodaiYS"
   ],
   "handheldSlots": {
-    "1": "Common_DoubleMS_DodaiYS@DodaiYS"
+    "1": "Common_DoubleMS_DodaiYS"
   },
   "fixedSlots": {
     "0": "Empty",
@@ -97,5 +97,14 @@
     "worldScale": 240,
     "shield": {},
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_DoubleMS_DodaiYS",
+        "role": "primary",
+        "order": 1
+      }
+    ]
   }
 }

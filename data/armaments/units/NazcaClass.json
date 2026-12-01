@@ -4,9 +4,9 @@
   "allowedWeapons": [],
   "handheldSlots": {},
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@NazcaClass",
+    "0": "Common_Cqb_BF_B",
     "1": "NazcaClass_Turret_Railgun_1",
-    "2": "none@NazcaClass",
+    "2": "none",
     "3": "NazcaClass_Turret_BeamCannon",
     "4": "NazcaClass_Turret_AA",
     "5": "NazcaClass_Turret_MS"
@@ -31,9 +31,7 @@
       5
     ]
   },
-  "actions": [
-    "Common_Push_A@NazcaClass"
-  ],
+  "actions": [],
   "attributes": {
     "name": "纳斯卡级",
     "stats": {
@@ -126,5 +124,37 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "NazcaClass_Turret_Railgun_1",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "NazcaClass_Turret_BeamCannon",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "NazcaClass_Turret_AA",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "NazcaClass_Turret_MS",
+        "role": "primary",
+        "order": 3
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "3": []
   }
 }

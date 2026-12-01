@@ -1,0 +1,52 @@
+{
+  "id": "OMNI_GAT-X105_Shield",
+  "name": "OMNI_GAT-X105_Shield",
+  "texture": "OMNI_GAT-X105_Shield.png",
+  "textureHash": "46111791817ae6c987a932ea21facd72e3cedf6780991c9fff6dc31c4f607fb8",
+  "art": "shared/equipment/46111791817ae6c987a932ea21facd72e3cedf6780991c9fff6dc31c4f607fb8.png",
+  "layer": {
+    "name": "Shield",
+    "texture": "OMNI_GAT-X105_Shield.png",
+    "bone": "Body",
+    "order": 5,
+    "scale": 0.75,
+    "rotation": 0,
+    "offset": {
+      "x": -19,
+      "y": -12
+    },
+    "visibleWhen": {
+      "shieldVisible": true,
+      "kit": [
+        "main_1"
+      ]
+    }
+  },
+  "hp": 10000,
+  "defenses": {
+    "shell": {
+      "percent": 0.5,
+      "flat": 0
+    },
+    "beam": {
+      "percent": 0.5,
+      "flat": 0
+    },
+    "melee": {
+      "percent": 0.5,
+      "flat": 0
+    },
+    "dp": {
+      "percent": 0.5,
+      "flat": 0
+    }
+  },
+  "hitbox": {
+    "width": 14,
+    "length": 62
+  },
+  "costIncrement": 25,
+  "boostSpeedPenalty": -15,
+  "turnSpeedPenalty": -5,
+  "mobilityModifierVersion": 1
+}

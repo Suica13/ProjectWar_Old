@@ -68,9 +68,7 @@
       5
     ]
   },
-  "actions": [
-    "Common_Push_A@MS_09R_CharCustom"
-  ],
+  "actions": [],
   "attributes": {
     "name": "力克大魔[夏亚专用机]",
     "stats": {
@@ -167,5 +165,61 @@
       "shieldBoostSpeedPerBuff": 0.95
     },
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_09R_CharCustom/MS_09R_CharCustom.ini"
+  },
+  "kitEquipment": {
+    "kit_1": [
+      {
+        "key": "ZN_HeatSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_360mmBazooka_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_09_ChestBeam",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "kit_0": [
+      {
+        "key": "ZN_HeatSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_09_ChestBeam",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "kit_2": [
+      {
+        "key": "ZN_HeatSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_BeamBazooka",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_09_ChestBeam",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
   }
 }

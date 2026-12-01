@@ -16,10 +16,10 @@
     "7": "OMNI_GAT_X103_Railgun"
   },
   "fixedSlots": {
-    "2": "none@GAT_X103",
+    "2": "none",
     "4": "OMNI_GAT_X103_MS",
     "5": "OMNI_GAT_X103_MS_L",
-    "8": "Common_DoubleVulcan_MS@GAT_X103",
+    "8": "Common_DoubleVulcan_MS_Lv2",
     "9": "PhaseShiftSwitch"
   },
   "kitMelee": {},
@@ -43,9 +43,7 @@
       6
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "暴风高达",
     "stats": {
@@ -167,11 +165,6 @@
         "order": 1
       },
       {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 2
-      },
-      {
         "key": "PhaseShiftSwitch",
         "role": "secondary",
         "order": 3
@@ -185,8 +178,8 @@
   },
   "mainWeaponSlots": {
     "0": [
-      "Common_Push_A",
       "CloseCombat_A"
-    ]
+    ],
+    "4": []
   }
 }

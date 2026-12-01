@@ -4,9 +4,9 @@
   "allowedWeapons": [],
   "handheldSlots": {},
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@VTOLTransport",
-    "1": "Empty@VTOLTransport",
-    "2": "none@VTOLTransport"
+    "0": "Common_Cqb_BF_B",
+    "1": "Empty",
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -25,9 +25,7 @@
       1
     ]
   },
-  "actions": [
-    "Common_Push_A@VTOLTransport"
-  ],
+  "actions": [],
   "attributes": {
     "name": "垂直起降运输机",
     "stats": {
@@ -120,5 +118,17 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "1": []
   }
 }

@@ -4,9 +4,9 @@
   "allowedWeapons": [],
   "handheldSlots": {},
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@LaurasiaClass",
+    "0": "Common_Cqb_BF_B",
     "1": "LaurasiaClass_Turret_Cannon",
-    "2": "none@LaurasiaClass",
+    "2": "none",
     "3": "LaurasiaClass_Turret_Cannon_L",
     "4": "LaurasiaClass_Turret_Cannon_R",
     "5": "LaurasiaClass_Turret_BeamCannon",
@@ -34,9 +34,7 @@
       7
     ]
   },
-  "actions": [
-    "Common_Push_A@LaurasiaClass"
-  ],
+  "actions": [],
   "attributes": {
     "name": "罗拉西亚级",
     "stats": {
@@ -129,5 +127,37 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "LaurasiaClass_Turret_Cannon",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "LaurasiaClass_Turret_BeamCannon",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "LaurasiaClass_Turret_Railgun_1",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "LaurasiaClass_Turret_Railgun_2",
+        "role": "primary",
+        "order": 3
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "3": []
   }
 }

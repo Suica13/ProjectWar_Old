@@ -57,9 +57,7 @@
     "machine_gun": 3
   },
   "kitMainSlots": {},
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "大魔",
     "stats": {
@@ -189,11 +187,23 @@
         "key": "ZN_MS_09_ChestBeam",
         "role": "secondary",
         "order": 1
+      }
+    ],
+    "machine_gun": [
+      {
+        "key": "ZN_HeatSaber_A",
+        "role": "primary",
+        "order": 1
       },
       {
-        "key": "Common_Push_A",
-        "role": "secondary",
+        "key": "ZN_120mmMG_Common_Shoot_A",
+        "role": "primary",
         "order": 2
+      },
+      {
+        "key": "ZN_MS_09_ChestBeam",
+        "role": "secondary",
+        "order": 1
       }
     ]
   },
@@ -206,6 +216,7 @@
       "ZN_380mmBazooka",
       "ZN_120mmMG_Common_Shoot_A",
       "ZN_120mmMG_Burst3_Common_Shoot_A"
-    ]
+    ],
+    "2": []
   }
 }

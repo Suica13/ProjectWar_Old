@@ -52,9 +52,7 @@
       3
     ]
   },
-  "actions": [
-    "Common_Push_A@MS_06F_EFSF"
-  ],
+  "actions": [],
   "attributes": {
     "name": "扎古II[联邦]",
     "stats": {
@@ -151,5 +149,34 @@
       "shieldBoostSpeedPerBuff": 0.95
     },
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06F_EFSF/MS_06F_EFSF.ini"
+  },
+  "kitEquipment": {
+    "kit_0": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_120mmMG",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "kit_1": [
+      {
+        "key": "ZN_HeatHawk_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_270mmBazooka",
+        "role": "primary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
   }
 }

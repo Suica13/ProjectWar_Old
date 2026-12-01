@@ -25,8 +25,31 @@ export function translate(value,locale=language()){
  }
  if(cache.size>4096)cache.clear();cache.set(key,result);return result;
 }
+// Compact presentation is limited to cards, badges and filters; detail text stays full.
+export function translateCompact(value,locale=language()){
+ const full=translate(value,locale);if(locale==='zh-CN')return full;
+ const labels={
+  '地球联邦军':['EFSF','連邦'],'地球联邦':['EFSF','連邦'],
+  '地球联合军':['OMNI','連合'],'吉翁公国军':['ZEON','ジオン'],
+  '民间军事公司':['PMC','PMC'],'扎夫特':['ZAFT','ZAFT'],'奥布':['ORB','オーブ'],
+  '机动战士':['MS','MS'],'机动装甲':['MA','MA'],
+  '地面':['Gnd','地'],'宇宙':['Spc','宇'],
+  '泛用':['Gen.','汎用'],'突击':['Raid','強襲'],'支援':['Supp.','支援'],
+  '一般':['Std.','一般'],'未配属':['Empty','未配属'],
+  '全部阵营':['Factions','全勢力'],'全部年代':['Eras','全年代'],
+  '全部属性':['Roles','全属性'],'库存顺序':['Stock order','所持順'],
+ };
+ const entry=labels[String(value).trim()];if(entry)return entry[locale==='ja'?1:0];
+ const era=String(value).match(/^(宇宙世纪|宇宙纪元) (\d+) · 第 (\d+) 阶段$/);
+ if(era)return `${era[1]==='宇宙世纪'?'U.C.':'C.E.'}${era[2]} · T${era[3]}`;
+ if(locale==='en')return full.replace(/Universal Century\s*/g,'U.C.').replace(/Cosmic Era\s*/g,'C.E.').replace(/Phase (\d+)/g,'T$1')
+  .replace(/High Mobility Ground Type/g,'HM Ground').replace(/High Mobility/g,'HM').replace(/Ground Type/g,'Ground').replace(/Commander Type/g,'Cmdr.').replace(/Mass Production Type/g,'MP').replace(/Early type/gi,'Early').replace(/Late type/gi,'Late')
+  .replace(/Machine gun/gi,'MG').replace(/Beam rifle/gi,'BR').replace(/Beam saber/gi,'B. saber').replace(/Missile Container/gi,'Missile pod').replace(/Mobile suit/gi,'MS').replace(/Mobile armor/gi,'MA');
+ return full.replace(/モビルスーツ/g,'MS').replace(/モビルアーマー/g,'MA').replace(/マシンガン/g,'MG').replace(/ビームライフル/g,'BR').replace(/陸戦高機動型/g,'陸戦高機動').replace(/先行量産型/g,'先行量産');
+}
+const compactSelector='.warehouse-tags,.warehouse-terrains,.custom-card-identity,.custom-card-tags,.custom-card-terrain,.custom-card-name-text,.custom-card-kit,.formation-kit-name,.warehouse-name,.formation-pilot-name,.warehouse-tools,.custom-unit-filters,[data-i18n-compact]';
 export function setLanguage(next){if(!LANGUAGES.includes(next))return false;preference=next;cache.clear();try{globalThis.localStorage?.setItem(LANGUAGE_KEY,next);}catch{}if(typeof window!=='undefined')window.dispatchEvent(new Event('projectwar-language-changed'));return true;}
-export function matchesLocalized(query,...values){const q=String(query).trim().toLocaleLowerCase();return values.some(v=>String(v??'').toLocaleLowerCase().includes(q)||translate(v).toLocaleLowerCase().includes(q));}
+export function matchesLocalized(query,...values){const q=String(query).trim().toLocaleLowerCase();return values.some(v=>String(v??'').toLocaleLowerCase().includes(q)||translate(v).toLocaleLowerCase().includes(q)||translateCompact(v).toLocaleLowerCase().includes(q));}
 // Incremental display adapter for the legacy DOM UI. No input values, data IDs,
 // protocol fields or source objects are rewritten. Only changed subtrees are visited.
 const originals=new WeakMap(),attrs=new WeakMap();
@@ -35,7 +58,9 @@ function skipped(node){return !!(node.nodeType===1?node:node.parentElement)?.clo
 function renderText(node){
  if(skipped(node)||node.parentElement?.closest('input,textarea'))return;
  const current=node.nodeValue,previous=originals.get(node);if(!previous&&!/[\u3400-\u9fff]/.test(current))return;if(previous?.rendered===current&&previous.locale===language())return;const source=previous&&current===previous.rendered?previous.source:current;
- const rendered=translate(source);originals.set(node,{source,rendered,locale:language()});
+ const compact=!!node.parentElement?.closest(compactSelector);const rendered=compact?translateCompact(source):translate(source);
+ if(compact&&rendered!==translate(source)&&node.parentElement.childElementCount===0&&!node.parentElement.hasAttribute('title')){node.parentElement.setAttribute('title',source);renderAttributes(node.parentElement);}
+ originals.set(node,{source,rendered,locale:language()});
  const option=node.parentElement;if(option?.tagName==='OPTION'&&!option.hasAttribute('value'))option.setAttribute('value',source);
  if(current!==rendered)node.nodeValue=rendered;
 }

@@ -6264,5 +6264,38 @@
       "name": "近身格斗套件",
       "cost": 0
     }
-  ]
+  ],
+  "weaponAdapters": {
+    "Common_Push_A": {
+      "weapon": {
+        "muzzle": {
+          "bone": "Body",
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "requiredParts": []
+      }
+    },
+    "none": {
+      "weapon": {
+        "readyDisplayIndex": 0
+      }
+    },
+    "OMNI_GAT_X105_BR": {
+      "weapon": {
+        "displayIndex": 0,
+        "readyDisplayIndex": 0,
+        "requiredParts": []
+      }
+    },
+    "OMNI_GAT_X105_Launcher": {
+      "weapon": {
+        "displayIndex": 0,
+        "readyDisplayIndex": 0,
+        "requiredParts": []
+      }
+    }
+  }
 }

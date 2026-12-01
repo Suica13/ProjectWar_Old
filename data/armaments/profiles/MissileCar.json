@@ -1849,7 +1849,7 @@
     }
   },
   "originalSlots": {
-    "1": "Common_DoubleMS_MissileCar@MissileCar"
+    "1": "Common_DoubleMS_MissileCar"
   },
   "originalKitMelee": {},
   "originalKitSlots": {
@@ -1866,5 +1866,24 @@
       "name": "标准装备",
       "cost": 0
     }
-  ]
+  ],
+  "weaponAdapters": {
+    "Common_DoubleMS_MissileCar": {
+      "weapon": {
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 2.5,
+                "y": -12.5
+              },
+              "alternatingOffsetX": -5
+            }
+          ]
+        },
+        "requiredParts": []
+      }
+    }
+  }
 }

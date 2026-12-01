@@ -4,7 +4,8 @@
   "sourceUnit": "RMV_1",
   "mountType": "action",
   "compatibleUnits": [
-    "RMV_1"
+    "RMV_1",
+    "TFA_2"
   ],
   "weapon": {
     "id": "Common_MortarDouble",

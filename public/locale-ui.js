@@ -1,5 +1,20 @@
 // Chinese source labels are stable display keys; never use translations as save IDs.
 export const uiTerms = `
+该子模式尚未开放|This submode is not available yet|このモードは未開放です
+未开放|Unavailable|未開放
+守序 vs 反抗|Order vs Rebellion|秩序 vs 反抗
+守序|Order|秩序
+反抗|Rebellion|反抗
+子模式|Submode|サブモード
+阵营限制|Faction restriction|陣営制限
+阵营限制关闭|Faction restriction off|陣営制限なし
+仅可使用所属阵营单位|Use your faction’s units only|所属陣営の機体のみ使用可能
+编组中没有符合房间阵营规则的单位|No formation units match the room faction rules|編成に陣営ルールに合う機体がありません
+不符合阵营规则|Faction restricted|陣営制限
+当前子模式没有可用的AI单位|No eligible AI units in this submode|このモードに使用可能なAI機体がありません
+
+格斗压制|MELEE DOMINANCE|格闘制圧
+连续按下开火键|Tap FIRE repeatedly|射撃ボタンを連打
 跟随系统|System default|システム設定に従う
 语言|Language|言語
 选择界面语言，首次启动跟随系统。|Choose a language. The first launch uses your system language.|表示言語を選択します。初回起動時はシステム言語に従います。
@@ -118,7 +133,7 @@ export const uiTerms = `
 作战设置|Battle settings|作戦設定
 作战规则|Battle rules|作戦ルール
 游戏模式|Game mode|ゲームモード
-战力战|Team battle|戦力戦
+阵营战|Faction battle|陣営戦
 城市对战|City battle|市街地戦
 更换地图|Change map|マップ変更
 战斗时间|Time limit|制限時間
@@ -525,4 +540,4 @@ export const uiTerms = `
 碎星战线 · 三基地|Shattered Star Front · Three bases|砕星戦線・3拠点
 湿地训练场|Wetland training ground|湿地演習場
 地形训练场|Terrain training ground|地形演習場
-`.trim().split('\n').map(line=>line.split('|'));
+`.trim().split('\n').filter(line=>line.trim()).map(line=>line.split('|'));

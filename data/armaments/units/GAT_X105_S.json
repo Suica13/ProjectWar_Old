@@ -8,8 +8,8 @@
     "0": "OMNI_GAT_X105_AntiShipSword_BF_B"
   },
   "fixedSlots": {
-    "1": "Common_DoubleVulcan_MS@GAT_X105_S",
-    "2": "none@GAT_X105_S",
+    "1": "Common_DoubleVulcan_MS_Lv2",
+    "2": "none",
     "3": "PhaseShiftSwitch",
     "4": "OMNI_GAT_X105_S_ThrowBoomerang",
     "5": "OMNI_GAT_X105_S_RocketAnchor"
@@ -31,9 +31,7 @@
       1
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "强袭高达[S]",
     "stats": {
@@ -98,6 +96,10 @@
       }
     },
     "boostCapacity": 115,
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1,
     "mobility": {
       "moveSpeed": 0.7541666666666667,
       "boostSpeed": 1.6083333333333332,
@@ -121,11 +123,7 @@
         "shieldBoostSpeedPerBuff": 0.95
       },
       "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
-    },
-    "combatRole": "general",
-    "resistanceImportVersion": 1,
-    "durabilityImportVersion": 1,
-    "energyImportVersion": 1
+    }
   },
   "kitEquipment": {
     "standard": [
@@ -135,14 +133,9 @@
         "order": 1
       },
       {
-        "key": "Common_DoubleVulcan_MS@GAT_X105_S",
+        "key": "Common_DoubleVulcan_MS_Lv2",
         "role": "secondary",
         "order": 1
-      },
-      {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 2
       },
       {
         "key": "PhaseShiftSwitch",
@@ -158,10 +151,15 @@
   },
   "mainWeaponSlots": {
     "0": [
-      "Common_Push_A",
       "OMNI_GAT_X105_S_ThrowBoomerang",
       "OMNI_GAT_X105_S_RocketAnchor",
       "OMNI_GAT_X105_AntiShipSword_BF_B"
-    ]
-  }
+    ],
+    "1": []
+  },
+  "shieldId": "GAT_X105_Sword_Shield_1",
+  "shieldCandidates": [
+    "GAT_X105_Sword_Shield_1"
+  ],
+  "defaultShield": "GAT_X105_Sword_Shield_1"
 }

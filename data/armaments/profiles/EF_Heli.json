@@ -1812,8 +1812,8 @@
     }
   },
   "originalSlots": {
-    "1": "Common_DoubleMS_EF_Heli@EF_Heli",
-    "3": "Common_Vulcan_EF_Heli@EF_Heli"
+    "1": "Common_DoubleMS_EF_Heli",
+    "3": "Common_Vulcan_EF_Heli"
   },
   "originalKitMelee": {},
   "originalKitSlots": {
@@ -1831,5 +1831,40 @@
       "name": "标准装备",
       "cost": 0
     }
-  ]
+  ],
+  "weaponAdapters": {
+    "Common_DoubleMS_EF_Heli": {
+      "weapon": {
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 4,
+                "y": -15
+              },
+              "alternatingOffsetX": -8
+            }
+          ]
+        },
+        "requiredParts": []
+      }
+    },
+    "Common_Vulcan_EF_Heli": {
+      "weapon": {
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 0,
+                "y": 10
+              }
+            }
+          ]
+        },
+        "requiredParts": []
+      }
+    }
+  }
 }

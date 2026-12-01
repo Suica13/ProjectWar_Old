@@ -6,7 +6,7 @@
   "fixedSlots": {
     "0": "EF_BeamSaber_BF_B",
     "1": "TMF_A_802_Turret_Railgun",
-    "2": "none@TMF_A_802",
+    "2": "none",
     "3": "TMF_A_802_Turret_MS"
   },
   "kitMelee": {},
@@ -38,9 +38,7 @@
       3
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "巴库",
     "stats": {
@@ -136,8 +134,34 @@
   },
   "mainWeaponSlots": {
     "0": [
-      "Common_Push_A",
       "EF_BeamSaber_BF_B"
+    ],
+    "1": []
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "EF_BeamSaber_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "TMF_A_802_Turret_Railgun",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "missile": [
+      {
+        "key": "EF_BeamSaber_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "TMF_A_802_Turret_MS",
+        "role": "secondary",
+        "order": 1
+      }
     ]
   }
 }

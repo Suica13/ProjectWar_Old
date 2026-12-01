@@ -14,7 +14,7 @@ export function migrateEquipment(source){
 export function equipmentFor(a,id,kit){
  const c=a.units[id];if(c.kitEquipment?.[kit])return migrateEquipment(c.kitEquipment[kit]);
  const bindings={...c.fixedSlots,...c.handheldSlots},main=c.kitMainSlots[kit]||[0,c.kitSlots[kit]];
- const fixed=[...new Set([2,...main,...(c.kitSecondarySlots?.[kit]||[])])].filter(s=>s>0&&c.fixedSlots[s]&&a.weapons[c.fixedSlots[s]]?.mountType==='fixed');
+ const fixed=[...new Set([2,...main,...(c.kitSecondarySlots?.[kit]||[])])].filter(s=>s>0&&c.fixedSlots[s]&&a.weapons[c.fixedSlots[s]]?.mountType==='fixed'&&!a.weapons[c.fixedSlots[s]]?.weapon.actionWeapon);
  const rows=[];for(const slot of [...new Set([...main,...fixed])]){const key=slot===0?(c.kitMelee[kit]||bindings[slot]):bindings[slot],w=a.weapons[key]?.weapon;
  if(!w||w.disabled||w.id==='none'||w.availability?.mergedInto||/_Fake$/.test(w.id)||c.formOnlySlots?.includes(slot))continue;
  const role=fixed.includes(slot)?'secondary':'primary';rows.push({key,role,order:rows.filter(r=>r.role===role).length+1});}
@@ -33,7 +33,7 @@ export function validateEquipment(a,id,rows){
  if(seen.has(r.role+':'+r.order))throw Error('Duplicate equipment order: '+r.order);seen.add(r.role+':'+r.order);counts[r.role]++;
 
  if(!e.weapon.placeholder&&(e.mountType==='empty'||e.weapon.disabled||e.weapon.availability?.mergedInto))throw Error('Unavailable weapon: '+r.key);
- if(/^Common_Push/.test(e.weapon.id)&&r.role!=='secondary')throw Error('Tackle requires a secondary slot');
+
  if(r.role==='secondary'&&!e.weapon.utility&&!e.weapon.placeholder&&!/^Common_Push/.test(e.weapon.id)&&!e.weapon.projectile)throw Error('This melee weapon requires a primary slot');}
  if(counts.primary>5||counts.secondary>3||rows.some(r=>r.order>(r.role==='primary'?5:3)))throw Error('Use at most five primary and three secondary slots');
  if(new Set(rows.map(r=>r.key)).size!==rows.length)throw Error('Duplicate equipped weapon');

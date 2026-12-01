@@ -6898,5 +6898,31 @@
         "displayIndex": 1
       }
     ]
+  },
+  "melee_native_Common_Cqb_BBB_EMS_05M": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_B",
+        "strikes": 3,
+        "hitStart": 0.4,
+        "hitEnd": 0.9000000000000001,
+        "playbackRate": 1,
+        "animationDuration": 1.4
+      }
+    ]
+  },
+  "melee_native_EF_HarpoonGun_Cqb_B": {
+    "type": "melee",
+    "stages": [
+      {
+        "clip": "Common_Melee_B",
+        "strikes": 1,
+        "hitStart": 0.4,
+        "hitEnd": 0.6000000000000001,
+        "playbackRate": 1,
+        "animationDuration": 1.4
+      }
+    ]
   }
 }

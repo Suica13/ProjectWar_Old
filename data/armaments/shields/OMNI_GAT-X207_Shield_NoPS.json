@@ -1,0 +1,73 @@
+{
+  "id": "OMNI_GAT-X207_Shield_NoPS",
+  "name": "OMNI_GAT-X207_Shield_NoPS",
+  "texture": "OMNI_GAT-X207_Shield_NoPS.png",
+  "textureHash": "2f4aaed09679bd42c7ca3fef81943f697fa633d3defa7cc2452d40f521b77969",
+  "art": "units/GAT_X207/textures/OMNI_GAT-X207_Shield_NoPS.png",
+  "layer": {
+    "name": "Shield",
+    "texture": "OMNI_GAT-X207_Shield_NoPS.png",
+    "bone": "RightArm",
+    "order": 6.5,
+    "scale": 0.6,
+    "rotation": 0,
+    "alpha": 1,
+    "offset": {
+      "x": 3,
+      "y": 8
+    },
+    "visibleWhen": {
+      "shieldVisible": true
+    },
+    "requiredParts": [
+      "rightArm"
+    ]
+  },
+  "hp": 10000,
+  "defenses": {
+    "shell": {
+      "percent": 0.5,
+      "flat": 0
+    },
+    "beam": {
+      "percent": 0.5,
+      "flat": 0
+    },
+    "melee": {
+      "percent": 0.5,
+      "flat": 0
+    },
+    "dp": {
+      "percent": 0.5,
+      "flat": 0
+    }
+  },
+  "hitbox": {
+    "width": 14,
+    "length": 62
+  },
+  "costIncrement": 25,
+  "boostSpeedPenalty": -15,
+  "turnSpeedPenalty": -5,
+  "mobilityModifierVersion": 1,
+  "phaseArt": "units/GAT_X207/textures/OMNI_GAT-X207_Shield_PS.png",
+  "phaseLayer": {
+    "name": "Shield_PS",
+    "texture": "OMNI_GAT-X207_Shield_PS.png",
+    "bone": "RightArm",
+    "order": 5.5,
+    "scale": 0.6,
+    "rotation": 0,
+    "alpha": 1,
+    "offset": {
+      "x": 3,
+      "y": 8
+    },
+    "requiredParts": [
+      "rightArm"
+    ],
+    "visibleWhen": {
+      "phaseShiftActive": true
+    }
+  }
+}

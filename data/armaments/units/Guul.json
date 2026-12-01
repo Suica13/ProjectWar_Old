@@ -10,8 +10,8 @@
     "3": "Common_DoubleMS_DodaiYS_L"
   },
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@Guul",
-    "2": "none@Guul"
+    "0": "Common_Cqb_BF_B",
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -30,9 +30,7 @@
       1
     ]
   },
-  "actions": [
-    "Common_Push_A@Guul"
-  ],
+  "actions": [],
   "attributes": {
     "name": "格乌",
     "stats": {
@@ -125,5 +123,22 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleMS_DodaiYS",
+        "role": "primary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
   }
 }

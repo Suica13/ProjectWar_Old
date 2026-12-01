@@ -51,9 +51,7 @@
       3
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "机动扎古",
     "stats": {
@@ -159,5 +157,34 @@
     "baseTurnSpeed": 2,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": true,
+  "kitEquipment": {
+    "kit_0": [
+      {
+        "key": "ZN_HeatHawk_ACT_A_Fast",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_ACT_Zaku_MG",
+        "role": "primary",
+        "order": 2
+      }
+    ],
+    "kit_1": [
+      {
+        "key": "ZN_HeatHawk_ACT_A_Fast",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_ACT_Zaku_BR",
+        "role": "primary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
+  }
 }

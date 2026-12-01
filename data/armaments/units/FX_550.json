@@ -6,20 +6,22 @@
     "Common_DoubleGun_FX_550",
     "Common_DoubleGun_FX_550_L",
     "Common_DoubleMS_FX_550",
-    "Common_DoubleMS_FX_550_L"
+    "Common_DoubleMS_FX_550_L",
+    "OMNI_GAT_X105_BR",
+    "OMNI_GAT_X105_Launcher"
   ],
   "handheldSlots": {
     "1": "OMNI_FX_550_BR",
     "3": "Common_DoubleGun_FX_550",
     "4": "Common_DoubleGun_FX_550_L",
     "5": "Common_DoubleMS_FX_550",
-    "6": "Common_DoubleMS_FX_550_L"
+    "6": "Common_DoubleMS_FX_550_L",
+    "7": "OMNI_GAT_X105_BR",
+    "8": "OMNI_GAT_X105_Launcher"
   },
   "fixedSlots": {
     "0": "OMNI_GAT_X105_S_RocketAnchor",
-    "2": "none@FX_550",
-    "7": "OMNI_GAT_X105_BR@FX_550",
-    "8": "OMNI_GAT_X105_Launcher@FX_550"
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -77,9 +79,7 @@
       5
     ]
   },
-  "actions": [
-    "Common_Push_A@FX_550"
-  ],
+  "actions": [],
   "attributes": {
     "name": "空中霸王",
     "stats": {
@@ -144,6 +144,10 @@
       }
     },
     "boostCapacity": 115,
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1,
     "mobility": {
       "moveSpeed": 0.7541666666666667,
       "boostSpeed": 1.6083333333333332,
@@ -167,15 +171,95 @@
         "shieldBoostSpeedPerBuff": 0.95
       },
       "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
-    },
-    "combatRole": "general",
-    "resistanceImportVersion": 1,
-    "durabilityImportVersion": 1,
-    "energyImportVersion": 1
+    }
   },
   "mainWeaponSlots": {
     "0": [
       "OMNI_GAT_X105_S_RocketAnchor"
+    ],
+    "4": []
+  },
+  "shieldId": "OMNI_GAT-X105_Shield",
+  "shieldCandidates": [
+    "OMNI_GAT-X105_Shield"
+  ],
+  "defaultShield": "OMNI_GAT-X105_Shield",
+  "kitEquipment": {
+    "main_1": [
+      {
+        "key": "OMNI_GAT_X105_S_RocketAnchor",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "OMNI_FX_550_BR",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleGun_FX_550",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_DoubleMS_FX_550",
+        "role": "primary",
+        "order": 4
+      },
+      {
+        "key": "OMNI_GAT_X105_BR",
+        "role": "primary",
+        "order": 5
+      }
+    ],
+    "main_2": [
+      {
+        "key": "OMNI_GAT_X105_S_RocketAnchor",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "OMNI_FX_550_BR",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleGun_FX_550",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_DoubleMS_FX_550",
+        "role": "primary",
+        "order": 4
+      },
+      {
+        "key": "OMNI_GAT_X105_Launcher",
+        "role": "primary",
+        "order": 5
+      }
+    ],
+    "main_3": [
+      {
+        "key": "OMNI_GAT_X105_S_RocketAnchor",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "OMNI_FX_550_BR",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleGun_FX_550",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_DoubleMS_FX_550",
+        "role": "primary",
+        "order": 4
+      }
     ]
   }
 }

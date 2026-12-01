@@ -14,8 +14,8 @@
     "5": "Common_DoubleMS_Dopp_L"
   },
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@Infestus",
-    "2": "none@Infestus"
+    "0": "Common_Cqb_BF_B",
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -35,9 +35,7 @@
       4
     ]
   },
-  "actions": [
-    "Common_Push_A@Infestus"
-  ],
+  "actions": [],
   "attributes": {
     "name": "英法斯特斯",
     "stats": {
@@ -130,5 +128,27 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "main_0": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleVulcan_Dopp",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleMS_Dopp",
+        "role": "primary",
+        "order": 3
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "3": []
   }
 }

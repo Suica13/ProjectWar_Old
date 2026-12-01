@@ -47,9 +47,7 @@
       5
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "大魔热带式样",
     "stats": {
@@ -163,5 +161,49 @@
     "baseTurnSpeed": 1.75,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": true,
+  "kitEquipment": {
+    "kit_1": [
+      {
+        "key": "ZN_HeatSaber_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_360mmBazooka_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_09_ChestBeam",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "kit_0": [
+      {
+        "key": "ZN_HeatSaber_AF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MMP80MG_Common_Shoot_A",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_09_ChestBeam",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "ZN_Panzerfaust_Common_Shoot_A_L",
+        "role": "secondary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
+  }
 }

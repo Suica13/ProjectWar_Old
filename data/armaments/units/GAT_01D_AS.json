@@ -3,19 +3,19 @@
   "wip": true,
   "allowedWeapons": [
     "EF_BeamSaber_A",
-    "OMNI_GAT_X102_BR@GAT_01D_AS",
-    "OMNI_GAT_X102_BR_GL@GAT_01D_AS"
+    "OMNI_GAT_X102_BR",
+    "OMNI_GAT_X102_BR_GL"
   ],
   "handheldSlots": {
     "0": "EF_BeamSaber_A",
-    "4": "OMNI_GAT_X102_BR@GAT_01D_AS",
-    "5": "OMNI_GAT_X102_BR_GL@GAT_01D_AS"
+    "4": "OMNI_GAT_X102_BR",
+    "5": "OMNI_GAT_X102_BR_GL"
   },
   "fixedSlots": {
     "1": "Common_Railgun",
-    "2": "none@GAT_01D_AS",
+    "2": "none",
     "3": "OMNI_GAT_01D_AS_MS",
-    "6": "Common_DoubleVulcan_MS@GAT_01D_AS"
+    "6": "Common_DoubleVulcan_MS"
   },
   "kitMelee": {},
   "kits": [
@@ -37,9 +37,7 @@
       5
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "长刃[AS]",
     "stats": {
@@ -104,6 +102,10 @@
       }
     },
     "boostCapacity": 115,
+    "combatRole": "general",
+    "resistanceImportVersion": 1,
+    "durabilityImportVersion": 1,
+    "energyImportVersion": 1,
     "mobility": {
       "moveSpeed": 0.7541666666666667,
       "boostSpeed": 1.6083333333333332,
@@ -127,16 +129,46 @@
         "shieldBoostSpeedPerBuff": 0.95
       },
       "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
-    },
-    "combatRole": "general",
-    "resistanceImportVersion": 1,
-    "durabilityImportVersion": 1,
-    "energyImportVersion": 1
+    }
   },
   "mainWeaponSlots": {
     "0": [
-      "Common_Push_A",
       "EF_BeamSaber_A"
+    ],
+    "3": []
+  },
+  "shieldId": "OMNI_GAT_01_Shield_B",
+  "shieldCandidates": [
+    "OMNI_GAT_01_Shield_B"
+  ],
+  "defaultShield": "OMNI_GAT_01_Shield_B",
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "EF_BeamSaber_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "Common_Railgun",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "OMNI_GAT_01D_AS_MS",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "OMNI_GAT_X102_BR",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "OMNI_GAT_X102_BR_GL",
+        "role": "primary",
+        "order": 3
+      }
     ]
   }
 }

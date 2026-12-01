@@ -4,9 +4,9 @@
   "allowedWeapons": [],
   "handheldSlots": {},
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@AgamemnonClass",
+    "0": "Common_Cqb_BF_B",
     "1": "AgamemnonClass_Turret_BeamCannon",
-    "2": "none@AgamemnonClass",
+    "2": "none",
     "3": "AgamemnonClass_Turret_AA"
   },
   "kitMelee": {},
@@ -27,9 +27,7 @@
       3
     ]
   },
-  "actions": [
-    "Common_Push_A@AgamemnonClass"
-  ],
+  "actions": [],
   "attributes": {
     "name": "阿伽门农级",
     "stats": {
@@ -122,5 +120,27 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "AgamemnonClass_Turret_BeamCannon",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "AgamemnonClass_Turret_AA",
+        "role": "secondary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "1": []
   }
 }

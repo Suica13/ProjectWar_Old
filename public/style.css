@@ -3238,3 +3238,37 @@ html:not([lang="zh-CN"]) .weapon-stat-grid dt{overflow-wrap:anywhere}
  #customizePanel .weapon-stat-grid{gap:4px}
  #customizePanel .weapon-stat-grid dt{font-size:11px}
 }
+
+/* Short localized badges retain the same single-row layout as Chinese. */
+.warehouse-tags span,.custom-card-identity>span,.custom-card-tags>span,.custom-card-terrain>span{white-space:nowrap;}
+.warehouse-tags span{pointer-events:auto;max-width:100%;}
+
+#meleeClashHUD{position:absolute;z-index:32;bottom:200px;left:50%;transform:translateX(-50%);width:min(760px,80vw);display:flex;gap:10px;align-items:center;padding:10px 14px;background:#071c29ed;border:1px solid #61d9ec;box-shadow:0 0 18px #2da2bb55;pointer-events:none;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+#meleeClashHUD[hidden],#viewport:not(.battle-hud-ready) #meleeClashHUD{display:none}
+#meleeClashHUD img{width:64px;height:64px;object-fit:contain;background:#102b40;border:2px solid #55caff;image-rendering:pixelated}
+#meleeClashHUD .clash-enemy{border-color:#fa6571;background:#3a1a29}
+.clash-center{flex:1;min-width:0;text-align:center}.clash-label{font-weight:700;font-size:22px;color:#ecfaff}.clash-center small{display:block;font-size:16px;color:#a7d9e5;margin-top:6px}
+.clash-meter{position:relative;height:18px;margin-top:7px;background:#cf4659;border:1px solid #9fbcc8}.clash-blue{height:100%;background:linear-gradient(90deg,#2376b4,#4bd4ff);transition:width .055s linear}.clash-spark{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:34px;color:#ffe8a4;text-shadow:0 0 9px #ff9f28;animation:clash-flash .17s infinite alternate}
+@keyframes clash-flash{to{opacity:.65;filter:brightness(1.5)}}
+@media(max-height:500px){#meleeClashHUD{bottom:145px;width:min(860px,90vw);padding:10px 14px}#meleeClashHUD img{width:76px;height:76px}.clash-label{font-size:28px}.clash-center small{font-size:22px}.clash-meter{height:26px}}
+
+.room-rule select{min-width:0;max-width:70%;background:#102c39;color:#e3f8ff;border:1px solid #57bed0;padding:6px 9px;font:inherit}
+#roomFactionSummary{display:flex;flex-wrap:wrap;gap:8px;padding:8px;border:1px solid #507f92;background:#102a37;font-size:13px;margin:8px 0}#roomFactionSummary small{flex-basis:100%;color:#a4c5d2}.faction-team-0{color:#76ddff}.faction-team-1{color:#ff98a8}
+.team-faction-badge{display:inline-block;margin-left:7px;padding:2px 7px;border:1px solid currentColor;font-size:12px;font-weight:500;border-radius:3px}
+.faction-picker{position:relative;min-width:0;background:#0b1c28;border:1px solid #557b90;color:#d9edf7;font-size:15px}.faction-picker>summary{cursor:pointer;padding:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;list-style:none}.faction-picker>summary::after{content:'⌄';float:right}.faction-picker[open]>summary::after{content:'⌃'}.faction-options{position:absolute;z-index:60;left:-1px;right:-1px;top:100%;padding:5px;background:#0c1b24;border:1px solid #72c5db;box-shadow:0 8px 20px #0009;max-height:340px;overflow:auto}.faction-options button{display:block;width:100%;text-align:left;border:0;background:transparent;color:#d9e9ef;padding:9px;font:inherit}.faction-options button:hover,.faction-options button:focus-visible,.faction-options button[aria-pressed="true"]{outline:1px solid #5ad4ee;outline-offset:-2px;background:#193a4a}.faction-options .faction-group.order{background:#193548;color:#82d4ff}.faction-options .faction-group.rebellion{background:#3c2930;color:#ffa1ab}.faction-options .faction-child{padding-left:24px;font-size:13px}.faction-child::before{content:'└ ';color:#59717d}.faction-picker select[hidden]{display:none!important}
+
+#roomSettings .room-rule{grid-template-columns:minmax(70px,.7fr) minmax(0,1.3fr);align-items:center} #roomSettings .room-rule select{width:100%;max-width:100%}
+
+/* Match adjacent native filters while retaining faction group accents. */
+#start .faction-picker{background:#0f1923;color:#e4f2ff;border:1px solid #5c778a;border-radius:3px;font-family:inherit;font-weight:400;letter-spacing:0;text-shadow:none;box-sizing:border-box}
+#start .faction-picker>summary{padding:8px;font:inherit;color:inherit}
+#start .faction-options{background:#0f1923;border-color:#5c778a;border-radius:3px}
+#start .faction-options button{color:#e4f2ff;font:inherit;letter-spacing:0;text-shadow:none}
+#start .faction-options .faction-group.order{color:#82d4ff}
+#start .faction-options .faction-group.rebellion{color:#ffa1ab}
+
+.animation-editor{width:min(1000px,96vw);max-height:94vh;overflow:auto;background:#102632;color:#e4f2ff;border:1px solid #61b0c5;padding:18px}.animation-editor::backdrop{background:#000b}.animation-editor-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(180px,1fr);gap:16px}.animation-editor canvas{width:100%;background:#091923;image-rendering:pixelated}.animation-editor label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}.animation-editor input,.animation-editor select{min-width:0;max-width:70%;background:#0f1923;color:#e4f2ff;border:1px solid #5c778a;padding:6px}.animation-editor input[type=range]{flex:1}.animation-editor button{background:#184252;color:#e4f2ff;border:1px solid #5c778a;padding:8px;margin:4px}.animation-editor-tools{display:flex;flex-wrap:wrap;gap:10px}.animation-editor-tools select{max-width:300px}.animation-editor p{font-size:13px;color:#a4cedb}
+
+.animation-editor canvas{touch-action:none;cursor:crosshair}.animation-tracks{max-height:250px;overflow:auto;border:1px solid #52788c;background:#0b1c27;margin-top:12px;touch-action:none}.animation-tracks-content{min-width:780px;padding-right:12px}.animation-track-row{display:grid;grid-template-columns:150px minmax(600px,1fr);height:29px;border-bottom:1px solid #284653}.animation-track-row.selected{background:#173e4e}.animation-track-row>button{margin:0!important;padding:3px 8px!important;border:0!important;font-size:12px;text-align:left;position:sticky;left:0;z-index:2}.animation-track-lane{position:relative;background:repeating-linear-gradient(90deg,transparent,transparent calc(10% - 1px),#385463 10%);margin:0 7px}.animation-track-key{position:absolute;top:9px;width:10px;height:10px;padding:0!important;margin:0!important;transform:translateX(-50%) rotate(45deg);border:1px solid #abf4ff!important;background:#46bacb!important;cursor:ew-resize;z-index:2;touch-action:none}.animation-track-cursor{position:absolute;top:0;bottom:0;width:1px;background:#ffcc70;pointer-events:none;z-index:3}.animation-track-ruler{position:sticky;top:0;background:#18303c;z-index:4;font-size:11px}.animation-track-ruler>span{padding:5px}.animation-track-ruler .animation-track-lane>span{position:absolute;top:6px;transform:translateX(-50%);pointer-events:none}
+
+.animation-editor-layout canvas{height:min(280px,30vh);width:auto;max-width:100%;display:block;margin:auto}.animation-tracks{max-height:min(220px,24vh)}

@@ -11411,5 +11411,32 @@
       "cost": 0,
       "conversionBaseCost": 0
     }
-  ]
+  ],
+  "weaponAdapters": {
+    "Common_DoubleVulcan_MS_Lv2": {
+      "weapon": {
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Head",
+              "offset": {
+                "x": 3,
+                "y": 0
+              },
+              "alternatingOffsetX": -6
+            }
+          ]
+        },
+        "readyDisplayIndex": 0,
+        "requiredParts": [
+          "head"
+        ]
+      }
+    },
+    "none": {
+      "weapon": {
+        "readyDisplayIndex": 0
+      }
+    }
+  }
 }

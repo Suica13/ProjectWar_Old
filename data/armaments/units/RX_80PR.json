@@ -96,9 +96,7 @@
       9
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "苍白骑士",
     "stats": {
@@ -209,6 +207,90 @@
       "EF_BeamSaber_Double_AALDF",
       "CloseCombat_BL",
       "EF_BeamSaber_Double_DE"
+    ],
+    "3": []
+  },
+  "kitEquipment": {
+    "kit_0": [
+      {
+        "key": "EF_BeamSaber_AF_Fast_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_90mmMG_Lv2",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_ArmBR_Pink",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "EF_RX_80PR_LegMS",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "primary",
+        "order": 3
+      }
+    ],
+    "kit_2": [
+      {
+        "key": "EF_BeamSaber_AF_Fast_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_GroundTypeBazooka_Lv2",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_ArmBR_Pink",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "EF_RX_80PR_LegMS",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "primary",
+        "order": 3
+      }
+    ],
+    "kit_1": [
+      {
+        "key": "EF_BeamSaber_AF_Fast_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_GroundTypeBeamRifle",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_ArmBR_Pink",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "EF_RX_80PR_LegMS",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "primary",
+        "order": 3
+      }
     ]
   }
 }

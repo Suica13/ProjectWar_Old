@@ -429,8 +429,8 @@
     }
   },
   "originalSlots": {
-    "1": "PegasusClass_Turret_Cannon@WhiteBase",
-    "3": "PegasusClass_Turret_MegaBeamCannon@WhiteBase"
+    "1": "PegasusClass_Turret_Cannon",
+    "3": "PegasusClass_Turret_MegaBeamCannon"
   },
   "originalKitMelee": {},
   "originalKitSlots": {
@@ -448,5 +448,163 @@
       "name": "标准装备",
       "cost": 0
     }
-  ]
+  ],
+  "weaponAdapters": {
+    "PegasusClass_Turret_AA": {
+      "weapon": {
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_PegasusClass_Turret_AA_L1",
+              "offset": {
+                "x": 0,
+                "y": 6
+              }
+            },
+            {
+              "bone": "Turret_PegasusClass_Turret_AA_R1",
+              "offset": {
+                "x": 0,
+                "y": 6
+              }
+            },
+            {
+              "bone": "Turret_PegasusClass_Turret_AA_L2",
+              "offset": {
+                "x": 0,
+                "y": 6
+              }
+            },
+            {
+              "bone": "Turret_PegasusClass_Turret_AA_R2",
+              "offset": {
+                "x": 0,
+                "y": 6
+              }
+            },
+            {
+              "bone": "Turret_PegasusClass_Turret_AA_L3",
+              "offset": {
+                "x": 0,
+                "y": 6
+              }
+            },
+            {
+              "bone": "Turret_PegasusClass_Turret_AA_R3",
+              "offset": {
+                "x": 0,
+                "y": 6
+              }
+            },
+            {
+              "bone": "Turret_PegasusClass_Turret_AA_B_L1",
+              "offset": {
+                "x": 0,
+                "y": 6
+              }
+            },
+            {
+              "bone": "Turret_PegasusClass_Turret_AA_B_R1",
+              "offset": {
+                "x": 0,
+                "y": 6
+              }
+            },
+            {
+              "bone": "Turret_PegasusClass_Turret_AA_B_L2",
+              "offset": {
+                "x": 0,
+                "y": 6
+              }
+            },
+            {
+              "bone": "Turret_PegasusClass_Turret_AA_B_R2",
+              "offset": {
+                "x": 0,
+                "y": 6
+              }
+            },
+            {
+              "bone": "Turret_PegasusClass_Turret_AA_B_L3",
+              "offset": {
+                "x": 0,
+                "y": 6
+              }
+            },
+            {
+              "bone": "Turret_PegasusClass_Turret_AA_B_R3",
+              "offset": {
+                "x": 0,
+                "y": 6
+              }
+            },
+            {
+              "bone": "Turret_PegasusClass_Turret_AA_B_L4",
+              "offset": {
+                "x": 0,
+                "y": 6
+              }
+            },
+            {
+              "bone": "Turret_PegasusClass_Turret_AA_B_R4",
+              "offset": {
+                "x": 0,
+                "y": 6
+              }
+            },
+            {
+              "bone": "Turret_PegasusClass_Turret_AA_B_L5",
+              "offset": {
+                "x": 0,
+                "y": 6
+              }
+            },
+            {
+              "bone": "Turret_PegasusClass_Turret_AA_B_R5",
+              "offset": {
+                "x": 0,
+                "y": 6
+              }
+            }
+          ]
+        },
+        "requiredParts": []
+      }
+    },
+    "PegasusClass_Turret_AMS": {
+      "weapon": {
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_PegasusClass_Turret_AMS_L1",
+              "offset": {
+                "x": 15,
+                "y": 0
+              },
+              "alternatingOffsetX": -30
+            },
+            {
+              "bone": "Turret_PegasusClass_Turret_AMS_R1",
+              "offset": {
+                "x": 15,
+                "y": 0
+              },
+              "alternatingOffsetX": -30
+            }
+          ]
+        },
+        "requiredParts": []
+      }
+    },
+    "PegasusClass_Turret_Cannon": {
+      "weapon": {
+        "requiredParts": []
+      }
+    },
+    "PegasusClass_Turret_MegaBeamCannon": {
+      "weapon": {
+        "requiredParts": []
+      }
+    }
+  }
 }

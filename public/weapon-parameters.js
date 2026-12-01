@@ -97,7 +97,7 @@ export function applyWeaponParameters(entry){
   const kind=parameterKind(entry);
   if(kind==='shoulder_gatling')w.firingMoveMultiplier=.5;
   if(!w.nativeMissileCycle&&['chest_mg','arm_beam','arm_grenade','leg_missile'].includes(kind)&&!/^Common_Grenade_/.test(w.id)){
-   const s=weaponParameters(entry),mounts=Math.max(1,w.muzzle?.mounts?.length||1);
+   const s=weaponParameters(entry),mounts=Math.max(1,w.muzzle?.mounts?.length||1,(w.muzzle?.alternatingOffsetX||w.muzzle?.mounts?.some(m=>m.alternatingOffsetX))?2:1);
    w.fireCycle=Array.from({length:s.count},(_,i)=>({time:i*s.burstInterval,barrel:i%mounts}));
    w.volley={count:s.count,interval:s.burstInterval,schedule:w.fireCycle};w.burst={count:s.count,interval:s.burstInterval,cooldown:s.interval};
    w.fireMode=kind==='chest_mg'?'semi':'burst';
@@ -129,7 +129,7 @@ export function applyWeaponParameters(entry){
  if(s.kind==='mg_burst'||s.kind==='leg_missile'||s.kind==='arm_beam'||s.kind==='arm_grenade')w.fireMode='burst';
  const cycle=burstKinds.has(s.kind)&&s.kind!=='mortar';
  if(cycle){
-  const mounts=Math.max(1,w.muzzle?.mounts?.length||1);
+  const mounts=Math.max(1,w.muzzle?.mounts?.length||1,(w.muzzle?.alternatingOffsetX||w.muzzle?.mounts?.some(m=>m.alternatingOffsetX))?2:1);
   w.fireCycle=Array.from({length:s.count},(_,i)=>({time:i*s.burstInterval,barrel:i%mounts}));
   w.volley={count:s.count,interval:s.burstInterval,schedule:w.fireCycle};
   w.burst={count:s.count,interval:s.burstInterval,cooldown:s.interval};
@@ -144,7 +144,7 @@ export function applyWeaponParameters(entry){
  if(s.kind.endsWith('sniper'))w.scopeExtraPercent=s.scope;
  if(s.kind==='mortar'){
   w.mortar={...w.mortar,range:s.artilleryRange,delay:s.fallTime,radius:Math.tan(Math.min(89,s.spread)*Math.PI/180)*s.artilleryRange,blastRadius:s.explosionRadius};
-  if(!w.mortar.schedule?.length){const start=t.windup??.5;w.mortar.count=3;w.mortar.schedule=Array.from({length:3},(_,i)=>({time:start+i*1.25,barrel:i%Math.max(1,w.muzzle?.mounts?.length||1)}));w.mortar.channel=start+3;}
+  if(!w.mortar.schedule?.length){const start=t.windup??.5;w.mortar.count=3;w.mortar.schedule=Array.from({length:3},(_,i)=>({time:start+i*1.25,barrel:i%Math.max(1,w.muzzle?.mounts?.length||1,(w.muzzle?.alternatingOffsetX||w.muzzle?.mounts?.some(m=>m.alternatingOffsetX))?2:1)}));w.mortar.channel=start+3;}
  }
  if(s.kind==='hand_cannon')p.groundTarget=false;
  if(s.kind==='shoulder_cannon'||s.kind==='mortar'||s.kind==='grenade')p.groundTarget=true;

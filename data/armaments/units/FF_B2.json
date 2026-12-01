@@ -102,5 +102,24 @@
     "worldScale": 240,
     "shield": {},
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_DoubleVulcan_FF_B2",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleMS_FF_B2",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_Bomb_FF_B2",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
   }
 }

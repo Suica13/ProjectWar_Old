@@ -1,18 +1,22 @@
 {
   "unit": "TS_MA2_H",
   "wip": true,
-  "allowedWeapons": [],
-  "handheldSlots": {},
+  "allowedWeapons": [
+    "Common_DoubleVulcan_FF_6",
+    "Common_DoubleVulcan_FF_6_L"
+  ],
+  "handheldSlots": {
+    "5": "Common_DoubleVulcan_FF_6",
+    "6": "Common_DoubleVulcan_FF_6_L"
+  },
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@TS_MA2_H",
+    "0": "Common_Cqb_BF_B",
     "1": "OMNI_TS_MA2_H_AntiShipMS",
-    "2": "none@TS_MA2_H",
+    "2": "none",
     "3": "OMNI_TS_MA2_H_NukeMS",
     "4": "OMNI_TS_MA2_H_BeamCannon",
-    "5": "Common_DoubleVulcan_FF_6@TS_MA2_H",
-    "6": "Common_DoubleVulcan_FF_6_L@TS_MA2_H",
-    "7": "Common_DoubleMS_TS_MA2@TS_MA2_H",
-    "8": "Common_DoubleMS_TS_MA2_L@TS_MA2_H"
+    "7": "Common_DoubleMS_TS_MA2",
+    "8": "Common_DoubleMS_TS_MA2_L"
   },
   "kitMelee": {},
   "kits": [
@@ -63,9 +67,7 @@
       7
     ]
   },
-  "actions": [
-    "Common_Push_A@TS_MA2_H"
-  ],
+  "actions": [],
   "attributes": {
     "name": "莫比乌斯[H]",
     "stats": {
@@ -158,5 +160,54 @@
     "resistanceImportVersion": 1,
     "durabilityImportVersion": 1,
     "energyImportVersion": 1
+  },
+  "kitEquipment": {
+    "main_0": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "OMNI_TS_MA2_H_AntiShipMS",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleVulcan_FF_6",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleMS_TS_MA2",
+        "role": "secondary",
+        "order": 2
+      }
+    ],
+    "nuclear": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "OMNI_TS_MA2_H_NukeMS",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "Common_DoubleVulcan_FF_6",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleMS_TS_MA2",
+        "role": "secondary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
   }
 }

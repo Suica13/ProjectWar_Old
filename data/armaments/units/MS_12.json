@@ -27,9 +27,7 @@
       3
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "吉刚",
     "stats": {
@@ -141,5 +139,32 @@
     "baseTurnSpeed": 1.35,
     "shieldSpeed": 1
   },
-  "wip": true
+  "wip": true,
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BF_B_Common_Idle",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MS_12_Cannon",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MS_12_MG",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "Common_Mortar_Common_Cannon_Shoot_A",
+        "role": "primary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
+  }
 }

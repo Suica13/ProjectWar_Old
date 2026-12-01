@@ -4,7 +4,8 @@
   "sourceUnit": "MagellanClass",
   "mountType": "handheld",
   "compatibleUnits": [
-    "MagellanClass"
+    "MagellanClass",
+    "MagellanClass_Green"
   ],
   "weapon": {
     "name": "舰载光束炮",

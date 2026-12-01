@@ -29,9 +29,7 @@
       3
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "老虎 B型",
     "stats": {
@@ -124,5 +122,27 @@
   "shieldId": "ZN_MS_07B_Shield_B",
   "shieldBindings": {
     "ZN_MS_07B_Shield_B.png": "ZN_MS_07B_Shield_B"
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "ZN_HeatSword_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MS_07B_HandMG",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MS_07B_HeatRod",
+        "role": "secondary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "1": []
   }
 }

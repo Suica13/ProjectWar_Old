@@ -10,7 +10,12 @@
     "MS_08TX",
     "RGM_79L",
     "RGM_79_Commander",
-    "RGM_79_E"
+    "RGM_79_E",
+    "GAT_01",
+    "GAT_01D",
+    "GAT_01D1",
+    "GAT_01D1_AS",
+    "GAT_01D_AS"
   ],
   "weapon": {
     "id": "Common_DoubleVulcan_MS",

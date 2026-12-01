@@ -4,7 +4,8 @@
   "sourceUnit": "MS_06V",
   "mountType": "fixed",
   "compatibleUnits": [
-    "MS_06V"
+    "MS_06V",
+    "MTank"
   ],
   "weapon": {
     "id": "Common_DoubleVulcan_MTank",

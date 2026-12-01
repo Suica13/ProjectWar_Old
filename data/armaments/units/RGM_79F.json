@@ -34,9 +34,7 @@
       4
     ]
   },
-  "actions": [
-    "Common_Push_A@RGM_79F"
-  ],
+  "actions": [],
   "attributes": {
     "name": "吉姆陆地战斗型",
     "stats": {
@@ -133,5 +131,37 @@
       "shieldBoostSpeedPerBuff": 0.95
     },
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79F/RGM_79F.ini"
+  },
+  "shieldId": "EF_RGM_79F_Shield",
+  "shieldCandidates": [
+    "EF_RGM_79F_Shield"
+  ],
+  "defaultShield": "EF_RGM_79F_Shield",
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "EF_BeamSaber_F",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_BeamSprayGunF",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "EF_RailBazooka",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "Common_DoubleVulcan_MS",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "3": []
   }
 }

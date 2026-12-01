@@ -10,7 +10,7 @@
     "1": "ZGMF_LRR704B_LBR"
   },
   "fixedSlots": {
-    "2": "none@ZGMF_LRR704B"
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -30,9 +30,7 @@
       1
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "长距离强行侦察型金恩",
     "stats": {
@@ -128,8 +126,22 @@
   },
   "mainWeaponSlots": {
     "0": [
-      "Common_Push_A",
       "CloseCombat_A"
+    ],
+    "2": []
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "CloseCombat_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZGMF_LRR704B_LBR",
+        "role": "primary",
+        "order": 2
+      }
     ]
   }
 }

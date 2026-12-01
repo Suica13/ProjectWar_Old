@@ -1,8 +1,10 @@
+import {allowedInFactionBattle} from './faction-rules.js';
+import {tryClash,updateClashes,repel} from './melee-clash.js';
 import {initPhase,phaseActive,phaseRatio,absorbPhase,togglePhase,updateCloak} from './phase-shift.js';
 import {steerVehicle,vehicleFireAngle,beginTurretSweep,bombRelease,noMovementCollision,shipCanFire} from './vehicle-controller.js';
 import {muzzlePosition} from './skeleton.js';
 import {reducedTurnSpeed} from './equipment-penalties.js';
-import {tryMeleeCounter,counterStance} from './melee-counter.js';
+import {tryMeleeCounter,counterStance,finisherDamageComponents,clashFinisherDP} from './melee-counter.js';
 import {prepareHeadquarters,buildingAcceptsWeapon} from './headquarters.js';
 import {isTankUnit,isHoverUnit,inertiaMultiplier} from './movement-profile.js';
 import {adaptabilitySpeed} from './environment-mobility.js';
@@ -294,7 +296,7 @@ export class World {
     a.boosting = a.moving = false;
   }
   deployOptions(a){
-    return (a.deploymentRoster??[{unit:a.unitId,kit:a.kit}]).map((c,formationSlot)=>({...c,formationSlot})).filter(c=>(this.data.roster?.[c.unit]||c.unit===this.data.unit.id)&&(a.unitReadyAt?.[a.deploymentRoster?c.formationSlot:c.unit]||0)<=this.time);
+    return (a.deploymentRoster??[{unit:a.unitId,kit:a.kit}]).map((c,formationSlot)=>({...c,formationSlot})).filter(c=>allowedInFactionBattle(unitData(this.data,c.unit).unit,this.match.factionRules,a.team)&&(this.data.roster?.[c.unit]||c.unit===this.data.unit.id)&&(a.unitReadyAt?.[a.deploymentRoster?c.formationSlot:c.unit]||0)<=this.time);
   }
   randomDeployment(a){const options=deploymentPoints(this.map,this.points,a.team);return options[Math.floor(Math.random()*options.length)]?.id||"base";}
   selectDeployment(id,loadout,spawnId="base"){
@@ -313,6 +315,7 @@ export class World {
       loadout = chosen;
     }
     if(!a.deploymentRoster&&(a.unitReadyAt?.[loadout?.unit??a.unitId]||0)>this.time)return false;
+    if(!allowedInFactionBattle(unitData(this.data,loadout?.unit??a.unitId).unit,this.match.factionRules,a.team))return false;
     spawnId??=a.bot?this.randomDeployment(a):"base";
     const point = resolveDeployment(this.map,this.points,a.team,spawnId);
     if (!point) return false;
@@ -379,6 +382,8 @@ export class World {
   input(id, value) {
     const a = this.actors.get(id);
     if (a && a.hp > 0 && !a.stun && !a.entryActive) {
+      if(a.attack?.clashFinish){a.input=cleanInput({x:value.x,y:value.y,boost:value.boost,slot:a.slot,aim:a.attack.angle});return;}
+      if(a.clash){if(value.fire===true&&!a.input.fire)a.clashTapCount=(a.clashTapCount||0)+1;a.input.fire=value.fire===true;return;}
       const data = unitData(this.data, a);
       const next = cleanInput(value);
       if (!mainSlots(data,a.kit).includes(next.slot)) next.slot = a.primarySlot ?? 0;
@@ -894,6 +899,7 @@ export class World {
     this.finishMatch();
     if (this.match.ended) return;
     this.events = this.events.filter((e) => this.time - e.t < 0.6);
+    updateClashes(this);
     for (const p of this.points) {
       const teams = new Set(
         [...this.actors.values()]
@@ -943,7 +949,8 @@ export class World {
       a.inSpace=this.map?.environment==="space";a.tankMovement=isTankUnit(data.unit);a.hoverMovement=isHoverUnit(data.unit);
       if (a.hp <= 0) {
         a.artillery=null;
-        updateBurn(this,a,data,dt);
+        if(a.clash){a.x=a.clash.x;a.y=a.clash.y;a.angle=a.clash.angle;a.vx=a.vy=a.moveVX=a.moveVY=0;a.moving=a.boosting=false;continue;}
+      updateBurn(this,a,data,dt);
       updateCloak(data.unit,a,this.time,dt,!a.clientControlled||!!this.localPilotId);
       updateAbilities(this,a,data,dt,false);
         if(a.deathPending&&!a.exploded&&this.time>=a.explosionAt)this.explode(a);
@@ -1004,6 +1011,7 @@ export class World {
         a.entryLandedAt=this.time;a.entryStartedAt=null;a.spawnProtectedUntil=this.time+3;
         if(data.unit.vehicleController?.type==='aircraft'){a.elevation=data.unit.vehicleController.flightHeight;a.flying=true;}else this.event("landing",{actor:a.id,unitId:a.unitId,x:a.x,y:a.y});
       }
+      if(a.clash){a.x=a.clash.x;a.y=a.clash.y;a.angle=a.clash.angle;a.vx=a.vy=a.moveVX=a.moveVY=0;a.moving=a.boosting=false;continue;}
       updateBurn(this,a,data,dt);
       updateCloak(data.unit,a,this.time,dt,!a.clientControlled||!!this.localPilotId);
       updateAbilities(this,a,data,dt,!a.clientControlled||!!this.localPilotId);
@@ -1035,7 +1043,15 @@ export class World {
         a.skillPending = false;
         a.secondaryRemaining = 0;
         a.secondaryPending = false;
-        if(!a.clientControlled||this.localPilotId)this.moveDisabled(a, dt);
+        if(!a.clientControlled||this.localPilotId){
+          this.moveDisabled(a, dt);
+          // Stagger stops thrust, not cooling. The local pilot owns network heat.
+          const recovery=a.overheated
+            ? (data.unit.duel?.boostOverHeatRecoverSpeed ?? 35)
+            : (data.unit.duel?.boostRecoverSpeed ?? 25);
+          a.heat=clamp(a.heat-recovery*(a.burnUntil>this.time?.25:1)*dt,0,data.unit.boostCapacity??100);
+          if(a.heat<=0)a.overheated=false;
+        }
         a.guarding = false;
         continue;
       }
@@ -1055,6 +1071,7 @@ export class World {
         }
       }
       const i = a.input;
+      if(a.attack?.clashFinish){i.aim=a.attack.angle;i.fire=i.secondary=i.skill=i.guard=false;}
       if(a.counterStance&&(i.slot!==a.counterStance.slot||a.stun||a.hp<=0))a.counterStance=null;
       a.scoped=!!i.scoped&&isSniper(data.weapons[a.slot])&&!a.stun&&a.hp>0;
       if(updateArtillery(this,a,data,dt))continue;
@@ -1095,6 +1112,7 @@ export class World {
       if (!a.attack && !a.switchUntil && a.slot !== i.slot) {
         a.lastShot[a.slot] = -10;
         a.switchStart = this.time;
+        a.idleSuppressedUntil=this.time+1;
         if(data.weapons[i.slot].switchAnimation!==false)this.event(isMeleeSlot(data,i.slot) ? "switchMelee" : "switchRanged", {
           actor: a.id,
           x: a.x,
@@ -1211,6 +1229,10 @@ export class World {
       if(a.secondaryPending&&data.weapons[a.secondarySlot]?.utility==='phase_shift'){a.secondaryPending=false;togglePhase(data.unit,a,this.time);}
       if(a.secondaryPending&&secondaryFireBlocked(data,a,data.weapons[a.secondarySlot]))a.secondaryPending=false;
       if(a.secondaryPending&&data.weapons[a.secondarySlot]?.actionWeapon){a.secondaryPending=false;if(a.secondaryEnabled!==false)a.skillPending=true;}
+      // Tackle is an equipped weapon: primary attack activates the selected slot.
+      const selectedTackle=data.weapons[a.slot]?.actionWeapon;
+      if(selectedTackle&&a.firePressPending){a.skillPending=true;a.firePressPending=false;}
+      if(a.skillPending&&!selectedTackle&&!data.weapons[a.secondarySlot]?.actionWeapon)a.skillPending=false;
       if (a.skillPending) {
         a.skillPending = false;
         if (
@@ -1258,7 +1280,7 @@ export class World {
       }
       if(a.secondarySwitchPending){
         const choices=secondarySlots(data,a.kit);a.secondarySwitchPending=false;
-        if(choices.length>1){a.secondarySlot=choices[(choices.indexOf(a.secondarySlot)+1)%choices.length];a.secondaryRemaining=0;a.missileLockProgress=0;a.missileLockTarget=null;a.secondaryReady=Math.max(this.time+.1,a.weaponReady[a.secondarySlot]||0);this.event('switchRanged',{actor:a.id,unitId:a.unitId,x:a.x,y:a.y});}
+        if(choices.length>1){a.idleSuppressedUntil=this.time+1;a.secondarySlot=choices[(choices.indexOf(a.secondarySlot)+1)%choices.length];a.secondaryRemaining=0;a.missileLockProgress=0;a.missileLockTarget=null;a.secondaryReady=Math.max(this.time+.1,a.weaponReady[a.secondarySlot]||0);this.event('switchRanged',{actor:a.id,unitId:a.unitId,x:a.x,y:a.y});}
       }
       const availableSecondary=secondarySlots(data,a.kit);
       if(!availableSecondary.includes(a.secondarySlot))a.secondarySlot=availableSecondary[0]??2;
@@ -1350,7 +1372,7 @@ export class World {
 
       const movementFactor=data.weapons.reduce((factor,w,slot)=>w.firingMoveMultiplier!=null&&((slot===a.slot&&(i.fire||a.attack?.slot===slot||a.primaryRemaining))||(slot===a.secondarySlot&&a.secondaryRemaining)||this.time-(a.lastShot[slot]??-Infinity)<w.tuning.interval)?Math.min(factor,w.firingMoveMultiplier):factor,1);
       const velocity = { x: a.moveVX*movementFactor, y: a.moveVY*movementFactor };
-      if (meleeAction(data,a) && !a.attack.skill) {
+      if (meleeAction(data,a) && !a.attack.skill && (a.attack.lungeEnd??data.melee.lungeEnd)>0 && a.attack.lungeDistance>0) {
         const elapsed = this.time - a.clipStart,
           m = {
             ...data.melee,
@@ -1426,7 +1448,7 @@ export class World {
         const combo = activeMeleeCombo(data,a);
         const chain =
           meleeAction(data,a) &&
-          !a.attack.skill && !a.attack.counter &&
+          !a.attack.skill && !a.attack.counter && !a.attack.clashFinish &&
           a.attack.comboIndex < data.weapons[a.attack.slot].combos.length - 1 &&
           (a.meleeBuffered || i.fire) &&
           !i.guard &&
@@ -1494,7 +1516,7 @@ export class World {
       if (!t.magazine || a.ammo[a.slot] === t.magazine) a.reloadPending = false;
       const currentWeapon=data.weapons[a.slot];
       this.updateMissileLock(a,currentWeapon,i,dt);
-      let wantsFire=(currentWeapon.counter?.active||pressBurst(currentWeapon)||currentWeapon.fireMode==='semi')?!!a.firePressPending:i.fire,chargeMultiplier=1;
+      let wantsFire=!currentWeapon.actionWeapon&&((currentWeapon.counter?.active||pressBurst(currentWeapon)||currentWeapon.fireMode==='semi')?!!a.firePressPending:i.fire),chargeMultiplier=1;
       a.firePressPending=false;
       if(currentWeapon.counter?.active){
         if(wantsFire){if(a.counterStance)a.counterStance=null;
@@ -1639,7 +1661,7 @@ export class World {
             b = live[j],
             dx = b.x - a.x,
             dy = b.y - a.y;
-          if(noMovementCollision(unitData(this.data,a).unit,a)||noMovementCollision(unitData(this.data,b).unit,b))continue;
+          if(a.clash||b.clash||noMovementCollision(unitData(this.data,a).unit,a)||noMovementCollision(unitData(this.data,b).unit,b))continue;
           if(Math.abs(dx)>=TUNING.radius*2||Math.abs(dy)>=TUNING.radius*2)continue;
           const d = Math.hypot(dx, dy);
           if (d >= TUNING.radius * 2) continue;
@@ -1677,7 +1699,7 @@ export class World {
           !this.hittable(b) ||
           !this.enemy(a, b) ||
           a.attack.hitIds.includes(b.id) ||
-          (a.attack.counter&&b.id!==a.attack.counterTarget) ||
+          ((a.attack.counter||a.attack.clashFinish)&&b.id!==a.attack.counterTarget) ||
           distance(a, b) >=
             (weaponTuning(data,a.attack.slot).range * 1.35 + TUNING.radius) * 0.9 ||
           mapRayHit(this.map, a.x, a.y, b.x, b.y) !== Infinity
@@ -1689,6 +1711,7 @@ export class World {
             (data.weapons[a.attack.slot].meleeMotion?.halfAngleDegrees!=null?data.weapons[a.attack.slot].meleeMotion.halfAngleDegrees*Math.PI/180:a.attack.skill ? 1.3 : 1.2)
         )
           continue;
+        if(tryClash(this,a,b))break;
         a.attack.hitIds.push(b.id);
         const c = activeMeleeCombo(data,a);
         const weapon = a.attack.skill
@@ -1696,14 +1719,16 @@ export class World {
           : c
             ? {
                 ...data.weapons[a.attack.slot],
-                damageComponents: Object.fromEntries(Object.entries(data.weapons[a.attack.slot].damageComponents).map(([k,v])=>[k,v*(c.strikes||1)*(a.attack.counter?(data.weapons[a.attack.slot].counter.damageMultiplier??1):1)])),
-                nativePayload: { DpDamage: c.dpDamage*(c.strikes||1) },
+                damageComponents: (a.attack.counter||a.attack.clashFinish)?finisherDamageComponents(data,a):Object.fromEntries(Object.entries(data.weapons[a.attack.slot].damageComponents).map(([k,v])=>[k,v*(c.strikes||1)])),
+                nativePayload: { DpDamage: a.attack.clashFinish?clashFinisherDP(data,a):c.dpDamage*(c.strikes||1) },
               }
             : data.weapons[a.attack.slot];
+        const finisher=a.attack.clashFinish;
         this.damage(b, a, weapon, a.angle);
+        if(finisher)repel(this,b,a.angle,.6,true);
         if(!a.attack)break;
       }
-      if(!a.attack||a.attack.counter)continue;
+      if(!a.attack||a.attack.counter||a.attack.clashFinish)continue;
       const buildingReach=(weaponTuning(data,a.attack.slot).range*1.35+TUNING.radius)*.9;
       for (const building of mapCandidates(this.map,a.x-buildingReach,a.y-buildingReach,a.x+buildingReach,a.y+buildingReach)) {
         if (

@@ -106,5 +106,34 @@
     "worldScale": 240,
     "shield": {},
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79/RGM_79.ini"
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "ChivvayClass_Turret_BeamCannon",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ChivvayClass_Turret_MS",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ChivvayClass_Turret_MG",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "ChivvayClass_Turret_AA",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "ChivvayClass_Turret_AMS",
+        "role": "secondary",
+        "order": 3
+      }
+    ]
   }
 }

@@ -61,9 +61,7 @@
       5
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "吉姆优越型",
     "stats": {
@@ -169,11 +167,23 @@
         "key": "EF_90mmMG_Lv2",
         "role": "primary",
         "order": 3
+      }
+    ],
+    "kit_2": [
+      {
+        "key": "EF_BeamSaber_AF",
+        "role": "primary",
+        "order": 1
       },
       {
-        "key": "Common_Push_A",
-        "role": "secondary",
-        "order": 1
+        "key": "EF_HypeBazooka_Lv2",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "EF_90mmMG_Lv2",
+        "role": "primary",
+        "order": 3
       }
     ]
   },
@@ -185,6 +195,7 @@
     "0": [
       "EF_BeamSaber_AF",
       "Common_ArmBeamSaber_F"
-    ]
+    ],
+    "3": []
   }
 }

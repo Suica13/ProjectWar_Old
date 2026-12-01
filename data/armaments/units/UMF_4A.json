@@ -18,8 +18,8 @@
     "7": "ZAFT_UMF_4A_CMS"
   },
   "fixedSlots": {
-    "0": "Common_Cqb_BF_B@UMF_4A",
-    "2": "none@UMF_4A"
+    "0": "Common_Cqb_BF_B",
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -41,9 +41,7 @@
       7
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "格恩",
     "stats": {
@@ -138,8 +136,35 @@
     "energyImportVersion": 1
   },
   "mainWeaponSlots": {
-    "0": [
-      "Common_Push_A"
+    "0": []
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "Common_Cqb_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZAFT_UMF_4A_MG",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZAFT_UMF_4A_ChestBeam",
+        "role": "primary",
+        "order": 3
+      },
+      {
+        "key": "ZAFT_UMF_4A_MS",
+        "role": "primary",
+        "order": 4
+      },
+      {
+        "key": "ZAFT_UMF_4A_CMS",
+        "role": "primary",
+        "order": 5
+      }
     ]
   }
 }

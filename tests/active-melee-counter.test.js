@@ -10,3 +10,15 @@ test('stance receives exactly quarter final melee damage and DP then counters on
 test('stagger, death and ranged hits never trigger counter',()=>{for(const mode of ['stagger','death','ranged']){const x=setup();press(x);if(mode==='stagger')x.a.dp=749;if(mode==='death')x.a.hp=1;x.world.damage(x.a,x.b,{...hit,type:mode==='ranged'?'ranged':'melee'},Math.PI);assert.ok(!x.a.attack?.counter,mode);if(mode!=='ranged')assert.equal(x.a.counterStance,null);}});
 test('tackle neither opens a counter nor benefits from counter reduction',()=>{const x=setup();x.a.attack={skill:true};assert.equal(x.world.tryMeleeCounter(x.a,x.b),false);x.a.attack=null;press(x);x.b.attack={skill:true};x.world.damage(x.a,x.b,{...hit,actionWeapon:true},Math.PI);assert.ok(!x.a.attack?.counter);});
 test('stale network actions cannot cancel server counter; forged tackle counters ignored',()=>{const x=setup();x.world.match.phase='active';x.a.deployedAt=0;press(x);const state=pilotState(x.a);x.world.damage(x.a,x.b,hit,Math.PI);assert.ok(receivePilot(x.world,x.a.id,{seq:1,time:x.world.time,deployedAt:0,state}));assert.ok(x.a.attack.counter);assert.ok(receivePilot(x.world,x.a.id,{seq:2,time:x.world.time,deployedAt:0,counterRevision:x.a.counterRevision,state:pilotState(x.a),contacts:[{id:x.b.id,counter:true,startedAt:x.world.time}]}));assert.equal(x.a.counterRevision,1);});
+
+test('counter F uses equipped slot one melee components instead of its own low damage',()=>{
+ const x=setup(),slots=mainSlots(x.model,x.a.kit),first=slots[0],second=slots[1],saved=[x.model.weapons[first],x.model.weapons[second]];
+ try{
+  x.model.weapons[second]=saved[0];x.model.weapons[first]={...structuredClone(raw.weapons[0]),damageComponents:{melee:12345,meleeBeam:4321}};
+  x.slot=x.a.slot=x.a.primarySlot=x.a.input.slot=second;press(x);assert.ok(x.a.counterStance);
+  const damage=x.world.damage.bind(x.world);let actual;
+  x.world.damage=(target,owner,w,angle)=>{if(owner===x.a)actual=w.damageComponents;return damage(target,owner,w,angle);};
+  x.world.damage(x.a,x.b,hit,Math.PI);for(let i=0;i<60&&!actual;i++)x.world.step(1/60);
+  assert.deepEqual(actual,{melee:12345,meleeBeam:4321});
+ }finally{[x.model.weapons[first],x.model.weapons[second]]=saved;}
+});

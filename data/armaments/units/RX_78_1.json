@@ -86,9 +86,7 @@
     "beam_rifle": 4
   },
   "kitMainSlots": {},
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "试作型高达",
     "stats": {
@@ -204,11 +202,40 @@
         "key": "Common_DoubleVulcan_MS_Lv2",
         "role": "secondary",
         "order": 1
+      }
+    ],
+    "bazooka": [
+      {
+        "key": "EF_BeamJavelin_BF",
+        "role": "primary",
+        "order": 1
       },
       {
-        "key": "Common_Push_A",
-        "role": "secondary",
+        "key": "EF_HypeBazooka_Lv2",
+        "role": "primary",
         "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "secondary",
+        "order": 1
+      }
+    ],
+    "beam_rifle": [
+      {
+        "key": "EF_BeamSaber_Double_AALDF",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "EF_RX_78_1_BR",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "secondary",
+        "order": 1
       }
     ]
   },
@@ -219,6 +246,7 @@
       "EF_BeamSaber_Thrust_A",
       "MeleeCounter_dual_Lv1",
       "EF_BeamSaber_Double_AALDF"
-    ]
+    ],
+    "2": []
   }
 }

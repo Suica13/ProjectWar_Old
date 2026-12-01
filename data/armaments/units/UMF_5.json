@@ -12,7 +12,7 @@
     "3": "ZAFT_UMF_5_BG"
   },
   "fixedSlots": {
-    "2": "none@UMF_5"
+    "2": "none"
   },
   "kitMelee": {},
   "kits": [
@@ -32,9 +32,7 @@
       3
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "佐诺",
     "stats": {
@@ -130,8 +128,27 @@
   },
   "mainWeaponSlots": {
     "0": [
-      "Common_Push_A",
       "CloseCombat_Double_A"
+    ],
+    "3": []
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "CloseCombat_Double_A",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZAFT_UMF_5_MS",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "ZAFT_UMF_5_BG",
+        "role": "primary",
+        "order": 3
+      }
     ]
   }
 }

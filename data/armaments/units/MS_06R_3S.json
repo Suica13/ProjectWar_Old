@@ -31,9 +31,7 @@
       3
     ]
   },
-  "actions": [
-    "Common_Push_A@MS_06R_3S"
-  ],
+  "actions": [],
   "attributes": {
     "name": "扎古II高机动型R-3S",
     "stats": {
@@ -130,5 +128,27 @@
       "shieldBoostSpeedPerBuff": 0.95
     },
     "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06R_3S/MS_06R_3S.ini"
+  },
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "ZN_HeatSaber_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MS_17_BR",
+        "role": "primary",
+        "order": 2
+      },
+      {
+        "key": "Common_DoubleVulcan_MS_Lv2",
+        "role": "secondary",
+        "order": 1
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
   }
 }

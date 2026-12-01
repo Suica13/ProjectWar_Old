@@ -446,7 +446,7 @@
     }
   },
   "originalSlots": {
-    "1": "MagellanClass_Turret_BeamCannon@MagellanClass_Green"
+    "1": "MagellanClass_Turret_BeamCannon"
   },
   "originalKitMelee": {},
   "originalKitSlots": {
@@ -463,5 +463,156 @@
       "name": "标准装备",
       "cost": 0
     }
-  ]
+  ],
+  "weaponAdapters": {
+    "MagellanClass_Turret_AA": {
+      "weapon": {
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_MagellanClass_Turret_AA_L1",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_MagellanClass_Turret_AA_R1",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_MagellanClass_Turret_AA_L2",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_MagellanClass_Turret_AA_R2",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_MagellanClass_Turret_AA_L3",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_MagellanClass_Turret_AA_R3",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_MagellanClass_Turret_AA_L4",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_MagellanClass_Turret_AA_R4",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_MagellanClass_Turret_AA_L5",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_MagellanClass_Turret_AA_R5",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_MagellanClass_Turret_AA_L6",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_MagellanClass_Turret_AA_R6",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_MagellanClass_Turret_AA_L7",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            },
+            {
+              "bone": "Turret_MagellanClass_Turret_AA_R7",
+              "offset": {
+                "x": 2,
+                "y": 6
+              },
+              "alternatingOffsetX": -4
+            }
+          ]
+        },
+        "requiredParts": []
+      }
+    },
+    "MagellanClass_Turret_AMS": {
+      "weapon": {
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Turret_MagellanClass_Turret_AMS_L1",
+              "offset": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            {
+              "bone": "Turret_MagellanClass_Turret_AMS_R1",
+              "offset": {
+                "x": 0,
+                "y": 0
+              }
+            }
+          ]
+        },
+        "requiredParts": []
+      }
+    },
+    "MagellanClass_Turret_BeamCannon": {
+      "weapon": {
+        "requiredParts": []
+      }
+    }
+  }
 }

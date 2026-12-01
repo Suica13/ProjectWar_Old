@@ -31,9 +31,7 @@
       4
     ]
   },
-  "actions": [
-    "Common_Push_A"
-  ],
+  "actions": [],
   "attributes": {
     "name": "老虎特装型",
     "stats": {
@@ -135,5 +133,32 @@
       "role": "secondary",
       "order": 2
     }
-  ]
+  ],
+  "kitEquipment": {
+    "standard": [
+      {
+        "key": "ZN_HeatSword_MS_07B3_BF_B",
+        "role": "primary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MS_07B3_HandMG",
+        "role": "secondary",
+        "order": 1
+      },
+      {
+        "key": "ZN_MS_07B3_Minigun",
+        "role": "secondary",
+        "order": 2
+      },
+      {
+        "key": "ZN_MS_07B_HeatRod",
+        "role": "primary",
+        "order": 2
+      }
+    ]
+  },
+  "mainWeaponSlots": {
+    "2": []
+  }
 }

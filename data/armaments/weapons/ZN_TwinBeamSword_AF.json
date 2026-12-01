@@ -181,7 +181,7 @@
         "Cqb_Fire_1_Yellow_L"
       ]
     ],
-    "costIncrement": 0,
+    "costIncrement": 75,
     "damageProfile": {
       "direct": {
         "components": {
@@ -193,8 +193,8 @@
     },
     "boostLungeSpeedPercent": 50,
     "boostLungeHeat": 10,
-    "boostSpeedPenalty": 0,
-    "turnSpeedPenalty": 0,
+    "boostSpeedPenalty": -15,
+    "turnSpeedPenalty": -5,
     "mobilityModifierVersion": 1
   },
   "presentation": {
@@ -2091,5 +2091,6 @@
     "level": 1,
     "color": "Yellow"
   },
-  "compatibleUnits": []
+  "compatibleUnits": [],
+  "libraryNumber": 917
 }

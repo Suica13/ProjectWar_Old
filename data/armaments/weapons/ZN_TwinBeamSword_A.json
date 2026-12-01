@@ -169,7 +169,7 @@
         "Cqb_Fire_1_Yellow_R"
       ]
     ],
-    "costIncrement": 0,
+    "costIncrement": 25,
     "damageProfile": {
       "direct": {
         "components": {
@@ -1114,5 +1114,6 @@
     "level": 1,
     "color": "Yellow"
   },
-  "compatibleUnits": []
+  "compatibleUnits": [],
+  "libraryNumber": 916
 }
