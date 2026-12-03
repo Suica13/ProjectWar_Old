@@ -10,3 +10,8 @@ for(const id of ['RGM_79','MS_08TX','GAT_X105'])test(id+' head flash stays at al
  assert.deepEqual(moves[0],[p.x,p.y]);assert.equal(scales[0][0],fx.scale*.75);
 });
 test('handheld muzzle effects keep their existing placement',()=>{assert.equal(headMuzzleEffectPlacement({weapons:[{muzzle:{bone:'RightArm'}}]}, {},0,0,0),null);});
+
+for(const id of ['RGM_79','MSM_04','MS_08TX','GAT_X105','GAT_X207'])test(id+' vulcan muzzle is ahead of head at rotated headings',()=>{
+ const world=new World(data,false),a=world.add('p',false,1500,1500,id),m=unitData(data,a),slot=m.weapons.findIndex(w=>w.id==='Common_DoubleVulcan_MS');
+ for(const angle of [0,.7,Math.PI]){a.angle=angle;for(const barrel of [0,1]){a.shotBarrels={[slot]:barrel};const p=muzzlePosition(data,a,slot,0),h=transform(m.unit,{bone:'Head'},a.angle,actorLocalPose(m,a,0));const dx=p.x-a.x-h.x*TUNING.scale,dy=p.y-a.y-h.y*TUNING.scale;assert.ok(dx*Math.cos(angle)+dy*Math.sin(angle)>0);}}
+});
