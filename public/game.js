@@ -1,3 +1,4 @@
+import {paddedView,inPresentationView} from './graphics-quality.js';
 import {isRepairing} from './repair-state.js';
 import {formationEligibility} from './formation-rules.js';
 import {smoothAltitudeZoom,localCameraActor} from './altitude-camera.js';
@@ -1175,7 +1176,7 @@ function drawWorld(me, actors, time) {
   actors=actors.map(a=>localCameraActor(a,id,cameraZoom/cameraBaseZoom));
   const underwater=isSubmerged(data.battleMap,me);
   audio.setUnderwater(underwater);
-  waterEnvironment.update(data.battleMap,actors,time,audio,me);
+
   const hudContext=ctx,gpu=battleGL&&!battleGL.lost;
   if(gpu){if(rasterCanvas&&!rasterCanvas.hidden)useRasterSurface(false);ctx=displayContext;ctx.clearRect(0,0,W,H);battleGL.beginFrame();battleGL.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);ctx=battleGL;}
 
@@ -1191,8 +1192,9 @@ function drawWorld(me, actors, time) {
     width: W / cameraZoom, height: H / cameraZoom,
   };
   drawBattleMap(ctx, data.battleMap, mapCanvas, state.buildings, bounds);
-  const visible = point => point.x > bounds.x - 300 && point.y > bounds.y - 300 &&
-    point.x < bounds.x + bounds.width + 300 && point.y < bounds.y + bounds.height + 300;
+  const presentationBounds=paddedView(bounds),visible=point=>inPresentationView(point,presentationBounds);
+  const nearActors=actors.filter(visible);
+  waterEnvironment.update(data.battleMap,nearActors,time,audio,me);
   const crowded = actors.length >= 16;
   for (const p of state.points || []) {
     ctx.strokeStyle =
@@ -1225,9 +1227,10 @@ function drawWorld(me, actors, time) {
     drawMapMarker(ctx,p.x,p.y,30,p.base,p.number,color);
   }
   drawArtilleryWarnings(ctx,[...state.projectiles,...(!localWorld?localMotion?.world?.projectiles||[]:[])],data,me.team,time);
-  for(const a of actors){a.inSpace=data.battleMap?.environment==="space";a.submerged=isSubmerged(data.battleMap,a);a.overWater=waterAt(data.battleMap,a);}
-  effects.drawGround(ctx,actors,time,visible);
+  for(const a of nearActors){a.inSpace=data.battleMap?.environment==="space";a.submerged=isSubmerged(data.battleMap,a);a.overWater=waterAt(data.battleMap,a);}
+
   const visibleActors=renderInterest(actors,me,bounds,time).filter(a=>!(a.hp<=0&&(a.exploded||time-a.clipStart>=data.presentation.deathDelay)));
+  effects.drawGround(ctx,visibleActors,time,visible);
   if(battleGL)battleGL.crowdShadowLOD=fps<45;
   const gpuShadows=settings.shadows&&drawEnvironmentShadows(ctx,data,images,visibleActors,time,TUNING.scale,crowded,me);
   const visibleProjectiles = [...state.projectiles,...(!localWorld?localMotion?.world?.projectiles||[]:[])].filter(visible);
@@ -1259,8 +1262,8 @@ function drawWorld(me, actors, time) {
     ctx.save();ctx.globalAlpha=isSubmerged(data.battleMap,p)?.64:1;drawProjectile(ctx, data, effectImages, p, typeof p.id==="string"?0:Math.max(0, time - state.time), crowded);ctx.restore();
   }
   waterEnvironment.draw(ctx,time);
-  effects.draw(ctx, actors, time, me, started && !document.hidden, visible, crowded);
-  drawClashSparks(ctx,actors,time,visible);
+  effects.draw(ctx, nearActors, time, me, started && !document.hidden, visible, crowded);
+  drawClashSparks(ctx,nearActors,time,visible);
 
   if(settings.debug)for(const actor of state.actors)if(visible(actor))drawShieldBoxes(ctx,unitData(data,actor),actor,state.time);
   ctx.restore();

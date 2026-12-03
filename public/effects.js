@@ -293,7 +293,7 @@ export class CombatEffects {
   clearMotion(){this.particles.clear();this.boostTrails.clear();}
   updateMotion(actors,time,visible=()=>true){this.particles.update(actors,time,settings.particles,visible);}
   drawGround(ctx,actors,time,visible=()=>true){
-    this.updateMotion(actors,time,visible);this.particles.draw(ctx,time);this.boostTrails.update(this.data,actors,time,settings.particles,visible);this.boostTrails.draw(ctx,time);
+    this.updateMotion(actors,time,visible);this.particles.draw(ctx,time,visible);this.boostTrails.update(this.data,actors,time,settings.particles,visible);this.boostTrails.draw(ctx,time);
     for(const a of actors)if(a.hp>0&&(a.flying||a.systemId&&unitData(this.data,a).unit.abilities?.some(s=>s.id===a.systemId&&s.type==='overdrive'))&&visible(a)){ctx.save();ctx.globalAlpha*=isSubmerged(this.data.battleMap,a)?.64:1;
       if(a.systemId&&unitData(this.data,a).unit.abilities?.find(s=>s.id===a.systemId)?.type==='overdrive'){
         const e=this.data.effects.System_Red_Bot;drawEffect(ctx,this.data,this.images,'System_Red_Bot',a.x,a.y-(a.elevation||0),(time-a.systemStartedAt)%e.duration,a.angle);

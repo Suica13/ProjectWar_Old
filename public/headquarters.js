@@ -20,14 +20,17 @@ export function buildingAcceptsWeapon(b,w,team){
  return true;
 }
 
+const recoveryBases=new WeakMap();
+function basesForTick(world){let cached=recoveryBases.get(world);if(!cached||cached.time!==world.time||cached.map!==world.map){cached={time:world.time,map:world.map,bases:mapBases(world.map)};recoveryBases.set(world,cached);}return cached.bases;}
 // Recovery is authoritative, including energy credits reconciled with pilot-owned EN.
 export function recoverAtHeadquarters(world,a,unit,dt){
  if(world.localPilotId)return;
  const i=a.input||{},busy=a.clientControlled&&a.hqActiveInput||Object.values(a.lastShot||{}).some(t=>Number.isFinite(t)&&t>=world.time-dt-1e-8)||Math.hypot(i.x||0,i.y||0)>.01||i.boost||i.fire||i.secondary||i.skill||a.boosting&&a.moving||a.attack||a.artillery||a.clash||a.charging||a.secondaryCharging||a.primaryRemaining||a.secondaryRemaining;
- const inRange=a.hp>0&&!a.awaitingSortie&&!a.entryActive&&mapBases(world.map).some(b=>b.owner===a.team&&Math.hypot(a.x-b.x,a.y-b.y)<=baseZoneRadius(world.map,b));
  const epoch=String(a.deployedAt)+':'+a.unitId;
  if(a.hqRecoveryEpoch!==epoch){a.hqRecoveryEpoch=epoch;a.hqIdleSeconds=0;}
- if(!inRange||busy){a.hqIdleSeconds=0;return;}
+ if(busy||!(a.hp>0)||a.awaitingSortie||a.entryActive){a.hqIdleSeconds=0;return;}
+ const inRange=basesForTick(world).some(b=>b.owner===a.team&&Math.hypot(a.x-b.x,a.y-b.y)<=baseZoneRadius(world.map,b));
+ if(!inRange){a.hqIdleSeconds=0;return;}
  const previous=a.hqIdleSeconds||0;a.hqIdleSeconds=previous+dt;
  const active=Math.max(0,a.hqIdleSeconds-3)-Math.max(0,previous-3);
  if(!active)return;

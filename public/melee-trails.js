@@ -45,7 +45,7 @@ export function drawBeamRibbon(ctx,points,color,time,opacity=1){
    left.push({x:p.ends[0].x+dx*(mid-half)+nx,y:p.ends[0].y+dy*(mid-half)+ny});
    right.push({x:p.ends[0].x+dx*(mid+half)-nx,y:p.ends[0].y+dy*(mid+half)-ny});
   }
-  ctx.globalAlpha=alpha*opacity*age;ctx.beginPath();ctx.moveTo(left[0].x,left[0].y);curvedEdge(ctx,left);
+  ctx.globalAlpha=alpha*opacity*age;if(ctx.fillRibbon){ctx.fillRibbon(left,right);continue;}ctx.beginPath();ctx.moveTo(left[0].x,left[0].y);curvedEdge(ctx,left);
   ctx.lineTo(right.at(-1).x,right.at(-1).y);curvedEdge(ctx,right.reverse());ctx.closePath();ctx.fill();
  }
  ctx.restore();

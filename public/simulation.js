@@ -170,7 +170,7 @@ export class World {
     this.aiSeed=Math.floor(Math.random()*4294967296);
     this.match = { remaining: 600, gauge: [5000, 5000], ended: false };
     this.actors = new Map();
-    this.actorGrid=new SpatialGrid(256);this.nearbyActors=[];
+    this.actorGrid=new SpatialGrid(256);this.nearbyActors=[];this.missileGrid=new SpatialGrid(256);this.nearbyMissiles=[];
     this.projectiles = [];
     this.events = [];
     this.serial = 0;
@@ -1657,6 +1657,8 @@ export class World {
       }
     }
     const live = [...this.actors.values()].filter((a) => this.hittable(a));
+    const actorOrder=new Map(live.map((a,i)=>[a,i]));
+    const collidable=new Set(live.filter(a=>!a.clash&&!noMovementCollision(unitData(this.data,a).unit,a)));
     for (let pass = 0; pass < (this.map?.environment==='space'?0:4); pass++)
       for (let i = 0; i < live.length; i++)
         for (let j = i + 1; j < live.length; j++) {
@@ -1664,7 +1666,7 @@ export class World {
             b = live[j],
             dx = b.x - a.x,
             dy = b.y - a.y;
-          if(a.clash||b.clash||noMovementCollision(unitData(this.data,a).unit,a)||noMovementCollision(unitData(this.data,b).unit,b))continue;
+          if(!collidable.has(a)||!collidable.has(b))continue;
           if(Math.abs(dx)>=TUNING.radius*2||Math.abs(dy)>=TUNING.radius*2)continue;
           const d = Math.hypot(dx, dy);
           if (d >= TUNING.radius * 2) continue;
@@ -1696,7 +1698,9 @@ export class World {
           (distance(a,p)<(TUNING.radius*2+30)*0.9 || Math.abs(wrap(Math.atan2(p.y-a.y,p.x-a.x)-a.angle))<1.2) &&
           mapRayHit(this.map,a.x,a.y,p.x,p.y)===Infinity) this.interceptProjectile(p,100);
       }
-      for (const b of live) {
+      const meleeRange=(weaponTuning(data,a.attack.slot).range*1.35+TUNING.radius)*.9;
+      const meleeTargets=this.actorGrid.query(a.x-meleeRange,a.y-meleeRange,a.x+meleeRange,a.y+meleeRange).sort((b,c)=>actorOrder.get(b)-actorOrder.get(c));
+      for (const b of meleeTargets) {
         if (a.attack.hitIds.length >= m.maxTargets) break;
         if (
           !this.hittable(b) ||
@@ -1767,19 +1771,28 @@ export class World {
     this.shieldCollisionCache ||= new Map();this.shieldCollisionCache.clear();
     // Relative swept segments catch fast vulcan rounds crossing a moving missile.
     const interceptableMissiles=this.projectiles.filter(p=>p.hp>0&&p.life>0);
+    this.missileGrid.clear();const missileOrder=new Map();
+    for(const [i,p] of interceptableMissiles.entries()){
+      missileOrder.set(p,i);const ex=p.x+Math.cos(p.angle)*p.speed*dt,ey=p.y+Math.sin(p.angle)*p.speed*dt;
+      this.missileGrid.insert(p,Math.min(p.x,ex)-30,Math.min(p.y,ey)-30,Math.max(p.x,ex)+30,Math.max(p.y,ey)+30);
+    }
     for(const bullet of interceptableMissiles.length?this.projectiles:[]) {
       if(bullet.life<=0||bullet.mine||bullet.flame)continue;
       const shooter=this.actors.get(bullet.owner);
       let nearest=null,nearestT=Infinity;
-      for(const missile of interceptableMissiles) {
+      const bx=Math.cos(bullet.angle)*bullet.speed*dt,by=Math.sin(bullet.angle)*bullet.speed*dt;
+      const candidates=this.missileGrid.query(Math.min(bullet.x,bullet.x+bx),Math.min(bullet.y,bullet.y+by),Math.max(bullet.x,bullet.x+bx),Math.max(bullet.y,bullet.y+by),this.nearbyMissiles).sort((a,b)=>missileOrder.get(a)-missileOrder.get(b));
+      const bulletWeapon=candidates.length?unitData(this.data,bullet).weapons[bullet.slot]:null;
+      for(const missile of candidates) {
         const owner=this.actors.get(missile.owner);
-        if(!canIntercept(unitData(this.data,missile).weapons[missile.slot],unitData(this.data,bullet).weapons[bullet.slot]) || !(missile.hp>0) || missile.life<=0 || !shooter || !owner || !this.enemy(shooter,owner))continue;
+        if(!canIntercept(unitData(this.data,missile).weapons[missile.slot],bulletWeapon) || !(missile.hp>0) || missile.life<=0 || !shooter || !owner || !this.enemy(shooter,owner))continue;
         const dx=(Math.cos(bullet.angle)*bullet.speed-Math.cos(missile.angle)*missile.speed)*dt;
         const dy=(Math.sin(bullet.angle)*bullet.speed-Math.sin(missile.angle)*missile.speed)*dt;
         const x=bullet.x-missile.x,y=bullet.y-missile.y;
         const t=clamp(-(x*dx+y*dy)/(dx*dx+dy*dy||1),0,1);
-        const bx=Math.cos(bullet.angle)*bullet.speed*dt,by=Math.sin(bullet.angle)*bullet.speed*dt;
-        const blocked=[...this.actors.values()].some(a=>{
+        if(Math.hypot(x+dx*t,y+dy*t)>=30||t>=nearestT)continue;
+        const hitRadius=TUNING.projectileHitRadius;
+        const blocked=this.actorGrid.query(Math.min(bullet.x,bullet.x+bx*t)-hitRadius,Math.min(bullet.y,bullet.y+by*t)-hitRadius,Math.max(bullet.x,bullet.x+bx*t)+hitRadius,Math.max(bullet.y,bullet.y+by*t)+hitRadius).some(a=>{
           if(!this.hittable(a) || !this.enemy(shooter,a))return false;
           const k=clamp(((a.x-bullet.x)*bx+(a.y-bullet.y)*by)/(bx*bx+by*by||1),0,t);
           return Math.hypot(a.x-bullet.x-bx*k,a.y-bullet.y-by*k)<TUNING.projectileHitRadius;
@@ -1895,7 +1908,7 @@ export class World {
                 : (payload.ProjectileBlastDamageModifier ?? 0.2),
             );
         }
-        for (const victim of this.actors.values()) {
+        for (const victim of this.actorGrid.query(p.x-outer,p.y-outer,p.x+outer,p.y+outer).sort((a,b)=>actorOrder.get(a)-actorOrder.get(b))) {
           if (
             !this.hittable(victim) ||
             (victim.id === p.directHit && weapon.explosionDamage==null) ||

@@ -1,5 +1,6 @@
 import {loadoutSpec,equippedModel,equipmentCost} from './weapon-loadout.js';
 const cache = new WeakMap();
+const actorModels=new WeakMap();
 export const UNIT_IDS = [
   "RGM_79",
   "ACV",
@@ -228,8 +229,15 @@ export const UNIT_IDS = [
   "MS_14A",
   "RX_77_2"
 ];
-export function clearUnitCache(root){cache.delete(root);}
-export function unitData(root, actor) {
+export function clearUnitCache(root){cache.delete(root);actorModels.delete(root);}
+export function unitData(root,actor){
+ if(!actor||typeof actor!=='object')return resolveUnitData(root,actor);
+ let models=actorModels.get(root);if(!models){models=new WeakMap();actorModels.set(root,models);}
+ const hit=models.get(actor),source=root.roster?.[actor.unitId]||root;
+ if(hit&&hit.id===actor.unitId&&hit.kit===actor.kit&&hit.transformed===!!actor.transformed&&hit.source===source)return hit.model;
+ const model=resolveUnitData(root,actor);models.set(actor,{id:actor.unitId,kit:actor.kit,transformed:!!actor.transformed,source,model});return model;
+}
+function resolveUnitData(root, actor) {
   const id=typeof actor==="string"?actor:actor?.unitId;
   let base=root;
   if(id&&id!==root.unit.id&&root.roster?.[id]){

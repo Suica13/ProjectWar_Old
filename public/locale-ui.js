@@ -1,5 +1,10 @@
 // Chinese source labels are stable display keys; never use translations as save IDs.
 export const uiTerms = `
+画面等级|Graphics quality|画質設定
+自动|Auto|自動
+高画质|High|高画質
+均衡|Balanced|バランス
+性能优先|Performance|性能優先
 补给中|Resupplying|補給中
 该子模式尚未开放|This submode is not available yet|このモードは未開放です
 未开放|Unavailable|未開放

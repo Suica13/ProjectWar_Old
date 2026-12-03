@@ -1,3 +1,4 @@
+import {graphicsProfile} from './graphics-quality.js';
 import {exhaustMounts,permanentExhaust} from './propulsion-mounts.js';
 import {presentationPose} from './presentation-pose.js';
 import {elevationScale} from './elevation-presentation.js';
@@ -7,9 +8,9 @@ export class BoostTrails{
  update(data,actors,time,enabled,visible){
   if(time<this.time||time-this.time>2)this.clear();this.time=time;
   this.points=enabled?this.points.filter(p=>time-p.t<p.life):[];const active=new Set();
-  for(const a of actors){const unit=unitData(data,a).unit;if(unit.vehicleController?.type==='tank')continue;if(!enabled||a.hp<=0||a.opticalCloaked||!(permanentExhaust(unit)||((a.inSpace||data.battleMap?.environment==='space')?a.moving:(a.boosting||a.flying)))||!visible(a))continue;
+  for(const a of actors){if(!enabled||!visible(a))continue;const unit=unitData(data,a).unit;if(unit.vehicleController?.type==='tank')continue;if(!enabled||a.hp<=0||a.opticalCloaked||!(permanentExhaust(unit)||((a.inSpace||data.battleMap?.environment==='space')?a.moving:(a.boosting||a.flying)))||!visible(a))continue;
    const model=unitData(data,a),type=model.unit.abilities?.find(s=>s.id===a.systemId)?.type;
-   if(!permanentExhaust(unit)&&!a.inSpace&&a.overheated&&!a.attack?.skill&&type!=='overboost')continue;active.add(a.id);if(time-(this.last.get(a.id)??-Infinity)<.045)continue;this.last.set(a.id,time);
+   if(!permanentExhaust(unit)&&!a.inSpace&&a.overheated&&!a.attack?.skill&&type!=='overboost')continue;active.add(a.id);if(time-(this.last.get(a.id)??-Infinity)<graphicsProfile().trailInterval)continue;this.last.set(a.id,time);
    const mount=transform(model.unit,{bone:'Body'},a.angle,presentationPose(data,a,a.renderTime??time)),angle=mount.rotation-Math.PI/2,c=Math.cos(angle),s=Math.sin(angle);
    const scale=2.6*elevationScale(a);
    for(const [side,nozzle] of exhaustMounts(unit).entries()){
@@ -36,6 +37,7 @@ export class BoostTrails{
     const width=p.width*Math.min(1,(i+1)/3),nx=-dy/length*width,ny=dx/length*width;
     left.push({x:p.x+nx,y:p.y+ny});right.push({x:p.x-nx,y:p.y-ny});
    }
+   if(ctx.fillRibbon){ctx.fillRibbon(left,right);continue;}
    ctx.beginPath();ctx.moveTo(first.x,first.y);edge(left);ctx.quadraticCurveTo(last.x,last.y,right.at(-1).x,right.at(-1).y);edge(right.reverse());ctx.closePath();ctx.fill();
   }
   // Keep sparse drifting particles in space; the continuous ribbon carries the motion.

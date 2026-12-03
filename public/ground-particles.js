@@ -63,7 +63,7 @@ export class GroundParticles {
     }
     for(const id of this.motion.keys())if(!ids.has(id))this.motion.delete(id);
   }
-  draw(ctx,time){
+  draw(ctx,time,visible=()=>true){
     if(this.dust.length||this.bubbles.length){
       if(!this.dustSprite){
         const sprite=document.createElement('canvas');sprite.width=sprite.height=64;
@@ -73,6 +73,7 @@ export class GroundParticles {
       }
       ctx.save();
       for(const list of [this.dust,this.bubbles])for(const p of list){
+        if(!visible(p))continue;
         const age=time-p.t;if(age<0||age>=p.life)continue;
         const t=age/p.life,size=p.size*(1+t*1.8),drift=(1-Math.exp(-age*2))/2;
         if(p.underwater){

@@ -122,6 +122,21 @@ export class BattleGL {
   for(let i=1;i<=steps;i++){const t=i/steps,s=1-t;this.lineTo(s*s*p[0]+2*s*t*cx+t*t*x,s*s*p[1]+2*s*t*cy+t*t*y);}
  }
  bezierCurveTo(x1,y1,x2,y2,x,y){const p=this.current?.at(-1)||[0,0];for(let i=1;i<=16;i++){const t=i/16,s=1-t;this.lineTo(s*s*s*p[0]+3*s*s*t*x1+3*s*t*t*x2+t*t*t*x,s*s*s*p[1]+3*s*s*t*y1+3*s*t*t*y2+t*t*t*y);}}
+ // Paired ribbon edges have known topology: triangulate a smooth strip in linear time.
+ // Generic concave polygons still use fill(); avoid ear-clipping every trail every frame.
+ fillRibbon(left,right){
+  if(left.length<2||left.length!==right.length)return;
+  const g=this.fillStyle instanceof Gradient?this.fillStyle:null,c=g?[1,1,1,1]:this.color(this.fillStyle);
+  let a=left[0],b=right[0];const scale=Math.hypot(this.state.m[0],this.state.m[1]);
+  const emit=(x,y)=>{this.prepare(null,g);this.vertex(a.x,a.y,0,0,c,0);this.vertex(b.x,b.y,0,0,c,0);this.vertex(x.x,x.y,0,0,c,0);this.vertex(b.x,b.y,0,0,c,0);this.vertex(y.x,y.y,0,0,c,0);this.vertex(x.x,x.y,0,0,c,0);a=x;b=y;};
+  for(let i=1;i<left.length-1;i++){
+   const la=a,lb=b,ca=left[i],cb=right[i],ea={x:(ca.x+left[i+1].x)/2,y:(ca.y+left[i+1].y)/2},eb={x:(cb.x+right[i+1].x)/2,y:(cb.y+right[i+1].y)/2};
+   const bend=Math.max(Math.hypot(la.x-2*ca.x+ea.x,la.y-2*ca.y+ea.y),Math.hypot(lb.x-2*cb.x+eb.x,lb.y-2*cb.y+eb.y));
+   const steps=Math.max(2,Math.min(12,Math.ceil(Math.sqrt(bend*scale))));
+   for(let j=1;j<=steps;j++){const t=j/steps,s=1-t;emit({x:s*s*la.x+2*s*t*ca.x+t*t*ea.x,y:s*s*la.y+2*s*t*ca.y+t*t*ea.y},{x:s*s*lb.x+2*s*t*cb.x+t*t*eb.x,y:s*s*lb.y+2*s*t*cb.y+t*t*eb.y});}
+  }
+  emit(left.at(-1),right.at(-1));
+ }
  fill(){const g=this.fillStyle instanceof Gradient?this.fillStyle:null,c=g?[1,1,1,1]:this.color(this.fillStyle);for(const original of this.paths||[]){const p=original.slice();if(p.length>2&&Math.hypot(p[0][0]-p.at(-1)[0],p[0][1]-p.at(-1)[1])<.001)p.pop();if(p.length<3)continue;const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);let area=0;for(let i=0;i<p.length;i++)area+=p[i][0]*p[(i+1)%p.length][1]-p[(i+1)%p.length][0]*p[i][1];const sign=area>=0?1:-1;if(p.every((v,i)=>cross(v,p[(i+1)%p.length],p[(i+2)%p.length])*sign>=-1e-8)){for(let i=1;i<p.length-1;i++)this.triangle([p[0],p[i],p[i+1]],c,g);continue;}let guard=p.length*p.length;while(p.length>2&&guard-->0){let found=false;for(let i=0;i<p.length;i++){const a=p[(i+p.length-1)%p.length],b=p[i],c1=p[(i+1)%p.length];if(cross(a,b,c1)*sign<=1e-8)continue;if(p.some(v=>v!==a&&v!==b&&v!==c1&&cross(a,b,v)*sign>0&&cross(b,c1,v)*sign>0&&cross(c1,a,v)*sign>0))continue;this.triangle([a,b,c1],c,g);p.splice(i,1);found=true;break;}if(!found)break;}}}
  stroke(){const g=this.strokeStyle instanceof Gradient?this.strokeStyle:null,c=g?[1,1,1,1]:this.color(this.strokeStyle),half=this.lineWidth/2;const segment=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);if(!len)return;const x=-dy/len*half,y=dx/len*half;this.prepare(null,g);this.vertex(a[0]+x,a[1]+y,0,0,c,0);this.vertex(a[0]-x,a[1]-y,0,0,c,0);this.vertex(b[0]+x,b[1]+y,0,0,c,0);this.vertex(a[0]-x,a[1]-y,0,0,c,0);this.vertex(b[0]-x,b[1]-y,0,0,c,0);this.vertex(b[0]+x,b[1]+y,0,0,c,0);};for(const p of this.paths||[]){let distance=this.lineDashOffset;for(let i=1;i<p.length+(p.closed?1:0);i++){const a=p[i-1],b=p[i%p.length],len=Math.hypot(b[0]-a[0],b[1]-a[1]),dash=this.state.dash,total=dash.reduce((a,b)=>a+b,0);if(!total){segment(a,b);continue;}let walked=0;while(walked<len){let position=((distance+walked)%total+total)%total,index=0;while(index<dash.length-1&&position>=dash[index])position-=dash[index++];const n=Math.min(len-walked,Math.max(.001,dash[index]-position));if(index%2===0)segment([a[0]+(b[0]-a[0])*walked/len,a[1]+(b[1]-a[1])*walked/len],[a[0]+(b[0]-a[0])*(walked+n)/len,a[1]+(b[1]-a[1])*(walked+n)/len]);walked+=n;}distance+=len;}}}
  createLinearGradient(...args){return new Gradient(1,args,this.state.m);}createRadialGradient(...args){return new Gradient(2,args,this.state.m);}

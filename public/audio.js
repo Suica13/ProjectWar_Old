@@ -4,6 +4,8 @@ import { volume } from "./settings.js";
 import { unitData } from "./catalog.js";
 import { locomotionKey } from "./animation-state.js";
 import { assetUrl } from "./assets.js";
+const footstepContacts=new WeakMap();
+function clipContacts(clip,cycle,fallback){if(!clip?.events?.length)return fallback;let contacts=footstepContacts.get(clip);if(!contacts){contacts=clip.events.filter(e=>e.name==='PlayFootstep').map(e=>clip.reverse?(cycle-e.time)%cycle:e.time).sort((a,b)=>a-b);footstepContacts.set(clip,contacts);}return contacts;}
 export function audioPath(file) {
   return assetUrl(file);
 }
@@ -183,12 +185,7 @@ export class BattleAudio {
             (tank?.6:clip?.duration) ||
             unitData(this.data, a).animations.OnMovingWalk.duration,
           elapsed = Math.max(0, (a.renderTime ?? time) - a.walkStart);
-        const contacts = tank?[0]:clip?.events?.length
-          ? clip.events
-              .filter((e) => e.name === "PlayFootstep")
-              .map((e) => (clip.reverse ? (cycle - e.time) % cycle : e.time))
-              .sort((a, b) => a - b)
-          : this.data.audio.footstep.contacts;
+        const contacts=tank?[0]:clipContacts(clip,cycle,this.data.audio.footstep.contacts);
         const serial =
           Math.floor(elapsed / cycle) * contacts.length +
           contacts.filter((t) => elapsed % cycle >= t).length;

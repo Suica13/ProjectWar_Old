@@ -1,3 +1,4 @@
+import {graphicsProfile} from './graphics-quality.js';
 import {cloudSilhouette} from './flight-airflow.js';
 import {presentationPose as framePose} from './presentation-pose.js';
 import {elevationScale} from './elevation-presentation.js';
@@ -24,8 +25,8 @@ export function drawEnvironmentActor(ctx,data,images,a,time,scale,crowded,viewer
  const visualScale=scale*elevationScale(a);
  const rasterScale=wet||cross?visualScale:1,rasterSize=Math.ceil(SIZE*rasterScale);
  for(const canvas of [r.body,r.mask])if(canvas.width!==rasterSize){canvas.width=canvas.height=rasterSize;}
- const key=[a.unitId,a.kit,a.slot,a.systemId,a.transformed,Math.floor((time+r.phase)*(crowded?15:30))].join(':');
- if(wet||cross||r.key!==key){r.key=key;
+ const key=[rasterSize,a.unitId,a.kit,a.slot,a.systemId,a.transformed,a.shield>0,a.psRequested,a.psHp>0,a.en>0,a.opticalCloaked,a.hp>0,wet,cross,a.clip,Math.floor(a.angle*36/Math.PI),a===viewer?time:Math.floor((time+r.phase)*Math.min(crowded?15:30,graphicsProfile().compositeFPS))].join(':');
+ if(r.key!==key){r.key=key;
  const b=r.body.getContext('2d');b.clearRect(0,0,rasterSize,rasterSize);
  drawActor(b,data,images,Object.assign(Object.create(a),{renderPoseOverride:pose,x:rasterSize/2,y:rasterSize/2,elevation:0,heightScaleOverride:1,environmentSubmerged:wet,entryOffsetX:0,entryOffsetY:0}),time,rasterScale,crowded);
  r.body.renderVersion=(r.body.renderVersion||0)+1;
@@ -48,7 +49,7 @@ export function drawEnvironmentShadows(ctx,data,images,actors,time,scale,crowded
  const wet=isSubmerged(data.battleMap,viewer);
  const casters=actors.filter(a=>isSubmerged(data.battleMap,a)===wet&&!cloudSilhouette(data.battleMap,a,viewer));if(!casters.length||!ctx.beginShadowLayer())return false;
  for(const a of casters){const h=Math.max(0,a.elevation||0),distance=wet?6:12+h*.45;ctx.save();ctx.translate(a.x+(a.entryOffsetX||0)-Math.SQRT1_2*distance,a.y+(a.entryOffsetY||0)-Math.SQRT1_2*distance);ctx.scale(wet?1.08:1,wet?.8:.65);
- const simple=(ctx.mobile||ctx.crowdShadowLOD)&&actors.length>=24&&a.id!==viewer?.id&&a.id!==viewer?.lock&&!a.entryActive&&a.hp>0&&Math.hypot(a.x-(viewer?.x??a.x),a.y-(viewer?.y??a.y))>300;
+ const simple=((ctx.mobile||ctx.crowdShadowLOD)&&actors.length>=24||Number.isFinite(graphicsProfile().shadowDistance))&&a.id!==viewer?.id&&a.id!==viewer?.lock&&!a.entryActive&&a.hp>0&&Math.hypot(a.x-(viewer?.x??a.x),a.y-(viewer?.y??a.y))>(Number.isFinite(graphicsProfile().shadowDistance)?graphicsProfile().shadowDistance:300);
  if(simple){const stamp=shadowStamp(data,images,a,time),size=SIZE*scale*elevationScale(a);ctx.rotate(a.angle);ctx.imageSmoothingEnabled=true;ctx.drawImage(stamp,-size/2,-size/2,size,size);}
  else drawActor(ctx,data,images,a,a.renderTime??time,scale,crowded,{pose:framePose(data,a,a.renderTime??time),x:0,y:0,elevation:0,heightScale:elevationScale(a),entryOffsetX:0,entryOffsetY:0,shadowPass:true});
  ctx.restore();}

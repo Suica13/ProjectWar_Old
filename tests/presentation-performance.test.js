@@ -10,14 +10,14 @@ test('opening and redeployment are continuous at 120 FPS with sparse, jittered s
  for(const start of [11,80]){
   const timeline=new SnapshotTimeline();let previous=Infinity,offset=Infinity;
   const actor={id:'a',hp:100,unitId:'RGM_79',x:1000,y:1000,angle:0,entryAnimationStart:start,...entryPose({angle:0},0)};
-  timeline.push({time:start,actors:[actor]},0);
+  const initialElevation=actor.elevation;timeline.push({time:start,actors:[actor]},0);
   for(let frame=1;frame<=160;frame++){
    const now=frame*1000/120;
    if(frame%12===0)timeline.push({time:start+now/1000-.04,actors:[actor]},now);
    const shown=presentEntry(actor,timeline.presentationTime(now));
    assert.ok(shown.elevation<previous);assert.ok(Math.abs(shown.entryOffsetX)<offset);
    previous=shown.elevation;offset=Math.abs(shown.entryOffsetX);
-   assert.equal(actor.elevation,75,'rendering does not mutate server state');
+   assert.equal(actor.elevation,initialElevation,'rendering does not mutate server state');
   }
   const landed=presentEntry(actor,start+4/3);assert.equal(landed.elevation,1);assert.equal(landed.entryActive,false);assert.equal(landed.entryLandedAt,start+4/3);
  }

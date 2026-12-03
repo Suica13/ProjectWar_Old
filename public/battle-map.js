@@ -31,7 +31,8 @@ export function resolveMapCollision(map, actor, radius = 32) {
   if(map?.environment!=='space'&&actor.flying&&(actor.elevation||0)>48)return;
   if (!map) return;
   const exits=hqExitState(map,actor,radius);
-  for (let pass = 0; pass < 3; pass++)
+  for (let pass = 0; pass < 3; pass++){
+    const beforeX=actor.x,beforeY=actor.y;
     for (const o of mapCandidates(map,actor.x-radius,actor.y-radius,actor.x+radius,actor.y+radius)) {
       if (o.hp === 0 || o.nonBlocking || exits.has(o)) continue;
       const c = Math.cos(o.angle),
@@ -55,6 +56,8 @@ export function resolveMapCollision(map, actor, radius = 32) {
       actor.x = o.x + x * c - y * s;
       actor.y = o.y + x * s + y * c;
     }
+    if(actor.x===beforeX&&actor.y===beforeY)break;
+  }
   actor.x = Math.max(radius, Math.min(map.width - radius, actor.x));
   actor.y = Math.max(radius, Math.min(map.height - radius, actor.y));
 }
