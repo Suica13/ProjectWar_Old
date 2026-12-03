@@ -1,0 +1,1974 @@
+{
+  "fixedBefore": {
+    "mode": "normal",
+    "gpuCommandSpanMs": {
+      "mean": 9.92,
+      "p95": 13.75,
+      "max": 19.02
+    },
+    "gpuTimingNote": "Query spans CPU submission gaps; not isolated GPU busy time",
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x00002489) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "gpuTimerAvailable": true,
+    "audit": [
+      {
+        "src": "units/RGM_79/textures/RGM_79_Crotch_1.png",
+        "width": 21,
+        "height": 16,
+        "pixels": 336,
+        "boundedPixels": 315,
+        "opaque": 253
+      },
+      {
+        "src": "units/RGM_79/textures/RGM_79_ShoulderL_1.png",
+        "width": 12,
+        "height": 10,
+        "pixels": 120,
+        "boundedPixels": 64,
+        "opaque": 60
+      },
+      {
+        "src": "units/RGM_79/textures/RGM_79_ShoulderR_1.png",
+        "width": 12,
+        "height": 10,
+        "pixels": 120,
+        "boundedPixels": 64,
+        "opaque": 60
+      },
+      {
+        "src": "units/RGM_79/textures/RGM_79_Head_1.png",
+        "width": 8,
+        "height": 12,
+        "pixels": 96,
+        "boundedPixels": 80,
+        "opaque": 66
+      },
+      {
+        "src": "units/RGM_79/textures/RGM_79_Head_1_Close.png",
+        "width": 8,
+        "height": 12,
+        "pixels": 96,
+        "boundedPixels": 80,
+        "opaque": 66
+      },
+      {
+        "src": "units/RGM_79/textures/RGM_79_Body_1.png",
+        "width": 21,
+        "height": 24,
+        "pixels": 504,
+        "boundedPixels": 441,
+        "opaque": 302
+      },
+      {
+        "src": "units/RGM_79/textures/RGM_79_ArmL_1.png",
+        "width": 12,
+        "height": 28,
+        "pixels": 336,
+        "boundedPixels": 136,
+        "opaque": 98
+      },
+      {
+        "src": "units/RGM_79/textures/RGM_79_Foot_1.png",
+        "width": 8,
+        "height": 18,
+        "pixels": 144,
+        "boundedPixels": 112,
+        "opaque": 98
+      },
+      {
+        "src": "units/RGM_79/textures/RGM_79_ArmR_1.png",
+        "width": 12,
+        "height": 28,
+        "pixels": 336,
+        "boundedPixels": 136,
+        "opaque": 98
+      },
+      {
+        "src": "units/RGM_79/textures/RGM_79_LegL_1.png",
+        "width": 8,
+        "height": 12,
+        "pixels": 96,
+        "boundedPixels": 80,
+        "opaque": 62
+      },
+      {
+        "src": "units/RGM_79/textures/RGM_79_LegR_1.png",
+        "width": 8,
+        "height": 12,
+        "pixels": 96,
+        "boundedPixels": 80,
+        "opaque": 62
+      },
+      {
+        "src": "shared/equipment/7dfce78fc8b0def087565d15b00ebbcfedbfc2040a218ab622576fe394f67535.png",
+        "width": 19,
+        "height": 54,
+        "pixels": 1026,
+        "boundedPixels": 225,
+        "opaque": 155
+      },
+      {
+        "src": "shared/equipment/eadec392c5adaa7206c2167b7064a61604ed59ca780e76246c946fc9e80892f4.png",
+        "width": 20,
+        "height": 100,
+        "pixels": 2000,
+        "boundedPixels": 938,
+        "opaque": 596
+      },
+      {
+        "src": "shared/equipment/faefe38d7baa1f58e6a4fee252597fbe9c5fc0449806fd48d0085528e5ab6a29.png",
+        "width": 13,
+        "height": 40,
+        "pixels": 520,
+        "boundedPixels": 150,
+        "opaque": 136
+      },
+      {
+        "src": "shared/equipment/0d860d2e854d968a73445abe34d99c8cb8747c71babfc47c86cfe4d279b02435.png",
+        "width": 100,
+        "height": 70,
+        "pixels": 7000,
+        "boundedPixels": 1125,
+        "opaque": 308
+      },
+      {
+        "src": "shared/equipment/41d96a3b93a8bfa02b91aec91cd0db7cb2ba97eef668163705448c54c40e245a.png",
+        "width": 19,
+        "height": 22,
+        "pixels": 418,
+        "boundedPixels": 12,
+        "opaque": 8
+      },
+      {
+        "src": "shared/equipment/5d1b0618aaa91294f59a56ba0e5f577c5dcf833b0a0966ffa46bb1d7324b8a32.png",
+        "width": 14,
+        "height": 50,
+        "pixels": 700,
+        "boundedPixels": 256,
+        "opaque": 212
+      },
+      {
+        "src": "units/RGM_79/textures/RGM_79.png",
+        "width": 125,
+        "height": 125,
+        "pixels": 15625,
+        "boundedPixels": 15625,
+        "opaque": 11388
+      },
+      {
+        "src": "shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+        "width": 50,
+        "height": 30,
+        "pixels": 1500,
+        "boundedPixels": 735,
+        "opaque": 456
+      },
+      {
+        "src": "shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png",
+        "width": 50,
+        "height": 30,
+        "pixels": 1500,
+        "boundedPixels": 384,
+        "opaque": 239
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G_Crotch_1.png",
+        "width": 63,
+        "height": 64,
+        "pixels": 4032,
+        "boundedPixels": 475,
+        "opaque": 325
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G_ArmR_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 162,
+        "opaque": 111
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G_ShoulderL_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 90,
+        "opaque": 74
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G_ShoulderR_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 90,
+        "opaque": 74
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G_Head_1.png",
+        "width": 31,
+        "height": 32,
+        "pixels": 992,
+        "boundedPixels": 108,
+        "opaque": 82
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G_Head_1_Close.png",
+        "width": 31,
+        "height": 32,
+        "pixels": 992,
+        "boundedPixels": 108,
+        "opaque": 82
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G_Body_1.png",
+        "width": 63,
+        "height": 64,
+        "pixels": 4032,
+        "boundedPixels": 441,
+        "opaque": 326
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G_Foot_1.png",
+        "width": 24,
+        "height": 24,
+        "pixels": 576,
+        "boundedPixels": 112,
+        "opaque": 98
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G_ArmL_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 162,
+        "opaque": 111
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G_LegL_1.png",
+        "width": 16,
+        "height": 18,
+        "pixels": 288,
+        "boundedPixels": 90,
+        "opaque": 74
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G_LegR_1.png",
+        "width": 16,
+        "height": 18,
+        "pixels": 288,
+        "boundedPixels": 90,
+        "opaque": 74
+      },
+      {
+        "src": "shared/equipment/c3c7df4d7fc769c85be04aed377c02cc15feea6be5ca458edd44e1c2967a8b8f.png",
+        "width": 20,
+        "height": 100,
+        "pixels": 2000,
+        "boundedPixels": 630,
+        "opaque": 456
+      },
+      {
+        "src": "shared/equipment/80c54ecbec41b5c0da23a82b0537c57b64a78aad1b16caa30036feb5cdef1069.png",
+        "width": 20,
+        "height": 50,
+        "pixels": 1000,
+        "boundedPixels": 384,
+        "opaque": 156
+      },
+      {
+        "src": "shared/equipment/78956986b31af4ebc16fbccf870ccf12d957152fc09a826d499b7e1266869ca2.png",
+        "width": 14,
+        "height": 44,
+        "pixels": 616,
+        "boundedPixels": 180,
+        "opaque": 130
+      },
+      {
+        "src": "shared/equipment/1dd4ba51a6f60e5c789b1bba71ac2c94995644543dd460c9662d72e963ab7b94.png",
+        "width": 17,
+        "height": 60,
+        "pixels": 1020,
+        "boundedPixels": 580,
+        "opaque": 358
+      },
+      {
+        "src": "shared/equipment/2e97ebd26193480534632e26f30f8d859354d9524a26a47d150826ee2dc5514c.png",
+        "width": 50,
+        "height": 100,
+        "pixels": 5000,
+        "boundedPixels": 494,
+        "opaque": 430
+      },
+      {
+        "src": "shared/equipment/d2bd51cd6ad8eac287cbe4e2dc73a923433b288e8eb3896bc3481a5eaf3ec476.png",
+        "width": 13,
+        "height": 34,
+        "pixels": 442,
+        "boundedPixels": 200,
+        "opaque": 154
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G.png",
+        "width": 125,
+        "height": 125,
+        "pixels": 15625,
+        "boundedPixels": 15625,
+        "opaque": 14709
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_Crotch_1.png",
+        "width": 63,
+        "height": 64,
+        "pixels": 4032,
+        "boundedPixels": 361,
+        "opaque": 287
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_ShoulderR_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 306,
+        "opaque": 163
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_Head_1.png",
+        "width": 31,
+        "height": 32,
+        "pixels": 992,
+        "boundedPixels": 132,
+        "opaque": 100
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_FootL_1.png",
+        "width": 16,
+        "height": 25,
+        "pixels": 400,
+        "boundedPixels": 170,
+        "opaque": 148
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_LegL_1.png",
+        "width": 24,
+        "height": 24,
+        "pixels": 576,
+        "boundedPixels": 156,
+        "opaque": 120
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_FootR_1.png",
+        "width": 16,
+        "height": 25,
+        "pixels": 400,
+        "boundedPixels": 170,
+        "opaque": 148
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_Body_1.png",
+        "width": 63,
+        "height": 64,
+        "pixels": 4032,
+        "boundedPixels": 483,
+        "opaque": 365
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_ArmL_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 171,
+        "opaque": 113
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_ArmR_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 171,
+        "opaque": 113
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_ShoulderL_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 154,
+        "opaque": 114
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_LegR_1.png",
+        "width": 24,
+        "height": 24,
+        "pixels": 576,
+        "boundedPixels": 156,
+        "opaque": 120
+      },
+      {
+        "src": "shared/equipment/72ff468788104e4bd48141a0116ecc8408739c79388acb5581abfd74be4e3643.png",
+        "width": 17,
+        "height": 60,
+        "pixels": 1020,
+        "boundedPixels": 385,
+        "opaque": 168
+      },
+      {
+        "src": "shared/equipment/05b0e64f3bc0b8511dcfc42d261c789fd3df3e8ca46963fb03323a52d2814375.png",
+        "width": 17,
+        "height": 60,
+        "pixels": 1020,
+        "boundedPixels": 636,
+        "opaque": 334
+      },
+      {
+        "src": "shared/equipment/3115c3555cdd4421d13c7a33d1c8eb619de7bd57a71c03d11f6a2ba75b77959a.png",
+        "width": 20,
+        "height": 27,
+        "pixels": 540,
+        "boundedPixels": 450,
+        "opaque": 258
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F.png",
+        "width": 125,
+        "height": 125,
+        "pixels": 15625,
+        "boundedPixels": 15625,
+        "opaque": 11784
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_Eye_1.png",
+        "width": 3,
+        "height": 3,
+        "pixels": 9,
+        "boundedPixels": 9,
+        "opaque": 9
+      },
+      {
+        "src": "weapons/ZN_120mmMGShortVer/ZN_120mmMGShortVer.png",
+        "width": 17,
+        "height": 60,
+        "pixels": 1020,
+        "boundedPixels": 416,
+        "opaque": 168
+      },
+      {
+        "src": "units/MS_09/textures/MS_09_Crotch_1.png",
+        "width": 63,
+        "height": 64,
+        "pixels": 4032,
+        "boundedPixels": 812,
+        "opaque": 593
+      },
+      {
+        "src": "units/MS_09/textures/MS_09_ShoulderL_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 143,
+        "opaque": 125
+      },
+      {
+        "src": "units/MS_09/textures/MS_09_ShoulderR_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 143,
+        "opaque": 125
+      },
+      {
+        "src": "units/MS_09/textures/MS_09_Head_1.png",
+        "width": 31,
+        "height": 32,
+        "pixels": 992,
+        "boundedPixels": 132,
+        "opaque": 104
+      },
+      {
+        "src": "units/MS_09/textures/MS_09_Body_1.png",
+        "width": 63,
+        "height": 64,
+        "pixels": 4032,
+        "boundedPixels": 529,
+        "opaque": 413
+      },
+      {
+        "src": "units/MS_09/textures/MS_09_ArmL_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 190,
+        "opaque": 121
+      },
+      {
+        "src": "units/MS_09/textures/MS_09_ArmR_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 190,
+        "opaque": 120
+      },
+      {
+        "src": "units/MS_09/textures/MS_09_LegL_1.png",
+        "width": 20,
+        "height": 30,
+        "pixels": 600,
+        "boundedPixels": 238,
+        "opaque": 194
+      },
+      {
+        "src": "units/MS_09/textures/MS_09_LegR_1.png",
+        "width": 20,
+        "height": 30,
+        "pixels": 600,
+        "boundedPixels": 238,
+        "opaque": 194
+      },
+      {
+        "src": "shared/equipment/80ffd1d9a050edc3bef0e3e1df3f288e83b18980348764dc140728006a5e2c40.png",
+        "width": 17,
+        "height": 60,
+        "pixels": 1020,
+        "boundedPixels": 708,
+        "opaque": 465
+      },
+      {
+        "src": "shared/equipment/45e162e226912484b2c89d24c32d70b43ad7bb5cdb1587f890b1aca88b4709b3.png",
+        "width": 40,
+        "height": 100,
+        "pixels": 4000,
+        "boundedPixels": 1392,
+        "opaque": 194
+      },
+      {
+        "src": "units/MS_09/textures/MS_09_ArmL_2.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 247,
+        "opaque": 120
+      },
+      {
+        "src": "units/MS_09/textures/MS_09.png",
+        "width": 125,
+        "height": 125,
+        "pixels": 15625,
+        "boundedPixels": 15625,
+        "opaque": 15148
+      },
+      {
+        "src": "units/MS_09/textures/MS_09_Eye_1.png",
+        "width": 3,
+        "height": 3,
+        "pixels": 9,
+        "boundedPixels": 9,
+        "opaque": 9
+      },
+      {
+        "src": "units/MS_09/textures/HoverMove_1.png",
+        "width": 1800,
+        "height": 300,
+        "pixels": 540000,
+        "boundedPixels": 426300,
+        "opaque": 184425
+      }
+    ],
+    "stages": {
+      "AI decisions": {
+        "mean": 0.28,
+        "p95": 0.7,
+        "max": 1.1
+      },
+      "simulation animation": {
+        "mean": 0.15,
+        "p95": 0.4,
+        "max": 1
+      },
+      "snapshot/setup": {
+        "mean": 0.43,
+        "p95": 0.6,
+        "max": 0.9
+      },
+      "ingest": {
+        "mean": 0.03,
+        "p95": 0.1,
+        "max": 0.2
+      },
+      "map": {
+        "mean": 4.52,
+        "p95": 6.2,
+        "max": 8.2
+      },
+      "ground effects": {
+        "mean": 0.84,
+        "p95": 1.6,
+        "max": 2.3
+      },
+      "visibility": {
+        "mean": 0.35,
+        "p95": 0.5,
+        "max": 1
+      },
+      "shadows": {
+        "mean": 0.53,
+        "p95": 0.8,
+        "max": 1.1
+      },
+      "unit bodies": {
+        "mean": 2.38,
+        "p95": 3.3,
+        "max": 6.1
+      },
+      "projectiles": {
+        "mean": 0.07,
+        "p95": 0.2,
+        "max": 0.2
+      },
+      "combat effects": {
+        "mean": 0.31,
+        "p95": 0.6,
+        "max": 0.9
+      },
+      "flush": {
+        "mean": 0.01,
+        "p95": 0.1,
+        "max": 0.1
+      },
+      "render animation": {
+        "mean": 0.54,
+        "p95": 1,
+        "max": 2.1
+      },
+      "render transforms": {
+        "mean": 0.36,
+        "p95": 0.7,
+        "max": 1
+      }
+    },
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "rows": [
+      {
+        "mobile": true,
+        "throttle": 1,
+        "scenario": "wide",
+        "quality": "performance",
+        "zoom": 0.4444444444444445,
+        "gpu": {
+          "uploads": {
+            "mean": 11.3,
+            "p95": 12,
+            "max": 13
+          },
+          "drawCalls": {
+            "mean": 48.49,
+            "p95": 62,
+            "max": 62
+          },
+          "quads": {
+            "mean": 1485.41,
+            "p95": 1931,
+            "max": 1973
+          }
+        },
+        "map": "city",
+        "ai": 49,
+        "frames": 300,
+        "aiProfile": {
+          "pathMs": 1.0000004768371582,
+          "paths": 19,
+          "totalMs": 99.89999532699585,
+          "decisions": 5695
+        },
+        "simulationMs": {
+          "mean": 2.01,
+          "p95": 2.7,
+          "max": 4
+        },
+        "renderMs": {
+          "mean": 9.48,
+          "p95": 12.1,
+          "max": 14.2
+        },
+        "cpuMs": {
+          "mean": 11.49,
+          "p95": 14.3,
+          "max": 16.9
+        },
+        "frameMs": {
+          "mean": 12.92,
+          "p95": 14.4,
+          "max": 17
+        }
+      }
+    ],
+    "baseline": "working-tree",
+    "hotspots": [
+      {
+        "name": "(idle)",
+        "url": "",
+        "line": -1,
+        "samples": 1054
+      },
+      {
+        "name": "texture",
+        "url": "http://127.0.0.1:53247/public/battle-gl.js",
+        "line": 64,
+        "samples": 615
+      },
+      {
+        "name": "(program)",
+        "url": "",
+        "line": -1,
+        "samples": 465
+      },
+      {
+        "name": "",
+        "url": "",
+        "line": 0,
+        "samples": 136
+      },
+      {
+        "name": "step",
+        "url": "http://127.0.0.1:53247/public/simulation.js",
+        "line": 892,
+        "samples": 112
+      },
+      {
+        "name": "drawActor",
+        "url": "http://127.0.0.1:53247/public/skeleton.js",
+        "line": 645,
+        "samples": 70
+      },
+      {
+        "name": "(garbage collector)",
+        "url": "",
+        "line": -1,
+        "samples": 56
+      },
+      {
+        "name": "BattleGL",
+        "url": "http://127.0.0.1:53247/public/battle-gl.js",
+        "line": 14,
+        "samples": 53
+      },
+      {
+        "name": "",
+        "url": "http://127.0.0.1:53247/public/simulation.js",
+        "line": 1973,
+        "samples": 53
+      },
+      {
+        "name": "transform",
+        "url": "http://127.0.0.1:53247/public/skeleton.js",
+        "line": 825,
+        "samples": 50
+      },
+      {
+        "name": "paintRegion",
+        "url": "http://127.0.0.1:53247/public/map-chunks.js",
+        "line": 10,
+        "samples": 32
+      },
+      {
+        "name": "sample",
+        "url": "http://127.0.0.1:53247/public/skeleton.js",
+        "line": 26,
+        "samples": 30
+      },
+      {
+        "name": "visible",
+        "url": "http://127.0.0.1:53247/public/skeleton.js",
+        "line": 600,
+        "samples": 29
+      },
+      {
+        "name": "decideBotInput",
+        "url": "http://127.0.0.1:53247/public/ai.js",
+        "line": 147,
+        "samples": 24
+      },
+      {
+        "name": "drawImage",
+        "url": "http://127.0.0.1:53247/public/battle-gl.js",
+        "line": 97,
+        "samples": 24
+      }
+    ]
+  },
+  "fixedAfter": {
+    "mode": "normal",
+    "gpuCommandSpanMs": {
+      "mean": 8.21,
+      "p95": 12.04,
+      "max": 13.88
+    },
+    "gpuTimingNote": "Query spans CPU submission gaps; not isolated GPU busy time",
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x00002489) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "gpuTimerAvailable": true,
+    "audit": [
+      {
+        "src": "units/RGM_79/textures/RGM_79_Crotch_1.png",
+        "width": 21,
+        "height": 16,
+        "pixels": 336,
+        "boundedPixels": 315,
+        "opaque": 253
+      },
+      {
+        "src": "units/RGM_79/textures/RGM_79_ArmR_1.png",
+        "width": 12,
+        "height": 28,
+        "pixels": 336,
+        "boundedPixels": 136,
+        "opaque": 98
+      },
+      {
+        "src": "units/RGM_79/textures/RGM_79_ShoulderL_1.png",
+        "width": 12,
+        "height": 10,
+        "pixels": 120,
+        "boundedPixels": 64,
+        "opaque": 60
+      },
+      {
+        "src": "units/RGM_79/textures/RGM_79_ShoulderR_1.png",
+        "width": 12,
+        "height": 10,
+        "pixels": 120,
+        "boundedPixels": 64,
+        "opaque": 60
+      },
+      {
+        "src": "units/RGM_79/textures/RGM_79_Head_1.png",
+        "width": 8,
+        "height": 12,
+        "pixels": 96,
+        "boundedPixels": 80,
+        "opaque": 66
+      },
+      {
+        "src": "units/RGM_79/textures/RGM_79_Body_1.png",
+        "width": 21,
+        "height": 24,
+        "pixels": 504,
+        "boundedPixels": 441,
+        "opaque": 302
+      },
+      {
+        "src": "units/RGM_79/textures/RGM_79_ArmL_1.png",
+        "width": 12,
+        "height": 28,
+        "pixels": 336,
+        "boundedPixels": 136,
+        "opaque": 98
+      },
+      {
+        "src": "units/RGM_79/textures/RGM_79_Head_1_Close.png",
+        "width": 8,
+        "height": 12,
+        "pixels": 96,
+        "boundedPixels": 80,
+        "opaque": 66
+      },
+      {
+        "src": "units/RGM_79/textures/RGM_79_Foot_1.png",
+        "width": 8,
+        "height": 18,
+        "pixels": 144,
+        "boundedPixels": 112,
+        "opaque": 98
+      },
+      {
+        "src": "units/RGM_79/textures/RGM_79_LegL_1.png",
+        "width": 8,
+        "height": 12,
+        "pixels": 96,
+        "boundedPixels": 80,
+        "opaque": 62
+      },
+      {
+        "src": "units/RGM_79/textures/RGM_79_LegR_1.png",
+        "width": 8,
+        "height": 12,
+        "pixels": 96,
+        "boundedPixels": 80,
+        "opaque": 62
+      },
+      {
+        "src": "shared/equipment/7dfce78fc8b0def087565d15b00ebbcfedbfc2040a218ab622576fe394f67535.png",
+        "width": 19,
+        "height": 54,
+        "pixels": 1026,
+        "boundedPixels": 225,
+        "opaque": 155
+      },
+      {
+        "src": "shared/equipment/eadec392c5adaa7206c2167b7064a61604ed59ca780e76246c946fc9e80892f4.png",
+        "width": 20,
+        "height": 100,
+        "pixels": 2000,
+        "boundedPixels": 938,
+        "opaque": 596
+      },
+      {
+        "src": "shared/equipment/faefe38d7baa1f58e6a4fee252597fbe9c5fc0449806fd48d0085528e5ab6a29.png",
+        "width": 13,
+        "height": 40,
+        "pixels": 520,
+        "boundedPixels": 150,
+        "opaque": 136
+      },
+      {
+        "src": "shared/equipment/0d860d2e854d968a73445abe34d99c8cb8747c71babfc47c86cfe4d279b02435.png",
+        "width": 100,
+        "height": 70,
+        "pixels": 7000,
+        "boundedPixels": 1125,
+        "opaque": 308
+      },
+      {
+        "src": "shared/equipment/41d96a3b93a8bfa02b91aec91cd0db7cb2ba97eef668163705448c54c40e245a.png",
+        "width": 19,
+        "height": 22,
+        "pixels": 418,
+        "boundedPixels": 12,
+        "opaque": 8
+      },
+      {
+        "src": "shared/equipment/5d1b0618aaa91294f59a56ba0e5f577c5dcf833b0a0966ffa46bb1d7324b8a32.png",
+        "width": 14,
+        "height": 50,
+        "pixels": 700,
+        "boundedPixels": 256,
+        "opaque": 212
+      },
+      {
+        "src": "units/RGM_79/textures/RGM_79.png",
+        "width": 125,
+        "height": 125,
+        "pixels": 15625,
+        "boundedPixels": 15625,
+        "opaque": 11388
+      },
+      {
+        "src": "shared/equipment/cacfc78d099a1d9122d653a20b8cb140213e7281d318d9f805c836d5b69156f1.png",
+        "width": 50,
+        "height": 30,
+        "pixels": 1500,
+        "boundedPixels": 735,
+        "opaque": 456
+      },
+      {
+        "src": "shared/equipment/59929ebcf4c786620abdd18b7f23b12f75e852125d44a8b6c3e25cb126a95f6e.png",
+        "width": 50,
+        "height": 30,
+        "pixels": 1500,
+        "boundedPixels": 384,
+        "opaque": 239
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G_Crotch_1.png",
+        "width": 63,
+        "height": 64,
+        "pixels": 4032,
+        "boundedPixels": 475,
+        "opaque": 325
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G_ArmR_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 162,
+        "opaque": 111
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G_ShoulderL_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 90,
+        "opaque": 74
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G_ShoulderR_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 90,
+        "opaque": 74
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G_Head_1.png",
+        "width": 31,
+        "height": 32,
+        "pixels": 992,
+        "boundedPixels": 108,
+        "opaque": 82
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G_Head_1_Close.png",
+        "width": 31,
+        "height": 32,
+        "pixels": 992,
+        "boundedPixels": 108,
+        "opaque": 82
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G_Foot_1.png",
+        "width": 24,
+        "height": 24,
+        "pixels": 576,
+        "boundedPixels": 112,
+        "opaque": 98
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G_LegL_1.png",
+        "width": 16,
+        "height": 18,
+        "pixels": 288,
+        "boundedPixels": 90,
+        "opaque": 74
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G_Body_1.png",
+        "width": 63,
+        "height": 64,
+        "pixels": 4032,
+        "boundedPixels": 441,
+        "opaque": 326
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G_ArmL_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 162,
+        "opaque": 111
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G_LegR_1.png",
+        "width": 16,
+        "height": 18,
+        "pixels": 288,
+        "boundedPixels": 90,
+        "opaque": 74
+      },
+      {
+        "src": "shared/equipment/c3c7df4d7fc769c85be04aed377c02cc15feea6be5ca458edd44e1c2967a8b8f.png",
+        "width": 20,
+        "height": 100,
+        "pixels": 2000,
+        "boundedPixels": 630,
+        "opaque": 456
+      },
+      {
+        "src": "shared/equipment/80c54ecbec41b5c0da23a82b0537c57b64a78aad1b16caa30036feb5cdef1069.png",
+        "width": 20,
+        "height": 50,
+        "pixels": 1000,
+        "boundedPixels": 384,
+        "opaque": 156
+      },
+      {
+        "src": "shared/equipment/78956986b31af4ebc16fbccf870ccf12d957152fc09a826d499b7e1266869ca2.png",
+        "width": 14,
+        "height": 44,
+        "pixels": 616,
+        "boundedPixels": 180,
+        "opaque": 130
+      },
+      {
+        "src": "shared/equipment/1dd4ba51a6f60e5c789b1bba71ac2c94995644543dd460c9662d72e963ab7b94.png",
+        "width": 17,
+        "height": 60,
+        "pixels": 1020,
+        "boundedPixels": 580,
+        "opaque": 358
+      },
+      {
+        "src": "shared/equipment/2e97ebd26193480534632e26f30f8d859354d9524a26a47d150826ee2dc5514c.png",
+        "width": 50,
+        "height": 100,
+        "pixels": 5000,
+        "boundedPixels": 494,
+        "opaque": 430
+      },
+      {
+        "src": "shared/equipment/d2bd51cd6ad8eac287cbe4e2dc73a923433b288e8eb3896bc3481a5eaf3ec476.png",
+        "width": 13,
+        "height": 34,
+        "pixels": 442,
+        "boundedPixels": 200,
+        "opaque": 154
+      },
+      {
+        "src": "units/RGM_79_G/textures/RGM_79_G.png",
+        "width": 125,
+        "height": 125,
+        "pixels": 15625,
+        "boundedPixels": 15625,
+        "opaque": 14709
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_Crotch_1.png",
+        "width": 63,
+        "height": 64,
+        "pixels": 4032,
+        "boundedPixels": 361,
+        "opaque": 287
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_Head_1.png",
+        "width": 31,
+        "height": 32,
+        "pixels": 992,
+        "boundedPixels": 132,
+        "opaque": 100
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_FootL_1.png",
+        "width": 16,
+        "height": 25,
+        "pixels": 400,
+        "boundedPixels": 170,
+        "opaque": 148
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_LegL_1.png",
+        "width": 24,
+        "height": 24,
+        "pixels": 576,
+        "boundedPixels": 156,
+        "opaque": 120
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_Body_1.png",
+        "width": 63,
+        "height": 64,
+        "pixels": 4032,
+        "boundedPixels": 483,
+        "opaque": 365
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_ArmL_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 171,
+        "opaque": 113
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_ArmR_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 171,
+        "opaque": 113
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_ShoulderL_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 154,
+        "opaque": 114
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_ShoulderR_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 306,
+        "opaque": 163
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_FootR_1.png",
+        "width": 16,
+        "height": 25,
+        "pixels": 400,
+        "boundedPixels": 170,
+        "opaque": 148
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_LegR_1.png",
+        "width": 24,
+        "height": 24,
+        "pixels": 576,
+        "boundedPixels": 156,
+        "opaque": 120
+      },
+      {
+        "src": "shared/equipment/72ff468788104e4bd48141a0116ecc8408739c79388acb5581abfd74be4e3643.png",
+        "width": 17,
+        "height": 60,
+        "pixels": 1020,
+        "boundedPixels": 385,
+        "opaque": 168
+      },
+      {
+        "src": "shared/equipment/05b0e64f3bc0b8511dcfc42d261c789fd3df3e8ca46963fb03323a52d2814375.png",
+        "width": 17,
+        "height": 60,
+        "pixels": 1020,
+        "boundedPixels": 636,
+        "opaque": 334
+      },
+      {
+        "src": "shared/equipment/3115c3555cdd4421d13c7a33d1c8eb619de7bd57a71c03d11f6a2ba75b77959a.png",
+        "width": 20,
+        "height": 27,
+        "pixels": 540,
+        "boundedPixels": 450,
+        "opaque": 258
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F.png",
+        "width": 125,
+        "height": 125,
+        "pixels": 15625,
+        "boundedPixels": 15625,
+        "opaque": 11784
+      },
+      {
+        "src": "units/MS_06F/textures/MS_06F_Eye_1.png",
+        "width": 3,
+        "height": 3,
+        "pixels": 9,
+        "boundedPixels": 9,
+        "opaque": 9
+      },
+      {
+        "src": "weapons/ZN_120mmMGShortVer/ZN_120mmMGShortVer.png",
+        "width": 17,
+        "height": 60,
+        "pixels": 1020,
+        "boundedPixels": 416,
+        "opaque": 168
+      },
+      {
+        "src": "units/MS_09/textures/MS_09_Crotch_1.png",
+        "width": 63,
+        "height": 64,
+        "pixels": 4032,
+        "boundedPixels": 812,
+        "opaque": 593
+      },
+      {
+        "src": "units/MS_09/textures/MS_09_ShoulderL_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 143,
+        "opaque": 125
+      },
+      {
+        "src": "units/MS_09/textures/MS_09_ShoulderR_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 143,
+        "opaque": 125
+      },
+      {
+        "src": "units/MS_09/textures/MS_09_Head_1.png",
+        "width": 31,
+        "height": 32,
+        "pixels": 992,
+        "boundedPixels": 132,
+        "opaque": 104
+      },
+      {
+        "src": "units/MS_09/textures/MS_09_LegL_1.png",
+        "width": 20,
+        "height": 30,
+        "pixels": 600,
+        "boundedPixels": 238,
+        "opaque": 194
+      },
+      {
+        "src": "units/MS_09/textures/MS_09_Body_1.png",
+        "width": 63,
+        "height": 64,
+        "pixels": 4032,
+        "boundedPixels": 529,
+        "opaque": 413
+      },
+      {
+        "src": "units/MS_09/textures/MS_09_ArmL_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 190,
+        "opaque": 121
+      },
+      {
+        "src": "units/MS_09/textures/MS_09_ArmR_1.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 190,
+        "opaque": 120
+      },
+      {
+        "src": "units/MS_09/textures/MS_09_LegR_1.png",
+        "width": 20,
+        "height": 30,
+        "pixels": 600,
+        "boundedPixels": 238,
+        "opaque": 194
+      },
+      {
+        "src": "shared/equipment/80ffd1d9a050edc3bef0e3e1df3f288e83b18980348764dc140728006a5e2c40.png",
+        "width": 17,
+        "height": 60,
+        "pixels": 1020,
+        "boundedPixels": 708,
+        "opaque": 465
+      },
+      {
+        "src": "shared/equipment/45e162e226912484b2c89d24c32d70b43ad7bb5cdb1587f890b1aca88b4709b3.png",
+        "width": 40,
+        "height": 100,
+        "pixels": 4000,
+        "boundedPixels": 1392,
+        "opaque": 194
+      },
+      {
+        "src": "units/MS_09/textures/MS_09_ArmL_2.png",
+        "width": 32,
+        "height": 32,
+        "pixels": 1024,
+        "boundedPixels": 247,
+        "opaque": 120
+      },
+      {
+        "src": "units/MS_09/textures/MS_09.png",
+        "width": 125,
+        "height": 125,
+        "pixels": 15625,
+        "boundedPixels": 15625,
+        "opaque": 15148
+      },
+      {
+        "src": "units/MS_09/textures/MS_09_Eye_1.png",
+        "width": 3,
+        "height": 3,
+        "pixels": 9,
+        "boundedPixels": 9,
+        "opaque": 9
+      },
+      {
+        "src": "units/MS_09/textures/HoverMove_1.png",
+        "width": 1800,
+        "height": 300,
+        "pixels": 540000,
+        "boundedPixels": 426300,
+        "opaque": 184425
+      }
+    ],
+    "stages": {
+      "AI decisions": {
+        "mean": 0.34,
+        "p95": 0.8,
+        "max": 1.9
+      },
+      "simulation animation": {
+        "mean": 0.17,
+        "p95": 0.5,
+        "max": 1.2
+      },
+      "snapshot/setup": {
+        "mean": 0.47,
+        "p95": 0.7,
+        "max": 0.8
+      },
+      "ingest": {
+        "mean": 0.03,
+        "p95": 0.1,
+        "max": 0.2
+      },
+      "map": {
+        "mean": 0.42,
+        "p95": 0.6,
+        "max": 1
+      },
+      "ground effects": {
+        "mean": 0.87,
+        "p95": 1.8,
+        "max": 2.5
+      },
+      "visibility": {
+        "mean": 0.36,
+        "p95": 0.5,
+        "max": 0.7
+      },
+      "shadows": {
+        "mean": 0.64,
+        "p95": 0.9,
+        "max": 1.6
+      },
+      "unit bodies": {
+        "mean": 2.87,
+        "p95": 4.1,
+        "max": 7.1
+      },
+      "projectiles": {
+        "mean": 0.08,
+        "p95": 0.2,
+        "max": 0.2
+      },
+      "combat effects": {
+        "mean": 0.36,
+        "p95": 0.7,
+        "max": 1.6
+      },
+      "flush": {
+        "mean": 0.02,
+        "p95": 0.1,
+        "max": 0.1
+      },
+      "render animation": {
+        "mean": 0.62,
+        "p95": 1.1,
+        "max": 1.8
+      },
+      "render transforms": {
+        "mean": 0.4,
+        "p95": 0.8,
+        "max": 1.1
+      }
+    },
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "rows": [
+      {
+        "mobile": true,
+        "throttle": 1,
+        "scenario": "wide",
+        "quality": "performance",
+        "zoom": 0.4444444444444445,
+        "gpu": {
+          "uploads": {
+            "mean": 0.01,
+            "p95": 0,
+            "max": 1
+          },
+          "drawCalls": {
+            "mean": 61.78,
+            "p95": 75,
+            "max": 75
+          },
+          "quads": {
+            "mean": 1485.41,
+            "p95": 1931,
+            "max": 1973
+          }
+        },
+        "map": "city",
+        "ai": 49,
+        "frames": 300,
+        "aiProfile": {
+          "pathMs": 1.3999996185302734,
+          "paths": 19,
+          "totalMs": 120.7999906539917,
+          "decisions": 5695
+        },
+        "simulationMs": {
+          "mean": 2.24,
+          "p95": 3.5,
+          "max": 4.3
+        },
+        "renderMs": {
+          "mean": 6.11,
+          "p95": 8.6,
+          "max": 11.4
+        },
+        "cpuMs": {
+          "mean": 8.35,
+          "p95": 11.9,
+          "max": 13.6
+        },
+        "frameMs": {
+          "mean": 8.92,
+          "p95": 12.5,
+          "max": 13.7
+        }
+      }
+    ],
+    "baseline": "working-tree",
+    "hotspots": [
+      {
+        "name": "(idle)",
+        "url": "",
+        "line": -1,
+        "samples": 549
+      },
+      {
+        "name": "(program)",
+        "url": "",
+        "line": -1,
+        "samples": 520
+      },
+      {
+        "name": "",
+        "url": "",
+        "line": 0,
+        "samples": 178
+      },
+      {
+        "name": "step",
+        "url": "http://127.0.0.1:53344/public/simulation.js",
+        "line": 892,
+        "samples": 132
+      },
+      {
+        "name": "transform",
+        "url": "http://127.0.0.1:53344/public/skeleton.js",
+        "line": 830,
+        "samples": 72
+      },
+      {
+        "name": "BattleGL",
+        "url": "http://127.0.0.1:53344/public/battle-gl.js",
+        "line": 14,
+        "samples": 70
+      },
+      {
+        "name": "(garbage collector)",
+        "url": "",
+        "line": -1,
+        "samples": 66
+      },
+      {
+        "name": "drawActor",
+        "url": "http://127.0.0.1:53344/public/skeleton.js",
+        "line": 650,
+        "samples": 58
+      },
+      {
+        "name": "",
+        "url": "http://127.0.0.1:53344/public/simulation.js",
+        "line": 1977,
+        "samples": 51
+      },
+      {
+        "name": "terrainTexture",
+        "url": "http://127.0.0.1:53344/public/battle-gl.js",
+        "line": 65,
+        "samples": 49
+      },
+      {
+        "name": "paintRegion",
+        "url": "http://127.0.0.1:53344/public/map-chunks.js",
+        "line": 10,
+        "samples": 39
+      },
+      {
+        "name": "drawImage",
+        "url": "http://127.0.0.1:53344/public/battle-gl.js",
+        "line": 113,
+        "samples": 37
+      },
+      {
+        "name": "visible",
+        "url": "http://127.0.0.1:53344/public/skeleton.js",
+        "line": 600,
+        "samples": 34
+      },
+      {
+        "name": "sample",
+        "url": "http://127.0.0.1:53344/public/skeleton.js",
+        "line": 26,
+        "samples": 28
+      },
+      {
+        "name": "measured_transform",
+        "url": "http://127.0.0.1:53344/public/skeleton.js",
+        "line": 43,
+        "samples": 26
+      }
+    ]
+  },
+  "client50": {
+    "wallSeconds": 8.007,
+    "simulationSeconds": 8.150000000000116,
+    "diag": {
+      "acceptState": {
+        "ms": 1.3000001907348633,
+        "count": 241
+      },
+      "map": {
+        "ms": 92.60000038146973,
+        "count": 241
+      },
+      "effects.drawGround": {
+        "ms": 340.20000410079956,
+        "count": 241
+      },
+      "effects.draw": {
+        "ms": 146.69999742507935,
+        "count": 241
+      },
+      "world": {
+        "ms": 2158.2000012397766,
+        "count": 241
+      },
+      "audio.play": {
+        "ms": 96.09999370574951,
+        "count": 1500
+      },
+      "audio.update": {
+        "ms": 43.49999952316284,
+        "count": 241
+      },
+      "hud": {
+        "ms": 96.99999904632568,
+        "count": 120
+      }
+    },
+    "mode": "normal",
+    "map": "NEWCITY_01",
+    "frames": {
+      "mean": 7.943452380952381,
+      "p95": 19.300000190734863,
+      "max": 53.80000019073486
+    },
+    "simulationStep": {
+      "mean": 2.42004088536362,
+      "p95": 3.5,
+      "max": 4.699999809265137
+    },
+    "simulationSteps": 489,
+    "renderedFrames": 1008,
+    "camera": {
+      "spectating": null,
+      "scoped": false,
+      "angle": 0,
+      "x": 4677.261406475966,
+      "y": 2851.50564296327,
+      "pan": {
+        "x": -0.02100925784527279,
+        "y": -105.87999220997007
+      },
+      "cursor": {
+        "x": 1168.5936653782667,
+        "y": 540
+      },
+      "zoom": 0.4444444455204138,
+      "baseZoom": 0.4444444444444445,
+      "heightFactor": 1.000000002420931
+    },
+    "graphics": {
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 243,
+      "quads": 1635,
+      "uploads": 0,
+      "textureBytes": 87885388,
+      "renderTargetBytes": 399040
+    },
+    "actors": 50,
+    "ai": {
+      "totalMs": 279.5000023841858,
+      "decisions": 9595,
+      "pathMs": 0.09999990463256836,
+      "paths": 1
+    },
+    "browserMetrics": {
+      "Timestamp": 8.456056000199169,
+      "AudioHandlers": 4473,
+      "AudioWorkletProcessors": 0,
+      "Documents": 0,
+      "Frames": 0,
+      "JSEventListeners": 1491,
+      "LayoutObjects": 1800,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 2354,
+      "Resources": 0,
+      "ContextLifecycleStateObservers": 0,
+      "V8PerContextDatas": 0,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 0,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 0,
+      "ArrayBufferContents": 1,
+      "LayoutCount": 122,
+      "RecalcStyleCount": 243,
+      "LayoutDuration": 0.047653,
+      "RecalcStyleDuration": 0.346212,
+      "DevToolsCommandDuration": 0.434313,
+      "ScriptDuration": 3.928547,
+      "V8CompileDuration": 0,
+      "TaskDuration": 5.206245999999999,
+      "TaskOtherDuration": 0.449521,
+      "ThreadTime": 5.1677100000000005,
+      "ProcessTime": 7.9653709999999975,
+      "JSHeapUsedSize": 73467660,
+      "JSHeapTotalSize": 62853120,
+      "FirstMeaningfulPaint": 0,
+      "DomContentLoaded": 0,
+      "NavigationStart": 0
+    },
+    "hotspots": [
+      {
+        "name": "(idle)",
+        "url": "",
+        "line": 0,
+        "samples": 1888
+      },
+      {
+        "name": "(program)",
+        "url": "",
+        "line": 0,
+        "samples": 486
+      },
+      {
+        "name": "step",
+        "url": "http://127.0.0.1:53564/simulation.js",
+        "line": 893,
+        "samples": 203
+      },
+      {
+        "name": "World.step",
+        "url": "",
+        "line": 1,
+        "samples": 137
+      },
+      {
+        "name": "",
+        "url": "http://127.0.0.1:53564/simulation.js",
+        "line": 1978,
+        "samples": 51
+      },
+      {
+        "name": "",
+        "url": "http://127.0.0.1:53564/game.js",
+        "line": 1536,
+        "samples": 40
+      },
+      {
+        "name": "fillRibbon",
+        "url": "http://127.0.0.1:53564/battle-gl.js",
+        "line": 143,
+        "samples": 39
+      },
+      {
+        "name": "decideBotInput",
+        "url": "http://127.0.0.1:53564/ai.js",
+        "line": 148,
+        "samples": 38
+      },
+      {
+        "name": "drawActor",
+        "url": "http://127.0.0.1:53564/skeleton.js",
+        "line": 651,
+        "samples": 38
+      },
+      {
+        "name": "stroke",
+        "url": "http://127.0.0.1:53564/battle-gl.js",
+        "line": 157,
+        "samples": 37
+      },
+      {
+        "name": "drawBeamRibbon",
+        "url": "http://127.0.0.1:53564/melee-trails.js",
+        "line": 19,
+        "samples": 32
+      },
+      {
+        "name": "(garbage collector)",
+        "url": "",
+        "line": 0,
+        "samples": 32
+      },
+      {
+        "name": "drawEnvironmentActor",
+        "url": "http://127.0.0.1:53564/actor-composite.js",
+        "line": 19,
+        "samples": 27
+      },
+      {
+        "name": "botInput",
+        "url": "http://127.0.0.1:53564/ai.js",
+        "line": 147,
+        "samples": 26
+      },
+      {
+        "name": "raw_drawWorld",
+        "url": "http://127.0.0.1:53564/game.js",
+        "line": 1175,
+        "samples": 26
+      },
+      {
+        "name": "transform",
+        "url": "http://127.0.0.1:53564/skeleton.js",
+        "line": 44,
+        "samples": 26
+      },
+      {
+        "name": "drawImage",
+        "url": "http://127.0.0.1:53564/battle-gl.js",
+        "line": 114,
+        "samples": 25
+      },
+      {
+        "name": "frame",
+        "url": "http://127.0.0.1:53564/game.js",
+        "line": 1472,
+        "samples": 24
+      },
+      {
+        "name": "visible",
+        "url": "http://127.0.0.1:53564/skeleton.js",
+        "line": 601,
+        "samples": 24
+      },
+      {
+        "name": "draw",
+        "url": "http://127.0.0.1:53564/ground-particles.js",
+        "line": 66,
+        "samples": 24
+      }
+    ],
+    "paintedFrames": 241,
+    "presentationFPS": 30.098663669289373,
+    "simulationSpeed": 1.017859373048597,
+    "errors": [],
+    "throttle": 1
+  },
+  "combatBefore": [
+    {
+      "scenario": "dense-ai",
+      "trace": "e740be309f6ef139ab2f81043ef4a2b693ec87d0e523d9445b038a9dbaefb72a",
+      "mean": 3.402445500000007,
+      "p95": 5.625100000000202,
+      "max": 10.24310000000014,
+      "projectilesMax": 9,
+      "ai": {
+        "pathMs": 1.0960999999999785,
+        "paths": 4,
+        "totalMs": 117.23089999999252,
+        "decisions": 4401
+      }
+    },
+    {
+      "scenario": "spread-ai",
+      "trace": "1bb1f607c834cc038bc4149fee708efb5344425f77a50456e7433bc94b72f3c8",
+      "mean": 4.5922835,
+      "p95": 6.22400000000016,
+      "max": 6.72440000000006,
+      "projectilesMax": 69,
+      "ai": {
+        "pathMs": 3.7054000000002816,
+        "paths": 21,
+        "totalMs": 167.94560000000956,
+        "decisions": 5359
+      }
+    },
+    {
+      "scenario": "melee",
+      "trace": "36c35add629a0702cf75f275721b2063f53bf1cc09d4e41ec16a9fed60716d7a",
+      "mean": 1.1023904999999763,
+      "p95": 2.015899999999874,
+      "max": 3.7856000000001586,
+      "projectilesMax": 0,
+      "ai": {}
+    },
+    {
+      "scenario": "missiles",
+      "trace": "004043e46e5079e4de363c25b98fa3185db73076f9570d4fff5c329d9d95ce32",
+      "mean": 3.2720194999999968,
+      "p95": 5.470299999999952,
+      "max": 8.969500000000153,
+      "projectilesMax": 310,
+      "ai": {}
+    },
+    {
+      "scenario": "explosions",
+      "trace": "d36088fe08d033c94620f412d1b797f3a05ccd8c32f64612fdbfe265970ac9f9",
+      "mean": 2.8525795000000245,
+      "p95": 6.018799999999828,
+      "max": 9.246799999999894,
+      "projectilesMax": 350,
+      "ai": {}
+    }
+  ],
+  "combatAfter": [
+    {
+      "scenario": "dense-ai",
+      "trace": "e740be309f6ef139ab2f81043ef4a2b693ec87d0e523d9445b038a9dbaefb72a",
+      "mean": 2.9254469999999992,
+      "p95": 5.255199999999832,
+      "max": 7.21349999999984,
+      "projectilesMax": 9,
+      "ai": {
+        "pathMs": 1.0189000000001442,
+        "paths": 4,
+        "totalMs": 108.76690000000258,
+        "decisions": 4401
+      }
+    },
+    {
+      "scenario": "spread-ai",
+      "trace": "1bb1f607c834cc038bc4149fee708efb5344425f77a50456e7433bc94b72f3c8",
+      "mean": 4.426916500000002,
+      "p95": 5.939399999999978,
+      "max": 6.657400000000052,
+      "projectilesMax": 69,
+      "ai": {
+        "pathMs": 3.5628999999985353,
+        "paths": 21,
+        "totalMs": 158.8964000000051,
+        "decisions": 5359
+      }
+    },
+    {
+      "scenario": "melee",
+      "trace": "36c35add629a0702cf75f275721b2063f53bf1cc09d4e41ec16a9fed60716d7a",
+      "mean": 1.5369215000000054,
+      "p95": 2.2847999999999047,
+      "max": 3.1363000000001193,
+      "projectilesMax": 0,
+      "ai": {}
+    },
+    {
+      "scenario": "missiles",
+      "trace": "004043e46e5079e4de363c25b98fa3185db73076f9570d4fff5c329d9d95ce32",
+      "mean": 2.8587139999999795,
+      "p95": 5.315700000000106,
+      "max": 8.409799999999905,
+      "projectilesMax": 310,
+      "ai": {}
+    },
+    {
+      "scenario": "explosions",
+      "trace": "d36088fe08d033c94620f412d1b797f3a05ccd8c32f64612fdbfe265970ac9f9",
+      "mean": 2.914629499999996,
+      "p95": 5.102799999999661,
+      "max": 6.9975000000004,
+      "projectilesMax": 350,
+      "ai": {}
+    }
+  ],
+  "mapCache": [
+    {
+      "pages": 4,
+      "frames": 30,
+      "ms": 1.2333333015441894,
+      "uploads": 0,
+      "reset": 0,
+      "MB": 0
+    },
+    {
+      "pages": 8,
+      "frames": 30,
+      "ms": 1.256666628519694,
+      "uploads": 0,
+      "reset": 0,
+      "MB": 0
+    }
+  ]
+}

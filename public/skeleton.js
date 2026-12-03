@@ -643,6 +643,11 @@ export async function loadImages(data) {
 const renderTransforms=new WeakMap();
 function renderTransform(unit,layer,angle,pose){let entry=renderTransforms.get(pose);if(!entry||entry.unit!==unit||entry.angle!==angle){entry={unit,angle,layers:new Map()};renderTransforms.set(pose,entry);}let t=entry.layers.get(layer);if(!t){t=transform(unit,layer,angle,pose);entry.layers.set(layer,t);}return t;}
 const sortedLayers = new WeakMap();
+// Body and shadow share visibility decisions within the same sampled actor pose.
+const layerVisibility=new WeakMap();
+function actorLayerVisibility(a,data,time,pose,cache){let entry=layerVisibility.get(a);if(!entry||entry.data!==data||entry.time!==time||entry.pose!==pose){if(!cache)return {vars:visibilityVariables(a,data,time),layers:null};entry={data,time,pose,vars:visibilityVariables(a,data,time),layers:new Map()};layerVisibility.set(a,entry);}return entry;}
+function cachedVisible(layer,a,data,time,entry){if(!entry.layers)return visible(layer,a,data,time,entry.vars);if(!entry.layers.has(layer))entry.layers.set(layer,visible(layer,a,data,time,entry.vars));return entry.layers.get(layer);}
+
 export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = false, presentation = null) {
   scale*=presentation?.heightScale??elevationScale(a);
   const shadowPass=presentation?.shadowPass??a.shadowPass;
@@ -662,7 +667,7 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
     layers=system.renderLayers;
   }
   if (!sortedLayers.has(layers)) sortedLayers.set(layers, [...layers].sort((a,b) => a.order-b.order));
-  const visibility=visibilityVariables(a,data,time);
+  const visibility=actorLayerVisibility(a,data,time,pose,shadowPass);
   const held=data.weapons[a.attack?.slot??a.slot],glowing=!shadowPass&&a.hp>0&&beamMelee(held);
   const bodyOrder=data.unit.vehicleController?Math.min(...layers.map(l=>l.order||0)):(data.unit.layers.find(l=>l.name==="Body")?.order??5);
   for (const layer of sortedLayers.get(layers)) {
@@ -674,7 +679,7 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
       thrustDrawn = true;
       if (!shadowPass && data.unit.vehicleController?.type!=='tank' && (permanentExhaust(data.unit)||((a.inSpace||data.battleMap?.environment==="space") ? a.moving : (a.boosting||a.flying))) && (permanentExhaust(data.unit)||a.inSpace||data.battleMap?.environment==="space"||!a.overheated || a.attack?.skill || a.systemId&&data.unit.abilities?.find(s=>s.id===a.systemId)?.type==="overboost") && a.hp > 0) drawThrusters(ctx, data, pose, a, time, crowded);
     }
-    if (!visible(layer, a, data, time,visibility)||shadowPass&&(layer.shadowCaster===false||layer.visibleWhen?.sustainedThrust||layer.visibleWhen?.moving||layer.frameFps)) continue;
+    if (!cachedVisible(layer, a, data, time,visibility)||shadowPass&&(layer.shadowCaster===false||layer.visibleWhen?.sustainedThrust||layer.visibleWhen?.moving||layer.frameFps)) continue;
     const img = images[meleeTexture(layer,a,data)] || images[layer.texture],
       t = renderTransform(data.unit, layer, a.angle, pose),
       frames = layer.frames || 1,

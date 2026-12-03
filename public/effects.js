@@ -83,6 +83,15 @@ export async function loadEffects(data) {
       images[file] = img;
     }),
   );
+  // Decode and bake shooting halos during asset loading, never during a burst.
+  for(const [id,effect] of Object.entries(data.effects))if(/Beam_Fire|MG_Fire|BZ_Fire/.test(id)&&!effect.noGlow){
+    const image=images['effects/'+effect.texture];if(!image)continue;
+    const radius=shootingHaloRadius(effect.scaleFrom),color=effectHaloColor(id);
+    for(let frame=effect.startFrame;frame<=effect.endFrame;frame++)haloFrame(image,frame,image.width/effect.frames,image.height,radius,color);
+  }
+  for(const model of [data,...Object.values(data.roster||{})])for(const w of model.weapons)if(w.projectile?.trail?.kind==='beam'){
+    const image=images[w.projectile.texture.replace('../../','')];if(image)for(let frame=0;frame<(w.projectile.frames||1);frame++)beamProjectileHalo(image,w.projectile,frame);
+  }
   return images;
 }
 // Bake reusable halo frames at native sprite resolution. Quantize the blur
@@ -94,7 +103,7 @@ const haloByteLimit = 12 * 1024 * 1024;
 function haloFrame(image, frame, width, height, radius, color) {
   let frames = halos.get(image);
   if (!frames) halos.set(image, frames = new Map());
-  const key = frame + "/" + radius + "/" + color;
+  const key = [frame,width,height,radius,color].join("/");
   if (frames.has(key)) return frames.get(key);
   const tile = document.createElement("canvas");
   const pad = radius * 2;
@@ -117,6 +126,10 @@ function haloFrame(image, frame, width, height, radius, color) {
   }
   return tile;
 }
+function effectHaloColor(id){return /Pink/.test(id)?'#ff83cf66':/Yellow/.test(id)?'#ffe57966':/Cqb_Hit/.test(id)?'#fff1b740':'#ffd38a66';}
+// A halo belongs to the sprite, not the camera. Zoom scales the baked halo too.
+function shootingHaloRadius(scale){return Math.min(20,Math.max(1,Math.round(6/Math.max(.1,TUNING.scale*scale))));}
+function beamProjectileHalo(image,config,frame=0){const radius=Math.min(20,Math.max(1,Math.round(config.trail.glow*.4/Math.max(.1,TUNING.scale*config.scale))));return {tile:haloFrame(image,frame,image.width/(config.frames||1),image.height,radius,config.trail.color+'66'),pad:radius*2};}
 export function drawEffect(
   ctx,
   data,
@@ -155,11 +168,11 @@ export function drawEffect(
   ctx.globalAlpha *= effect.alpha;
   if(effect.hueRotate)ctx.filter = `hue-rotate(${effect.hueRotate}deg)`;
   if (!effect.noGlow && /Cqb_(Fire|Hit)|Beam_Fire|MG_Fire|BZ_Fire/.test(id)) {
-    ctx.shadowColor = /Pink/.test(id) ? "#ff83cf66" : /Yellow/.test(id) ? "#ffe57966" : /Cqb_Hit/.test(id) ? "#fff1b740" : "#ffd38a66";
+    ctx.shadowColor = effectHaloColor(id);
     const blur = /Cqb_Hit/.test(id) ? 4 : 6;
     if (typeof document !== "undefined" && ctx.getTransform) {
       const transform = ctx.getTransform();
-      const radius = Math.min(20,Math.max(1,Math.round(blur/Math.max(.1,Math.hypot(transform.a,transform.b)))));
+      const radius = /Beam_Fire|MG_Fire|BZ_Fire/.test(id)?shootingHaloRadius(effect.scaleFrom):Math.min(20,Math.max(1,Math.round(blur/Math.max(.1,Math.hypot(transform.a,transform.b)))));
       const tile = haloFrame(image,frame,width,height,radius,ctx.shadowColor);
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(tile,-width/2-radius*2,-height/2-radius*2);
@@ -202,7 +215,7 @@ export function drawProjectile(ctx, data, images, p, elapsed = 0, crowded = fals
   ctx.rotate(p.angle + Math.PI / 2 + (((config.rotation || 0)+(config.spinDegreesPerSecond||0)*((p.maxLife??data.weapons[p.slot].tuning.lifetime??0)-p.life+elapsed)) * Math.PI) / 180);
   if (config.trail?.kind === "beam") {
     ctx.shadowColor = config.trail.color + "66";
-    ctx.shadowBlur = config.trail.glow * 0.4;
+    ctx.shadowBlur = 0;
     ctx.globalCompositeOperation = "source-over";
   }
   if (config.tracer && !config.trail) {
@@ -220,7 +233,8 @@ export function drawProjectile(ctx, data, images, p, elapsed = 0, crowded = fals
   ctx.imageSmoothingEnabled = false;
   ctx.globalAlpha *= config.alpha ?? 1;
   const frames=config.frames||1,fw=img.width/frames,frame=Math.floor(Math.max(0,(data.weapons[p.slot].tuning.lifetime||0)-p.life+elapsed)*(config.frameFps||0))%frames;
-  ctx.drawImage(img,frame*fw,0,fw,img.height,-fw/2,-img.height/2,fw,img.height);
+  if(config.trail?.kind==='beam'){const {tile,pad}=beamProjectileHalo(img,config,frame);ctx.drawImage(tile,-fw/2-pad,-img.height/2-pad);}
+  else ctx.drawImage(img,frame*fw,0,fw,img.height,-fw/2,-img.height/2,fw,img.height);
   ctx.restore();
 }
 export class CombatEffects {

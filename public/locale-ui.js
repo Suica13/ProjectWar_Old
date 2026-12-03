@@ -5,6 +5,7 @@ export const uiTerms = `
 高画质|High|高画質
 均衡|Balanced|バランス
 性能优先|Performance|性能優先
+性能优先（30 FPS）|Performance (30 FPS)|性能優先（30 FPS）
 补给中|Resupplying|補給中
 该子模式尚未开放|This submode is not available yet|このモードは未開放です
 未开放|Unavailable|未開放

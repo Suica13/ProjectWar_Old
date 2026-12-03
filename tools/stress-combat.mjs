@@ -1,4 +1,4 @@
-﻿import fs from 'node:fs';import {performance} from 'node:perf_hooks';import crypto from 'node:crypto';const {World}=await import(process.env.STRESS_BASELINE?'../tmp/performance/baseline-public/simulation.js':'../public/simulation.js');import {unitData} from '../public/catalog.js';import {NEWCITY_MAP} from '../public/newcity-map.js';
+﻿import fs from 'node:fs';import {performance} from 'node:perf_hooks';import crypto from 'node:crypto';const {World}=await import(process.env.STRESS_SOURCE|| (process.env.STRESS_BASELINE?'../tmp/performance/baseline-public/simulation.js':'../public/simulation.js'));import {unitData} from '../public/catalog.js';import {NEWCITY_MAP} from '../public/newcity-map.js';
 const data=JSON.parse(fs.readFileSync('public/assets/rgm79.json')),tag=process.argv[2]||'current';const rows=[];
 for(const scenario of ['dense-ai','spread-ai','melee','missiles','explosions']){
  let seed=123;Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);const trace=crypto.createHash('sha256');

@@ -6,7 +6,7 @@ export function organizeSettings(host){
  const sound=group('声音','独立调整音乐与战斗音效'),visual=group('画面','画面表现与性能'),controls=group('操作与存档','移动设备、出击设置与存档'),debug=group('调试','查看战斗及编辑预览中的盾牌判定盒');
  const move=(id,target)=>{const n=document.getElementById(id);if(n)target.append(n.closest('label')||n);};
  sound.append(document.getElementById('audioSettings'));move('musicSelect',sound);
- const qualityRow=document.createElement('label'),quality=document.createElement('select');quality.id='graphicsQuality';qualityRow.append('画面等级',quality);for(const [value,label] of [['auto','自动'],['high','高画质'],['balanced','均衡'],['performance','性能优先']])quality.add(new Option(label,value));quality.value=settings.graphicsQuality;quality.onchange=()=>{settings.graphicsQuality=quality.value;saveSettings();};visual.append(qualityRow);
+ const qualityRow=document.createElement('label'),quality=document.createElement('select');quality.id='graphicsQuality';qualityRow.append('画面等级',quality);for(const [value,label] of [['auto','自动'],['high','高画质'],['balanced','均衡'],['performance','性能优先（30 FPS）']])quality.add(new Option(label,value));quality.value=settings.graphicsQuality;quality.onchange=()=>{settings.graphicsQuality=quality.value;saveSettings();};visual.append(qualityRow);
  for(const id of ['dynamicShadows','particleEffects'])move(id,visual);
  for(const id of ['rotationLock','entryStyle'])move(id,controls);
  const status=host.querySelector('.rotation-lock-status');if(status)controls.append(status);

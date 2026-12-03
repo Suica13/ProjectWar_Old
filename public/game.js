@@ -1,4 +1,4 @@
-import {paddedView,inPresentationView} from './graphics-quality.js';
+import {paddedView,inPresentationView,graphicsProfile,PresentationCadence} from './graphics-quality.js';
 import {isRepairing} from './repair-state.js';
 import {formationEligibility} from './formation-rules.js';
 import {smoothAltitudeZoom,localCameraActor} from './altitude-camera.js';
@@ -1467,6 +1467,8 @@ function drawWorld(me, actors, time) {
   }
 }
 let pendingFrame = null;
+let lastBattlePaint=0;
+const presentationCadence=new PresentationCadence();
 function frame(now) {
   if (pendingFrame) {
     const packet = pendingFrame;
@@ -1492,23 +1494,25 @@ function frame(now) {
   if (started && !localWorld) send();
   if (localWorld && !trainingEditor?.open) {
     localAccumulator += Math.min(0.15, dt);
-    while (localAccumulator >= 1 / 60) {
-      send();
-      localWorld.step(1 / 60);
-      localAccumulator -= 1 / 60;
-    }
-    acceptState(localWorld.snapshot({local:true}));
-    if (state.match.ended && state.match.returnRemaining === 0) returnToRoom();
+    // Input cannot change during this synchronous batch. Sample once, not once per catch-up tick.
+    send();
+    while(localAccumulator>=1/60){localWorld.step(1/60);localAccumulator-=1/60;}
+    if (localWorld.match.ended && localWorld.match.returnRemaining === 0) returnToRoom();
   }
+  // Performance profile targets 30 presentations/s; simulation and input still run every RAF.
+  // Skip only presentation after simulation: never accumulate hidden combat debt for smoother FPS.
+  if(started&&!presentationCadence.due(now,graphicsProfile().presentationFPS)){requestAnimationFrame(frame);return;}
+  if(localWorld)acceptState(localWorld.snapshot({local:true}));
+  const presentationDt=lastBattlePaint?(now-lastBattlePaint)/1000:dt;lastBattlePaint=now;
   // Average frame durations before converting to FPS so long stalls count.
-  fps = 1 / (.90 / fps + .10 * Math.max(.001, Math.min(1, dt)));
+  fps = 1 / (.90 / fps + .10 * Math.max(.001, Math.min(1, presentationDt)));
   if ((!battleGL||battleGL.lost) && started && !document.hidden && state?.match.phase === "active" && state.actors.length >= 16) {
     if (!sampleStart) { sampleStart=now; sampleFrames=0; slowFrames=0; }
     sampleFrames++;
     if (dt > .08) slowFrames++;
     if (now-sampleStart >= 2000) {
       const rate = sampleFrames*1000/(now-sampleStart);
-      if (!softwareRenderer && !rasterTried && (rate < 32 || slowFrames >= 3)) {
+      if (!softwareRenderer && !rasterTried && (rate < (graphicsProfile().presentationFPS?24:32) || slowFrames >= 3)) {
         rasterTried = true;
         rasterBaseline = rate;
         useRasterSurface(true);

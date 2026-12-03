@@ -1,0 +1,1565 @@
+{
+  "diagnose-city36-verified-no-audio": {
+    "diag": {
+      "acceptState": {
+        "ms": 1.8000006675720215,
+        "count": 37
+      },
+      "map": {
+        "ms": 1451.4999980926514,
+        "count": 37
+      },
+      "effects.drawGround": {
+        "ms": 254.60000133514404,
+        "count": 37
+      },
+      "effects.draw": {
+        "ms": 294.0000014305115,
+        "count": 37
+      },
+      "world": {
+        "ms": 3177.7999982833862,
+        "count": 37
+      },
+      "hud": {
+        "ms": 173.89999961853027,
+        "count": 37
+      }
+    },
+    "mode": "no-audio",
+    "map": "NEWCITY_01",
+    "frames": {
+      "mean": 221.06486485455488,
+      "p95": 296.5,
+      "max": 303.30000019073486
+    },
+    "simulationStep": {
+      "mean": 11.69123867847408,
+      "p95": 16.800000190734863,
+      "max": 23.09999990463257
+    },
+    "simulationSteps": 331,
+    "renderedFrames": 37,
+    "camera": {
+      "spectating": null,
+      "scoped": false,
+      "angle": 0,
+      "x": 4792.866610610625,
+      "y": 2924.227242016503,
+      "pan": {
+        "x": -0.02299683900423203,
+        "y": -105.88235294090359
+      },
+      "cursor": {
+        "x": 1168.5936653782667,
+        "y": 540
+      },
+      "zoom": 0.4444444444444446,
+      "baseZoom": 0.4444444444444445,
+      "heightFactor": 1.0000000000000002
+    },
+    "graphics": {
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 77,
+      "quads": 1220,
+      "uploads": 18,
+      "textureBytes": 71368704,
+      "renderTargetBytes": 399040
+    },
+    "actors": 36,
+    "ai": {
+      "totalMs": 928.3000197410583,
+      "decisions": 4905
+    },
+    "browserMetrics": {
+      "Timestamp": 11.135124000255018,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 0,
+      "Frames": 0,
+      "JSEventListeners": 0,
+      "LayoutObjects": 600,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 780,
+      "Resources": 0,
+      "ContextLifecycleStateObservers": 0,
+      "V8PerContextDatas": 0,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 0,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 0,
+      "ArrayBufferContents": 1,
+      "LayoutCount": 41,
+      "RecalcStyleCount": 41,
+      "LayoutDuration": 0.092156,
+      "RecalcStyleDuration": 0.362344,
+      "DevToolsCommandDuration": 2.1676789999999997,
+      "ScriptDuration": 8.214875,
+      "V8CompileDuration": 0,
+      "TaskDuration": 11.123118,
+      "TaskOtherDuration": 0.286064,
+      "ThreadTime": 2.812516,
+      "ProcessTime": 15.158947999999999,
+      "JSHeapUsedSize": 27975972,
+      "JSHeapTotalSize": 12832768,
+      "FirstMeaningfulPaint": 0,
+      "DomContentLoaded": 0,
+      "NavigationStart": 0
+    },
+    "hotspots": [
+      {
+        "name": "texSubImage2D",
+        "url": "",
+        "line": 0,
+        "samples": 822
+      },
+      {
+        "name": "step",
+        "url": "http://127.0.0.1:64540/simulation.js",
+        "line": 893,
+        "samples": 540
+      },
+      {
+        "name": "World.step",
+        "url": "",
+        "line": 1,
+        "samples": 450
+      },
+      {
+        "name": "(program)",
+        "url": "",
+        "line": 0,
+        "samples": 414
+      },
+      {
+        "name": "botInput",
+        "url": "http://127.0.0.1:64540/ai.js",
+        "line": 147,
+        "samples": 135
+      },
+      {
+        "name": "decideBotInput",
+        "url": "http://127.0.0.1:64540/ai.js",
+        "line": 148,
+        "samples": 104
+      },
+      {
+        "name": "sample",
+        "url": "http://127.0.0.1:64540/skeleton.js",
+        "line": 27,
+        "samples": 50
+      },
+      {
+        "name": "raw_drawWorld",
+        "url": "http://127.0.0.1:64540/game.js",
+        "line": 1175,
+        "samples": 45
+      },
+      {
+        "name": "resolveMapCollision",
+        "url": "http://127.0.0.1:64540/battle-map.js",
+        "line": 30,
+        "samples": 41
+      },
+      {
+        "name": "recoverAtHeadquarters",
+        "url": "http://127.0.0.1:64540/headquarters.js",
+        "line": 26,
+        "samples": 40
+      },
+      {
+        "name": "mapCandidates",
+        "url": "http://127.0.0.1:64540/spatial-grid.js",
+        "line": 9,
+        "samples": 37
+      },
+      {
+        "name": "texSubImage2D",
+        "url": "",
+        "line": 0,
+        "samples": 37
+      },
+      {
+        "name": "drawActor",
+        "url": "http://127.0.0.1:64540/skeleton.js",
+        "line": 646,
+        "samples": 35
+      },
+      {
+        "name": "",
+        "url": "http://127.0.0.1:64540/simulation.js",
+        "line": 1974,
+        "samples": 34
+      },
+      {
+        "name": "movementVelocity",
+        "url": "http://127.0.0.1:64540/simulation.js",
+        "line": 112,
+        "samples": 31
+      },
+      {
+        "name": "querySelectorAll",
+        "url": "",
+        "line": 0,
+        "samples": 27
+      },
+      {
+        "name": "",
+        "url": "http://127.0.0.1:64540/game.js",
+        "line": 1532,
+        "samples": 26
+      },
+      {
+        "name": "sample",
+        "url": "http://127.0.0.1:64540/skeleton.js",
+        "line": 27,
+        "samples": 25
+      },
+      {
+        "name": "updateMissileLock",
+        "url": "http://127.0.0.1:64540/simulation.js",
+        "line": 681,
+        "samples": 25
+      },
+      {
+        "name": "draw",
+        "url": "http://127.0.0.1:64540/effects.js",
+        "line": 318,
+        "samples": 25
+      }
+    ],
+    "errors": [],
+    "throttle": 4
+  },
+  "diagnose-city36-verified-no-hud": {
+    "diag": {
+      "acceptState": {
+        "ms": 1.5999999046325684,
+        "count": 45
+      },
+      "audio.play": {
+        "ms": 271.50000190734863,
+        "count": 985
+      },
+      "map": {
+        "ms": 1895.9000000953674,
+        "count": 45
+      },
+      "effects.drawGround": {
+        "ms": 269.49999952316284,
+        "count": 45
+      },
+      "effects.draw": {
+        "ms": 472.20000171661377,
+        "count": 45
+      },
+      "world": {
+        "ms": 3651.7000007629395,
+        "count": 45
+      },
+      "audio.update": {
+        "ms": 72.19999980926514,
+        "count": 45
+      }
+    },
+    "mode": "no-hud",
+    "map": "NEWCITY_01",
+    "frames": {
+      "mean": 177.82888889312744,
+      "p95": 209,
+      "max": 237.2000002861023
+    },
+    "simulationStep": {
+      "mean": 8.623019807409532,
+      "p95": 12.300000190734863,
+      "max": 19.200000286102295
+    },
+    "simulationSteps": 404,
+    "renderedFrames": 45,
+    "camera": {
+      "spectating": null,
+      "scoped": false,
+      "angle": 0,
+      "x": 4740.468856493476,
+      "y": 2921.276423084886,
+      "pan": {
+        "x": -0.022996839282796132,
+        "y": -105.88235294115947
+      },
+      "cursor": {
+        "x": 1168.5936653782667,
+        "y": 540
+      },
+      "zoom": 0.4444444444444446,
+      "baseZoom": 0.4444444444444445,
+      "heightFactor": 1.0000000000000002
+    },
+    "graphics": {
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 72,
+      "quads": 1405,
+      "uploads": 27,
+      "textureBytes": 71368704,
+      "renderTargetBytes": 399040
+    },
+    "actors": 36,
+    "ai": {
+      "totalMs": 834.4999923706055,
+      "decisions": 6470
+    },
+    "browserMetrics": {
+      "Timestamp": 10.373717000242323,
+      "AudioHandlers": 3105,
+      "AudioWorkletProcessors": 0,
+      "Documents": 0,
+      "Frames": 0,
+      "JSEventListeners": 1035,
+      "LayoutObjects": 0,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 25,
+      "Resources": 0,
+      "ContextLifecycleStateObservers": 0,
+      "V8PerContextDatas": 0,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 0,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 0,
+      "ArrayBufferContents": 1,
+      "LayoutCount": 2,
+      "RecalcStyleCount": 50,
+      "LayoutDuration": 0.000626,
+      "RecalcStyleDuration": 0.231398,
+      "DevToolsCommandDuration": 1.848265,
+      "ScriptDuration": 8.068491,
+      "V8CompileDuration": 0,
+      "TaskDuration": 10.355528999999999,
+      "TaskOtherDuration": 0.20674900000000002,
+      "ThreadTime": 2.614273,
+      "ProcessTime": 14.630984,
+      "JSHeapUsedSize": 21585132,
+      "JSHeapTotalSize": 14639104,
+      "FirstMeaningfulPaint": 0,
+      "DomContentLoaded": 0,
+      "NavigationStart": 0
+    },
+    "hotspots": [
+      {
+        "name": "texSubImage2D",
+        "url": "",
+        "line": 0,
+        "samples": 1066
+      },
+      {
+        "name": "step",
+        "url": "http://127.0.0.1:64472/simulation.js",
+        "line": 893,
+        "samples": 562
+      },
+      {
+        "name": "World.step",
+        "url": "",
+        "line": 1,
+        "samples": 401
+      },
+      {
+        "name": "(program)",
+        "url": "",
+        "line": 0,
+        "samples": 250
+      },
+      {
+        "name": "botInput",
+        "url": "http://127.0.0.1:64472/ai.js",
+        "line": 147,
+        "samples": 120
+      },
+      {
+        "name": "texSubImage2D",
+        "url": "",
+        "line": 0,
+        "samples": 101
+      },
+      {
+        "name": "decideBotInput",
+        "url": "http://127.0.0.1:64472/ai.js",
+        "line": 148,
+        "samples": 82
+      },
+      {
+        "name": "recoverAtHeadquarters",
+        "url": "http://127.0.0.1:64472/headquarters.js",
+        "line": 26,
+        "samples": 47
+      },
+      {
+        "name": "frame",
+        "url": "http://127.0.0.1:64472/game.js",
+        "line": 1470,
+        "samples": 42
+      },
+      {
+        "name": "sample",
+        "url": "http://127.0.0.1:64472/skeleton.js",
+        "line": 27,
+        "samples": 39
+      },
+      {
+        "name": "raw_drawWorld",
+        "url": "http://127.0.0.1:64472/game.js",
+        "line": 1175,
+        "samples": 37
+      },
+      {
+        "name": "mapCandidates",
+        "url": "http://127.0.0.1:64472/spatial-grid.js",
+        "line": 9,
+        "samples": 34
+      },
+      {
+        "name": "",
+        "url": "http://127.0.0.1:64472/simulation.js",
+        "line": 1974,
+        "samples": 31
+      },
+      {
+        "name": "updateAbilities",
+        "url": "http://127.0.0.1:64472/unit-abilities.js",
+        "line": 25,
+        "samples": 29
+      },
+      {
+        "name": "movementVelocity",
+        "url": "http://127.0.0.1:64472/simulation.js",
+        "line": 112,
+        "samples": 29
+      },
+      {
+        "name": "drawActor",
+        "url": "http://127.0.0.1:64472/skeleton.js",
+        "line": 646,
+        "samples": 26
+      },
+      {
+        "name": "resolveMapCollision",
+        "url": "http://127.0.0.1:64472/battle-map.js",
+        "line": 30,
+        "samples": 24
+      },
+      {
+        "name": "stroke",
+        "url": "http://127.0.0.1:64472/battle-gl.js",
+        "line": 141,
+        "samples": 24
+      },
+      {
+        "name": "sample",
+        "url": "http://127.0.0.1:64472/skeleton.js",
+        "line": 27,
+        "samples": 23
+      },
+      {
+        "name": "drawActor",
+        "url": "http://127.0.0.1:64472/skeleton.js",
+        "line": 646,
+        "samples": 23
+      }
+    ],
+    "errors": [],
+    "throttle": 4
+  },
+  "diagnose-city36-verified-no-map": {
+    "diag": {
+      "acceptState": {
+        "ms": 1.9000005722045898,
+        "count": 43
+      },
+      "audio.play": {
+        "ms": 353.0999994277954,
+        "count": 949
+      },
+      "effects.drawGround": {
+        "ms": 334.59999895095825,
+        "count": 43
+      },
+      "effects.draw": {
+        "ms": 536.5000009536743,
+        "count": 43
+      },
+      "world": {
+        "ms": 2157.0999994277954,
+        "count": 43
+      },
+      "audio.update": {
+        "ms": 87.7000002861023,
+        "count": 43
+      },
+      "hud": {
+        "ms": 198.40000009536743,
+        "count": 43
+      }
+    },
+    "mode": "no-map",
+    "map": "NEWCITY_01",
+    "frames": {
+      "mean": 189.03488372093022,
+      "p95": 244.19999980926514,
+      "max": 275.80000019073486
+    },
+    "simulationStep": {
+      "mean": 11.565091864017678,
+      "p95": 17,
+      "max": 27.90000009536743
+    },
+    "simulationSteps": 381,
+    "renderedFrames": 43,
+    "camera": {
+      "spectating": null,
+      "scoped": false,
+      "angle": 0,
+      "x": 4798.752717266717,
+      "y": 2943.6034002001693,
+      "pan": {
+        "x": -0.022996839255951567,
+        "y": -105.88235294113562
+      },
+      "cursor": {
+        "x": 1168.5936653782667,
+        "y": 540
+      },
+      "zoom": 0.4444444444444446,
+      "baseZoom": 0.4444444444444445,
+      "heightFactor": 1.0000000000000002
+    },
+    "graphics": {
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 59,
+      "quads": 1220,
+      "uploads": 11,
+      "textureBytes": 71368704,
+      "renderTargetBytes": 399040
+    },
+    "actors": 36,
+    "ai": {
+      "totalMs": 1089.699984550476,
+      "decisions": 6245,
+      "pathMs": 0.5999999046325684,
+      "paths": 1
+    },
+    "browserMetrics": {
+      "Timestamp": 10.973381999880075,
+      "AudioHandlers": 2844,
+      "AudioWorkletProcessors": 0,
+      "Documents": 0,
+      "Frames": 0,
+      "JSEventListeners": 948,
+      "LayoutObjects": 690,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 883,
+      "Resources": 0,
+      "ContextLifecycleStateObservers": 0,
+      "V8PerContextDatas": 0,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 0,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 0,
+      "ArrayBufferContents": 1,
+      "LayoutCount": 48,
+      "RecalcStyleCount": 48,
+      "LayoutDuration": 0.109494,
+      "RecalcStyleDuration": 0.420748,
+      "DevToolsCommandDuration": 2.2844140000000004,
+      "ScriptDuration": 7.790805,
+      "V8CompileDuration": 0,
+      "TaskDuration": 10.954903999999999,
+      "TaskOtherDuration": 0.349443,
+      "ThreadTime": 2.734482,
+      "ProcessTime": 15.656201999999999,
+      "JSHeapUsedSize": 3017852,
+      "JSHeapTotalSize": 15441920,
+      "FirstMeaningfulPaint": 0,
+      "DomContentLoaded": 0,
+      "NavigationStart": 0
+    },
+    "hotspots": [
+      {
+        "name": "step",
+        "url": "http://127.0.0.1:64326/simulation.js",
+        "line": 893,
+        "samples": 602
+      },
+      {
+        "name": "World.step",
+        "url": "",
+        "line": 1,
+        "samples": 490
+      },
+      {
+        "name": "(program)",
+        "url": "",
+        "line": 0,
+        "samples": 482
+      },
+      {
+        "name": "botInput",
+        "url": "http://127.0.0.1:64326/ai.js",
+        "line": 147,
+        "samples": 133
+      },
+      {
+        "name": "decideBotInput",
+        "url": "http://127.0.0.1:64326/ai.js",
+        "line": 148,
+        "samples": 94
+      },
+      {
+        "name": "sample",
+        "url": "http://127.0.0.1:64326/skeleton.js",
+        "line": 27,
+        "samples": 74
+      },
+      {
+        "name": "texSubImage2D",
+        "url": "",
+        "line": 0,
+        "samples": 63
+      },
+      {
+        "name": "raw_drawWorld",
+        "url": "http://127.0.0.1:64326/game.js",
+        "line": 1175,
+        "samples": 50
+      },
+      {
+        "name": "mapCandidates",
+        "url": "http://127.0.0.1:64326/spatial-grid.js",
+        "line": 9,
+        "samples": 49
+      },
+      {
+        "name": "drawActor",
+        "url": "http://127.0.0.1:64326/skeleton.js",
+        "line": 646,
+        "samples": 49
+      },
+      {
+        "name": "recoverAtHeadquarters",
+        "url": "http://127.0.0.1:64326/headquarters.js",
+        "line": 26,
+        "samples": 48
+      },
+      {
+        "name": "sample",
+        "url": "http://127.0.0.1:64326/skeleton.js",
+        "line": 27,
+        "samples": 48
+      },
+      {
+        "name": "movementVelocity",
+        "url": "http://127.0.0.1:64326/simulation.js",
+        "line": 112,
+        "samples": 45
+      },
+      {
+        "name": "resolveMapCollision",
+        "url": "http://127.0.0.1:64326/battle-map.js",
+        "line": 30,
+        "samples": 36
+      },
+      {
+        "name": "input",
+        "url": "http://127.0.0.1:64326/simulation.js",
+        "line": 385,
+        "samples": 34
+      },
+      {
+        "name": "",
+        "url": "http://127.0.0.1:64326/simulation.js",
+        "line": 1974,
+        "samples": 34
+      },
+      {
+        "name": "querySelectorAll",
+        "url": "",
+        "line": 0,
+        "samples": 34
+      },
+      {
+        "name": "",
+        "url": "http://127.0.0.1:64326/game.js",
+        "line": 1532,
+        "samples": 32
+      },
+      {
+        "name": "draw",
+        "url": "http://127.0.0.1:64326/effects.js",
+        "line": 318,
+        "samples": 32
+      },
+      {
+        "name": "actorLocalPose",
+        "url": "http://127.0.0.1:64326/skeleton.js",
+        "line": 127,
+        "samples": 31
+      }
+    ],
+    "errors": [],
+    "throttle": 4
+  },
+  "diagnose-city36-verified-no-sim": {
+    "diag": {
+      "acceptState": {
+        "ms": 1.8999996185302734,
+        "count": 75
+      },
+      "map": {
+        "ms": 3446.7999982833862,
+        "count": 75
+      },
+      "effects.drawGround": {
+        "ms": 416.90000343322754,
+        "count": 75
+      },
+      "effects.draw": {
+        "ms": 275.7999987602234,
+        "count": 75
+      },
+      "world": {
+        "ms": 6028.699998378754,
+        "count": 75
+      },
+      "audio.update": {
+        "ms": 33.400002002716064,
+        "count": 75
+      },
+      "hud": {
+        "ms": 322.2999973297119,
+        "count": 75
+      }
+    },
+    "mode": "no-sim",
+    "map": "NEWCITY_01",
+    "frames": {
+      "mean": 107.44400000254313,
+      "p95": 124.7000002861023,
+      "max": 139
+    },
+    "simulationStep": {
+      "mean": 0.002254099142355997,
+      "p95": 0,
+      "max": 0.20000028610229492
+    },
+    "simulationSteps": 488,
+    "renderedFrames": 75,
+    "camera": {
+      "spectating": null,
+      "scoped": false,
+      "angle": 0,
+      "x": 4755.61895162431,
+      "y": 2884.353209935768,
+      "pan": {
+        "x": -0.02299683930125272,
+        "y": -105.88235294117644
+      },
+      "cursor": {
+        "x": 1168.5936653782667,
+        "y": 540
+      },
+      "zoom": 0.4444444444444446,
+      "baseZoom": 0.4444444444444445,
+      "heightFactor": 1.0000000000000002
+    },
+    "graphics": {
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 46,
+      "quads": 1620,
+      "uploads": 20,
+      "textureBytes": 71368704,
+      "renderTargetBytes": 399040
+    },
+    "actors": 36,
+    "ai": {},
+    "browserMetrics": {
+      "Timestamp": 10.361901000142097,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 0,
+      "Frames": 0,
+      "JSEventListeners": 0,
+      "LayoutObjects": 1170,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 1482,
+      "Resources": 0,
+      "ContextLifecycleStateObservers": 0,
+      "V8PerContextDatas": 0,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 0,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 0,
+      "ArrayBufferContents": 0,
+      "LayoutCount": 80,
+      "RecalcStyleCount": 80,
+      "LayoutDuration": 0.172809,
+      "RecalcStyleDuration": 0.693681,
+      "DevToolsCommandDuration": 1.938401,
+      "ScriptDuration": 7.044771,
+      "V8CompileDuration": 0,
+      "TaskDuration": 10.341280000000001,
+      "TaskOtherDuration": 0.491618,
+      "ThreadTime": 2.662937,
+      "ProcessTime": 13.972782999999998,
+      "JSHeapUsedSize": 253940,
+      "JSHeapTotalSize": 7475200,
+      "FirstMeaningfulPaint": 0,
+      "DomContentLoaded": 0,
+      "NavigationStart": 0
+    },
+    "hotspots": [
+      {
+        "name": "texSubImage2D",
+        "url": "",
+        "line": 0,
+        "samples": 1911
+      },
+      {
+        "name": "(program)",
+        "url": "",
+        "line": 0,
+        "samples": 767
+      },
+      {
+        "name": "texSubImage2D",
+        "url": "",
+        "line": 0,
+        "samples": 110
+      },
+      {
+        "name": "drawActor",
+        "url": "http://127.0.0.1:64506/skeleton.js",
+        "line": 646,
+        "samples": 57
+      },
+      {
+        "name": "",
+        "url": "http://127.0.0.1:64506/simulation.js",
+        "line": 1974,
+        "samples": 50
+      },
+      {
+        "name": "raw_drawWorld",
+        "url": "http://127.0.0.1:64506/game.js",
+        "line": 1175,
+        "samples": 49
+      },
+      {
+        "name": "querySelectorAll",
+        "url": "",
+        "line": 0,
+        "samples": 45
+      },
+      {
+        "name": "",
+        "url": "http://127.0.0.1:64506/game.js",
+        "line": 1532,
+        "samples": 41
+      },
+      {
+        "name": "drawActor",
+        "url": "http://127.0.0.1:64506/skeleton.js",
+        "line": 646,
+        "samples": 41
+      },
+      {
+        "name": "sample",
+        "url": "http://127.0.0.1:64506/skeleton.js",
+        "line": 27,
+        "samples": 40
+      },
+      {
+        "name": "raw_updateHud",
+        "url": "http://127.0.0.1:64506/game.js",
+        "line": 1011,
+        "samples": 40
+      },
+      {
+        "name": "stroke",
+        "url": "http://127.0.0.1:64506/battle-gl.js",
+        "line": 141,
+        "samples": 33
+      },
+      {
+        "name": "visible",
+        "url": "http://127.0.0.1:64506/skeleton.js",
+        "line": 601,
+        "samples": 31
+      },
+      {
+        "name": "draw",
+        "url": "http://127.0.0.1:64506/ground-particles.js",
+        "line": 66,
+        "samples": 30
+      },
+      {
+        "name": "transform",
+        "url": "http://127.0.0.1:64506/skeleton.js",
+        "line": 44,
+        "samples": 30
+      },
+      {
+        "name": "drawImage",
+        "url": "http://127.0.0.1:64506/battle-gl.js",
+        "line": 98,
+        "samples": 27
+      },
+      {
+        "name": "drawEnvironmentShadows",
+        "url": "http://127.0.0.1:64506/actor-composite.js",
+        "line": 47,
+        "samples": 26
+      },
+      {
+        "name": "vertex",
+        "url": "http://127.0.0.1:64506/battle-gl.js",
+        "line": 73,
+        "samples": 25
+      },
+      {
+        "name": "",
+        "url": "http://127.0.0.1:64506/game.js",
+        "line": 1855,
+        "samples": 24
+      },
+      {
+        "name": "texture",
+        "url": "http://127.0.0.1:64506/battle-gl.js",
+        "line": 65,
+        "samples": 23
+      }
+    ],
+    "errors": [],
+    "throttle": 4
+  },
+  "diagnose-city36-verified-no-world": {
+    "diag": {
+      "acceptState": {
+        "ms": 4.000000476837158,
+        "count": 196
+      },
+      "audio.play": {
+        "ms": 237.2000026702881,
+        "count": 739
+      },
+      "audio.update": {
+        "ms": 186.89999723434448,
+        "count": 196
+      },
+      "hud": {
+        "ms": 422.40000009536743,
+        "count": 114
+      }
+    },
+    "mode": "no-world",
+    "map": "NEWCITY_01",
+    "frames": {
+      "mean": 40.83826530709558,
+      "p95": 79.7000002861023,
+      "max": 125.90000009536743
+    },
+    "simulationStep": {
+      "mean": 8.776482620122243,
+      "p95": 12.5,
+      "max": 20.200000286102295
+    },
+    "simulationSteps": 489,
+    "renderedFrames": 196,
+    "camera": {
+      "spectating": null,
+      "scoped": false,
+      "angle": 0,
+      "x": 4798.752717266671,
+      "y": 2943.6034002001284,
+      "pan": {
+        "x": -0.022996839301252753,
+        "y": -105.88235294117638
+      },
+      "cursor": {
+        "x": 1168.5936653782667,
+        "y": 540
+      },
+      "zoom": 0.4444444444444447,
+      "baseZoom": 0.4444444444444445,
+      "heightFactor": 1.0000000000000004
+    },
+    "graphics": {
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 281,
+      "quads": 1125,
+      "uploads": 17,
+      "textureBytes": 71368704,
+      "renderTargetBytes": 949308
+    },
+    "actors": 36,
+    "ai": {
+      "totalMs": 1107.8999953269958,
+      "decisions": 7683,
+      "pathMs": 0.7000002861022949,
+      "paths": 1
+    },
+    "browserMetrics": {
+      "Timestamp": 10.048816999886185,
+      "AudioHandlers": 2217,
+      "AudioWorkletProcessors": 0,
+      "Documents": 0,
+      "Frames": 0,
+      "JSEventListeners": 739,
+      "LayoutObjects": 1725,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 2185,
+      "Resources": 0,
+      "ContextLifecycleStateObservers": 0,
+      "V8PerContextDatas": 0,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 0,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 0,
+      "ArrayBufferContents": 0,
+      "LayoutCount": 117,
+      "RecalcStyleCount": 201,
+      "LayoutDuration": 0.215871,
+      "RecalcStyleDuration": 1.261054,
+      "DevToolsCommandDuration": 1.9652349999999998,
+      "ScriptDuration": 6.050034999999999,
+      "V8CompileDuration": 0,
+      "TaskDuration": 10.005468,
+      "TaskOtherDuration": 0.513273,
+      "ThreadTime": 2.496814,
+      "ProcessTime": 13.857085999999999,
+      "JSHeapUsedSize": 32171316,
+      "JSHeapTotalSize": 12034048,
+      "FirstMeaningfulPaint": 0,
+      "DomContentLoaded": 0,
+      "NavigationStart": 0
+    },
+    "hotspots": [
+      {
+        "name": "(program)",
+        "url": "",
+        "line": 0,
+        "samples": 1176
+      },
+      {
+        "name": "step",
+        "url": "http://127.0.0.1:64440/simulation.js",
+        "line": 893,
+        "samples": 607
+      },
+      {
+        "name": "World.step",
+        "url": "",
+        "line": 1,
+        "samples": 427
+      },
+      {
+        "name": "",
+        "url": "http://127.0.0.1:64440/simulation.js",
+        "line": 1974,
+        "samples": 129
+      },
+      {
+        "name": "botInput",
+        "url": "http://127.0.0.1:64440/ai.js",
+        "line": 147,
+        "samples": 120
+      },
+      {
+        "name": "decideBotInput",
+        "url": "http://127.0.0.1:64440/ai.js",
+        "line": 148,
+        "samples": 114
+      },
+      {
+        "name": "",
+        "url": "http://127.0.0.1:64440/game.js",
+        "line": 1532,
+        "samples": 114
+      },
+      {
+        "name": "sample",
+        "url": "http://127.0.0.1:64440/skeleton.js",
+        "line": 27,
+        "samples": 72
+      },
+      {
+        "name": "querySelectorAll",
+        "url": "",
+        "line": 0,
+        "samples": 71
+      },
+      {
+        "name": "frame",
+        "url": "http://127.0.0.1:64440/game.js",
+        "line": 1470,
+        "samples": 59
+      },
+      {
+        "name": "sample",
+        "url": "http://127.0.0.1:64440/skeleton.js",
+        "line": 27,
+        "samples": 54
+      },
+      {
+        "name": "recoverAtHeadquarters",
+        "url": "http://127.0.0.1:64440/headquarters.js",
+        "line": 26,
+        "samples": 49
+      },
+      {
+        "name": "raw_updateHud",
+        "url": "http://127.0.0.1:64440/game.js",
+        "line": 1011,
+        "samples": 48
+      },
+      {
+        "name": "mapCandidates",
+        "url": "http://127.0.0.1:64440/spatial-grid.js",
+        "line": 9,
+        "samples": 39
+      },
+      {
+        "name": "update",
+        "url": "http://127.0.0.1:64440/audio.js",
+        "line": 150,
+        "samples": 36
+      },
+      {
+        "name": "movementVelocity",
+        "url": "http://127.0.0.1:64440/simulation.js",
+        "line": 112,
+        "samples": 33
+      },
+      {
+        "name": "ingest",
+        "url": "http://127.0.0.1:64440/effects.js",
+        "line": 251,
+        "samples": 31
+      },
+      {
+        "name": "play",
+        "url": "http://127.0.0.1:64440/audio.js",
+        "line": 86,
+        "samples": 28
+      },
+      {
+        "name": "input",
+        "url": "http://127.0.0.1:64440/simulation.js",
+        "line": 385,
+        "samples": 24
+      },
+      {
+        "name": "actorLocalPose",
+        "url": "http://127.0.0.1:64440/skeleton.js",
+        "line": 127,
+        "samples": 23
+      }
+    ],
+    "errors": [],
+    "throttle": 4
+  },
+  "diagnose-city36-verified-normal": {
+    "diag": {
+      "acceptState": {
+        "ms": 0.6999993324279785,
+        "count": 38
+      },
+      "audio.play": {
+        "ms": 267.70000171661377,
+        "count": 747
+      },
+      "map": {
+        "ms": 1732.5000019073486,
+        "count": 38
+      },
+      "effects.drawGround": {
+        "ms": 201.5,
+        "count": 38
+      },
+      "effects.draw": {
+        "ms": 464.09999990463257,
+        "count": 38
+      },
+      "world": {
+        "ms": 3514.7000012397766,
+        "count": 38
+      },
+      "audio.update": {
+        "ms": 72.09999990463257,
+        "count": 38
+      },
+      "hud": {
+        "ms": 164.30000066757202,
+        "count": 38
+      }
+    },
+    "mode": "normal",
+    "map": "NEWCITY_01",
+    "frames": {
+      "mean": 216.64999999498067,
+      "p95": 291.19999980926514,
+      "max": 292.5
+    },
+    "simulationStep": {
+      "mean": 9.976023386793527,
+      "p95": 15.599999904632568,
+      "max": 28
+    },
+    "simulationSteps": 342,
+    "renderedFrames": 38,
+    "camera": {
+      "spectating": null,
+      "scoped": false,
+      "angle": 0,
+      "x": 4741.530063710719,
+      "y": 2866.0875799625433,
+      "pan": {
+        "x": -0.022996839039992428,
+        "y": -105.88235294093526
+      },
+      "cursor": {
+        "x": 1168.5936653782667,
+        "y": 540
+      },
+      "zoom": 0.4444444444444446,
+      "baseZoom": 0.4444444444444445,
+      "heightFactor": 1.0000000000000002
+    },
+    "graphics": {
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 70,
+      "quads": 1186,
+      "uploads": 28,
+      "textureBytes": 71368704,
+      "renderTargetBytes": 399040
+    },
+    "actors": 36,
+    "ai": {
+      "totalMs": 757.5000138282776,
+      "decisions": 4890
+    },
+    "browserMetrics": {
+      "Timestamp": 11.181388000026345,
+      "AudioHandlers": 2337,
+      "AudioWorkletProcessors": 0,
+      "Documents": 0,
+      "Frames": 0,
+      "JSEventListeners": 779,
+      "LayoutObjects": 615,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 799,
+      "Resources": 0,
+      "ContextLifecycleStateObservers": 0,
+      "V8PerContextDatas": 0,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 0,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 0,
+      "ArrayBufferContents": 1,
+      "LayoutCount": 43,
+      "RecalcStyleCount": 43,
+      "LayoutDuration": 0.093281,
+      "RecalcStyleDuration": 0.367354,
+      "DevToolsCommandDuration": 2.2823070000000003,
+      "ScriptDuration": 8.129268,
+      "V8CompileDuration": 0,
+      "TaskDuration": 11.164411999999999,
+      "TaskOtherDuration": 0.29220199999999996,
+      "ThreadTime": 2.828259,
+      "ProcessTime": 15.541438999999999,
+      "JSHeapUsedSize": 22165864,
+      "JSHeapTotalSize": 12177408,
+      "FirstMeaningfulPaint": 0,
+      "DomContentLoaded": 0,
+      "NavigationStart": 0
+    },
+    "hotspots": [
+      {
+        "name": "texSubImage2D",
+        "url": "",
+        "line": 0,
+        "samples": 978
+      },
+      {
+        "name": "step",
+        "url": "http://127.0.0.1:64285/simulation.js",
+        "line": 893,
+        "samples": 549
+      },
+      {
+        "name": "(program)",
+        "url": "",
+        "line": 0,
+        "samples": 424
+      },
+      {
+        "name": "World.step",
+        "url": "",
+        "line": 1,
+        "samples": 397
+      },
+      {
+        "name": "texSubImage2D",
+        "url": "",
+        "line": 0,
+        "samples": 96
+      },
+      {
+        "name": "botInput",
+        "url": "http://127.0.0.1:64285/ai.js",
+        "line": 147,
+        "samples": 82
+      },
+      {
+        "name": "decideBotInput",
+        "url": "http://127.0.0.1:64285/ai.js",
+        "line": 148,
+        "samples": 67
+      },
+      {
+        "name": "sample",
+        "url": "http://127.0.0.1:64285/skeleton.js",
+        "line": 27,
+        "samples": 44
+      },
+      {
+        "name": "sample",
+        "url": "http://127.0.0.1:64285/skeleton.js",
+        "line": 27,
+        "samples": 43
+      },
+      {
+        "name": "drawActor",
+        "url": "http://127.0.0.1:64285/skeleton.js",
+        "line": 646,
+        "samples": 33
+      },
+      {
+        "name": "movementVelocity",
+        "url": "http://127.0.0.1:64285/simulation.js",
+        "line": 112,
+        "samples": 31
+      },
+      {
+        "name": "raw_drawWorld",
+        "url": "http://127.0.0.1:64285/game.js",
+        "line": 1175,
+        "samples": 31
+      },
+      {
+        "name": "unitData",
+        "url": "http://127.0.0.1:64285/catalog.js",
+        "line": 233,
+        "samples": 30
+      },
+      {
+        "name": "draw",
+        "url": "http://127.0.0.1:64285/effects.js",
+        "line": 318,
+        "samples": 29
+      },
+      {
+        "name": "",
+        "url": "http://127.0.0.1:64285/simulation.js",
+        "line": 1974,
+        "samples": 29
+      },
+      {
+        "name": "frame",
+        "url": "http://127.0.0.1:64285/game.js",
+        "line": 1470,
+        "samples": 27
+      },
+      {
+        "name": "input",
+        "url": "http://127.0.0.1:64285/simulation.js",
+        "line": 385,
+        "samples": 25
+      },
+      {
+        "name": "recoverAtHeadquarters",
+        "url": "http://127.0.0.1:64285/headquarters.js",
+        "line": 26,
+        "samples": 25
+      },
+      {
+        "name": "querySelectorAll",
+        "url": "",
+        "line": 0,
+        "samples": 25
+      },
+      {
+        "name": "sample",
+        "url": "http://127.0.0.1:64285/skeleton.js",
+        "line": 27,
+        "samples": 24
+      }
+    ],
+    "errors": [],
+    "throttle": 4
+  },
+  "static-map-cache": [
+    {
+      "pages": 4,
+      "frames": 30,
+      "ms": 0.6100000063578288,
+      "uploads": 6,
+      "reset": 1.5,
+      "MB": 22.88818359375
+    },
+    {
+      "pages": 8,
+      "frames": 30,
+      "ms": 0.6199999650319418,
+      "uploads": 0,
+      "reset": 0,
+      "MB": 0
+    }
+  ],
+  "reverse-interception": [
+    {
+      "gun": "Common_DoubleVulcan_MS",
+      "bullets": 200,
+      "missiles": 0,
+      "totalMs": 2.1011487500000023,
+      "interceptMs": 0.006887499999997241,
+      "candidates": 0,
+      "blockers": 0
+    },
+    {
+      "gun": "Common_DoubleVulcan_MS",
+      "bullets": 200,
+      "missiles": 10,
+      "totalMs": 1.9594883333333342,
+      "interceptMs": 0.6033612500000004,
+      "candidates": 80,
+      "blockers": 35
+    },
+    {
+      "gun": "Common_DoubleVulcan_MS",
+      "bullets": 200,
+      "missiles": 50,
+      "totalMs": 3.456618333333347,
+      "interceptMs": 1.6750050000000025,
+      "candidates": 544,
+      "blockers": 140
+    },
+    {
+      "gun": "Common_DoubleVulcan_MS",
+      "bullets": 200,
+      "missiles": 100,
+      "totalMs": 3.9039541666666535,
+      "interceptMs": 2.3415337500000133,
+      "candidates": 1124,
+      "blockers": 315
+    },
+    {
+      "gun": "EF_90mmMG",
+      "bullets": 200,
+      "missiles": 0,
+      "totalMs": 1.8207237499999906,
+      "interceptMs": 0.006307499999976093,
+      "candidates": 0,
+      "blockers": 0
+    },
+    {
+      "gun": "EF_90mmMG",
+      "bullets": 200,
+      "missiles": 10,
+      "totalMs": 1.670368749999981,
+      "interceptMs": 0.3138533333333612,
+      "candidates": 0,
+      "blockers": 0
+    },
+    {
+      "gun": "EF_90mmMG",
+      "bullets": 200,
+      "missiles": 50,
+      "totalMs": 1.6863041666666239,
+      "interceptMs": 0.3525549999999915,
+      "candidates": 0,
+      "blockers": 0
+    },
+    {
+      "gun": "EF_90mmMG",
+      "bullets": 200,
+      "missiles": 100,
+      "totalMs": 2.27131916666666,
+      "interceptMs": 0.49305333333327706,
+      "candidates": 0,
+      "blockers": 0
+    },
+    {
+      "gun": "EF_BeamSprayGun",
+      "bullets": 200,
+      "missiles": 0,
+      "totalMs": 1.7978891666666186,
+      "interceptMs": 0.00620708333329579,
+      "candidates": 0,
+      "blockers": 0
+    },
+    {
+      "gun": "EF_BeamSprayGun",
+      "bullets": 200,
+      "missiles": 10,
+      "totalMs": 1.4653987500000503,
+      "interceptMs": 0.2701149999999833,
+      "candidates": 0,
+      "blockers": 0
+    },
+    {
+      "gun": "EF_BeamSprayGun",
+      "bullets": 200,
+      "missiles": 50,
+      "totalMs": 1.8513800000000364,
+      "interceptMs": 0.3770716666667037,
+      "candidates": 0,
+      "blockers": 0
+    },
+    {
+      "gun": "EF_BeamSprayGun",
+      "bullets": 200,
+      "missiles": 100,
+      "totalMs": 2.1326416666666925,
+      "interceptMs": 0.4474254166667,
+      "candidates": 0,
+      "blockers": 0
+    }
+  ]
+}

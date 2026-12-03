@@ -74,7 +74,7 @@ function findRoute(world, a, goal) {
     cols = Math.ceil(map.width / size),
     rows = Math.ceil(map.height / size);
   let grid = grids.get(map);
-  if (!grid || grid.version !== world.navigationVersion) {grid={version:world.navigationVersion,blocked:new Map(),edges:new Map()};grids.set(map,grid);}
+  if (!grid || grid.version !== world.navigationVersion) {grid={version:world.navigationVersion,blocked:new Map(),edges:new Map(),goals:new Map()};grids.set(map,grid);}
   // HQ occupancy is checked on directed edges: a deployment inside HQ may leave,
   // while a route approaching from outside must not enter. Cache ordinary solids only.
   const blocked=k=>{if(!grid.blocked.has(k))grid.blocked.set(k,circleHitsMap(map,(k%cols)*size+50,Math.floor(k/cols)*size+50,42,o=>!o.headquarters));return grid.blocked.get(k);};
@@ -85,7 +85,7 @@ function findRoute(world, a, goal) {
     Math.max(0, Math.min(cols - 1, Math.floor(p.x / size)));
   const start = cell(a);
   let end = cell(goal);
-  const blockedGoal=k=>circleHitsMap(map,(k%cols)*size+50,Math.floor(k/cols)*size+50,42);
+  const blockedGoal=k=>{if(!grid.goals.has(k))grid.goals.set(k,circleHitsMap(map,(k%cols)*size+50,Math.floor(k/cols)*size+50,42));return grid.goals.get(k);};
   if(blockedGoal(end)){const origin=end;let best=Infinity;for(let dy=-8;dy<=8;dy++)for(let dx=-8;dx<=8;dx++){const x=origin%cols+dx,y=Math.floor(origin/cols)+dy;if(x<0||y<0||x>=cols||y>=rows)continue;const k=y*cols+x,d=dx*dx+dy*dy;if(d<best&&!blockedGoal(k)){best=d;end=k;}}}
   const h = (i) =>
     Math.abs((i % cols) - (end % cols)) +

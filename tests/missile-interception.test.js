@@ -24,3 +24,18 @@ test('missed beam rounds play impact effects at lifetime end without dealing dam
 test('AI names use random Normal tags rather than growing serial suffixes',()=>{
  for(let n=0;n<100;n++){const b=randomBot(data,100000+n);assert.match(b.name,/^AI-Normal\[[A-Z][0-9]{2}\]$/);assert.equal(b.difficulty,'normal');}
 });
+test('missile-driven queries preserve projectile order and fallback after an earlier interception',()=>{
+ const {w,b,p}=setup(),second={...p,id:p.id+100};
+ w.emit(b,2);const firstRound=w.projectiles.at(-1);w.emit(b,2);const secondRound=w.projectiles.at(-1);
+ for(const round of [firstRound,secondRound])Object.assign(round,{x:550,y:1600,angle:0,speed:6000});
+ w.projectiles=[p,second,firstRound,secondRound];w.step(1/60);
+ assert.equal(p.intercepted,true);assert.equal(second.intercepted,true);
+ assert.equal(firstRound.life,0);assert.equal(secondRound.life,0);
+});
+test('missile-specific machine gun eligibility works and repeated classes do not duplicate damage',()=>{
+ const copy=structuredClone(data);copy.roster.RGM_79_G.weapons[6].projectile.interceptedBy=['machine_gun','machine_gun'];
+ const w=new World(copy,false),a=w.add('a',false,1000,1600,'RGM_79_G'),b=w.add('b',false,500,1600);a.team=1;b.team=0;
+ w.emit(a,6);const missile=w.projectiles[0];Object.assign(missile,{x:600,y:1600,speed:0,hp:100000});
+ w.emit(b,3);const round=w.projectiles.at(-1);Object.assign(round,{x:550,y:1600,angle:0,speed:6000});
+ w.step(1/60);assert.equal(round.life,0);assert.equal(missile.hp,100000-Object.values(copy.weapons[3].damageComponents).reduce((a,b)=>a+b,0));
+});
