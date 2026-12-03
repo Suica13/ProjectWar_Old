@@ -1,11 +1,21 @@
 // Nested values are replaced atomically. Keep independent wire snapshots because
 // World mutates arrays and nested actor fields between simulation steps.
+// Wire records are arrays and plain objects. Compare without allocating JSON
+// strings for every unchanged ammunition/timer/loadout field on every actor.
+function sameValue(a,b){
+ if(a===b)return true;
+ if(!a||!b||typeof a!=='object'||typeof b!=='object')return false;
+ if(Array.isArray(a)){if(!Array.isArray(b)||a.length!==b.length)return false;for(let i=0;i<a.length;i++)if(!sameValue(a[i],b[i]))return false;return true;}
+ if(Array.isArray(b))return false;
+ if(Object.getPrototypeOf(a)!==Object.prototype||Object.getPrototypeOf(b)!==Object.prototype)return JSON.stringify(a)===JSON.stringify(b);
+ let count=0;for(const key in a){if(!Object.hasOwn(b,key)||!sameValue(a[key],b[key]))return false;count++;}for(const key in b)count--;return count===0;
+}
 function changes(before, after) {
   const set = {}, remove = [];
   for (const key of Object.keys(after)) {
     const value = after[key], old = before[key];
     if (value === old) continue;
-    if (value && typeof value === "object" && JSON.stringify(value) === JSON.stringify(old)) continue;
+    if (value && typeof value === "object" && sameValue(value,old)) continue;
     set[key] = value;
   }
   for (const key of Object.keys(before)) if (!(key in after)) remove.push(key);

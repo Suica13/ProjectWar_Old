@@ -1,5 +1,6 @@
 // Chinese source labels are stable display keys; never use translations as save IDs.
 export const uiTerms = `
+性能统计|Performance statistics|パフォーマンス統計
 画面等级|Graphics quality|画質設定
 自动|Auto|自動
 高画质|High|高画質

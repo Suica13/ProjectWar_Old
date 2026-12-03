@@ -189,7 +189,7 @@ wss.on("connection", (ws, req) => {
   send(ws, { type: "welcome", id: ws.id, token:ws.token, resumed:!!previous });
   if (previous) {
     if(ws.room) lobby(ws.room);
-    if(ws.room?.world) send(ws,ws.room.world.snapshot());
+    if(ws.room?.world) send(ws,ws.room.world.snapshot({borrowed:true}));
     send(ws,{type:"resumed",playing:!!ws.room?.world});
   }
   ws.on("pong",()=>{ws.alive=true});
@@ -435,7 +435,7 @@ const timer = setInterval(() => {
             hasSnapshotBudget(ws,now,share) && (!ws.deltaStream || ws.sentFrame - ws.ackedFrame < window);
         });
         if (!peers.length) continue;
-        const snapshot=room.world.snapshot();
+        const snapshot=room.world.snapshot({borrowed:true});
         const full = peers.some(ws=>!ws.deltaStream)?JSON.stringify(snapshot):null;
         const shared = peers.some(ws => ws.deltaStream) ? compactActors(structuredClone(snapshot)) : null;
         const legacyPatches = new Map(), flightPatches = new Map(),actorPatchCache=new WeakMap();

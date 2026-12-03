@@ -41,59 +41,24 @@ export function sample(animation,time){
   }target[field]=value;
  }}return result;
 }
-export function transform(unit, layer, angle, pose) {
-  if (unit.rig?.version === 2) {
-    if (pose.$space !== "local") pose = localizePose(unit, pose);
-    if (!resolved.has(pose)) resolved.set(pose, resolveRig(unit, pose));
-    const b = resolved.get(pose)[layer.bone];
-    if (!b) throw Error(`Missing bone: ${layer.bone}`);
-    const r = angle + (b.dir * Math.PI) / 180,
-      o = layer.offset || {};
-    return {
-      x:
-        Math.cos(angle) * b.y -
-        Math.sin(angle) * b.x +
-        Math.cos(r) * (o.y || 0) -
-        Math.sin(r) * (o.x || 0),
-      y:
-        Math.sin(angle) * b.y +
-        Math.cos(angle) * b.x +
-        Math.sin(r) * (o.y || 0) +
-        Math.cos(r) * (o.x || 0) -
-        (layer.height || 0) -
-        b.height,
-      rotation: r + Math.PI / 2 + ((layer.rotation || 0) * Math.PI) / 180,
-      scaleX: (layer.scale ?? 1) * (layer.scaleX ?? 1),
-      scaleY: (layer.scale ?? 1) * (layer.scaleY ?? 1),
-    };
-  }
-  const b = unit.skeleton[layer.bone],
-    p = pose[layer.bone] || {},
-    rad = Math.PI / 180;
-  const bx = b.x + (p.x || 0),
-    by = b.y + (p.y || 0),
-    r =
-      angle +
-      ((b.endDirOffset || 0) + (b.drawDirOffset || 0) + (p.dir || 0)) * rad,
-    o = layer.offset || {};
-  return {
-    x:
-      Math.cos(angle) * by -
-      Math.sin(angle) * bx +
-      Math.cos(r) * (o.y || 0) -
-      Math.sin(r) * (o.x || 0),
-    y:
-      Math.sin(angle) * by +
-      Math.cos(angle) * bx +
-      Math.sin(r) * (o.y || 0) +
-      Math.cos(r) * (o.x || 0) -
-      (layer.height || 0) -
-      (p.height || 0),
-    rotation: r + Math.PI / 2 + (layer.rotation || 0) * rad,
-    scaleX: (layer.scale ?? 1) * (layer.scaleX ?? 1),
-    scaleY: (layer.scale ?? 1) * (layer.scaleY ?? 1),
-  };
+const worldBoneCache=new WeakMap(),localizedPoses=new WeakMap();
+export function transform(unit,layer,angle,pose){
+ if(unit.rig?.version===2&&pose.$space!=='local'){
+  let hit=localizedPoses.get(pose);if(!hit||hit.unit!==unit){hit={unit,pose:localizePose(unit,pose)};localizedPoses.set(pose,hit);}pose=hit.pose;
+ }
+ let cache=worldBoneCache.get(pose);
+ if(!cache||cache.unit!==unit){cache={unit,angle:NaN,bones:new Map()};worldBoneCache.set(pose,cache);}
+ if(cache.angle!==angle){cache.angle=angle;cache.co=Math.cos(angle);cache.si=Math.sin(angle);cache.bones.clear();}
+ let b=cache.bones.get(layer.bone);
+ if(!b){let x,y,dir,height;
+  if(unit.rig?.version===2){if(!resolved.has(pose))resolved.set(pose,resolveRig(unit,pose));const source=resolved.get(pose)[layer.bone];if(!source)throw Error(`Missing bone: ${layer.bone}`);x=source.x;y=source.y;dir=source.dir;height=source.height;}
+  else{const source=unit.skeleton[layer.bone],p=pose[layer.bone]||{};x=source.x+(p.x||0);y=source.y+(p.y||0);dir=(source.endDirOffset||0)+(source.drawDirOffset||0)+(p.dir||0);height=p.height||0;}
+  const r=angle+(unit.rig?.version===2?dir*Math.PI/180:dir*(Math.PI/180));b={x:cache.co*y-cache.si*x,y:cache.si*y+cache.co*x,r,c:Math.cos(r),s:Math.sin(r),height};cache.bones.set(layer.bone,b);
+ }
+ const o=layer.offset||{};
+ return {x:b.x+b.c*(o.y||0)-b.s*(o.x||0),y:b.y+b.s*(o.y||0)+b.c*(o.x||0)-(layer.height||0)-b.height,rotation:b.r+Math.PI/2+(unit.rig?.version===2?(layer.rotation||0)*Math.PI/180:(layer.rotation||0)*(Math.PI/180)),scaleX:(layer.scale??1)*(layer.scaleX??1),scaleY:(layer.scale??1)*(layer.scaleY??1)};
 }
+
 export function actorPose(data, a, time) {
   const clip = data.animations[meleeAction(data,a) ? "Common_Idle" : a.clip],
     elapsed = a.clip==='Common_Idle'&&!a.preview&&time<(a.idleSuppressedUntil||0)?0:Math.max(0, time - a.clipStart);
@@ -140,7 +105,7 @@ export function actorLocalPose(data, a, time) {
     return animationModel.unit.rig?.version===2&&override.space!=='local'?localizePose(animationModel.unit,pose):pose;
   }
 
-  if(a.counterStance&&!a.attack&&!a.stun&&a.hp>0)return actorLocalPose(data,{...a,counterStance:null,guarding:true},time);
+  if(a.counterStance&&!a.attack&&!a.stun&&a.hp>0)return actorLocalPose(data,{__proto__:a,counterStance:null,guarding:true},time);
   data = unitData(data, a);
   if(a.artillery&&!a.stun&&a.hp>0){
     const job=a.artillery,w=data.weapons[job.slot],age=Math.max(0,time-job.startedAt);
@@ -155,7 +120,7 @@ export function actorLocalPose(data, a, time) {
     return data.unit.rig?.version===1?pose:localizePose(data.unit,pose);
   }
   if(!a.secondaryPoseSample&&!a.entryActive&&!primaryPoseActive(data,a,time)&&!a.guarding&&!a.stun&&a.hp>0&&time<(a.secondaryClipUntil||0)){
-    const base=actorLocalPose(data,{...a,secondaryPoseSample:true},time),clip=data.animations[a.secondaryClip];
+    const base=actorLocalPose(data,{__proto__:a,secondaryPoseSample:true},time),clip=data.animations[a.secondaryClip];
     if(clip){const age=Math.max(0,time-a.secondaryClipStart),raw=sample(clip,age),shot=data.unit.rig?.version===1?raw:localizePose(data.unit,raw),pose={...base};
       for(const [bone,value]of Object.entries(shot))if(!a.moving||![...LOWER_BONES,"Pelvis","LeftLeg","RightLeg","LeftFoot","RightFoot"].includes(bone))pose[bone]=value;
       return blendPose(base,pose,Math.min(1,age/.06,Math.max(0,(a.secondaryClipUntil-time)/.12)));
@@ -165,14 +130,14 @@ export function actorLocalPose(data, a, time) {
   const landingAge=a.entryLandedAt==null?Infinity:time-a.entryLandedAt;
   if(!a.entryPoseSample && a.hp>0 && !a.stun && (a.entryActive||landingAge<LANDING_SETTLE)){
     const start=a.entryAnimationStart??a.clipStart,age=Math.max(0,time-start);
-    const base={...a,entryPoseSample:true,clipStart:start,locomotionStart:start,attack:null,boosting:true,moving:true};
+    const base={__proto__:a,entryPoseSample:true,clipStart:start,locomotionStart:start,attack:null,boosting:true,moving:true};
     const brakeAt=(ENTRY_STYLES[a.entryStyle]||ENTRY_STYLES.slide).duration*.75;
     const poseTime=a.entryActive?time:start+(ENTRY_STYLES[a.entryStyle]||ENTRY_STYLES.slide).duration;
-    const forward=actorLocalPose(data,{...base,moveAngle:a.angle},poseTime);
-    const reverse=actorLocalPose(data,{...base,moveAngle:a.angle+Math.PI,clipStart:start+brakeAt,locomotionStart:start+brakeAt},poseTime);
+    const forward=actorLocalPose(data,{__proto__:base,moveAngle:a.angle},poseTime);
+    const reverse=actorLocalPose(data,{__proto__:base,moveAngle:a.angle+Math.PI,clipStart:start+brakeAt,locomotionStart:start+brakeAt},poseTime);
     const braking=blendPose(forward,reverse,(age-brakeAt)/(.08/1.5));
     if(a.entryActive)return braking;
-    const grounded=actorLocalPose(data,{...a,entryPoseSample:true},time);
+    const grounded=actorLocalPose(data,{__proto__:a,entryPoseSample:true},time);
     // Keep braking through touchdown. New player actions can interrupt immediately.
     const acting=a.moving||a.attack||a.guarding||a.charging||a.scoped||a.reload>0||a.switchUntil>time;
     const progress=acting?landingAge/.08:Math.max(0,(landingAge-1)/(LANDING_SETTLE-1));
@@ -180,8 +145,8 @@ export function actorLocalPose(data, a, time) {
   }
   if(!a.restPoseSample&&!a.entryActive&&a.hp>0&&!a.stun&&!a.moving&&!a.boosting&&!a.flying&&!a.guarding&&!primaryPoseActive(data,a,time)&&time<(a.restPoseUntil||0)){
     const start=a.restPoseUntil-1.35,holdTime=start;
-    const from=actorLocalPose(data,{...a,restPoseSample:true,boosting:true,moving:true,locomotionStart:start-.2},holdTime);
-    const to=actorLocalPose(data,{...a,restPoseSample:true},time);
+    const from=actorLocalPose(data,{__proto__:a,restPoseSample:true,boosting:true,moving:true,locomotionStart:start-.2},holdTime);
+    const to=actorLocalPose(data,{__proto__:a,restPoseSample:true},time);
     return blendPose(from,to,(time-start-1)/.35);
   }
   const systemAge=time-(a.systemStartedAt??-100),systemClip=data.animations.Common_System_A;
@@ -345,7 +310,8 @@ export function originalPose(data, a, time) {
   );
   let once = a.hp <= 0 || !!a.stun;
   const locomotion = data.animations[key] || data.animations.Common_Idle;
-  const restingPose = sample(locomotion, key==='Common_Idle'&&!a.preview&&time<(a.idleSuppressedUntil||0)?0:elapsed % locomotion.duration);
+  const restTime=key==='Common_Idle'&&!a.preview&&time<(a.idleSuppressedUntil||0)?0:elapsed % locomotion.duration;
+  let restingPose;const restPose=()=>restingPose??=sample(locomotion,restTime);
   let shotAge = null;
 
   const shotHold = data.weapons[a.slot]?.shotHold??2;
@@ -393,10 +359,10 @@ export function originalPose(data, a, time) {
   if (a.attack?.skill) {
     const age = Math.max(0, time - a.clipStart);
     const weight = Math.min(1, age / 0.06, Math.max(0, (a.attack.duration - age) / 0.12));
-    pose = blendPose(restingPose, pose, weight);
+    pose = blendPose(restPose(), pose, weight);
   }
   if (shotAge !== null && shotAge > shotHold)
-    pose = blendPose(pose, restingPose, (shotAge - shotHold) / 0.12);
+    pose = blendPose(pose, restPose(), (shotAge - shotHold) / 0.12);
   if (
     meleeAction(data,a) &&
     a.meleeTransition &&
@@ -598,30 +564,28 @@ function visibilityVariables(a,data,time){
     sustainedThrust: !!data.unit.vehicleController&&data.unit.vehicleController.type!=='tank'&&a.hp>0&&a.moving&&!a.boosting || a.hoverMovement && onLand && a.moving && a.hp > 0,
   };
 }
+const layerRules=new WeakMap();
 export function visible(layer, a, data, time, vars) {
+  let rules=layerRules.get(layer);
+  if(!rules||rules.data!==data||rules.source!==layer.visibleWhen||a.preview){rules={data,source:layer.visibleWhen,conditions:Object.entries(layer.visibleWhen||{}),hover:/HoverMove/i.test(layer.texture||''),propulsion:/Boost|Thrust/.test(layer.name),ammoSlots:[],tetherSlot:-1};if(data&&(layer.ammoWeapon||layer.tetherWeapon))for(let i=0;i<data.weapons.length;i++){if(data.weapons[i].id===layer.ammoWeapon)rules.ammoSlots.push(i);if(data.weapons[i].id===layer.tetherWeapon&&rules.tetherSlot<0)rules.tetherSlot=i;}layerRules.set(layer,rules);}
+
   if(layer.shieldMounted&&!(a.shield>0))return false;
   if(layer.ammoWeapon&&data){
-    const slots=data.weapons.map((w,i)=>w.id===layer.ammoWeapon?i:-1).filter(i=>i>=0);
+    const slots=rules.ammoSlots;
     const loaded=slots.some(slot=>(a.ammo?.[slot]??data.weapons[slot].tuning?.magazine??0)>0&&!(a.reload>0&&a.reloadSlot===slot)&&!(a.secondaryReload>0&&a.secondaryReloadSlot===slot));
     if((layer.ammoState==='empty')===loaded)return false;
   }
-  if(layer.hidden||data?.unit.vehicleController&&/Boost|Thrust/.test(layer.name))return false;
-  if(/HoverMove/i.test(layer.texture||"")&&(!isHoverUnit(data?.unit)||a.inSpace||data?.battleMap?.environment==="space"||isSubmerged(data?.battleMap,a)||a.flying))return false;
+  if(layer.hidden||data?.unit.vehicleController&&rules.propulsion)return false;
+  if(rules.hover&&(!isHoverUnit(data?.unit)||a.inSpace||data?.battleMap?.environment==="space"||isSubmerged(data?.battleMap,a)||a.flying))return false;
   if(layer.tetherWeapon&&data){
-    const slot=data.weapons.findIndex(w=>w.id===layer.tetherWeapon),w=data.weapons[slot],tether=w?.projectile?.tether;
+    const slot=rules.tetherSlot,w=data.weapons[slot],tether=w?.projectile?.tether;
     const shot=a.lastShot?.[slot],age=time-shot;
     if(tether&&shot!=null&&age>=0&&age<w.tuning.range/w.tuning.speed+tether.hold+tether.retract)return false;
   }
-  if(!layer.visibleWhen||Object.keys(layer.visibleWhen).length===0)return true;
+  if(!rules.conditions.length)return true;
   vars??=visibilityVariables(a,data,time);
   if(a.hoverMovement&&!vars.onLand&&(layer.visibleWhen?.moving||layer.visibleWhen?.sustainedThrust))return false;
-  return Object.entries(layer.visibleWhen || {}).every(([k, v]) =>
-    Array.isArray(v)
-      ? v.includes(vars[k])
-      : v && typeof v === "object"
-        ? vars[k] !== v.not
-        : vars[k] === v,
-  );
+  for(const [k,v]of rules.conditions){if(Array.isArray(v)?!v.includes(vars[k]):v&&typeof v==='object'?vars[k]===v.not:vars[k]!==v)return false;}return true;
 }
 export async function loadImages(data) {
   const units = {},decoded=new Map();

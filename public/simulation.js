@@ -1,3 +1,4 @@
+import {ProjectilePool,compactProjectiles,copyProjectile} from './projectile-pool.js';
 import {hasCombatSkill,skillDpMultiplier,rearCritical,startEvasion,advanceEvasion} from './combat-skills.js';
 import {recoverStun} from './status-effects.js';
 import {formationEligibility} from './formation-rules.js';
@@ -170,8 +171,8 @@ export class World {
     this.aiSeed=Math.floor(Math.random()*4294967296);
     this.match = { remaining: 600, gauge: [5000, 5000], ended: false };
     this.actors = new Map();
-    this.actorGrid=new SpatialGrid(256);this.nearbyActors=[];this.interceptionGrids=new Map();this.nearbyInterceptors=[];
-    this.projectiles = [];
+    this.actorGrid=new SpatialGrid(256,true);this.nearbyActors=[];this.interceptionGrids=new Map();this.nearbyInterceptors=[];
+    this.projectiles = [];this.projectilePool=new ProjectilePool();
     this.events = [];
     this.serial = 0;
     this.points = (map?.points || []).map((p) => ({
@@ -747,7 +748,7 @@ export class World {
       primaryBarrel:a.shotBarrels?.[slot]??a.primaryBarrel,
     });
     if (isMeleeSlot(data,slot) || a.attack?.skill && !secondary) return;
-    if(w.flame){this.projectiles.push({id:++this.serial,owner:a.id,unitId:a.unitId,kit:a.kit,slot,team:a.team,x:muzzle.x,y:muzzle.y,angle:a.angle,speed:0,life:w.flame.duration,t:this.time,flame:true,elevation:a.elevation,pulses:0,hits:{}});return;}
+    if(w.flame){const p=this.projectilePool.acquire();p.id=++this.serial;p.owner=a.id;p.unitId=a.unitId;p.kit=a.kit;p.slot=slot;p.team=a.team;p.x=muzzle.x;p.y=muzzle.y;p.angle=a.angle;p.speed=0;p.life=w.flame.duration;p.t=this.time;p.flame=true;p.elevation=a.elevation;p.pulses=0;p.hits={};this.projectiles.push(p);return;}
     const full=(secondary?a.secondaryChargeMultiplier>1:a.attack?.chargeMultiplier>1);
     const shotSpeed=full?(w.fullCharge?.speed??t.speed*(w.chargeSeconds?1.25:1)):t.speed;
     const guidanceTarget=w.projectile?.homingTurnRate ? (secondary?(a.secondaryLockProgress>=1?a.secondaryLockTarget:null):followup?a.primaryGuidanceTarget:a.attack?.guidanceTarget)||null : null;
@@ -766,36 +767,20 @@ export class World {
       flightTime=Math.max(.001,Math.hypot(groundTarget.x-muzzle.x,groundTarget.y-muzzle.y)/shotSpeed);
     }
     // Use the same animated attachment transform as the renderer for emission.
-    for (let pellet = 0; pellet < (w.pellets || 1); pellet++)
-      this.projectiles.push({
-        id: ++this.serial,
-        owner: a.id,team:a.team,
-        target: guidanceTarget,
-        unitId: a.unitId,
-        transformed:!!a.transformed,kit:a.kit,elevation:a.elevation||0,initialElevation:a.elevation||0,
-        chargeMultiplier:secondary?(a.secondaryChargeMultiplier||1):a.attack?.chargeMultiplier||1,
-        slot,
-        x: muzzle.x,
-        y: muzzle.y,
-        angle:
-          shotAngle +
-          (w.pellets > 1
-            ? ((pellet / (w.pellets - 1) - 0.5) *
-                (w.projectile.spreadDegrees || 24) *
-                Math.PI) /
-              180
-            : 0),
-        hp: w.category === "missile" ? (w.projectile.hp??100) : undefined,
-        groundTarget,
-        flightRemaining:flightTime,
-        life: full&&w.fullCharge?w.fullCharge.lifetime:w.explicitLifetime?t.lifetime:(t.lifetime ?? t.range / t.speed)*(w.projectile?.tether?1:w.id==="ZN_MS_09_ChestBeam"?1:1.25)*(w.category==="cannon"?1.25:1),
-        t: this.time,
-        speed: shotSpeed*(1+(seededUnit(this.serial+7919)*2-1)*(w.projectile?.speedVariation||0)),
-      });
-    if(w.airBomb)for(const p of this.projectiles.filter(p=>p.owner===a.id&&p.t===this.time&&p.slot===slot))Object.assign(p,bombRelease(a,muzzle,w.airBomb.gravity));
-    if(w.mine)for(const p of this.projectiles.filter(p=>p.owner===a.id&&p.t===this.time&&p.slot===slot))Object.assign(p,{mine:true,x:a.x,y:a.y,speed:0,elevation:0,initialElevation:0,groundTarget:null});
+    const firstProjectile=this.projectiles.length;
+    for(let pellet=0;pellet<(w.pellets||1);pellet++){
+      const p=this.projectilePool.acquire();p.id=++this.serial;p.owner=a.id;p.team=a.team;p.target=guidanceTarget;p.unitId=a.unitId;
+      p.transformed=!!a.transformed;p.kit=a.kit;p.elevation=a.elevation||0;p.initialElevation=a.elevation||0;
+      p.chargeMultiplier=secondary?(a.secondaryChargeMultiplier||1):a.attack?.chargeMultiplier||1;p.slot=slot;p.x=muzzle.x;p.y=muzzle.y;
+      p.angle=shotAngle+(w.pellets>1?((pellet/(w.pellets-1)-.5)*(w.projectile.spreadDegrees||24)*Math.PI)/180:0);
+      p.hp=w.category==='missile'?(w.projectile.hp??100):undefined;p.groundTarget=groundTarget;p.flightRemaining=flightTime;
+      p.life=full&&w.fullCharge?w.fullCharge.lifetime:w.explicitLifetime?t.lifetime:(t.lifetime??t.range/t.speed)*(w.projectile?.tether?1:w.id==='ZN_MS_09_ChestBeam'?1:1.25)*(w.category==='cannon'?1.25:1);
+      p.t=this.time;p.speed=shotSpeed*(1+(seededUnit(this.serial+7919)*2-1)*(w.projectile?.speedVariation||0));this.projectiles.push(p);
+    }
+    if(w.airBomb)for(let j=firstProjectile;j<this.projectiles.length;j++)Object.assign(this.projectiles[j],bombRelease(a,muzzle,w.airBomb.gravity));
+    if(w.mine)for(let j=firstProjectile;j<this.projectiles.length;j++)Object.assign(this.projectiles[j],{mine:true,x:a.x,y:a.y,speed:0,elevation:0,initialElevation:0,groundTarget:null});
     if(w.mortar&&a.artillery){const job=a.artillery,spec=w.mortar;
-      for(const p of this.projectiles.filter(p=>p.owner===a.id&&p.t===this.time&&p.slot===slot&&!p.artillery)){
+      for(let j=firstProjectile;j<this.projectiles.length;j++){const p=this.projectiles[j];
        const offset=mortarOffset(p.id,spec.radius);
        const x=Math.max(0,Math.min(this.map?.width??10000,job.x+offset.x)),y=Math.max(0,Math.min(this.map?.height??10000,job.y+offset.y));
        Object.assign(p,{artillery:true,x,y,groundTarget:{x,y},flightRemaining:spec.delay,life:spec.delay+.1,speed:0,angle:Math.PI/2,elevation:0,initialElevation:0});
@@ -1658,15 +1643,14 @@ export class World {
     }
     const live = [...this.actors.values()].filter((a) => this.hittable(a));
     const actorOrder=new Map(live.map((a,i)=>[a,i]));
-    const collidable=new Set(live.filter(a=>!a.clash&&!noMovementCollision(unitData(this.data,a).unit,a)));
+    const collidable=live.filter(a=>!a.clash&&!noMovementCollision(unitData(this.data,a).unit,a));
     for (let pass = 0; pass < (this.map?.environment==='space'?0:4); pass++)
-      for (let i = 0; i < live.length; i++)
-        for (let j = i + 1; j < live.length; j++) {
-          const a = live[i],
-            b = live[j],
+      for (let i = 0; i < collidable.length; i++)
+        for (let j = i + 1; j < collidable.length; j++) {
+          const a = collidable[i],
+            b = collidable[j],
             dx = b.x - a.x,
             dy = b.y - a.y;
-          if(!collidable.has(a)||!collidable.has(b))continue;
           if(Math.abs(dx)>=TUNING.radius*2||Math.abs(dy)>=TUNING.radius*2)continue;
           const d = Math.hypot(dx, dy);
           if (d >= TUNING.radius * 2) continue;
@@ -1962,10 +1946,12 @@ export class World {
         }
       }
     }
-    this.projectiles = this.projectiles.filter((p) => p.life > 0);
+    this.retainProjectiles(p=>p.life>0);
     this.finishMatch();
   }
-  snapshot({local=false}={}) {
+  retainProjectiles(keep){return compactProjectiles(this.projectiles,this.projectilePool,keep);}
+  clearProjectiles(){this.retainProjectiles(()=>false);}
+  snapshot({local=false,borrowed=false}={}) {
     return {
       type: "state",
       time: this.time,
@@ -1976,7 +1962,7 @@ export class World {
         .map((o) => ({ id: o.id, hp: o.hp })),
       killFeed: this.killFeed,
       actors: [...this.actors.values()].map(actor=>{if(local)return {...actor};const wire={};for(const key of Object.keys(actor))if(key!=='input'&&!/^ai[A-Z]/.test(key))wire[key]=actor[key];return wire;}),
-      projectiles: this.projectiles,
+      projectiles: borrowed?this.projectiles:this.projectiles.map(copyProjectile),
       events: this.events,
     };
   }

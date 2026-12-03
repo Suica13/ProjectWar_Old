@@ -18,6 +18,7 @@ export class BattleAudio {
       meleeClashWin:{...data.audio.chargeReady,file:'sounds/MeleeSuppressionSuccess.wav'},
       meleeClashDraw:{file:'sounds/Daze_1.ogg',volume:.45},
     });
+    this.voices=new Set();this.nodePool=[];this.recentSounds=new Map();this.droppedVoices=0;
     this.clashLoops=new Map();
     this.context = null;
     this.buffers = new Map();
@@ -93,12 +94,10 @@ export class BattleAudio {
       ? Math.hypot(point.x - listener.x, point.y - listener.y)
       : 0;
     if (distance > 1500) return null;
-    const source = this.context.createBufferSource(),
-      gain = this.context.createGain(),
-      pan = this.context.createStereoPanner();
-    source.buffer = buffer;
-    source.loop = loop;
-    gain.gain.value = Math.min(
+    const systemSound=['warning','kill','empty','chargeReady','missileLockReady','meleeClash','meleeClashWin','meleeClashDraw'].some(key=>sound===this.data.audio[key]);
+    const bypass=systemSound||['system','voice','cv','music'].includes(sound.channel||channel);
+    const own=!listener||point?.id===listener.id||point?.actor===listener.id;
+    const loudness = Math.min(
       1,
       ((sound.volume ?? 0.5) *
         multiplier *
@@ -111,11 +110,20 @@ export class BattleAudio {
         )) /
         (1 + (distance / 650) ** 2),
     );
+    if(loudness<=.001)return null;
+    const now=this.context.currentTime;
+    if(!own&&!bypass){
+      const key=sound.file+':'+Math.floor((point.x||0)/300)+':'+Math.floor((point.y||0)/300);
+      const last=this.recentSounds.get(key)??-Infinity;
+      if(this.voices.size>=32||!loop&&now-last<.04){this.droppedVoices++;return null;}
+      this.recentSounds.set(key,now);if(this.recentSounds.size>256)this.recentSounds.delete(this.recentSounds.keys().next().value);
+    }
+    const source=this.context.createBufferSource(),nodes=this.nodePool.pop(),gain=nodes?.gain||this.context.createGain(),pan=nodes?.pan||this.context.createStereoPanner();
+    gain.gain.cancelScheduledValues(now);pan.pan.cancelScheduledValues(now);gain.gain.value=loudness;
+    source.buffer=buffer;source.loop=loop;
     pan.pan.value = listener
       ? Math.max(-0.85, Math.min(0.85, (point.x - listener.x) / 900))
       : 0;
-    const systemSound=['warning','kill','empty','chargeReady','missileLockReady'].some(key=>sound===this.data.audio[key]);
-    const bypass=systemSound||['system','voice','cv','music'].includes(sound.channel||channel);
     source.connect(gain).connect(pan).connect(bypass?this.context.destination:this.worldFilter||this.context.destination);
     source.start();
     if (sound === this.data.audio.reloadStart) this.counts.reloadStart++;
@@ -136,10 +144,12 @@ export class BattleAudio {
         source.stop(this.context.currentTime + 0.06);
       },
     };
+    this.voices.add(voice);
     source.onended = () => {
+      voice.stopped=true;this.voices.delete(voice);
       source.disconnect();
       gain.disconnect();
-      pan.disconnect();
+      pan.disconnect();if(this.nodePool.length<48)this.nodePool.push({gain,pan});
     };
     return voice;
   }
@@ -156,7 +166,7 @@ export class BattleAudio {
       if(distance>1500)continue;activeClashes.add(c.id);
       if(!this.clashLoops.has(c.id)){const voice=this.play(this.data.audio.meleeClashLoop,point,listener,1,true);if(voice)this.clashLoops.set(c.id,voice);}
       const voice=this.clashLoops.get(c.id);
-      if(voice&&this.context){voice.gain.gain.setTargetAtTime(this.data.audio.meleeClashLoop.volume*volume('sfx')/(1+(distance/650)**2),this.context.currentTime,.03);voice.pan.pan.setTargetAtTime(listener?Math.max(-.85,Math.min(.85,(point.x-listener.x)/900)):0,this.context.currentTime,.03);}
+      if(voice&&this.context&&time>=(voice.mixAt??-Infinity)){voice.mixAt=time+1/30;voice.gain.gain.setTargetAtTime(this.data.audio.meleeClashLoop.volume*volume('sfx')/(1+(distance/650)**2),this.context.currentTime,.03);voice.pan.pan.setTargetAtTime(listener?Math.max(-.85,Math.min(.85,(point.x-listener.x)/900)):0,this.context.currentTime,.03);}
     }
     for(const [id,voice]of this.clashLoops)if(!activeClashes.has(id)){voice.stop();this.clashLoops.delete(id);}
     const threatened =
@@ -173,6 +183,9 @@ export class BattleAudio {
     const active = new Set();
     for (const a of actors) {
       active.add(a.id);
+      if(!enabled||(listener&&Math.hypot(a.x-listener.x,a.y-listener.y)>1500)){
+        this.steps.get(a.id)?.voice?.stop();this.steps.delete(a.id);this.loops.get(a.id)?.stop();this.loops.delete(a.id);continue;
+      }
       const model=unitData(this.data,a),space=a.inSpace||this.data.battleMap?.environment==='space',tank=isTankUnit(model.unit),hover=isHoverUnit(model.unit);
       const walking = model.unit.vehicleController?.type!=='ship'&&!space&&!hover&&!a.flying && enabled && a.hp > 0 && a.moving && !a.boosting;
       const previous = this.steps.get(a.id);
@@ -188,7 +201,7 @@ export class BattleAudio {
         const contacts=tank?[0]:clipContacts(clip,cycle,this.data.audio.footstep.contacts);
         const serial =
           Math.floor(elapsed / cycle) * contacts.length +
-          contacts.filter((t) => elapsed % cycle >= t).length;
+          contactCount(contacts,elapsed % cycle);
         if (
           previous &&
           previous.start === a.walkStart &&
@@ -216,7 +229,7 @@ export class BattleAudio {
         previous.voice?.stop();
         this.steps.delete(a.id);
       }
-      if (enabled && a.hp > 0 && a.moving && (space ? a.boosting : a.flying || (a.boosting || hover) && a.moving)) {
+      if (enabled && a.hp > 0 && a.moving && (!listener||Math.hypot(a.x-listener.x,a.y-listener.y)<=1500) && (space ? a.boosting : a.flying || (a.boosting || hover) && a.moving)) {
         if (!this.loops.has(a.id)) {
           const voice = this.play(
             this.data.audio.boost,
@@ -228,7 +241,8 @@ export class BattleAudio {
           if (voice) this.loops.set(a.id, voice);
         }
         const voice = this.loops.get(a.id);
-        if (voice && listener && this.context) {
+        if (voice && listener && this.context && time >= (voice.mixAt ?? -Infinity)) {
+          voice.mixAt = time + 1/30;
           const distance = Math.hypot(a.x - listener.x, a.y - listener.y);
           voice.gain.gain.setTargetAtTime(
             (this.data.audio.boost.volume * (space?.23:.35) * volume("propulsion")) /
@@ -259,6 +273,7 @@ export class BattleAudio {
       }
   }
   silence() {
+    for(const voice of this.voices)voice.stop();this.recentSounds.clear();
     this.lastWarning = undefined;
     this.wasThreatened = false;
     for (const s of this.steps.values()) s.voice?.stop();
@@ -269,3 +284,5 @@ export class BattleAudio {
     this.loops.clear();
   }
 }
+
+function contactCount(contacts,phase){let count=0;for(const t of contacts)if(phase>=t)count++;return count;}

@@ -1,0 +1,1846 @@
+{
+  "note": "Desktop headless measurements; not Android certification. Performance-profile baseline was capped at 30 FPS and dynamically reduced resolution. GPU label runs are later candidates; compare controlled high-quality results separately.",
+  "runs": [
+    {
+      "tag": "final-edge-baseline",
+      "stages": {
+        "setup": {
+          "ms": 32.90000247955322,
+          "count": 589
+        },
+        "map and interest": {
+          "ms": 651.4999995231628,
+          "count": 589
+        },
+        "ground and shadows": {
+          "ms": 1499.5000052452087,
+          "count": 589
+        },
+        "units": {
+          "ms": 2663.4999980926514,
+          "count": 589
+        },
+        "projectiles/effects": {
+          "ms": 309.4000005722046,
+          "count": 589
+        },
+        "gpu flush": {
+          "ms": 6.399998664855957,
+          "count": 589
+        },
+        "hud canvas": {
+          "ms": 207,
+          "count": 589
+        }
+      },
+      "wallSeconds": 8.0175,
+      "simulationSeconds": 8.016666666666907,
+      "presentations": 589,
+      "fps": 73.46429685063923,
+      "renderMeanMs": 9.242275057502837,
+      "p95FrameMs": 18,
+      "graphics": {
+        "backend": "webgl",
+        "error": null,
+        "contextLost": false,
+        "drawCalls": 393,
+        "quads": 1987,
+        "uploads": 0,
+        "textureBytes": 38031088,
+        "renderTargetBytes": 1316640
+      },
+      "actors": 50,
+      "override": null,
+      "releasedUnits": 23,
+      "browser": "edge",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x00002489) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "simulationSpeed": 0.9998960607005809,
+      "baseline": "tmp/performance/v038-public",
+      "throttle": 1,
+      "scenario": "dense",
+      "mixed": false,
+      "quality": "high",
+      "errors": []
+    },
+    {
+      "tag": "final-edge-current",
+      "stages": {
+        "setup": {
+          "ms": 85.5999984741211,
+          "count": 1110
+        },
+        "map and interest": {
+          "ms": 454.4000072479248,
+          "count": 1110
+        },
+        "ground and shadows": {
+          "ms": 2186.799988746643,
+          "count": 1110
+        },
+        "units": {
+          "ms": 2269.999999523163,
+          "count": 1110
+        },
+        "projectiles/effects": {
+          "ms": 645.8000078201294,
+          "count": 1110
+        },
+        "gpu flush": {
+          "ms": 11.300003051757812,
+          "count": 1110
+        },
+        "hud canvas": {
+          "ms": 321.7999839782715,
+          "count": 1110
+        }
+      },
+      "wallSeconds": 8.007299999713897,
+      "simulationSeconds": 8.016666666666907,
+      "presentations": 1110,
+      "fps": 138.62350605568176,
+      "renderMeanMs": 5.513153153926402,
+      "p95FrameMs": 9,
+      "graphics": {
+        "simulationThread": "worker",
+        "simulationMetrics": {
+          "ticks": 783,
+          "stepMs": 1681.9000039100647,
+          "maxStepMs": 16.699999809265137,
+          "publishMs": 755.5999965667725,
+          "publishes": 381
+        },
+        "snapshotAge": 14,
+        "snapshotWallTime": 1796332154165,
+        "backend": "webgl",
+        "error": null,
+        "contextLost": false,
+        "drawCalls": 124,
+        "quads": 2147,
+        "uploads": 0,
+        "textureBytes": 37662160,
+        "instancedParticles": 377,
+        "visibleActors": 50,
+        "visibleProjectiles": 12,
+        "renderTargetBytes": 1316640
+      },
+      "actors": 50,
+      "override": null,
+      "releasedUnits": 23,
+      "browser": "edge",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x00002489) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "simulationSpeed": 1.0011697659577317,
+      "baseline": "working-tree",
+      "throttle": 1,
+      "scenario": "dense",
+      "mixed": false,
+      "quality": "high",
+      "errors": []
+    },
+    {
+      "tag": "final-gecko-baseline",
+      "stages": {
+        "setup": {
+          "ms": 111,
+          "count": 345
+        },
+        "map and interest": {
+          "ms": 540,
+          "count": 345
+        },
+        "ground and shadows": {
+          "ms": 1289,
+          "count": 345
+        },
+        "units": {
+          "ms": 2287,
+          "count": 345
+        },
+        "projectiles/effects": {
+          "ms": 273,
+          "count": 345
+        },
+        "gpu flush": {
+          "ms": 6,
+          "count": 345
+        },
+        "hud canvas": {
+          "ms": 365,
+          "count": 345
+        }
+      },
+      "wallSeconds": 8.006,
+      "simulationSeconds": 8.00000000000024,
+      "presentations": 345,
+      "fps": 43.09268048963278,
+      "renderMeanMs": 14.655072463768116,
+      "p95FrameMs": 34,
+      "graphics": {
+        "backend": "webgl",
+        "error": null,
+        "contextLost": false,
+        "drawCalls": 391,
+        "quads": 1995,
+        "uploads": 0,
+        "textureBytes": 38031088,
+        "renderTargetBytes": 1316640
+      },
+      "actors": 50,
+      "override": null,
+      "releasedUnits": 23,
+      "browser": "firefox",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:157.0) Gecko/20100101 Firefox/157.0",
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar"
+      },
+      "simulationSpeed": 0.9992505620784711,
+      "baseline": "tmp/performance/v038-public",
+      "throttle": 1,
+      "scenario": "dense",
+      "mixed": false,
+      "quality": "high",
+      "errors": []
+    },
+    {
+      "tag": "final-gecko-current",
+      "stages": {
+        "setup": {
+          "ms": 203,
+          "count": 614
+        },
+        "map and interest": {
+          "ms": 385,
+          "count": 614
+        },
+        "ground and shadows": {
+          "ms": 2050,
+          "count": 614
+        },
+        "units": {
+          "ms": 2260,
+          "count": 614
+        },
+        "projectiles/effects": {
+          "ms": 500,
+          "count": 614
+        },
+        "gpu flush": {
+          "ms": 18,
+          "count": 614
+        },
+        "hud canvas": {
+          "ms": 721,
+          "count": 614
+        }
+      },
+      "wallSeconds": 8.009,
+      "simulationSeconds": 8.00000000000024,
+      "presentations": 614,
+      "fps": 76.66375327756273,
+      "renderMeanMs": 10.5814332247557,
+      "p95FrameMs": 18,
+      "graphics": {
+        "simulationThread": "worker",
+        "simulationMetrics": {
+          "ticks": 782,
+          "stepMs": 2424,
+          "maxStepMs": 22,
+          "publishMs": 951,
+          "publishes": 393
+        },
+        "snapshotAge": 39,
+        "snapshotWallTime": 1796332193048,
+        "backend": "webgl",
+        "error": null,
+        "contextLost": false,
+        "drawCalls": 113,
+        "quads": 2614,
+        "uploads": 0,
+        "textureBytes": 34412160,
+        "instancedParticles": 586,
+        "visibleActors": 50,
+        "visibleProjectiles": 3,
+        "renderTargetBytes": 1316640
+      },
+      "actors": 50,
+      "override": null,
+      "releasedUnits": 23,
+      "browser": "firefox",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:157.0) Gecko/20100101 Firefox/157.0",
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar"
+      },
+      "simulationSpeed": 0.9988762642028017,
+      "baseline": "working-tree",
+      "throttle": 1,
+      "scenario": "dense",
+      "mixed": false,
+      "quality": "high",
+      "errors": []
+    },
+    {
+      "tag": "dpr3-performance-baseline",
+      "stages": {
+        "setup": {
+          "ms": 15.299997806549072,
+          "count": 240
+        },
+        "map and interest": {
+          "ms": 312.0000014305115,
+          "count": 240
+        },
+        "ground and shadows": {
+          "ms": 558.800000667572,
+          "count": 240
+        },
+        "units": {
+          "ms": 855.6999936103821,
+          "count": 240
+        },
+        "projectiles/effects": {
+          "ms": 148.10000610351562,
+          "count": 240
+        },
+        "gpu flush": {
+          "ms": 3.099998950958252,
+          "count": 240
+        },
+        "hud canvas": {
+          "ms": 88.7000036239624,
+          "count": 240
+        }
+      },
+      "wallSeconds": 8.000400000095368,
+      "simulationSeconds": 8.00000000000024,
+      "presentations": 240,
+      "fps": 29.998500074638656,
+      "renderMeanMs": 8.386666655540466,
+      "p95FrameMs": 15.599999904632568,
+      "graphics": {
+        "backend": "webgl",
+        "error": null,
+        "contextLost": false,
+        "drawCalls": 387,
+        "quads": 1982,
+        "uploads": 0,
+        "textureBytes": 43933552,
+        "renderTargetBytes": 3053160
+      },
+      "actors": 50,
+      "override": null,
+      "releasedUnits": 23,
+      "browser": "edge",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "devicePixelRatio": 3,
+        "canvas": {
+          "width": 1285,
+          "height": 594
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x00002489) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "simulationSpeed": 0.9999500024879852,
+      "baseline": "tmp/performance/v038-public",
+      "throttle": 1,
+      "scenario": "dense",
+      "mixed": false,
+      "quality": "performance",
+      "errors": []
+    },
+    {
+      "tag": "dpr3-performance-current",
+      "stages": {
+        "setup": {
+          "ms": 66.60000514984131,
+          "count": 1145
+        },
+        "map and interest": {
+          "ms": 354.1000018119812,
+          "count": 1145
+        },
+        "ground and shadows": {
+          "ms": 1601.700002670288,
+          "count": 1145
+        },
+        "units": {
+          "ms": 1775.3999972343445,
+          "count": 1145
+        },
+        "projectiles/effects": {
+          "ms": 535.3000054359436,
+          "count": 1145
+        },
+        "gpu flush": {
+          "ms": 7.999999046325684,
+          "count": 1145
+        },
+        "hud canvas": {
+          "ms": 262.6000032424927,
+          "count": 1145
+        }
+      },
+      "wallSeconds": 8.004699999809265,
+      "simulationSeconds": 7.983333333333572,
+      "presentations": 1145,
+      "fps": 143.0409634373909,
+      "renderMeanMs": 4.118340617600487,
+      "p95FrameMs": 7.800000190734863,
+      "graphics": {
+        "simulationThread": "worker",
+        "simulationMetrics": {
+          "ticks": 781,
+          "stepMs": 1447.7000064849854,
+          "maxStepMs": 15.299999713897705,
+          "publishMs": 658.6999974250793,
+          "publishes": 385
+        },
+        "snapshotAge": 28,
+        "snapshotWallTime": 1796332314123,
+        "backend": "webgl",
+        "error": null,
+        "contextLost": false,
+        "drawCalls": 118,
+        "quads": 2003,
+        "uploads": 0,
+        "textureBytes": 67338752,
+        "instancedParticles": 309,
+        "visibleActors": 50,
+        "visibleProjectiles": 11,
+        "renderTargetBytes": 10095840
+      },
+      "actors": 50,
+      "override": null,
+      "releasedUnits": 23,
+      "browser": "edge",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "devicePixelRatio": 3,
+        "canvas": {
+          "width": 2337,
+          "height": 1080
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x00002489) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "simulationSpeed": 0.9973307348837306,
+      "baseline": "working-tree",
+      "throttle": 1,
+      "scenario": "dense",
+      "mixed": false,
+      "quality": "performance",
+      "errors": []
+    },
+    {
+      "tag": "dpr3-gecko-performance-baseline",
+      "stages": {
+        "setup": {
+          "ms": 171,
+          "count": 239
+        },
+        "map and interest": {
+          "ms": 415,
+          "count": 239
+        },
+        "ground and shadows": {
+          "ms": 849,
+          "count": 239
+        },
+        "units": {
+          "ms": 1442,
+          "count": 239
+        },
+        "projectiles/effects": {
+          "ms": 206,
+          "count": 239
+        },
+        "gpu flush": {
+          "ms": 8,
+          "count": 239
+        },
+        "hud canvas": {
+          "ms": 242,
+          "count": 239
+        }
+      },
+      "wallSeconds": 8.008,
+      "simulationSeconds": 8.016666666666907,
+      "presentations": 239,
+      "fps": 29.84515484515485,
+      "renderMeanMs": 14.648535564853557,
+      "p95FrameMs": 24,
+      "graphics": {
+        "backend": "webgl",
+        "error": null,
+        "contextLost": false,
+        "drawCalls": 387,
+        "quads": 1977,
+        "uploads": 0,
+        "textureBytes": 43933552,
+        "renderTargetBytes": 3053160
+      },
+      "actors": 50,
+      "override": null,
+      "releasedUnits": 23,
+      "browser": "firefox",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:157.0) Gecko/20100101 Firefox/157.0",
+        "devicePixelRatio": 3,
+        "canvas": {
+          "width": 1285,
+          "height": 594
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar"
+      },
+      "simulationSpeed": 1.0010822510822812,
+      "baseline": "tmp/performance/v038-public",
+      "throttle": 1,
+      "scenario": "dense",
+      "mixed": false,
+      "quality": "performance",
+      "errors": []
+    },
+    {
+      "tag": "dpr3-gecko-performance-current",
+      "stages": {
+        "setup": {
+          "ms": 1100,
+          "count": 506
+        },
+        "map and interest": {
+          "ms": 450,
+          "count": 506
+        },
+        "ground and shadows": {
+          "ms": 1601,
+          "count": 506
+        },
+        "units": {
+          "ms": 1722,
+          "count": 506
+        },
+        "projectiles/effects": {
+          "ms": 415,
+          "count": 506
+        },
+        "gpu flush": {
+          "ms": 13,
+          "count": 506
+        },
+        "hud canvas": {
+          "ms": 1017,
+          "count": 506
+        }
+      },
+      "wallSeconds": 8.009,
+      "simulationSeconds": 8.000000000000238,
+      "presentations": 506,
+      "fps": 63.178923710825316,
+      "renderMeanMs": 13.328063241106719,
+      "p95FrameMs": 21,
+      "graphics": {
+        "simulationThread": "worker",
+        "simulationMetrics": {
+          "ticks": 781,
+          "stepMs": 2683,
+          "maxStepMs": 21,
+          "publishMs": 978,
+          "publishes": 387
+        },
+        "snapshotAge": 43,
+        "snapshotWallTime": 1796332353133,
+        "backend": "webgl",
+        "error": null,
+        "contextLost": false,
+        "drawCalls": 111,
+        "quads": 2595,
+        "uploads": 0,
+        "textureBytes": 67338752,
+        "instancedParticles": 585,
+        "visibleActors": 50,
+        "visibleProjectiles": 4,
+        "renderTargetBytes": 10095840
+      },
+      "actors": 50,
+      "override": null,
+      "releasedUnits": 23,
+      "browser": "firefox",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:157.0) Gecko/20100101 Firefox/157.0",
+        "devicePixelRatio": 3,
+        "canvas": {
+          "width": 2337,
+          "height": 1080
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar"
+      },
+      "simulationSpeed": 0.9988762642028015,
+      "baseline": "working-tree",
+      "throttle": 1,
+      "scenario": "dense",
+      "mixed": false,
+      "quality": "performance",
+      "errors": []
+    },
+    {
+      "tag": "gpu-labels-gecko",
+      "stages": {
+        "setup": {
+          "ms": 1178,
+          "count": 541
+        },
+        "map and interest": {
+          "ms": 430,
+          "count": 541
+        },
+        "ground and shadows": {
+          "ms": 1895,
+          "count": 541
+        },
+        "units": {
+          "ms": 1977,
+          "count": 541
+        },
+        "projectiles/effects": {
+          "ms": 449,
+          "count": 541
+        },
+        "gpu flush": {
+          "ms": 10,
+          "count": 541
+        },
+        "hud canvas": {
+          "ms": 274,
+          "count": 541
+        }
+      },
+      "wallSeconds": 8.012,
+      "simulationSeconds": 8.033333333333575,
+      "presentations": 541,
+      "fps": 67.52371442835747,
+      "renderMeanMs": 12.404805914972274,
+      "p95FrameMs": 19,
+      "graphics": {
+        "simulationThread": "worker",
+        "simulationMetrics": {
+          "ticks": 784,
+          "stepMs": 2700,
+          "maxStepMs": 22,
+          "publishMs": 1032,
+          "publishes": 388
+        },
+        "snapshotAge": 31,
+        "snapshotWallTime": 1796332486842,
+        "backend": "webgl",
+        "error": null,
+        "contextLost": false,
+        "drawCalls": 118,
+        "quads": 2722,
+        "uploads": 0,
+        "textureBytes": 67338752,
+        "instancedParticles": 568,
+        "visibleActors": 50,
+        "visibleProjectiles": 5,
+        "renderTargetBytes": 10095840
+      },
+      "actors": 50,
+      "override": null,
+      "releasedUnits": 23,
+      "browser": "firefox",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:157.0) Gecko/20100101 Firefox/157.0",
+        "devicePixelRatio": 3,
+        "canvas": {
+          "width": 2337,
+          "height": 1080
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar"
+      },
+      "simulationSpeed": 1.0026626726577101,
+      "baseline": "working-tree",
+      "throttle": 1,
+      "scenario": "dense",
+      "mixed": false,
+      "quality": "performance",
+      "errors": []
+    },
+    {
+      "tag": "gpu-labels-edge",
+      "stages": {
+        "setup": {
+          "ms": 87.19999599456787,
+          "count": 1140
+        },
+        "map and interest": {
+          "ms": 457.8000011444092,
+          "count": 1140
+        },
+        "ground and shadows": {
+          "ms": 1925.1000022888184,
+          "count": 1140
+        },
+        "units": {
+          "ms": 2125.499990463257,
+          "count": 1140
+        },
+        "projectiles/effects": {
+          "ms": 622.3999996185303,
+          "count": 1140
+        },
+        "gpu flush": {
+          "ms": 10.500000953674316,
+          "count": 1140
+        },
+        "hud canvas": {
+          "ms": 216.90000534057617,
+          "count": 1140
+        }
+      },
+      "wallSeconds": 8.001099999904632,
+      "simulationSeconds": 8.00000000000024,
+      "presentations": 1140,
+      "fps": 142.4804089454685,
+      "renderMeanMs": 4.919561399075023,
+      "p95FrameMs": 8.700000286102295,
+      "graphics": {
+        "simulationThread": "worker",
+        "simulationMetrics": {
+          "ticks": 782,
+          "stepMs": 1654.7000012397766,
+          "maxStepMs": 15.900000095367432,
+          "publishMs": 778.7999954223633,
+          "publishes": 385
+        },
+        "snapshotAge": 25,
+        "snapshotWallTime": 1796332504530,
+        "backend": "webgl",
+        "error": null,
+        "contextLost": false,
+        "drawCalls": 123,
+        "quads": 2119,
+        "uploads": 0,
+        "textureBytes": 67338752,
+        "instancedParticles": 288,
+        "visibleActors": 50,
+        "visibleProjectiles": 11,
+        "renderTargetBytes": 10095840
+      },
+      "actors": 50,
+      "override": null,
+      "releasedUnits": 23,
+      "browser": "edge",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "devicePixelRatio": 3,
+        "canvas": {
+          "width": 2337,
+          "height": 1080
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x00002489) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "simulationSpeed": 0.9998625189155984,
+      "baseline": "working-tree",
+      "throttle": 1,
+      "scenario": "dense",
+      "mixed": false,
+      "quality": "performance",
+      "errors": []
+    },
+    {
+      "tag": "shipped-edge-high",
+      "stages": {
+        "setup": {
+          "ms": 91.79999351501465,
+          "count": 1097
+        },
+        "map and interest": {
+          "ms": 475.80000591278076,
+          "count": 1097
+        },
+        "ground and shadows": {
+          "ms": 2158.2000002861023,
+          "count": 1097
+        },
+        "units": {
+          "ms": 2344.300009250641,
+          "count": 1097
+        },
+        "projectiles/effects": {
+          "ms": 682.299985408783,
+          "count": 1097
+        },
+        "gpu flush": {
+          "ms": 12.900001049041748,
+          "count": 1097
+        },
+        "hud canvas": {
+          "ms": 225.60000562667847,
+          "count": 1097
+        }
+      },
+      "wallSeconds": 8.0025,
+      "simulationSeconds": 8.000000000000238,
+      "presentations": 1097,
+      "fps": 137.08216182442987,
+      "renderMeanMs": 5.610847763506629,
+      "p95FrameMs": 9.5,
+      "graphics": {
+        "simulationThread": "worker",
+        "simulationMetrics": {
+          "ticks": 781,
+          "stepMs": 1712.3000044822693,
+          "maxStepMs": 20.59999990463257,
+          "publishMs": 792.2999963760376,
+          "publishes": 383
+        },
+        "snapshotAge": 25,
+        "snapshotWallTime": 1796332659170,
+        "backend": "webgl",
+        "error": null,
+        "contextLost": false,
+        "drawCalls": 121,
+        "quads": 2142,
+        "uploads": 0,
+        "textureBytes": 37662160,
+        "instancedParticles": 304,
+        "visibleActors": 50,
+        "visibleProjectiles": 11,
+        "renderTargetBytes": 1316640
+      },
+      "actors": 50,
+      "override": null,
+      "releasedUnits": 23,
+      "browser": "edge",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "devicePixelRatio": 1,
+        "canvas": {
+          "width": 844,
+          "height": 390
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x00002489) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "simulationSpeed": 0.9996875976257718,
+      "baseline": "working-tree",
+      "throttle": 1,
+      "scenario": "dense",
+      "mixed": false,
+      "quality": "high",
+      "errors": []
+    },
+    {
+      "tag": "shipped-gecko-high",
+      "stages": {
+        "setup": {
+          "ms": 217,
+          "count": 653
+        },
+        "map and interest": {
+          "ms": 428,
+          "count": 653
+        },
+        "ground and shadows": {
+          "ms": 2174,
+          "count": 653
+        },
+        "units": {
+          "ms": 2408,
+          "count": 653
+        },
+        "projectiles/effects": {
+          "ms": 533,
+          "count": 653
+        },
+        "gpu flush": {
+          "ms": 22,
+          "count": 653
+        },
+        "hud canvas": {
+          "ms": 297,
+          "count": 653
+        }
+      },
+      "wallSeconds": 8.002,
+      "simulationSeconds": 8.000000000000238,
+      "presentations": 653,
+      "fps": 81.60459885028742,
+      "renderMeanMs": 9.937212863705973,
+      "p95FrameMs": 17,
+      "graphics": {
+        "simulationThread": "worker",
+        "simulationMetrics": {
+          "ticks": 781,
+          "stepMs": 2470,
+          "maxStepMs": 21,
+          "publishMs": 975,
+          "publishes": 391
+        },
+        "snapshotAge": 38,
+        "snapshotWallTime": 1796332679287,
+        "backend": "webgl",
+        "error": null,
+        "contextLost": false,
+        "drawCalls": 116,
+        "quads": 2678,
+        "uploads": 0,
+        "textureBytes": 34412160,
+        "instancedParticles": 555,
+        "visibleActors": 50,
+        "visibleProjectiles": 4,
+        "renderTargetBytes": 1316640
+      },
+      "actors": 50,
+      "override": null,
+      "releasedUnits": 23,
+      "browser": "firefox",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:157.0) Gecko/20100101 Firefox/157.0",
+        "devicePixelRatio": 1,
+        "canvas": {
+          "width": 844,
+          "height": 390
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar"
+      },
+      "simulationSpeed": 0.9997500624844086,
+      "baseline": "working-tree",
+      "throttle": 1,
+      "scenario": "dense",
+      "mixed": false,
+      "quality": "high",
+      "errors": []
+    },
+    {
+      "tag": "release-gecko-live-20min",
+      "changedUnits": 1148,
+      "deadSamples": 11572,
+      "stages": {
+        "setup": {
+          "ms": 262071,
+          "count": 120558
+        },
+        "map and interest": {
+          "ms": 125421,
+          "count": 120558
+        },
+        "ground and shadows": {
+          "ms": 90670,
+          "count": 120558
+        },
+        "units": {
+          "ms": 108929,
+          "count": 120558
+        },
+        "projectiles/effects": {
+          "ms": 54159,
+          "count": 120558
+        },
+        "gpu flush": {
+          "ms": 1202,
+          "count": 120558
+        },
+        "hud canvas": {
+          "ms": 54155,
+          "count": 120558
+        }
+      },
+      "wallSeconds": 1200.012,
+      "simulationSeconds": 1199.9999999992328,
+      "presentations": 120558,
+      "fps": 100.46399536004641,
+      "renderMeanMs": 6.708264901541167,
+      "p95FrameMs": 14,
+      "graphics": {
+        "simulationThread": "worker",
+        "simulationMetrics": {
+          "ticks": 72301,
+          "stepMs": 359370,
+          "maxStepMs": 43,
+          "publishMs": 155162,
+          "publishes": 35462
+        },
+        "snapshotAge": 38,
+        "snapshotWallTime": 1796334147603,
+        "backend": "webgl",
+        "error": null,
+        "contextLost": false,
+        "drawCalls": 18,
+        "quads": 167,
+        "uploads": 0,
+        "textureBytes": 120799232,
+        "instancedParticles": 40,
+        "visibleActors": 4,
+        "visibleProjectiles": 0,
+        "renderTargetBytes": 10095840
+      },
+      "actors": 50,
+      "liveCombat": true,
+      "cameraCycles": true,
+      "override": null,
+      "releasedUnits": 23,
+      "browser": "firefox",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:157.0) Gecko/20100101 Firefox/157.0",
+        "devicePixelRatio": 3,
+        "canvas": {
+          "width": 2337,
+          "height": 1080
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar"
+      },
+      "simulationSpeed": 0.9999900000993598,
+      "baseline": "build/v0.3.39/ProjectWar-win32-x64/resources/app/content",
+      "throttle": 1,
+      "scenario": "dense",
+      "mixed": true,
+      "quality": "performance",
+      "errors": []
+    },
+    {
+      "tag": "mixed-dpr3-edge-baseline",
+      "changedUnits": 0,
+      "deadSamples": 0,
+      "stages": {
+        "setup": {
+          "ms": 35.599997997283936,
+          "count": 576
+        },
+        "map and interest": {
+          "ms": 723.999997138977,
+          "count": 576
+        },
+        "ground and shadows": {
+          "ms": 1755.5000009536743,
+          "count": 576
+        },
+        "units": {
+          "ms": 1727.2000007629395,
+          "count": 576
+        },
+        "projectiles/effects": {
+          "ms": 500.4000086784363,
+          "count": 576
+        },
+        "gpu flush": {
+          "ms": 3.4999985694885254,
+          "count": 576
+        },
+        "hud canvas": {
+          "ms": 225.19999170303345,
+          "count": 576
+        }
+      },
+      "wallSeconds": 8.003800000190735,
+      "simulationSeconds": 8.000000000000238,
+      "presentations": 576,
+      "fps": 71.9658162355723,
+      "renderMeanMs": 8.76336805936363,
+      "p95FrameMs": 18.300000190734863,
+      "graphics": {
+        "backend": "webgl",
+        "error": null,
+        "contextLost": false,
+        "drawCalls": 153,
+        "quads": 1851,
+        "uploads": 0,
+        "textureBytes": 67207680,
+        "renderTargetBytes": 10095840
+      },
+      "actors": 50,
+      "liveCombat": false,
+      "cameraCycles": false,
+      "override": null,
+      "releasedUnits": 23,
+      "browser": "edge",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "devicePixelRatio": 3,
+        "canvas": {
+          "width": 2337,
+          "height": 1080
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x00002489) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "simulationSpeed": 0.9995252254940895,
+      "baseline": "tmp/performance/v038-public",
+      "throttle": 1,
+      "scenario": "dense",
+      "mixed": true,
+      "quality": "high",
+      "errors": []
+    },
+    {
+      "tag": "mixed-dpr3-edge-current",
+      "changedUnits": 0,
+      "deadSamples": 0,
+      "stages": {
+        "setup": {
+          "ms": 80.59999179840088,
+          "count": 1049
+        },
+        "map and interest": {
+          "ms": 441.700008392334,
+          "count": 1049
+        },
+        "ground and shadows": {
+          "ms": 2218.799997329712,
+          "count": 1049
+        },
+        "units": {
+          "ms": 2319.800000667572,
+          "count": 1049
+        },
+        "projectiles/effects": {
+          "ms": 851.1000051498413,
+          "count": 1049
+        },
+        "gpu flush": {
+          "ms": 6.09999942779541,
+          "count": 1049
+        },
+        "hud canvas": {
+          "ms": 242.89999628067017,
+          "count": 1049
+        }
+      },
+      "wallSeconds": 8.003800000190735,
+      "simulationSeconds": 8.00000000000024,
+      "presentations": 1049,
+      "fps": 131.0627451929086,
+      "renderMeanMs": 6.014871296368972,
+      "p95FrameMs": 10,
+      "graphics": {
+        "simulationThread": "worker",
+        "simulationMetrics": {
+          "ticks": 782,
+          "stepMs": 2030.8999977111816,
+          "maxStepMs": 25.5,
+          "publishMs": 840.9999961853027,
+          "publishes": 384,
+          "sampleTime": 13219.299999713898
+        },
+        "snapshotAge": 26,
+        "snapshotWallTime": 1796334426790,
+        "backend": "webgl",
+        "error": null,
+        "contextLost": false,
+        "drawCalls": 104,
+        "quads": 2722,
+        "uploads": 0,
+        "textureBytes": 85180928,
+        "instancedParticles": 619,
+        "visibleActors": 50,
+        "visibleProjectiles": 8,
+        "renderTargetBytes": 10095840
+      },
+      "actors": 50,
+      "liveCombat": false,
+      "cameraCycles": false,
+      "override": null,
+      "releasedUnits": 23,
+      "browser": "edge",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "devicePixelRatio": 3,
+        "canvas": {
+          "width": 2337,
+          "height": 1080
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x00002489) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "simulationSpeed": 0.9995252254940897,
+      "baseline": "working-tree",
+      "throttle": 1,
+      "scenario": "dense",
+      "mixed": true,
+      "quality": "high",
+      "errors": []
+    },
+    {
+      "tag": "mixed-dpr3-gecko-baseline",
+      "changedUnits": 0,
+      "deadSamples": 0,
+      "stages": {
+        "setup": {
+          "ms": 265,
+          "count": 325
+        },
+        "map and interest": {
+          "ms": 571,
+          "count": 325
+        },
+        "ground and shadows": {
+          "ms": 1298,
+          "count": 325
+        },
+        "units": {
+          "ms": 1495,
+          "count": 325
+        },
+        "projectiles/effects": {
+          "ms": 420,
+          "count": 325
+        },
+        "gpu flush": {
+          "ms": 1,
+          "count": 325
+        },
+        "hud canvas": {
+          "ms": 364,
+          "count": 325
+        }
+      },
+      "wallSeconds": 8.025,
+      "simulationSeconds": 8.016666666666907,
+      "presentations": 325,
+      "fps": 40.49844236760124,
+      "renderMeanMs": 14.32,
+      "p95FrameMs": 35,
+      "graphics": {
+        "backend": "webgl",
+        "error": null,
+        "contextLost": false,
+        "drawCalls": 176,
+        "quads": 1797,
+        "uploads": 0,
+        "textureBytes": 85114880,
+        "renderTargetBytes": 4947264
+      },
+      "actors": 50,
+      "liveCombat": false,
+      "cameraCycles": false,
+      "override": null,
+      "releasedUnits": 23,
+      "browser": "firefox",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:157.0) Gecko/20100101 Firefox/157.0",
+        "devicePixelRatio": 3,
+        "canvas": {
+          "width": 1636,
+          "height": 756
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar"
+      },
+      "simulationSpeed": 0.9989615784008606,
+      "baseline": "tmp/performance/v038-public",
+      "throttle": 1,
+      "scenario": "dense",
+      "mixed": true,
+      "quality": "high",
+      "errors": []
+    },
+    {
+      "tag": "mixed-dpr3-gecko-current",
+      "changedUnits": 0,
+      "deadSamples": 0,
+      "stages": {
+        "setup": {
+          "ms": 1025,
+          "count": 466
+        },
+        "map and interest": {
+          "ms": 413,
+          "count": 466
+        },
+        "ground and shadows": {
+          "ms": 1840,
+          "count": 466
+        },
+        "units": {
+          "ms": 2132,
+          "count": 466
+        },
+        "projectiles/effects": {
+          "ms": 706,
+          "count": 466
+        },
+        "gpu flush": {
+          "ms": 4,
+          "count": 466
+        },
+        "hud canvas": {
+          "ms": 251,
+          "count": 466
+        }
+      },
+      "wallSeconds": 8.009,
+      "simulationSeconds": 8.016666666666907,
+      "presentations": 466,
+      "fps": 58.18454238981146,
+      "renderMeanMs": 14.566523605150214,
+      "p95FrameMs": 22,
+      "graphics": {
+        "simulationThread": "worker",
+        "simulationMetrics": {
+          "ticks": 783,
+          "stepMs": 3367,
+          "maxStepMs": 39,
+          "publishMs": 1060,
+          "publishes": 385,
+          "sampleTime": 13703
+        },
+        "snapshotAge": 30,
+        "snapshotWallTime": 1796334465901,
+        "backend": "webgl",
+        "error": null,
+        "contextLost": false,
+        "drawCalls": 124,
+        "quads": 2397,
+        "uploads": 0,
+        "textureBytes": 85180928,
+        "instancedParticles": 460,
+        "visibleActors": 50,
+        "visibleProjectiles": 7,
+        "renderTargetBytes": 10095840
+      },
+      "actors": 50,
+      "liveCombat": false,
+      "cameraCycles": false,
+      "override": null,
+      "releasedUnits": 23,
+      "browser": "firefox",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:157.0) Gecko/20100101 Firefox/157.0",
+        "devicePixelRatio": 3,
+        "canvas": {
+          "width": 2337,
+          "height": 1080
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar"
+      },
+      "simulationSpeed": 1.000957256419891,
+      "baseline": "working-tree",
+      "throttle": 1,
+      "scenario": "dense",
+      "mixed": true,
+      "quality": "high",
+      "errors": []
+    },
+    {
+      "tag": "final-performance-target",
+      "changedUnits": 0,
+      "deadSamples": 142,
+      "stages": {
+        "setup": {
+          "ms": 2429,
+          "count": 2140
+        },
+        "map and interest": {
+          "ms": 1880,
+          "count": 2140
+        },
+        "ground and shadows": {
+          "ms": 5515,
+          "count": 2140
+        },
+        "units": {
+          "ms": 8000,
+          "count": 2140
+        },
+        "projectiles/effects": {
+          "ms": 3336,
+          "count": 2140
+        },
+        "gpu flush": {
+          "ms": 31,
+          "count": 2140
+        },
+        "hud canvas": {
+          "ms": 1026,
+          "count": 2140
+        }
+      },
+      "wallSeconds": 30.011,
+      "simulationSeconds": 30.016666666665973,
+      "presentations": 2140,
+      "fps": 71.30718736463297,
+      "renderMeanMs": 11.357476635514018,
+      "p95FrameMs": 20,
+      "graphics": {
+        "simulationThread": "worker",
+        "simulationMetrics": {
+          "ticks": 2102,
+          "stepMs": 9184,
+          "maxStepMs": 29,
+          "publishMs": 3098,
+          "publishes": 1032,
+          "sampleTime": 35681
+        },
+        "snapshotAge": 35,
+        "snapshotWallTime": 1796334577309,
+        "backend": "webgl",
+        "error": null,
+        "contextLost": false,
+        "drawCalls": 54,
+        "quads": 2000,
+        "uploads": 0,
+        "textureBytes": 85985856,
+        "instancedParticles": 495,
+        "visibleActors": 39,
+        "visibleProjectiles": 29,
+        "renderTargetBytes": 10095840
+      },
+      "actors": 50,
+      "liveCombat": false,
+      "cameraCycles": false,
+      "override": null,
+      "releasedUnits": 23,
+      "browser": "firefox",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:157.0) Gecko/20100101 Firefox/157.0",
+        "devicePixelRatio": 3,
+        "canvas": {
+          "width": 2337,
+          "height": 1080
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar"
+      },
+      "simulationSpeed": 1.0001888196549924,
+      "baseline": "working-tree",
+      "throttle": 1,
+      "scenario": "dense",
+      "mixed": true,
+      "quality": "performance",
+      "errors": []
+    }
+  ],
+  "network50": {
+    "version": "0.3.39",
+    "clients": 50,
+    "actors": 50,
+    "wallSeconds": 60.036,
+    "simulationSeconds": 60.033333333329935,
+    "minFrames": 1183,
+    "maxProjectilesSeen": 186,
+    "wireBytes": 572332552,
+    "errors": [],
+    "simulationSpeed": 0.9999555822061752
+  },
+  "nodeTests": {
+    "tests": 691,
+    "passed": 623,
+    "failed": 68,
+    "newFailureNames": [],
+    "failureNamesReproducedOnBaseline": [
+      "AA HE behavior survives parameter editing ",
+      "Dom hover cushion is absent underwater including zero-height composite copies",
+      "Gouf first finger shot follows the animated left arm and heat rod uses its right arm",
+      "Guncannon has source kits, cannon/missile mounts, native melee and bound mortar",
+      "Guncannon shoulder cannon is splash only with reduced area DP and extended interval",
+      "Pixy switches its own leg only during kick; ordinary Zaku has no borrowed leg texture",
+      "Q fires exactly sixteen alternating head rounds and holding does not repeat",
+      "Q uses selected tackle secondary and retains tackle collision mechanics",
+      "airdrop brakes with native reverse thrust while Dom ground hover is hidden in the air",
+      "all MS use 0.1 second cooldown for release, overheat and tackle completion",
+      "all authored equipment names have English display translations",
+      "all configured main weapons remain visible both at rest and in their first attack stage",
+      "all default units and presets omit tackles while both levels remain editable",
+      "all four native transformations toggle once per press, preserve resources and render finite poses",
+      "all handheld native display variants are included and retain source geometry",
+      "all panzerfaust magazines are single shot and level one payloads match Zudah",
+      "all tanks aircraft and ships are WIP",
+      "all units use 150 percent boost speed for the first half second",
+      "balance editor bundle preserves runtime and edits affect units and shared weapons",
+      "bazooka and cannon balance survives compilation",
+      "beam guns use the small native projectile, beam rifles retain their own projectile",
+      "body contact with an ally stops tackle without friendly damage",
+      "burn presentation slows and shrinks; Zudah overboost drains 2.5 percent per second",
+      "charging grants 500 flat DP resistance only, and interruption also exhausts boost",
+      "commander shield claw is selectable and uses its claw artwork",
+      "dash effects use thrust texture and follow weapon pose, height and deployment offset",
+      "editor equips foreign handheld art and preserves the editable magazine parameter",
+      "editor moves a weapon to secondary and shared damage reaches the equipped model",
+      "every source kit equips, renders valid poses and retains identity across respawn",
+      "fixed weapons can be removed, moved into main slots and configured as replacements",
+      "generic melee variants contain real clips, colored effects and visible hand attachments at every strike",
+      "grenade waits for native release and starts the throw immediately",
+      "ground GM missile launcher fires a three-round volley and skill deals damage with one activation",
+      "guests can join teams, full teams reject changes and battle locks team selection",
+      "handheld attachments do not override weapon muzzle or balance",
+      "heavy preparation and native body-relative effects preserve their separate timing",
+      "heavy projectiles retain original sprites and distinct trails in crowded battles",
+      "heavy saber and each kick level are equipable and start their native attack",
+      "kick effects follow the leg and candidate imports do not replace default weapons",
+      "kills award 325 points once and play the personal Duel cue once per event",
+      "legacy skill input cannot tackle; selected primary can and is red while overheated",
+      "live skeleton and layers equal original Greed model, including the independent sword track",
+      "local editor overwrites source and runtime, rejects stale edits and unauthorized requests",
+      "melee can destroy an asteroid and tackle pose overrides entry and scope",
+      "melee first contact and effect occur at 0.24s, never before",
+      "native NewCity tiles, buildings and asset references are complete",
+      "new CE and UC ranged weapons match reference balance but retain native projectile art",
+      "overboost burns HP without a ten-percent floor and reaches normal death handling",
+      "player labels translate tags without altering unknown model and branch codes",
+      "primary and secondary can fire together without sharing barrel or cooldown state",
+      "primary attack activates equipped tackle, consumes heat and can be removed",
+      "prototype Gundam chains authored javelin stages and emits only the matching swing",
+      "saved sparse slots retain their number and an empty configuration cannot fire",
+      "spectator holds through static and black hold, cycles live allies, resets on revival",
+      "tackle consumes boost immediately and starts at ignition peak with fast acceleration",
+      "tackle damages first building and coasts after duration expiry",
+      "tackle forces forward boost for one second and then overheats",
+      "tackle has no new melee lunge modifier",
+      "tackle maintains boost without holding Shift and drains the full capacity on completion",
+      "tackle stops at first body contact without hitting a further target",
+      "tank and Zeon audio groups exclude tanks and hover units from footsteps",
+      "tests\\active-melee-counter.test.js",
+      "thrust configuration survives compiler without implicit counter",
+      "tracks stop on idle/death/space while moving tracks and unrelated effects animate",
+      "transformation uses form muzzle offsets and removes fake/paired barrels from selection",
+      "two melee weapons compile into distinct slots and the second swings, damages and renders its own effects",
+      "two real WebSocket clients share authoritative state and reconnect retention and explicit leave cleanup",
+      "unit and formation previews use each selected kit and show its held weapon"
+    ]
+  },
+  "pureAnimatedUnits": {
+    "pure-v038": {
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+      "rows": [
+        {
+          "backend": "webgl",
+          "count": 25,
+          "shadows": false,
+          "cpuMs": {
+            "mean": 1.17,
+            "p95": 1.8
+          },
+          "frameMs": {
+            "mean": 6.95,
+            "p95": 7.1
+          },
+          "uploads": {
+            "mean": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "mean": 1,
+            "p95": 1
+          }
+        },
+        {
+          "backend": "webgl",
+          "count": 25,
+          "shadows": true,
+          "cpuMs": {
+            "mean": 1.35,
+            "p95": 2
+          },
+          "frameMs": {
+            "mean": 6.95,
+            "p95": 7
+          },
+          "uploads": {
+            "mean": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "mean": 3,
+            "p95": 3
+          }
+        },
+        {
+          "backend": "webgl",
+          "count": 50,
+          "shadows": false,
+          "cpuMs": {
+            "mean": 1.48,
+            "p95": 1.9
+          },
+          "frameMs": {
+            "mean": 6.95,
+            "p95": 7.1
+          },
+          "uploads": {
+            "mean": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "mean": 1,
+            "p95": 1
+          }
+        },
+        {
+          "backend": "webgl",
+          "count": 50,
+          "shadows": true,
+          "cpuMs": {
+            "mean": 2.05,
+            "p95": 2.6
+          },
+          "frameMs": {
+            "mean": 6.95,
+            "p95": 7.1
+          },
+          "uploads": {
+            "mean": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "mean": 3,
+            "p95": 3
+          }
+        },
+        {
+          "backend": "canvas",
+          "count": 25,
+          "shadows": false,
+          "cpuMs": {
+            "mean": 1.29,
+            "p95": 1.7
+          },
+          "frameMs": {
+            "mean": 6.95,
+            "p95": 7
+          },
+          "uploads": {
+            "mean": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "mean": 0,
+            "p95": 0
+          }
+        },
+        {
+          "backend": "canvas",
+          "count": 25,
+          "shadows": true,
+          "cpuMs": {
+            "mean": 2.65,
+            "p95": 3.8
+          },
+          "frameMs": {
+            "mean": 6.95,
+            "p95": 7
+          },
+          "uploads": {
+            "mean": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "mean": 0,
+            "p95": 0
+          }
+        },
+        {
+          "backend": "canvas",
+          "count": 50,
+          "shadows": false,
+          "cpuMs": {
+            "mean": 2.32,
+            "p95": 3.1
+          },
+          "frameMs": {
+            "mean": 6.95,
+            "p95": 7
+          },
+          "uploads": {
+            "mean": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "mean": 0,
+            "p95": 0
+          }
+        },
+        {
+          "backend": "canvas",
+          "count": 50,
+          "shadows": true,
+          "cpuMs": {
+            "mean": 4.84,
+            "p95": 7
+          },
+          "frameMs": {
+            "mean": 7.07,
+            "p95": 8.9
+          },
+          "uploads": {
+            "mean": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "mean": 0,
+            "p95": 0
+          }
+        }
+      ]
+    },
+    "pure-v039": {
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+      "rows": [
+        {
+          "backend": "webgl",
+          "count": 25,
+          "shadows": false,
+          "cpuMs": {
+            "mean": 0.93,
+            "p95": 1.2
+          },
+          "frameMs": {
+            "mean": 6.95,
+            "p95": 7.1
+          },
+          "uploads": {
+            "mean": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "mean": 1,
+            "p95": 1
+          }
+        },
+        {
+          "backend": "webgl",
+          "count": 25,
+          "shadows": true,
+          "cpuMs": {
+            "mean": 1.2,
+            "p95": 1.6
+          },
+          "frameMs": {
+            "mean": 6.95,
+            "p95": 7.1
+          },
+          "uploads": {
+            "mean": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "mean": 3,
+            "p95": 3
+          }
+        },
+        {
+          "backend": "webgl",
+          "count": 50,
+          "shadows": false,
+          "cpuMs": {
+            "mean": 1.28,
+            "p95": 1.8
+          },
+          "frameMs": {
+            "mean": 6.95,
+            "p95": 7.1
+          },
+          "uploads": {
+            "mean": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "mean": 1,
+            "p95": 1
+          }
+        },
+        {
+          "backend": "webgl",
+          "count": 50,
+          "shadows": true,
+          "cpuMs": {
+            "mean": 1.79,
+            "p95": 2.4
+          },
+          "frameMs": {
+            "mean": 6.95,
+            "p95": 7.1
+          },
+          "uploads": {
+            "mean": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "mean": 3,
+            "p95": 3
+          }
+        },
+        {
+          "backend": "canvas",
+          "count": 25,
+          "shadows": false,
+          "cpuMs": {
+            "mean": 1.24,
+            "p95": 1.6
+          },
+          "frameMs": {
+            "mean": 6.95,
+            "p95": 7.1
+          },
+          "uploads": {
+            "mean": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "mean": 0,
+            "p95": 0
+          }
+        },
+        {
+          "backend": "canvas",
+          "count": 25,
+          "shadows": true,
+          "cpuMs": {
+            "mean": 2.7,
+            "p95": 3.6
+          },
+          "frameMs": {
+            "mean": 6.95,
+            "p95": 7.1
+          },
+          "uploads": {
+            "mean": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "mean": 0,
+            "p95": 0
+          }
+        },
+        {
+          "backend": "canvas",
+          "count": 50,
+          "shadows": false,
+          "cpuMs": {
+            "mean": 2.15,
+            "p95": 2.7
+          },
+          "frameMs": {
+            "mean": 6.95,
+            "p95": 7.1
+          },
+          "uploads": {
+            "mean": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "mean": 0,
+            "p95": 0
+          }
+        },
+        {
+          "backend": "canvas",
+          "count": 50,
+          "shadows": true,
+          "cpuMs": {
+            "mean": 4.64,
+            "p95": 6.5
+          },
+          "frameMs": {
+            "mean": 6.95,
+            "p95": 8.7
+          },
+          "uploads": {
+            "mean": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "mean": 0,
+            "p95": 0
+          }
+        }
+      ]
+    }
+  }
+}

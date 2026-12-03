@@ -16,6 +16,20 @@ function curvedEdge(ctx,points){
  for(let i=1;i<points.length-1;i++)ctx.quadraticCurveTo(points[i].x,points[i].y,(points[i].x+points[i+1].x)/2,(points[i].y+points[i+1].y)/2);
  const last=points.at(-1);ctx.lineTo(last.x,last.y);
 }
+const ribbonTextures=new Map();
+function ribbonTexture(color){
+ let image=ribbonTextures.get(color);if(image)return image;
+ const width=256,height=128;image=document.createElement('canvas');image.width=width;image.height=height;image.terrainTexture=true;
+ const ctx=image.getContext('2d');ctx.fillStyle=color;ctx.fillRect(0,0,1,1);const tint=ctx.getImageData(0,0,1,1).data,bytes=ctx.createImageData(width,height),layers=[];
+ for(let i=0;i<10;i++){const u=i/9;layers.push([(.69-u*.28)/1.38,.008+.036*Math.sin(u*Math.PI/2),tint,.25+u*.13]);}
+ for(const [half,fade]of [[.37,.62],[.31,.68],[.25,.74]])layers.push([half/1.38,.025,[255,255,255],fade]);
+ for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+  const u=x/(width-1),v=Math.abs((y+.5)/height-.5);let alpha=0,r=0,g=0,b=0;
+  for(const [half,opacity,tint,start]of layers){const edge=Math.max(0,Math.min(1,(half-v)*height+.5)),fade=Math.max(0,Math.min(1,(u-start)/(1-start))),a=opacity*fade*edge;alpha+=a;r+=tint[0]*fade*a;g+=tint[1]*fade*a;b+=tint[2]*fade*a;}
+  const n=(y*width+x)*4;bytes.data[n]=alpha?r/alpha:0;bytes.data[n+1]=alpha?g/alpha:0;bytes.data[n+2]=alpha?b/alpha:0;bytes.data[n+3]=alpha*255;
+ }
+ ctx.putImageData(bytes,0,0);if(ribbonTextures.size>=32)ribbonTextures.delete(ribbonTextures.keys().next().value);ribbonTextures.set(color,image);return image;
+}
 export function drawBeamRibbon(ctx,points,color,time,opacity=1){
  if(points.length<3)return;
  const first=points[0],last=points.at(-1),age=Math.max(0,1-(time-last.t)/.10);
@@ -26,6 +40,13 @@ export function drawBeamRibbon(ctx,points,color,time,opacity=1){
  const travel=Math.hypot(to.x-from.x,to.y-from.y);
  const thrust=length>0&&Math.abs((to.x-from.x)*axis.x+(to.y-from.y)*axis.y)/(travel*length)>.85;
  ctx.save();ctx.globalCompositeOperation='lighter';
+ if(ctx.drawRibbonTexture){
+  const left=[],right=[];
+  for(const p of points){const u=(p.t-first.t)/Math.max(.001,last.t-first.t),taper=.4+.6*Math.sin(Math.min(1,u)*Math.PI/2),half=.69*taper,dx=p.ends[1].x-p.ends[0].x,dy=p.ends[1].y-p.ends[0].y,spread=thrust?.045*taper*1.38:0,nx=-dy*spread,ny=dx*spread;
+   left.push({x:p.ends[0].x+dx*(.45-half)+nx,y:p.ends[0].y+dy*(.45-half)+ny});right.push({x:p.ends[0].x+dx*(.45+half)-nx,y:p.ends[0].y+dy*(.45+half)-ny});
+  }
+  ctx.globalAlpha=opacity*age;ctx.drawRibbonTexture(left,right,ribbonTexture(color),from,to);ctx.restore();return;
+ }
  // Spread the luminous core across the swept blade, not just its tip.
  // Broad low-opacity layers keep the ribbon airy and soften both edges.
  const layers=[];

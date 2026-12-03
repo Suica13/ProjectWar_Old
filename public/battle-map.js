@@ -1,3 +1,4 @@
+import {circleInView} from './graphics-quality.js';
 import {prepareHeadquarters} from './headquarters.js';
 import {createSpaceTerrain} from './space-map.js';
 import {createWaterTerrain} from './water-map.js';
@@ -192,7 +193,7 @@ export function scaledMap(source, cache, ratio) {
   return cache;
 }
 export function drawBattleMap(ctx, map, canvas, buildings = [], bounds) {
-  if(canvas.chunked){drawChunkedMap(ctx,map,canvas,buildings,bounds);drawMapMarkers(ctx,map);return;}
+  if(canvas.chunked){drawChunkedMap(ctx,map,canvas,buildings,bounds);drawMapMarkers(ctx,map,bounds);return;}
   const destroyed = buildings.filter((b) => b.hp === 0).map((b) => b.id),
     key = destroyed.join(",");
   if(map.environment==='space'&&canvas.destroyedKey!==key){
@@ -256,13 +257,14 @@ export function drawBattleMap(ctx, map, canvas, buildings = [], bounds) {
       ctx.drawImage(source,x*sx,y*sy,w*sx,h*sy,x,y,w,h);
     }
   } else ctx.drawImage(canvas, 0, 0);
-  drawMapMarkers(ctx,map);
+  drawMapMarkers(ctx,map,bounds);
 }
-function drawMapMarkers(ctx,map){
+function drawMapMarkers(ctx,map,bounds){
   ctx.lineWidth = 4;
   ctx.strokeStyle = "#bd585b";
-  ctx.strokeRect(2, 2, map.width - 4, map.height - 4);
+  if(!bounds||bounds.x<4||bounds.y<4||bounds.x+bounds.width>map.width-4||bounds.y+bounds.height>map.height-4)ctx.strokeRect(2, 2, map.width - 4, map.height - 4);
   mapBases(map).forEach((spawn) => {
+    if(!circleInView(spawn.x,spawn.y,150,bounds))return;
     const team=spawn.owner;
     ctx.strokeStyle = team ? "#eb686e" : "#62c8ff";
     ctx.fillStyle = team ? "#eb686e" : "#62c8ff";

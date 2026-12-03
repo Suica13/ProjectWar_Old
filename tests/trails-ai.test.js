@@ -18,7 +18,7 @@ test("trails retain curved world-space history, survive impact briefly and expir
  const p={id:1,unitId:"RGM_79_G",slot:data.roster.RGM_79_G.weapons.findIndex(w=>w.category==="missile"),x:0,y:0,angle:0,speed:720,life:3,t:0};
  trails.update([p],0);p.x=40;trails.update([p],.05);p.x=65;p.y=25;p.angle=1;trails.update([p],.1);
  const points=trails.records.get(1).points;
- assert.ok(points.length>=3);assert.notEqual(points[0].y,points.at(-1).y);
+ assert.ok(points.length>=3);assert.notEqual(points.at(0).y,points.at(-1).y);
  trails.update([],.2);assert.equal(trails.records.size,1);
  trails.update([],.6);assert.equal(trails.records.size,0);
  trails.update([{...p,t:1}],1.1);assert.ok(trails.records.size);

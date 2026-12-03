@@ -7,6 +7,7 @@ const defaults = {
   graphicsQuality:"auto",
   shadows: true,
   debug:false,
+  performanceStats:false,
   particles: true,
   rotationLock: false,
   entryStyle:"slide",
@@ -17,7 +18,7 @@ try {
   for (const key of Object.keys(defaults)) {
     if(key==="graphicsQuality")settings[key]=["auto","high","balanced","performance"].includes(saved?.[key])?saved[key]:"auto";
     else if(key==="entryStyle")settings[key]="slide";
-    else if (key === "debug" || key === "shadows" || key === "particles" || key === "rotationLock") settings[key] = typeof saved?.[key] === "boolean" ? saved[key] : defaults[key];
+    else if (key === "debug" || key === "performanceStats" || key === "shadows" || key === "particles" || key === "rotationLock") settings[key] = typeof saved?.[key] === "boolean" ? saved[key] : defaults[key];
     else if (Number.isFinite(saved?.[key]))
       settings[key] = Math.max(0, Math.min(1, saved[key]));
   }

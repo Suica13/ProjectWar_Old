@@ -85,7 +85,7 @@ export class LocalMotion {
    this.world=new World(this.data,false,this.data.battleMap);this.world.localPilotId=id;
    this.world.muzzle=(actor,slot)=>muzzlePosition(this.data,actor,slot,this.world.time,2.6);
    const emit=this.world.emit.bind(this.world);
-   this.world.emit=(...args)=>{const before=new Set(this.world.projectiles);emit(...args);for(const p of this.world.projectiles)if(!before.has(p)&&!p.clientShotId){p.clientShotId=`${id}:${this.epoch}:${++this.seq}`;p.id=`local:${p.clientShotId}`;this.shots.push(structuredClone(p));}};
+   this.world.emit=(...args)=>{const before=this.world.projectiles.length;emit(...args);for(let i=before;i<this.world.projectiles.length;i++){const p=this.world.projectiles[i];if(!p.clientShotId){p.clientShotId=`${id}:${this.epoch}:${++this.seq}`;p.id=`local:${p.clientShotId}`;this.shots.push(structuredClone(p));}}};
    const event=this.world.event.bind(this.world);
    this.world.event=(type,extra)=>{event(type,extra);if(PILOT_EVENTS.has(type)){const e={...this.world.events.at(-1),clientEventId:`${id}:${this.epoch}:${++this.seq}`};this.events.push(e);this.feedback.push({...e,id:e.clientEventId});}};
    this.world.damageBuilding=()=>{};
@@ -94,7 +94,7 @@ export class LocalMotion {
   if(reset){
    this.epoch++;this.world.time=state.time;this.world.actors=new Map([[id,structuredClone(a)]]);
    this.world.actors.get(id).input={x:0,y:0,aim:a.angle,slot:a.slot};
-   this.world.projectiles=[];this.shots=[];this.events=[];this.feedback=[];this.contacts=[];this.seenShots.clear();this.lastSend=now;
+   this.world.clearProjectiles();this.shots=[];this.events=[];this.feedback=[];this.contacts=[];this.seenShots.clear();this.lastSend=now;
   }else{
    if(old.entryActive&&!a.entryActive)this.settleEntry(id,now,state.time);
    const pendingEvasion=(old.evasionSerial||0)>(a.evasionSerial||0)&&this.world.time-(old.evasionStartedAt??-Infinity)<.75&&a.hp>0;
@@ -128,7 +128,7 @@ export class LocalMotion {
   const hp=new Map((state.buildings||[]).map(b=>[b.id,b.hp]));for(const b of this.world.map?.obstacles||[])if(hp.has(b.id))b.hp=hp.get(b.id);
   for(const p of state.projectiles||[])if(p.clientShotId)this.seenShots.add(p.clientShotId);
   if(this.seenShots.size>512)this.seenShots=new Set([...this.seenShots].slice(-256));
-  this.world.projectiles=this.world.projectiles.filter(p=>!this.seenShots.has(p.clientShotId));
+  this.world.retainProjectiles(p=>!this.seenShots.has(p.clientShotId));
   this.author=a;this.authorTime=state.time;this.received=now;
  }
  settleEntry(id,now,time){
@@ -151,7 +151,7 @@ export class LocalMotion {
   this.world.input(id,input);
   let left=dt;while(left>1e-6){const step=Math.min(1/60,left);this.world.step(step);left-=step;}
   this.world.events=[];
-  this.world.projectiles=this.world.projectiles.filter(p=>this.world.time-p.t<.4&&!this.seenShots.has(p.clientShotId));
+  this.world.retainProjectiles(p=>this.world.time-p.t<.4&&!this.seenShots.has(p.clientShotId));
   return ++this.seq;
  }
  packet(id){

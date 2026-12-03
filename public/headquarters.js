@@ -25,7 +25,8 @@ function basesForTick(world){let cached=recoveryBases.get(world);if(!cached||cac
 // Recovery is authoritative, including energy credits reconciled with pilot-owned EN.
 export function recoverAtHeadquarters(world,a,unit,dt){
  if(world.localPilotId)return;
- const i=a.input||{},busy=a.clientControlled&&a.hqActiveInput||Object.values(a.lastShot||{}).some(t=>Number.isFinite(t)&&t>=world.time-dt-1e-8)||Math.hypot(i.x||0,i.y||0)>.01||i.boost||i.fire||i.secondary||i.skill||a.boosting&&a.moving||a.attack||a.artillery||a.clash||a.charging||a.secondaryCharging||a.primaryRemaining||a.secondaryRemaining;
+ const i=a.input||{};let busy=a.clientControlled&&a.hqActiveInput||Math.hypot(i.x||0,i.y||0)>.01||i.boost||i.fire||i.secondary||i.skill||a.boosting&&a.moving||a.attack||a.artillery||a.clash||a.charging||a.secondaryCharging||a.primaryRemaining||a.secondaryRemaining;
+ if(!busy)for(const slot in a.lastShot){const t=a.lastShot[slot];if(Number.isFinite(t)&&t>=world.time-dt-1e-8){busy=true;break;}}
  const epoch=String(a.deployedAt)+':'+a.unitId;
  if(a.hqRecoveryEpoch!==epoch){a.hqRecoveryEpoch=epoch;a.hqIdleSeconds=0;}
  if(busy||!(a.hp>0)||a.awaitingSortie||a.entryActive){a.hqIdleSeconds=0;return;}

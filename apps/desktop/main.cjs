@@ -21,7 +21,7 @@ app.whenReady().then(async()=>{
  win.webContents.on('will-navigate',(event,url)=>{if(new URL(url).origin!==origin)event.preventDefault();});
  win.webContents.on('before-input-event',(e,input)=>{if(input.type==='keyDown'&&input.key==='F11'){win.setFullScreen(!win.isFullScreen());e.preventDefault();}});
  win.webContents.on('render-process-gone',()=>dialog.showErrorBox('ProjectWar','Renderer stopped. Restart the client; saved data is retained.'));
- win.once('ready-to-show',()=>win.show());
+ win.once('ready-to-show',()=>{if(!process.env.PROJECTWAR_TEST_HEADLESS)win.show();});
  await win.loadURL(origin+'/');
 });
 app.on('window-all-closed',()=>app.quit());

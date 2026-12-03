@@ -1,4 +1,6 @@
-import {paddedView,inPresentationView,graphicsProfile,PresentationCadence} from './graphics-quality.js';
+import {BattlePerformance} from './battle-performance.js';
+import {threadedWorld} from './worker-world.js';
+import {paddedView,inPresentationView,circleInView,graphicsProfile,adjustedRenderQuality,PresentationCadence} from './graphics-quality.js';
 import {isRepairing} from './repair-state.js';
 import {formationEligibility} from './formation-rules.js';
 import {smoothAltitudeZoom,localCameraActor} from './altitude-camera.js';
@@ -50,7 +52,8 @@ import { inLockView, MIN_ZOOM, boundedViewAim, drawLockFrame, drawMotionFeedback
 import { SnapshotTimeline, LocalMotion } from "./network-motion.js";
 import { ProjectileTrails } from "./projectile-trails.js";
 import { TouchControls } from "./touch-controls.js";
-import { drawRoleBadge } from "./unit-badge.js";
+import {UnitLabels} from './unit-labels.js';
+const unitLabels=new UnitLabels();
 import { Spectator } from "./spectator.js";
 import { loadBattleMap, drawBattleMap, scaledMap, warmBattleMap } from "./battle-map.js";
 import { settings, volume, saveSettings } from "./settings.js";
@@ -94,6 +97,7 @@ const $ = (id) => document.getElementById(id),
   view = $("viewport");
 const deathCanvas=document.createElement('canvas');deathCanvas.width=1920;deathCanvas.height=1080;deathCanvas.className='death-transition';deathCanvas.hidden=true;view.append(deathCanvas);const deathContext=deathCanvas.getContext('2d');
 const abilityPresentation=new AbilityPresentation(view);
+const battlePerformance=new BattlePerformance(view);
 let ctx = displayContext, rasterCanvas, rasterTried = false, rasterBaseline = 0;
 const gpuCanvas=document.createElement('canvas');gpuCanvas.id='battleGL';gpuCanvas.setAttribute('aria-hidden','true');canvas.before(gpuCanvas);
 let battleGL=null,graphicsError=null;
@@ -117,10 +121,13 @@ function setBattleMap(map,canvas){waterEnvironment.clear();audio?.setUnderwater(
 let cameraZoom = 0.5, cameraBaseZoom = 0.5, cameraHeightFactor = 1;
 const cameraPan = { x: 0, y: 0 };
 const pointerAim = { x: 960, y: 380 };
-let mousePointer=null,touchAimAngle=null;
+let mousePointer=null,touchAimAngle=null,pointerRect=null;
+addEventListener("scroll",()=>{pointerRect=null;},true);
+globalThis.visualViewport?.addEventListener("resize",()=>{pointerRect=null;});
+globalThis.visualViewport?.addEventListener("scroll",()=>{pointerRect=null;});
 function syncMousePointer(){
   if(!mousePointer)return;
-  const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;
+  const rect=pointerRect??=canvas.getBoundingClientRect();if(!rect.width||!rect.height){pointerRect=null;return;}
   pointerAim.x=Math.max(0,Math.min(W,(mousePointer.x-rect.left)*W/rect.width));
   pointerAim.y=Math.max(0,Math.min(H,(mousePointer.y-rect.top)*H/rect.height));
 }
@@ -155,6 +162,7 @@ function useRasterSurface(enable) {
   resizeSurface();
 }
 function resize() {
+  pointerRect=null;
   const width = document.documentElement.clientWidth;
   const height = document.documentElement.clientHeight;
   const desktopMenu = matchMedia("(hover:hover) and (pointer:fine)").matches && !document.getElementById("start").hidden;
@@ -396,6 +404,8 @@ function send() {
   }
 }
 function resetBattlePresentation() {
+  battlePerformance.reset();unitLabels.clear();
+  acceptedDeployment=null;
   waterEnvironment.clear();audio?.setUnderwater(false);
   tacticalMap?.close();artilleryRequest=null;abilityPresentation.clear();
   view.classList.remove("battle-hud-ready");
@@ -435,9 +445,11 @@ function begin(resuming = false) {
   sortieUI.close();
   sortieUI.selectedIndex = undefined;
 }
+let acceptedDeployment=null;
 function acceptState(msg) {
-  const before=state?.actors.find(a=>a.id===id),after=msg.actors?.find(a=>a.id===id);
-  if(after?.hp>0&&after.deployedAt!=null&&after.deployedAt!==before?.deployedAt){slot=after.slot;resetInput();}
+  const after=msg.actors?.find(a=>a.id===id);
+  const epoch=after?.hp>0&&after.deployedAt!=null?after.id+':'+after.unitId+':'+after.deployedAt:null;
+  if(epoch&&epoch!==acceptedDeployment){acceptedDeployment=epoch;slot=after.slot;resetInput();}
   state = msg;
   received = performance.now();
   if (!localWorld) {
@@ -621,7 +633,7 @@ function leave(close = true) {
   resetInput();
   started = false;
   useRasterSurface(false);
-  localWorld = null;
+  localWorld?.terminate?.();localWorld = null;
   state = null;
   pendingFrame = null;
   timeline.reset();
@@ -781,11 +793,12 @@ function startLocal() {
   localWorld.beginIntro();
   slot = localWorld.actors.get(id).slot;
   room.playing = true;
-  localWorld.muzzle = (a, s) =>
-    muzzlePosition(data, a, s, localWorld.time, TUNING.scale);
+  const simulation=localWorld;
+  simulation.muzzle = (a, s) => muzzlePosition(data, a, s, simulation.time, TUNING.scale);
+  localWorld=threadedWorld(simulation);
   localAccumulator = 0;
   begin();
-  acceptState(localWorld.snapshot({local:true}));
+  acceptState(localWorld.snapshot({local:true,borrowed:true}));
 }
 async function startTraining(map=defaultBattleMap){
  const canvas=map===defaultBattleMap?defaultMapCanvas:await loadBattleMap(map);
@@ -795,14 +808,14 @@ async function startTraining(map=defaultBattleMap){
  localWorld.actors.get(id).deploymentRoster=formationLoadouts(data,base.profile);
  localWorld.muzzle=(a,s)=>muzzlePosition(data,a,s,localWorld.time,TUNING.scale);
  localAccumulator=0;slot=localWorld.actors.get(id).slot;cameraZoom=cameraBaseZoom=.5;cameraHeightFactor=1;
- begin();acceptState(localWorld.snapshot({local:true}));
+ begin();acceptState(localWorld.snapshot({local:true,borrowed:true}));
 }
 function returnToRoom(destination = "room") {
   resetBattlePresentation();
   resetInput();
   started = false;
   useRasterSurface(false);
-  localWorld = null;
+  localWorld?.terminate?.();localWorld = null;
   state = null;
   pendingFrame = null;
   timeline.reset();
@@ -1008,6 +1021,10 @@ function screen(a, me) {
     y: anchor.y + (a.y - me.y - cameraPan.y) * cameraZoom,
   };
 }
+const hudNodes=new Map();
+function hudElement(selector){let node=hudNodes.get(selector);if(!node){node=document.querySelector(selector);hudNodes.set(selector,node);}return node;}
+const hudSlotButtons=[...document.querySelectorAll('[data-slot]')];
+function hudText(node,value){const text=translate(value);if(node.textContent!==text)node.textContent=text;}
 function updateHud(me) {
   updateClashHUD(view,data,state.match.ended?null:me,state.actors,state.time);
   const model = unitData(data, me);
@@ -1020,48 +1037,46 @@ function updateHud(me) {
   $('trainingPad').hidden=!localWorld?.training;
   $('trainingControls').hidden=!localWorld?.training||!started;
   $('boostSystemPad').hidden=!model.unit.abilities?.some(s=>['fullboost','overboost'].includes(s.type));
-  $('lockPad').textContent=isSniper(model.weapons[me.slot])?'瞄准':'锁定';
-  $('cycleSecondaryPad').textContent='切副武器';
+  hudText($('lockPad'), isSniper(model.weapons[me.slot])?'瞄准':'锁定');
+  hudText($('cycleSecondaryPad'), '切副武器');
   $('cycleMainPad').hidden=mainSlots(model,me.kit).length<2;
 
   $('transformPad').hidden=!transformAbility(model.unit);$('cycleSecondaryPad').hidden=secondarySlots(model,me.kit).length<2;
-  $('systemPad').hidden=!systemAbility(model.unit)&&!cloakSpec(model.unit)&&model.unit.vehicleController?.type!=='ship';$('systemPad').textContent=model.unit.vehicleController?.type==='ship'?'瞄准模式':cloakSpec(model.unit)?'隐身':'系统';$('flightPad').hidden=!flightAbility(model.unit);
+  $('systemPad').hidden=!systemAbility(model.unit)&&!cloakSpec(model.unit)&&model.unit.vehicleController?.type!=='ship';hudText($('systemPad'), model.unit.vehicleController?.type==='ship'?'瞄准模式':cloakSpec(model.unit)?'隐身':'系统');$('flightPad').hidden=!flightAbility(model.unit);
   const shownPrimary=me.slot>0?me.slot:me.primarySlot??1;
   const equippedMain=mainSlots(model,me.kit);
-  document.querySelector('[data-slot="0"]').hidden=!equippedMain.includes(0);
-  document.querySelector('[data-slot="1"]').hidden=!equippedMain.some(s=>s!==0);
+  hudElement('[data-slot="0"]').hidden=!equippedMain.includes(0);
+  hudElement('[data-slot="1"]').hidden=!equippedMain.some(s=>s!==0);
   const keyIndex=weaponSlotNumber(model,me.kit,shownPrimary);
-  document.querySelector('[data-slot="1"] kbd').textContent=String(keyIndex);
+  hudText(hudElement('[data-slot="1"] kbd'), String(keyIndex));
   setWeaponName($("meleeWeaponName"), model.weapons[0].name);
   $("secondaryButton").hidden=false;
   $("secondaryButton").disabled=!hasSecondary;
   $("secondaryButton").classList.toggle("empty-slot",!hasSecondary);
-  $("secondaryButton").querySelector('kbd').textContent=secondarySlots(model,me.kit).length>1?'Q / Tab':'Q';
+  hudText($("secondaryButton").querySelector('kbd'), secondarySlots(model,me.kit).length>1?'Q / Tab':'Q');
   setWeaponName($("secondaryWeaponName"), hasSecondary?model.weapons[sub].name:"未装备副武器");
   for (const [key, max, label] of [
     ["hp", model.unit.stats.hp, "hp"],
   ]) {
-    $(`${label}Text`).textContent =
-      `${Math.max(0,Math.ceil(me[key]))}/${Math.round(max)}`;
+    hudText($(`${label}Text`), `${Math.max(0,Math.ceil(me[key]))}/${Math.round(max)}`);
     $(`${label}Bar`).style.width = `${max ? Math.max(0,Math.min(100,(100 * me[key]) / max)) : 0}%`;
   }
   $('repairBadge').hidden=!isRepairing(me,state.time);
-  const ps=phaseSpec(model.unit);$('psTrack').hidden=!ps;$('hpText').closest('.meter').classList.toggle('has-ps',!!ps);if(ps){$('psFill').style.width=`${Math.max(0,100*me.psHp/ps.hp)}%`;$('psText').textContent=`PS ${Math.ceil(me.psHp)} / ${ps.hp}${phaseActive(model.unit,me)?'':me.opticalCloaked?' 暂停':' 关闭'}`;$('psTrack').classList.toggle('inactive',!phaseActive(model.unit,me));}
+  const ps=phaseSpec(model.unit);$('psTrack').hidden=!ps;$('hpText').closest('.meter').classList.toggle('has-ps',!!ps);if(ps){$('psFill').style.width=`${Math.max(0,100*me.psHp/ps.hp)}%`;hudText($('psText'), `PS ${Math.ceil(me.psHp)} / ${ps.hp}${phaseActive(model.unit,me)?'':me.opticalCloaked?' 暂停':' 关闭'}`);$('psTrack').classList.toggle('inactive',!phaseActive(model.unit,me));}
   $("hpText").closest(".meter").classList.toggle("low", me.hp / model.unit.stats.hp < 0.25);
-  document.querySelector(".unit-energy").classList.toggle("low", me.en / model.unit.stats.en < 0.25);
-  document.querySelector(".heat.meter.boost").classList.toggle("faded", !me.boosting && !me.overheated && me.heat <= 0);
+  hudElement(".unit-energy").classList.toggle("low", me.en / model.unit.stats.en < 0.25);
+  hudElement(".heat.meter.boost").classList.toggle("faded", !me.boosting && !me.overheated && me.heat <= 0);
   $("enBar").style.width = `${me.heat / Math.max(1,model.unit.boostCapacity ?? 100) * 100}%`;
   $("enBar").style.background = me.overheated ? "#ff785b" : me.heat / Math.max(1,model.unit.boostCapacity ?? 100) >= 0.75 ? "#e7c875" : "#58bfff";
   const match = state.match;
   if (match) {
     const secs = Math.ceil(match.remaining);
-    $("matchTime").textContent =
-      `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
+    hudText($("matchTime"), `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`);
     for (const [key, team] of [
       ["A", 0],
       ["B", 1],
     ]) {
-      $(`team${key}Value`).textContent = `${Math.round(match.gauge[team])} / ${Math.round(match.maxGauge?.[team]??5000)}`;
+      hudText($(`team${key}Value`), `${Math.round(match.gauge[team])} / ${Math.round(match.maxGauge?.[team]??5000)}`);
       $(`team${key}Bar`).style.width =
         `${Math.max(0, Math.min(100, match.gauge[team] / (match.maxGauge?.[team]??5000)*100))}%`;
     }
@@ -1079,12 +1094,11 @@ function updateHud(me) {
       return `${me.ammo[slot]}/${w.tuning.magazine}`;
     return "∞";
   };
-  document.querySelector('[data-slot="0"]').hidden = me.slot !== 0;
-  document.querySelector('[data-slot="1"]').hidden = me.slot === 0;
-  $("ammoBeam").textContent = weaponPercent(shownPrimary);
-  $("ammoVulcan").textContent =
-    !hasSecondary || me.secondaryEnabled === false ? "--" : weaponPercent(sub);
-  $("meleeEnergy").textContent = weaponPercent(0);
+  hudElement('[data-slot="0"]').hidden = me.slot !== 0;
+  hudElement('[data-slot="1"]').hidden = me.slot === 0;
+  hudText($("ammoBeam"), weaponPercent(shownPrimary));
+  hudText($("ammoVulcan"), !hasSecondary || me.secondaryEnabled === false ? "--" : weaponPercent(sub));
+  hudText($("meleeEnergy"), weaponPercent(0));
   for (const [el, slot] of [
     ["ammoBeam", shownPrimary],
     ["ammoVulcan", sub],
@@ -1105,8 +1119,7 @@ function updateHud(me) {
     "low",
     me.en / model.unit.stats.en < 0.25,
   );
-  $("energyState").textContent =
-    `${Math.floor(me.en)}/${model.unit.stats.en}`;
+  hudText($("energyState"), `${Math.floor(me.en)}/${model.unit.stats.en}`);
   for (const [iconId, slotId] of [
     ["meleeIcon", 0],
     ["primaryIcon", shownPrimary],
@@ -1120,18 +1133,17 @@ function updateHud(me) {
       img.dataset.asset = icon;
     }
   }
-  document
-    .querySelectorAll("[data-slot]")
+  hudSlotButtons
     .forEach((b) =>
       b.classList.toggle(
         "selected",
         (Number(b.dataset.slot) === 0 ? 0 : shownPrimary) === me.slot,
       ),
     );
-  $("supplyNotice").textContent = me.en <= 0 ? "需要补给" : "";
+  hudText($("supplyNotice"), me.en <= 0 ? "需要补给" : "");
   for (const [button, slotId] of [
-    [document.querySelector('[data-slot="0"]'), 0],
-    [document.querySelector('[data-slot="1"]'), shownPrimary],
+    [hudElement('[data-slot="0"]'), 0],
+    [hudElement('[data-slot="1"]'), shownPrimary],
     [$("secondaryButton"), sub],
   ]) {
     if(button.id==="secondaryButton"&&!hasSecondary){button.style.setProperty("--action-fill","0%");button.classList.remove("reloading","cooling","needs-reload");button.dataset.actionProgress="0";continue;}
@@ -1197,6 +1209,7 @@ function drawWorld(me, actors, time) {
   waterEnvironment.update(data.battleMap,nearActors,time,audio,me);
   const crowded = actors.length >= 16;
   for (const p of state.points || []) {
+    if(!circleInView(p.x,p.y,p.radius+12,bounds))continue;
     ctx.strokeStyle =
       p.owner == null ? "#b9bcc2" : p.owner ? "#ff707b" : "#65cfff";
     ctx.lineWidth = 5;
@@ -1223,8 +1236,8 @@ function drawWorld(me, actors, time) {
   }
   for(const p of mapMarkers(data.battleMap,state.points)){
     const color=p.owner==null?"#bbb":p.owner===me.team?"#65cfff":"#ff707b";
-    if(p.base)drawBaseZone(ctx,p.x,p.y,baseZoneRadius(data.battleMap,p),color);
-    drawMapMarker(ctx,p.x,p.y,30,p.base,p.number,color);
+    if(p.base&&circleInView(p.x,p.y,baseZoneRadius(data.battleMap,p)+4,bounds))drawBaseZone(ctx,p.x,p.y,baseZoneRadius(data.battleMap,p),color);
+    if(circleInView(p.x,p.y,40,bounds))drawMapMarker(ctx,p.x,p.y,30,p.base,p.number,color);
   }
   drawArtilleryWarnings(ctx,[...state.projectiles,...(!localWorld?localMotion?.world?.projectiles||[]:[])],data,me.team,time);
   for(const a of nearActors){a.inSpace=data.battleMap?.environment==="space";a.submerged=isSubmerged(data.battleMap,a);a.overWater=waterAt(data.battleMap,a);}
@@ -1234,6 +1247,7 @@ function drawWorld(me, actors, time) {
   if(battleGL)battleGL.crowdShadowLOD=fps<45;
   const gpuShadows=settings.shadows&&drawEnvironmentShadows(ctx,data,images,visibleActors,time,TUNING.scale,crowded,me);
   const visibleProjectiles = [...state.projectiles,...(!localWorld?localMotion?.world?.projectiles||[]:[])].filter(visible);
+  if(gpu){battleGL.stats.visibleActors=visibleActors.length;battleGL.stats.visibleProjectiles=visibleProjectiles.length;}
   for(const band of [0,1,2]) {
   if(band===1){drawTreeCanopies(ctx,data.battleMap,mapCanvas,bounds);for(const p of visibleProjectiles.filter(p=>p.bomb))drawProjectile(ctx,data,effectImages,p,typeof p.id==='string'?0:Math.max(0,time-state.time),crowded);}
   if(band===2)drawFlightClouds(ctx,me,time,data.battleMap?.environment,bounds);
@@ -1268,8 +1282,10 @@ function drawWorld(me, actors, time) {
   if(settings.debug)for(const actor of state.actors)if(visible(actor))drawShieldBoxes(ctx,unitData(data,actor),actor,state.time);
   ctx.restore();
   waterEnvironment.overlay(ctx,time,W,H,underwater);
-  if(gpu){battleGL.endFrame(underwater?time:null);ctx=displayContext;}else {if(underwater)waterEnvironment.distortCanvas(ctx,time);ctx=hudContext;}
+  if(gpu){battleGL.endFrame(underwater?time:null);ctx=battleGL;ctx.save();ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);}else {if(underwater)waterEnvironment.distortCanvas(ctx,time);ctx=hudContext;}
   if(settings.particles)flightAirflow.draw(ctx,actors.find(a=>a.id===(spectator.target||id)),time,data.battleMap?.environment,W,H);
+  // Static labels and health quads share the GPU batch; changing lock text stays on the HUD.
+  const labelDensity=Math.max(1,Math.ceil(canvas.width/W*2)/2);
   for (const a of actors.filter((a) => a.id !== id && a.hp > 0 && !a.entryActive)) {
     const p = screen(a, me);
     if (p.x < 30 || p.x > W - 30 || p.y < 100 || p.y > H - 80) continue;
@@ -1282,18 +1298,13 @@ function drawWorld(me, actors, time) {
       86 * Math.max(0,Math.min(1,a.hp / unitData(data, a).unit.stats.hp)),
       5,
     );
-    text(
-      a.name || a.id.toUpperCase(),
-      p.x,
-      p.y - 78,
-      13,
-      a.team === 0 ? "#72c7ff" : "#ff7d86", "center", a.id.startsWith("training-enemy-"),
-    );
-    drawRoleBadge(ctx, unitData(data, a).unit.combatRole, p.x - 68, p.y - 74);
+    const name=a.name||a.id.toUpperCase();
+    unitLabels.draw(ctx,a.id.startsWith('training-enemy-')?translate(name):name,unitData(data,a).unit.combatRole,a.team===0?'#72c7ff':'#ff7d86',p.x,p.y-78,labelDensity);
     if (a.id === me.lock) {
-      drawLockFrame(ctx, p, Math.hypot(a.x - me.x, a.y - me.y));
+      drawLockFrame(gpu?displayContext:ctx, p, Math.hypot(a.x - me.x, a.y - me.y));
     }
   }
+  if(gpu){ctx.flush();ctx.restore();ctx=displayContext;}
   if(!me.entryActive&&(!state.match.phase||state.match.phase==="active")){
   if(scopeSlot!==null)drawSniperScope(ctx,cursor,screen(muzzlePosition(data,me,me.slot,time),me),W,H);
   ctx.strokeStyle = me.lock ? "#ffb77c" : "#9bd3d2";
@@ -1469,6 +1480,7 @@ function drawWorld(me, actors, time) {
 let pendingFrame = null;
 let lastBattlePaint=0;
 const presentationCadence=new PresentationCadence();
+let renderPositions=new Float64Array(128);
 function frame(now) {
   if (pendingFrame) {
     const packet = pendingFrame;
@@ -1493,16 +1505,17 @@ function frame(now) {
   if (!started) base?.frame(now / 1000);
   if (started && !localWorld) send();
   if (localWorld && !trainingEditor?.open) {
-    localAccumulator += Math.min(0.15, dt);
+    if(localWorld.remote)localAccumulator=Math.min(.05,Math.max(0,(now-localWorld.received)/1000));
+    else localAccumulator += Math.min(0.15, dt);
     // Input cannot change during this synchronous batch. Sample once, not once per catch-up tick.
     send();
-    while(localAccumulator>=1/60){localWorld.step(1/60);localAccumulator-=1/60;}
+    if(!localWorld.remote)while(localAccumulator>=1/60){localWorld.step(1/60);localAccumulator-=1/60;}
     if (localWorld.match.ended && localWorld.match.returnRemaining === 0) returnToRoom();
   }
-  // Performance profile targets 30 presentations/s; simulation and input still run every RAF.
+  // Optional presentation cadence never changes the fixed simulation frequency.
   // Skip only presentation after simulation: never accumulate hidden combat debt for smoother FPS.
   if(started&&!presentationCadence.due(now,graphicsProfile().presentationFPS)){requestAnimationFrame(frame);return;}
-  if(localWorld)acceptState(localWorld.snapshot({local:true}));
+  if(localWorld){const next=localWorld.snapshot({local:true,borrowed:true});if(next!==state)acceptState(next);}
   const presentationDt=lastBattlePaint?(now-lastBattlePaint)/1000:dt;lastBattlePaint=now;
   // Average frame durations before converting to FPS so long stalls count.
   fps = 1 / (.90 / fps + .10 * Math.max(.001, Math.min(1, presentationDt)));
@@ -1525,15 +1538,17 @@ function frame(now) {
   }
   if (started && state && !document.hidden && now >= qualityAt) {
     qualityAt = now + 2000;
-    const next = fps < 38 ? Math.max(.55, renderQuality - .15) :
-      fps > 57 ? Math.min(1, renderQuality + .05) : renderQuality;
+    const next = adjustedRenderQuality(renderQuality,fps);
     if (next !== renderQuality) { renderQuality = next; resizeSurface(); }
   }
   if (started && state && images) {
     const elapsed = Math.min(0.1, Math.max(0, (now - received) / 1000));
     const sampled = !localWorld ? (timeline.sample(now,true) || state) : null;
     const sceneTime=localWorld?state.time+localAccumulator:timeline.presentationTime(now);
-    const actors = state.match.ended ? state.actors.map(a => ({...a})) : localWorld ? state.actors.map(a => ({...a,
+    const borrowedActors=localWorld?.remote?state.actors:null;
+    if(borrowedActors){if(renderPositions.length<borrowedActors.length*2)renderPositions=new Float64Array(borrowedActors.length*2);for(let i=0;i<borrowedActors.length;i++){const a=borrowedActors[i];renderPositions[i*2]=a.x;renderPositions[i*2+1]=a.y;if(!state.match.ended&&a.hp>0&&!a.stun){a.x+=(a.vx||0)*localAccumulator;a.y+=(a.vy||0)*localAccumulator;}}}
+    try {
+    const actors = borrowedActors?borrowedActors.slice():state.match.ended ? state.actors.map(a => ({...a})) : localWorld ? state.actors.map(a => ({...a,
       x:a.x+(a.hp>0&&!a.stun?(a.vx||0)*localAccumulator:0),
       y:a.y+(a.hp>0&&!a.stun?(a.vy||0)*localAccumulator:0)
     })) : sampled.actors.map(a => a.id===id ? localMotion.render(state.actors.find(b=>b.id===id)||a,now,sceneTime) : a);
@@ -1550,6 +1565,7 @@ function frame(now) {
       }
       if(!localWorld)effects.ingest((localMotion?.drainFeedback()||[]).map(e=>({...e,t:visualTime})),visualTime,me,started&&!document.hidden);
       cameraAnchor = spectator.view(data, me, actors, visualTime);
+      if(borrowedActors)cameraAnchor={...cameraAnchor};
       const opening=state.match.phase&&state.match.phase!=="active";
       const cameraArrival=state.match.introElapsed==null?Infinity:opening?state.match.introElapsed+(sceneTime-state.time)-14:sceneTime-(state.match.actionStartedAt||state.time)+2.5;
       if(opening||cameraArrival<=2){
@@ -1581,7 +1597,9 @@ function frame(now) {
         cursor.y = anchor.y+(offset.y-cameraPan.y)*cameraZoom;
         if (Math.hypot(offset.x,offset.y)>10 && !target) aim=Math.atan2(offset.y,offset.x);
       }
+      const renderStarted=performance.now();
       drawWorld(cameraAnchor, actors, visualTime);
+      battlePerformance.sample(performance.now()-renderStarted,now,settings.performanceStats,battleGL&&!battleGL.lost?battleGL.stats:null,localWorld?.remote?localWorld.metrics:null,localWorld?.wallTime?Date.now()-localWorld.wallTime:0);
       audio.update(
         actors,
         me,
@@ -1598,6 +1616,9 @@ function frame(now) {
       abilityPresentation.draw(unitData(data,me),effectImages,me,visualTime,!state.match.ended&&(!state.match.phase||state.match.phase==="active"));
       const deathFrame=!state.match.ended?drawDeathTransition(deathContext,data,effectImages,me,visualTime,W,H):null;
       deathCanvas.hidden=!deathFrame||deathFrame.finished;
+    }
+    } finally {
+      if(borrowedActors)for(let i=0;i<borrowedActors.length;i++){borrowedActors[i].x=renderPositions[i*2];borrowedActors[i].y=renderPositions[i*2+1];}
     }
   }
   if ($("inspector").open && images) {
@@ -1729,11 +1750,12 @@ try {
     data,
     base,
     mapCanvas,
-    (loadout, spawnId) => {
+    async (loadout, spawnId) => {
       resetInput();
       lock = null;
       if (localWorld) {
-        if (localWorld.deploy(id, loadout, spawnId)) {
+        const deployingWorld=localWorld;
+        if (await deployingWorld.deploy(id, loadout, spawnId) && localWorld===deployingWorld) {
           slot = primarySlot(loadout);
           if(state?.match.phase!=="selection")sortieUI.panel.hidden = true;
         }
@@ -1758,7 +1780,7 @@ try {
   );
   {
    const button=document.createElement('button');button.id='openTraining';button.className='primary';button.textContent='训练场';const picker=trainingMapPicker(view,defaultBattleMap,startTraining);button.onclick=()=>picker.showModal();$('lobbyView').append(button);
-   const refreshTraining=()=>{resetInput();localAccumulator=0;lock=null;slot=localWorld.actors.get(id).slot;resetBattlePresentation();acceptState(localWorld.snapshot({local:true}));};
+   const refreshTraining=()=>{resetInput();localAccumulator=0;lock=null;slot=localWorld.actors.get(id).slot;resetBattlePresentation();acceptState(localWorld.snapshot({local:true,borrowed:true}));};
    if(isDeveloperBuild())trainingEditor=new TrainingEditor(view,base,()=>localWorld?.training?localWorld:null,refreshTraining,()=>{resetInput();localAccumulator=0;send();});
    trainingPanel=new TrainingPanel(view,()=>localWorld?.training?localWorld:null,refreshTraining,()=>{resetInput();send();},isDeveloperBuild()?actorId=>{trainingPanel.close();resetInput();localAccumulator=0;trainingEditor.show(actorId);}:null);
    const controls=document.createElement("button");controls.id="trainingControls";controls.textContent="\u8bad\u7ec3\u63a7\u5236";controls.hidden=true;controls.onclick=()=>{resetInput();trainingPanel.toggle();};view.append(controls);
@@ -1803,7 +1825,7 @@ try {
 }
 // Read-only diagnostics for browser verification and future development.
 window.ProjectWar = {
-  get graphics(){return {backend:battleGL&&!battleGL.lost?"webgl":"canvas2d",error:graphicsError,contextLost:!!battleGL?.lost,...battleGL?.stats};},
+  get graphics(){return {simulationThread:localWorld?.remote?'worker':'main',simulationMetrics:localWorld?.metrics,snapshotAge:localWorld?.remote?Date.now()-localWorld.wallTime:0,snapshotWallTime:localWorld?.wallTime,backend:battleGL&&!battleGL.lost?"webgl":"canvas2d",error:graphicsError,contextLost:!!battleGL?.lost,...battleGL?.stats};},
   get state() {
     return state;
   },

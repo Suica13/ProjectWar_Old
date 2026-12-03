@@ -30,12 +30,12 @@ export class TrainingWorld extends World{
  replace(id,loadout){
   const old=this.actors.get(id);if(!old)return;
   const {x,y,angle,team,name}=old,active=!!old.trainingActive;
-  this.projectiles=this.projectiles.filter(p=>p.owner!==id);
+  this.retainProjectiles(p=>p.owner!==id);
   this.equip(old,loadout);Object.assign(old,{x,y,spawnX:x,spawnY:y,angle,team,name,elevation:0,entryActive:false,entryStartedAt:null,entryLandedAt:null,trainingActive:active,bot:id!==this.playerId&&active});
   return old;
  }
  applyConfiguration(){
-  this.projectiles=[];this.events=[];
+  this.clearProjectiles();this.events=[];
   for(const a of [...this.actors.values()]){this.replace(a.id,{unit:a.unitId,kit:a.kit});a.input=cleanInput({slot:a.slot,aim:a.angle});a.lock=null;a.aiPath=[];a.aiPathAt=0;}
  }
  switchPlayer(unit,kit){return this.replace(this.playerId,{unit,kit});}
@@ -94,6 +94,6 @@ export class TrainingPanel{
   const all=el('button','全部活动'),stop=el('button','全部停止');all.id='trainingActivateAll';stop.id='trainingStopAll';
   const toggleAll=value=>{for(const a of world.actors.values())world.setActive(a.id,value);renderRows();};all.onclick=()=>toggleAll(true);stop.onclick=()=>toggleAll(false);enemies.append(all,stop);d.append(enemies);
   const rows=el('div');rows.className='training-enemies';d.append(rows);
-  const renderRows=()=>{rows.replaceChildren();for(const a of world.actors.values())if(a.id!==world.playerId){const row=el('div'),check=el('input'),label=el('label'),remove=el('button','移除');row.dataset.actor=a.id;check.type='checkbox';check.checked=a.trainingActive;label.append(check,document.createTextNode('活动'));check.onchange=()=>world.setActive(a.id,check.checked);remove.onclick=()=>{world.actors.delete(a.id);world.projectiles=world.projectiles.filter(p=>p.owner!==a.id);renderRows();};const edit=el('button','\u914d\u7f6e');edit.className='training-edit-enemy';edit.onclick=()=>this.onEdit?.(a.id);row.append(el('span',a.name),label);if(this.onEdit)row.append(edit);row.append(remove);rows.append(row);}};renderRows();
+  const renderRows=()=>{rows.replaceChildren();for(const a of world.actors.values())if(a.id!==world.playerId){const row=el('div'),check=el('input'),label=el('label'),remove=el('button','移除');row.dataset.actor=a.id;check.type='checkbox';check.checked=a.trainingActive;label.append(check,document.createTextNode('活动'));check.onchange=()=>world.setActive(a.id,check.checked);remove.onclick=()=>{world.actors.delete(a.id);world.retainProjectiles(p=>p.owner!==a.id);renderRows();};const edit=el('button','\u914d\u7f6e');edit.className='training-edit-enemy';edit.onclick=()=>this.onEdit?.(a.id);row.append(el('span',a.name),label);if(this.onEdit)row.append(edit);row.append(remove);rows.append(row);}};renderRows();
  }
 }

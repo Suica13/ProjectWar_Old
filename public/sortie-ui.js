@@ -267,8 +267,9 @@ export class SortieUI {
     const fade=document.getElementById("battleFade"),start=document.getElementById("battleStartCutin"),count=document.getElementById("selectionCountdown");
     count.hidden=true;
     const confirm=document.getElementById("confirmDeployment");
-    const choices=this.available(),available=choices.length>0;
+    const choices=(me.hp<=0||selection||!this.panel.hidden)?this.available():[],available=choices.length>0;
     if(me.hp<=0&&!choices.some(c=>c.formationSlot===this.selectedIndex)&&available){this.selectedIndex=choices[0].formationSlot;this.selected=choices[0].unit;this.syncChoice();}
+    if(!this.panel.hidden){
     const legality=formationEligibility(this.data,me.deploymentRoster??formationLoadouts(this.data,this.base.profile),state.match.factionRules,me.team);
     for(const card of document.querySelectorAll("#sortieCards button")){
       const index=Number(card.dataset.formationSlot),left=Math.max(0,(me.unitReadyAt?.[index]||0)-state.time);
@@ -278,9 +279,10 @@ export class SortieUI {
       label.textContent=blocked?entry.reasons.map(r=>FORMATION_REASONS[r]).join(' / '):left>0?`\u6574\u5907\u4e2d ${Math.ceil(left)}s`:'\u72b6\u6001\u826f\u597d';
 
     }
+    }
     if(!selection&&me.hp<=0&&me.dead<=0&&available&&this.readyDeath!==me.clipStart){this.readyDeath=me.clipStart;this.syncChoice();}
     confirm.disabled=selection||!available||me.dead>0;confirm.classList.toggle("opening",selection&&available);
-    confirm.textContent=selection?`\u5f00\u59cb\u524d${Math.max(0,Math.ceil(10-intro))}\u79d2`:`\u786e\u8ba4\u51fa\u51fb${available&&me.hp<=0&&me.dead<=0&&!state.match.training?"-"+Math.ceil(me.deployRemaining??30):""}`;
+    if(!this.panel.hidden)confirm.textContent=selection?`\u5f00\u59cb\u524d${Math.max(0,Math.ceil(10-intro))}\u79d2`:`\u786e\u8ba4\u51fa\u51fb${available&&me.hp<=0&&me.dead<=0&&!state.match.training?"-"+Math.ceil(me.deployRemaining??30):""}`;
 
     const ended = state.match.ended;
     const elapsed = state.match.endElapsed || 0;
@@ -334,7 +336,7 @@ export class SortieUI {
     toast.hidden = ended || !(state.time < (this.killToastUntil || 0));
     const death = document.getElementById("death");
     death.hidden = state.match.training || ended || me.hp > 0 || me.dead <= 0;
-    death.textContent = `等待复活中 ${Math.ceil(me.dead)}`;
+    if(!death.hidden)death.textContent = `等待复活中 ${Math.ceil(me.dead)}`;
     const feed = document.getElementById("killFeed");
     const entries = (state.killFeed || []).filter(k => state.time - k.t < 10);
     const feedKey = JSON.stringify(entries);

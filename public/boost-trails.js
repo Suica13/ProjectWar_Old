@@ -1,13 +1,14 @@
+import {ObjectPool,expireParticles,trimParticles} from './object-pool.js';
 import {graphicsProfile} from './graphics-quality.js';
 import {exhaustMounts,permanentExhaust} from './propulsion-mounts.js';
 import {presentationPose} from './presentation-pose.js';
 import {elevationScale} from './elevation-presentation.js';
 import {transform} from './skeleton.js';import {unitData} from './catalog.js';
 export class BoostTrails{
- constructor(){this.clear();}clear(){this.points=[];this.last=new Map();this.mounts=new Map();this.time=0;}
+ constructor(){this.pool=new ObjectPool(600);this.points=[];this.clear();}clear(){for(const p of this.points)this.pool.release(p);this.points.length=0;this.last=new Map();this.mounts=new Map();this.time=0;}
  update(data,actors,time,enabled,visible){
   if(time<this.time||time-this.time>2)this.clear();this.time=time;
-  this.points=enabled?this.points.filter(p=>time-p.t<p.life):[];const active=new Set();
+  expireParticles(this.points,time,enabled,this.pool);const active=new Set();
   for(const a of actors){if(!enabled||!visible(a))continue;const unit=unitData(data,a).unit;if(unit.vehicleController?.type==='tank')continue;if(!enabled||a.hp<=0||a.opticalCloaked||!(permanentExhaust(unit)||((a.inSpace||data.battleMap?.environment==='space')?a.moving:(a.boosting||a.flying)))||!visible(a))continue;
    const model=unitData(data,a),type=model.unit.abilities?.find(s=>s.id===a.systemId)?.type;
    if(!permanentExhaust(unit)&&!a.inSpace&&a.overheated&&!a.attack?.skill&&type!=='overboost')continue;active.add(a.id);if(time-(this.last.get(a.id)??-Infinity)<graphicsProfile().trailInterval)continue;this.last.set(a.id,time);
@@ -16,11 +17,11 @@ export class BoostTrails{
    for(const [side,nozzle] of exhaustMounts(unit).entries()){
     const key=a.id+':'+side,x=a.x+(mount.x+nozzle.y*c-nozzle.x*s)*scale,y=a.y-(a.elevation||0)+(mount.y+nozzle.y*s+nozzle.x*c)*scale,previous=this.mounts.get(key);
     const connected=previous&&time-previous.t<.12&&Math.hypot(x-previous.x,y-previous.y)<150;
-    this.points.push({key,connected:!!connected,x,y,endX:connected?previous.x:x-c*(a.boosting?10:5),endY:connected?previous.y:y-s*(a.boosting?10:5),vx:-c*24,vy:-s*24,t:time,width:(nozzle.size||1)*4.5*1.25*1.5*1.25,life:(a.inSpace&&!a.boosting?.5:.8)*1.25,submerged:a.submerged,inSpace:a.inSpace,red:['overdrive','overboost'].includes(type)});
+    this.points.push(Object.assign(this.pool.acquire(),{key,connected:!!connected,x,y,endX:connected?previous.x:x-c*(a.boosting?10:5),endY:connected?previous.y:y-s*(a.boosting?10:5),vx:-c*24,vy:-s*24,t:time,width:(nozzle.size||1)*4.5*1.25*1.5*1.25,life:(a.inSpace&&!a.boosting?.5:.8)*1.25,submerged:a.submerged,inSpace:a.inSpace,red:['overdrive','overboost'].includes(type)}));
     this.mounts.set(key,{x,y,t:time,id:a.id});
    }
   }
-  for(const id of this.last.keys())if(!active.has(id))this.last.delete(id);for(const [key,p] of this.mounts)if(!active.has(p.id))this.mounts.delete(key);if(this.points.length>500)this.points.splice(0,this.points.length-500);
+  for(const id of this.last.keys())if(!active.has(id))this.last.delete(id);for(const [key,p] of this.mounts)if(!active.has(p.id))this.mounts.delete(key);trimParticles(this.points,500,this.pool);
  }
  draw(ctx,time){
   ctx.save();const ribbons=new Map(),runs=[];

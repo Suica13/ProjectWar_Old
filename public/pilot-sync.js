@@ -75,7 +75,7 @@ export function receivePilot(world,id,packet) {
  const model=unitData(world.data,a);
  for(const p of packet.shots||[]){
   if(!model.weapons[p.slot]||world.map?.environment==='space'&&model.weapons[p.slot]?.mortar||isMeleeSlot(model,p.slot)||![p.x,p.y,p.angle,p.speed,p.life].every(Number.isFinite))continue;
-  world.projectiles.push({...p,id:++world.serial,owner:id,unitId:a.unitId,t:world.time});
+  world.projectiles.push(Object.assign(world.projectilePool.acquire(),p,{id:++world.serial,owner:id,unitId:a.unitId,t:world.time}));
   a.spawnProtectedUntil=0;
  }
  for(const e of packet.events||[]){

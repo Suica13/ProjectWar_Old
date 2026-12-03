@@ -328,7 +328,7 @@ export class CombatEffects {
       const key=`${actor.id}:${e.slot}:${e.primaryBarrel??e.barrel??0}`;
       if(!muzzles.has(key)){
         const ammo=[...actor.ammo];ammo[2]=e.barrel;
-        const point=muzzlePosition(this.data,{...actor,ammo,shotBarrels:{...actor.shotBarrels,[e.slot]:e.primaryBarrel},secondaryBarrel:e.barrel,primaryBarrel:e.primaryBarrel},e.slot,actor.renderTime??time);
+        const point=muzzlePosition(this.data,Object.assign(Object.create(actor),{ammo,shotBarrels:{...actor.shotBarrels,[e.slot]:e.primaryBarrel},secondaryBarrel:e.barrel,primaryBarrel:e.primaryBarrel}),e.slot,actor.renderTime??time);
         point.y-=actor.elevation||0;muzzles.set(key,point);
       }
       return muzzles.get(key);
