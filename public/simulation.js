@@ -193,11 +193,11 @@ export class World {
         );
   }
   add(id, bot = false, x = null, y = null, unitId = "RGM_79") {
-    const spawn = this.map
-      ? teamSpawn(this.map, bot ? 1 : 0, this.actors.size, [
-          ...this.actors.values(),
-        ])
-      : { x: 1600, y: 1750 };
+    const team=bot?1:0;
+    let spawn=this.map?.spawns[team]??{x:1600,y:1750};
+    if(this.map&&(x==null||y==null)){
+      spawn=teamSpawn(this.map,team,this.actors.size,[...this.actors.values()]);
+    }
     x ??= spawn.x;
     y ??= spawn.y;
     const data = unitData(this.data, unitId);

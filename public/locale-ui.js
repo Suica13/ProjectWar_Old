@@ -47,6 +47,11 @@ export const uiTerms = `
 推进器|Thrusters|スラスター
 降低高分屏战场分辨率（保留界面清晰度）|Lower battlefield resolution on high-DPI displays (keep HUD sharp)|高精細画面の戦場解像度を下げる（HUDの精細さを維持）
 关闭设置并记录 60 秒帧率|Close settings and record frame times for 60 seconds|設定を閉じて60秒間フレーム時間を記録
+设备性能测试|Device benchmark|端末性能テスト
+训练场 · 20 台静止|Training · 20 stationary units|訓練場・停止中の20機
+25 对 25 · 交战|25 vs 25 · Combat|25対25・交戦
+50 对 50 · 余量测试|50 vs 50 · Stress test|50対50・負荷試験
+开始 60 秒设备测试|Start 60-second device benchmark|60秒の端末テストを開始
 最近的帧率记录|Latest frame-time capture|直近のフレーム時間記録
 动态阴影|Dynamic shadows|動的シャドウ
 粒子特效|Particle effects|パーティクル

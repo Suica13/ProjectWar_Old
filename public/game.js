@@ -282,7 +282,8 @@ document.addEventListener("pointerdown", () => {
 music.onended = () => (started ? playMusic() : playMenuMusic(true));
 $("musicSelect").onchange = () => playMusic(Number($("musicSelect").value));
 function openSettings() {
-  frameCapture.open(started);
+  if(performanceScenario)performanceScenario=null;
+  frameCapture.open(started,!started&&!room&&!ws&&!!images);
   resetInput();
   send();
   $("leaveBattle").hidden = !started;
@@ -345,7 +346,7 @@ const frameCapture=organizeSettings($("battleMenu"),()=>started&&state?{
   if(previous!==battleGL){
     useRasterSurface(false);rasterTried=false;rasterBaseline=0;sampleStart=0;
   }
-});
+},startPerformanceScenario);
 installLocalization();
 const blocked = () =>
   (localWorld ? state?.actors.find(a=>a.id===id)?.entryActive : localMotion?.settleEntry(id,performance.now(),timeline.presentationTime(performance.now()))?.entryActive) ||
@@ -441,6 +442,7 @@ function send() {
   }
 }
 function resetBattlePresentation() {
+  performanceScenario=null;
   frameCapture.end('battle-reset');battlePerformance.reset();unitLabels.clear();clearActorComposites();
   acceptedDeployment=null;
   waterEnvironment.clear();audio?.setUnderwater(false);
@@ -841,6 +843,24 @@ function startLocal() {
   localAccumulator = 0;
   begin();
   acceptState(localWorld.snapshot({local:true,borrowed:true}));
+}
+let performanceScenario=null;
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&performanceScenario){frameCapture.end('backgrounded');leave();}
+});
+async function startPerformanceScenario(scenario){
+ if(started||room||ws||!images)return;
+ const dialog=$('battleMenu'),map=NEWCITY_MAP;
+ const [{createPerformanceWorld},terrain]=await Promise.all([import('./performance-scenario.js'),mapSurfaces.get(map)]);
+ await warmBattleMap(battleGL,map,terrain);
+ if(started||room||ws||!dialog.open)return;
+ const pilot='benchmark-pilot',simulation=createPerformanceWorld(data,map,scenario,pilot);
+ dialog.close();setBattleMap(map,terrain);id=pilot;
+ simulation.muzzle=(a,s)=>muzzlePosition(data,a,s,simulation.time,TUNING.scale);
+ localAccumulator=0;slot=simulation.actors.get(id).slot;localWorld=threadedWorld(simulation);
+ begin();acceptState(localWorld.snapshot({local:true,borrowed:true}));
+ cameraZoom=cameraBaseZoom=MIN_ZOOM;
+ performanceScenario={id:scenario,warmUntil:performance.now()+5000,recording:false};
 }
 async function startTraining(map=defaultBattleMap){
  const canvas=await mapSurfaces.get(map);
@@ -1295,7 +1315,7 @@ function drawWorld(me, actors, time) {
   const predictedShots=localWorld?null:localMotion?.world?.projectiles;
   const shots=predictedShots?.length?state.projectiles.concat(predictedShots):state.projectiles;
   drawArtilleryWarnings(ctx,shots,data,me.team,time);
-  for(const a of nearActors){a.inSpace=data.battleMap?.environment==="space";a.submerged=isSubmerged(data.battleMap,a);a.overWater=waterAt(data.battleMap,a);}
+  for(const a of nearActors){a.inSpace=data.battleMap?.environment==="space";a.overWater=waterAt(data.battleMap,a);a.submerged=!!a.overWater&&(a.elevation??1)<=-15;}
 
   const visibleActors=renderInterest(actors,me,bounds,time).filter(a=>!(a.hp<=0&&(a.exploded||time-a.clipStart>=data.presentation.deathDelay)));
   effects.drawGround(ctx,visibleActors,time,visible);
@@ -1677,9 +1697,13 @@ function frame(now) {
       drawWorld(cameraAnchor, actors, visualTime);
       const renderMs=performance.now()-renderStarted;
       battlePerformance.sample(renderMs,now,settings.performanceStats,battleGL&&!battleGL.lost?battleGL.stats:null,localWorld?.remote?localWorld.metrics:localWorld?mainSimMetrics:null,localWorld?.wallTime?Date.now()-localWorld.wallTime:0);
+      if(performanceScenario&&!performanceScenario.recording&&now>=performanceScenario.warmUntil){
+        frameCapture.startPreset(performanceScenario.id);performanceScenario.recording=true;
+      }
       if(frameCapture.active){
         const gpu=battleGL&&!battleGL.lost,surface=gpu?gpuCanvas:canvas;
-        frameCapture.sample(now,actors.length,gpu?battleGL.stats:{onscreenActors},cameraZoom,renderMs,surface.width,surface.height,state.time);
+        const result=frameCapture.sample(now,actors.length,gpu?battleGL.stats:{onscreenActors},cameraZoom,renderMs,surface.width,surface.height,state.time);
+        if(result&&performanceScenario)queueMicrotask(()=>{if(performanceScenario){leave();openSettings();}});
       }
       audio.update(
         actors,

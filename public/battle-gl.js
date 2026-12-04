@@ -50,7 +50,13 @@ export class BattleGL {
   this.restoreBindings();
   gl.enable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.uniform1i(this.uniforms.image,0);this.terrainAtlas=null;this.terrainTextures=new Set();this.terrainBytes=0;this.pages=[];this.images=new WeakMap();this.halos=new WeakMap();this.count=0;this.batch=null;this.stats={drawCalls:0,quads:0,geometryUploadBytes:0,uploads:0,textureBytes:0};
  }
+ bindTexture(texture){
+  if(this.boundTexture===texture)return;
+  this.gl.bindTexture(this.gl.TEXTURE_2D,texture);this.boundTexture=texture;
+ }
  restoreBindings(){
+  this.boundTexture=undefined;this.boundBlend=undefined;
+  this.lastHue=undefined;this.lastSilhouette=undefined;this.lastGradient=undefined;
   const gl=this.gl, [position,uv,color,textured]=this.attributes;
   gl.useProgram(this.program);this.boundProgram=this.program;
   gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);
@@ -69,7 +75,7 @@ export class BattleGL {
  const program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.deleteShader(vs);gl.deleteShader(fs);
  this.waterPost={program,texture:gl.createTexture(),buffer:gl.createBuffer(),p:gl.getAttribLocation(program,'p'),clock:gl.getUniformLocation(program,'clock'),size:gl.getUniformLocation(program,'size'),scene:gl.getUniformLocation(program,'scene')};
  }
- const post=this.waterPost;gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,post.texture);
+ const post=this.waterPost;gl.activeTexture(gl.TEXTURE0);this.bindTexture(post.texture);
  if(post.w!==w||post.h!==h){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,w,h,0,gl.RGB,gl.UNSIGNED_BYTE,null);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);post.w=w;post.h=h;}
  gl.copyTexSubImage2D(gl.TEXTURE_2D,0,0,0,0,0,w,h);gl.useProgram(post.program);gl.disable(gl.BLEND);
  for(let i=0;i<4;i++)gl.disableVertexAttribArray(i);
@@ -80,7 +86,7 @@ export class BattleGL {
   if(this.lost)return false;this.flush();const gl=this.gl;
   const w=Math.max(1,Math.ceil(this.canvas.width*scale)),h=Math.max(1,Math.ceil(this.canvas.height*scale));
   if(!this.shadowLayer)this.shadowLayer={texture:gl.createTexture(),framebuffer:gl.createFramebuffer(),smooth:false};
-  const target=this.shadowLayer,resized=target.w!==w||target.h!==h;gl.bindTexture(gl.TEXTURE_2D,target.texture);
+  const target=this.shadowLayer,resized=target.w!==w||target.h!==h;this.bindTexture(target.texture);
   if(resized){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const key of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,key,gl.NEAREST);for(const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,key,gl.CLAMP_TO_EDGE);target.w=w;target.h=h;target.smooth=false;}
   gl.bindFramebuffer(gl.FRAMEBUFFER,target.framebuffer);
   if(resized){gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,target.texture,0);target.complete=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;}
@@ -126,7 +132,7 @@ export class BattleGL {
  translate(x,y){this.transform(1,0,0,1,x,y);}scale(x,y){this.transform(x,0,0,y,0,0);}rotate(a){this.transform(Math.cos(a),Math.sin(a),-Math.sin(a),Math.cos(a),0,0);}
  setLineDash(dash){this.state.dash=dash.length%2?[...dash,...dash]:[...dash];}
  color(value){if(this.colors.has(value))return this.colors.get(value);const c=this.measure;c.fillStyle='#000';c.fillStyle=value;const normalized=c.fillStyle;let out;if(normalized[0]==='#'){let h=normalized.slice(1);if(h.length<=4)h=[...h].map(x=>x+x).join('');out=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255);out.push(h.length===8?parseInt(h.slice(6),16)/255:1);}else{const n=normalized.match(/[\d.]+/g)?.map(Number)||[0,0,0,0];out=[n[0]/255,n[1]/255,n[2]/255,n[3]??1];}if(this.colors.size>512)this.colors.clear();this.colors.set(value,out);return out;}
- newPage(){const gl=this.gl;this.flush();let page;if(this.pages.length<this.maxPages){page={texture:gl.createTexture(),generation:0};this.pages.push(page);}else{page=this.pages.reduce((a,b)=>a.used<b.used?a:b);page.generation++;}gl.bindTexture(gl.TEXTURE_2D,page.texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,this.pageSize,this.pageSize,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);Object.assign(page,{x:1,y:1,row:0,used:this.frame,smooth:true});return page;}
+ newPage(){const gl=this.gl;this.flush();let page;if(this.pages.length<this.maxPages){page={texture:gl.createTexture(),generation:0};this.pages.push(page);}else{page=this.pages.reduce((a,b)=>a.used<b.used?a:b);page.generation++;}this.bindTexture(page.texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,this.pageSize,this.pageSize,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);Object.assign(page,{x:1,y:1,row:0,used:this.frame,smooth:true});return page;}
  // Immutable baked map tiles already include a two-pixel source gutter.
  // At distant zoom, several adjacent tiles can share a single GPU submission.
  packedTerrain(image,w,h){
@@ -135,7 +141,7 @@ export class BattleGL {
    const width=Math.min(2048,this.pageSize),height=Math.min(1024,this.pageSize);
    if(this.terrainBytes+width*height*4>48*1024*1024)return null;
    const page={texture:gl.createTexture(),smooth:false};
-   gl.bindTexture(gl.TEXTURE_2D,page.texture);
+   this.bindTexture(page.texture);
    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,width,height,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
    for(const key of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,key,gl.NEAREST);
    for(const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,key,gl.CLAMP_TO_EDGE);
@@ -149,7 +155,7 @@ export class BattleGL {
   if(x===0)atlas.rowHeight=0;
   const source=document.createElement('canvas');source.width=w;source.height=h;
   source.getContext('2d').drawImage(image,0,0,w,h);
-  gl.bindTexture(gl.TEXTURE_2D,atlas.page.texture);
+  this.bindTexture(atlas.page.texture);
   gl.texSubImage2D(gl.TEXTURE_2D,0,x,y,gl.RGBA,gl.UNSIGNED_BYTE,source);
   atlas.x=x+w;atlas.y=y;atlas.rowHeight=Math.max(atlas.rowHeight,h);
   this.stats.uploads++;
@@ -170,18 +176,18 @@ export class BattleGL {
   const budget=48*1024*1024;
   while(this.terrainBytes+w*h*4>budget&&this.terrainTextures.size){let oldest;for(const item of this.terrainTextures)if(!oldest||item.page.used<oldest.page.used)oldest=item;gl.deleteTexture(oldest.page.texture);this.terrainTextures.delete(oldest);this.terrainBytes-=oldest.w*oldest.h*4;}
   let source=image;if(ratio!==1){source=document.createElement('canvas');source.width=w;source.height=h;const ctx=source.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.drawImage(image,0,0,w,h);}
-  const page={texture:gl.createTexture(),used:this.frame,smooth:true};gl.bindTexture(gl.TEXTURE_2D,page.texture);
+  const page={texture:gl.createTexture(),used:this.frame,smooth:true};this.bindTexture(page.texture);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);
   for(const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,key,gl.CLAMP_TO_EDGE);
   for(const key of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,key,gl.LINEAR);
   r={page,version,w,h,x:0,y:0,sourceX:0,sourceY:0,sourceW:image.width,sourceH:image.height,textureWidth:w,textureHeight:h};this.terrainTextures.add(r);this.terrainBytes+=w*h*4;records.set('terrain',r);this.stats.uploads++;return r;
  }
  texture(image,sx,sy,sw,sh){let records=this.images.get(image);if(!records){records=new Map();this.images.set(image,records);}const max=this.pageSize-2,whole=image.width<=max&&image.height<=max;const key=whole?'whole':`${sx},${sy},${sw},${sh}`,version=image.renderVersion??image.destroyedKey??0;let r=records.get(key);if(r&&r.generation===r.page.generation&&r.version===version&&r.sourceWidth===image.width&&r.sourceHeight===image.height){r.page.used=this.frame;return r;}
-  if(r&&whole&&r.generation===r.page.generation&&r.sourceWidth===image.width&&r.sourceHeight===image.height&&r.w===image.width&&r.h===image.height){this.flush();const gl=this.gl;gl.bindTexture(gl.TEXTURE_2D,r.page.texture);gl.texSubImage2D(gl.TEXTURE_2D,0,r.x,r.y,gl.RGBA,gl.UNSIGNED_BYTE,image);r.version=version;r.page.used=this.frame;this.stats.uploads++;return r;}
+  if(r&&whole&&r.generation===r.page.generation&&r.sourceWidth===image.width&&r.sourceHeight===image.height&&r.w===image.width&&r.h===image.height){this.flush();const gl=this.gl;this.bindTexture(r.page.texture);gl.texSubImage2D(gl.TEXTURE_2D,0,r.x,r.y,gl.RGBA,gl.UNSIGNED_BYTE,image);r.version=version;r.page.used=this.frame;this.stats.uploads++;return r;}
   const sourceX=whole?0:sx,sourceY=whole?0:sy,sourceW=whole?image.width:sw,sourceH=whole?image.height:sh,ratio=Math.min(1,max/sourceW,max/sourceH),w=Math.max(1,Math.ceil(sourceW*ratio)),h=Math.max(1,Math.ceil(sourceH*ratio));
   let page=this.pages.find(p=>p.x+w+1<=this.pageSize&&p.y+h+1<=this.pageSize);if(!page){page=this.pages.find(p=>p.y+p.row+h+2<=this.pageSize);if(page){page.y+=page.row+2;page.x=1;page.row=0;}}if(!page)page=this.newPage();this.flush();
   let source=image;if(!whole||ratio!==1){const tmp=document.createElement('canvas');tmp.width=w;tmp.height=h;tmp.getContext('2d').drawImage(image,sourceX,sourceY,sourceW,sourceH,0,0,w,h);source=tmp;}
-  const gl=this.gl;gl.bindTexture(gl.TEXTURE_2D,page.texture);gl.texSubImage2D(gl.TEXTURE_2D,0,page.x,page.y,gl.RGBA,gl.UNSIGNED_BYTE,source);this.stats.uploads++;r={page,generation:page.generation,version,sourceWidth:image.width,sourceHeight:image.height,x:page.x,y:page.y,w,h,sourceX,sourceY,sourceW,sourceH};page.x+=w+2;page.row=Math.max(page.row,h);page.used=this.frame;records.set(key,r);return r;
+  const gl=this.gl;this.bindTexture(page.texture);gl.texSubImage2D(gl.TEXTURE_2D,0,page.x,page.y,gl.RGBA,gl.UNSIGNED_BYTE,source);this.stats.uploads++;r={page,generation:page.generation,version,sourceWidth:image.width,sourceHeight:image.height,x:page.x,y:page.y,w,h,sourceX,sourceY,sourceW,sourceH};page.x+=w+2;page.row=Math.max(page.row,h);page.used=this.frame;records.set(key,r);return r;
  }
  prepare(texture,gradient=null,hueOverride=null){const silhouette=this.silhouette||0,hue=hueOverride??(texture?Number(this.filter?.match(/hue-rotate\(([-\d.]+)/)?.[1]||0)*Math.PI/180:this.batch?.hue||0),blend=this.globalCompositeOperation,smooth=texture?this.imageSmoothingEnabled:this.batch?.smooth??this.imageSmoothingEnabled;texture??=this.batch?.texture||this.pages[0]||this.newPage();if(this.batch&&(this.batch.texture!==texture||this.batch.gradient!==gradient||this.batch.hue!==hue||this.batch.silhouette!==silhouette||this.batch.blend!==blend||this.batch.smooth!==smooth))this.flush();if(!this.batch)this.batch={texture,gradient,hue,silhouette,blend,smooth};if(this.count+36>this.vertices.length)this.flush();if(!this.batch)this.batch={texture,gradient,hue,silhouette,blend,smooth};}
  vertex(x,y,u,v,color,textured){const m=this.state.m,a=color[3]*Math.max(0,Math.min(1,this.globalAlpha)),out=this.vertices;let i=this.count;out[i++]=m[0]*x+m[2]*y+m[4];out[i++]=m[1]*x+m[3]*y+m[5];out[i++]=u;out[i++]=v;out[i++]=color[0]*a;out[i++]=color[1]*a;out[i++]=color[2]*a;out[i++]=a;out[i++]=textured;this.count=i;}
@@ -232,10 +238,15 @@ export class BattleGL {
   }
   const r=image.terrainTexture?this.terrainTexture(image,Math.max(Math.hypot(m[0],m[1])*Math.abs(dw/sw),Math.hypot(m[2],m[3])*Math.abs(dh/sh))):this.texture(image,sx,sy,sw,sh),tw=r.textureWidth||this.pageSize,th=r.textureHeight||this.pageSize,u=(r.x+(sx-r.sourceX)/r.sourceW*r.w)/tw,v=(r.y+(sy-r.sourceY)/r.sourceH*r.h)/th;const uv=this.imageUV||(this.imageUV=[0,0,0,0]);uv[0]=u;uv[1]=v;uv[2]=u+sw/r.sourceW*r.w/tw;uv[3]=v+sh/r.sourceH*r.h/th;this.prepare(r.page);this.quad(dx,dy,dw,dh,uv,this.white||(this.white=[1,1,1,1]),1);
  }
- flush(){if(!this.count||this.lost){this.count=0;this.batch=null;return;}const gl=this.gl,b=this.batch,u=this.uniforms;gl.bindTexture(gl.TEXTURE_2D,b.texture.texture);if(b.texture.smooth!==b.smooth){gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,b.smooth?gl.LINEAR:gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,b.smooth?gl.LINEAR:gl.NEAREST);b.texture.smooth=b.smooth;}gl.blendFunc(gl.ONE,b.blend==='lighter'?gl.ONE:gl.ONE_MINUS_SRC_ALPHA);const program=this.simpleProgram&&!b.gradient&&!b.silhouette&&!b.hue?this.simpleProgram:this.program;
+ flush(){if(!this.count||this.lost){this.count=0;this.batch=null;return;}const gl=this.gl,b=this.batch,u=this.uniforms;this.bindTexture(b.texture.texture);if(b.texture.smooth!==b.smooth){gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,b.smooth?gl.LINEAR:gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,b.smooth?gl.LINEAR:gl.NEAREST);b.texture.smooth=b.smooth;}const blend=b.blend==='lighter'?gl.ONE:gl.ONE_MINUS_SRC_ALPHA;
+  if(this.boundBlend!==blend){gl.blendFunc(gl.ONE,blend);this.boundBlend=blend;}
+  const program=this.simpleProgram&&!b.gradient&&!b.silhouette&&!b.hue?this.simpleProgram:this.program;
   if(program!==this.boundProgram){gl.useProgram(program);this.boundProgram=program;}
   if(program===this.program){
-   gl.uniform1f(u.hue,b.hue);gl.uniform1f(u.silhouette,b.silhouette||0);gl.uniform1f(u.gradient,b.gradient?.kind||0);
+   const silhouette=b.silhouette||0,gradient=b.gradient?.kind||0;
+   if(this.lastHue!==b.hue){gl.uniform1f(u.hue,b.hue);this.lastHue=b.hue;}
+   if(this.lastSilhouette!==silhouette){gl.uniform1f(u.silhouette,silhouette);this.lastSilhouette=silhouette;}
+   if(this.lastGradient!==gradient){gl.uniform1f(u.gradient,gradient);this.lastGradient=gradient;}
   }
   if(b.gradient){const g=b.gradient,m=g.m,det=m[0]*m[3]-m[1]*m[2];gl.uniform3f(u.gInv0,m[3]/det,-m[2]/det,(m[2]*m[5]-m[3]*m[4])/det);gl.uniform3f(u.gInv1,-m[1]/det,m[0]/det,(m[1]*m[4]-m[0]*m[5])/det);const a=g.args;gl.uniform3f(u.gStart,a[0],a[1],a[2]);gl.uniform4f(u.gLine,...(g.kind===1?[a[0],a[1],a[2]-a[0],a[3]-a[1]]:[a[3],a[4],a[5],0]));const stops=g.stops.length?g.stops:[[0,'transparent']];const selected=[0,1,2,3].map(i=>stops[Math.min(i,stops.length-1)]);gl.uniform4fv(u.stops,selected.map(s=>s[0]));selected.forEach((s,i)=>gl.uniform4fv(u['c'+i],this.color(s[1])));}
   gl.bufferSubData(gl.ARRAY_BUFFER,0,this.vertices.subarray(0,this.count));this.stats.geometryUploadBytes+=this.count*4;this.indexedBatch.draw(this.stats);this.stats.drawCalls++;this.count=0;this.batch=null;

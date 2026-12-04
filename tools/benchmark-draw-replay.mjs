@@ -32,7 +32,13 @@ try{
    const {BattleGL}=await import(prefix+'battle-gl.js'),{drawChunkedMap}=await import(prefix+'map-chunks.js');
    const {drawActor}=await import(prefix+'skeleton.js');
    const canvas=document.createElement('canvas');canvas.width=464;canvas.height=215;
-   variants.push({ctx:new BattleGL(canvas,{mobile:true,trimSprites:prefix==='/'&&trimSprites}),drawActor,drawChunkedMap});
+   const ctx=new BattleGL(canvas,{mobile:true,trimSprites:prefix==='/'&&trimSprites});
+   const calls={};
+   for(const name of ['bindTexture','blendFunc','uniform1f','bindBuffer']){
+    calls[name]=0;
+    const native=ctx.gl[name];ctx.gl[name]=function(...args){calls[name]++;return native.apply(this,args);};
+   }
+   variants.push({ctx,drawActor,drawChunkedMap,calls});
   }
   const rows=[];
   for(const count of [20,50,100]){
@@ -61,10 +67,11 @@ try{
    for(const index of [0,1,1,0]){
     const v=variants[index],gl=v.ctx.gl;let draws=0;
     let uploads=0;
+    for(const name in v.calls)v.calls[name]=0;
     const t=performance.now();
     for(const frame of frames){draw(v,frame);draws+=v.ctx.stats.drawCalls;uploads+=v.ctx.stats.geometryUploadBytes||0;}
     read(v); // Include GPU completion at the end of each identical 40-frame batch.
-    trials.push({variant:index?'candidate':'baseline',msPerFrame:(performance.now()-t)/frames.length,geometryUploadBytes:uploads/frames.length||null,drawsPerFrame:draws/frames.length,error:gl.getError()});
+    trials.push({glCallsPerFrame:Object.fromEntries(Object.entries(v.calls).map(([k,n])=>[k,n/frames.length])),variant:index?'candidate':'baseline',msPerFrame:(performance.now()-t)/frames.length,geometryUploadBytes:uploads/frames.length||null,drawsPerFrame:draws/frames.length,error:gl.getError()});
    }
    rows.push({count,frames:frames.length,changed,compared,maxDiff,trials});
   }

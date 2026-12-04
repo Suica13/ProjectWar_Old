@@ -23,8 +23,12 @@ export class TrainingWorld extends World{
  spawnPoints(){return trainingSpawnPoints(this.map,this.points);}
  position(spawnId){
   const a=this.spawnPoints().find(p=>p.id===spawnId)||this.actors.get(this.playerId)||this.home;
+  const occupied=(x,y)=>{
+   for(const actor of this.actors.values())if((actor.x-x)**2+(actor.y-y)**2<=10000)return true;
+   return false;
+  };
   for(let n=0;n<240;n++){const angle=(n%24)*Math.PI/12,dist=(spawnId?0:280)+Math.floor(n/24)*90,x=a.x+Math.cos(angle)*dist,y=a.y+Math.sin(angle)*dist;
-   if(x>50&&y>50&&x<this.width-50&&y<this.height-50&&!circleHitsMap(this.map,x,y,42)&&[...this.actors.values()].every(b=>Math.hypot(b.x-x,b.y-y)>100))return{x,y};}
+   if(x>50&&y>50&&x<this.width-50&&y<this.height-50&&!circleHitsMap(this.map,x,y,42)&&!occupied(x,y))return{x,y};}
   return{x:this.home.x,y:this.home.y+160};
  }
  replace(id,loadout){
@@ -65,7 +69,7 @@ export class TrainingWorld extends World{
   // Prevent the regular bot respawn path while death effects finish.
   for(const a of this.actors.values())if(a.hp<=0&&a.deathPending)a.dead=Math.max(a.dead,1);
   super.step(dt);
-  for(const a of [...this.actors.values()])if(a.hp<=0&&a.deathPending){
+  for(const a of this.actors.values())if(a.hp<=0&&a.deathPending){
    a.unitReadyAt={};
    if(this.deathFinished(a)){
     if(a.id===this.playerId)a.dead=0;
