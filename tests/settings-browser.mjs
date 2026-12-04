@@ -19,8 +19,10 @@ try {
   assert.ok(await p.locator("#battleMenu").isVisible());
   assert.equal(await p.locator("#audioSettings input").count(), 5);
   assert.ok(await p.locator("#leaveBattle").isHidden());
+  await p.click("#settingsTab1");
   await p.locator("#volume-sfx").fill("0.4");
   await p.locator("#volume-sfx").dispatchEvent("input");
+  await p.click("#settingsTab0");
   await p.uncheck("#dynamicShadows");
   await p.click("#resume");
   await p.screenshot({ path: "tmp/verification/menu-layout-new.png" });

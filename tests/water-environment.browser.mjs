@@ -3,7 +3,7 @@ import {spawn} from 'node:child_process';import {once} from 'node:events';import
 const server=spawn(process.execPath,['client.js'],{env:{...process.env,PORT:'0'}});const[log]=await once(server.stdout,'data'),port=String(log).match(/:(\d+)/)[1],browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
 try{
  const page=await browser.newPage({viewport:{width:1280,height:800}}),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='warning')console.log(m.text());});
- await page.goto('http://127.0.0.1:'+port+(process.argv.includes('--canvas')?'/?renderer=canvas':''));await identify(page);
+ await page.goto('http://127.0.0.1:'+port);await identify(page);
  await page.evaluate(async()=>{const {World}=await import('/simulation.js');const step=World.prototype.step;World.prototype.step=function(dt){window.testWorld=this;return step.call(this,dt);};});
  await page.click('#openTraining');assert.ok(await page.locator('#trainingMapPicker [data-map]').count()>0);await page.locator('#trainingMapPicker .cancel').click();
  await startTraining(page,'WATER_TEST');await page.waitForFunction(()=>window.testWorld);

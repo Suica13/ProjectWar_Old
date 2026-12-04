@@ -1,3 +1,4 @@
+import {DrawStateStack} from './draw-state.js';
 import {IndexedBatch} from './indexed-batch.js';
 import {GPUParticles} from './gpu-particles.js';
 // WebGL 1 sprite batching for the battle world. DOM menus and HUD stay in Canvas 2D.
@@ -15,12 +16,12 @@ const SIMPLE_FS=`precision mediump float;uniform sampler2D image;
 varying vec2 vUV;varying vec4 vColor;varying float vTextured;
 void main(){vec4 c=vColor;if(vTextured>.5)c*=texture2D(image,vUV);gl_FragColor=c;}`;
 const point=(m,x,y)=>[m[0]*x+m[2]*y+m[4],m[1]*x+m[3]*y+m[5]];
-const defaults=()=>({m:[1,0,0,1,0,0],globalAlpha:1,globalCompositeOperation:'source-over',fillStyle:'#000',strokeStyle:'#000',lineWidth:1,lineCap:'butt',lineDashOffset:0,dash:[],imageSmoothingEnabled:true,filter:'none',silhouette:0,font:'10px sans-serif',textAlign:'start',textBaseline:'alphabetic',shadowBlur:0,shadowColor:'transparent'});
+
 class Gradient{constructor(kind,args,m){this.kind=kind;this.args=args;this.m=[...m];this.stops=[];}addColorStop(at,color){this.stops.push([at,color]);this.stops.sort((a,b)=>a[0]-b[0]);}}
 export class BattleGL {
  constructor(canvas,{mobile=false,trimSprites=false,onLost=()=>{},onRestored=()=>{}}={}){
   this.canvas=canvas;this.gl=canvas.getContext('webgl',{alpha:false,antialias:true,depth:false,stencil:false,preserveDrawingBuffer:false,powerPreference:mobile?'default':'high-performance'});if(!this.gl)throw Error('WebGL unavailable');
-  this.trimSprites=trimSprites;this.mobile=mobile;this.maxPages=mobile?4:8;this.pageSize=Math.min(2112,this.gl.getParameter(this.gl.MAX_TEXTURE_SIZE));this.state=defaults();this.stack=[];this.colors=new Map();this.textCache=new Map();this.measure=document.createElement('canvas').getContext('2d');this.vertices=new Float32Array(9*4*4096);this.frame=0;this.lost=false;
+  this.trimSprites=trimSprites;this.mobile=mobile;this.maxPages=mobile?4:8;this.pageSize=Math.min(2112,this.gl.getParameter(this.gl.MAX_TEXTURE_SIZE));this.drawStates=new DrawStateStack();this.state=this.drawStates.state;this.colors=new Map();this.textCache=new Map();this.measure=document.createElement('canvas').getContext('2d');this.vertices=new Float32Array(9*4*4096);this.frame=0;this.lost=false;
   for(const key of Object.keys(this.state).filter(k=>k!=='m'))Object.defineProperty(this,key,{get:()=>this.state[key],set:value=>this.state[key]=value});
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();this.lost=true;this.count=0;onLost();});canvas.addEventListener('webglcontextrestored',()=>{this.lost=false;try{this.init();onRestored();}catch{this.lost=true;onLost();}});this.init();
  }
@@ -135,14 +136,14 @@ export class BattleGL {
   if(this.simpleProgram){gl.useProgram(this.simpleProgram);gl.uniform2f(this.simpleResolution,w,h);}
   gl.useProgram(this.program);gl.uniform2f(this.uniforms.resolution,w,h);this.boundProgram=this.program;
  }
- beginFrame(){if(this.lost)return;this.indexedBatch.reset();this.frame++;this.count=0;this.batch=null;this.state=defaults();this.stack.length=0;this.stats={drawCalls:0,quads:0,geometryUploadBytes:0,uploads:0,textureBytes:this.pages.length*this.pageSize*this.pageSize*4+this.terrainBytes};const gl=this.gl;gl.viewport(0,0,this.canvas.width,this.canvas.height);this.updateResolution();gl.clearColor(20/255,34/255,44/255,1);gl.clear(gl.COLOR_BUFFER_BIT);}
+ beginFrame(){if(this.lost)return;this.indexedBatch.reset();this.frame++;this.count=0;this.batch=null;this.drawStates.reset();this.stats={drawCalls:0,quads:0,geometryUploadBytes:0,uploads:0,textureBytes:this.pages.length*this.pageSize*this.pageSize*4+this.terrainBytes};const gl=this.gl;gl.viewport(0,0,this.canvas.width,this.canvas.height);this.updateResolution();gl.clearColor(20/255,34/255,44/255,1);gl.clear(gl.COLOR_BUFFER_BIT);}
  endFrame(waterTime=null){this.flush();if(waterTime!==null)this.waterPass(waterTime);this.stats.textureBytes=this.pages.length*this.pageSize*this.pageSize*4+this.terrainBytes;this.stats.renderTargetBytes=(this.shadowLayer?.w||0)*(this.shadowLayer?.h||0)*4+(this.waterPost?.w||0)*(this.waterPost?.h||0)*3;}
  clear(){if(this.lost)return;this.indexedBatch.reset();this.count=0;this.gl.clearColor(20/255,34/255,44/255,1);this.gl.clear(this.gl.COLOR_BUFFER_BIT);}
- save(){this.stack.push({...this.state,m:[...this.state.m],dash:this.state.dash});}restore(){if(this.stack.length)this.state=this.stack.pop();}
- setTransform(a,b,c,d,e,f){this.state.m=typeof a==='object'?[a.a,a.b,a.c,a.d,a.e,a.f]:[a,b,c,d,e,f];}
+ save(){this.drawStates.save();}restore(){this.drawStates.restore();this.state=this.drawStates.state;}
+ setTransform(a,b,c,d,e,f){const m=this.state.m;if(typeof a==='object'){m[0]=a.a;m[1]=a.b;m[2]=a.c;m[3]=a.d;m[4]=a.e;m[5]=a.f;}else{m[0]=a;m[1]=b;m[2]=c;m[3]=d;m[4]=e;m[5]=f;}}
  getTransform(){const[a,b,c,d,e,f]=this.state.m;return{a,b,c,d,e,f};}
  transform(a,b,c,d,e,f){const m=this.state.m,a0=m[0],b0=m[1],c0=m[2],d0=m[3];m[4]+=a0*e+c0*f;m[5]+=b0*e+d0*f;m[0]=a0*a+c0*b;m[1]=b0*a+d0*b;m[2]=a0*c+c0*d;m[3]=b0*c+d0*d;}
- translate(x,y){this.transform(1,0,0,1,x,y);}scale(x,y){this.transform(x,0,0,y,0,0);}rotate(a){this.transform(Math.cos(a),Math.sin(a),-Math.sin(a),Math.cos(a),0,0);}
+ translate(x,y){this.transform(1,0,0,1,x,y);}scale(x,y){this.transform(x,0,0,y,0,0);}rotate(a){const c=Math.cos(a),s=Math.sin(a);this.transform(c,s,-s,c,0,0);}
  setLineDash(dash){this.state.dash=dash.length%2?[...dash,...dash]:[...dash];}
  color(value){if(this.colors.has(value))return this.colors.get(value);const c=this.measure;c.fillStyle='#000';c.fillStyle=value;const normalized=c.fillStyle;let out;if(normalized[0]==='#'){let h=normalized.slice(1);if(h.length<=4)h=[...h].map(x=>x+x).join('');out=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255);out.push(h.length===8?parseInt(h.slice(6),16)/255:1);}else{const n=normalized.match(/[\d.]+/g)?.map(Number)||[0,0,0,0];out=[n[0]/255,n[1]/255,n[2]/255,n[3]??1];}if(this.colors.size>512)this.colors.clear();this.colors.set(value,out);return out;}
  newPage(){const gl=this.gl;this.flush();let page;if(this.pages.length<this.maxPages){page={texture:gl.createTexture(),generation:0};this.pages.push(page);}else{page=this.pages.reduce((a,b)=>a.used<b.used?a:b);page.generation++;}this.bindTexture(page.texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,this.pageSize,this.pageSize,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);Object.assign(page,{x:1,y:1,row:0,used:this.frame,smooth:true});return page;}

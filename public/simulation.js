@@ -1,3 +1,4 @@
+import {ProjectileInterception} from './projectile-interception.js';
 import {ProjectilePool,compactProjectiles,copyProjectile} from './projectile-pool.js';
 import {hasCombatSkill,skillDpMultiplier,rearCritical,startEvasion,advanceEvasion} from './combat-skills.js';
 import {recoverStun} from './status-effects.js';
@@ -21,7 +22,7 @@ import {shotSpreadDegrees,seededUnit,mortarOffset} from './weapon-accuracy.js';
 import {isMeleeSlot,meleeAction,activeMeleeCombo,secondaryFireBlocked} from './weapon-state.js';
 import {isSniper} from './sniper-scope.js';
 import {SpatialGrid,readMapCandidates} from './spatial-grid.js';
-import {canIntercept,interceptionClass} from './weapon-parameters.js';
+import {canIntercept} from './weapon-parameters.js';
 import {splashRadii} from './splash.js';
 import {applyWeaponStatus,updateBurn} from './status-effects.js';
 import {updateFlame} from './flamethrower.js';
@@ -171,7 +172,7 @@ export class World {
     this.aiSeed=Math.floor(Math.random()*4294967296);
     this.match = { remaining: 600, gauge: [5000, 5000], ended: false };
     this.actors = new Map();
-    this.actorGrid=new SpatialGrid(256,true);this.nearbyActors=[];this.interceptionGrids=new Map();this.nearbyInterceptors=[];
+    this.actorGrid=new SpatialGrid(256,true);this.nearbyActors=[];this.projectileInterception=new ProjectileInterception();
     this.projectiles = [];this.projectilePool=new ProjectilePool();
     this.events = [];
     this.serial = 0;
@@ -1740,61 +1741,7 @@ export class World {
       }
     }
     this.shieldCollisionCache ||= new Map();this.shieldCollisionCache.clear();
-    // Relative swept segments catch fast vulcan rounds crossing a moving missile.
-    const interceptableMissiles=this.projectiles.filter(p=>p.hp>0&&p.life>0);
-    // Missiles query compatible projectile classes. Resolve pairs in projectile
-    // order afterward to preserve kills, equal-distance ties and fallback targets.
-    for(const grid of this.interceptionGrids.values())grid.clear();
-    const allowed=new Set(),missileClasses=new Map(),interceptors=new Map(),pairs=new Map();
-    for(const missile of interceptableMissiles){
-      const weapon=unitData(this.data,missile).weapons[missile.slot];
-      const classes=weapon.projectile?.interceptedBy??['melee','vulcan'];
-      missileClasses.set(missile,classes);for(const kind of classes)allowed.add(kind);
-    }
-    if(allowed.size)for(const bullet of this.projectiles){
-      if(bullet.life<=0||bullet.mine||bullet.flame)continue;
-      const weapon=unitData(this.data,bullet).weapons[bullet.slot],kind=interceptionClass(weapon);
-      if(!allowed.has(kind))continue;
-      const shooter=this.actors.get(bullet.owner);if(!shooter)continue;
-      const bx=Math.cos(bullet.angle)*bullet.speed*dt,by=Math.sin(bullet.angle)*bullet.speed*dt;
-      interceptors.set(bullet,{weapon,shooter,bx,by,vx:Math.cos(bullet.angle)*bullet.speed,vy:Math.sin(bullet.angle)*bullet.speed});
-      let grid=this.interceptionGrids.get(kind);if(!grid){grid=new SpatialGrid(256);this.interceptionGrids.set(kind,grid);}
-      grid.insert(bullet,Math.min(bullet.x,bullet.x+bx),Math.min(bullet.y,bullet.y+by),Math.max(bullet.x,bullet.x+bx),Math.max(bullet.y,bullet.y+by));
-    }
-    for(const missile of interceptableMissiles){
-      const owner=this.actors.get(missile.owner);if(!owner)continue;
-      const vx=Math.cos(missile.angle)*missile.speed,vy=Math.sin(missile.angle)*missile.speed,ex=missile.x+vx*dt,ey=missile.y+vy*dt;
-      for(const kind of new Set(missileClasses.get(missile))){
-        const grid=this.interceptionGrids.get(kind);if(!grid)continue;
-        for(const bullet of grid.query(Math.min(missile.x,ex)-30,Math.min(missile.y,ey)-30,Math.max(missile.x,ex)+30,Math.max(missile.y,ey)+30,this.nearbyInterceptors)){
-          const info=interceptors.get(bullet);if(!this.enemy(info.shooter,owner))continue;
-          const dx=(info.vx-vx)*dt,dy=(info.vy-vy)*dt,x=bullet.x-missile.x,y=bullet.y-missile.y;
-          const t=clamp(-(x*dx+y*dy)/(dx*dx+dy*dy||1),0,1);
-          if(Math.hypot(x+dx*t,y+dy*t)>=30)continue;
-          let candidates=pairs.get(bullet);if(!candidates){candidates=[];pairs.set(bullet,candidates);}candidates.push({missile,t});
-        }
-      }
-    }
-    for(const bullet of pairs.size?this.projectiles:[]) {
-      const candidates=pairs.get(bullet);if(!candidates||bullet.life<=0)continue;
-      const {weapon:bulletWeapon,shooter,bx,by}=interceptors.get(bullet);
-      let nearest=null,nearestT=Infinity;
-      for(const {missile,t} of candidates) {
-        if(!(missile.hp>0)||missile.life<=0||t>=nearestT)continue;
-        const hitRadius=TUNING.projectileHitRadius;
-        const blocked=this.actorGrid.query(Math.min(bullet.x,bullet.x+bx*t)-hitRadius,Math.min(bullet.y,bullet.y+by*t)-hitRadius,Math.max(bullet.x,bullet.x+bx*t)+hitRadius,Math.max(bullet.y,bullet.y+by*t)+hitRadius).some(a=>{
-          if(!this.hittable(a) || !this.enemy(shooter,a))return false;
-          const k=clamp(((a.x-bullet.x)*bx+(a.y-bullet.y)*by)/(bx*bx+by*by||1),0,t);
-          return Math.hypot(a.x-bullet.x-bx*k,a.y-bullet.y-by*k)<TUNING.projectileHitRadius;
-        });
-        if(!blocked && t<nearestT &&
-          mapRayHit(this.map,bullet.x,bullet.y,bullet.x+Math.cos(bullet.angle)*bullet.speed*dt*t,bullet.y+Math.sin(bullet.angle)*bullet.speed*dt*t)===Infinity){nearest=missile;nearestT=t;}
-      }
-      if(nearest){
-        this.interceptProjectile(nearest,Object.values(bulletWeapon.damageComponents).reduce((a,b)=>a+b,0));
-        bullet.life=0;
-      }
-    }
+    this.projectileInterception.resolve(this,dt);
     for (const p of this.projectiles) {
       if(p.life<=0)continue;
       if(p.flame){updateFlame(this,p,dt);continue;}
