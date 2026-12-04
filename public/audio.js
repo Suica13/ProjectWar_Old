@@ -183,7 +183,7 @@ export class BattleAudio {
     const active = new Set();
     for (const a of actors) {
       active.add(a.id);
-      if(!enabled||(listener&&Math.hypot(a.x-listener.x,a.y-listener.y)>1500)){
+      if(!enabled||!a.moving||a.hp<=0||(listener&&Math.hypot(a.x-listener.x,a.y-listener.y)>1500)){
         this.steps.get(a.id)?.voice?.stop();this.steps.delete(a.id);this.loops.get(a.id)?.stop();this.loops.delete(a.id);continue;
       }
       const model=unitData(this.data,a),space=a.inSpace||this.data.battleMap?.environment==='space',tank=isTankUnit(model.unit),hover=isHoverUnit(model.unit);

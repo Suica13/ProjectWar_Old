@@ -1,0 +1,318 @@
+[
+  {
+    "test": "offline-dense50-0900-candidate",
+    "fps": 19.834402704934046,
+    "p95FrameMs": 95.90000000037253,
+    "renderMeanMs": 9.624161073822378,
+    "wallSeconds": 15.02439999999944,
+    "simulationSeconds": 14.98333333333347,
+    "actors": 50,
+    "camera": {
+      "spectating": null,
+      "scoped": false,
+      "angle": 0,
+      "x": 4578.715323856318,
+      "y": 2869.010989181223,
+      "pan": {
+        "x": -0.02299683930125277,
+        "y": -105.88235294117645
+      },
+      "cursor": {
+        "x": 1168.5936653782667,
+        "y": 540
+      },
+      "zoom": 0.4444444444444445,
+      "baseZoom": 0.4444444444444445,
+      "heightFactor": 1
+    },
+    "environment": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "devicePixelRatio": 1,
+      "canvas": {
+        "width": 464,
+        "height": 215
+      },
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "errors": [],
+    "visible": [
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      49,
+      49
+    ]
+  },
+  {
+    "test": "offline-dense50-0900-prior",
+    "fps": 14.961101137043686,
+    "p95FrameMs": 126.59999999962747,
+    "renderMeanMs": 12.006222222228017,
+    "wallSeconds": 15.039,
+    "simulationSeconds": 15.066666666666805,
+    "actors": 50,
+    "camera": {
+      "spectating": null,
+      "scoped": false,
+      "angle": 0,
+      "x": 4639.193440554328,
+      "y": 2872.461271562184,
+      "pan": {
+        "x": -0.02299683930125277,
+        "y": -105.88235294117645
+      },
+      "cursor": {
+        "x": 1168.5936653782667,
+        "y": 540
+      },
+      "zoom": 0.4444444444444445,
+      "baseZoom": 0.4444444444444445,
+      "heightFactor": 1
+    },
+    "environment": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "devicePixelRatio": 1,
+      "canvas": {
+        "width": 464,
+        "height": 215
+      },
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "errors": [],
+    "visible": [
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      48
+    ]
+  },
+  {
+    "test": "offline-idle20-0900-candidate",
+    "fps": 41.05708667977472,
+    "p95FrameMs": 45.700000000186265,
+    "renderMeanMs": 3.1482142857245665,
+    "wallSeconds": 15.0035,
+    "simulationSeconds": 14.583333333333513,
+    "actors": 20,
+    "camera": {
+      "spectating": null,
+      "scoped": false,
+      "angle": 0,
+      "x": 3870.94688628852,
+      "y": 1349.7885051500964,
+      "pan": {
+        "x": -0.022996839301252767,
+        "y": -105.88235294117644
+      },
+      "cursor": {
+        "x": 1168.5936653782667,
+        "y": 540
+      },
+      "zoom": 0.4444444444444446,
+      "baseZoom": 0.4444444444444445,
+      "heightFactor": 1.0000000000000002
+    },
+    "environment": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "devicePixelRatio": 1,
+      "canvas": {
+        "width": 464,
+        "height": 215
+      },
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "errors": [],
+    "visible": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  {
+    "test": "offline-idle20-0900-prior",
+    "fps": 41.61977505343876,
+    "p95FrameMs": 45.5,
+    "renderMeanMs": 2.067200000014901,
+    "wallSeconds": 15.016900000000373,
+    "simulationSeconds": 15.016666666666822,
+    "actors": 20,
+    "camera": {
+      "spectating": null,
+      "scoped": false,
+      "angle": 0,
+      "x": 3870.94688628852,
+      "y": 1349.7885051500964,
+      "pan": {
+        "x": -0.022996839301252767,
+        "y": -105.88235294117644
+      },
+      "cursor": {
+        "x": 1168.5936653782667,
+        "y": 540
+      },
+      "zoom": 0.4444444444444446,
+      "baseZoom": 0.4444444444444445,
+      "heightFactor": 1.0000000000000002
+    },
+    "environment": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "devicePixelRatio": 1,
+      "canvas": {
+        "width": 464,
+        "height": 215
+      },
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "errors": [],
+    "visible": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  {
+    "test": "offline-spread100-0900-candidate",
+    "fps": 21.53854335629032,
+    "p95FrameMs": 139.5,
+    "renderMeanMs": 14.905864197525116,
+    "wallSeconds": 15.042799999999813,
+    "simulationSeconds": 16.61666666666673,
+    "actors": 100,
+    "camera": {
+      "spectating": null,
+      "scoped": false,
+      "angle": 0,
+      "x": 4814.993362343303,
+      "y": 2781.1217370853137,
+      "pan": {
+        "x": -0.02299683930125277,
+        "y": -105.88235294117645
+      },
+      "cursor": {
+        "x": 1168.5936653782667,
+        "y": 540
+      },
+      "zoom": 0.4444444444444445,
+      "baseZoom": 0.4444444444444445,
+      "heightFactor": 1
+    },
+    "environment": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "devicePixelRatio": 1,
+      "canvas": {
+        "width": 464,
+        "height": 215
+      },
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "errors": [],
+    "visible": [
+      39,
+      39,
+      40,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      37,
+      38,
+      36,
+      35
+    ]
+  },
+  {
+    "test": "offline-spread100-0900-prior",
+    "fps": 20.048088771071644,
+    "p95FrameMs": 128.30000000074506,
+    "renderMeanMs": 9.091362126248942,
+    "wallSeconds": 15.013900000000373,
+    "simulationSeconds": 15.05000000000003,
+    "actors": 100,
+    "camera": {
+      "spectating": null,
+      "scoped": false,
+      "angle": 0,
+      "x": 4768.04760641687,
+      "y": 2802.8585900002495,
+      "pan": {
+        "x": -0.02299683930125277,
+        "y": -105.88235294117645
+      },
+      "cursor": {
+        "x": 1168.5936653782667,
+        "y": 540
+      },
+      "zoom": 0.4444444444444445,
+      "baseZoom": 0.4444444444444445,
+      "heightFactor": 1
+    },
+    "environment": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "devicePixelRatio": 1,
+      "canvas": {
+        "width": 464,
+        "height": 215
+      },
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "errors": [],
+    "visible": [
+      37,
+      38,
+      38,
+      38,
+      39,
+      39,
+      40,
+      41,
+      41,
+      38,
+      39,
+      38,
+      37,
+      36
+    ]
+  }
+]

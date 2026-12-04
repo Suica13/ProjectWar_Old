@@ -1,0 +1,187 @@
+--- a/public/game.js
++++ b/public/game.js
+@@ -102,4 +102,5 @@
+ const gpuCanvas=document.createElement('canvas');gpuCanvas.id='battleGL';gpuCanvas.setAttribute('aria-hidden','true');canvas.before(gpuCanvas);
+ let battleGL=null,graphicsError=null;
++let onscreenActors=0;
+ const forceCanvas=new URLSearchParams(location.search).get('renderer')==='canvas';
+ if(!forceCanvas){try{battleGL=new BattleGL(gpuCanvas,{mobile:matchMedia('(pointer:coarse)').matches,onLost:()=>{gpuCanvas.hidden=true;},onRestored:()=>{gpuCanvas.hidden=false;}});}catch(error){graphicsError=error.message;gpuCanvas.hidden=true;}}
+@@ -260,4 +261,5 @@
+ $("musicSelect").onchange = () => playMusic(Number($("musicSelect").value));
+ function openSettings() {
++  frameCapture.open(started);
+   resetInput();
+   send();
+@@ -309,5 +311,11 @@
+   saveSettings();
+ };
+-organizeSettings($("battleMenu"));
++const frameCapture=organizeSettings($("battleMenu"),()=>started&&state?{
++  recordedAt:new Date().toISOString(),build:document.querySelector('meta[name="application-version"]')?.content,map:data.battleMap?.id,quality:settings.graphicsQuality,
++  simulation:localWorld?.training?'training':localWorld?.remote?'worker':localWorld?'main':'network',
++  backend:battleGL&&!battleGL.lost?'webgl':'canvas2d',userAgent:navigator.userAgent,
++  initialSurface:[canvas.width,canvas.height],devicePixelRatio:window.devicePixelRatio,
++  shadows:settings.shadows,particles:settings.particles
++}:null);
+ installLocalization();
+ const blocked = () =>
+@@ -405,5 +413,5 @@
+ }
+ function resetBattlePresentation() {
+-  battlePerformance.reset();unitLabels.clear();
++  frameCapture.end('battle-reset');battlePerformance.reset();unitLabels.clear();
+   acceptedDeployment=null;
+   waterEnvironment.clear();audio?.setUnderwater(false);
+@@ -1191,5 +1199,5 @@
+ 
+   const hudContext=ctx,gpu=battleGL&&!battleGL.lost;
+-  if(gpu){if(rasterCanvas&&!rasterCanvas.hidden)useRasterSurface(false);ctx=displayContext;ctx.clearRect(0,0,W,H);battleGL.beginFrame();battleGL.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);ctx=battleGL;}
++  if(gpu){if(rasterCanvas&&!rasterCanvas.hidden)useRasterSurface(false);ctx=displayContext;ctx.clearRect(0,0,W,H);if(settings.performanceStats||frameCapture.active)battleGL.beginGpuSample(performance.now());battleGL.beginFrame();battleGL.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);ctx=battleGL;}
+ 
+   ctx.fillStyle = "#14222c";
+@@ -1249,4 +1257,5 @@
+   const visibleProjectiles = [...state.projectiles,...(!localWorld?localMotion?.world?.projectiles||[]:[])].filter(visible);
+   if(gpu){battleGL.stats.visibleActors=visibleActors.length;battleGL.stats.visibleProjectiles=visibleProjectiles.length;}
++  onscreenActors=0;
+   for(const band of [0,1,2]) {
+   if(band===1){drawTreeCanopies(ctx,data.battleMap,mapCanvas,bounds);for(const p of visibleProjectiles.filter(p=>p.bomb))drawProjectile(ctx,data,effectImages,p,typeof p.id==='string'?0:Math.max(0,time-state.time),crowded);}
+@@ -1258,4 +1267,5 @@
+     if (a.hp <= 0 && (a.exploded || time - a.clipStart >= data.presentation.deathDelay))
+       continue;
++    if(inPresentationView(a,bounds))onscreenActors++;
+     meleeTrails.draw(ctx,data,images,a,a.renderTime??time,TUNING.scale,me);
+     drawEnvironmentActor(ctx,data,images,a,a.renderTime??time,TUNING.scale,crowded,me,settings.shadows&&!gpuShadows);
+@@ -1264,4 +1274,5 @@
+   }
+ 
++  if(gpu)battleGL.stats.onscreenActors=onscreenActors;
+   projectileTrails.draw(
+     ctx,
+@@ -1305,5 +1316,5 @@
+     }
+   }
+-  if(gpu){ctx.flush();ctx.restore();ctx=displayContext;}
++  if(gpu){ctx.flush();if(settings.performanceStats||frameCapture.active)battleGL.endGpuSample();ctx.restore();ctx=displayContext;}
+   if(!me.entryActive&&(!state.match.phase||state.match.phase==="active")){
+   if(scopeSlot!==null)drawSniperScope(ctx,cursor,screen(muzzlePosition(data,me,me.slot,time),me),W,H);
+@@ -1600,5 +1611,7 @@
+       const renderStarted=performance.now();
+       drawWorld(cameraAnchor, actors, visualTime);
+-      battlePerformance.sample(performance.now()-renderStarted,now,settings.performanceStats,battleGL&&!battleGL.lost?battleGL.stats:null,localWorld?.remote?localWorld.metrics:null,localWorld?.wallTime?Date.now()-localWorld.wallTime:0);
++      const renderMs=performance.now()-renderStarted;
++      if(frameCapture.active)frameCapture.sample(now,actors.length,battleGL&&!battleGL.lost?battleGL.stats:{onscreenActors},cameraZoom,renderMs,canvas.width,canvas.height,state.time);
++      battlePerformance.sample(renderMs,now,settings.performanceStats,battleGL&&!battleGL.lost?battleGL.stats:null,localWorld?.remote?localWorld.metrics:null,localWorld?.wallTime?Date.now()-localWorld.wallTime:0);
+       audio.update(
+         actors,
+--- a/public/battle-gl.js
++++ b/public/battle-gl.js
+@@ -20,5 +20,5 @@
+   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();this.lost=true;this.count=0;onLost();});canvas.addEventListener('webglcontextrestored',()=>{this.lost=false;try{this.init();onRestored();}catch{this.lost=true;onLost();}});this.init();
+  }
+- init(){this.particleRenderer=null;this.shadowLayer=null;this.waterPost=null;const gl=this.gl;const shader=(type,code)=>{const s=gl.createShader(type);gl.shaderSource(s,code);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;};const vs=shader(gl.VERTEX_SHADER,VS),fs=shader(gl.FRAGMENT_SHADER,gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT)?.precision?FS.replace('precision mediump','precision highp'):FS);this.program=gl.createProgram();gl.attachShader(this.program,vs);gl.attachShader(this.program,fs);gl.linkProgram(this.program);gl.deleteShader(vs);gl.deleteShader(fs);if(!gl.getProgramParameter(this.program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(this.program));gl.useProgram(this.program);
++ init(){this.timerExtension=undefined;this.timerQuery=null;this.timerActive=false;this.timerAt=0;this.gpuMs=null;this.gpuSampleTime=0;this.particleRenderer=null;this.shadowLayer=null;this.waterPost=null;const gl=this.gl;const shader=(type,code)=>{const s=gl.createShader(type);gl.shaderSource(s,code);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;};const vs=shader(gl.VERTEX_SHADER,VS),fs=shader(gl.FRAGMENT_SHADER,gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT)?.precision?FS.replace('precision mediump','precision highp'):FS);this.program=gl.createProgram();gl.attachShader(this.program,vs);gl.attachShader(this.program,fs);gl.linkProgram(this.program);gl.deleteShader(vs);gl.deleteShader(fs);if(!gl.getProgramParameter(this.program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(this.program));gl.useProgram(this.program);
+   this.uniforms=Object.fromEntries(['resolution','image','hue','silhouette','gradient','gLine','gStart','gInv0','gInv1','stops','c0','c1','c2','c3'].map(k=>[k,gl.getUniformLocation(this.program,k)]));this.buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);gl.bufferData(gl.ARRAY_BUFFER,this.vertices.byteLength,gl.DYNAMIC_DRAW);
+   let offset=0;for(const [key,n]of [['p',2],['uv',2],['color',4],['textured',1]]){const loc=gl.getAttribLocation(this.program,key);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,n,gl.FLOAT,false,36,offset*4);offset+=n;}
+@@ -53,4 +53,22 @@
+  endShadowLayer(alpha=.32){
+   this.flush();this.gl.bindFramebuffer(this.gl.FRAMEBUFFER,null);this.restore();this.save();this.setTransform(1,0,0,1,0,0);this.silhouette=0;this.globalAlpha=alpha;this.globalCompositeOperation='source-over';this.imageSmoothingEnabled=false;this.prepare(this.shadowLayer);this.quad(0,0,this.canvas.width,this.canvas.height,[0,1,1,0],[1,1,1,1],1);this.flush();this.restore();
++ }
++ // Sample sparsely, and only read a completed query. Mobile drivers may omit this extension.
++ beginGpuSample(now){
++  if(this.timerExtension===undefined)this.timerExtension=this.gl.getExtension('EXT_disjoint_timer_query');
++  const ext=this.timerExtension;
++  if(!ext||this.lost||this.timerActive||now<this.timerAt)return;
++  this.timerAt=now+250;
++  if(this.timerQuery){
++   if(!ext.getQueryObjectEXT(this.timerQuery,ext.QUERY_RESULT_AVAILABLE_EXT))return;
++   this.gpuMs=this.gl.getParameter(ext.GPU_DISJOINT_EXT)?null:ext.getQueryObjectEXT(this.timerQuery,ext.QUERY_RESULT_EXT)/1e6;
++   this.gpuSampleTime=now;ext.deleteQueryEXT(this.timerQuery);
++  }
++  this.timerQuery=ext.createQueryEXT();
++  if(this.timerQuery){ext.beginQueryEXT(ext.TIME_ELAPSED_EXT,this.timerQuery);this.timerActive=true;}
++ }
++ endGpuSample(){
++  if(this.timerActive&&!this.lost){this.timerExtension.endQueryEXT(this.timerExtension.TIME_ELAPSED_EXT);this.timerActive=false;}
++  this.stats.gpuMs=this.gpuMs;this.stats.gpuSampleTime=this.gpuSampleTime;
+  }
+  beginFrame(){if(this.lost)return;this.restoreBindings();this.frame++;this.count=0;this.batch=null;this.state=defaults();this.stack.length=0;this.stats={drawCalls:0,quads:0,uploads:0,textureBytes:this.pages.length*this.pageSize*this.pageSize*4+this.terrainBytes};const gl=this.gl;gl.viewport(0,0,this.canvas.width,this.canvas.height);gl.uniform2f(this.uniforms.resolution,this.canvas.width,this.canvas.height);gl.clearColor(.078,.133,.173,1);gl.clear(gl.COLOR_BUFFER_BIT);}
+--- a/public/settings-panel.js
++++ b/public/settings-panel.js
+@@ -1,5 +1,6 @@
++import {installFrameCapture} from './frame-capture.js';
+ import {settings,saveSettings} from './settings.js';
+ import {installLanguageSettings} from './i18n.js';
+-export function organizeSettings(host){
++export function organizeSettings(host,captureContext){
+  const grid=document.createElement('div');grid.className='settings-grid';
+  const group=(title,description)=>{const section=document.createElement('section');section.className='settings-section';const h=document.createElement('h3'),p=document.createElement('p');h.textContent=title;p.textContent=description;section.append(h,p);grid.append(section);return section;};
+@@ -16,3 +17,4 @@
+  for(const input of sound.querySelectorAll('input[type=range]')){const output=document.createElement('output');const update=()=>output.textContent=Math.round(Number(input.value)*100)+'%';input.addEventListener('input',update);update();input.parentElement.append(output);}
+  const footer=document.createElement('footer');footer.className='settings-actions';footer.append(document.getElementById('leaveBattle'));host.append(grid,footer);installLanguageSettings(grid);
++ return installFrameCapture(debug,host,captureContext);
+ }
+--- /dev/null
++++ b/public/frame-capture.js
+@@ -0,0 +1,62 @@
++// Explicit on-device capture. Nothing is transmitted and no timer runs between captures.
++export class FrameCapture {
++ constructor(duration=60000){this.duration=duration;this.frames=[];this.active=false;}
++ start(context){
++  this.context=context;this.active=true;this.frames.length=0;this.first=this.previous=null;this.simStart=this.simEnd=null;
++  this.minActors=Infinity;this.maxActors=0;this.minVisible=Infinity;this.maxVisible=0;
++  this.minZoom=Infinity;this.maxZoom=0;this.drawMs=0;this.gpuTotal=0;this.gpuCount=0;this.gpuAt=0;
++ }
++ sample(now,count,graphics,zoom,drawMs,width,height,simTime){
++  if(!this.active)return null;
++  if(Number.isFinite(simTime)){this.simStart??=simTime;this.simEnd=simTime;}
++  const visible=graphics?.onscreenActors;
++  this.finalWidth=width;this.finalHeight=height;
++  if(Number.isFinite(graphics?.gpuMs)&&graphics.gpuSampleTime>(this.first??now)&&graphics.gpuSampleTime!==this.gpuAt){
++   this.gpuAt=graphics.gpuSampleTime;this.gpuTotal+=graphics.gpuMs;this.gpuCount++;
++  }
++  this.minActors=Math.min(this.minActors,count);this.maxActors=Math.max(this.maxActors,count);
++  if(Number.isFinite(visible)){this.minVisible=Math.min(this.minVisible,visible);this.maxVisible=Math.max(this.maxVisible,visible);}
++  this.minZoom=Math.min(this.minZoom,zoom);this.maxZoom=Math.max(this.maxZoom,zoom);
++  if(this.first===null){this.first=this.previous=now;return null;}
++  this.drawMs+=drawMs||0;this.frames.push(now-this.previous);this.previous=now;
++  return now-this.first>=this.duration?this.finish('completed'):null;
++ }
++ finish(status){
++  if(!this.active)return null;
++  this.active=false;
++  const frames=this.frames.sort((a,b)=>a-b),elapsed=this.previous-this.first,n=frames.length;
++  const percentile=p=>n?frames[Math.ceil(p*n)-1]:null;
++  return {...this.context,status,elapsedMs:elapsed,frames:n,fps:elapsed?n*1000/elapsed:null,
++   simulationSpeed:elapsed&&this.simStart!==null?(this.simEnd-this.simStart)*1000/elapsed:null,
++   renderMeanMs:n?this.drawMs/n:null,gpuMeanMs:this.gpuCount?this.gpuTotal/this.gpuCount:null,gpuSamples:this.gpuCount,
++   finalSurface:n?[this.finalWidth,this.finalHeight]:null,p95FrameMs:percentile(.95),p99FrameMs:percentile(.99),longestFrameMs:percentile(1),
++   intervalsOver20ms:frames.filter(t=>t>20).length,intervalsOver40ms:frames.filter(t=>t>40).length,
++   units:Number.isFinite(this.minActors)?[this.minActors,this.maxActors]:null,
++   visible:Number.isFinite(this.minVisible)?[this.minVisible,this.maxVisible]:null,
++   zoom:Number.isFinite(this.minZoom)?[this.minZoom,this.maxZoom]:null};
++ }
++}
++
++export function installFrameCapture(section,dialog,context){
++ const capture=new FrameCapture(),key='projectwar.lastFrameCapture';
++ const button=document.createElement('button'),details=document.createElement('details');
++ const title=document.createElement('summary'),report=document.createElement('textarea');
++ button.type='button';button.id='recordBattleFrames';button.textContent='关闭设置并记录 60 秒帧率';
++ title.textContent='最近的帧率记录';report.readOnly=true;report.translate=false;report.rows=7;
++ report.style.cssText='width:100%;box-sizing:border-box';details.append(title,report);
++ try{report.value=localStorage.getItem(key)||'';}catch{}
++ details.hidden=!report.value;section.append(button,details);
++ function save(result){
++  if(!result)return;
++  report.value=JSON.stringify(result,null,2);details.hidden=false;
++  try{localStorage.setItem(key,report.value);}catch{}
++ }
++ button.onclick=()=>{const info=context();if(!info)return;dialog.close();capture.start(info);};
++ document.addEventListener('visibilitychange',()=>{if(document.hidden)save(capture.finish('backgrounded'));});
++ return {
++  get active(){return capture.active;},
++  sample(...args){save(capture.sample(...args));},
++  end(reason){save(capture.finish(reason));},
++  open(inBattle){save(capture.finish('settings-opened'));button.hidden=!inBattle;}
++ };
++}

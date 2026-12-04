@@ -8,12 +8,12 @@ import { World, wrap } from "./simulation.js";
 // A monotonic render timeline: arrivals add samples, never restart interpolation.
 export class SnapshotTimeline {
   samples = [];
-  renderActors = new WeakMap();
+  segment = null;
   clock = null;
   lastNow = null;
   jitter = 0;
   delay = .07;
-  reset() { this.renderActors=new WeakMap(); this.jitter = 0; this.delay = .07; this.samples = []; this.clock = this.lastNow = null; this.sceneEpoch=null; }
+  reset() { this.segment=null; this.jitter = 0; this.delay = .07; this.samples = []; this.clock = this.lastNow = null; this.sceneEpoch=null; }
   push(state, now) {
     const last = this.samples.at(-1);
     if (last && state.time < last.state.time) this.reset();
@@ -51,24 +51,57 @@ export class SnapshotTimeline {
       if (right.time >= time) break;
     }
     const fraction = Math.max(0, Math.min(1, (time-left.time)/Math.max(.00001,right.time-left.time)));
-    const old = new Map(left.actors.map(a=>[a.id,a]));
-    const view=source=>{if(!reuse)return {...source};let actor=this.renderActors.get(source);if(!actor){actor={...source};this.renderActors.set(source,actor);}return actor;};
-    const actors = right.actors.map(a=>{
-      const b=old.get(a.id);
-      if (!b || a.hp<=0 || b.hp<=0 || a.unitId!==b.unitId || Math.hypot(a.x-b.x,a.y-b.y)>300) return view(a);
-      if (right.time===left.time) {
-        const age=a.stun?0:Math.max(0,Math.min(.05,time-right.time));
-        return Object.assign(view(a),{x:a.x+(a.vx||0)*age,y:a.y+(a.vy||0)*age});
+    if (this.segment?.left !== left || this.segment.right !== right) {
+      this.segment = {left, right, rows: interpolationRows(left, right)};
+    }
+    const actors=this.segment.rows.map(row=>{
+      const {start,end}=row,source=start&&fraction<1?start:end;
+      let actor;
+      if(reuse){
+        if(row.source!==source){
+          row.source=source;row.view={...source};
+          if(row.turrets)row.turretView=Object.fromEntries(row.turrets.map(t=>[t.key,0]));
+        }
+        actor=row.view;
+      }else actor={...source};
+      if(row.extrapolate){
+        const age=end.stun?0:Math.max(0,Math.min(.05,time-right.time));
+        actor.x=end.x+(end.vx||0)*age;actor.y=end.y+(end.vy||0)*age;
+      }else if(start){
+        actor.x=start.x+row.dx*fraction;actor.y=start.y+row.dy*fraction;
+        actor.angle=start.angle+row.angle*fraction;
+        actor.moveAngle=(start.moveAngle||0)+row.movement*fraction;
+        actor.elevation=(start.elevation||0)+row.height*fraction;
+        actor.boostAge=start.boosting&&end.boosting?(start.boostAge||0)+((end.boostAge||0)-(start.boostAge||0))*fraction:source.boostAge;
+        actor.turretAngles=undefined;
+        if(row.turrets){
+          const angles=reuse?row.turretView:Object.fromEntries(row.turrets.map(t=>[t.key,0]));
+          for(const turret of row.turrets)angles[turret.key]=turret.initial+turret.delta*fraction;
+          actor.turretAngles=angles;
+        }
       }
-      return Object.assign(view(fraction<1?b:a),{x:b.x+(a.x-b.x)*fraction,y:b.y+(a.y-b.y)*fraction,
-        angle:b.angle+wrap(a.angle-b.angle)*fraction,
-        turretAngles:a.turretAngles?Object.fromEntries(Object.entries(a.turretAngles).map(([k,v])=>[k,(b.turretAngles?.[k]??v)+wrap(v-(b.turretAngles?.[k]??v))*fraction])):undefined,
-        moveAngle:(b.moveAngle||0)+wrap((a.moveAngle||0)-(b.moveAngle||0))*fraction,
-        boostAge:b.boosting&&a.boosting?(b.boostAge||0)+((a.boostAge||0)-(b.boostAge||0))*fraction:(fraction<1?b:a).boostAge,
-        elevation:(b.elevation||0)+((a.elevation||0)-(b.elevation||0))*fraction});
+      return actor;
     });
     return {actors,time};
   }
+}
+
+// Snapshot data is immutable. At 120 Hz the same 20 Hz packet pair can be
+// presented several times, with a different fraction on each frame.
+function interpolationRows(left, right) {
+  const previous = new Map(left.actors.map(a => [a.id, a]));
+  return right.actors.map(end => {
+    const start = previous.get(end.id);
+    if (!start || end.hp <= 0 || start.hp <= 0 || end.unitId !== start.unitId ||
+        Math.hypot(end.x-start.x, end.y-start.y) > 300) return {end};
+    if (left === right) return {end, extrapolate:true};
+    const turrets = end.turretAngles && Object.entries(end.turretAngles).map(([key,value]) => {
+      const initial = start.turretAngles?.[key] ?? value;
+      return {key, initial, delta:wrap(value-initial)};
+    });
+    return {start,end,turrets,dx:end.x-start.x,dy:end.y-start.y,angle:wrap(end.angle-start.angle),
+      movement:wrap((end.moveAngle||0)-(start.moveAngle||0)),height:(end.elevation||0)-(start.elevation||0)};
+  });
 }
 
 // The pilot owns movement and weapon actions. Server snapshots only refresh

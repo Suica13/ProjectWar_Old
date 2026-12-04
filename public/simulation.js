@@ -893,12 +893,13 @@ export class World {
     this.events = this.events.filter((e) => this.time - e.t < 0.6);
     updateClashes(this);
     for (const p of this.points) {
-      const teams = new Set(
-        [...this.actors.values()]
-          .filter((a) => a.hp > 0 && !a.entryActive && distance(a, p) < p.radius)
-          .map((a) => a.team),
-      );
-      if (teams.size === 0) {
+      let team = null, contested = false;
+      for (const actor of this.actors.values()) {
+        if (actor.hp <= 0 || actor.entryActive || distance(actor, p) >= p.radius) continue;
+        if (team !== null && team !== actor.team) { contested = true; break; }
+        team = actor.team;
+      }
+      if (team === null) {
         p.progress =
           p.owner == null
             ? Math.max(0, p.progress - dt / 24)
@@ -906,8 +907,7 @@ export class World {
         if (!p.progress) p.capturing = null;
         continue;
       }
-      if (teams.size !== 1) continue;
-      const team = [...teams][0];
+      if (contested) continue;
       if (p.owner === team) {
         p.progress = Math.min(1, p.progress + dt / 8);
         continue;
@@ -1644,24 +1644,7 @@ export class World {
     const live = [...this.actors.values()].filter((a) => this.hittable(a));
     const actorOrder=new Map(live.map((a,i)=>[a,i]));
     const collidable=live.filter(a=>!a.clash&&!noMovementCollision(unitData(this.data,a).unit,a));
-    for (let pass = 0; pass < (this.map?.environment==='space'?0:4); pass++)
-      for (let i = 0; i < collidable.length; i++)
-        for (let j = i + 1; j < collidable.length; j++) {
-          const a = collidable[i],
-            b = collidable[j],
-            dx = b.x - a.x,
-            dy = b.y - a.y;
-          if(Math.abs(dx)>=TUNING.radius*2||Math.abs(dy)>=TUNING.radius*2)continue;
-          const d = Math.hypot(dx, dy);
-          if (d >= TUNING.radius * 2) continue;
-          const nx = d ? dx / d : 1,
-            ny = d ? dy / d : 0,
-            push = (TUNING.radius * 2 - d) / 2;
-          a.x = clamp(a.x - nx * push, 50, this.width - 50);
-          a.y = clamp(a.y - ny * push, 50, this.height - 50);
-          b.x = clamp(b.x + nx * push, 50, this.width - 50);
-          b.y = clamp(b.y + ny * push, 50, this.height - 50);
-        }
+    if(this.map?.environment!=='space')this.separateActors(collidable);
     for (const a of live) if(this.map?.environment==='space'||!noMovementCollision(unitData(this.data,a).unit,a))resolveMapCollision(this.map, a, TUNING.radius);
     this.actorGrid.clear();for(const actor of live)this.actorGrid.insert(actor);
     // Index only interceptable missiles once; preserve projectile order for melee hits.
@@ -1858,7 +1841,7 @@ export class World {
         if(p.groundTarget||p.mine||!this.hittable(b)||!this.enemy(owner,b))continue;
         const body=bodyRay(x,y,p.x,p.y,b,hitRadius);
         let boxes=this.shieldCollisionCache.get(b.id);
-        if(!boxes){boxes=shieldBoxes(unitData(this.data,b),b,this.time);this.shieldCollisionCache.set(b.id,boxes);}
+        if(b.shield>0&&!boxes){boxes=shieldBoxes(unitData(this.data,b),b,this.time);this.shieldCollisionCache.set(b.id,boxes);}
         const plate=b.shield>0?shieldRay(boxes,x,y,p.x,p.y):Infinity;
         const k=Math.min(body,plate);
         if(k<nearest){nearest=k;hit=b;hitShield=plate<=body;}
@@ -1949,24 +1932,55 @@ export class World {
     this.retainProjectiles(p=>p.life>0);
     this.finishMatch();
   }
+  separateActors(actors) {
+    if(actors.length<2)return;
+    // Positions stay in double precision and pairs keep simulation insertion order.
+    // Wide, mutable actor records are only written for pairs that actually touch.
+    const length=actors.length*2;
+    if(!this.contactPositions||this.contactPositions.length<length)this.contactPositions=new Float64Array(length);
+    const xy=this.contactPositions,diameter=TUNING.radius*2;
+    for(let i=0;i<actors.length;i++){xy[i*2]=actors[i].x;xy[i*2+1]=actors[i].y;}
+    for(let pass=0;pass<4;pass++){
+      let overlapping=false;
+      for(let i=0;i<length;i+=2){
+        let ax=xy[i],ay=xy[i+1];
+        for(let j=i+2;j<length;j+=2){
+          const dx=xy[j]-ax,dy=xy[j+1]-ay;
+          if(Math.abs(dx)>=diameter||Math.abs(dy)>=diameter)continue;
+          const d=Math.hypot(dx,dy);
+          if(d>=diameter)continue;
+          overlapping=true;
+          const nx=d?dx/d:1,ny=d?dy/d:0,push=(diameter-d)/2;
+          xy[i]=ax=clamp(ax-nx*push,50,this.width-50);
+          xy[i+1]=ay=clamp(ay-ny*push,50,this.height-50);
+          xy[j]=clamp(xy[j]+nx*push,50,this.width-50);
+          xy[j+1]=clamp(xy[j+1]+ny*push,50,this.height-50);
+        }
+      }
+      if(!overlapping){if(pass===0)return;break;}
+    }
+    for(let i=0;i<actors.length;i++){actors[i].x=xy[i*2];actors[i].y=xy[i*2+1];}
+  }
   retainProjectiles(keep){return compactProjectiles(this.projectiles,this.projectilePool,keep);}
   clearProjectiles(){this.retainProjectiles(()=>false);}
-  snapshot({local=false,borrowed=false}={}) {
+  snapshot({local=false,borrowed=false,forWorkerDelta=false}={}) {
     return {
       type: "state",
       time: this.time,
-      match: structuredClone(this.match),
-      points: structuredClone(this.points),
+      match: forWorkerDelta ? this.match : structuredClone(this.match),
+      points: forWorkerDelta ? this.points : structuredClone(this.points),
       buildings: (this.map?.obstacles || [])
         .filter((o) => o.id)
         .map((o) => ({ id: o.id, hp: o.hp })),
       killFeed: this.killFeed,
-      actors: [...this.actors.values()].map(actor=>{if(local)return {...actor};const wire={};for(const key of Object.keys(actor))if(key!=='input'&&!/^ai[A-Z]/.test(key))wire[key]=actor[key];return wire;}),
+      actors: forWorkerDelta ? [...this.actors.values()] : [...this.actors.values()].map(actor=>{if(local)return {...actor};const wire={};for(const key of Object.keys(actor))if(wireActorKey(key))wire[key]=actor[key];return wire;}),
       projectiles: borrowed?this.projectiles:this.projectiles.map(copyProjectile),
       events: this.events,
     };
   }
 }
+
+export const wireActorKey = key => key !== 'input' && !/^ai[A-Z]/.test(key);
 
 export function intercept(origin, target, speed) {
   if (!(speed > 0)) return null;

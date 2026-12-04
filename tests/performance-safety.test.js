@@ -42,3 +42,18 @@ test('pooled visual particles expire in place and reuse objects without moving a
  fx.emit(actor,3,false);assert.ok(fx.particles.every(p=>items.has(p)));assert.equal(new Set(fx.particles).size,fx.particles.length);
  fx.clear();assert.ok(fx.pool.free.length<=1400);
 });
+
+test('cached map buckets preserve order and isolate returned arrays',()=>{
+ const right={x:520,y:100,width:6,height:6,angle:0};
+ const left={...right,x:500};
+ const map={obstacles:[right,left]};
+ const lookup=ordered=>mapCandidates(map,495,95,525,105,ordered);
+ assert.deepEqual(lookup(false),[left,right]);
+ assert.deepEqual(lookup(true),[right,left]);
+ lookup(true).pop();
+ right.hp=0;
+ assert.deepEqual(lookup(true),[right,left]);
+ assert.equal(lookup(true)[0].hp,0);
+ map.obstacles=[left];
+ assert.deepEqual(lookup(true),[left]);
+});

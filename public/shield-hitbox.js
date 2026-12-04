@@ -9,9 +9,20 @@ export function shieldBoxes(data,actor,time){
 }
 export function segmentBox(x,y,ex,ey,b){
  const c=Math.cos(b.angle),s=Math.sin(b.angle),ox=x-b.x,oy=y-b.y,dx=ex-x,dy=ey-y;
- const p=[ox*c+oy*s,-ox*s+oy*c],d=[dx*c+dy*s,-dx*s+dy*c],h=[b.halfWidth,b.halfHeight];let lo=0,hi=1;
- for(let i=0;i<2;i++){if(Math.abs(d[i])<1e-9){if(Math.abs(p[i])>h[i])return Infinity;}else{let a=(-h[i]-p[i])/d[i],z=(h[i]-p[i])/d[i];if(a>z)[a,z]=[z,a];lo=Math.max(lo,a);hi=Math.min(hi,z);if(lo>hi)return Infinity;}}
- return lo;
+ const px=ox*c+oy*s,py=-ox*s+oy*c,vx=dx*c+dy*s,vy=-dx*s+dy*c;
+ let lo=0,hi=1;
+ if(Math.abs(vx)<1e-9){if(Math.abs(px)>b.halfWidth)return Infinity;}
+ else{
+  const t0=(-b.halfWidth-px)/vx,t1=(b.halfWidth-px)/vx;
+  lo=Math.max(lo,Math.min(t0,t1));hi=Math.min(hi,Math.max(t0,t1));
+  if(lo>hi)return Infinity;
+ }
+ if(Math.abs(vy)<1e-9){if(Math.abs(py)>b.halfHeight)return Infinity;}
+ else{
+  const t0=(-b.halfHeight-py)/vy,t1=(b.halfHeight-py)/vy;
+  lo=Math.max(lo,Math.min(t0,t1));hi=Math.min(hi,Math.max(t0,t1));
+ }
+ return lo<=hi?lo:Infinity;
 }
 export function shieldRay(boxes,x,y,ex,ey){let t=Infinity;for(const b of boxes)t=Math.min(t,segmentBox(x,y,ex,ey,b));return t;}
 export function bodyRay(x,y,ex,ey,b,r){const dx=ex-x,dy=ey-y,ox=x-b.x,oy=y-b.y,a=dx*dx+dy*dy,c=ox*ox+oy*oy-r*r;if(c<=0)return 0;if(!a)return Infinity;const q=ox*dx+oy*dy,disc=q*q-a*c;if(disc<0)return Infinity;const t=(-q-Math.sqrt(disc))/a;return t>=0&&t<=1?t:Infinity;}

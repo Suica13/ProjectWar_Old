@@ -1,0 +1,221 @@
+[
+  {
+    "count": 20,
+    "comparedRgbaChannels": 4000000,
+    "passes": [
+      {
+        "pass": 0,
+        "variant": "baseline",
+        "ms": 38,
+        "canvases": 40
+      },
+      {
+        "pass": 0,
+        "variant": "candidate",
+        "ms": 28.5,
+        "canvases": 21
+      },
+      {
+        "pass": 1,
+        "variant": "candidate",
+        "ms": 15.800000000745058,
+        "canvases": 0
+      },
+      {
+        "pass": 1,
+        "variant": "baseline",
+        "ms": 18.09999999962747,
+        "canvases": 0
+      },
+      {
+        "pass": 2,
+        "variant": "baseline",
+        "ms": 20.59999999962747,
+        "canvases": 0
+      },
+      {
+        "pass": 2,
+        "variant": "candidate",
+        "ms": 19.699999999254942,
+        "canvases": 0
+      },
+      {
+        "pass": 3,
+        "variant": "candidate",
+        "ms": 14,
+        "canvases": 0
+      },
+      {
+        "pass": 3,
+        "variant": "baseline",
+        "ms": 15,
+        "canvases": 0
+      },
+      {
+        "pass": 4,
+        "variant": "baseline",
+        "ms": 12.800000000745058,
+        "canvases": 0
+      },
+      {
+        "pass": 4,
+        "variant": "candidate",
+        "ms": 14.199999999254942,
+        "canvases": 0
+      }
+    ],
+    "repeatPaintedPixels": [
+      5452,
+      5457,
+      5438,
+      5452,
+      5463
+    ]
+  },
+  {
+    "count": 50,
+    "comparedRgbaChannels": 4000000,
+    "passes": [
+      {
+        "pass": 0,
+        "variant": "baseline",
+        "ms": 45.59999999962747,
+        "canvases": 60
+      },
+      {
+        "pass": 0,
+        "variant": "candidate",
+        "ms": 60.90000000037253,
+        "canvases": 30
+      },
+      {
+        "pass": 1,
+        "variant": "candidate",
+        "ms": 37.5,
+        "canvases": 0
+      },
+      {
+        "pass": 1,
+        "variant": "baseline",
+        "ms": 79.70000000111759,
+        "canvases": 0
+      },
+      {
+        "pass": 2,
+        "variant": "baseline",
+        "ms": 70.5,
+        "canvases": 0
+      },
+      {
+        "pass": 2,
+        "variant": "candidate",
+        "ms": 48.59999999962747,
+        "canvases": 0
+      },
+      {
+        "pass": 3,
+        "variant": "candidate",
+        "ms": 63.5,
+        "canvases": 0
+      },
+      {
+        "pass": 3,
+        "variant": "baseline",
+        "ms": 45.90000000037253,
+        "canvases": 0
+      },
+      {
+        "pass": 4,
+        "variant": "baseline",
+        "ms": 41.59999999962747,
+        "canvases": 0
+      },
+      {
+        "pass": 4,
+        "variant": "candidate",
+        "ms": 41.59999999962747,
+        "canvases": 0
+      }
+    ],
+    "repeatPaintedPixels": [
+      13739,
+      13737,
+      13743,
+      13784,
+      13800
+    ]
+  },
+  {
+    "count": 100,
+    "comparedRgbaChannels": 4000000,
+    "passes": [
+      {
+        "pass": 0,
+        "variant": "baseline",
+        "ms": 246.19999999925494,
+        "canvases": 100
+      },
+      {
+        "pass": 0,
+        "variant": "candidate",
+        "ms": 137.59999999962747,
+        "canvases": 50
+      },
+      {
+        "pass": 1,
+        "variant": "candidate",
+        "ms": 89.20000000111759,
+        "canvases": 0
+      },
+      {
+        "pass": 1,
+        "variant": "baseline",
+        "ms": 246,
+        "canvases": 200
+      },
+      {
+        "pass": 2,
+        "variant": "baseline",
+        "ms": 246.39999999850988,
+        "canvases": 200
+      },
+      {
+        "pass": 2,
+        "variant": "candidate",
+        "ms": 100.10000000149012,
+        "canvases": 0
+      },
+      {
+        "pass": 3,
+        "variant": "candidate",
+        "ms": 73.5,
+        "canvases": 0
+      },
+      {
+        "pass": 3,
+        "variant": "baseline",
+        "ms": 89.90000000037253,
+        "canvases": 200
+      },
+      {
+        "pass": 4,
+        "variant": "baseline",
+        "ms": 94.30000000074506,
+        "canvases": 200
+      },
+      {
+        "pass": 4,
+        "variant": "candidate",
+        "ms": 73.59999999962747,
+        "canvases": 0
+      }
+    ],
+    "repeatPaintedPixels": [
+      27524,
+      27501,
+      27515,
+      27595,
+      27615
+    ]
+  }
+]

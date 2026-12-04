@@ -1,0 +1,194 @@
+[
+  {
+    "directory": "device-base11",
+    "report": {
+      "recordedAt": "2026-12-04T03:03:46.824Z",
+      "build": "0.3.39-baseline-8b2fdbf",
+      "map": "PVP_HK_01",
+      "quality": "performance",
+      "simulation": "training",
+      "backend": "webgl",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "initialSurface": [
+        464,
+        215
+      ],
+      "devicePixelRatio": 1,
+      "shadows": true,
+      "particles": true,
+      "status": "completed",
+      "elapsedMs": 60030.899999999994,
+      "frames": 1422,
+      "fps": 23.687800782596966,
+      "simulationSpeed": 0.8154133954346525,
+      "renderMeanMs": 5.960829817172554,
+      "gpuMeanMs": 21.781673983870974,
+      "gpuSamples": 62,
+      "finalSurface": [
+        464,
+        215
+      ],
+      "p95FrameMs": 83.40000000000146,
+      "p99FrameMs": 316.59999999999854,
+      "longestFrameMs": 2583.2999999999956,
+      "intervalsOver20ms": 792,
+      "intervalsOver40ms": 250,
+      "units": [
+        20,
+        20
+      ],
+      "visible": [
+        20,
+        20
+      ],
+      "zoom": [
+        0.4444444444444446,
+        0.4444444444444446
+      ]
+    }
+  },
+  {
+    "directory": "app-content",
+    "report": {
+      "recordedAt": "2026-12-04T03:05:03.618Z",
+      "build": "0.3.39-perf-42559a0",
+      "map": "PVP_HK_01",
+      "quality": "performance",
+      "simulation": "training",
+      "backend": "webgl",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "initialSurface": [
+        464,
+        215
+      ],
+      "devicePixelRatio": 1,
+      "shadows": true,
+      "particles": true,
+      "status": "completed",
+      "elapsedMs": 60014.299999999996,
+      "frames": 1462,
+      "fps": 24.360860661542333,
+      "simulationSpeed": 0.8400775592927787,
+      "renderMeanMs": 4.780574555394129,
+      "gpuMeanMs": 27.976168753846146,
+      "gpuSamples": 65,
+      "finalSurface": [
+        464,
+        215
+      ],
+      "p95FrameMs": 100,
+      "p99FrameMs": 316.6999999999971,
+      "longestFrameMs": 1583.2000000000044,
+      "intervalsOver20ms": 740,
+      "intervalsOver40ms": 308,
+      "units": [
+        20,
+        20
+      ],
+      "visible": [
+        20,
+        20
+      ],
+      "zoom": [
+        0.4444444444444446,
+        0.4444444444444447
+      ]
+    }
+  },
+  {
+    "directory": "app-content",
+    "report": {
+      "recordedAt": "2026-12-04T03:06:28.939Z",
+      "build": "0.3.39-perf-42559a0",
+      "map": "PVP_HK_01",
+      "quality": "performance",
+      "simulation": "training",
+      "backend": "webgl",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "initialSurface": [
+        464,
+        215
+      ],
+      "devicePixelRatio": 1,
+      "shadows": true,
+      "particles": true,
+      "status": "completed",
+      "elapsedMs": 60030.899999999994,
+      "frames": 2225,
+      "fps": 37.06424524703112,
+      "simulationSpeed": 0.9211922526565086,
+      "renderMeanMs": 2.871056179766742,
+      "gpuMeanMs": 18.924130483516485,
+      "gpuSamples": 91,
+      "finalSurface": [
+        464,
+        215
+      ],
+      "p95FrameMs": 50,
+      "p99FrameMs": 166.70000000000437,
+      "longestFrameMs": 1216.699999999997,
+      "intervalsOver20ms": 668,
+      "intervalsOver40ms": 153,
+      "units": [
+        20,
+        20
+      ],
+      "visible": [
+        20,
+        20
+      ],
+      "zoom": [
+        0.4444444444444446,
+        0.4444444444444447
+      ]
+    }
+  },
+  {
+    "directory": "device-base11",
+    "report": {
+      "recordedAt": "2026-12-04T03:07:39.920Z",
+      "build": "0.3.39-baseline-8b2fdbf",
+      "map": "PVP_HK_01",
+      "quality": "performance",
+      "simulation": "training",
+      "backend": "webgl",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "initialSurface": [
+        464,
+        215
+      ],
+      "devicePixelRatio": 1,
+      "shadows": true,
+      "particles": true,
+      "status": "completed",
+      "elapsedMs": 60014.2,
+      "frames": 2610,
+      "fps": 43.48970743590684,
+      "simulationSpeed": 0.9714367599667677,
+      "renderMeanMs": 1.976053639836752,
+      "gpuMeanMs": 12.633014018691583,
+      "gpuSamples": 107,
+      "finalSurface": [
+        464,
+        215
+      ],
+      "p95FrameMs": 33.400000000001455,
+      "p99FrameMs": 50,
+      "longestFrameMs": 1716.5,
+      "intervalsOver20ms": 767,
+      "intervalsOver40ms": 62,
+      "units": [
+        20,
+        20
+      ],
+      "visible": [
+        20,
+        20
+      ],
+      "zoom": [
+        0.4444444444444446,
+        0.4444444444444447
+      ]
+    }
+  }
+]

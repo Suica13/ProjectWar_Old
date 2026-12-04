@@ -83,3 +83,22 @@ test("flight patches preserve projectile creation, correction, interception and 
   assert.deepEqual(delta.flight.corrected.map(p=>p.id),[3]);
   assert.deepEqual(restoreFlightState(old,JSON.parse(JSON.stringify(delta))),next);
 });
+
+test("view patch encoding preserves wire bytes for mixed camera views and skipped send frames", async () => {
+  const {createViewPatchEncoder,flightDelta}=await import("../public/state-stream.js");
+  const {interestSnapshot}=await import("../public/interest.js");
+  const snapshots=Array.from({length:3},(_,i)=>({
+    actors:[{id:'pilot',x:i,name:'pilot "}'}],time:i,points:[{id:3,owner:i%2}],
+    events:[{id:i,text:'new state'}],projectiles:[10,20].map((id,j)=>({
+      id,x:j*20000+i*20,y:0,speed:20,angle:0,life:10-i,owner:'other'
+    }))
+  }));
+  const next=snapshots[2],encode=createViewPatchEncoder(next);
+  for(const previous of [snapshots[0],snapshots[1],snapshots[0]]){
+    for(const x of [0,20000]){
+      const view={x,y:0,width:300,height:200};
+      const before=interestSnapshot(previous,view,'pilot'),after=interestSnapshot(next,view,'pilot');
+      assert.equal(encode(before,after.projectiles),JSON.stringify(flightDelta(before,after)));
+    }
+  }
+});

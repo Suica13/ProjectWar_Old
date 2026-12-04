@@ -7,7 +7,39 @@ export class SpatialGrid {
  query(minX,minY,maxX,maxY,out=[]){out.length=0;this.seen.clear();const s=this.size;for(let y=Math.floor(minY/s);y<=Math.floor(maxY/s);y++)for(let x=Math.floor(minX/s);x<=Math.floor(maxX/s);x++){const b=this.cells.get(cellKey(x,y));if(!b)continue;for(const item of b)if(this.uniquePoints||!this.seen.has(item)){if(!this.uniquePoints)this.seen.add(item);out.push(item);}}return out;}
 }
 const maps=new WeakMap();
-export function mapCandidates(map,minX,minY,maxX,maxY,ordered=true){if(!map)return [];let cached=maps.get(map);if(!cached||cached.source!==map.obstacles||cached.count!==map.obstacles.length){const grid=new SpatialGrid(512),order=new Map();for(const[o,i]of map.obstacles.map((o,i)=>[o,i])){const c=Math.abs(Math.cos(o.angle)),s=Math.abs(Math.sin(o.angle)),x=(o.width*c+o.height*s)/2,y=(o.width*s+o.height*c)/2;grid.insert(o,o.x-x,o.y-y,o.x+x,o.y+y);order.set(o,i);}cached={grid,source:map.obstacles,count:map.obstacles.length,order};maps.set(map,cached);}const result=cached.grid.query(minX,minY,maxX,maxY);return ordered?result.sort((a,b)=>cached.order.get(a)-cached.order.get(b)):result;}
+export function mapCandidates(map,minX,minY,maxX,maxY,ordered=true){
+ if(!map)return [];
+ let index=maps.get(map);
+ if(!index||index.source!==map.obstacles||index.count!==map.obstacles.length){
+  const grid=new SpatialGrid(512),order=new Map();
+  for(let i=0;i<map.obstacles.length;i++){
+   const obstacle=map.obstacles[i],c=Math.abs(Math.cos(obstacle.angle)),s=Math.abs(Math.sin(obstacle.angle));
+   const x=(obstacle.width*c+obstacle.height*s)/2,y=(obstacle.width*s+obstacle.height*c)/2;
+   grid.insert(obstacle,obstacle.x-x,obstacle.y-y,obstacle.x+x,obstacle.y+y);
+   order.set(obstacle,i);
+  }
+  index={grid,order,source:map.obstacles,count:map.obstacles.length,windows:new Map()};
+  maps.set(map,index);
+ }
+ const size=index.grid.size,left=Math.floor(minX/size),top=Math.floor(minY/size);
+ const nx=Math.floor(maxX/size)-left,ny=Math.floor(maxY/size)-top;
+ // The broad phase returns whole buckets. Moving within the same cells changes
+ // exact intersections but does not change these candidate references or their order.
+ const local=(nx===0||nx===1)&&(ny===0||ny===1);
+ const key=local?cellKey(left,top):null,slot=(ordered?4:0)+2*ny+nx;
+ let windows=local?index.windows.get(key):null;
+ if(windows?.[slot])return windows[slot].slice();
+ const result=index.grid.query(minX,minY,maxX,maxY);
+ if(ordered)result.sort((a,b)=>index.order.get(a)-index.order.get(b));
+ if(local){
+  if(!windows){
+   if(index.windows.size>=256)index.windows.delete(index.windows.keys().next().value);
+   windows=[];index.windows.set(key,windows);
+  }
+  windows[slot]=result.slice();
+ }
+ return result;
+}
 export function invalidateMapIndex(map){maps.delete(map);}
 export class MinHeap {
  constructor(){this.values=[];}

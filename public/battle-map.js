@@ -280,6 +280,8 @@ function drawMapMarkers(ctx,map,bounds){
 // Upload terrain before entering battle, spread across frames to keep the map picker responsive.
 export async function warmBattleMap(renderer,map,cache){
  if(!renderer||renderer.lost||!cache.baked)return;
- const files=[...new Set([...map.terrainChunks.map(t=>t.file),...map.sprites.flatMap(s=>[s.file,s.destroyedFile].filter(Boolean))])];
+ // Terrain uses a separate density-dependent GPU cache. Uploading those files
+ // to the sprite atlas wastes memory and evicts units before the first frame.
+ const files=[...new Set(map.sprites.flatMap(s=>[s.file,s.destroyedFile].filter(Boolean)))];
  for(let i=0;i<files.length;i++){if(renderer.lost)return;const image=cache.spriteImages[files[i]];renderer.texture(image,0,0,image.width,image.height);if(i%3===2)await new Promise(resolve=>requestAnimationFrame(resolve));}
 }

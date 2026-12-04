@@ -1,0 +1,23 @@
+{
+  "file": "ProjectWar-0.3.39-perf-final-arm64.apk",
+  "gameCommit": "89e75e352dca085ea6aa48f473351029c31ea715",
+  "builtUtc": "2026-12-04T03:29:55.981892+00:00",
+  "baseline": "8b2fdbf",
+  "apkBytes": 217482921,
+  "sha256": "1824d5ef6d34c72c8cdecc4ef2a35105186fd52e5de23dd9314547b42714e372",
+  "packagedAssetFilesCompared": 5916,
+  "assetBytesCompared": 144331320,
+  "package": "package: name='io.projectwar.game.perftest' versionCode='3039' versionName='0.3.39-performance-preview' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+  "abi": "arm64-v8a",
+  "v2SignatureVerified": true,
+  "apkSigningCertificateSha256": "daae0928e144dd63c33efb939b0f20b9a6e9378b7073ea38b1f679acb1610bab",
+  "changedAssetDigests": {
+    "index.html": "e47438295be6eb34414fecda3575d2970b8c30d80d96deb347f59450cb86adf1",
+    "actor-composite.js": "333c4b0d451bf93529c269101e5bc3d9630f2b17ac00b3ba74d8e2b94fb8274e",
+    "battle-gl.js": "7f3d5b2289b3ea53a3030f451c830a9c88090c617984dab07e7918a044e800e3",
+    "game.js": "7ceaee67f858888a8654b081874172c9c5f10db935fdccb9a3a53e0d2525b117",
+    "locale-ui.js": "50d5589a1bfabd607ee04d641d05b3d7f3fa9a79e0518fc264d4084e7b3a9d1b",
+    "settings-panel.js": "54595047e52b03930eb96703ca7f793636301c1a2e0e70c4d95a5e0b045cfe35",
+    "settings.js": "a09f5f95a7fe099236adc3d2af9999cdcc4763d631b8512ab6876b90770ffe00"
+  }
+}

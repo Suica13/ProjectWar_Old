@@ -27,19 +27,41 @@ const compiledCurves=new WeakMap();
 export function sample(animation,time){
  const result={},curves=animation?.curves;if(!curves)return result;
  let tracks=compiledCurves.get(curves);
- if(!tracks){tracks=Object.entries(curves).map(([bone,fields])=>[bone,Object.entries(fields).map(([field,points])=>{
-  const segments=[];for(let j=0;j<points.length-1;j++){
-   const p=points[j],q=points[j+1],duration=q[0]-p[0],step=p.length>=4&&(p[3]===null||q[2]===null),cubic=p.length>=4&&q.length>=4;
-   const m=duration*p[3],n=duration*q[2];
-   segments.push({start:p[0],end:q[0],inverse:1/duration,a:step?0:cubic?2*p[1]-2*q[1]+m+n:0,b:step?0:cubic?-3*p[1]+3*q[1]-2*m-n:0,c:step?0:cubic?m:q[1]-p[1],d:p[1]});
-  }return [field,points[0][0],points[0][1],points.at(-1)[1],segments];
- })]);compiledCurves.set(curves,tracks);}
- for(const [bone,fields]of tracks){const target=result[bone]={};for(const [field,start,first,last,segments]of fields){
-  let value=last;if(time<=start)value=first;else if(segments.length&&time<=segments.at(-1).end){
-   let lo=0,hi=segments.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(segments[mid].end<time)lo=mid+1;else hi=mid;}
-   const s=segments[lo],u=(time-s.start)*s.inverse;value=((s.a*u+s.b)*u+s.c)*u+s.d;
-  }target[field]=value;
- }}return result;
+ if(!tracks){
+  tracks=Object.entries(curves).map(([bone,fields])=>{
+   const defaults={},animated=[];
+   for(const [field,points] of Object.entries(fields)){
+    const first=points[0][1],last=points.at(-1)[1],segments=[];
+    let constant=first===last;
+    defaults[field]=first;
+    for(let j=0;j<points.length-1;j++){
+     const p=points[j],q=points[j+1],duration=q[0]-p[0];
+     const step=p.length>=4&&(p[3]===null||q[2]===null),cubic=p.length>=4&&q.length>=4;
+     const m=duration*p[3],n=duration*q[2];
+     const a=step?0:cubic?2*p[1]-2*q[1]+m+n:0;
+     const b=step?0:cubic?-3*p[1]+3*q[1]-2*m-n:0;
+     const c=step?0:cubic?m:q[1]-p[1];
+     constant &&= p[1]===first && a===0 && b===0 && c===0 && duration>0;
+     segments.push({end:q[0],start:p[0],inverse:1/duration,a,b,c,d:p[1]});
+    }
+    if(!constant)animated.push({field,first,last,start:points[0][0],end:points.at(-1)[0],segments});
+   }
+   return {bone,defaults,animated};
+  });
+  compiledCurves.set(curves,tracks);
+ }
+ for(const {bone,defaults,animated} of tracks){
+  const target=result[bone]={...defaults};
+  for(const {field,last,start,end,segments} of animated){
+   if(time<=start)continue;
+   if(!(time<=end)){target[field]=last;continue;}
+   let lo=0,hi=segments.length-1;
+   while(lo<hi){const mid=(lo+hi)>>1;if(segments[mid].end<time)lo=mid+1;else hi=mid;}
+   const s=segments[lo],u=(time-s.start)*s.inverse;
+   target[field]=((s.a*u+s.b)*u+s.c)*u+s.d;
+  }
+ }
+ return result;
 }
 const worldBoneCache=new WeakMap(),localizedPoses=new WeakMap();
 export function transform(unit,layer,angle,pose){
@@ -676,6 +698,7 @@ export function drawActor(ctx, data, images, a, time, scale = 2.6, crowded = fal
     ctx.globalAlpha = (layer.alpha ?? 1)*(a.opticalCloaked?.18:1);
     if(layer.hueRotate)ctx.filter = `hue-rotate(${layer.hueRotate}deg)`;
     if(glow)drawBladeGlow(ctx,img,{...layer,frame},time);
+    presentation?.includeSpriteBounds?.(ctx,fw,fh);
     ctx.drawImage(img, frame * fw, 0, fw, fh, -fw / 2, -fh / 2, fw, fh);
     if(glow)drawBladeGlow(ctx,img,{...layer,frame},time,true);
     ctx.restore();

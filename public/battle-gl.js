@@ -9,6 +9,10 @@ uniform vec4 gLine;uniform vec3 gStart;uniform vec3 gInv0;uniform vec3 gInv1;uni
 varying vec2 vUV;varying vec4 vColor;varying float vTextured;varying vec2 vPoint;
 vec4 ramp(float t){vec4 c=mix(c0,c1,clamp((t-stops.x)/max(.0001,stops.y-stops.x),0.,1.));c=mix(c,c2,clamp((t-stops.y)/max(.0001,stops.z-stops.y),0.,1.));return mix(c,c3,clamp((t-stops.z)/max(.0001,stops.w-stops.z),0.,1.));}
 void main(){vec4 c=vColor;if(vTextured>.5){c*=texture2D(image,vUV);if(abs(hue)>.001){float co=cos(hue),si=sin(hue);mat3 m=mat3(.213+.787*co-.213*si,.213-.213*co+.143*si,.213-.213*co-.787*si,.715-.715*co-.715*si,.715+.285*co+.140*si,.715-.715*co+.715*si,.072-.072*co+.928*si,.072-.072*co-.283*si,.072+.928*co+.072*si);c.rgb=clamp(m*c.rgb,0.,c.a);}}else if(gradient>.5){vec2 q=vec2(dot(gInv0,vec3(vPoint,1.)),dot(gInv1,vec3(vPoint,1.)));float t; if(gradient<1.5){t=dot(q-gLine.xy,gLine.zw)/max(.0001,dot(gLine.zw,gLine.zw));}else{vec2 v=q-gStart.xy,d=gLine.xy-gStart.xy;float dr=gLine.z-gStart.z,A=dot(d,d)-dr*dr,B=-2.*(dot(v,d)+gStart.z*dr),C=dot(v,v)-gStart.z*gStart.z;float disc=max(0.,B*B-4.*A*C);t=abs(A)<.0001?-C/B:(-B-sqrt(disc))/(2.*A);}vec4 g=ramp(t);c=vec4(g.rgb*g.a,g.a)*vColor;}if(silhouette>.5)c.rgb=vec3(0.);gl_FragColor=c;}`;
+// Most sprite batches need no gradient, hue rotation or silhouette.
+const SIMPLE_FS=`precision mediump float;uniform sampler2D image;
+varying vec2 vUV;varying vec4 vColor;varying float vTextured;
+void main(){vec4 c=vColor;if(vTextured>.5)c*=texture2D(image,vUV);gl_FragColor=c;}`;
 const point=(m,x,y)=>[m[0]*x+m[2]*y+m[4],m[1]*x+m[3]*y+m[5]];
 const defaults=()=>({m:[1,0,0,1,0,0],globalAlpha:1,globalCompositeOperation:'source-over',fillStyle:'#000',strokeStyle:'#000',lineWidth:1,lineCap:'butt',lineDashOffset:0,dash:[],imageSmoothingEnabled:true,filter:'none',silhouette:0,font:'10px sans-serif',textAlign:'start',textBaseline:'alphabetic',shadowBlur:0,shadowColor:'transparent'});
 class Gradient{constructor(kind,args,m){this.kind=kind;this.args=args;this.m=[...m];this.stops=[];}addColorStop(at,color){this.stops.push([at,color]);this.stops.sort((a,b)=>a[0]-b[0]);}}
@@ -19,12 +23,42 @@ export class BattleGL {
   for(const key of Object.keys(this.state).filter(k=>k!=='m'))Object.defineProperty(this,key,{get:()=>this.state[key],set:value=>this.state[key]=value});
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();this.lost=true;this.count=0;onLost();});canvas.addEventListener('webglcontextrestored',()=>{this.lost=false;try{this.init();onRestored();}catch{this.lost=true;onLost();}});this.init();
  }
- init(){this.particleRenderer=null;this.shadowLayer=null;this.waterPost=null;const gl=this.gl;const shader=(type,code)=>{const s=gl.createShader(type);gl.shaderSource(s,code);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;};const vs=shader(gl.VERTEX_SHADER,VS),fs=shader(gl.FRAGMENT_SHADER,gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT)?.precision?FS.replace('precision mediump','precision highp'):FS);this.program=gl.createProgram();gl.attachShader(this.program,vs);gl.attachShader(this.program,fs);gl.linkProgram(this.program);gl.deleteShader(vs);gl.deleteShader(fs);if(!gl.getProgramParameter(this.program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(this.program));gl.useProgram(this.program);
+ init(){this.timerExtension=undefined;this.timerQuery=null;this.timerActive=false;this.timerAt=0;this.gpuMs=null;this.gpuSampleTime=0;this.particleRenderer=null;this.shadowLayer=null;this.waterPost=null;const gl=this.gl;const shader=(type,code)=>{const s=gl.createShader(type);gl.shaderSource(s,code);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;};const vs=shader(gl.VERTEX_SHADER,VS);
+  const highp=gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT)?.precision;
+  const attributes=['p','uv','color','textured'];
+  const link=(fragment,locations)=>{
+   const fs=shader(gl.FRAGMENT_SHADER,highp?fragment.replace('precision mediump','precision highp'):fragment);
+   const program=gl.createProgram();
+   gl.attachShader(program,vs);gl.attachShader(program,fs);
+   if(locations)attributes.forEach((key,i)=>gl.bindAttribLocation(program,locations[i],key));
+   gl.linkProgram(program);gl.deleteShader(fs);
+   if(!gl.getProgramParameter(program,gl.LINK_STATUS)){
+    const log=gl.getProgramInfoLog(program);gl.deleteProgram(program);throw Error(log);
+   }
+   return program;
+  };
+  this.program=link(FS);
+  this.attributes=attributes.map(key=>gl.getAttribLocation(this.program,key));
+  try{this.simpleProgram=link(SIMPLE_FS,this.attributes);}catch{this.simpleProgram=null;}
+  gl.deleteShader(vs);
+  this.simpleResolution=this.simpleProgram&&gl.getUniformLocation(this.simpleProgram,'resolution');
+  this.resolutionWidth=0;this.resolutionHeight=0;
+  gl.useProgram(this.program);
   this.uniforms=Object.fromEntries(['resolution','image','hue','silhouette','gradient','gLine','gStart','gInv0','gInv1','stops','c0','c1','c2','c3'].map(k=>[k,gl.getUniformLocation(this.program,k)]));this.buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);gl.bufferData(gl.ARRAY_BUFFER,this.vertices.byteLength,gl.DYNAMIC_DRAW);
-  let offset=0;for(const [key,n]of [['p',2],['uv',2],['color',4],['textured',1]]){const loc=gl.getAttribLocation(this.program,key);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,n,gl.FLOAT,false,36,offset*4);offset+=n;}
-  gl.enable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.uniform1i(this.uniforms.image,0);this.terrainTextures=new Set();this.terrainBytes=0;this.pages=[];this.images=new WeakMap();this.halos=new WeakMap();this.count=0;this.batch=null;this.stats={drawCalls:0,quads:0,uploads:0,textureBytes:0};
+  this.restoreBindings();
+  gl.enable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.uniform1i(this.uniforms.image,0);this.terrainAtlas=null;this.terrainTextures=new Set();this.terrainBytes=0;this.pages=[];this.images=new WeakMap();this.halos=new WeakMap();this.count=0;this.batch=null;this.stats={drawCalls:0,quads:0,uploads:0,textureBytes:0};
  }
- restoreBindings(){const gl=this.gl;gl.useProgram(this.program);gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);let offset=0;for(const[key,n]of [['p',2],['uv',2],['color',4],['textured',1]]){const loc=gl.getAttribLocation(this.program,key);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,n,gl.FLOAT,false,36,offset*4);offset+=n;}gl.enable(gl.BLEND);}
+ restoreBindings(){
+  const gl=this.gl, [position,uv,color,textured]=this.attributes;
+  gl.useProgram(this.program);this.boundProgram=this.program;
+  gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);
+  for(const location of this.attributes)gl.enableVertexAttribArray(location);
+  gl.vertexAttribPointer(position,2,gl.FLOAT,false,36,0);
+  gl.vertexAttribPointer(uv,2,gl.FLOAT,false,36,8);
+  gl.vertexAttribPointer(color,4,gl.FLOAT,false,36,16);
+  gl.vertexAttribPointer(textured,1,gl.FLOAT,false,36,32);
+  gl.enable(gl.BLEND);
+ }
  waterPass(time){
  const gl=this.gl,w=this.canvas.width,h=this.canvas.height;
  if(!this.waterPost){const compile=(type,src)=>{const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh;};
@@ -40,22 +74,49 @@ export class BattleGL {
  gl.bindBuffer(gl.ARRAY_BUFFER,post.buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STREAM_DRAW);gl.enableVertexAttribArray(post.p);gl.vertexAttribPointer(post.p,2,gl.FLOAT,false,0,0);gl.uniform1i(post.scene,0);gl.uniform1f(post.clock,time%1000);gl.uniform2f(post.size,w,h);gl.drawArrays(gl.TRIANGLES,0,6);this.restoreBindings();
  }
  drawGroundParticles(particles,time,visible){if(!this.particleRenderer){this.flush();try{this.particleRenderer=new GPUParticles(this);}catch(error){console.warn("GPU particles unavailable",error);this.particleRenderer={draw:()=>false};}this.restoreBindings();}return this.particleRenderer.draw(particles,time,visible);}
- beginShadowLayer(){
-  if(this.lost)return false;this.flush();const gl=this.gl,w=this.canvas.width,h=this.canvas.height;
+ beginShadowLayer(scale=1){
+  if(this.lost)return false;this.flush();const gl=this.gl;
+  const w=Math.max(1,Math.ceil(this.canvas.width*scale)),h=Math.max(1,Math.ceil(this.canvas.height*scale));
   if(!this.shadowLayer)this.shadowLayer={texture:gl.createTexture(),framebuffer:gl.createFramebuffer(),smooth:false};
   const target=this.shadowLayer,resized=target.w!==w||target.h!==h;gl.bindTexture(gl.TEXTURE_2D,target.texture);
   if(resized){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const key of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,key,gl.NEAREST);for(const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,key,gl.CLAMP_TO_EDGE);target.w=w;target.h=h;target.smooth=false;}
   gl.bindFramebuffer(gl.FRAMEBUFFER,target.framebuffer);
   if(resized){gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,target.texture,0);target.complete=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;}
   if(!target.complete){gl.bindFramebuffer(gl.FRAMEBUFFER,null);return false;}
+  gl.viewport(0,0,w,h);
   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);this.save();this.silhouette=1;return true;
  }
  endShadowLayer(alpha=.32){
-  this.flush();this.gl.bindFramebuffer(this.gl.FRAMEBUFFER,null);this.restore();this.save();this.setTransform(1,0,0,1,0,0);this.silhouette=0;this.globalAlpha=alpha;this.globalCompositeOperation='source-over';this.imageSmoothingEnabled=false;this.prepare(this.shadowLayer);this.quad(0,0,this.canvas.width,this.canvas.height,[0,1,1,0],[1,1,1,1],1);this.flush();this.restore();
+  this.flush();this.gl.bindFramebuffer(this.gl.FRAMEBUFFER,null);this.gl.viewport(0,0,this.canvas.width,this.canvas.height);this.restore();this.save();this.setTransform(1,0,0,1,0,0);this.silhouette=0;this.globalAlpha=alpha;this.globalCompositeOperation='source-over';this.imageSmoothingEnabled=this.shadowLayer.w<this.canvas.width;this.prepare(this.shadowLayer);this.quad(0,0,this.canvas.width,this.canvas.height,[0,1,1,0],[1,1,1,1],1);this.flush();this.restore();
  }
- beginFrame(){if(this.lost)return;this.restoreBindings();this.frame++;this.count=0;this.batch=null;this.state=defaults();this.stack.length=0;this.stats={drawCalls:0,quads:0,uploads:0,textureBytes:this.pages.length*this.pageSize*this.pageSize*4+this.terrainBytes};const gl=this.gl;gl.viewport(0,0,this.canvas.width,this.canvas.height);gl.uniform2f(this.uniforms.resolution,this.canvas.width,this.canvas.height);gl.clearColor(.078,.133,.173,1);gl.clear(gl.COLOR_BUFFER_BIT);}
+ // Sample sparsely, and only read a completed query. Mobile drivers may omit this extension.
+ beginGpuSample(now){
+  if(this.timerExtension===undefined)this.timerExtension=this.gl.getExtension('EXT_disjoint_timer_query');
+  const ext=this.timerExtension;
+  if(!ext||this.lost||this.timerActive||now<this.timerAt)return;
+  this.timerAt=now+250;
+  if(this.timerQuery){
+   if(!ext.getQueryObjectEXT(this.timerQuery,ext.QUERY_RESULT_AVAILABLE_EXT))return;
+   this.gpuMs=this.gl.getParameter(ext.GPU_DISJOINT_EXT)?null:ext.getQueryObjectEXT(this.timerQuery,ext.QUERY_RESULT_EXT)/1e6;
+   this.gpuSampleTime=now;ext.deleteQueryEXT(this.timerQuery);
+  }
+  this.timerQuery=ext.createQueryEXT();
+  if(this.timerQuery){ext.beginQueryEXT(ext.TIME_ELAPSED_EXT,this.timerQuery);this.timerActive=true;}
+ }
+ endGpuSample(){
+  if(this.timerActive&&!this.lost){this.timerExtension.endQueryEXT(this.timerExtension.TIME_ELAPSED_EXT);this.timerActive=false;}
+  this.stats.gpuMs=this.gpuMs;this.stats.gpuSampleTime=this.gpuSampleTime;
+ }
+ updateResolution(){
+  const gl=this.gl,w=this.canvas.width,h=this.canvas.height;
+  if(w===this.resolutionWidth&&h===this.resolutionHeight)return;
+  this.resolutionWidth=w;this.resolutionHeight=h;
+  if(this.simpleProgram){gl.useProgram(this.simpleProgram);gl.uniform2f(this.simpleResolution,w,h);}
+  gl.useProgram(this.program);gl.uniform2f(this.uniforms.resolution,w,h);this.boundProgram=this.program;
+ }
+ beginFrame(){if(this.lost)return;this.frame++;this.count=0;this.batch=null;this.state=defaults();this.stack.length=0;this.stats={drawCalls:0,quads:0,uploads:0,textureBytes:this.pages.length*this.pageSize*this.pageSize*4+this.terrainBytes};const gl=this.gl;gl.viewport(0,0,this.canvas.width,this.canvas.height);this.updateResolution();gl.clearColor(20/255,34/255,44/255,1);gl.clear(gl.COLOR_BUFFER_BIT);}
  endFrame(waterTime=null){this.flush();if(waterTime!==null)this.waterPass(waterTime);this.stats.textureBytes=this.pages.length*this.pageSize*this.pageSize*4+this.terrainBytes;this.stats.renderTargetBytes=(this.shadowLayer?.w||0)*(this.shadowLayer?.h||0)*4+(this.waterPost?.w||0)*(this.waterPost?.h||0)*3;}
- clear(){if(this.lost)return;this.count=0;this.gl.clearColor(.078,.133,.173,1);this.gl.clear(this.gl.COLOR_BUFFER_BIT);}
+ clear(){if(this.lost)return;this.count=0;this.gl.clearColor(20/255,34/255,44/255,1);this.gl.clear(this.gl.COLOR_BUFFER_BIT);}
  save(){this.stack.push({...this.state,m:[...this.state.m],dash:this.state.dash});}restore(){if(this.stack.length)this.state=this.stack.pop();}
  setTransform(a,b,c,d,e,f){this.state.m=typeof a==='object'?[a.a,a.b,a.c,a.d,a.e,a.f]:[a,b,c,d,e,f];}
  getTransform(){const[a,b,c,d,e,f]=this.state.m;return{a,b,c,d,e,f};}
@@ -64,10 +125,43 @@ export class BattleGL {
  setLineDash(dash){this.state.dash=dash.length%2?[...dash,...dash]:[...dash];}
  color(value){if(this.colors.has(value))return this.colors.get(value);const c=this.measure;c.fillStyle='#000';c.fillStyle=value;const normalized=c.fillStyle;let out;if(normalized[0]==='#'){let h=normalized.slice(1);if(h.length<=4)h=[...h].map(x=>x+x).join('');out=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255);out.push(h.length===8?parseInt(h.slice(6),16)/255:1);}else{const n=normalized.match(/[\d.]+/g)?.map(Number)||[0,0,0,0];out=[n[0]/255,n[1]/255,n[2]/255,n[3]??1];}if(this.colors.size>512)this.colors.clear();this.colors.set(value,out);return out;}
  newPage(){const gl=this.gl;this.flush();let page;if(this.pages.length<this.maxPages){page={texture:gl.createTexture(),generation:0};this.pages.push(page);}else{page=this.pages.reduce((a,b)=>a.used<b.used?a:b);page.generation++;}gl.bindTexture(gl.TEXTURE_2D,page.texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,this.pageSize,this.pageSize,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);Object.assign(page,{x:1,y:1,row:0,used:this.frame,smooth:true});return page;}
+ // Immutable baked map tiles already include a two-pixel source gutter.
+ // At distant zoom, several adjacent tiles can share a single GPU submission.
+ packedTerrain(image,w,h){
+  const gl=this.gl;
+  if(!this.terrainAtlas){
+   const width=Math.min(2048,this.pageSize),height=Math.min(1024,this.pageSize);
+   if(this.terrainBytes+width*height*4>48*1024*1024)return null;
+   const page={texture:gl.createTexture(),smooth:false};
+   gl.bindTexture(gl.TEXTURE_2D,page.texture);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,width,height,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+   for(const key of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,key,gl.NEAREST);
+   for(const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,key,gl.CLAMP_TO_EDGE);
+   this.terrainAtlas={page,width,height,x:0,y:0,rowHeight:0};
+   this.terrainBytes+=width*height*4;
+  }
+  const atlas=this.terrainAtlas;
+  let x=atlas.x,y=atlas.y;
+  if(x+w>atlas.width){x=0;y+=atlas.rowHeight;}
+  if(y+h>atlas.height)return null;
+  if(x===0)atlas.rowHeight=0;
+  const source=document.createElement('canvas');source.width=w;source.height=h;
+  source.getContext('2d').drawImage(image,0,0,w,h);
+  gl.bindTexture(gl.TEXTURE_2D,atlas.page.texture);
+  gl.texSubImage2D(gl.TEXTURE_2D,0,x,y,gl.RGBA,gl.UNSIGNED_BYTE,source);
+  atlas.x=x+w;atlas.y=y;atlas.rowHeight=Math.max(atlas.rowHeight,h);
+  this.stats.uploads++;
+  return {page:atlas.page,x,y,w,h,sourceX:0,sourceY:0,sourceW:image.width,sourceH:image.height,textureWidth:atlas.width,textureHeight:atlas.height};
+ }
  // Map blocks have independent, bounded residency; dynamic sprites cannot evict them.
  terrainTexture(image,density){
   const ratio=Math.min(1,(this.pageSize-2)/Math.max(image.width,image.height),2**Math.ceil(Math.log2(Math.max(.125,density)))),w=Math.ceil(image.width*ratio),h=Math.ceil(image.height*ratio),version=image.renderVersion??image.destroyedKey??0;
-  let records=this.images.get(image);if(!records){records=new Map();this.images.set(image,records);}let r=records.get('terrain');
+  let records=this.images.get(image);if(!records){records=new Map();this.images.set(image,records);}if(image.bakedTerrain && ratio<=.25 && !this.state.imageSmoothingEnabled){
+   const key='tile:'+ratio;
+   if(!records.has(key)){this.flush();records.set(key,this.packedTerrain(image,w,h));}
+   const packed=records.get(key);if(packed)return packed;
+  }
+  let r=records.get('terrain');
   if(r&&this.terrainTextures.has(r)&&r.w===w&&r.h===h&&r.version===version&&r.sourceW===image.width&&r.sourceH===image.height){r.page.used=this.frame;return r;}
   this.flush();const gl=this.gl;
   if(r&&this.terrainTextures.delete(r)){gl.deleteTexture(r.page.texture);this.terrainBytes-=r.w*r.h*4;}
@@ -130,7 +224,11 @@ export class BattleGL {
   }
   const r=image.terrainTexture?this.terrainTexture(image,Math.max(Math.hypot(m[0],m[1])*Math.abs(dw/sw),Math.hypot(m[2],m[3])*Math.abs(dh/sh))):this.texture(image,sx,sy,sw,sh),tw=r.textureWidth||this.pageSize,th=r.textureHeight||this.pageSize,u=(r.x+(sx-r.sourceX)/r.sourceW*r.w)/tw,v=(r.y+(sy-r.sourceY)/r.sourceH*r.h)/th;const uv=this.imageUV||(this.imageUV=[0,0,0,0]);uv[0]=u;uv[1]=v;uv[2]=u+sw/r.sourceW*r.w/tw;uv[3]=v+sh/r.sourceH*r.h/th;this.prepare(r.page);this.quad(dx,dy,dw,dh,uv,this.white||(this.white=[1,1,1,1]),1);
  }
- flush(){if(!this.count||this.lost){this.count=0;this.batch=null;return;}const gl=this.gl,b=this.batch,u=this.uniforms;gl.bindTexture(gl.TEXTURE_2D,b.texture.texture);if(b.texture.smooth!==b.smooth){gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,b.smooth?gl.LINEAR:gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,b.smooth?gl.LINEAR:gl.NEAREST);b.texture.smooth=b.smooth;}gl.blendFunc(gl.ONE,b.blend==='lighter'?gl.ONE:gl.ONE_MINUS_SRC_ALPHA);gl.uniform1f(u.hue,b.hue);gl.uniform1f(u.silhouette,b.silhouette||0);gl.uniform1f(u.gradient,b.gradient?.kind||0);
+ flush(){if(!this.count||this.lost){this.count=0;this.batch=null;return;}const gl=this.gl,b=this.batch,u=this.uniforms;gl.bindTexture(gl.TEXTURE_2D,b.texture.texture);if(b.texture.smooth!==b.smooth){gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,b.smooth?gl.LINEAR:gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,b.smooth?gl.LINEAR:gl.NEAREST);b.texture.smooth=b.smooth;}gl.blendFunc(gl.ONE,b.blend==='lighter'?gl.ONE:gl.ONE_MINUS_SRC_ALPHA);const program=this.simpleProgram&&!b.gradient&&!b.silhouette&&!b.hue?this.simpleProgram:this.program;
+  if(program!==this.boundProgram){gl.useProgram(program);this.boundProgram=program;}
+  if(program===this.program){
+   gl.uniform1f(u.hue,b.hue);gl.uniform1f(u.silhouette,b.silhouette||0);gl.uniform1f(u.gradient,b.gradient?.kind||0);
+  }
   if(b.gradient){const g=b.gradient,m=g.m,det=m[0]*m[3]-m[1]*m[2];gl.uniform3f(u.gInv0,m[3]/det,-m[2]/det,(m[2]*m[5]-m[3]*m[4])/det);gl.uniform3f(u.gInv1,-m[1]/det,m[0]/det,(m[1]*m[4]-m[0]*m[5])/det);const a=g.args;gl.uniform3f(u.gStart,a[0],a[1],a[2]);gl.uniform4f(u.gLine,...(g.kind===1?[a[0],a[1],a[2]-a[0],a[3]-a[1]]:[a[3],a[4],a[5],0]));const stops=g.stops.length?g.stops:[[0,'transparent']];const selected=[0,1,2,3].map(i=>stops[Math.min(i,stops.length-1)]);gl.uniform4fv(u.stops,selected.map(s=>s[0]));selected.forEach((s,i)=>gl.uniform4fv(u['c'+i],this.color(s[1])));}
   gl.bufferSubData(gl.ARRAY_BUFFER,0,this.vertices.subarray(0,this.count));gl.drawArrays(gl.TRIANGLES,0,this.count/9);this.stats.drawCalls++;this.count=0;this.batch=null;
  }

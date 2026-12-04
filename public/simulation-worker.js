@@ -1,7 +1,7 @@
 import {interestSnapshot,validView} from './interest.js';
 import {restoreWorkerState} from './worker-state.js';
 import {stateDelta} from './state-stream.js';
-import {World,TUNING} from './simulation.js';
+import {World,TUNING,wireActorKey} from './simulation.js';
 import {muzzlePosition} from './skeleton.js';
 let world,manual=false,paused=false,inFlight=false,last=0,debt=0,timer,lastPublish=0;
 let previous,view=null,playerId=null;
@@ -9,8 +9,8 @@ let ticks=0,stepMs=0,maxStepMs=0,publishMs=0,publishes=0;
 function publish(force=false){
  if(!world||inFlight&&!force)return;
  const start=performance.now();
- const state=interestSnapshot(world.snapshot({borrowed:true}),view,playerId);
- const delta=previous?stateDelta(previous,state):null;
+ const state=interestSnapshot(world.snapshot({borrowed:true,forWorkerDelta:!!previous}),view,playerId);
+ const delta=previous?stateDelta(previous,state,null,wireActorKey):null;
  postMessage({type:'state',...(delta?{delta}:{state}),wallTime:Date.now(),serial:world.serial,metrics:{ticks,stepMs,maxStepMs,publishMs,publishes,sampleTime:performance.now()}});
  previous=delta?restoreWorkerState(previous,structuredClone(delta)):structuredClone(state);publishMs+=performance.now()-start;publishes++;
  inFlight=true;lastPublish=performance.now();

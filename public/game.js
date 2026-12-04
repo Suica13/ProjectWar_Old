@@ -21,7 +21,7 @@ import {drawShieldBoxes} from './shield-hitbox.js';
 import {renderInterest} from './render-interest.js';
 import {drawTreeCanopies,aboveTreeCanopy} from './map-chunks.js';
 import {pvpMapById} from './pvp-map-catalog.js';
-import {drawEnvironmentActor,drawEnvironmentShadows} from './actor-composite.js';
+import {drawEnvironmentActor,drawEnvironmentShadows,clearActorComposites} from './actor-composite.js';
 import {isSubmerged,waterAt} from './water-map.js';
 import {WaterEnvironment} from './water-environment.js';
 const waterEnvironment=new WaterEnvironment();
@@ -101,6 +101,7 @@ const battlePerformance=new BattlePerformance(view);
 let ctx = displayContext, rasterCanvas, rasterTried = false, rasterBaseline = 0;
 const gpuCanvas=document.createElement('canvas');gpuCanvas.id='battleGL';gpuCanvas.setAttribute('aria-hidden','true');canvas.before(gpuCanvas);
 let battleGL=null,graphicsError=null;
+let onscreenActors=0;
 const forceCanvas=new URLSearchParams(location.search).get('renderer')==='canvas';
 if(!forceCanvas){try{battleGL=new BattleGL(gpuCanvas,{mobile:matchMedia('(pointer:coarse)').matches,onLost:()=>{gpuCanvas.hidden=true;},onRestored:()=>{gpuCanvas.hidden=false;}});}catch(error){graphicsError=error.message;gpuCanvas.hidden=true;}}
 else gpuCanvas.hidden=true;
@@ -146,7 +147,13 @@ function resizeSurface() {
     rasterCanvas.width = width;
     rasterCanvas.height = height;
   }
-  if(gpuCanvas.width!==width||gpuCanvas.height!==height){gpuCanvas.width=width;gpuCanvas.height=height;}
+  // Keep the HUD and pointer mapping at the existing resolution. Only the
+  // WebGL framebuffer uses the optional high-density display limit.
+  const worldRatio=settings.limitWorldPixels?Math.min(ratio,scale*renderQuality):ratio;
+  const worldWidth=Math.max(1,Math.round(W*worldRatio)),worldHeight=Math.max(1,Math.round(H*worldRatio));
+  if(gpuCanvas.width!==worldWidth||gpuCanvas.height!==worldHeight){
+    gpuCanvas.width=worldWidth;gpuCanvas.height=worldHeight;
+  }
   ctx.setTransform(width / W, 0, 0, height / H, 0, 0);
 }
 function useRasterSurface(enable) {
@@ -259,6 +266,7 @@ document.addEventListener("pointerdown", () => {
 music.onended = () => (started ? playMusic() : playMenuMusic(true));
 $("musicSelect").onchange = () => playMusic(Number($("musicSelect").value));
 function openSettings() {
+  frameCapture.open(started);
   resetInput();
   send();
   $("leaveBattle").hidden = !started;
@@ -308,7 +316,14 @@ $("dynamicShadows").onchange = (e) => {
   settings.shadows = e.target.checked;
   saveSettings();
 };
-organizeSettings($("battleMenu"));
+const frameCapture=organizeSettings($("battleMenu"),()=>started&&state?{
+  recordedAt:new Date().toISOString(),build:document.querySelector('meta[name="application-version"]')?.content,map:data.battleMap?.id,quality:settings.graphicsQuality,
+  simulation:localWorld?.training?'training':localWorld?.remote?'worker':localWorld?'main':'network',
+  backend:battleGL&&!battleGL.lost?'webgl':'canvas2d',userAgent:navigator.userAgent,
+  initialSurface:battleGL&&!battleGL.lost?[gpuCanvas.width,gpuCanvas.height]:[canvas.width,canvas.height],
+  hudSurface:[canvas.width,canvas.height],devicePixelRatio:window.devicePixelRatio,limitWorldPixels:settings.limitWorldPixels,
+  shadows:settings.shadows,particles:settings.particles
+}:null,resizeSurface);
 installLocalization();
 const blocked = () =>
   (localWorld ? state?.actors.find(a=>a.id===id)?.entryActive : localMotion?.settleEntry(id,performance.now(),timeline.presentationTime(performance.now()))?.entryActive) ||
@@ -404,7 +419,7 @@ function send() {
   }
 }
 function resetBattlePresentation() {
-  battlePerformance.reset();unitLabels.clear();
+  frameCapture.end('battle-reset');battlePerformance.reset();unitLabels.clear();clearActorComposites();
   acceptedDeployment=null;
   waterEnvironment.clear();audio?.setUnderwater(false);
   tacticalMap?.close();artilleryRequest=null;abilityPresentation.clear();
@@ -1025,12 +1040,21 @@ const hudNodes=new Map();
 function hudElement(selector){let node=hudNodes.get(selector);if(!node){node=document.querySelector(selector);hudNodes.set(selector,node);}return node;}
 const hudSlotButtons=[...document.querySelectorAll('[data-slot]')];
 function hudText(node,value){const text=translate(value);if(node.textContent!==text)node.textContent=text;}
+// Remember authored labels independently of their current localized DOM text.
+const ammoLabels = new WeakMap();
+function updateAmmoLabel(node,mode,title){
+  const previous=ammoLabels.get(node);
+  if(previous?.mode!==mode)node.dataset.mode=mode;
+  if(previous?.title!==title)node.title=title;
+  if(!previous||previous.mode!==mode||previous.title!==title)ammoLabels.set(node,{mode,title});
+}
 function updateHud(me) {
   updateClashHUD(view,data,state.match.ended?null:me,state.actors,state.time);
   const model = unitData(data, me);
   updateShipPanel(model,me,me.renderTime??state.time);
   const sub=me.secondarySlot??2;
-  const hasSecondary=secondarySlots(model,me.kit).length>0&&!!model.weapons[sub];
+  const secondaryCount=secondarySlots(model,me.kit).length;
+  const hasSecondary=secondaryCount>0&&!!model.weapons[sub];
   $('skillPad').hidden=true;
   $('boostPad').disabled=model.unit.boostCapacity===0;
   $('secondaryPad').hidden=!hasSecondary;
@@ -1041,19 +1065,16 @@ function updateHud(me) {
   hudText($('cycleSecondaryPad'), '切副武器');
   $('cycleMainPad').hidden=mainSlots(model,me.kit).length<2;
 
-  $('transformPad').hidden=!transformAbility(model.unit);$('cycleSecondaryPad').hidden=secondarySlots(model,me.kit).length<2;
+  $('transformPad').hidden=!transformAbility(model.unit);$('cycleSecondaryPad').hidden=secondaryCount<2;
   $('systemPad').hidden=!systemAbility(model.unit)&&!cloakSpec(model.unit)&&model.unit.vehicleController?.type!=='ship';hudText($('systemPad'), model.unit.vehicleController?.type==='ship'?'瞄准模式':cloakSpec(model.unit)?'隐身':'系统');$('flightPad').hidden=!flightAbility(model.unit);
   const shownPrimary=me.slot>0?me.slot:me.primarySlot??1;
-  const equippedMain=mainSlots(model,me.kit);
-  hudElement('[data-slot="0"]').hidden=!equippedMain.includes(0);
-  hudElement('[data-slot="1"]').hidden=!equippedMain.some(s=>s!==0);
   const keyIndex=weaponSlotNumber(model,me.kit,shownPrimary);
   hudText(hudElement('[data-slot="1"] kbd'), String(keyIndex));
   setWeaponName($("meleeWeaponName"), model.weapons[0].name);
   $("secondaryButton").hidden=false;
   $("secondaryButton").disabled=!hasSecondary;
   $("secondaryButton").classList.toggle("empty-slot",!hasSecondary);
-  hudText($("secondaryButton").querySelector('kbd'), secondarySlots(model,me.kit).length>1?'Q / Tab':'Q');
+  hudText($("secondaryButton").querySelector('kbd'), secondaryCount>1?'Q / Tab':'Q');
   setWeaponName($("secondaryWeaponName"), hasSecondary?model.weapons[sub].name:"未装备副武器");
   for (const [key, max, label] of [
     ["hp", model.unit.stats.hp, "hp"],
@@ -1103,16 +1124,15 @@ function updateHud(me) {
     ["ammoBeam", shownPrimary],
     ["ammoVulcan", sub],
   ]) {
-    if(el==="ammoVulcan"&&!hasSecondary){$(el).classList.remove("overheat");$(el).dataset.mode="";$(el).title="空槽位";continue;}
+    if(el==="ammoVulcan"&&!hasSecondary){$(el).classList.remove("overheat");updateAmmoLabel($(el),"","空槽位");continue;}
     $(el).classList.toggle("overheat", !!me.weaponHeatLocked?.[slot]);
-    $(el).dataset.mode =
+    const mode =
       model.weapons[slot].energyMode === "heat"
         ? "热量"
         : model.weapons[slot].energyMode === "magazine"
           ? "弹药"
           : "就绪";
-    $(el).title =
-      model.weapons[slot].energyMode === "heat" ? "热量" : "弹匣";
+    updateAmmoLabel($(el),mode,model.weapons[slot].energyMode === "heat" ? "热量" : "弹匣");
   }
   $("weaponEnergyBar").style.width = `${energyPercent}%`;
   $("weaponEnergyBar").classList.toggle(
@@ -1190,10 +1210,11 @@ function drawWorld(me, actors, time) {
   audio.setUnderwater(underwater);
 
   const hudContext=ctx,gpu=battleGL&&!battleGL.lost;
-  if(gpu){if(rasterCanvas&&!rasterCanvas.hidden)useRasterSurface(false);ctx=displayContext;ctx.clearRect(0,0,W,H);battleGL.beginFrame();battleGL.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);ctx=battleGL;}
+  if(gpu){if(rasterCanvas&&!rasterCanvas.hidden)useRasterSurface(false);ctx=displayContext;ctx.clearRect(0,0,W,H);if(settings.performanceStats||frameCapture.active)battleGL.beginGpuSample(performance.now());battleGL.beginFrame();battleGL.setTransform(gpuCanvas.width/W,0,0,gpuCanvas.height/H,0,0);ctx=battleGL;}
 
   ctx.fillStyle = "#14222c";
-  ctx.fillRect(0, 0, W, H);
+  // WebGL already cleared the entire target to this opaque colour in beginFrame.
+  if(!gpu)ctx.fillRect(0, 0, W, H);
   ctx.save();
   ctx.translate(anchor.x, anchor.y);
   ctx.scale(cameraZoom, cameraZoom);
@@ -1234,20 +1255,24 @@ function drawWorld(me, actors, time) {
     ctx.textAlign = "center";
 
   }
-  for(const p of mapMarkers(data.battleMap,state.points)){
+  const markers=mapMarkers(data.battleMap,state.points);
+  for(const p of markers){
     const color=p.owner==null?"#bbb":p.owner===me.team?"#65cfff":"#ff707b";
     if(p.base&&circleInView(p.x,p.y,baseZoneRadius(data.battleMap,p)+4,bounds))drawBaseZone(ctx,p.x,p.y,baseZoneRadius(data.battleMap,p),color);
     if(circleInView(p.x,p.y,40,bounds))drawMapMarker(ctx,p.x,p.y,30,p.base,p.number,color);
   }
-  drawArtilleryWarnings(ctx,[...state.projectiles,...(!localWorld?localMotion?.world?.projectiles||[]:[])],data,me.team,time);
+  const predictedShots=localWorld?null:localMotion?.world?.projectiles;
+  const shots=predictedShots?.length?state.projectiles.concat(predictedShots):state.projectiles;
+  drawArtilleryWarnings(ctx,shots,data,me.team,time);
   for(const a of nearActors){a.inSpace=data.battleMap?.environment==="space";a.submerged=isSubmerged(data.battleMap,a);a.overWater=waterAt(data.battleMap,a);}
 
   const visibleActors=renderInterest(actors,me,bounds,time).filter(a=>!(a.hp<=0&&(a.exploded||time-a.clipStart>=data.presentation.deathDelay)));
   effects.drawGround(ctx,visibleActors,time,visible);
   if(battleGL)battleGL.crowdShadowLOD=fps<45;
   const gpuShadows=settings.shadows&&drawEnvironmentShadows(ctx,data,images,visibleActors,time,TUNING.scale,crowded,me);
-  const visibleProjectiles = [...state.projectiles,...(!localWorld?localMotion?.world?.projectiles||[]:[])].filter(visible);
+  const visibleProjectiles = shots.filter(visible);
   if(gpu){battleGL.stats.visibleActors=visibleActors.length;battleGL.stats.visibleProjectiles=visibleProjectiles.length;}
+  onscreenActors=0;
   for(const band of [0,1,2]) {
   if(band===1){drawTreeCanopies(ctx,data.battleMap,mapCanvas,bounds);for(const p of visibleProjectiles.filter(p=>p.bomb))drawProjectile(ctx,data,effectImages,p,typeof p.id==='string'?0:Math.max(0,time-state.time),crowded);}
   if(band===2)drawFlightClouds(ctx,me,time,data.battleMap?.environment,bounds);
@@ -1257,12 +1282,18 @@ function drawWorld(me, actors, time) {
     if (viewportPoint.x < -220 || viewportPoint.x > W + 220 || viewportPoint.y < -220 || viewportPoint.y > H + 220) continue;
     if (a.hp <= 0 && (a.exploded || time - a.clipStart >= data.presentation.deathDelay))
       continue;
+    if(inPresentationView(a,bounds))onscreenActors++;
     meleeTrails.draw(ctx,data,images,a,a.renderTime??time,TUNING.scale,me);
     drawEnvironmentActor(ctx,data,images,a,a.renderTime??time,TUNING.scale,crowded,me,settings.shadows&&!gpuShadows);
-    ctx.save();ctx.globalAlpha=isSubmerged(data.battleMap,a)?.64:1;drawSpawnProtection(ctx, data, effectImages, a, a.renderTime ?? time);ctx.restore();
+    const actorTime=a.renderTime??time;
+    if(a.hp>0 && a.spawnProtectedUntil>actorTime){
+      ctx.save();ctx.globalAlpha=a.submerged?.64:1;
+      drawSpawnProtection(ctx,data,effectImages,a,actorTime);ctx.restore();
+    }
   }
   }
 
+  if(gpu)battleGL.stats.onscreenActors=onscreenActors;
   projectileTrails.draw(
     ctx,
     visibleProjectiles,
@@ -1282,10 +1313,10 @@ function drawWorld(me, actors, time) {
   if(settings.debug)for(const actor of state.actors)if(visible(actor))drawShieldBoxes(ctx,unitData(data,actor),actor,state.time);
   ctx.restore();
   waterEnvironment.overlay(ctx,time,W,H,underwater);
-  if(gpu){battleGL.endFrame(underwater?time:null);ctx=battleGL;ctx.save();ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);}else {if(underwater)waterEnvironment.distortCanvas(ctx,time);ctx=hudContext;}
+  if(gpu){battleGL.endFrame(underwater?time:null);ctx=battleGL;ctx.save();ctx.setTransform(gpuCanvas.width/W,0,0,gpuCanvas.height/H,0,0);}else {if(underwater)waterEnvironment.distortCanvas(ctx,time);ctx=hudContext;}
   if(settings.particles)flightAirflow.draw(ctx,actors.find(a=>a.id===(spectator.target||id)),time,data.battleMap?.environment,W,H);
   // Static labels and health quads share the GPU batch; changing lock text stays on the HUD.
-  const labelDensity=Math.max(1,Math.ceil(canvas.width/W*2)/2);
+  const labelDensity=Math.max(1,Math.ceil((gpu?gpuCanvas.width:canvas.width)/W*2)/2);
   for (const a of actors.filter((a) => a.id !== id && a.hp > 0 && !a.entryActive)) {
     const p = screen(a, me);
     if (p.x < 30 || p.x > W - 30 || p.y < 100 || p.y > H - 80) continue;
@@ -1304,7 +1335,7 @@ function drawWorld(me, actors, time) {
       drawLockFrame(gpu?displayContext:ctx, p, Math.hypot(a.x - me.x, a.y - me.y));
     }
   }
-  if(gpu){ctx.flush();ctx.restore();ctx=displayContext;}
+  if(gpu){ctx.flush();if(settings.performanceStats||frameCapture.active)battleGL.endGpuSample();ctx.restore();ctx=displayContext;}
   if(!me.entryActive&&(!state.match.phase||state.match.phase==="active")){
   if(scopeSlot!==null)drawSniperScope(ctx,cursor,screen(muzzlePosition(data,me,me.slot,time),me),W,H);
   ctx.strokeStyle = me.lock ? "#ffb77c" : "#9bd3d2";
@@ -1441,7 +1472,7 @@ function drawWorld(me, actors, time) {
     (data.battleMap.height / radar.range) * radarRadius,
   );
   ctx.globalAlpha = 1;
-  for(const p of mapMarkers(data.battleMap,state.points))drawMapMarker(ctx,radar.x+radarCenter+(p.x-me.x)/radar.range*radarRadius,radar.y+radarCenter+(p.y-me.y)/radar.range*radarRadius,11,p.base,p.number,p.owner==null?"#bbb":p.owner===me.team?"#65cfff":"#ff707b");
+  for(const p of markers)drawMapMarker(ctx,radar.x+radarCenter+(p.x-me.x)/radar.range*radarRadius,radar.y+radarCenter+(p.y-me.y)/radar.range*radarRadius,11,p.base,p.number,p.owner==null?"#bbb":p.owner===me.team?"#65cfff":"#ff707b");
   for (const a of actors.filter((a) => a.hp > 0)) {
     const x = radar.x + radarCenter + ((a.x - me.x) / radar.range) * radarRadius,
       y = radar.y + radarCenter + ((a.y - me.y) / radar.range) * radarRadius;
@@ -1481,6 +1512,7 @@ let pendingFrame = null;
 let lastBattlePaint=0;
 const presentationCadence=new PresentationCadence();
 let renderPositions=new Float64Array(128);
+const mainSimMetrics={thread:"main",stepMs:0,ticks:0,sampleTime:0};
 function frame(now) {
   if (pendingFrame) {
     const packet = pendingFrame;
@@ -1504,18 +1536,25 @@ function frame(now) {
   lastFrame = now;
   if (!started) base?.frame(now / 1000);
   if (started && !localWorld) send();
+  let stepped = false;
   if (localWorld && !trainingEditor?.open) {
     if(localWorld.remote)localAccumulator=Math.min(.05,Math.max(0,(now-localWorld.received)/1000));
     else localAccumulator += Math.min(0.15, dt);
     // Input cannot change during this synchronous batch. Sample once, not once per catch-up tick.
     send();
-    if(!localWorld.remote)while(localAccumulator>=1/60){localWorld.step(1/60);localAccumulator-=1/60;}
+    if(!localWorld.remote && localAccumulator>=1/60){
+      const timed=settings.performanceStats, start=timed?performance.now():0;
+      let ticks=0;
+      do{localWorld.step(1/60);ticks++;localAccumulator-=1/60;}while(localAccumulator>=1/60);
+      stepped=true;
+      if(timed){mainSimMetrics.ticks+=ticks;mainSimMetrics.stepMs+=performance.now()-start;mainSimMetrics.sampleTime=now;}
+    }
     if (localWorld.match.ended && localWorld.match.returnRemaining === 0) returnToRoom();
   }
   // Optional presentation cadence never changes the fixed simulation frequency.
   // Skip only presentation after simulation: never accumulate hidden combat debt for smoother FPS.
   if(started&&!presentationCadence.due(now,graphicsProfile().presentationFPS)){requestAnimationFrame(frame);return;}
-  if(localWorld){const next=localWorld.snapshot({local:true,borrowed:true});if(next!==state)acceptState(next);}
+  if(localWorld && (localWorld.remote || stepped)){const next=localWorld.snapshot({local:true,borrowed:true});if(next!==state)acceptState(next);}
   const presentationDt=lastBattlePaint?(now-lastBattlePaint)/1000:dt;lastBattlePaint=now;
   // Average frame durations before converting to FPS so long stalls count.
   fps = 1 / (.90 / fps + .10 * Math.max(.001, Math.min(1, presentationDt)));
@@ -1545,13 +1584,10 @@ function frame(now) {
     const elapsed = Math.min(0.1, Math.max(0, (now - received) / 1000));
     const sampled = !localWorld ? (timeline.sample(now,true) || state) : null;
     const sceneTime=localWorld?state.time+localAccumulator:timeline.presentationTime(now);
-    const borrowedActors=localWorld?.remote?state.actors:null;
+    const borrowedActors=localWorld?state.actors:null;
     if(borrowedActors){if(renderPositions.length<borrowedActors.length*2)renderPositions=new Float64Array(borrowedActors.length*2);for(let i=0;i<borrowedActors.length;i++){const a=borrowedActors[i];renderPositions[i*2]=a.x;renderPositions[i*2+1]=a.y;if(!state.match.ended&&a.hp>0&&!a.stun){a.x+=(a.vx||0)*localAccumulator;a.y+=(a.vy||0)*localAccumulator;}}}
     try {
-    const actors = borrowedActors?borrowedActors.slice():state.match.ended ? state.actors.map(a => ({...a})) : localWorld ? state.actors.map(a => ({...a,
-      x:a.x+(a.hp>0&&!a.stun?(a.vx||0)*localAccumulator:0),
-      y:a.y+(a.hp>0&&!a.stun?(a.vy||0)*localAccumulator:0)
-    })) : sampled.actors.map(a => a.id===id ? localMotion.render(state.actors.find(b=>b.id===id)||a,now,sceneTime) : a);
+    const actors = borrowedActors?borrowedActors.slice():state.match.ended ? state.actors.map(a => ({...a})) : sampled.actors.map(a => a.id===id ? localMotion.render(state.actors.find(b=>b.id===id)||a,now,sceneTime) : a);
     if(!state.match.ended)for(let i=0;i<actors.length;i++)actors[i]=presentEntry(actors[i],sceneTime);
     const me = actors.find(a => a.id === id);
     visualTime = state.match.ended ? state.time : localWorld ? state.time + localAccumulator : Math.max(visualTime, sampled.time + timeline.delay);
@@ -1599,7 +1635,12 @@ function frame(now) {
       }
       const renderStarted=performance.now();
       drawWorld(cameraAnchor, actors, visualTime);
-      battlePerformance.sample(performance.now()-renderStarted,now,settings.performanceStats,battleGL&&!battleGL.lost?battleGL.stats:null,localWorld?.remote?localWorld.metrics:null,localWorld?.wallTime?Date.now()-localWorld.wallTime:0);
+      const renderMs=performance.now()-renderStarted;
+      battlePerformance.sample(renderMs,now,settings.performanceStats,battleGL&&!battleGL.lost?battleGL.stats:null,localWorld?.remote?localWorld.metrics:localWorld?mainSimMetrics:null,localWorld?.wallTime?Date.now()-localWorld.wallTime:0);
+      if(frameCapture.active){
+        const gpu=battleGL&&!battleGL.lost,surface=gpu?gpuCanvas:canvas;
+        frameCapture.sample(now,actors.length,gpu?battleGL.stats:{onscreenActors},cameraZoom,renderMs,surface.width,surface.height,state.time);
+      }
       audio.update(
         actors,
         me,
@@ -1614,8 +1655,9 @@ function frame(now) {
       tacticalMap?.present();
       sortieUI.present(state,sceneTime);
       abilityPresentation.draw(unitData(data,me),effectImages,me,visualTime,!state.match.ended&&(!state.match.phase||state.match.phase==="active"));
-      const deathFrame=!state.match.ended?drawDeathTransition(deathContext,data,effectImages,me,visualTime,W,H):null;
-      deathCanvas.hidden=!deathFrame||deathFrame.finished;
+      const deathFrame=!state.match.ended&&me.hp<=0?drawDeathTransition(deathContext,data,effectImages,me,visualTime,W,H):null;
+      const hideDeath=!deathFrame||deathFrame.finished;
+      if(deathCanvas.hidden!==hideDeath)deathCanvas.hidden=hideDeath;
     }
     } finally {
       if(borrowedActors)for(let i=0;i<borrowedActors.length;i++){borrowedActors[i].x=renderPositions[i*2];borrowedActors[i].y=renderPositions[i*2+1];}
@@ -1825,7 +1867,7 @@ try {
 }
 // Read-only diagnostics for browser verification and future development.
 window.ProjectWar = {
-  get graphics(){return {simulationThread:localWorld?.remote?'worker':'main',simulationMetrics:localWorld?.metrics,snapshotAge:localWorld?.remote?Date.now()-localWorld.wallTime:0,snapshotWallTime:localWorld?.wallTime,backend:battleGL&&!battleGL.lost?"webgl":"canvas2d",error:graphicsError,contextLost:!!battleGL?.lost,...battleGL?.stats};},
+  get graphics(){return {simulationThread:localWorld?.remote?'worker':'main',simulationMetrics:localWorld?.metrics,snapshotAge:localWorld?.remote?Date.now()-localWorld.wallTime:0,snapshotWallTime:localWorld?.wallTime,backend:battleGL&&!battleGL.lost?"webgl":"canvas2d",error:graphicsError,contextLost:!!battleGL?.lost,...battleGL?.stats,onscreenActors};},
   get state() {
     return state;
   },

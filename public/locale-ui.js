@@ -43,6 +43,9 @@ export const uiTerms = `
 战斗音效|Combat SFX|戦闘効果音
 脚步与落地|Footsteps & landing|足音・着地音
 推进器|Thrusters|スラスター
+降低高分屏战场分辨率（保留界面清晰度）|Lower battlefield resolution on high-DPI displays (keep HUD sharp)|高精細画面の戦場解像度を下げる（HUDの精細さを維持）
+关闭设置并记录 60 秒帧率|Close settings and record frame times for 60 seconds|設定を閉じて60秒間フレーム時間を記録
+最近的帧率记录|Latest frame-time capture|直近のフレーム時間記録
 动态阴影|Dynamic shadows|動的シャドウ
 粒子特效|Particle effects|パーティクル
 锁定横屏|Lock landscape|横画面に固定

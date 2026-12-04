@@ -1,0 +1,6261 @@
+{
+ "commitBaseline": "8b2fdbf",
+ "apkSHA256": "e8e415bc040a91671fe6f437c409ad06d6fe642e7c569b2c20be398e9ab18c54",
+ "runs": {
+  "offline-diagnostic-preview2": {
+   "samples": [
+    {
+     "alive": 20,
+     "wall": 1.007800000000745,
+     "simulation": 6.033333333333317,
+     "heap": 56800000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 100224,
+      "gpuMs": 8.782896
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 2.0100999999996274,
+     "simulation": 7.033333333333314,
+     "heap": 56800000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 100224,
+      "gpuMs": 14.827112
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 3.027300000000745,
+     "simulation": 8.04999999999998,
+     "heap": 56800000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 100224,
+      "gpuMs": 10.236556
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 4.082400000000373,
+     "simulation": 9.100000000000032,
+     "heap": 56800000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 100224,
+      "gpuMs": 9.894319
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 5.101800000000745,
+     "simulation": 10.116666666666749,
+     "heap": 56800000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 100224,
+      "gpuMs": 12.550456
+     }
+    }
+   ],
+   "changedUnits": 0,
+   "deadSamples": 0,
+   "stages": {
+    "setup": {
+     "ms": 12.900000000372529,
+     "count": 266
+    },
+    "map and interest": {
+     "ms": 156.30000000447035,
+     "count": 266
+    },
+    "ground and shadows": {
+     "ms": 195.50000000186265,
+     "count": 266
+    },
+    "units": {
+     "ms": 203.09999999776483,
+     "count": 266
+    },
+    "projectiles/effects": {
+     "ms": 13.900000002235174,
+     "count": 266
+    },
+    "gpu flush": {
+     "ms": 12.899999992921948,
+     "count": 266
+    },
+    "hud canvas": {
+     "ms": 58.89999999664724,
+     "count": 266
+    }
+   },
+   "wallSeconds": 6.027,
+   "simulationSeconds": 6.033333333333474,
+   "presentations": 266,
+   "fps": 44.134727061556326,
+   "renderMeanMs": 2.592105263241924,
+   "p99FrameMs": 73.90000000037253,
+   "p95FrameMs": 36.09999999962747,
+   "graphics": {
+    "simulationThread": "main",
+    "snapshotAge": 0,
+    "backend": "webgl",
+    "error": null,
+    "contextLost": false,
+    "drawCalls": 19,
+    "quads": 477,
+    "uploads": 0,
+    "textureBytes": 18566424,
+    "visibleActors": 20,
+    "visibleProjectiles": 0,
+    "renderTargetBytes": 100224,
+    "gpuMs": 11.308165
+   },
+   "actors": 20,
+   "camera": {
+    "spectating": null,
+    "scoped": false,
+    "angle": 0,
+    "x": 3870.94688628852,
+    "y": 1349.7885051500964,
+    "pan": {
+     "x": -0.022996839301252757,
+     "y": -105.88235294117644
+    },
+    "cursor": {
+     "x": 1168.5936653782667,
+     "y": 540
+    },
+    "zoom": 0.4444444444444446,
+    "baseZoom": 0.4444444444444445,
+    "heightFactor": 1.0000000000000002
+   },
+   "viewport": {
+    "width": 844,
+    "height": 390
+   },
+   "overlay": "40.0 FPS | P95 50.0 ms | WebGL\nRender 1.98 ms\nGPU 11.54 ms\nSim 0.35 ms | 60 Hz | Main\nVisible 20 | shots 0\nDraw 19 | GPU tex 17.7 MB",
+   "liveCombat": false,
+   "cameraCycles": false,
+   "override": null,
+   "releasedUnits": 23,
+   "browser": "chromium",
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 464,
+     "height": 215
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   },
+   "simulationSpeed": 1.0010508268348224,
+   "baseline": "working-tree",
+   "throttle": 1,
+   "scenario": "training-idle",
+   "mixed": false,
+   "quality": "performance",
+   "errors": []
+  },
+  "offline-final2-dense-candidate": {
+   "samples": [
+    {
+     "alive": 50,
+     "wall": 1.038,
+     "simulation": 6.649999999999982,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 399,
+       "stepMs": 1351.800000011921,
+       "maxStepMs": 90.59999999962747,
+       "publishMs": 227.2999999988824,
+       "publishes": 57,
+       "sampleTime": 7308.5
+      },
+      "snapshotAge": 107,
+      "snapshotWallTime": 1796346688488,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 74,
+      "quads": 2017,
+      "uploads": 0,
+      "textureBytes": 21395476,
+      "instancedParticles": 211,
+      "visibleActors": 50,
+      "visibleProjectiles": 15,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 2.0585,
+     "simulation": 7.733333333333311,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 464,
+       "stepMs": 1594.8000000175089,
+       "maxStepMs": 90.59999999962747,
+       "publishMs": 310.0999999977648,
+       "publishes": 74,
+       "sampleTime": 8387.099999999627
+      },
+      "snapshotAge": 48,
+      "snapshotWallTime": 1796346689567,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 69,
+      "quads": 2878,
+      "uploads": 0,
+      "textureBytes": 21395476,
+      "instancedParticles": 640,
+      "visibleActors": 50,
+      "visibleProjectiles": 10,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 3.1488000000007452,
+     "simulation": 8.24999999999999,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 495,
+       "stepMs": 1723.3000000193715,
+       "maxStepMs": 90.59999999962747,
+       "publishMs": 351.19999999925494,
+       "publishes": 85,
+       "sampleTime": 8910.5
+      },
+      "snapshotAge": 615,
+      "snapshotWallTime": 1796346690090,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 70,
+      "quads": 2838,
+      "uploads": 1,
+      "textureBytes": 22207976,
+      "instancedParticles": 640,
+      "visibleActors": 50,
+      "visibleProjectiles": 29,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 4.159099999999627,
+     "simulation": 9.866666666666736,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 592,
+       "stepMs": 2053.7000000234693,
+       "maxStepMs": 90.59999999962747,
+       "publishMs": 419.80000000074506,
+       "publishes": 101,
+       "sampleTime": 10519.400000000373
+      },
+      "snapshotAge": 16,
+      "snapshotWallTime": 1796346691699,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 78,
+      "quads": 2800,
+      "uploads": 0,
+      "textureBytes": 23020476,
+      "instancedParticles": 640,
+      "visibleActors": 50,
+      "visibleProjectiles": 11,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 5.684,
+     "simulation": 10.833333333333451,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 650,
+       "stepMs": 2442.1000000145286,
+       "maxStepMs": 90.59999999962747,
+       "publishMs": 476.09999999962747,
+       "publishes": 113,
+       "sampleTime": 11493.800000000745
+      },
+      "snapshotAge": 567,
+      "snapshotWallTime": 1796346692673,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 68,
+      "quads": 2477,
+      "uploads": 0,
+      "textureBytes": 23707976,
+      "instancedParticles": 551,
+      "visibleActors": 50,
+      "visibleProjectiles": 4,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 6.6895,
+     "simulation": 12.36666666666686,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 742,
+       "stepMs": 2756.4000000227243,
+       "maxStepMs": 90.59999999962747,
+       "publishMs": 554.6999999992549,
+       "publishes": 130,
+       "sampleTime": 13023.400000000373
+      },
+      "snapshotAge": 43,
+      "snapshotWallTime": 1796346694203,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 70,
+      "quads": 2686,
+      "uploads": 0,
+      "textureBytes": 24395476,
+      "instancedParticles": 611,
+      "visibleActors": 50,
+      "visibleProjectiles": 28,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 7.697199999999255,
+     "simulation": 13.400000000000245,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 804,
+       "stepMs": 2950.6000000257045,
+       "maxStepMs": 90.59999999962747,
+       "publishMs": 616.7999999970198,
+       "publishes": 145,
+       "sampleTime": 14056.400000000373
+      },
+      "snapshotAge": 17,
+      "snapshotWallTime": 1796346695236,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 65,
+      "quads": 2765,
+      "uploads": 0,
+      "textureBytes": 24395476,
+      "instancedParticles": 640,
+      "visibleActors": 50,
+      "visibleProjectiles": 14,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 8.748300000000745,
+     "simulation": 14.416666666666963,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 865,
+       "stepMs": 3164.5000000335276,
+       "maxStepMs": 90.59999999962747,
+       "publishMs": 737.699999993667,
+       "publishes": 163,
+       "sampleTime": 15073.099999999627
+      },
+      "snapshotAge": 52,
+      "snapshotWallTime": 1796346696253,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 78,
+      "quads": 2610,
+      "uploads": 0,
+      "textureBytes": 24395476,
+      "instancedParticles": 627,
+      "visibleActors": 50,
+      "visibleProjectiles": 24,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 9.972900000000372,
+     "simulation": 15.466666666667015,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 928,
+       "stepMs": 3528.900000030175,
+       "maxStepMs": 115.09999999962747,
+       "publishMs": 797.0999999959022,
+       "publishes": 176,
+       "sampleTime": 16124
+      },
+      "snapshotAge": 226,
+      "snapshotWallTime": 1796346697304,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 100,
+      "quads": 2245,
+      "uploads": 0,
+      "textureBytes": 24395476,
+      "instancedParticles": 524,
+      "visibleActors": 50,
+      "visibleProjectiles": 11,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 11.002699999999255,
+     "simulation": 16.666666666667002,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1000,
+       "stepMs": 3747.200000034645,
+       "maxStepMs": 115.09999999962747,
+       "publishMs": 956.0999999977648,
+       "publishes": 191,
+       "sampleTime": 17319.800000000745
+      },
+      "snapshotAge": 60,
+      "snapshotWallTime": 1796346698499,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 114,
+      "quads": 2295,
+      "uploads": 0,
+      "textureBytes": 24520476,
+      "instancedParticles": 509,
+      "visibleActors": 50,
+      "visibleProjectiles": 24,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 12.097599999999627,
+     "simulation": 17.716666666666942,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1063,
+       "stepMs": 3899.80000003241,
+       "maxStepMs": 115.09999999962747,
+       "publishMs": 1030.0000000037253,
+       "publishes": 210,
+       "sampleTime": 18369.5
+      },
+      "snapshotAge": 105,
+      "snapshotWallTime": 1796346699549,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 100,
+      "quads": 2336,
+      "uploads": 0,
+      "textureBytes": 24520476,
+      "instancedParticles": 533,
+      "visibleActors": 49,
+      "visibleProjectiles": 21,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 47,
+     "wall": 13.412900000000372,
+     "simulation": 18.550000000000228,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1113,
+       "stepMs": 4112.000000029802,
+       "maxStepMs": 115.09999999962747,
+       "publishMs": 1075.4000000022352,
+       "publishes": 223,
+       "sampleTime": 19206
+      },
+      "snapshotAge": 583,
+      "snapshotWallTime": 1796346700386,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 96,
+      "quads": 2390,
+      "uploads": 0,
+      "textureBytes": 25332976,
+      "instancedParticles": 542,
+      "visibleActors": 50,
+      "visibleProjectiles": 10,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 44,
+     "wall": 14.5385,
+     "simulation": 20.06666666666681,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1204,
+       "stepMs": 4449.60000002943,
+       "maxStepMs": 115.09999999962747,
+       "publishMs": 1141.7000000048429,
+       "publishes": 242,
+       "sampleTime": 20735
+      },
+      "snapshotAge": 181,
+      "snapshotWallTime": 1796346701915,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 73,
+      "quads": 1988,
+      "uploads": 0,
+      "textureBytes": 25332976,
+      "instancedParticles": 407,
+      "visibleActors": 49,
+      "visibleProjectiles": 17,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 44,
+     "wall": 17.129199999999255,
+     "simulation": 20.400000000000123,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1224,
+       "stepMs": 4563.800000030547,
+       "maxStepMs": 115.09999999962747,
+       "publishMs": 1246.000000005588,
+       "publishes": 245,
+       "sampleTime": 21056.800000000745
+      },
+      "snapshotAge": 2449,
+      "snapshotWallTime": 1796346702237,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 69,
+      "quads": 2092,
+      "uploads": 0,
+      "textureBytes": 25332976,
+      "instancedParticles": 492,
+      "visibleActors": 47,
+      "visibleProjectiles": 17,
+      "renderTargetBytes": 100224
+     }
+    }
+   ],
+   "changedUnits": 0,
+   "deadSamples": 15,
+   "stages": {
+    "setup": {
+     "ms": 35.599999990314245,
+     "count": 244
+    },
+    "map and interest": {
+     "ms": 219.40000000037253,
+     "count": 244
+    },
+    "ground and shadows": {
+     "ms": 982.3000000007451,
+     "count": 244
+    },
+    "units": {
+     "ms": 1230.6999999973923,
+     "count": 244
+    },
+    "projectiles/effects": {
+     "ms": 491.2000000011176,
+     "count": 244
+    },
+    "gpu flush": {
+     "ms": 102.99999999441206,
+     "count": 244
+    },
+    "hud canvas": {
+     "ms": 113.80000001192093,
+     "count": 244
+    }
+   },
+   "wallSeconds": 17.305900000000374,
+   "simulationSeconds": 14.716666666666804,
+   "presentations": 244,
+   "fps": 14.099237832184095,
+   "renderMeanMs": 13.431147540904215,
+   "p99FrameMs": 578.5999999996275,
+   "p95FrameMs": 136.19999999925494,
+   "graphics": {
+    "simulationThread": "worker",
+    "simulationMetrics": {
+     "ticks": 1224,
+     "stepMs": 4563.800000030547,
+     "maxStepMs": 115.09999999962747,
+     "publishMs": 1246.000000005588,
+     "publishes": 245,
+     "sampleTime": 21056.800000000745
+    },
+    "snapshotAge": 2626,
+    "snapshotWallTime": 1796346702237,
+    "backend": "webgl",
+    "error": null,
+    "contextLost": false,
+    "drawCalls": 69,
+    "quads": 2092,
+    "uploads": 0,
+    "textureBytes": 25332976,
+    "instancedParticles": 492,
+    "visibleActors": 47,
+    "visibleProjectiles": 17,
+    "renderTargetBytes": 100224
+   },
+   "actors": 50,
+   "camera": {
+    "spectating": null,
+    "scoped": false,
+    "angle": 0,
+    "x": 4612.050093909512,
+    "y": 2838.4161384412832,
+    "pan": {
+     "x": -0.02299683930125277,
+     "y": -105.88235294117645
+    },
+    "cursor": {
+     "x": 1168.5936653782667,
+     "y": 540
+    },
+    "zoom": 0.4444444444444445,
+    "baseZoom": 0.4444444444444445,
+    "heightFactor": 1
+   },
+   "workerVariant": "working-tree",
+   "liveCombat": false,
+   "cameraCycles": false,
+   "override": null,
+   "releasedUnits": 23,
+   "browser": "chromium",
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 464,
+     "height": 215
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   },
+   "simulationSpeed": 0.8503843583209475,
+   "baseline": "working-tree",
+   "throttle": 1,
+   "scenario": "dense",
+   "mixed": true,
+   "quality": "performance",
+   "errors": []
+  },
+  "offline-final2-dense-prior": {
+   "samples": [
+    {
+     "alive": 50,
+     "wall": 1.0495999999996275,
+     "simulation": 6.666666666666648,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 400,
+       "stepMs": 1388.3000000342727,
+       "maxStepMs": 44.5,
+       "publishMs": 209.49999999068677,
+       "publishes": 46,
+       "sampleTime": 6927.199999999255
+      },
+      "snapshotAge": 73,
+      "snapshotWallTime": 1796346719970,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 88,
+      "quads": 2387,
+      "uploads": 1,
+      "textureBytes": 43373304,
+      "instancedParticles": 383,
+      "visibleActors": 50,
+      "visibleProjectiles": 14,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 2.0904000000003724,
+     "simulation": 7.733333333333311,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 464,
+       "stepMs": 1621.8000000305474,
+       "maxStepMs": 44.5,
+       "publishMs": 287.9999999962747,
+       "publishes": 62,
+       "sampleTime": 7992.0999999996275
+      },
+      "snapshotAge": 48,
+      "snapshotWallTime": 1796346721035,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 78,
+      "quads": 2744,
+      "uploads": 0,
+      "textureBytes": 43373304,
+      "instancedParticles": 580,
+      "visibleActors": 50,
+      "visibleProjectiles": 9,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 3.4884000000003725,
+     "simulation": 8.733333333333347,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 524,
+       "stepMs": 1819.0000000428408,
+       "maxStepMs": 44.5,
+       "publishMs": 324.09999999962747,
+       "publishes": 71,
+       "sampleTime": 8992.800000000745
+      },
+      "snapshotAge": 445,
+      "snapshotWallTime": 1796346722036,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 75,
+      "quads": 2321,
+      "uploads": 13,
+      "textureBytes": 45810804,
+      "instancedParticles": 521,
+      "visibleActors": 50,
+      "visibleProjectiles": 8,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 4.580799999998883,
+     "simulation": 10.133333333333416,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 608,
+       "stepMs": 2065.800000047311,
+       "maxStepMs": 44.5,
+       "publishMs": 409.30000000074506,
+       "publishes": 92,
+       "sampleTime": 10391.400000000373
+      },
+      "snapshotAge": 138,
+      "snapshotWallTime": 1796346723435,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 76,
+      "quads": 2342,
+      "uploads": 0,
+      "textureBytes": 45810804,
+      "instancedParticles": 436,
+      "visibleActors": 50,
+      "visibleProjectiles": 10,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 6.0555,
+     "simulation": 11.150000000000134,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 669,
+       "stepMs": 2251.9000000525266,
+       "maxStepMs": 44.5,
+       "publishMs": 464.60000000707805,
+       "publishes": 106,
+       "sampleTime": 11411.699999999255
+      },
+      "snapshotAge": 593,
+      "snapshotWallTime": 1796346724455,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 80,
+      "quads": 2653,
+      "uploads": 0,
+      "textureBytes": 46623304,
+      "instancedParticles": 624,
+      "visibleActors": 50,
+      "visibleProjectiles": 3,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 7.0894000000003725,
+     "simulation": 12.733333333333546,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 764,
+       "stepMs": 2533.600000059232,
+       "maxStepMs": 44.5,
+       "publishMs": 557,
+       "publishes": 124,
+       "sampleTime": 12992.300000000745
+      },
+      "snapshotAge": 47,
+      "snapshotWallTime": 1796346726035,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 87,
+      "quads": 2072,
+      "uploads": 0,
+      "textureBytes": 46623304,
+      "instancedParticles": 386,
+      "visibleActors": 50,
+      "visibleProjectiles": 7,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 8.106,
+     "simulation": 13.76666666666693,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 826,
+       "stepMs": 2694.0000000558794,
+       "maxStepMs": 44.5,
+       "publishMs": 609.4000000003725,
+       "publishes": 139,
+       "sampleTime": 14025.400000000373
+      },
+      "snapshotAge": 30,
+      "snapshotWallTime": 1796346727069,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 90,
+      "quads": 2689,
+      "uploads": 0,
+      "textureBytes": 46623304,
+      "instancedParticles": 599,
+      "visibleActors": 50,
+      "visibleProjectiles": 15,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 9.121299999998882,
+     "simulation": 14.733333333333645,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 884,
+       "stepMs": 2859.300000052899,
+       "maxStepMs": 44.5,
+       "publishMs": 674.4000000003725,
+       "publishes": 156,
+       "sampleTime": 14993.900000000373
+      },
+      "snapshotAge": 77,
+      "snapshotWallTime": 1796346728037,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 90,
+      "quads": 2194,
+      "uploads": 0,
+      "textureBytes": 46623304,
+      "instancedParticles": 425,
+      "visibleActors": 50,
+      "visibleProjectiles": 17,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 10.184599999999627,
+     "simulation": 15.816666666667032,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 949,
+       "stepMs": 3065.9000000674278,
+       "maxStepMs": 44.5,
+       "publishMs": 745.3999999985099,
+       "publishes": 174,
+       "sampleTime": 16079.400000000373
+      },
+      "snapshotAge": 54,
+      "snapshotWallTime": 1796346729123,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 77,
+      "quads": 2390,
+      "uploads": 0,
+      "textureBytes": 46623304,
+      "instancedParticles": 590,
+      "visibleActors": 50,
+      "visibleProjectiles": 3,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 11.220599999999628,
+     "simulation": 16.86666666666699,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1012,
+       "stepMs": 3268.7000000793487,
+       "maxStepMs": 44.5,
+       "publishMs": 823.7999999932945,
+       "publishes": 192,
+       "sampleTime": 17126.699999999255
+      },
+      "snapshotAge": 43,
+      "snapshotWallTime": 1796346730170,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 77,
+      "quads": 2325,
+      "uploads": 0,
+      "textureBytes": 46623304,
+      "instancedParticles": 475,
+      "visibleActors": 50,
+      "visibleProjectiles": 28,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 12.221099999999627,
+     "simulation": 17.866666666666934,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1072,
+       "stepMs": 3459.5000000856817,
+       "maxStepMs": 44.5,
+       "publishMs": 902.2999999914318,
+       "publishes": 210,
+       "sampleTime": 18126.300000000745
+      },
+      "snapshotAge": 45,
+      "snapshotWallTime": 1796346731169,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 69,
+      "quads": 2520,
+      "uploads": 0,
+      "textureBytes": 46623304,
+      "instancedParticles": 577,
+      "visibleActors": 50,
+      "visibleProjectiles": 27,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 47,
+     "wall": 13.258099999999628,
+     "simulation": 18.883333333333542,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1133,
+       "stepMs": 3662.20000009425,
+       "maxStepMs": 44.5,
+       "publishMs": 966.399999987334,
+       "publishes": 226,
+       "sampleTime": 19143.300000000745
+      },
+      "snapshotAge": 65,
+      "snapshotWallTime": 1796346732186,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 86,
+      "quads": 2596,
+      "uploads": 0,
+      "textureBytes": 46623304,
+      "instancedParticles": 640,
+      "visibleActors": 50,
+      "visibleProjectiles": 21,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 44,
+     "wall": 14.320199999999256,
+     "simulation": 19.95000000000015,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1197,
+       "stepMs": 3860.400000091642,
+       "maxStepMs": 44.5,
+       "publishMs": 1034.7999999877065,
+       "publishes": 243,
+       "sampleTime": 20209.800000000745
+      },
+      "snapshotAge": 60,
+      "snapshotWallTime": 1796346733253,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 108,
+      "quads": 1868,
+      "uploads": 0,
+      "textureBytes": 46623304,
+      "instancedParticles": 364,
+      "visibleActors": 49,
+      "visibleProjectiles": 6,
+      "renderTargetBytes": 399040
+     }
+    }
+   ],
+   "changedUnits": 0,
+   "deadSamples": 9,
+   "stages": {
+    "setup": {
+     "ms": 29.000000013038516,
+     "count": 256
+    },
+    "map and interest": {
+     "ms": 172.50000000558794,
+     "count": 256
+    },
+    "ground and shadows": {
+     "ms": 808.5999999847263,
+     "count": 256
+    },
+    "units": {
+     "ms": 1050.9000000301749,
+     "count": 256
+    },
+    "projectiles/effects": {
+     "ms": 448.69999998249114,
+     "count": 256
+    },
+    "gpu flush": {
+     "ms": 3.100000001490116,
+     "count": 256
+    },
+    "hud canvas": {
+     "ms": 111.9999999832362,
+     "count": 256
+    }
+   },
+   "wallSeconds": 15.071900000000372,
+   "simulationSeconds": 15.01666666666679,
+   "presentations": 256,
+   "fps": 16.985250698318968,
+   "renderMeanMs": 10.603515625050932,
+   "p99FrameMs": 433.7000000011176,
+   "p95FrameMs": 109.40000000037253,
+   "graphics": {
+    "simulationThread": "worker",
+    "simulationMetrics": {
+     "ticks": 1239,
+     "stepMs": 3966.4000000804663,
+     "maxStepMs": 44.5,
+     "publishMs": 1082.5999999903142,
+     "publishes": 254,
+     "sampleTime": 20909.400000000373
+    },
+    "snapshotAge": 112,
+    "snapshotWallTime": 1796346733953,
+    "backend": "webgl",
+    "error": null,
+    "contextLost": false,
+    "drawCalls": 114,
+    "quads": 1784,
+    "uploads": 0,
+    "textureBytes": 46623304,
+    "instancedParticles": 314,
+    "visibleActors": 47,
+    "visibleProjectiles": 9,
+    "renderTargetBytes": 399040
+   },
+   "actors": 50,
+   "camera": {
+    "spectating": null,
+    "scoped": false,
+    "angle": 0,
+    "x": 4636.726749257248,
+    "y": 2879.576691752719,
+    "pan": {
+     "x": -0.02299683930125277,
+     "y": -105.88235294117645
+    },
+    "cursor": {
+     "x": 1168.5936653782667,
+     "y": 540
+    },
+    "zoom": 0.4444444444444445,
+    "baseZoom": 0.4444444444444445,
+    "heightFactor": 1
+   },
+   "workerVariant": "tmp/baseline/public",
+   "liveCombat": false,
+   "cameraCycles": false,
+   "override": null,
+   "releasedUnits": 23,
+   "browser": "chromium",
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 464,
+     "height": 215
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   },
+   "simulationSpeed": 0.9963353436969737,
+   "baseline": "tmp/baseline/public",
+   "throttle": 1,
+   "scenario": "dense",
+   "mixed": true,
+   "quality": "performance",
+   "errors": []
+  },
+  "offline-final2-spread-candidate": {
+   "samples": [
+    {
+     "alive": 100,
+     "wall": 1.3187999999988824,
+     "simulation": 6.416666666666649,
+     "heap": 35100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 385,
+       "stepMs": 3041.200000010431,
+       "maxStepMs": 81.79999999888241,
+       "publishMs": 410.6000000052154,
+       "publishes": 51,
+       "sampleTime": 6744.800000000745
+      },
+      "snapshotAge": 590,
+      "snapshotWallTime": 1796346749546,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 45,
+      "quads": 1174,
+      "uploads": 12,
+      "textureBytes": 26695784,
+      "instancedParticles": 250,
+      "visibleActors": 39,
+      "visibleProjectiles": 17,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 2.3545,
+     "simulation": 7.999999999999977,
+     "heap": 35100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 480,
+       "stepMs": 3743.400000018999,
+       "maxStepMs": 81.79999999888241,
+       "publishMs": 554.1000000052154,
+       "publishes": 69,
+       "sampleTime": 8318.900000000373
+      },
+      "snapshotAge": 51,
+      "snapshotWallTime": 1796346751120,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 58,
+      "quads": 955,
+      "uploads": 0,
+      "textureBytes": 28758284,
+      "instancedParticles": 164,
+      "visibleActors": 39,
+      "visibleProjectiles": 32,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 3.3684000000003724,
+     "simulation": 9.05000000000003,
+     "heap": 35100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 543,
+       "stepMs": 4170.600000018254,
+       "maxStepMs": 81.79999999888241,
+       "publishMs": 680.4000000078231,
+       "publishes": 89,
+       "sampleTime": 9370.099999999627
+      },
+      "snapshotAge": 14,
+      "snapshotWallTime": 1796346752171,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 63,
+      "quads": 913,
+      "uploads": 0,
+      "textureBytes": 28758284,
+      "instancedParticles": 150,
+      "visibleActors": 38,
+      "visibleProjectiles": 13,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 4.4885,
+     "simulation": 9.350000000000044,
+     "heap": 35100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 561,
+       "stepMs": 4271.700000017881,
+       "maxStepMs": 81.79999999888241,
+       "publishMs": 731.3000000026077,
+       "publishes": 96,
+       "sampleTime": 9664.700000001118
+      },
+      "snapshotAge": 840,
+      "snapshotWallTime": 1796346752465,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 59,
+      "quads": 1108,
+      "uploads": 0,
+      "textureBytes": 28758284,
+      "instancedParticles": 235,
+      "visibleActors": 38,
+      "visibleProjectiles": 9,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 5.5165,
+     "simulation": 11.166666666666801,
+     "heap": 35100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 670,
+       "stepMs": 5359.200000008568,
+       "maxStepMs": 81.79999999888241,
+       "publishMs": 841.5000000018626,
+       "publishes": 107,
+       "sampleTime": 11489.800000000745
+      },
+      "snapshotAge": 43,
+      "snapshotWallTime": 1796346754290,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 61,
+      "quads": 1388,
+      "uploads": 0,
+      "textureBytes": 30820784,
+      "instancedParticles": 356,
+      "visibleActors": 38,
+      "visibleProjectiles": 22,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 6.634199999999255,
+     "simulation": 12.200000000000186,
+     "heap": 35100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 732,
+       "stepMs": 5838.600000016391,
+       "maxStepMs": 81.79999999888241,
+       "publishMs": 989.2000000048429,
+       "publishes": 123,
+       "sampleTime": 12522.5
+      },
+      "snapshotAge": 128,
+      "snapshotWallTime": 1796346755323,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 49,
+      "quads": 1623,
+      "uploads": 0,
+      "textureBytes": 33570784,
+      "instancedParticles": 450,
+      "visibleActors": 37,
+      "visibleProjectiles": 26,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 7.710900000000373,
+     "simulation": 13.150000000000233,
+     "heap": 35100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 789,
+       "stepMs": 6494.800000021234,
+       "maxStepMs": 169.59999999962747,
+       "publishMs": 1046.800000006333,
+       "publishes": 127,
+       "sampleTime": 13488.900000000373
+      },
+      "snapshotAge": 240,
+      "snapshotWallTime": 1796346756290,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 49,
+      "quads": 1108,
+      "uploads": 0,
+      "textureBytes": 33570784,
+      "instancedParticles": 203,
+      "visibleActors": 38,
+      "visibleProjectiles": 39,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 9.4315,
+     "simulation": 13.666666666666925,
+     "heap": 35100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 820,
+       "stepMs": 6875.600000020117,
+       "maxStepMs": 169.59999999962747,
+       "publishMs": 1065.2000000067055,
+       "publishes": 129,
+       "sampleTime": 14027.200000001118
+      },
+      "snapshotAge": 1421,
+      "snapshotWallTime": 1796346756828,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 49,
+      "quads": 1089,
+      "uploads": 11,
+      "textureBytes": 34945784,
+      "instancedParticles": 210,
+      "visibleActors": 38,
+      "visibleProjectiles": 28,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 11.221599999999627,
+     "simulation": 13.866666666666935,
+     "heap": 35100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 832,
+       "stepMs": 8197.00000002049,
+       "maxStepMs": 522,
+       "publishMs": 1078.800000006333,
+       "publishes": 130,
+       "sampleTime": 15455.700000001118
+      },
+      "snapshotAge": 1782,
+      "snapshotWallTime": 1796346758256,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 49,
+      "quads": 1200,
+      "uploads": 0,
+      "textureBytes": 34945784,
+      "instancedParticles": 260,
+      "visibleActors": 38,
+      "visibleProjectiles": 34,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 12.416099999999627,
+     "simulation": 15.866666666667035,
+     "heap": 35100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 952,
+       "stepMs": 10392.10000002198,
+       "maxStepMs": 754.3000000007451,
+       "publishMs": 1141.3000000081956,
+       "publishes": 133,
+       "sampleTime": 17777.400000000373
+      },
+      "snapshotAge": 655,
+      "snapshotWallTime": 1796346760578,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 53,
+      "quads": 1049,
+      "uploads": 12,
+      "textureBytes": 36320784,
+      "instancedParticles": 214,
+      "visibleActors": 38,
+      "visibleProjectiles": 28,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 97,
+     "wall": 14.291400000000372,
+     "simulation": 17.200000000000305,
+     "heap": 35100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1032,
+       "stepMs": 11735.100000020117,
+       "maxStepMs": 754.3000000007451,
+       "publishMs": 1242.7000000104308,
+       "publishes": 136,
+       "sampleTime": 19269.400000000373
+      },
+      "snapshotAge": 1038,
+      "snapshotWallTime": 1796346762070,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 52,
+      "quads": 1214,
+      "uploads": 12,
+      "textureBytes": 37008284,
+      "instancedParticles": 304,
+      "visibleActors": 37,
+      "visibleProjectiles": 29,
+      "renderTargetBytes": 100224
+     }
+    }
+   ],
+   "changedUnits": 0,
+   "deadSamples": 3,
+   "stages": {
+    "setup": {
+     "ms": 44.30000000074506,
+     "count": 221
+    },
+    "map and interest": {
+     "ms": 391.09999999403954,
+     "count": 221
+    },
+    "ground and shadows": {
+     "ms": 3322.699999999255,
+     "count": 221
+    },
+    "units": {
+     "ms": 1087.0000000037253,
+     "count": 221
+    },
+    "projectiles/effects": {
+     "ms": 1838.3999999836087,
+     "count": 221
+    },
+    "gpu flush": {
+     "ms": 3.3999999947845936,
+     "count": 221
+    },
+    "hud canvas": {
+     "ms": 119.70000002905726,
+     "count": 221
+    }
+   },
+   "wallSeconds": 15.067199999999255,
+   "simulationSeconds": 14.366666666666855,
+   "presentations": 221,
+   "fps": 14.667622385049041,
+   "renderMeanMs": 31.37420814482672,
+   "p99FrameMs": 1035.5,
+   "p95FrameMs": 226.5,
+   "graphics": {
+    "simulationThread": "worker",
+    "simulationMetrics": {
+     "ticks": 1168,
+     "stepMs": 13334.30000002496,
+     "maxStepMs": 754.3000000007451,
+     "publishMs": 1312.0000000111759,
+     "publishes": 142,
+     "sampleTime": 21021.800000000745
+    },
+    "snapshotAge": 62,
+    "snapshotWallTime": 1796346763822,
+    "backend": "webgl",
+    "error": null,
+    "contextLost": false,
+    "drawCalls": 59,
+    "quads": 1307,
+    "uploads": 11,
+    "textureBytes": 37695784,
+    "instancedParticles": 341,
+    "visibleActors": 36,
+    "visibleProjectiles": 38,
+    "renderTargetBytes": 100224
+   },
+   "actors": 100,
+   "camera": {
+    "spectating": null,
+    "scoped": false,
+    "angle": 0,
+    "x": 4814.993362343303,
+    "y": 2781.1217370853137,
+    "pan": {
+     "x": -0.022996839301252767,
+     "y": -105.88235294117645
+    },
+    "cursor": {
+     "x": 1168.5936653782667,
+     "y": 540
+    },
+    "zoom": 0.4444444444444445,
+    "baseZoom": 0.4444444444444445,
+    "heightFactor": 1
+   },
+   "workerVariant": "working-tree",
+   "viewport": {
+    "width": 844,
+    "height": 390
+   },
+   "liveCombat": false,
+   "cameraCycles": false,
+   "override": null,
+   "releasedUnits": 23,
+   "browser": "chromium",
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 464,
+     "height": 215
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   },
+   "simulationSpeed": 0.953506070581632,
+   "baseline": "working-tree",
+   "throttle": 1,
+   "scenario": "spread",
+   "mixed": true,
+   "quality": "performance",
+   "errors": []
+  },
+  "offline-final2-spread-prior": {
+   "samples": [
+    {
+     "alive": 100,
+     "wall": 1.0055999999996275,
+     "simulation": 7.349999999999979,
+     "heap": 33100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 441,
+       "stepMs": 3003.6000000089407,
+       "maxStepMs": 61.59999999962747,
+       "publishMs": 491.7999999951571,
+       "publishes": 47,
+       "sampleTime": 7629.699999999255
+      },
+      "snapshotAge": 38,
+      "snapshotWallTime": 1796346778068,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 50,
+      "quads": 1483,
+      "uploads": 0,
+      "textureBytes": 35940180,
+      "instancedParticles": 390,
+      "visibleActors": 38,
+      "visibleProjectiles": 23,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 2.0457000000011174,
+     "simulation": 8.033333333333312,
+     "heap": 33100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 482,
+       "stepMs": 3244.1000000052154,
+       "maxStepMs": 61.59999999962747,
+       "publishMs": 601.8999999966472,
+       "publishes": 59,
+       "sampleTime": 8314.699999999255
+      },
+      "snapshotAge": 394,
+      "snapshotWallTime": 1796346778753,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 46,
+      "quads": 947,
+      "uploads": 1,
+      "textureBytes": 36627680,
+      "instancedParticles": 152,
+      "visibleActors": 37,
+      "visibleProjectiles": 36,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 3.0607000000011175,
+     "simulation": 9.383333333333379,
+     "heap": 33100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 563,
+       "stepMs": 3926.3000000100583,
+       "maxStepMs": 61.59999999962747,
+       "publishMs": 766.699999993667,
+       "publishes": 74,
+       "sampleTime": 9669.5
+      },
+      "snapshotAge": 53,
+      "snapshotWallTime": 1796346780108,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 46,
+      "quads": 1122,
+      "uploads": 0,
+      "textureBytes": 37315180,
+      "instancedParticles": 224,
+      "visibleActors": 38,
+      "visibleProjectiles": 12,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 4.1415,
+     "simulation": 10.083333333333414,
+     "heap": 33100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 605,
+       "stepMs": 4291.300000017509,
+       "maxStepMs": 61.59999999962747,
+       "publishMs": 858.9999999906868,
+       "publishes": 83,
+       "sampleTime": 10375.299999998882
+      },
+      "snapshotAge": 428,
+      "snapshotWallTime": 1796346780814,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 47,
+      "quads": 1379,
+      "uploads": 0,
+      "textureBytes": 38002680,
+      "instancedParticles": 344,
+      "visibleActors": 39,
+      "visibleProjectiles": 22,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 5.155300000000745,
+     "simulation": 11.533333333333486,
+     "heap": 33100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 692,
+       "stepMs": 4930.000000014901,
+       "maxStepMs": 61.59999999962747,
+       "publishMs": 1020.5999999903142,
+       "publishes": 101,
+       "sampleTime": 11809.39999999851
+      },
+      "snapshotAge": 8,
+      "snapshotWallTime": 1796346782248,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 51,
+      "quads": 1069,
+      "uploads": 0,
+      "textureBytes": 57219856,
+      "instancedParticles": 187,
+      "visibleActors": 39,
+      "visibleProjectiles": 28,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 6.174900000000372,
+     "simulation": 12.483333333333533,
+     "heap": 33100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 749,
+       "stepMs": 5262.600000018254,
+       "maxStepMs": 61.59999999962747,
+       "publishMs": 1146.599999986589,
+       "publishes": 117,
+       "sampleTime": 12762.599999999627
+      },
+      "snapshotAge": 74,
+      "snapshotWallTime": 1796346783201,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 47,
+      "quads": 1437,
+      "uploads": 0,
+      "textureBytes": 57219856,
+      "instancedParticles": 373,
+      "visibleActors": 39,
+      "visibleProjectiles": 27,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 7.492599999999627,
+     "simulation": 13.466666666666915,
+     "heap": 33100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 808,
+       "stepMs": 5698.100000023842,
+       "maxStepMs": 61.59999999962747,
+       "publishMs": 1268.5999999828637,
+       "publishes": 130,
+       "sampleTime": 13750.5
+      },
+      "snapshotAge": 404,
+      "snapshotWallTime": 1796346784189,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 59,
+      "quads": 1091,
+      "uploads": 0,
+      "textureBytes": 58594856,
+      "instancedParticles": 189,
+      "visibleActors": 39,
+      "visibleProjectiles": 40,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 8.598599999999628,
+     "simulation": 14.83333333333365,
+     "heap": 33100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 890,
+       "stepMs": 6313.700000021607,
+       "maxStepMs": 63.40000000037253,
+       "publishMs": 1445.5999999828637,
+       "publishes": 152,
+       "sampleTime": 15116.199999999255
+      },
+      "snapshotAge": 144,
+      "snapshotWallTime": 1796346785555,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 72,
+      "quads": 1161,
+      "uploads": 1,
+      "textureBytes": 58594856,
+      "instancedParticles": 243,
+      "visibleActors": 40,
+      "visibleProjectiles": 40,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 9.606400000000372,
+     "simulation": 15.950000000000372,
+     "heap": 33100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 957,
+       "stepMs": 6787.300000023097,
+       "maxStepMs": 63.40000000037253,
+       "publishMs": 1541.8999999854714,
+       "publishes": 161,
+       "sampleTime": 16241
+      },
+      "snapshotAge": 28,
+      "snapshotWallTime": 1796346786679,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 71,
+      "quads": 1273,
+      "uploads": 0,
+      "textureBytes": 59282356,
+      "instancedParticles": 323,
+      "visibleActors": 41,
+      "visibleProjectiles": 31,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 10.9415,
+     "simulation": 16.683333333333668,
+     "heap": 33100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1001,
+       "stepMs": 7136.50000002794,
+       "maxStepMs": 63.40000000037253,
+       "publishMs": 1665.399999981746,
+       "publishes": 174,
+       "sampleTime": 16967.199999999255
+      },
+      "snapshotAge": 636,
+      "snapshotWallTime": 1796346787406,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 73,
+      "quads": 989,
+      "uploads": 0,
+      "textureBytes": 59969856,
+      "instancedParticles": 156,
+      "visibleActors": 41,
+      "visibleProjectiles": 37,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 92,
+     "wall": 11.951300000000746,
+     "simulation": 18.316666666666908,
+     "heap": 33100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1099,
+       "stepMs": 7917.800000036135,
+       "maxStepMs": 63.40000000037253,
+       "publishMs": 1778.7999999783933,
+       "publishes": 186,
+       "sampleTime": 18599.39999999851
+      },
+      "snapshotAge": 14,
+      "snapshotWallTime": 1796346789038,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 62,
+      "quads": 1083,
+      "uploads": 0,
+      "textureBytes": 62032356,
+      "instancedParticles": 200,
+      "visibleActors": 38,
+      "visibleProjectiles": 32,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 88,
+     "wall": 12.969200000001118,
+     "simulation": 19.266666666666854,
+     "heap": 33100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1156,
+       "stepMs": 8301.30000003241,
+       "maxStepMs": 63.40000000037253,
+       "publishMs": 1933.8999999798834,
+       "publishes": 205,
+       "sampleTime": 19558.5
+      },
+      "snapshotAge": 74,
+      "snapshotWallTime": 1796346789997,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 78,
+      "quads": 1194,
+      "uploads": 0,
+      "textureBytes": 62032356,
+      "instancedParticles": 237,
+      "visibleActors": 38,
+      "visibleProjectiles": 36,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 86,
+     "wall": 14.006,
+     "simulation": 20.350000000000126,
+     "heap": 33100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1221,
+       "stepMs": 8717.00000003539,
+       "maxStepMs": 63.40000000037253,
+       "publishMs": 2076.399999976158,
+       "publishes": 223,
+       "sampleTime": 20625.699999999255
+      },
+      "snapshotAge": 42,
+      "snapshotWallTime": 1796346791064,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 69,
+      "quads": 1680,
+      "uploads": 0,
+      "textureBytes": 62032356,
+      "instancedParticles": 532,
+      "visibleActors": 38,
+      "visibleProjectiles": 14,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 82,
+     "wall": 15.008800000000745,
+     "simulation": 21.366666666666735,
+     "heap": 33100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1282,
+       "stepMs": 9054.400000024587,
+       "maxStepMs": 63.40000000037253,
+       "publishMs": 2183.4999999757856,
+       "publishes": 237,
+       "sampleTime": 21648
+      },
+      "snapshotAge": 23,
+      "snapshotWallTime": 1796346792086,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 71,
+      "quads": 1197,
+      "uploads": 0,
+      "textureBytes": 62719856,
+      "instancedParticles": 276,
+      "visibleActors": 37,
+      "visibleProjectiles": 36,
+      "renderTargetBytes": 399040
+     }
+    }
+   ],
+   "changedUnits": 0,
+   "deadSamples": 52,
+   "stages": {
+    "setup": {
+     "ms": 45.10000002011657,
+     "count": 310
+    },
+    "map and interest": {
+     "ms": 249.49999997764826,
+     "count": 310
+    },
+    "ground and shadows": {
+     "ms": 412.2999999951571,
+     "count": 310
+    },
+    "units": {
+     "ms": 1047.6999999973923,
+     "count": 310
+    },
+    "projectiles/effects": {
+     "ms": 627.900000013411,
+     "count": 310
+    },
+    "gpu flush": {
+     "ms": 5.399999998509884,
+     "count": 310
+    },
+    "hud canvas": {
+     "ms": 120.9999999832362,
+     "count": 310
+    }
+   },
+   "wallSeconds": 15.009200000001117,
+   "simulationSeconds": 15.533333333333417,
+   "presentations": 310,
+   "fps": 20.653998880684973,
+   "renderMeanMs": 8.596774193512337,
+   "p99FrameMs": 394.7999999988824,
+   "p95FrameMs": 115.39999999850988,
+   "graphics": {
+    "simulationThread": "worker",
+    "simulationMetrics": {
+     "ticks": 1282,
+     "stepMs": 9054.400000024587,
+     "maxStepMs": 63.40000000037253,
+     "publishMs": 2183.4999999757856,
+     "publishes": 237,
+     "sampleTime": 21648
+    },
+    "snapshotAge": 23,
+    "snapshotWallTime": 1796346792086,
+    "backend": "webgl",
+    "error": null,
+    "contextLost": false,
+    "drawCalls": 71,
+    "quads": 1197,
+    "uploads": 0,
+    "textureBytes": 62719856,
+    "instancedParticles": 276,
+    "visibleActors": 37,
+    "visibleProjectiles": 36,
+    "renderTargetBytes": 399040
+   },
+   "actors": 100,
+   "camera": {
+    "spectating": null,
+    "scoped": false,
+    "angle": 0,
+    "x": 4768.04760641687,
+    "y": 2802.8585900002495,
+    "pan": {
+     "x": -0.02299683930125277,
+     "y": -105.88235294117645
+    },
+    "cursor": {
+     "x": 1168.5936653782667,
+     "y": 540
+    },
+    "zoom": 0.4444444444444445,
+    "baseZoom": 0.4444444444444445,
+    "heightFactor": 1
+   },
+   "workerVariant": "tmp/baseline/public",
+   "viewport": {
+    "width": 844,
+    "height": 390
+   },
+   "liveCombat": false,
+   "cameraCycles": false,
+   "override": null,
+   "releasedUnits": 23,
+   "browser": "chromium",
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 464,
+     "height": 215
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   },
+   "simulationSpeed": 1.0349208041289517,
+   "baseline": "tmp/baseline/public",
+   "throttle": 1,
+   "scenario": "spread",
+   "mixed": true,
+   "quality": "performance",
+   "errors": []
+  },
+  "offline-final2-training-idle-candidate": {
+   "samples": [
+    {
+     "alive": 20,
+     "wall": 1.001300000000745,
+     "simulation": 6.033333333333317,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 2.0112000000011174,
+     "simulation": 7.033333333333314,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 3.0155999999996275,
+     "simulation": 8.033333333333312,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 4.030200000001118,
+     "simulation": 9.05000000000003,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 5.047900000000372,
+     "simulation": 10.066666666666746,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 6.056,
+     "simulation": 11.083333333333464,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 7.065599999999628,
+     "simulation": 12.10000000000018,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 8.094099999999628,
+     "simulation": 13.116666666666898,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 9.115,
+     "simulation": 14.133333333333615,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 10.126099999999628,
+     "simulation": 15.150000000000333,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 11.129599999999627,
+     "simulation": 16.150000000000365,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 12.139,
+     "simulation": 17.166666666666973,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 13.141300000000745,
+     "simulation": 18.166666666666917,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 100224
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 14.158300000000745,
+     "simulation": 19.183333333333525,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 100224
+     }
+    }
+   ],
+   "changedUnits": 0,
+   "deadSamples": 0,
+   "stages": {
+    "setup": {
+     "ms": 27.70000001601875,
+     "count": 701
+    },
+    "map and interest": {
+     "ms": 301.99999999441206,
+     "count": 701
+    },
+    "ground and shadows": {
+     "ms": 408.39999998919666,
+     "count": 701
+    },
+    "units": {
+     "ms": 467.70000003650784,
+     "count": 701
+    },
+    "projectiles/effects": {
+     "ms": 17.899999989196658,
+     "count": 701
+    },
+    "gpu flush": {
+     "ms": 15.599999999627471,
+     "count": 701
+    },
+    "hud canvas": {
+     "ms": 122.39999997243285,
+     "count": 701
+    }
+   },
+   "wallSeconds": 15.003900000000373,
+   "simulationSeconds": 15.016666666666822,
+   "presentations": 701,
+   "fps": 46.72118582501767,
+   "renderMeanMs": 2.0469329529514964,
+   "p99FrameMs": 42.5,
+   "p95FrameMs": 31.90000000037253,
+   "graphics": {
+    "simulationThread": "main",
+    "snapshotAge": 0,
+    "backend": "webgl",
+    "error": null,
+    "contextLost": false,
+    "drawCalls": 19,
+    "quads": 477,
+    "uploads": 0,
+    "textureBytes": 18566424,
+    "visibleActors": 20,
+    "visibleProjectiles": 0,
+    "renderTargetBytes": 100224
+   },
+   "actors": 20,
+   "camera": {
+    "spectating": null,
+    "scoped": false,
+    "angle": 0,
+    "x": 3870.94688628852,
+    "y": 1349.7885051500964,
+    "pan": {
+     "x": -0.02299683930125276,
+     "y": -105.88235294117644
+    },
+    "cursor": {
+     "x": 1168.5936653782667,
+     "y": 540
+    },
+    "zoom": 0.4444444444444447,
+    "baseZoom": 0.4444444444444445,
+    "heightFactor": 1.0000000000000004
+   },
+   "viewport": {
+    "width": 844,
+    "height": 390
+   },
+   "liveCombat": false,
+   "cameraCycles": false,
+   "override": null,
+   "releasedUnits": 23,
+   "browser": "chromium",
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 464,
+     "height": 215
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   },
+   "simulationSpeed": 1.000850889879728,
+   "baseline": "working-tree",
+   "throttle": 1,
+   "scenario": "training-idle",
+   "mixed": true,
+   "quality": "performance",
+   "errors": []
+  },
+  "offline-final2-training-idle-prior": {
+   "samples": [
+    {
+     "alive": 20,
+     "wall": 1.013800000000745,
+     "simulation": 6.033333333333317,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 2.0249000000003727,
+     "simulation": 7.033333333333314,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 3.0250999999996275,
+     "simulation": 8.04999999999998,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 4.0334000000003725,
+     "simulation": 9.066666666666697,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 5.0435,
+     "simulation": 10.066666666666746,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 6.049200000001117,
+     "simulation": 11.083333333333464,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 7.067700000001118,
+     "simulation": 12.10000000000018,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 8.099599999999628,
+     "simulation": 13.133333333333566,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 9.108099999999627,
+     "simulation": 14.133333333333615,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 10.110900000000372,
+     "simulation": 15.133333333333665,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 11.113700000001117,
+     "simulation": 16.150000000000365,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 12.146599999999628,
+     "simulation": 17.166666666666973,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 13.195300000000746,
+     "simulation": 18.216666666666914,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 399040
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 14.208099999999627,
+     "simulation": 19.233333333333523,
+     "heap": 53500000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 19,
+      "quads": 477,
+      "uploads": 0,
+      "textureBytes": 18566424,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 399040
+     }
+    }
+   ],
+   "changedUnits": 0,
+   "deadSamples": 0,
+   "stages": {
+    "setup": {
+     "ms": 35.4000000115484,
+     "count": 625
+    },
+    "map and interest": {
+     "ms": 258.80000001750886,
+     "count": 625
+    },
+    "ground and shadows": {
+     "ms": 359.9999999832362,
+     "count": 625
+    },
+    "units": {
+     "ms": 422.99999998882413,
+     "count": 625
+    },
+    "projectiles/effects": {
+     "ms": 20.200000008568168,
+     "count": 625
+    },
+    "gpu flush": {
+     "ms": 14.09999999590218,
+     "count": 625
+    },
+    "hud canvas": {
+     "ms": 115.1000000089407,
+     "count": 625
+    }
+   },
+   "wallSeconds": 15.019599999999627,
+   "simulationSeconds": 15.033333333333488,
+   "presentations": 625,
+   "fps": 41.61229327012806,
+   "renderMeanMs": 2.0899200000286102,
+   "p99FrameMs": 66,
+   "p95FrameMs": 39.399999998509884,
+   "graphics": {
+    "simulationThread": "main",
+    "snapshotAge": 0,
+    "backend": "webgl",
+    "error": null,
+    "contextLost": false,
+    "drawCalls": 19,
+    "quads": 477,
+    "uploads": 0,
+    "textureBytes": 18566424,
+    "visibleActors": 20,
+    "visibleProjectiles": 0,
+    "renderTargetBytes": 399040
+   },
+   "actors": 20,
+   "camera": {
+    "spectating": null,
+    "scoped": false,
+    "angle": 0,
+    "x": 3870.94688628852,
+    "y": 1349.7885051500964,
+    "pan": {
+     "x": -0.022996839301252764,
+     "y": -105.88235294117644
+    },
+    "cursor": {
+     "x": 1168.5936653782667,
+     "y": 540
+    },
+    "zoom": 0.4444444444444446,
+    "baseZoom": 0.4444444444444445,
+    "heightFactor": 1.0000000000000002
+   },
+   "viewport": {
+    "width": 844,
+    "height": 390
+   },
+   "liveCombat": false,
+   "cameraCycles": false,
+   "override": null,
+   "releasedUnits": 23,
+   "browser": "chromium",
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 464,
+     "height": 215
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   },
+   "simulationSpeed": 1.000914360790824,
+   "baseline": "tmp/baseline/public",
+   "throttle": 1,
+   "scenario": "training-idle",
+   "mixed": true,
+   "quality": "performance",
+   "errors": []
+  },
+  "offline-pc-100-candidate": {
+   "samples": [
+    {
+     "alive": 100,
+     "wall": 1.04060000000149,
+     "simulation": 8.11666666666665,
+     "heap": 64000000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 487,
+       "stepMs": 3829.300000015646,
+       "maxStepMs": 40.59999999962747,
+       "publishMs": 277.5,
+       "publishes": 32,
+       "sampleTime": 8410.60000000149
+      },
+      "snapshotAge": 225,
+      "snapshotWallTime": 1796347042601,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 77,
+      "quads": 3319,
+      "uploads": 0,
+      "textureBytes": 48737280,
+      "instancedParticles": 640,
+      "visibleActors": 96,
+      "visibleProjectiles": 28,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 2.0656000000014902,
+     "simulation": 9.200000000000037,
+     "heap": 64000000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 552,
+       "stepMs": 4405.000000022352,
+       "maxStepMs": 40.59999999962747,
+       "publishMs": 333.6000000014901,
+       "publishes": 39,
+       "sampleTime": 9494.300000000745
+      },
+      "snapshotAge": 166,
+      "snapshotWallTime": 1796347043685,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 91,
+      "quads": 3426,
+      "uploads": 0,
+      "textureBytes": 48737280,
+      "instancedParticles": 640,
+      "visibleActors": 98,
+      "visibleProjectiles": 11,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 4.1715,
+     "simulation": 10.066666666666746,
+     "heap": 64000000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 604,
+       "stepMs": 4839.3000000193715,
+       "maxStepMs": 40.59999999962747,
+       "publishMs": 375.8000000026077,
+       "publishes": 44,
+       "sampleTime": 10366.800000000745
+      },
+      "snapshotAge": 1400,
+      "snapshotWallTime": 1796347044557,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 72,
+      "quads": 3371,
+      "uploads": 0,
+      "textureBytes": 50987280,
+      "instancedParticles": 640,
+      "visibleActors": 97,
+      "visibleProjectiles": 16,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 5.18710000000149,
+     "simulation": 12.383333333333528,
+     "heap": 64000000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 743,
+       "stepMs": 6117.200000017881,
+       "maxStepMs": 40.59999999962747,
+       "publishMs": 438.2000000011176,
+       "publishes": 50,
+       "sampleTime": 12715.60000000149
+      },
+      "snapshotAge": 67,
+      "snapshotWallTime": 1796347046906,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 59,
+      "quads": 3370,
+      "uploads": 0,
+      "textureBytes": 50987280,
+      "instancedParticles": 640,
+      "visibleActors": 97,
+      "visibleProjectiles": 36,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 6.4865,
+     "simulation": 13.43333333333358,
+     "heap": 64000000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 806,
+       "stepMs": 6582.2000000122935,
+       "maxStepMs": 40.59999999962747,
+       "publishMs": 532.2999999970198,
+       "publishes": 59,
+       "sampleTime": 13739.200000001118
+      },
+      "snapshotAge": 343,
+      "snapshotWallTime": 1796347047930,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 59,
+      "quads": 3477,
+      "uploads": 9,
+      "textureBytes": 53237280,
+      "instancedParticles": 640,
+      "visibleActors": 97,
+      "visibleProjectiles": 43,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 8.80660000000149,
+     "simulation": 14.200000000000285,
+     "heap": 64000000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 852,
+       "stepMs": 7129.600000014529,
+       "maxStepMs": 40.59999999962747,
+       "publishMs": 580.0999999977648,
+       "publishes": 62,
+       "sampleTime": 14529.700000001118
+      },
+      "snapshotAge": 1872,
+      "snapshotWallTime": 1796347048720,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 50,
+      "quads": 3230,
+      "uploads": 0,
+      "textureBytes": 53237280,
+      "instancedParticles": 640,
+      "visibleActors": 97,
+      "visibleProjectiles": 35,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 10.1625,
+     "simulation": 17.06666666666698,
+     "heap": 64000000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1024,
+       "stepMs": 8554.40000000596,
+       "maxStepMs": 40.59999999962747,
+       "publishMs": 658.5999999977648,
+       "publishes": 67,
+       "sampleTime": 17390.800000000745
+      },
+      "snapshotAge": 367,
+      "snapshotWallTime": 1796347051581,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 43,
+      "quads": 3118,
+      "uploads": 0,
+      "textureBytes": 53237280,
+      "instancedParticles": 640,
+      "visibleActors": 96,
+      "visibleProjectiles": 29,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 99,
+     "wall": 11.196900000000372,
+     "simulation": 18.166666666666917,
+     "heap": 64000000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1090,
+       "stepMs": 9205.500000001863,
+       "maxStepMs": 48.09999999962747,
+       "publishMs": 688.3999999985099,
+       "publishes": 71,
+       "sampleTime": 18467.60000000149
+      },
+      "snapshotAge": 325,
+      "snapshotWallTime": 1796347052658,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 56,
+      "quads": 2989,
+      "uploads": 0,
+      "textureBytes": 53237280,
+      "instancedParticles": 640,
+      "visibleActors": 96,
+      "visibleProjectiles": 33,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 87,
+     "wall": 12.392700000001117,
+     "simulation": 19.450000000000177,
+     "heap": 64000000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1167,
+       "stepMs": 9936.700000001118,
+       "maxStepMs": 48.09999999962747,
+       "publishMs": 753.3999999966472,
+       "publishes": 78,
+       "sampleTime": 19753.800000000745
+      },
+      "snapshotAge": 235,
+      "snapshotWallTime": 1796347053944,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 88,
+      "quads": 2987,
+      "uploads": 0,
+      "textureBytes": 55487280,
+      "instancedParticles": 640,
+      "visibleActors": 94,
+      "visibleProjectiles": 21,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 87,
+     "wall": 13.853700000001117,
+     "simulation": 19.86666666666682,
+     "heap": 64000000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1192,
+       "stepMs": 10145.5,
+       "maxStepMs": 48.09999999962747,
+       "publishMs": 776.2999999970198,
+       "publishes": 80,
+       "sampleTime": 20164.200000001118
+      },
+      "snapshotAge": 1284,
+      "snapshotWallTime": 1796347054355,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 87,
+      "quads": 2947,
+      "uploads": 0,
+      "textureBytes": 55487280,
+      "instancedParticles": 640,
+      "visibleActors": 94,
+      "visibleProjectiles": 18,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 87,
+     "wall": 15.174800000000745,
+     "simulation": 21.783333333333378,
+     "heap": 64000000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1307,
+       "stepMs": 11005.900000000373,
+       "maxStepMs": 48.09999999962747,
+       "publishMs": 834.5999999996275,
+       "publishes": 86,
+       "sampleTime": 22078.800000000745
+      },
+      "snapshotAge": 691,
+      "snapshotWallTime": 1796347056269,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 79,
+      "quads": 2951,
+      "uploads": 0,
+      "textureBytes": 59987280,
+      "instancedParticles": 640,
+      "visibleActors": 84,
+      "visibleProjectiles": 23,
+      "renderTargetBytes": 2509056
+     }
+    }
+   ],
+   "changedUnits": 0,
+   "deadSamples": 40,
+   "stages": {
+    "setup": {
+     "ms": 14.800000006332994,
+     "count": 68
+    },
+    "map and interest": {
+     "ms": 148.69999999925494,
+     "count": 68
+    },
+    "ground and shadows": {
+     "ms": 497.0999999977648,
+     "count": 68
+    },
+    "units": {
+     "ms": 664.4999999981374,
+     "count": 68
+    },
+    "projectiles/effects": {
+     "ms": 357.80000000819564,
+     "count": 68
+    },
+    "gpu flush": {
+     "ms": 4.099999997764826,
+     "count": 68
+    },
+    "hud canvas": {
+     "ms": 61.399999994784594,
+     "count": 68
+    }
+   },
+   "wallSeconds": 15.175200000001118,
+   "simulationSeconds": 14.56666666666673,
+   "presentations": 68,
+   "fps": 4.480995308133995,
+   "renderMeanMs": 26.54264705888379,
+   "p99FrameMs": 1883.6000000014901,
+   "p95FrameMs": 686.8000000007451,
+   "graphics": {
+    "simulationThread": "worker",
+    "simulationMetrics": {
+     "ticks": 1307,
+     "stepMs": 11005.900000000373,
+     "maxStepMs": 48.09999999962747,
+     "publishMs": 834.5999999996275,
+     "publishes": 86,
+     "sampleTime": 22078.800000000745
+    },
+    "snapshotAge": 692,
+    "snapshotWallTime": 1796347056269,
+    "backend": "webgl",
+    "error": null,
+    "contextLost": false,
+    "drawCalls": 79,
+    "quads": 2951,
+    "uploads": 0,
+    "textureBytes": 59987280,
+    "instancedParticles": 640,
+    "visibleActors": 84,
+    "visibleProjectiles": 23,
+    "renderTargetBytes": 2509056
+   },
+   "actors": 100,
+   "camera": {
+    "spectating": null,
+    "scoped": false,
+    "angle": 0,
+    "x": 4587.19030371876,
+    "y": 2926.759581285235,
+    "pan": {
+     "x": 1.1216311743318376e-11,
+     "y": -105.88235294116932
+    },
+    "cursor": {
+     "x": 960,
+     "y": 540
+    },
+    "zoom": 0.4444444444444445,
+    "baseZoom": 0.4444444444444445,
+    "heightFactor": 1
+   },
+   "workerVariant": "working-tree",
+   "viewport": {
+    "width": 1920,
+    "height": 1080
+   },
+   "liveCombat": false,
+   "cameraCycles": false,
+   "override": null,
+   "releasedUnits": 23,
+   "browser": "chromium",
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 1056,
+     "height": 594
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   },
+   "simulationSpeed": 0.9598994851247863,
+   "baseline": "working-tree",
+   "throttle": 1,
+   "scenario": "dense",
+   "mixed": true,
+   "quality": "high",
+   "errors": []
+  },
+  "offline-pc-100-prior": {
+   "samples": [
+    {
+     "alive": 100,
+     "wall": 1.062,
+     "simulation": 8.066666666666647,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 484,
+       "stepMs": 5638.2999999932945,
+       "maxStepMs": 205.59999999962747,
+       "publishMs": 131.29999999515712,
+       "publishes": 12,
+       "sampleTime": 9228.10000000149
+      },
+      "snapshotAge": 462,
+      "snapshotWallTime": 1796347008622,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 90,
+      "quads": 3351,
+      "uploads": 2,
+      "textureBytes": 66448384,
+      "instancedParticles": 640,
+      "visibleActors": 96,
+      "visibleProjectiles": 29,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 4.023900000000372,
+     "simulation": 9.133333333333367,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 548,
+       "stepMs": 6493.999999994412,
+       "maxStepMs": 205.59999999962747,
+       "publishMs": 168.09999999403954,
+       "publishes": 15,
+       "sampleTime": 10155.5
+      },
+      "snapshotAge": 2497,
+      "snapshotWallTime": 1796347009549,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 95,
+      "quads": 3334,
+      "uploads": 2,
+      "textureBytes": 66579456,
+      "instancedParticles": 640,
+      "visibleActors": 97,
+      "visibleProjectiles": 16,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 5.061300000000745,
+     "simulation": 13.183333333333568,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 791,
+       "stepMs": 8574.699999991804,
+       "maxStepMs": 205.59999999962747,
+       "publishMs": 310.4999999906868,
+       "publishes": 29,
+       "sampleTime": 13527.700000001118
+      },
+      "snapshotAge": 161,
+      "snapshotWallTime": 1796347012922,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 119,
+      "quads": 3426,
+      "uploads": 0,
+      "textureBytes": 68829456,
+      "instancedParticles": 640,
+      "visibleActors": 98,
+      "visibleProjectiles": 14,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 6.266400000000372,
+     "simulation": 14.183333333333618,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 851,
+       "stepMs": 9000.299999991432,
+       "maxStepMs": 205.59999999962747,
+       "publishMs": 374.09999999031425,
+       "publishes": 33,
+       "sampleTime": 14552.700000001118
+      },
+      "snapshotAge": 341,
+      "snapshotWallTime": 1796347013947,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 92,
+      "quads": 3184,
+      "uploads": 0,
+      "textureBytes": 68829456,
+      "instancedParticles": 640,
+      "visibleActors": 97,
+      "visibleProjectiles": 21,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 7.390900000000372,
+     "simulation": 15.533333333333685,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 932,
+       "stepMs": 9578.19999999553,
+       "maxStepMs": 205.59999999962747,
+       "publishMs": 481.09999999403954,
+       "publishes": 41,
+       "sampleTime": 15882.900000000373
+      },
+      "snapshotAge": 136,
+      "snapshotWallTime": 1796347015277,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 113,
+      "quads": 3268,
+      "uploads": 0,
+      "textureBytes": 68829456,
+      "instancedParticles": 640,
+      "visibleActors": 96,
+      "visibleProjectiles": 20,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 8.495700000001118,
+     "simulation": 16.60000000000034,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 996,
+       "stepMs": 10112.89999999851,
+       "maxStepMs": 205.59999999962747,
+       "publishMs": 548.3999999966472,
+       "publishes": 48,
+       "sampleTime": 16954.800000000745
+      },
+      "snapshotAge": 169,
+      "snapshotWallTime": 1796347016349,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 103,
+      "quads": 3252,
+      "uploads": 0,
+      "textureBytes": 68829456,
+      "instancedParticles": 640,
+      "visibleActors": 96,
+      "visibleProjectiles": 24,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 100,
+     "wall": 9.502800000000745,
+     "simulation": 17.76666666666694,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1066,
+       "stepMs": 10606.000000001863,
+       "maxStepMs": 205.59999999962747,
+       "publishMs": 618.8999999947846,
+       "publishes": 55,
+       "sampleTime": 18103.10000000149
+      },
+      "snapshotAge": 28,
+      "snapshotWallTime": 1796347017497,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 104,
+      "quads": 3216,
+      "uploads": 0,
+      "textureBytes": 68829456,
+      "instancedParticles": 640,
+      "visibleActors": 96,
+      "visibleProjectiles": 26,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 96,
+     "wall": 10.552599999999627,
+     "simulation": 18.566666666666894,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1114,
+       "stepMs": 11065.600000005215,
+       "maxStepMs": 205.59999999962747,
+       "publishMs": 662.4999999944121,
+       "publishes": 60,
+       "sampleTime": 18911.200000001118
+      },
+      "snapshotAge": 269,
+      "snapshotWallTime": 1796347018305,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 74,
+      "quads": 3250,
+      "uploads": 0,
+      "textureBytes": 68829456,
+      "instancedParticles": 640,
+      "visibleActors": 96,
+      "visibleProjectiles": 14,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 89,
+     "wall": 11.6545,
+     "simulation": 19.766666666666826,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1186,
+       "stepMs": 11714.599999997765,
+       "maxStepMs": 205.59999999962747,
+       "publishMs": 707.699999993667,
+       "publishes": 65,
+       "sampleTime": 20104.5
+      },
+      "snapshotAge": 178,
+      "snapshotWallTime": 1796347019498,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 93,
+      "quads": 3219,
+      "uploads": 0,
+      "textureBytes": 68829456,
+      "instancedParticles": 640,
+      "visibleActors": 91,
+      "visibleProjectiles": 15,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 87,
+     "wall": 13.816300000000744,
+     "simulation": 20.933333333333426,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1256,
+       "stepMs": 12163.099999999627,
+       "maxStepMs": 205.59999999962747,
+       "publishMs": 780.4999999925494,
+       "publishes": 72,
+       "sampleTime": 21272.10000000149
+      },
+      "snapshotAge": 1172,
+      "snapshotWallTime": 1796347020666,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 77,
+      "quads": 3029,
+      "uploads": 0,
+      "textureBytes": 71079456,
+      "instancedParticles": 640,
+      "visibleActors": 85,
+      "visibleProjectiles": 27,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 84,
+     "wall": 14.910400000000372,
+     "simulation": 22.999999999999975,
+     "heap": 50400000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1380,
+       "stepMs": 13134.100000010803,
+       "maxStepMs": 205.59999999962747,
+       "publishMs": 868.2999999895692,
+       "publishes": 78,
+       "sampleTime": 23342.5
+      },
+      "snapshotAge": 196,
+      "snapshotWallTime": 1796347022736,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 75,
+      "quads": 2915,
+      "uploads": 9,
+      "textureBytes": 73329456,
+      "instancedParticles": 640,
+      "visibleActors": 80,
+      "visibleProjectiles": 50,
+      "renderTargetBytes": 2509056
+     }
+    }
+   ],
+   "changedUnits": 0,
+   "deadSamples": 44,
+   "stages": {
+    "setup": {
+     "ms": 15.199999995529652,
+     "count": 86
+    },
+    "map and interest": {
+     "ms": 121.09999999776483,
+     "count": 86
+    },
+    "ground and shadows": {
+     "ms": 735.5999999959022,
+     "count": 86
+    },
+    "units": {
+     "ms": 3114.700000004843,
+     "count": 86
+    },
+    "projectiles/effects": {
+     "ms": 374.40000000037253,
+     "count": 86
+    },
+    "gpu flush": {
+     "ms": 5.600000008940697,
+     "count": 86
+    },
+    "hud canvas": {
+     "ms": 73.699999993667,
+     "count": 86
+    }
+   },
+   "wallSeconds": 15.214800000000745,
+   "simulationSeconds": 16.183333333333316,
+   "presentations": 86,
+   "fps": 5.652391092882969,
+   "renderMeanMs": 52.29651162777702,
+   "p99FrameMs": 2461.9000000003725,
+   "p95FrameMs": 338.90000000037253,
+   "graphics": {
+    "simulationThread": "worker",
+    "simulationMetrics": {
+     "ticks": 1391,
+     "stepMs": 13204.700000012293,
+     "maxStepMs": 205.59999999962747,
+     "publishMs": 880.5999999903142,
+     "publishes": 79,
+     "sampleTime": 23518.300000000745
+    },
+    "snapshotAge": 325,
+    "snapshotWallTime": 1796347022912,
+    "backend": "webgl",
+    "error": null,
+    "contextLost": false,
+    "drawCalls": 74,
+    "quads": 2902,
+    "uploads": 10,
+    "textureBytes": 75579456,
+    "instancedParticles": 640,
+    "visibleActors": 80,
+    "visibleProjectiles": 56,
+    "renderTargetBytes": 2509056
+   },
+   "actors": 100,
+   "camera": {
+    "spectating": null,
+    "scoped": false,
+    "angle": 0,
+    "x": 4583.497846429331,
+    "y": 2842.518958079649,
+    "pan": {
+     "x": 1.3451038250640034e-11,
+     "y": -105.88235294116751
+    },
+    "cursor": {
+     "x": 960,
+     "y": 540
+    },
+    "zoom": 0.4444444444444445,
+    "baseZoom": 0.4444444444444445,
+    "heightFactor": 1
+   },
+   "workerVariant": "tmp/baseline/public",
+   "viewport": {
+    "width": 1920,
+    "height": 1080
+   },
+   "liveCombat": false,
+   "cameraCycles": false,
+   "override": null,
+   "releasedUnits": 23,
+   "browser": "chromium",
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 1056,
+     "height": 594
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   },
+   "simulationSpeed": 1.0636573161219682,
+   "baseline": "tmp/baseline/public",
+   "throttle": 1,
+   "scenario": "dense",
+   "mixed": true,
+   "quality": "high",
+   "errors": []
+  },
+  "offline-pc-20-candidate": {
+   "samples": [
+    {
+     "alive": 20,
+     "wall": 1.051199999999255,
+     "simulation": 6.16666666666665,
+     "heap": 39600000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 2.1240999999996273,
+     "simulation": 7.216666666666646,
+     "heap": 39600000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 3.1507999999988825,
+     "simulation": 8.24999999999999,
+     "heap": 39600000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 4.201099999999627,
+     "simulation": 9.316666666666709,
+     "heap": 39600000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 5.256,
+     "simulation": 10.350000000000094,
+     "heap": 39600000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 6.3065,
+     "simulation": 11.416666666666814,
+     "heap": 39600000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 7.314,
+     "simulation": 12.416666666666863,
+     "heap": 39600000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 8.355299999998882,
+     "simulation": 13.466666666666915,
+     "heap": 39600000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 9.365,
+     "simulation": 14.466666666666965,
+     "heap": 39600000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 10.422599999999628,
+     "simulation": 15.533333333333685,
+     "heap": 39600000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 11.460599999999628,
+     "simulation": 16.566666666667007,
+     "heap": 39600000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 12.491299999998882,
+     "simulation": 17.600000000000282,
+     "heap": 39600000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 13.5095,
+     "simulation": 18.61666666666689,
+     "heap": 39600000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 14.534199999999254,
+     "simulation": 19.650000000000166,
+     "heap": 39600000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    }
+   ],
+   "changedUnits": 0,
+   "deadSamples": 0,
+   "stages": {
+    "setup": {
+     "ms": 18.899999994784594,
+     "count": 225
+    },
+    "map and interest": {
+     "ms": 130.4000000115484,
+     "count": 225
+    },
+    "ground and shadows": {
+     "ms": 331.9999999832362,
+     "count": 225
+    },
+    "units": {
+     "ms": 133.80000001378357,
+     "count": 225
+    },
+    "projectiles/effects": {
+     "ms": 7.599999995902181,
+     "count": 225
+    },
+    "gpu flush": {
+     "ms": 7.50000000372529,
+     "count": 225
+    },
+    "hud canvas": {
+     "ms": 80.50000000372529,
+     "count": 225
+    }
+   },
+   "wallSeconds": 15.009599999999628,
+   "simulationSeconds": 15.000000000000153,
+   "presentations": 225,
+   "fps": 14.990406140070727,
+   "renderMeanMs": 3.393777777776122,
+   "p99FrameMs": 116.30000000074506,
+   "p95FrameMs": 97.79999999888241,
+   "graphics": {
+    "simulationThread": "main",
+    "snapshotAge": 0,
+    "backend": "webgl",
+    "error": null,
+    "contextLost": false,
+    "drawCalls": 18,
+    "quads": 633,
+    "uploads": 0,
+    "textureBytes": 20715624,
+    "visibleActors": 20,
+    "visibleProjectiles": 0,
+    "renderTargetBytes": 2509056
+   },
+   "actors": 20,
+   "camera": {
+    "spectating": null,
+    "scoped": false,
+    "angle": 0,
+    "x": 3870.9698831278215,
+    "y": 1349.7885051500964,
+    "pan": {
+     "x": 1.7989680341670253e-34,
+     "y": -105.88235294117644
+    },
+    "cursor": {
+     "x": 960,
+     "y": 540
+    },
+    "zoom": 0.4444444444444446,
+    "baseZoom": 0.4444444444444445,
+    "heightFactor": 1.0000000000000002
+   },
+   "viewport": {
+    "width": 1920,
+    "height": 1080
+   },
+   "liveCombat": false,
+   "cameraCycles": false,
+   "override": null,
+   "releasedUnits": 23,
+   "browser": "chromium",
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 1056,
+     "height": 594
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   },
+   "simulationSpeed": 0.9993604093380586,
+   "baseline": "working-tree",
+   "throttle": 1,
+   "scenario": "training-idle",
+   "mixed": true,
+   "quality": "high",
+   "errors": []
+  },
+  "offline-pc-20-prior": {
+   "samples": [
+    {
+     "alive": 20,
+     "wall": 1.0882999999988825,
+     "simulation": 6.11666666666665,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 2.143299999998882,
+     "simulation": 7.183333333333313,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 3.1514000000003723,
+     "simulation": 8.18333333333332,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 4.194599999999627,
+     "simulation": 9.233333333333372,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 5.246299999998882,
+     "simulation": 10.283333333333424,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 6.315900000000372,
+     "simulation": 11.350000000000144,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 7.375199999999255,
+     "simulation": 12.416666666666863,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 8.424,
+     "simulation": 13.466666666666915,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 9.496599999999628,
+     "simulation": 14.533333333333635,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 10.56,
+     "simulation": 15.583333333333687,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 11.656199999999256,
+     "simulation": 16.683333333333668,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 12.737599999999627,
+     "simulation": 17.76666666666694,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 13.822299999998883,
+     "simulation": 18.866666666666877,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 20,
+     "wall": 14.858199999999256,
+     "simulation": 19.90000000000015,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "main",
+      "snapshotAge": 0,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 18,
+      "quads": 633,
+      "uploads": 0,
+      "textureBytes": 20715624,
+      "visibleActors": 20,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    }
+   ],
+   "changedUnits": 0,
+   "deadSamples": 0,
+   "stages": {
+    "setup": {
+     "ms": 24.00000000372529,
+     "count": 216
+    },
+    "map and interest": {
+     "ms": 133.0999999847263,
+     "count": 216
+    },
+    "ground and shadows": {
+     "ms": 428.4999999962747,
+     "count": 216
+    },
+    "units": {
+     "ms": 146.90000000596046,
+     "count": 216
+    },
+    "projectiles/effects": {
+     "ms": 6.8000000063329935,
+     "count": 216
+    },
+    "gpu flush": {
+     "ms": 10.999999990686774,
+     "count": 216
+    },
+    "hud canvas": {
+     "ms": 100.80000000074506,
+     "count": 216
+    }
+   },
+   "wallSeconds": 15.008299999998883,
+   "simulationSeconds": 15.016666666666822,
+   "presentations": 216,
+   "fps": 14.392036406522795,
+   "renderMeanMs": 4.251388888918208,
+   "p99FrameMs": 134.7999999988824,
+   "p95FrameMs": 110.5,
+   "graphics": {
+    "simulationThread": "main",
+    "snapshotAge": 0,
+    "backend": "webgl",
+    "error": null,
+    "contextLost": false,
+    "drawCalls": 18,
+    "quads": 633,
+    "uploads": 0,
+    "textureBytes": 20715624,
+    "visibleActors": 20,
+    "visibleProjectiles": 0,
+    "renderTargetBytes": 2509056
+   },
+   "actors": 20,
+   "camera": {
+    "spectating": null,
+    "scoped": false,
+    "angle": 0,
+    "x": 3870.9698831278215,
+    "y": 1349.7885051500964,
+    "pan": {
+     "x": 1.76492157819663e-33,
+     "y": -105.88235294117644
+    },
+    "cursor": {
+     "x": 960,
+     "y": 540
+    },
+    "zoom": 0.4444444444444446,
+    "baseZoom": 0.4444444444444445,
+    "heightFactor": 1.0000000000000002
+   },
+   "viewport": {
+    "width": 1920,
+    "height": 1080
+   },
+   "liveCombat": false,
+   "cameraCycles": false,
+   "override": null,
+   "releasedUnits": 23,
+   "browser": "chromium",
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 1056,
+     "height": 594
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   },
+   "simulationSpeed": 1.0005574693115102,
+   "baseline": "tmp/baseline/public",
+   "throttle": 1,
+   "scenario": "training-idle",
+   "mixed": true,
+   "quality": "high",
+   "errors": []
+  },
+  "offline-pc-50-candidate": {
+   "samples": [
+    {
+     "alive": 50,
+     "wall": 1.051199999999255,
+     "simulation": 6.733333333333315,
+     "heap": 42100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 404,
+       "stepMs": 1241.5000000428408,
+       "maxStepMs": 64.19999999925494,
+       "publishMs": 70.80000000074506,
+       "publishes": 12,
+       "sampleTime": 7057.89999999851
+      },
+      "snapshotAge": 67,
+      "snapshotWallTime": 1796346977347,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 67,
+      "quads": 2240,
+      "uploads": 5,
+      "textureBytes": 46802304,
+      "instancedParticles": 436,
+      "visibleActors": 50,
+      "visibleProjectiles": 14,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 2.2185999999996273,
+     "simulation": 7.766666666666644,
+     "heap": 42100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 466,
+       "stepMs": 1466.8000000473112,
+       "maxStepMs": 64.19999999925494,
+       "publishMs": 118.70000000298023,
+       "publishes": 23,
+       "sampleTime": 8095.5999999996275
+      },
+      "snapshotAge": 197,
+      "snapshotWallTime": 1796346978385,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 62,
+      "quads": 2629,
+      "uploads": 1,
+      "textureBytes": 46802304,
+      "instancedParticles": 604,
+      "visibleActors": 50,
+      "visibleProjectiles": 21,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 3.2914000000003725,
+     "simulation": 8.31666666666666,
+     "heap": 42100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 499,
+       "stepMs": 1612.4000000488013,
+       "maxStepMs": 64.19999999925494,
+       "publishMs": 148.0000000037253,
+       "publishes": 28,
+       "sampleTime": 8643.199999999255
+      },
+      "snapshotAge": 727,
+      "snapshotWallTime": 1796346978932,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 59,
+      "quads": 2682,
+      "uploads": 0,
+      "textureBytes": 49052304,
+      "instancedParticles": 640,
+      "visibleActors": 50,
+      "visibleProjectiles": 21,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 4.3095999999996275,
+     "simulation": 9.916666666666739,
+     "heap": 42100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 595,
+       "stepMs": 2009.8000000547618,
+       "maxStepMs": 64.19999999925494,
+       "publishMs": 179.00000000558794,
+       "publishes": 34,
+       "sampleTime": 10237.89999999851
+      },
+      "snapshotAge": 145,
+      "snapshotWallTime": 1796346980527,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 70,
+      "quads": 2005,
+      "uploads": 1,
+      "textureBytes": 51302304,
+      "instancedParticles": 380,
+      "visibleActors": 50,
+      "visibleProjectiles": 11,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 5.855300000000745,
+     "simulation": 10.733333333333446,
+     "heap": 42100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 644,
+       "stepMs": 2182.100000049919,
+       "maxStepMs": 64.19999999925494,
+       "publishMs": 226.10000000335276,
+       "publishes": 43,
+       "sampleTime": 11049.599999999627
+      },
+      "snapshotAge": 879,
+      "snapshotWallTime": 1796346981339,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 68,
+      "quads": 2562,
+      "uploads": 0,
+      "textureBytes": 53552304,
+      "instancedParticles": 555,
+      "visibleActors": 50,
+      "visibleProjectiles": 11,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 6.9675,
+     "simulation": 11.96666666666684,
+     "heap": 42100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 718,
+       "stepMs": 2401.800000058487,
+       "maxStepMs": 64.19999999925494,
+       "publishMs": 262.4000000040978,
+       "publishes": 47,
+       "sampleTime": 12285.699999999255
+      },
+      "snapshotAge": 755,
+      "snapshotWallTime": 1796346982575,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 65,
+      "quads": 2611,
+      "uploads": 0,
+      "textureBytes": 55802304,
+      "instancedParticles": 640,
+      "visibleActors": 50,
+      "visibleProjectiles": 14,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 8.020900000000372,
+     "simulation": 13.533333333333585,
+     "heap": 42100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 812,
+       "stepMs": 2715.800000049174,
+       "maxStepMs": 64.19999999925494,
+       "publishMs": 334.7000000048429,
+       "publishes": 57,
+       "sampleTime": 13862.799999998882
+      },
+      "snapshotAge": 232,
+      "snapshotWallTime": 1796346984152,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 66,
+      "quads": 2079,
+      "uploads": 0,
+      "textureBytes": 58052304,
+      "instancedParticles": 353,
+      "visibleActors": 50,
+      "visibleProjectiles": 17,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 9.06,
+     "simulation": 14.733333333333645,
+     "heap": 42100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 884,
+       "stepMs": 2952.1000000461936,
+       "maxStepMs": 64.19999999925494,
+       "publishMs": 370.60000000707805,
+       "publishes": 64,
+       "sampleTime": 15049.39999999851
+      },
+      "snapshotAge": 85,
+      "snapshotWallTime": 1796346985338,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 65,
+      "quads": 2051,
+      "uploads": 0,
+      "textureBytes": 58052304,
+      "instancedParticles": 440,
+      "visibleActors": 50,
+      "visibleProjectiles": 18,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 10.061300000000745,
+     "simulation": 15.70000000000036,
+     "heap": 42100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 942,
+       "stepMs": 3100.000000046566,
+       "maxStepMs": 64.19999999925494,
+       "publishMs": 425.80000000819564,
+       "publishes": 75,
+       "sampleTime": 16016
+      },
+      "snapshotAge": 119,
+      "snapshotWallTime": 1796346986305,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 68,
+      "quads": 2225,
+      "uploads": 0,
+      "textureBytes": 58052304,
+      "instancedParticles": 453,
+      "visibleActors": 50,
+      "visibleProjectiles": 0,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 11.272900000000373,
+     "simulation": 16.783333333333662,
+     "heap": 42100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1007,
+       "stepMs": 3263.8000000547618,
+       "maxStepMs": 64.19999999925494,
+       "publishMs": 465.80000000819564,
+       "publishes": 84,
+       "sampleTime": 17101.299999998882
+      },
+      "snapshotAge": 246,
+      "snapshotWallTime": 1796346987390,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 66,
+      "quads": 2133,
+      "uploads": 0,
+      "textureBytes": 58052304,
+      "instancedParticles": 401,
+      "visibleActors": 50,
+      "visibleProjectiles": 18,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 49,
+     "wall": 12.359800000000744,
+     "simulation": 17.966666666666928,
+     "heap": 42100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1078,
+       "stepMs": 3469.3000000547618,
+       "maxStepMs": 64.19999999925494,
+       "publishMs": 506.1000000089407,
+       "publishes": 92,
+       "sampleTime": 18297.599999999627
+      },
+      "snapshotAge": 136,
+      "snapshotWallTime": 1796346988587,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 48,
+      "quads": 2585,
+      "uploads": 1,
+      "textureBytes": 58052304,
+      "instancedParticles": 640,
+      "visibleActors": 50,
+      "visibleProjectiles": 22,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 46,
+     "wall": 13.414300000000745,
+     "simulation": 19.033333333333534,
+     "heap": 42100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1142,
+       "stepMs": 3713.400000050664,
+       "maxStepMs": 64.19999999925494,
+       "publishMs": 576.7000000085682,
+       "publishes": 100,
+       "sampleTime": 19354.699999999255
+      },
+      "snapshotAge": 133,
+      "snapshotWallTime": 1796346989644,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 72,
+      "quads": 2225,
+      "uploads": 0,
+      "textureBytes": 58052304,
+      "instancedParticles": 489,
+      "visibleActors": 50,
+      "visibleProjectiles": 22,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 44,
+     "wall": 14.532800000000744,
+     "simulation": 20.150000000000137,
+     "heap": 42100000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1209,
+       "stepMs": 3921.300000049174,
+       "maxStepMs": 64.19999999925494,
+       "publishMs": 623.100000007078,
+       "publishes": 109,
+       "sampleTime": 20469.199999999255
+      },
+      "snapshotAge": 138,
+      "snapshotWallTime": 1796346990758,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 69,
+      "quads": 1508,
+      "uploads": 0,
+      "textureBytes": 58052304,
+      "instancedParticles": 179,
+      "visibleActors": 48,
+      "visibleProjectiles": 7,
+      "renderTargetBytes": 2509056
+     }
+    }
+   ],
+   "changedUnits": 0,
+   "deadSamples": 11,
+   "stages": {
+    "setup": {
+     "ms": 14.90000000409782,
+     "count": 119
+    },
+    "map and interest": {
+     "ms": 196.80000000074506,
+     "count": 119
+    },
+    "ground and shadows": {
+     "ms": 678.4999999944121,
+     "count": 119
+    },
+    "units": {
+     "ms": 1479.500000005588,
+     "count": 119
+    },
+    "projectiles/effects": {
+     "ms": 344.4999999962747,
+     "count": 119
+    },
+    "gpu flush": {
+     "ms": 2.3999999966472387,
+     "count": 119
+    },
+    "hud canvas": {
+     "ms": 72.19999999925494,
+     "count": 119
+    }
+   },
+   "wallSeconds": 15.128900000000373,
+   "simulationSeconds": 15.050000000000118,
+   "presentations": 119,
+   "fps": 7.865740404127006,
+   "renderMeanMs": 24.073109243675564,
+   "p99FrameMs": 827.9000000003725,
+   "p95FrameMs": 287.09999999962747,
+   "graphics": {
+    "simulationThread": "worker",
+    "simulationMetrics": {
+     "ticks": 1245,
+     "stepMs": 4070.800000049174,
+     "maxStepMs": 64.19999999925494,
+     "publishMs": 649.9000000078231,
+     "publishes": 113,
+     "sampleTime": 21071.799999998882
+    },
+    "snapshotAge": 131,
+    "snapshotWallTime": 1796346991361,
+    "backend": "webgl",
+    "error": null,
+    "contextLost": false,
+    "drawCalls": 66,
+    "quads": 1931,
+    "uploads": 0,
+    "textureBytes": 58052304,
+    "instancedParticles": 429,
+    "visibleActors": 46,
+    "visibleProjectiles": 7,
+    "renderTargetBytes": 2509056
+   },
+   "actors": 50,
+   "camera": {
+    "spectating": null,
+    "scoped": false,
+    "angle": 0,
+    "x": 4683.650179824218,
+    "y": 2897.6552639880974,
+    "pan": {
+     "x": 2.458990808811439e-15,
+     "y": -105.88235294117645
+    },
+    "cursor": {
+     "x": 960,
+     "y": 540
+    },
+    "zoom": 0.4444444444444445,
+    "baseZoom": 0.4444444444444445,
+    "heightFactor": 1
+   },
+   "workerVariant": "working-tree",
+   "viewport": {
+    "width": 1920,
+    "height": 1080
+   },
+   "liveCombat": false,
+   "cameraCycles": false,
+   "override": null,
+   "releasedUnits": 23,
+   "browser": "chromium",
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 1056,
+     "height": 594
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   },
+   "simulationSpeed": 0.9947848158160704,
+   "baseline": "working-tree",
+   "throttle": 1,
+   "scenario": "dense",
+   "mixed": true,
+   "quality": "high",
+   "errors": []
+  },
+  "offline-pc-50-prior": {
+   "samples": [
+    {
+     "alive": 50,
+     "wall": 1.0356999999992549,
+     "simulation": 7.583333333333312,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 455,
+       "stepMs": 1373.3000000044703,
+       "maxStepMs": 45,
+       "publishMs": 109,
+       "publishes": 21,
+       "sampleTime": 7855.799999998882
+      },
+      "snapshotAge": 213,
+      "snapshotWallTime": 1796346946891,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 55,
+      "quads": 2060,
+      "uploads": 0,
+      "textureBytes": 67468800,
+      "instancedParticles": 391,
+      "visibleActors": 50,
+      "visibleProjectiles": 18,
+      "renderTargetBytes": 4064256
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 2.7054000000003726,
+     "simulation": 8.149999999999984,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 489,
+       "stepMs": 1490.9000000003725,
+       "maxStepMs": 45,
+       "publishMs": 119.39999999850988,
+       "publishes": 23,
+       "sampleTime": 8419.5
+      },
+      "snapshotAge": 1319,
+      "snapshotWallTime": 1796346947454,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 77,
+      "quads": 2567,
+      "uploads": 35,
+      "textureBytes": 75579456,
+      "instancedParticles": 640,
+      "visibleActors": 50,
+      "visibleProjectiles": 36,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 3.7619000000003724,
+     "simulation": 10.450000000000099,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 627,
+       "stepMs": 2077.3000000100583,
+       "maxStepMs": 49.100000001490116,
+       "publishMs": 137.90000000037253,
+       "publishes": 27,
+       "sampleTime": 10720.5
+      },
+      "snapshotAge": 75,
+      "snapshotWallTime": 1796346949755,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 88,
+      "quads": 2365,
+      "uploads": 3,
+      "textureBytes": 77829456,
+      "instancedParticles": 588,
+      "visibleActors": 50,
+      "visibleProjectiles": 10,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 4.7693000000007455,
+     "simulation": 11.500000000000151,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 690,
+       "stepMs": 2261.400000004098,
+       "maxStepMs": 49.100000001490116,
+       "publishMs": 183.50000000186265,
+       "publishes": 38,
+       "sampleTime": 11770.89999999851
+      },
+      "snapshotAge": 31,
+      "snapshotWallTime": 1796346950806,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 76,
+      "quads": 2355,
+      "uploads": 0,
+      "textureBytes": 80079456,
+      "instancedParticles": 457,
+      "visibleActors": 50,
+      "visibleProjectiles": 8,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 5.8335,
+     "simulation": 12.466666666666866,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 748,
+       "stepMs": 2450.200000008568,
+       "maxStepMs": 49.100000001490116,
+       "publishMs": 223.2000000011176,
+       "publishes": 49,
+       "sampleTime": 12738
+      },
+      "snapshotAge": 128,
+      "snapshotWallTime": 1796346951773,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 75,
+      "quads": 2518,
+      "uploads": 0,
+      "textureBytes": 82329456,
+      "instancedParticles": 530,
+      "visibleActors": 50,
+      "visibleProjectiles": 15,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 7.205199999999255,
+     "simulation": 12.916666666666888,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 775,
+       "stepMs": 2567.6000000089407,
+       "maxStepMs": 49.100000001490116,
+       "publishMs": 232.8000000026077,
+       "publishes": 51,
+       "sampleTime": 13200.099999999627
+      },
+      "snapshotAge": 1038,
+      "snapshotWallTime": 1796346952235,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 62,
+      "quads": 2509,
+      "uploads": 0,
+      "textureBytes": 82329456,
+      "instancedParticles": 612,
+      "visibleActors": 50,
+      "visibleProjectiles": 9,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 8.388099999999627,
+     "simulation": 14.90000000000032,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 894,
+       "stepMs": 2817.299999985844,
+       "maxStepMs": 49.100000001490116,
+       "publishMs": 275.5000000037253,
+       "publishes": 59,
+       "sampleTime": 15169.5
+      },
+      "snapshotAge": 252,
+      "snapshotWallTime": 1796346954204,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 58,
+      "quads": 2011,
+      "uploads": 0,
+      "textureBytes": 82329456,
+      "instancedParticles": 435,
+      "visibleActors": 50,
+      "visibleProjectiles": 11,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 9.394300000000745,
+     "simulation": 16.01666666666704,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 961,
+       "stepMs": 2992.5999999884516,
+       "maxStepMs": 49.100000001490116,
+       "publishMs": 330.5000000037253,
+       "publishes": 70,
+       "sampleTime": 16287.699999999255
+      },
+      "snapshotAge": 139,
+      "snapshotWallTime": 1796346955323,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 65,
+      "quads": 1863,
+      "uploads": 0,
+      "textureBytes": 82329456,
+      "instancedParticles": 313,
+      "visibleActors": 50,
+      "visibleProjectiles": 22,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 50,
+     "wall": 10.423699999999254,
+     "simulation": 17.050000000000313,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1023,
+       "stepMs": 3253.499999990687,
+       "maxStepMs": 49.100000001490116,
+       "publishMs": 367.30000000447035,
+       "publishes": 77,
+       "sampleTime": 17323.199999999255
+      },
+      "snapshotAge": 133,
+      "snapshotWallTime": 1796346956358,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 62,
+      "quads": 2275,
+      "uploads": 0,
+      "textureBytes": 82329456,
+      "instancedParticles": 572,
+      "visibleActors": 50,
+      "visibleProjectiles": 13,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 49,
+     "wall": 11.552199999999255,
+     "simulation": 18.166666666666917,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1090,
+       "stepMs": 3476.3999999947846,
+       "maxStepMs": 49.100000001490116,
+       "publishMs": 395.300000006333,
+       "publishes": 83,
+       "sampleTime": 18442.599999999627
+      },
+      "snapshotAge": 142,
+      "snapshotWallTime": 1796346957478,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 57,
+      "quads": 2059,
+      "uploads": 0,
+      "textureBytes": 82329456,
+      "instancedParticles": 513,
+      "visibleActors": 50,
+      "visibleProjectiles": 15,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 46,
+     "wall": 12.608400000000373,
+     "simulation": 19.216666666666857,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1153,
+       "stepMs": 3696.6999999973923,
+       "maxStepMs": 49.100000001490116,
+       "publishMs": 450.800000006333,
+       "publishes": 91,
+       "sampleTime": 19493.699999999255
+      },
+      "snapshotAge": 147,
+      "snapshotWallTime": 1796346958529,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 80,
+      "quads": 2471,
+      "uploads": 0,
+      "textureBytes": 82329456,
+      "instancedParticles": 617,
+      "visibleActors": 49,
+      "visibleProjectiles": 18,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 44,
+     "wall": 13.732599999999627,
+     "simulation": 20.316666666666794,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1219,
+       "stepMs": 3923.7999999988824,
+       "maxStepMs": 49.100000001490116,
+       "publishMs": 506.9000000078231,
+       "publishes": 99,
+       "sampleTime": 20600.099999999627
+      },
+      "snapshotAge": 165,
+      "snapshotWallTime": 1796346959635,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 80,
+      "quads": 2095,
+      "uploads": 9,
+      "textureBytes": 84579456,
+      "instancedParticles": 415,
+      "visibleActors": 48,
+      "visibleProjectiles": 9,
+      "renderTargetBytes": 2509056
+     }
+    },
+    {
+     "alive": 43,
+     "wall": 15.024400000000373,
+     "simulation": 20.83333333333343,
+     "heap": 37300000,
+     "graphics": {
+      "simulationThread": "worker",
+      "simulationMetrics": {
+       "ticks": 1250,
+       "stepMs": 4031.900000002235,
+       "maxStepMs": 49.100000001490116,
+       "publishMs": 522.600000007078,
+       "publishes": 102,
+       "sampleTime": 21114.39999999851
+      },
+      "snapshotAge": 943,
+      "snapshotWallTime": 1796346960149,
+      "backend": "webgl",
+      "error": null,
+      "contextLost": false,
+      "drawCalls": 78,
+      "quads": 1964,
+      "uploads": 0,
+      "textureBytes": 84579456,
+      "instancedParticles": 381,
+      "visibleActors": 46,
+      "visibleProjectiles": 20,
+      "renderTargetBytes": 2509056
+     }
+    }
+   ],
+   "changedUnits": 0,
+   "deadSamples": 18,
+   "stages": {
+    "setup": {
+     "ms": 16.099999986588955,
+     "count": 95
+    },
+    "map and interest": {
+     "ms": 162.7000000141561,
+     "count": 95
+    },
+    "ground and shadows": {
+     "ms": 1288.599999986589,
+     "count": 95
+    },
+    "units": {
+     "ms": 489.2000000104308,
+     "count": 95
+    },
+    "projectiles/effects": {
+     "ms": 229.49999999254942,
+     "count": 95
+    },
+    "gpu flush": {
+     "ms": 2.400000002235174,
+     "count": 95
+    },
+    "hud canvas": {
+     "ms": 44.19999999180436,
+     "count": 95
+    }
+   },
+   "wallSeconds": 15.024800000000745,
+   "simulationSeconds": 14.116666666666784,
+   "presentations": 95,
+   "fps": 6.322879505883292,
+   "renderMeanMs": 24.312631578880705,
+   "p99FrameMs": 1315.9000000003725,
+   "p95FrameMs": 374.7999999988824,
+   "graphics": {
+    "simulationThread": "worker",
+    "simulationMetrics": {
+     "ticks": 1250,
+     "stepMs": 4031.900000002235,
+     "maxStepMs": 49.100000001490116,
+     "publishMs": 522.600000007078,
+     "publishes": 102,
+     "sampleTime": 21114.39999999851
+    },
+    "snapshotAge": 943,
+    "snapshotWallTime": 1796346960149,
+    "backend": "webgl",
+    "error": null,
+    "contextLost": false,
+    "drawCalls": 78,
+    "quads": 1964,
+    "uploads": 0,
+    "textureBytes": 84579456,
+    "instancedParticles": 381,
+    "visibleActors": 46,
+    "visibleProjectiles": 20,
+    "renderTargetBytes": 2509056
+   },
+   "actors": 50,
+   "camera": {
+    "spectating": null,
+    "scoped": false,
+    "angle": 0,
+    "x": 4641.103947829471,
+    "y": 2844.582618440146,
+    "pan": {
+     "x": 3.875328092449138e-13,
+     "y": -105.8823529411762
+    },
+    "cursor": {
+     "x": 960,
+     "y": 540
+    },
+    "zoom": 0.4444444444444445,
+    "baseZoom": 0.4444444444444445,
+    "heightFactor": 1
+   },
+   "workerVariant": "tmp/baseline/public",
+   "viewport": {
+    "width": 1920,
+    "height": 1080
+   },
+   "liveCombat": false,
+   "cameraCycles": false,
+   "override": null,
+   "releasedUnits": 23,
+   "browser": "chromium",
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 1056,
+     "height": 594
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   },
+   "simulationSpeed": 0.9395577090321392,
+   "baseline": "tmp/baseline/public",
+   "throttle": 1,
+   "scenario": "dense",
+   "mixed": true,
+   "quality": "high",
+   "errors": []
+  }
+ },
+ "microbenchmarks": {
+  "poses": 10260,
+  "clips": 570,
+  "grid": {
+   "label": "108000 obstacle queries",
+   "results": [
+    {
+     "variant": "baseline",
+     "ms": 41.349279000000024,
+     "checksum": 149400
+    },
+    {
+     "variant": "candidate",
+     "ms": 19.220316000000366,
+     "checksum": 149400
+    },
+    {
+     "variant": "candidate",
+     "ms": 16.477244000000155,
+     "checksum": 149400
+    },
+    {
+     "variant": "baseline",
+     "ms": 37.003349999999955,
+     "checksum": 149400
+    },
+    {
+     "variant": "baseline",
+     "ms": 33.67853299999979,
+     "checksum": 149400
+    },
+    {
+     "variant": "candidate",
+     "ms": 30.97817400000031,
+     "checksum": 149400
+    },
+    {
+     "variant": "candidate",
+     "ms": 28.499749000000065,
+     "checksum": 149400
+    },
+    {
+     "variant": "baseline",
+     "ms": 34.01993999999968,
+     "checksum": 149400
+    },
+    {
+     "variant": "baseline",
+     "ms": 35.55760099999998,
+     "checksum": 149400
+    },
+    {
+     "variant": "candidate",
+     "ms": 29.968879000000015,
+     "checksum": 149400
+    },
+    {
+     "variant": "candidate",
+     "ms": 27.3492769999998,
+     "checksum": 149400
+    },
+    {
+     "variant": "baseline",
+     "ms": 38.467327000000296,
+     "checksum": 149400
+    }
+   ]
+  },
+  "idle": {
+   "label": "90000 idle poses",
+   "results": [
+    {
+     "variant": "baseline",
+     "ms": 317.85893099999976,
+     "checksum": -5597.926065162491
+    },
+    {
+     "variant": "candidate",
+     "ms": 178.55964300000005,
+     "checksum": -5597.926065162491
+    },
+    {
+     "variant": "candidate",
+     "ms": 177.9267289999998,
+     "checksum": -5597.926065162491
+    },
+    {
+     "variant": "baseline",
+     "ms": 207.6607079999999,
+     "checksum": -5597.926065162491
+    }
+   ]
+  },
+  "mixed": {
+   "label": "90000 mixed poses",
+   "results": [
+    {
+     "variant": "baseline",
+     "ms": 252.23863399999982,
+     "checksum": -59106.98830409519
+    },
+    {
+     "variant": "candidate",
+     "ms": 210.31685000000016,
+     "checksum": -59106.98830409519
+    },
+    {
+     "variant": "candidate",
+     "ms": 197.61685899999975,
+     "checksum": -59106.98830409519
+    },
+    {
+     "variant": "baseline",
+     "ms": 266.3804100000002,
+     "checksum": -59106.98830409519
+    }
+   ]
+  }
+ },
+ "trainingAblation": {
+  "errors": [],
+  "results": [
+   {
+    "mode": "full",
+    "fps": 32.083217089791965,
+    "p95": 50.09999999962747,
+    "cpu": 2.008695652158873,
+    "visible": 20,
+    "zoom": 0.4444444444444446
+   },
+   {
+    "mode": "terrain",
+    "fps": 30.33788071066438,
+    "p95": 72.09999999962747,
+    "cpu": 3.2300653594661672,
+    "visible": 20,
+    "zoom": 0.4444444444444446
+   },
+   {
+    "mode": "shadow",
+    "fps": 32.11227402473953,
+    "p95": 63.59999999962747,
+    "cpu": 2.4320987654608435,
+    "visible": 20,
+    "zoom": 0.4444444444444446
+   },
+   {
+    "mode": "body",
+    "fps": 28.59199424161022,
+    "p95": 60.60000000055879,
+    "cpu": 1.8251748251162105,
+    "visible": 20,
+    "zoom": 0.4444444444444446
+   },
+   {
+    "mode": "hud",
+    "fps": 29.13299411353886,
+    "p95": 58.40000000037253,
+    "cpu": 2.6965753424606502,
+    "visible": 20,
+    "zoom": 0.4444444444444446
+   },
+   {
+    "mode": "full",
+    "fps": 22.553539708201946,
+    "p95": 87.70000000018626,
+    "cpu": 2.9469026548425314,
+    "visible": 20,
+    "zoom": 0.4444444444444446
+   },
+   {
+    "mode": "hud",
+    "fps": 33.53695053300171,
+    "p95": 49.200000000186265,
+    "cpu": 2.841071428636843,
+    "visible": 20,
+    "zoom": 0.4444444444444446
+   },
+   {
+    "mode": "body",
+    "fps": 34.190426680526905,
+    "p95": 54,
+    "cpu": 1.5421052631644303,
+    "visible": 20,
+    "zoom": 0.4444444444444446
+   },
+   {
+    "mode": "shadow",
+    "fps": 36.88418366329588,
+    "p95": 51.39999999944121,
+    "cpu": 1.8545945946127176,
+    "visible": 20,
+    "zoom": 0.4444444444444446
+   },
+   {
+    "mode": "terrain",
+    "fps": 30.513342108410978,
+    "p95": 60.30000000074506,
+    "cpu": 2.873856209133283,
+    "visible": 20,
+    "zoom": 0.4444444444444446
+   },
+   {
+    "mode": "full",
+    "fps": 25.0736289102912,
+    "p95": 76.80000000074506,
+    "cpu": 3.60555555556886,
+    "visible": 20,
+    "zoom": 0.4444444444444446
+   }
+  ]
+ },
+ "msaaExploration": [
+  {
+   "name": "offline-msaa-dense-fixed-res-1796346024",
+   "fps": 16.029151151908266,
+   "renderMeanMs": 10.860869565249786,
+   "p95FrameMs": 122.30000000074506,
+   "simulationSpeed": 0.9989181152638865,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 633,
+     "height": 293
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   }
+  },
+  {
+   "name": "offline-msaa-dense-fixed-res-1796346106",
+   "fps": 9.997800483893357,
+   "renderMeanMs": 19.721999999973924,
+   "p95FrameMs": 343.59999999962747,
+   "simulationSpeed": 1.0031126485506714,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 633,
+     "height": 293
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   }
+  },
+  {
+   "name": "offline-msaa-dense-no-msaa-1796346055",
+   "fps": 20.25927884951135,
+   "renderMeanMs": 11.392610837453105,
+   "p95FrameMs": 104.70000000018626,
+   "simulationSpeed": 0.9946673852223495,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 633,
+     "height": 293
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   }
+  },
+  {
+   "name": "offline-msaa-dense-no-msaa-1796346079",
+   "fps": 14.110913755673968,
+   "renderMeanMs": 10.767132867108119,
+   "p95FrameMs": 209.29999999981374,
+   "simulationSpeed": 0.9538846128544507,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 633,
+     "height": 293
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   }
+  },
+  {
+   "name": "offline-msaa-idle-fixed-res-1796345891",
+   "fps": 33.33200271446436,
+   "renderMeanMs": 3.1583832335201074,
+   "p95FrameMs": 57.5,
+   "simulationSpeed": 1.0012907003048015,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 633,
+     "height": 293
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   }
+  },
+  {
+   "name": "offline-msaa-idle-fixed-res-1796345991",
+   "fps": 12.458129135521725,
+   "renderMeanMs": 6.021192052981366,
+   "p95FrameMs": 240.59999999962747,
+   "simulationSpeed": 0.6091557623660357,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 633,
+     "height": 293
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   }
+  },
+  {
+   "name": "offline-msaa-idle-no-msaa-1796345917",
+   "fps": 21.792103334191005,
+   "renderMeanMs": 3.9459090909412637,
+   "p95FrameMs": 74.29999999981374,
+   "simulationSpeed": 0.6636686015412889,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 633,
+     "height": 293
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   }
+  },
+  {
+   "name": "offline-msaa-idle-no-msaa-1796345949",
+   "fps": 33.07387164140206,
+   "renderMeanMs": 2.6441087613523773,
+   "p95FrameMs": 67.09999999962747,
+   "simulationSpeed": 1.0008759746466924,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 633,
+     "height": 293
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   }
+  },
+  {
+   "name": "offline-msaa-spread-fixed-res-1796346136",
+   "fps": 17.086363802493473,
+   "renderMeanMs": 17.96203208553859,
+   "p95FrameMs": 207.5,
+   "simulationSpeed": 0.959394758963571,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 633,
+     "height": 293
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   }
+  },
+  {
+   "name": "offline-msaa-spread-fixed-res-1796346221",
+   "fps": 14.360047157685965,
+   "renderMeanMs": 29.915432098701043,
+   "p95FrameMs": 272.09999999962747,
+   "simulationSpeed": 0.8834679218412065,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 633,
+     "height": 293
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   }
+  },
+  {
+   "name": "offline-msaa-spread-no-msaa-1796346162",
+   "fps": 19.7342580972723,
+   "renderMeanMs": 19.46796116505035,
+   "p95FrameMs": 137.20000000018626,
+   "simulationSpeed": 1.0106622472147087,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 633,
+     "height": 293
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   }
+  },
+  {
+   "name": "offline-msaa-spread-no-msaa-1796346189",
+   "fps": 17.042717943017454,
+   "renderMeanMs": 16.686956521746218,
+   "p95FrameMs": 209.5,
+   "simulationSpeed": 0.9354970175243623,
+   "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "devicePixelRatio": 1,
+    "canvas": {
+     "width": 633,
+     "height": 293
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   }
+  }
+ ],
+ "combatTraces": [
+  {
+   "scenario": "dense-ai",
+   "trace": "b1b89443a43d7ae824192f7a7c35e0cce8b27d1867b615fbd3815da3a66c257b",
+   "mean": 2.6380014449999902,
+   "p95": 5.745656999999937,
+   "max": 28.922031999999945,
+   "projectilesMax": 9,
+   "ai": {
+    "pathMs": 1.2093850000001112,
+    "paths": 4,
+    "totalMs": 95.98081199999842,
+    "decisions": 4401
+   }
+  },
+  {
+   "scenario": "spread-ai",
+   "trace": "efaca0173430c91c1c04f1103803da3813a2dccf1e8e6f9ce2855bd711abeb8e",
+   "mean": 3.2580506150000033,
+   "p95": 4.869029999999839,
+   "max": 9.714191000000028,
+   "projectilesMax": 69,
+   "ai": {
+    "pathMs": 3.0109870000001138,
+    "paths": 21,
+    "totalMs": 134.496997000007,
+    "decisions": 5359
+   }
+  },
+  {
+   "scenario": "melee",
+   "trace": "c4b3cb80d059f7391e005cd9bd0a9126d4d0474c91dfb9fe8a44720d1609f7fb",
+   "mean": 0.5622139099999663,
+   "p95": 1.0900360000000546,
+   "max": 1.8988049999998111,
+   "projectilesMax": 0,
+   "ai": {}
+  },
+  {
+   "scenario": "missiles",
+   "trace": "5f531dfb9e81f913cb33e7c6654693d06dcf269d4661ef6348291e71a40bfb88",
+   "mean": 2.281183795000013,
+   "p95": 4.052071000000069,
+   "max": 9.15844399999969,
+   "projectilesMax": 310,
+   "ai": {}
+  },
+  {
+   "scenario": "explosions",
+   "trace": "c61e40354b04e17ba7d1aa57b7cc123bddc3fef3250bee77ddb3692358f3c058",
+   "mean": 1.9368888650000144,
+   "p95": 3.7200940000002447,
+   "max": 20.238636000000042,
+   "projectilesMax": 350,
+   "ai": {}
+  }
+ ],
+ "vertexStreamExploration": {
+  "idle": {
+   "errors": [],
+   "results": [
+    {
+     "mode": false,
+     "fps": 37.12314384280613,
+     "p95": 44.79999999888241,
+     "cpu": 2.259932659961509,
+     "quads": 477,
+     "draws": 19,
+     "visible": 20,
+     "zoom": 0.4444444444444446
+    },
+    {
+     "mode": true,
+     "fps": 39.75,
+     "p95": 36.69999999925494,
+     "cpu": 1.9610062893245768,
+     "quads": 477,
+     "draws": 19,
+     "visible": 20,
+     "zoom": 0.4444444444444446
+    },
+    {
+     "mode": true,
+     "fps": 38.86868383887256,
+     "p95": 39.80000000074506,
+     "cpu": 2.124115755661747,
+     "quads": 477,
+     "draws": 19,
+     "visible": 20,
+     "zoom": 0.4444444444444446
+    },
+    {
+     "mode": false,
+     "fps": 33.214709371293004,
+     "p95": 61.59999999962747,
+     "cpu": 2.693233082750182,
+     "quads": 477,
+     "draws": 19,
+     "visible": 20,
+     "zoom": 0.4444444444444446
+    },
+    {
+     "mode": true,
+     "fps": 38.59508880616983,
+     "p95": 40.600000001490116,
+     "cpu": 1.7974110032374515,
+     "quads": 477,
+     "draws": 19,
+     "visible": 20,
+     "zoom": 0.4444444444444446
+    },
+    {
+     "mode": false,
+     "fps": 39.46349626595216,
+     "p95": 39.19999999925494,
+     "cpu": 1.7778481011974472,
+     "quads": 477,
+     "draws": 19,
+     "visible": 20,
+     "zoom": 0.4444444444444446
+    },
+    {
+     "mode": false,
+     "fps": 37.42188182170069,
+     "p95": 44.40000000037253,
+     "cpu": 2.0770000000546376,
+     "quads": 477,
+     "draws": 19,
+     "visible": 20,
+     "zoom": 0.4444444444444446
+    },
+    {
+     "mode": true,
+     "fps": 40.26025826394401,
+     "p95": 38.09999999962747,
+     "cpu": 1.6739938079953285,
+     "quads": 477,
+     "draws": 19,
+     "visible": 20,
+     "zoom": 0.4444444444444446
+    }
+   ]
+  },
+  "dense": {
+   "errors": [],
+   "results": [
+    {
+     "mode": false,
+     "fps": 14.819058055837145,
+     "p95": 129.89999999850988,
+     "cpu": 11.805042016859941,
+     "quads": 2363,
+     "draws": 86,
+     "visible": 50,
+     "zoom": 0.4444444444444445
+    },
+    {
+     "mode": true,
+     "fps": 14.857913399588398,
+     "p95": 110.5,
+     "cpu": 9.649579831876425,
+     "quads": 1789,
+     "draws": 66,
+     "visible": 42,
+     "zoom": 0.4444444444444445
+    },
+    {
+     "mode": true,
+     "fps": 17.06378367606371,
+     "p95": 117.09999999962747,
+     "cpu": 9.312408759129527,
+     "quads": 2091,
+     "draws": 72,
+     "visible": 39,
+     "zoom": 0.4444444444444445
+    },
+    {
+     "mode": false,
+     "fps": 17.8120825293149,
+     "p95": 100.80000000074506,
+     "cpu": 8.475694444470314,
+     "quads": 1476,
+     "draws": 59,
+     "visible": 38,
+     "zoom": 0.4444444444444445
+    },
+    {
+     "mode": true,
+     "fps": 14.775413711584601,
+     "p95": 177.40000000037253,
+     "cpu": 8.180000000121073,
+     "quads": 1032,
+     "draws": 58,
+     "visible": 36,
+     "zoom": 0.4444444444444445
+    },
+    {
+     "mode": false,
+     "fps": 20.485188587888615,
+     "p95": 91.19999999925494,
+     "cpu": 7.139999999907432,
+     "quads": 1201,
+     "draws": 58,
+     "visible": 34,
+     "zoom": 0.4444444444444445
+    },
+    {
+     "mode": false,
+     "fps": 20.263298566652274,
+     "p95": 91.5,
+     "cpu": 7.521472392683746,
+     "quads": 1251,
+     "draws": 55,
+     "visible": 32,
+     "zoom": 0.4444444444444445
+    },
+    {
+     "mode": true,
+     "fps": 19.051888378349858,
+     "p95": 107.30000000074506,
+     "cpu": 8.729411764849537,
+     "quads": 1117,
+     "draws": 51,
+     "visible": 32,
+     "zoom": 0.4444444444444445
+    }
+   ]
+  }
+ }
+}

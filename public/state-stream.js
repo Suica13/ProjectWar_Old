@@ -10,22 +10,22 @@ function sameValue(a,b){
  if(Object.getPrototypeOf(a)!==Object.prototype||Object.getPrototypeOf(b)!==Object.prototype)return JSON.stringify(a)===JSON.stringify(b);
  let count=0;for(const key in a){if(!Object.hasOwn(b,key)||!sameValue(a[key],b[key]))return false;count++;}for(const key in b)count--;return count===0;
 }
-function changes(before, after) {
+function changes(before, after, includeKey) {
   const set = {}, remove = [];
   for (const key of Object.keys(after)) {
     const value = after[key], old = before[key];
-    if (value === old) continue;
+    if (value === old || (includeKey && !includeKey(key))) continue;
     if (value && typeof value === "object" && sameValue(value,old)) continue;
     set[key] = value;
   }
   for (const key of Object.keys(before)) if (!(key in after)) remove.push(key);
   return [set, remove];
 }
-export function stateDelta(before, after, actorCache) {
+export function stateDelta(before, after, actorCache, includeActorKey) {
   const { actors: prior, events: oldEvents, ...oldFields } = before;
   const { actors, events, ...fields } = after;
   let actorChanges=actorCache?.get(prior);
-  if(!actorChanges){const byId=new Map(prior.map(actor=>[actor.id,actor]));actorChanges=actors.map(actor=>[actor.id,...changes(byId.get(actor.id)||{},actor)]);actorCache?.set(prior,actorChanges);}
+  if(!actorChanges){const byId=new Map(prior.map(actor=>[actor.id,actor]));actorChanges=actors.map(actor=>[actor.id,...changes(byId.get(actor.id)||{},actor,includeActorKey)]);actorCache?.set(prior,actorChanges);}
   return {
     fields: changes(oldFields, fields),
     // World appends immutable events with increasing IDs and expires a prefix.
@@ -53,25 +53,46 @@ export function restoreState(before, delta) {
 // Live projectiles retain creation order. Straight flight is deterministic
 // between snapshots. The server still decides hits, expiration and guidance.
 export function flightDelta(before, after,actorCache) {
-  const { projectiles: prior, ...left } = before;
-  const { projectiles: current, ...right } = after;
-  const delta = stateDelta(left, right,actorCache);
+  const {projectiles:prior,...left}=before, {projectiles:current,...right}=after;
+  const delta=stateDelta(left,right,actorCache);
+  delta.flight=projectileChanges(prior,current,after.time-before.time);
+  return delta;
+}
+
+// One encoder per shared broadcast. Interest views share every field except projectiles.
+// Distinct snapshot actor arrays identify the send frame each peer actually received.
+export function createViewPatchEncoder(snapshot) {
+  const {projectiles,...fields}=snapshot;
+  const prefixes=new WeakMap();
+  return (before,visibleProjectiles)=>{
+    let prefix=prefixes.get(before.actors);
+    if(prefix===undefined){
+      const {projectiles:oldProjectiles,...oldFields}=before;
+      const common=JSON.stringify(stateDelta(oldFields,fields));
+      prefix=common.slice(0,-1)+',"flight":';
+      prefixes.set(before.actors,prefix);
+    }
+    const flight=projectileChanges(before.projectiles,visibleProjectiles,snapshot.time-before.time);
+    return prefix+JSON.stringify(flight)+'}';
+  };
+}
+
+function projectileChanges(prior,current,dt) {
   const remaining = new Map(prior.map(p => [p.id,p]));
   const born = [], corrected = [];
-  const dt = after.time - before.time;
   for (const p of current) {
     const old = remaining.get(p.id);
     if (!old) { born.push(p); continue; }
     remaining.delete(p.id);
-    const projected = advanceFlight(old, dt);
     if (p.target || p.groundTarget || p.hp !== old.hp || p.angle !== old.angle ||
-        Math.abs(projected.x-p.x) > .001 || Math.abs(projected.y-p.y) > .001 ||
-        Math.abs(projected.life-p.life) > .00001) corrected.push(p);
+        Math.abs(old.x+Math.cos(old.angle)*old.speed*dt-p.x) > .001 ||
+        Math.abs(old.y+Math.sin(old.angle)*old.speed*dt-p.y) > .001 ||
+        Math.abs(old.life-dt-p.life) > .00001) corrected.push(p);
   }
-  delta.flight = { born, corrected, removed:[...remaining.keys()] };
+  const flight = { born, corrected, removed:[...remaining.keys()] };
   // Re-entering an interest view can introduce an older projectile before survivors.
-  if(born.length && born[0].id < (prior.at(-1)?.id ?? -Infinity))delta.flight.order=current.map(p=>p.id);
-  return delta;
+  if(born.length && born[0].id < (prior.at(-1)?.id ?? -Infinity))flight.order=current.map(p=>p.id);
+  return flight;
 }
 function advanceFlight(p, dt) {
   return { ...p, x:p.x + Math.cos(p.angle)*p.speed*dt,

@@ -10,6 +10,7 @@ public class MainActivity extends Activity {
  @Override public GeckoResult<GeckoSession> onNewSession(GeckoSession s,String uri){return GeckoResult.fromValue(null);}
  });
  session.setPermissionDelegate(new GeckoSession.PermissionDelegate(){@Override public GeckoResult<Integer> onContentPermissionRequest(GeckoSession s,ContentPermission p){boolean media=p.permission==PERMISSION_AUTOPLAY_AUDIBLE||p.permission==PERMISSION_AUTOPLAY_INAUDIBLE;return GeckoResult.fromValue(media&&p.uri.startsWith(AssetServer.ORIGIN)?ContentPermission.VALUE_ALLOW:ContentPermission.VALUE_DENY);}});
+ session.setPromptDelegate(new ChoiceDialogs(this));
  session.open(runtime);GeckoView view=new GeckoView(this);view.setSession(session);setContentView(view);applyImmersiveMode();session.loadUri(AssetServer.ORIGIN+"/");
  }catch(Exception e){new AlertDialog.Builder(this).setTitle("ProjectWar").setMessage(e.toString()).setPositiveButton("OK",(d,w)->finish()).show();}}
  @Override protected void onPause(){if(session!=null)session.setActive(false);super.onPause();}

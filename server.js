@@ -6,7 +6,7 @@ import {NEWCITY_MAP} from './public/newcity-map.js';
 import {interestSnapshot,validView} from './public/interest.js';
 import { receivePilot } from "./public/pilot-sync.js";
 import { roomCapacity, teamCapacity, mapFitsPlayers } from "./public/room-limits.js";
-import { stateDelta, flightDelta } from "./public/state-stream.js";
+import { stateDelta, flightDelta, createViewPatchEncoder } from "./public/state-stream.js";
 import { randomBytes } from "node:crypto";
 import { teamSpawn } from "./public/battle-map.js";
 import { unitData, normalizeLoadout, normalizeFormation, formationLoadouts, normalizeInventory } from "./public/catalog.js";
@@ -439,6 +439,7 @@ const timer = setInterval(() => {
         const full = peers.some(ws=>!ws.deltaStream)?JSON.stringify(snapshot):null;
         const shared = peers.some(ws => ws.deltaStream) ? compactActors(structuredClone(snapshot)) : null;
         const legacyPatches = new Map(), flightPatches = new Map(),actorPatchCache=new WeakMap();
+        const encodeView=shared&&createViewPatchEncoder(shared);
         const world = room.world;
         const deliver = ws => {
           ws.snapshotPending = false;
@@ -452,7 +453,7 @@ const timer = setInterval(() => {
             const encode = ws.deltaStream === 2 ? flightDelta : stateDelta;
             const filtered=current!==shared;
             if (!filtered && !patches.has(ws.streamBase)) patches.set(ws.streamBase, JSON.stringify(encode(ws.streamBase, current,actorPatchCache)));
-            const patch=filtered?JSON.stringify(encode(ws.streamBase,current,actorPatchCache)):patches.get(ws.streamBase);
+            const patch=filtered?encodeView(ws.streamBase,current.projectiles):patches.get(ws.streamBase);
             ws.send('{"type":"state_patch","frame":' + frame + ',"delta":' + patch + '}');
           } else {
             ws.send('{"type":"state_full","frame":' + frame + ',"state":' + JSON.stringify(current) + '}');
