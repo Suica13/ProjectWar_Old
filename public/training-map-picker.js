@@ -71,6 +71,5 @@ export function trainingMapPicker(host,defaultMap,onSelect,options={}){
   };
   dialog.querySelector('.training-map-options').append(button);
  }
- dialog.querySelectorAll('button'))button.disabled=true;try{await onSelect(map);dialog.close();}catch(error){label.textContent=error.message;}finally{for(const button of dialog.querySelectorAll('button'))button.disabled=false;}};dialog.querySelector('.training-map-options').append(b);}
  dialog.querySelector('.cancel').onclick=()=>dialog.close();host.append(dialog);return dialog;
 }
