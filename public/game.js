@@ -559,7 +559,7 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
   try {
     const target=new URL(endpoint);
     target.searchParams.set("stream","2");
-    target.searchParams.set("actors","contacts");
+    target.searchParams.set("actors","contacts");target.searchParams.set("contactHz","5");
     if(retry && resumeToken)target.searchParams.set("resume",resumeToken);
     ws = new WebSocket(target);
     const peer=ws;
@@ -1718,7 +1718,7 @@ function frame(now) {
       if (now >= hudAt) { updateHud(me); lastHudState = state; hudAt = now + 50; }
       tacticalMap?.present();
       sortieUI.present(state,sceneTime);
-      abilityPresentation.draw(unitData(data,me),effectImages,me,visualTime,!state.match.ended&&(!state.match.phase||state.match.phase==="active"));
+      abilityPresentation.draw(unitData(data,me),effectImages,me,visualTime,!state.match.ended&&(!state.match.phase||state.match.phase==="active"),W,H);
       const deathFrame=!state.match.ended&&me.hp<=0?drawDeathTransition(deathContext,data,effectImages,me,visualTime,W,H):null;
       const hideDeath=!deathFrame||deathFrame.finished;
       if(deathCanvas.hidden!==hideDeath)deathCanvas.hidden=hideDeath;

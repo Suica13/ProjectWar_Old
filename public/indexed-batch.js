@@ -45,7 +45,9 @@ export class IndexedBatch {
    drawBufferInfo(gl, IndexedBatch.triangles, gl.TRIANGLES, this.count);
   } else {
    const info = this.hasTriangle ? this.mixed : this.quads;
-   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, info.indices);
+   if(this.boundIndices!==info.indices){
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,info.indices);this.boundIndices=info.indices;
+   }
    if (this.hasTriangle) {
     gl.bufferSubData(gl.ELEMENT_ARRAY_BUFFER, 0, this.mixedIndices.subarray(0, this.count));
     stats.geometryUploadBytes += this.count * 2;

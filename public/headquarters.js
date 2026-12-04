@@ -20,18 +20,32 @@ export function buildingAcceptsWeapon(b,w,team){
  return true;
 }
 
-const recoveryBases=new WeakMap();
-function basesForTick(world){let cached=recoveryBases.get(world);if(!cached||cached.time!==world.time||cached.map!==world.map){cached={time:world.time,map:world.map,bases:mapBases(world.map)};recoveryBases.set(world,cached);}return cached.bases;}
+// Recovery needs only ownership and distance. Base numbering is UI state and
+// would otherwise sort and copy the map's bases during authoritative ticks.
+function inFriendlyBase(map,a){
+ if(!map)return false;
+ const bases=map.bases?.length?map.bases:map.spawns||[];
+ for(let i=0;i<bases.length;i++){
+  const b=bases[i];
+  if((map.bases?.length?b.owner:i)!==a.team)continue;
+  const radius=baseZoneRadius(map,b),dx=a.x-b.x,dy=a.y-b.y;
+  if(Math.abs(dx)<=radius&&Math.abs(dy)<=radius&&dx*dx+dy*dy<=radius*radius)return true;
+ }
+ return false;
+}
 // Recovery is authoritative, including energy credits reconciled with pilot-owned EN.
 export function recoverAtHeadquarters(world,a,unit,dt){
  if(world.localPilotId)return;
- const i=a.input||{};let busy=a.clientControlled&&a.hqActiveInput||Math.hypot(i.x||0,i.y||0)>.01||i.boost||i.fire||i.secondary||i.skill||a.boosting&&a.moving||a.attack||a.artillery||a.clash||a.charging||a.secondaryCharging||a.primaryRemaining||a.secondaryRemaining;
- if(!busy)for(const slot in a.lastShot){const t=a.lastShot[slot];if(Number.isFinite(t)&&t>=world.time-dt-1e-8){busy=true;break;}}
+ const input=a.input||{},x=input.x||0,y=input.y||0;
  const epoch=String(a.deployedAt)+':'+a.unitId;
  if(a.hqRecoveryEpoch!==epoch){a.hqRecoveryEpoch=epoch;a.hqIdleSeconds=0;}
- if(busy||!(a.hp>0)||a.awaitingSortie||a.entryActive){a.hqIdleSeconds=0;return;}
- const inRange=basesForTick(world).some(b=>b.owner===a.team&&Math.hypot(a.x-b.x,a.y-b.y)<=baseZoneRadius(world.map,b));
- if(!inRange){a.hqIdleSeconds=0;return;}
+ const busy=a.clientControlled&&a.hqActiveInput||x*x+y*y>.0001||input.boost||input.fire||input.secondary||input.skill||
+   a.boosting&&a.moving||a.attack||a.artillery||a.clash||a.charging||a.secondaryCharging||a.primaryRemaining||a.secondaryRemaining;
+ if(busy||!(a.hp>0)||a.awaitingSortie||a.entryActive||!inFriendlyBase(world.map,a)){a.hqIdleSeconds=0;return;}
+ for(const slot in a.lastShot){
+  const t=a.lastShot[slot];
+  if(Number.isFinite(t)&&t>=world.time-dt-1e-8){a.hqIdleSeconds=0;return;}
+ }
  const previous=a.hqIdleSeconds||0;a.hqIdleSeconds=previous+dt;
  const active=Math.max(0,a.hqIdleSeconds-3)-Math.max(0,previous-3);
  if(!active)return;

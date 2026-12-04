@@ -1,4 +1,4 @@
-import {createActorInterest} from './public/actor-interest.js';
+import {createActorInterest,StrategicContacts} from './public/actor-interest.js';
 import {formationEligibility} from './public/formation-rules.js';
 import {ENABLED_SUBMODES,factionRules,allowedInFactionBattle} from './public/faction-rules.js';
 import {pvpMapById} from './public/pvp-map-catalog.js';
@@ -118,7 +118,7 @@ function lobby(room) {
   for (const client of wss.clients) if (!client.room) roomList(client);
 }
 function returnRoom(room, destination = "room") {
-  room.world = null;
+  room.world = null;room.strategicContacts=null;
   for (const ws of room.clients) {
     ws.ready = false;
     ws.streamBase = null;
@@ -168,6 +168,7 @@ wss.on("connection", (ws, req) => {
   const token = params.get("resume"), stream=params.get("stream");
   ws.deltaStream = stream === "2" ? 2 : stream === "1" ? 1 : 0;
   ws.actorInterest = ws.deltaStream===2 && params.get("actors")==="contacts";
+  ws.strategicContacts=ws.actorInterest&&params.get("contactHz")==="5";
   ws.sentFrame = ws.ackedFrame = 0;
   ws.frameTimes = new Map();
   ws.feedbackMs = 0;
@@ -333,7 +334,7 @@ wss.on("connection", (ws, req) => {
         if(room.bots.some(b=>!aiUnitCandidates(data,battleMap,rules,b.team).length)){send(ws,{type:'error',message:'当前子模式没有可用的AI单位'});return;}
         const world = new World(data, false, battleMap);
         world.match.factionRules=rules;
-        room.world = world;
+        room.world = world;room.strategicContacts=new StrategicContacts();
         world.muzzle = (a, slot) =>
           muzzlePosition(data, a, slot, world.time, TUNING.scale);
         let n = 0;
@@ -442,7 +443,7 @@ const timer = setInterval(() => {
         const shared = peers.some(ws => ws.deltaStream) ? compactActors(structuredClone(snapshot)) : null;
         const legacyPatches = new Map(), flightPatches = new Map(),actorPatchCache=new WeakMap();
         const encodeView=shared&&createViewPatchEncoder(shared);
-        const actorViews=peers.some(ws=>ws.actorInterest) && createActorInterest(shared);
+        const actorViews=peers.some(ws=>ws.actorInterest) && createActorInterest(shared,peers.some(ws=>ws.strategicContacts)?room.strategicContacts:undefined);
         const encodeActorView=actorViews && createActorViewEncoder(shared);
         const world = room.world;
         const deliver = ws => {
@@ -450,7 +451,7 @@ const timer = setInterval(() => {
           if (ws.readyState !== WebSocket.OPEN || ws.bufferedAmount || ws.room !== room || room.world !== world) return;
           if (!ws.deltaStream) { ws.send(full); return; }
           const view=ws.deltaStream===2?interestSnapshot(shared,ws.view,ws.id):shared;
-          const current=ws.actorInterest?actorViews(view,ws.view,ws.id):view;
+          const current=ws.actorInterest?actorViews(view,ws.view,ws.id,ws.strategicContacts):view;
           const frame = ++ws.sentFrame;
           ws.frameTimes.set(frame,performance.now());
           if (ws.streamBase) {

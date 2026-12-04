@@ -4,10 +4,10 @@ import {createSpaceTerrain} from './space-map.js';
 import {createWaterTerrain} from './water-map.js';
 import {mapBases} from './deployment-points.js';
 import {createChunkedMap,drawChunkedMap} from './map-chunks.js';
-import {mapCandidates} from './spatial-grid.js';
+import {readMapCandidates} from './spatial-grid.js';
 ﻿import { assetUrl } from "./assets.js";
 export function circleHitsMap(map, x, y, radius = 32, accepts = null) {
-  return !!mapCandidates(map,x-radius,y-radius,x+radius,y+radius).some((o) => {
+  return !!readMapCandidates(map,x-radius,y-radius,x+radius,y+radius).some((o) => {
     if (o.hp === 0 || o.nonBlocking || (accepts && !accepts(o))) return false;
     const c = Math.cos(o.angle),
       s = Math.sin(o.angle),
@@ -28,13 +28,20 @@ function hqExitState(map,actor,radius){
  for(const o of state.allowed)if(!insideHQ(o,actor.x,actor.y,radius))state.allowed.delete(o);
  return state.allowed;
 }
-export function resolveMapCollision(map, actor, radius = 32) {
+const clearPositions=new WeakMap();
+export function resolveMapCollision(map, actor, radius = 32, tick) {
   if(map?.environment!=='space'&&actor.flying&&(actor.elevation||0)>48)return;
   if (!map) return;
+  // The movement and separation passes can visit the very same position
+  // during one tick. Recheck pushed actors, clamped positions and penetrations.
+  const startX=actor.x,startY=actor.y;
+  let clear=tick==null?null:clearPositions.get(actor);
+  if(clear&&clear.tick===tick&&clear.map===map&&clear.x===startX&&clear.y===startY&&clear.radius===radius&&clear.deployedAt===actor.deployedAt)return;
+  let corrected=false;
   const exits=hqExitState(map,actor,radius);
   for (let pass = 0; pass < 3; pass++){
     const beforeX=actor.x,beforeY=actor.y;
-    for (const o of mapCandidates(map,actor.x-radius,actor.y-radius,actor.x+radius,actor.y+radius)) {
+    for (const o of readMapCandidates(map,actor.x-radius,actor.y-radius,actor.x+radius,actor.y+radius)) {
       if (o.hp === 0 || o.nonBlocking || exits.has(o)) continue;
       const c = Math.cos(o.angle),
         s = Math.sin(o.angle),
@@ -48,6 +55,7 @@ export function resolveMapCollision(map, actor, radius = 32) {
         ny = Math.max(-hy, Math.min(hy, y));
       const d = Math.hypot(x - nx, y - ny);
       if (d >= radius) continue;
+      corrected=true;
       if (d > 0) {
         x = nx + ((x - nx) * radius) / d;
         y = ny + ((y - ny) * radius) / d;
@@ -61,6 +69,12 @@ export function resolveMapCollision(map, actor, radius = 32) {
   }
   actor.x = Math.max(radius, Math.min(map.width - radius, actor.x));
   actor.y = Math.max(radius, Math.min(map.height - radius, actor.y));
+  if(tick!=null){
+    if(!corrected&&startX===actor.x&&startY===actor.y){
+      if(!clear){clear={};clearPositions.set(actor,clear);}
+      clear.tick=tick;clear.map=map;clear.x=startX;clear.y=startY;clear.radius=radius;clear.deployedAt=actor.deployedAt;
+    }else if(clear)clear.tick=null;
+  }
 }
 export function mapRayHit(map, x, y, endX, endY) {
   return mapRayContact(map, x, y, endX, endY).t;
@@ -69,7 +83,7 @@ export function mapMovementRayHit(map,x,y,endX,endY,radius=0){return mapRayConta
 export function mapRayContact(map, x, y, endX, endY, movement = false, radius = 0, accepts = null) {
   let nearest = Infinity;
   let obstacle = null;
-  for (const o of mapCandidates(map,Math.min(x,endX)-radius,Math.min(y,endY)-radius,Math.max(x,endX)+radius,Math.max(y,endY)+radius,false)) {
+  for (const o of readMapCandidates(map,Math.min(x,endX)-radius,Math.min(y,endY)-radius,Math.max(x,endX)+radius,Math.max(y,endY)+radius,false)) {
     if (o.hp === 0 || (movement&&o.nonBlocking) || (accepts&&!accepts(o)) || (o.movementOnly && !movement)) continue;
     if(movement&&o.headquarters&&insideHQ(o,x,y,radius)&&
       (insideHQ(o,x,y)||Math.hypot(endX-o.x,endY-o.y)>Math.hypot(x-o.x,y-o.y)))continue;

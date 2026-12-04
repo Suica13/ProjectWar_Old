@@ -20,7 +20,7 @@ import {deploymentPoints,resolveDeployment} from './deployment-points.js';
 import {shotSpreadDegrees,seededUnit,mortarOffset} from './weapon-accuracy.js';
 import {isMeleeSlot,meleeAction,activeMeleeCombo,secondaryFireBlocked} from './weapon-state.js';
 import {isSniper} from './sniper-scope.js';
-import {SpatialGrid,mapCandidates} from './spatial-grid.js';
+import {SpatialGrid,readMapCandidates} from './spatial-grid.js';
 import {canIntercept,interceptionClass} from './weapon-parameters.js';
 import {splashRadii} from './splash.js';
 import {applyWeaponStatus,updateBurn} from './status-effects.js';
@@ -1413,7 +1413,7 @@ export class World {
           this.damageBuilding(wall.obstacle,a,data.skills[0]);
         }
       }
-      if(this.map?.environment==='space'||!noMovementCollision(data.unit,a))resolveMapCollision(this.map, a, TUNING.radius);
+      if(this.map?.environment==='space'||!noMovementCollision(data.unit,a))resolveMapCollision(this.map, a, TUNING.radius,this.time);
       a.vx = (a.x - oldX) / dt;
       a.vy = (a.y - oldY) / dt;
       a.walkSpeed = Math.hypot(a.x - oldX, a.y - oldY) / dt;
@@ -1645,7 +1645,7 @@ export class World {
     const actorOrder=new Map(live.map((a,i)=>[a,i]));
     const collidable=live.filter(a=>!a.clash&&!noMovementCollision(unitData(this.data,a).unit,a));
     if(this.map?.environment!=='space')this.separateActors(collidable);
-    for (const a of live) if(this.map?.environment==='space'||!noMovementCollision(unitData(this.data,a).unit,a))resolveMapCollision(this.map, a, TUNING.radius);
+    for (const a of live) if(this.map?.environment==='space'||!noMovementCollision(unitData(this.data,a).unit,a))resolveMapCollision(this.map, a, TUNING.radius,this.time);
     this.actorGrid.clear();for(const actor of live)this.actorGrid.insert(actor);
     // Index only interceptable missiles once; preserve projectile order for melee hits.
     let missileOrder=null;
@@ -1708,7 +1708,7 @@ export class World {
       }
       if(!a.attack||a.attack.counter||a.attack.clashFinish)continue;
       const buildingReach=(weaponTuning(data,a.attack.slot).range*1.35+TUNING.radius)*.9;
-      for (const building of mapCandidates(this.map,a.x-buildingReach,a.y-buildingReach,a.x+buildingReach,a.y+buildingReach)) {
+      for (const building of readMapCandidates(this.map,a.x-buildingReach,a.y-buildingReach,a.x+buildingReach,a.y+buildingReach)) {
         if (
           !building.id ||
           !building.hp ||
@@ -1883,7 +1883,7 @@ export class World {
         const splashWeapon=splashDamageWeapon(weapon);
         const payload = weapon.nativePayload;
         const {inner,outer}=splashRadii(weapon,TUNING.scale);
-        for (const building of mapCandidates(this.map,p.x-outer,p.y-outer,p.x+outer,p.y+outer)) {
+        for (const building of readMapCandidates(this.map,p.x-outer,p.y-outer,p.x+outer,p.y+outer)) {
           if (building.material==="tree" || !building.id || (building.id === p.directBuilding && weapon.explosionDamage==null) || !building.hp)
             continue;
           const point = nearestBuildingPoint(building, p.x, p.y),

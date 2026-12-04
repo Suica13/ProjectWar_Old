@@ -8,6 +8,11 @@ export class SpatialGrid {
 }
 const maps=new WeakMap();
 export function mapCandidates(map,minX,minY,maxX,maxY,ordered=true){
+ return readMapCandidates(map,minX,minY,maxX,maxY,ordered).slice();
+}
+// Internal collision callers only iterate this list. Its elements retain
+// current obstacle health while cached windows share the same ordering.
+export function readMapCandidates(map,minX,minY,maxX,maxY,ordered=true){
  if(!map)return [];
  let index=maps.get(map);
  if(!index||index.source!==map.obstacles||index.count!==map.obstacles.length){
@@ -28,7 +33,7 @@ export function mapCandidates(map,minX,minY,maxX,maxY,ordered=true){
  const local=(nx===0||nx===1)&&(ny===0||ny===1);
  const key=local?cellKey(left,top):null,slot=(ordered?4:0)+2*ny+nx;
  let windows=local?index.windows.get(key):null;
- if(windows?.[slot])return windows[slot].slice();
+ if(windows?.[slot])return windows[slot];
  const result=index.grid.query(minX,minY,maxX,maxY);
  if(ordered)result.sort((a,b)=>index.order.get(a)-index.order.get(b));
  if(local){
@@ -36,7 +41,7 @@ export function mapCandidates(map,minX,minY,maxX,maxY,ordered=true){
    if(index.windows.size>=256)index.windows.delete(index.windows.keys().next().value);
    windows=[];index.windows.set(key,windows);
   }
-  windows[slot]=result.slice();
+  windows[slot]=result;
  }
  return result;
 }

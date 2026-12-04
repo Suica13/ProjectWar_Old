@@ -322,7 +322,8 @@ export class CombatEffects {
     this.smoke.update(this.data,actors.filter(visible),time);
     this.smoke.draw(ctx,time);
     this.drawn = 0;
-    const byId = new Map(actors.map(a => [a.id, a]));
+    let byId;
+    if(this.events.size){byId=new Map();for(const actor of actors)byId.set(actor.id,actor);}
     const muzzles=new Map();
     const fireMuzzle=(actor,e)=>{
       const key=`${actor.id}:${e.slot}:${e.primaryBarrel??e.barrel??0}`;

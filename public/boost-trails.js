@@ -9,7 +9,7 @@ export class BoostTrails{
  update(data,actors,time,enabled,visible){
   if(time<this.time||time-this.time>2)this.clear();this.time=time;
   expireParticles(this.points,time,enabled,this.pool);const active=new Set();
-  for(const a of actors){if(!enabled||!visible(a))continue;const unit=unitData(data,a).unit;if(unit.vehicleController?.type==='tank')continue;if(!enabled||a.hp<=0||a.opticalCloaked||!(permanentExhaust(unit)||((a.inSpace||data.battleMap?.environment==='space')?a.moving:(a.boosting||a.flying)))||!visible(a))continue;
+  for(const a of actors){if(!enabled||!visible(a))continue;const unit=unitData(data,a).unit;if(unit.vehicleController?.type==='tank')continue;if(a.hp<=0||a.opticalCloaked||!(permanentExhaust(unit)||((a.inSpace||data.battleMap?.environment==='space')?a.moving:(a.boosting||a.flying))))continue;
    const model=unitData(data,a),type=model.unit.abilities?.find(s=>s.id===a.systemId)?.type;
    if(!permanentExhaust(unit)&&!a.inSpace&&a.overheated&&!a.attack?.skill&&type!=='overboost')continue;active.add(a.id);if(time-(this.last.get(a.id)??-Infinity)<graphicsProfile().trailInterval)continue;this.last.set(a.id,time);
    const mount=transform(model.unit,{bone:'Body'},a.angle,presentationPose(data,a,a.renderTime??time)),angle=mount.rotation-Math.PI/2,c=Math.cos(angle),s=Math.sin(angle);
@@ -24,6 +24,7 @@ export class BoostTrails{
   for(const id of this.last.keys())if(!active.has(id))this.last.delete(id);for(const [key,p] of this.mounts)if(!active.has(p.id))this.mounts.delete(key);trimParticles(this.points,500,this.pool);
  }
  draw(ctx,time){
+  if(!this.points.length)return;
   ctx.save();const ribbons=new Map(),runs=[];
   for(const p of this.points){let run=ribbons.get(p.key);if(!run||!p.connected||run.at(-1)?.red!==p.red||run.at(-1)?.submerged!==p.submerged){run=[];ribbons.set(p.key,run);runs.push(run);}run.push(p);}
   const edge=points=>{for(let i=1;i<points.length-1;i++)ctx.quadraticCurveTo(points[i].x,points[i].y,(points[i].x+points[i+1].x)/2,(points[i].y+points[i+1].y)/2);const p=points.at(-1);ctx.lineTo(p.x,p.y);};

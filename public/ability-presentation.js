@@ -1,3 +1,4 @@
+import {setHidden} from './ui-state.js';
 import {SYSTEM_FILTER_FRAMES,SYSTEM_FILTER_FPS,drawSystemFilter} from './system-screen-filter.js';
 ﻿import {systemAbility,flightAbility,SYSTEM_DURATION} from './unit-abilities.js';
 export class AbilityPresentation{
@@ -8,20 +9,22 @@ export class AbilityPresentation{
   this.clear();
  }
  clear(){this.lastFilterKey=null;if(!this.canvas.hidden){this.ctx.clearRect(0,0,this.canvas.width,this.canvas.height);this.canvas.hidden=true;}if(!this.panel.hidden)this.panel.hidden=true;}
- draw(data,images,a,time,enabled){
+ draw(data,images,a,time,enabled,worldWidth,worldHeight){
   if(!enabled||!a||a.hp<=0||a.entryActive){this.clear();return;}
   const active=!!a.systemId&&time<a.systemUntil,charging=(a.systemCharge||0)>0;
   if(!active&&!charging){this.clear();return;}
   const spec=systemAbility(data.unit,a),ctx=this.ctx;
-  const width=Math.max(1,this.canvas.parentElement.clientWidth),height=Math.max(1,this.canvas.parentElement.clientHeight);
-  if(this.canvas.width!==width||this.canvas.height!==height){this.canvas.width=width;this.canvas.height=height;}
-
-  this.panel.hidden=!active&&!charging;
+  setHidden(this.panel,false);
   this.panel.classList.toggle('active',active);
-  this.label.textContent=active?`${spec?.name||a.systemId} ${Math.ceil(Math.max(0,a.systemUntil-time))}s`:`${spec?.name||'SYSTEM'} START`;
-  this.fill.style.width=`${100*(active?Math.max(0,Math.min(1,(a.systemUntil-time)/(spec?.duration||SYSTEM_DURATION))):(a.systemCharge||0))}%`;
-  const red=active&&spec?.type==='overdrive';this.canvas.hidden=!red;
+  const label=active?`${spec?.name||a.systemId} ${Math.ceil(Math.max(0,a.systemUntil-time))}s`:`${spec?.name||'SYSTEM'} START`;
+  if(this.label.textContent!==label)this.label.textContent=label;
+  const fraction=active?Math.max(0,Math.min(1,(a.systemUntil-time)/(spec?.duration||SYSTEM_DURATION))):(a.systemCharge||0);
+  this.fill.style.transform='scaleX('+fraction+')';
+  const red=active&&spec?.type==='overdrive';setHidden(this.canvas,!red);
   if(!red)return;
+  const width=Math.max(1,Math.round(worldWidth??this.canvas.parentElement.clientWidth));
+  const height=Math.max(1,Math.round(worldHeight??this.canvas.parentElement.clientHeight));
+  if(this.canvas.width!==width||this.canvas.height!==height){this.canvas.width=width;this.canvas.height=height;}
   const age=Math.max(0,time-a.systemStartedAt),frame=Math.floor(age*SYSTEM_FILTER_FPS)%SYSTEM_FILTER_FRAMES.length;
   const effect=data.effects[spec.effect],image=effect&&images['effects/'+effect.texture];
   const startup=!!image&&age<effect.duration;

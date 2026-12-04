@@ -2272,7 +2272,7 @@ header .mission {
 .system-overlay{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:75}
 .system-status{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);width:380px;text-align:center;pointer-events:none;z-index:76;color:#d8f0ff;font-size:16px;letter-spacing:1px}
 .system-status>div{height:10px;margin-top:5px;background:#13202abf;border:1px solid #8bbacc80}
-.system-status i{display:block;height:100%;background:#9bdcff}.system-status.active i{background:#e87979}
+.system-status i{display:block;height:100%;width:100%;transform-origin:left center;background:#9bdcff}.system-status.active i{background:#e87979}
 .system-status[hidden],.system-overlay[hidden]{display:none}
 #systemPad{right:440px;bottom:190px}#flightPad{right:440px;bottom:285px}
 #viewport:not(.battle-hud-ready)>.system-status{visibility:hidden}

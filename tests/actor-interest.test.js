@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {createActorInterest,presentationSnapshot} from '../public/actor-interest.js';
+import {createActorInterest,presentationSnapshot,StrategicContacts} from '../public/actor-interest.js';
 import {createActorViewEncoder,flightDelta,restoreFlightState} from '../public/state-stream.js';
 
 const player={id:'self',team:0,x:0,y:0,hp:200,kit:'a',lock:'locked'};
@@ -37,4 +37,21 @@ test('per-peer delta transitions restore exactly after crossing, skipping a tick
    assert.deepEqual(JSON.parse(JSON.stringify(restoreFlightState(before,delta))),JSON.parse(JSON.stringify(next)));
   }
  }
+});
+
+test('low-rate contact movement always promotes the current full actor and updates strategic changes immediately',()=>{
+ const tracker=new StrategicContacts();
+ const read=(t,x,viewX=0,hp=200,lowRate=true)=>{
+  const s=state(t);s.actors[3]={...s.actors[3],x,hp};
+  return createActorInterest(s,tracker)(s,camera(viewX),'self',lowRate).actors[3];
+ };
+ assert.equal(read(1,12000).x,12000);
+ assert.equal(read(1.05,12004).x,12000);
+ assert.equal(read(1.1,12008,0,200,false).x,12008);
+ assert.equal(read(1.11,12010,12000).kit,'b');
+ assert.equal(read(1.12,12012,0,180).x,12012);
+ assert.equal(read(1.35,12030,0,180).x,12030);
+ assert.equal(read(1.36,14000,0,180).x,14000);
+ const empty=state(2);empty.actors=[];createActorInterest(empty,tracker);
+ assert.equal(tracker.rows.size,0);
 });

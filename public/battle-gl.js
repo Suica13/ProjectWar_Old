@@ -55,17 +55,30 @@ export class BattleGL {
   this.gl.bindTexture(this.gl.TEXTURE_2D,texture);this.boundTexture=texture;
  }
  restoreBindings(){
-  this.boundTexture=undefined;this.boundBlend=undefined;
+  this.boundTexture=undefined;this.boundBlend=undefined;this.indexedBatch.boundIndices=null;
   this.lastHue=undefined;this.lastSilhouette=undefined;this.lastGradient=undefined;
-  const gl=this.gl, [position,uv,color,textured]=this.attributes;
+  const gl=this.gl;
   gl.useProgram(this.program);this.boundProgram=this.program;
   gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);
-  for(const location of this.attributes)gl.enableVertexAttribArray(location);
-  gl.vertexAttribPointer(position,2,gl.FLOAT,false,36,0);
-  gl.vertexAttribPointer(uv,2,gl.FLOAT,false,36,8);
-  gl.vertexAttribPointer(color,4,gl.FLOAT,false,36,16);
-  gl.vertexAttribPointer(textured,1,gl.FLOAT,false,36,32);
+  this.spriteLayout=undefined;
+  this.setSpriteLayout(false);
   gl.enable(gl.BLEND);
+ }
+ setSpriteLayout(compact){
+  if(this.spriteLayout===compact)return;
+  const gl=this.gl,[position,uv,color,textured]=this.attributes,stride=compact?16:36;
+  gl.enableVertexAttribArray(position);gl.enableVertexAttribArray(uv);
+  gl.vertexAttribPointer(position,2,gl.FLOAT,false,stride,0);
+  gl.vertexAttribPointer(uv,2,gl.FLOAT,false,stride,8);
+  if(compact){
+   gl.disableVertexAttribArray(color);gl.vertexAttrib4f(color,1,1,1,1);
+   gl.disableVertexAttribArray(textured);gl.vertexAttrib1f(textured,1);
+  }else{
+   gl.enableVertexAttribArray(color);gl.enableVertexAttribArray(textured);
+   gl.vertexAttribPointer(color,4,gl.FLOAT,false,stride,16);
+   gl.vertexAttribPointer(textured,1,gl.FLOAT,false,stride,32);
+  }
+  this.spriteLayout=compact;
  }
  waterPass(time){
  const gl=this.gl,w=this.canvas.width,h=this.canvas.height;
@@ -189,7 +202,7 @@ export class BattleGL {
   let source=image;if(!whole||ratio!==1){const tmp=document.createElement('canvas');tmp.width=w;tmp.height=h;tmp.getContext('2d').drawImage(image,sourceX,sourceY,sourceW,sourceH,0,0,w,h);source=tmp;}
   const gl=this.gl;this.bindTexture(page.texture);gl.texSubImage2D(gl.TEXTURE_2D,0,page.x,page.y,gl.RGBA,gl.UNSIGNED_BYTE,source);this.stats.uploads++;r={page,generation:page.generation,version,sourceWidth:image.width,sourceHeight:image.height,x:page.x,y:page.y,w,h,sourceX,sourceY,sourceW,sourceH};page.x+=w+2;page.row=Math.max(page.row,h);page.used=this.frame;records.set(key,r);return r;
  }
- prepare(texture,gradient=null,hueOverride=null){const silhouette=this.silhouette||0,hue=hueOverride??(texture?Number(this.filter?.match(/hue-rotate\(([-\d.]+)/)?.[1]||0)*Math.PI/180:this.batch?.hue||0),blend=this.globalCompositeOperation,smooth=texture?this.imageSmoothingEnabled:this.batch?.smooth??this.imageSmoothingEnabled;texture??=this.batch?.texture||this.pages[0]||this.newPage();if(this.batch&&(this.batch.texture!==texture||this.batch.gradient!==gradient||this.batch.hue!==hue||this.batch.silhouette!==silhouette||this.batch.blend!==blend||this.batch.smooth!==smooth))this.flush();if(!this.batch)this.batch={texture,gradient,hue,silhouette,blend,smooth};if(this.count+36>this.vertices.length)this.flush();if(!this.batch)this.batch={texture,gradient,hue,silhouette,blend,smooth};}
+ prepare(texture,gradient=null,hueOverride=null){const shape=!texture,silhouette=this.silhouette||0,hue=hueOverride??(texture?Number(this.filter?.match(/hue-rotate\(([-\d.]+)/)?.[1]||0)*Math.PI/180:this.batch?.hue||0),blend=this.globalCompositeOperation,smooth=texture?this.imageSmoothingEnabled:this.batch?.smooth??this.imageSmoothingEnabled;texture??=this.batch?.texture||this.pages[0]||this.newPage();if(this.batch&&(this.batch.texture!==texture||this.batch.gradient!==gradient||this.batch.hue!==hue||this.batch.silhouette!==silhouette||this.batch.blend!==blend||this.batch.smooth!==smooth))this.flush();if(!this.batch)this.batch={texture,gradient,hue,silhouette,blend,smooth};if(this.count+36>this.vertices.length)this.flush();if(!this.batch)this.batch={texture,gradient,hue,silhouette,blend,smooth};if(shape)this.batch.mixedVertices=true;}
  vertex(x,y,u,v,color,textured){const m=this.state.m,a=color[3]*Math.max(0,Math.min(1,this.globalAlpha)),out=this.vertices;let i=this.count;out[i++]=m[0]*x+m[2]*y+m[4];out[i++]=m[1]*x+m[3]*y+m[5];out[i++]=u;out[i++]=v;out[i++]=color[0]*a;out[i++]=color[1]*a;out[i++]=color[2]*a;out[i++]=a;out[i++]=textured;this.count=i;}
 
  triangle(points,color,gradient=null){this.prepare(null,gradient);this.indexedBatch.triangle(this.count/9);for(const p of points)this.vertex(p[0],p[1],0,0,color,0);}
@@ -197,6 +210,7 @@ export class BattleGL {
   const m=this.state.m,out=this.vertices,alpha=color[3]*Math.max(0,Math.min(1,this.state.globalAlpha));
   const x0=m[0]*x+m[2]*y+m[4],y0=m[1]*x+m[3]*y+m[5],wx=m[0]*w,wy=m[1]*w,hx=m[2]*h,hy=m[3]*h;
   const red=color[0]*alpha,green=color[1]*alpha,blue=color[2]*alpha;let n=this.count;
+  if(textured!==1||alpha!==1||red!==1||green!==1||blue!==1)this.batch.mixedVertices=true;
   this.indexedBatch.quad(n/9);
   out[n++]=x0;out[n++]=y0;out[n++]=uv[0];out[n++]=uv[1];out[n++]=red;out[n++]=green;out[n++]=blue;out[n++]=alpha;out[n++]=textured;
   out[n++]=x0+wx;out[n++]=y0+wy;out[n++]=uv[2];out[n++]=uv[1];out[n++]=red;out[n++]=green;out[n++]=blue;out[n++]=alpha;out[n++]=textured;
@@ -249,7 +263,19 @@ export class BattleGL {
    if(this.lastGradient!==gradient){gl.uniform1f(u.gradient,gradient);this.lastGradient=gradient;}
   }
   if(b.gradient){const g=b.gradient,m=g.m,det=m[0]*m[3]-m[1]*m[2];gl.uniform3f(u.gInv0,m[3]/det,-m[2]/det,(m[2]*m[5]-m[3]*m[4])/det);gl.uniform3f(u.gInv1,-m[1]/det,m[0]/det,(m[1]*m[4]-m[0]*m[5])/det);const a=g.args;gl.uniform3f(u.gStart,a[0],a[1],a[2]);gl.uniform4f(u.gLine,...(g.kind===1?[a[0],a[1],a[2]-a[0],a[3]-a[1]]:[a[3],a[4],a[5],0]));const stops=g.stops.length?g.stops:[[0,'transparent']];const selected=[0,1,2,3].map(i=>stops[Math.min(i,stops.length-1)]);gl.uniform4fv(u.stops,selected.map(s=>s[0]));selected.forEach((s,i)=>gl.uniform4fv(u['c'+i],this.color(s[1])));}
-  gl.bufferSubData(gl.ARRAY_BUFFER,0,this.vertices.subarray(0,this.count));this.stats.geometryUploadBytes+=this.count*4;this.indexedBatch.draw(this.stats);this.stats.drawCalls++;this.count=0;this.batch=null;
+  // Plain sprites all carry the same white tint and texture flag. Supply
+  // those constants once, keeping positions and UVs at full float precision.
+  const compact=!b.mixedVertices&&this.count>=9*48;
+  this.setSpriteLayout(compact);
+  let length=this.count;
+  if(compact){
+   const v=this.vertices;let dst=0;
+   for(let src=0;src<this.count;src+=9){
+    v[dst++]=v[src];v[dst++]=v[src+1];v[dst++]=v[src+2];v[dst++]=v[src+3];
+   }
+   length=dst;
+  }
+  gl.bufferSubData(gl.ARRAY_BUFFER,0,this.vertices.subarray(0,length));this.stats.geometryUploadBytes+=length*4;this.indexedBatch.draw(this.stats);this.stats.drawCalls++;this.count=0;this.batch=null;
  }
  fillRect(x,y,w,h){const g=this.fillStyle instanceof Gradient?this.fillStyle:null;this.prepare(null,g);this.quad(x,y,w,h,[0,0,0,0],g?[1,1,1,1]:this.color(this.fillStyle));}
  strokeRect(x,y,w,h){this.beginPath();this.rect(x,y,w,h);this.stroke();}

@@ -1,0 +1,14 @@
+{
+  "file": "ProjectWar-0.3.39-afternoon-device-arm64.apk",
+  "sha256": "61a8e3a0c8488f2ebd6a9a000d92a5381394b98a22686c80d55e1b96c45ae296",
+  "bytes": 218194409,
+  "gameCommit": "508363e75b48e740f4fa9264e88cda61411a7312",
+  "v2SignatureVerified": true,
+  "certificateSHA256": "daae0928e144dd63c33efb939b0f20b9a6e9378b7073ea38b1f679acb1610bab",
+  "package": "package: name='io.projectwar.game.perftest' versionCode='3039' versionName='0.3.39-performance-preview' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+  "packagedAssetsCompared": 5923,
+  "assetBytesCompared": 144385787,
+  "spriteImagesWithTrim": 300,
+  "releaseUnits": 23,
+  "catalogMatchesPreviousAPKExceptSpriteBounds": true
+}
