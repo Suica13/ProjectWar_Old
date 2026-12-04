@@ -106,8 +106,20 @@ const gpuCanvas=document.createElement('canvas');gpuCanvas.id='battleGL';gpuCanv
 let battleGL=null,graphicsError=null;
 let onscreenActors=0;
 const forceCanvas=new URLSearchParams(location.search).get('renderer')==='canvas';
-if(!forceCanvas){try{battleGL=new BattleGL(gpuCanvas,{mobile:matchMedia('(pointer:coarse)').matches,onLost:()=>{gpuCanvas.hidden=true;},onRestored:()=>{gpuCanvas.hidden=false;}});}catch(error){graphicsError=error.message;gpuCanvas.hidden=true;}}
-else gpuCanvas.hidden=true;
+let availableGL=null;
+function selectWorldRenderer(){
+  if(!forceCanvas&&settings.worldRenderer==='webgl'&&!availableGL&&!graphicsError){
+    try{
+      availableGL=new BattleGL(gpuCanvas,{mobile:matchMedia('(pointer:coarse)').matches,
+        onLost:()=>{gpuCanvas.hidden=true;},
+        onRestored:()=>{gpuCanvas.hidden=availableGL!==battleGL;}});
+    }catch(error){graphicsError=error.message;}
+  }
+  battleGL=!forceCanvas&&settings.worldRenderer==='webgl'?availableGL:null;
+  if(battleGL)battleGL.trimSprites=settings.trimSprites;
+  gpuCanvas.hidden=!battleGL||battleGL.lost;
+}
+selectWorldRenderer();
 
 let sampleStart = 0, sampleFrames = 0, slowFrames = 0;
 let W = 1920, H = 1080;
@@ -323,11 +335,17 @@ $("dynamicShadows").onchange = (e) => {
 const frameCapture=organizeSettings($("battleMenu"),()=>started&&state?{
   recordedAt:new Date().toISOString(),build:document.querySelector('meta[name="application-version"]')?.content,map:data.battleMap?.id,quality:settings.graphicsQuality,
   simulation:localWorld?.training?'training':localWorld?.remote?'worker':localWorld?'main':'network',
-  backend:battleGL&&!battleGL.lost?'webgl':'canvas2d',userAgent:navigator.userAgent,
+  backend:battleGL&&!battleGL.lost?'webgl':'canvas2d',trimSprites:settings.trimSprites,userAgent:navigator.userAgent,
   initialSurface:battleGL&&!battleGL.lost?[gpuCanvas.width,gpuCanvas.height]:[canvas.width,canvas.height],
   hudSurface:[canvas.width,canvas.height],devicePixelRatio:window.devicePixelRatio,limitWorldPixels:settings.limitWorldPixels,
   shadows:settings.shadows,particles:settings.particles
-}:null,resizeSurface);
+}:null,resizeSurface,()=>{
+  const previous=battleGL;
+  selectWorldRenderer();
+  if(previous!==battleGL){
+    useRasterSurface(false);rasterTried=false;rasterBaseline=0;sampleStart=0;
+  }
+});
 installLocalization();
 const blocked = () =>
   (localWorld ? state?.actors.find(a=>a.id===id)?.entryActive : localMotion?.settleEntry(id,performance.now(),timeline.presentationTime(performance.now()))?.entryActive) ||
@@ -465,6 +483,7 @@ function begin(resuming = false) {
   sortieUI.selectedIndex = undefined;
 }
 let acceptedDeployment=null;
+let radarContacts=new Map();
 function acceptState(msg) {
   const after=msg.actors?.find(a=>a.id===id);
   const epoch=after?.hp>0&&after.deployedAt!=null?after.id+':'+after.unitId+':'+after.deployedAt:null;
@@ -472,6 +491,8 @@ function acceptState(msg) {
   state = msg;
   received = performance.now();
   if (!localWorld) {
+    radarContacts.clear();
+    for(const actor of msg.actors)if(actor.contactOnly)radarContacts.set(actor.id,actor);
     const detail=presentationSnapshot(msg);
     timeline.push(detail, received);
     localMotion ??= new LocalMotion(data);
@@ -825,10 +846,12 @@ async function startTraining(map=defaultBattleMap){
  const canvas=await mapSurfaces.get(map);
  await warmBattleMap(battleGL,map,canvas);
  leave();setBattleMap(map,canvas);id='training-pilot';
- localWorld=new TrainingWorld(data,id,{unit:base.profile.unit,kit:base.profile.kit},$('pilotName').value||'驾驶员');
- localWorld.actors.get(id).deploymentRoster=formationLoadouts(data,base.profile);
- localWorld.muzzle=(a,s)=>muzzlePosition(data,a,s,localWorld.time,TUNING.scale);
- localAccumulator=0;slot=localWorld.actors.get(id).slot;cameraZoom=cameraBaseZoom=.5;cameraHeightFactor=1;
+ const simulation=new TrainingWorld(data,id,{unit:base.profile.unit,kit:base.profile.kit},$('pilotName').value||'驾驶员');
+ simulation.actors.get(id).deploymentRoster=formationLoadouts(data,base.profile);
+ simulation.muzzle=(a,s)=>muzzlePosition(data,a,s,simulation.time,TUNING.scale);
+ localAccumulator=0;slot=simulation.actors.get(id).slot;cameraZoom=cameraBaseZoom=.5;cameraHeightFactor=1;
+ // The live unit editor mutates the authoritative catalog synchronously.
+ localWorld=isDeveloperBuild()?simulation:threadedWorld(simulation);
  begin();acceptState(localWorld.snapshot({local:true,borrowed:true}));
 }
 function returnToRoom(destination = "room") {
@@ -1054,6 +1077,12 @@ function updateAmmoLabel(node,mode,title){
   if(previous?.title!==title)node.title=title;
   if(!previous||previous.mode!==mode||previous.title!==title)ammoLabels.set(node,{mode,title});
 }
+function setActionProgress(button,progress){
+  const value=String(Math.max(0,Math.min(1,progress)));
+  if(button.dataset.actionProgress===value)return;
+  button.style.setProperty("--action-fill",Number(value)*100+"%");
+  button.dataset.actionProgress=value;
+}
 function updateHud(me) {
   updateClashHUD(view,data,state.match.ended?null:me,state.actors,state.time);
   const model = unitData(data, me);
@@ -1172,7 +1201,7 @@ function updateHud(me) {
     [hudElement('[data-slot="1"]'), shownPrimary],
     [$("secondaryButton"), sub],
   ]) {
-    if(button.id==="secondaryButton"&&!hasSecondary){button.style.setProperty("--action-fill","0%");button.classList.remove("reloading","cooling","needs-reload");button.dataset.actionProgress="0";continue;}
+    if(button.id==="secondaryButton"&&!hasSecondary){setActionProgress(button,0);for(const name of ["reloading","cooling","needs-reload"])button.classList.toggle(name,false);continue;}
     const weapon = model.weapons[slotId];
     const reloadRemaining=me.reloadSlot===slotId?me.reload:me.secondaryReloadSlot===slotId?me.secondaryReload:0;
     const reloading = hasFiniteMagazine(weapon)&&reloadRemaining>0;
@@ -1198,16 +1227,12 @@ function updateHud(me) {
     const progress = redFill ? 1
       : reloading ? 1 - reloadRemaining / weapon.tuning.reload
       : remaining / duration;
-    button.style.setProperty(
-      "--action-fill",
-      `${Math.max(0, Math.min(1, progress)) * 100}%`,
-    );
+    setActionProgress(button,progress);
     button.classList.toggle("reloading", reloading && !redFill);
     button.classList.toggle("cooling", redFill || (!reloading && remaining > 0));
-    button.dataset.actionProgress = String(Math.max(0, Math.min(1, progress)));
   }
   sortieUI.update(state, me);tacticalMap?.update(state,me);if(me.artilleryNonce===artilleryRequest?.nonce)artilleryRequest=null;
-  view.classList.add("battle-hud-ready");
+  view.classList.toggle("battle-hud-ready",true);
 }
 let radarTerrain;
 function drawWorld(me, actors, time) {
@@ -1480,17 +1505,19 @@ function drawWorld(me, actors, time) {
   ctx.globalAlpha = 1;
   for(const p of markers)drawMapMarker(ctx,radar.x+radarCenter+(p.x-me.x)/radar.range*radarRadius,radar.y+radarCenter+(p.y-me.y)/radar.range*radarRadius,11,p.base,p.number,p.owner==null?"#bbb":p.owner===me.team?"#65cfff":"#ff707b");
   // Detailed actors use interpolated positions. Far contacts can still appear on radar.
-  const radarActors = localWorld ? actors : actors.concat(state.actors.filter(a=>a.contactOnly));
-  for (const a of radarActors) {
-    if(a.hp<=0)continue;
-    const x = radar.x + radarCenter + ((a.x - me.x) / radar.range) * radarRadius,
-      y = radar.y + radarCenter + ((a.y - me.y) / radar.range) * radarRadius;
+  function drawRadarContact(a) {
+    if(a.hp<=0)return;
+    const dx=(a.x-me.x)/radar.range*radarRadius,dy=(a.y-me.y)/radar.range*radarRadius;
+    if(Math.abs(dx)>radarCenter+2||Math.abs(dy)>radarCenter+2)return;
+    const x=radar.x+radarCenter+dx,y=radar.y+radarCenter+dy;
     ctx.fillStyle =
       a.id === id ? "#61ef91" : a.team === me.team ? "#65aaff" : "#ff5757";
     ctx.beginPath();
     ctx.arc(x, y, a.id === id ? 5 : 4, 0, Math.PI * 2);
     ctx.fill();
   }
+  for(const actor of actors)if(localWorld||!radarContacts.has(actor.id))drawRadarContact(actor);
+  if(!localWorld)for(const actor of radarContacts.values())drawRadarContact(actor);
   ctx.restore();
   text("北 / 雷达", radar.x+radarCenter, radar.y+radar.size+23, 13);
   for (const enemy of actors.filter(

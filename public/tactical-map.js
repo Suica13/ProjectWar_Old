@@ -12,9 +12,19 @@ export class TacticalMap {
  for(const p of mapMarkers(map,this.points||[]))drawMapMarker(ctx,ox+p.x*s,oy+p.y*s,14,p.base,p.number,captureMarkerColor(p,me.team,now/1000));
  ctx.restore();refreshMapRadar(this.canvas.parentElement);}
  present(){
- if(!this.open)return;const ctx=this.cursorCanvas.getContext('2d'),map=this.data.battleMap,s=this.scale,ox=this.ox,oy=this.oy,me=this.me;ctx.clearRect(0,0,1200,760);if(!me||!s)return;
+ if(!this.open)return;
+ const target=this.target,p=this.cursor,map=this.data.battleMap,s=this.scale,ox=this.ox,oy=this.oy,me=this.me;
+ if(!target||!p||!me||!s){
+  if(this.cursorPaint){this.cursorCanvas.getContext('2d').clearRect(0,0,1200,760);this.cursorPaint=null;}
+  return;
+ }
+ const valid=p.x>=0&&p.y>=0&&p.x<=map.width&&p.y<=map.height&&Math.hypot(p.x-me.x,p.y-me.y)<=target.range;
+ const previous=this.cursorPaint;
+ if(previous&&previous.p===p&&previous.target===target&&previous.map===map&&previous.scale===s&&previous.valid===valid)return;
+ this.cursorPaint={p,target,map,scale:s,valid};
+ const ctx=this.cursorCanvas.getContext('2d');ctx.clearRect(0,0,1200,760);
  ctx.save();ctx.beginPath();ctx.rect(ox,oy,map.width*s,map.height*s);ctx.clip();
- if(this.target&&this.cursor){const p=this.cursor,valid=p.x>=0&&p.y>=0&&p.x<=map.width&&p.y<=map.height&&Math.hypot(p.x-me.x,p.y-me.y)<=this.target.range;
+ {
  ctx.save();ctx.translate(ox+p.x*s,oy+p.y*s);ctx.strokeStyle=valid?'#c9c1a3':'#d97875';ctx.fillStyle=valid?'#c9b7800d':'#d9787510';ctx.lineWidth=2;
  const radius=(this.target.radius||150)*s;ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);ctx.fill();ctx.stroke();
  ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(0,0,((this.target.radius||150)+(this.target.blastRadius||91))*s,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);

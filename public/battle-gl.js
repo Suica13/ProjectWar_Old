@@ -18,9 +18,9 @@ const point=(m,x,y)=>[m[0]*x+m[2]*y+m[4],m[1]*x+m[3]*y+m[5]];
 const defaults=()=>({m:[1,0,0,1,0,0],globalAlpha:1,globalCompositeOperation:'source-over',fillStyle:'#000',strokeStyle:'#000',lineWidth:1,lineCap:'butt',lineDashOffset:0,dash:[],imageSmoothingEnabled:true,filter:'none',silhouette:0,font:'10px sans-serif',textAlign:'start',textBaseline:'alphabetic',shadowBlur:0,shadowColor:'transparent'});
 class Gradient{constructor(kind,args,m){this.kind=kind;this.args=args;this.m=[...m];this.stops=[];}addColorStop(at,color){this.stops.push([at,color]);this.stops.sort((a,b)=>a[0]-b[0]);}}
 export class BattleGL {
- constructor(canvas,{mobile=false,onLost=()=>{},onRestored=()=>{}}={}){
+ constructor(canvas,{mobile=false,trimSprites=false,onLost=()=>{},onRestored=()=>{}}={}){
   this.canvas=canvas;this.gl=canvas.getContext('webgl',{alpha:false,antialias:true,depth:false,stencil:false,preserveDrawingBuffer:false,powerPreference:mobile?'default':'high-performance'});if(!this.gl)throw Error('WebGL unavailable');
-  this.mobile=mobile;this.maxPages=mobile?4:8;this.pageSize=Math.min(2112,this.gl.getParameter(this.gl.MAX_TEXTURE_SIZE));this.state=defaults();this.stack=[];this.colors=new Map();this.textCache=new Map();this.measure=document.createElement('canvas').getContext('2d');this.vertices=new Float32Array(9*4*4096);this.frame=0;this.lost=false;
+  this.trimSprites=trimSprites;this.mobile=mobile;this.maxPages=mobile?4:8;this.pageSize=Math.min(2112,this.gl.getParameter(this.gl.MAX_TEXTURE_SIZE));this.state=defaults();this.stack=[];this.colors=new Map();this.textCache=new Map();this.measure=document.createElement('canvas').getContext('2d');this.vertices=new Float32Array(9*4*4096);this.frame=0;this.lost=false;
   for(const key of Object.keys(this.state).filter(k=>k!=='m'))Object.defineProperty(this,key,{get:()=>this.state[key],set:value=>this.state[key]=value});
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();this.lost=true;this.count=0;onLost();});canvas.addEventListener('webglcontextrestored',()=>{this.lost=false;try{this.init();onRestored();}catch{this.lost=true;onLost();}});this.init();
  }
@@ -210,7 +210,7 @@ export class BattleGL {
   const ex=(Math.abs(m[0]*sw)+Math.abs(m[2]*sh))*.5,ey=(Math.abs(m[1]*sw)+Math.abs(m[3]*sh))*.5;
   if(m[4]+ex<0||m[5]+ey<0||m[4]-ex>this.canvas.width||m[5]-ey>this.canvas.height)return;
   let left=0,top=0,width=sw,height=sh;
-  const trimmed=image.spriteBounds?.[image.width/sw];
+  const trimmed=this.trimSprites&&image.spriteBounds?.[image.width/sw];
   if(trimmed){
    const index=sx/sw*4;
    left=trimmed[index];top=trimmed[index+1];width=trimmed[index+2];height=trimmed[index+3];

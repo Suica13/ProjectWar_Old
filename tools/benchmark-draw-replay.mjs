@@ -20,7 +20,7 @@ try{
  await page.route('**/reference/*.js',route=>route.fulfill({path:path.join(reference,path.basename(new URL(route.request().url()).pathname)),contentType:'text/javascript'}));
  await page.goto('http://127.0.0.1:'+port+'/replay-view');
  const geometry=attachSpriteBounds(JSON.parse(fs.readFileSync('public/assets/rgm79.json')),'public/assets').spriteBounds;
- const results=await page.evaluate(async bounds=>{
+ const results=await page.evaluate(async ({bounds,trimSprites})=>{
   const {NEWCITY_MAP:map}=await import('/newcity-map.js'),{World}=await import('/simulation.js');
   const {loadBattleMap}=await import('/battle-map.js'),{loadImages}=await import('/skeleton.js');
   const cache=await loadBattleMap(map),data=await(await fetch('/assets/rgm79.json')).json();
@@ -32,7 +32,7 @@ try{
    const {BattleGL}=await import(prefix+'battle-gl.js'),{drawChunkedMap}=await import(prefix+'map-chunks.js');
    const {drawActor}=await import(prefix+'skeleton.js');
    const canvas=document.createElement('canvas');canvas.width=464;canvas.height=215;
-   variants.push({ctx:new BattleGL(canvas,{mobile:true}),drawActor,drawChunkedMap});
+   variants.push({ctx:new BattleGL(canvas,{mobile:true,trimSprites:prefix==='/'&&trimSprites}),drawActor,drawChunkedMap});
   }
   const rows=[];
   for(const count of [20,50,100]){
@@ -69,7 +69,7 @@ try{
    rows.push({count,frames:frames.length,changed,compared,maxDiff,trials});
   }
   return rows;
- },geometry);
+ },{bounds:geometry,trimSprites:process.env.BENCH_TRIM==='1'});
  console.log(JSON.stringify(results,null,2));
  assert.ok(results.every(r=>r.maxDiff===0&&r.trials.every(t=>!t.error)),'Replay differs from reference pixels or generated a GPU error');
 }finally{await browser?.close();server.kill();await once(server,'exit');}

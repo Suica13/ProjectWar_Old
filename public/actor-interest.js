@@ -1,3 +1,4 @@
+import {validView} from './interest.js';
 // A remote contact still participates in tactical maps, ranking and spectating.
 // Keep canonical order and coordinates so a camera jump can request detail immediately.
 function contact(actor) {
@@ -11,7 +12,7 @@ export function createActorInterest(snapshot) {
  const byId = new Map(snapshot.actors.map(actor => [actor.id,actor]));
  const contacts = new WeakMap();
  return (visible,view,playerId) => {
-  if (!view || snapshot.match?.ended) return visible;
+  if (!validView(view) || snapshot.match?.ended) return visible;
   const player = byId.get(playerId);
   if (!player) return visible;
   const owners = new Set(visible.projectiles.map(p => p.owner));

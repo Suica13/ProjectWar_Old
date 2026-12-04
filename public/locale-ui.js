@@ -1,6 +1,8 @@
 // Chinese source labels are stable display keys; never use translations as save IDs.
 export const uiTerms = `
 性能统计|Performance statistics|パフォーマンス統計
+战场渲染器|Battlefield renderer|戦場レンダラー
+裁剪机体贴图透明边缘（WebGL，可能改变远景像素）|Trim transparent sprite edges (WebGL, distant pixels may change)|機体画像の透明部分を省く（WebGL、遠景の画素が変わる場合があります）
 画面等级|Graphics quality|画質設定
 自动|Auto|自動
 高画质|High|高画質

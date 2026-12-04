@@ -1,13 +1,23 @@
 import {installFrameCapture} from './frame-capture.js';
 import {settings,saveSettings} from './settings.js';
 import {installLanguageSettings} from './i18n.js';
-export function organizeSettings(host,captureContext,resizeWorld){
+export function organizeSettings(host,captureContext,resizeWorld,updateRenderer){
  const grid=document.createElement('div');grid.className='settings-grid';
  const group=(title,description)=>{const section=document.createElement('section');section.className='settings-section';const h=document.createElement('h3'),p=document.createElement('p');h.textContent=title;p.textContent=description;section.append(h,p);grid.append(section);return section;};
  const sound=group('声音','独立调整音乐与战斗音效'),visual=group('画面','画面表现与性能'),controls=group('操作与存档','移动设备、出击设置与存档'),debug=group('调试','查看战斗及编辑预览中的盾牌判定盒');
  const move=(id,target)=>{const n=document.getElementById(id);if(n)target.append(n.closest('label')||n);};
  sound.append(document.getElementById('audioSettings'));move('musicSelect',sound);
  const qualityRow=document.createElement('label'),quality=document.createElement('select');quality.id='graphicsQuality';qualityRow.append('画面等级',quality);for(const [value,label] of [['auto','自动'],['high','高画质'],['balanced','均衡'],['performance','性能优先']])quality.add(new Option(label,value));quality.value=settings.graphicsQuality;quality.onchange=()=>{settings.graphicsQuality=quality.value;saveSettings();};visual.append(qualityRow);
+ const rendererRow=document.createElement('label'),renderer=document.createElement('select');
+ renderer.id='worldRenderer';
+ renderer.add(new Option('WebGL / TWGL','webgl'));renderer.add(new Option('Canvas 2D','canvas'));
+ renderer.value=settings.worldRenderer;
+ renderer.onchange=()=>{settings.worldRenderer=renderer.value;saveSettings();updateRenderer();};
+ rendererRow.append('战场渲染器',renderer);visual.append(rendererRow);
+ const trimRow=document.createElement('label'),trim=document.createElement('input');
+ trim.id='trimSprites';trim.type='checkbox';trim.checked=settings.trimSprites;
+ trim.onchange=()=>{settings.trimSprites=trim.checked;saveSettings();updateRenderer();};
+ trimRow.append(trim,'裁剪机体贴图透明边缘（WebGL，可能改变远景像素）');visual.append(trimRow);
  const pixelRow=document.createElement('label'),pixelLimit=document.createElement('input');
  pixelLimit.type='checkbox';pixelLimit.id='limitWorldPixels';pixelLimit.checked=settings.limitWorldPixels;
  pixelLimit.onchange=()=>{settings.limitWorldPixels=pixelLimit.checked;saveSettings();resizeWorld?.();};

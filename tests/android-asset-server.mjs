@@ -74,6 +74,18 @@ try{
  assert.equal(await page.evaluate(()=>ProjectWar.graphics.backend),'webgl');assert.equal(await page.evaluate(()=>ProjectWar.graphics.simulationThread),'worker');fs.mkdirSync('tmp/verification',{recursive:true});await page.screenshot({path:'tmp/verification/android-content.png'});await page.click('#menuButton');
  await tapSelect(page,'graphicsQuality');
  await tapSelect(page,'musicSelect');
+ if(process.env.TEST_RENDERER==='1'){
+  const renderer=page.locator('#worldRenderer'),trim=page.locator('#trimSprites');
+  await tapSelect(page,'worldRenderer');
+  assert.equal(await trim.isChecked(),false);await trim.check();
+  await renderer.selectOption('canvas');
+  await page.waitForFunction(()=>ProjectWar.graphics.backend==='canvas2d'&&document.getElementById('battleGL').hidden);
+  await page.waitForTimeout(250);
+  await renderer.selectOption('webgl');
+  await page.waitForFunction(()=>ProjectWar.graphics.backend==='webgl'&&!document.getElementById('battleGL').hidden);
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('projectwar.settings')).trimSprites),true);
+  await trim.uncheck();
+ }
  if(process.env.TEST_WORLD_PIXELS==='1')await verifyWorldPixels(page);
  assert.deepEqual(errors,[]);
  console.log('PASS Android Java resource transport, HTTP validation, release catalog and touch targets for graphics and music in a mobile-emulated WebGL/Worker battle');
