@@ -1,3 +1,4 @@
+import {createActorInterest} from './public/actor-interest.js';
 import {formationEligibility} from './public/formation-rules.js';
 import {ENABLED_SUBMODES,factionRules,allowedInFactionBattle} from './public/faction-rules.js';
 import {pvpMapById} from './public/pvp-map-catalog.js';
@@ -6,7 +7,7 @@ import {NEWCITY_MAP} from './public/newcity-map.js';
 import {interestSnapshot,validView} from './public/interest.js';
 import { receivePilot } from "./public/pilot-sync.js";
 import { roomCapacity, teamCapacity, mapFitsPlayers } from "./public/room-limits.js";
-import { stateDelta, flightDelta, createViewPatchEncoder } from "./public/state-stream.js";
+import { stateDelta, flightDelta, createViewPatchEncoder, createActorViewEncoder } from "./public/state-stream.js";
 import { randomBytes } from "node:crypto";
 import { teamSpawn } from "./public/battle-map.js";
 import { unitData, normalizeLoadout, normalizeFormation, formationLoadouts, normalizeInventory } from "./public/catalog.js";
@@ -163,9 +164,10 @@ wss.on("connection", (ws, req) => {
     ws.close(1013, "Server full");
     return;
   }
-  const token = new URL(req.url, "http://localhost").searchParams.get("resume");
-  const stream = new URL(req.url, "http://localhost").searchParams.get("stream");
+  const params = new URL(req.url,"http://localhost").searchParams;
+  const token = params.get("resume"), stream=params.get("stream");
   ws.deltaStream = stream === "2" ? 2 : stream === "1" ? 1 : 0;
+  ws.actorInterest = ws.deltaStream===2 && params.get("actors")==="contacts";
   ws.sentFrame = ws.ackedFrame = 0;
   ws.frameTimes = new Map();
   ws.feedbackMs = 0;
@@ -440,20 +442,29 @@ const timer = setInterval(() => {
         const shared = peers.some(ws => ws.deltaStream) ? compactActors(structuredClone(snapshot)) : null;
         const legacyPatches = new Map(), flightPatches = new Map(),actorPatchCache=new WeakMap();
         const encodeView=shared&&createViewPatchEncoder(shared);
+        const actorViews=peers.some(ws=>ws.actorInterest) && createActorInterest(shared);
+        const encodeActorView=actorViews && createActorViewEncoder(shared);
         const world = room.world;
         const deliver = ws => {
           ws.snapshotPending = false;
           if (ws.readyState !== WebSocket.OPEN || ws.bufferedAmount || ws.room !== room || room.world !== world) return;
           if (!ws.deltaStream) { ws.send(full); return; }
-          const current=ws.deltaStream===2?interestSnapshot(shared,ws.view,ws.id):shared;
+          const view=ws.deltaStream===2?interestSnapshot(shared,ws.view,ws.id):shared;
+          const current=ws.actorInterest?actorViews(view,ws.view,ws.id):view;
           const frame = ++ws.sentFrame;
           ws.frameTimes.set(frame,performance.now());
           if (ws.streamBase) {
-            const patches = ws.deltaStream === 2 ? flightPatches : legacyPatches;
-            const encode = ws.deltaStream === 2 ? flightDelta : stateDelta;
-            const filtered=current!==shared;
-            if (!filtered && !patches.has(ws.streamBase)) patches.set(ws.streamBase, JSON.stringify(encode(ws.streamBase, current,actorPatchCache)));
-            const patch=filtered?encodeView(ws.streamBase,current.projectiles):patches.get(ws.streamBase);
+            let patch;
+            if (ws.actorInterest) {
+              patch=encodeActorView(ws.streamBase,current);
+            } else if (current!==shared) {
+              patch=encodeView(ws.streamBase,current.projectiles);
+            } else {
+              const patches = ws.deltaStream === 2 ? flightPatches : legacyPatches;
+              const encode = ws.deltaStream === 2 ? flightDelta : stateDelta;
+              if (!patches.has(ws.streamBase)) patches.set(ws.streamBase, JSON.stringify(encode(ws.streamBase,current,actorPatchCache)));
+              patch=patches.get(ws.streamBase);
+            }
             ws.send('{"type":"state_patch","frame":' + frame + ',"delta":' + patch + '}');
           } else {
             ws.send('{"type":"state_full","frame":' + frame + ',"state":' + JSON.stringify(current) + '}');

@@ -1,3 +1,4 @@
+import {attachSpriteBounds} from './build-sprite-bounds.mjs';
 import {createHash} from 'node:crypto';
 import {readArmory} from './build-armaments.mjs';
 import {releaseCatalog} from '../public/editor-model.js';
@@ -55,7 +56,7 @@ const pack = {
   ),
   assets,
 };
-const releaseData=releaseCatalog(pack.data);
+const releaseData=attachSpriteBounds(releaseCatalog(pack.data),path.join(publicDir,"assets"));
 let html = fs.readFileSync(path.join(publicDir, "index.html"), "utf8");
 html=html.replace(/(<meta name="application-version" content=")[^"]*/,`$1${pack.version}`);
 html=html.replace(/<title>.*?<\/title>/,`<title>ProjectWar ${pack.version}</title>`);

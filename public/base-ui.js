@@ -111,7 +111,7 @@ export class BaseUI {
     this.inventoryPages=new BaseInventoryPages(this);this.inventoryPages.initialize();
     profileFiles.mount(this, validateProfile);
     $("manageFormations").onclick=()=>this.manageFormations();
-    this.render();
+    this.rememberFormation();
     this.go("lobby");
   }
   save() {
@@ -133,39 +133,27 @@ export class BaseUI {
     this.actions.loadout(this.profile);
   }
   openCustomize(unit, slot = null) {
-    const returnPage="formation";
-    if(this.page !== "customize")this.go("customize");
-    this.customizeReturnPage=returnPage;
     this.profile.formationKits = formationLoadouts(this.data,this.profile).map(c=>c.kit);
-    const total=this.profile.formation.reduce((sum,id,index)=>sum+(id?loadoutCost(this.data,id,this.profile.formationKits[index]):0),0);
-    $('formationTotalCost').textContent=`${total}`;
-    this.customizeSlot = slot;
     this.profile = {...this.profile, ...normalizeLoadout(this.data, {
       unit, kit: slot == null ? this.profile.loadouts?.[unit] || (unit === this.profile.unit ? this.profile.kit : undefined) : this.profile.formationKits[slot],
     })};
-    this.save(); this.customize(); this.storage();
-    $("customizePanel").hidden = false;
-    $("closeCustomize").hidden = !this.customizeReturnPage;
-    if(this.customizeReturnPage)$("closeCustomize").focus();
+    this.save();
+    this.go("customize", { slot });
+    $("closeCustomize").focus();
   }
   closeCustomize() {
     this.go("formation");
   }
-  go(page) {
+  go(page, customizeTarget = null) {
     if(page === "storage" || page === "hangar")page="formation";
-    this.customizeReturnPage=null;
-    this.customizeSlot=null;
+    this.customizeReturnPage=customizeTarget ? "formation" : null;
+    this.customizeSlot=customizeTarget?.slot ?? null;
     $("closeCustomize").hidden=true;
     $("formationPicker").hidden=true;
     this.page = page;
-    if(page === "dorm" || page === "warehouse")this.inventoryPages.open(page);
-    if (page === "formation") {this.formation();this.storage();}
-    if (page === "customize") {
+    if (page === "customize" && !customizeTarget) {
       this.profile.kit = this.profile.loadouts?.[this.profile.unit] || this.profile.kit;
-      this.customize();
     }
-    if(page==="catalog")this.encyclopedia.render();
-    if(page==="weapons")renderWeaponLibrary(this);
     const section = ["catalog","weapons"].includes(page)?"catalog":["lobby", "room"].includes(page) ? "lobby" : "base";
     document.querySelectorAll("#baseNav [data-page]").forEach((b) => {
       b.hidden =
@@ -199,45 +187,38 @@ export class BaseUI {
       facilities: "基地设施",
       customize: "客制化",
       formation: "编组",
-    }[page];
+    }[page] ?? "";
+    this.render();
   }
   render() {
-    this.customize();
-    this.storage();
-    this.formation();
-    this.facilities();
+    switch (this.page) {
+      case "formation":
+        this.formation();
+        this.renderFormationInventory();
+        break;
+      case "customize": this.customize(); break;
+      case "facilities": this.facilities(); break;
+      case "weapons": renderWeaponLibrary(this); break;
+      case "catalog": this.encyclopedia.render(); break;
+      case "dorm":
+      case "warehouse": this.inventoryPages.open(this.page); break;
+    }
   }
   customize() {
     if(!unitData(this.data,this.profile.unit).unit.abilities?.some(a=>a.type==='transform'))this.customizeForm=false;
-    const listScroll=$("customUnitList")?.scrollTop || 0;
     const back=$("closeCustomize");if(back)$("customizePanel").prepend(back);
-    document.querySelector(".custom-unit-list-panel")?.remove();
     const data = unitData(this.data, {unitId:this.profile.unit,kit:this.profile.kit,transformed:!!this.customizeForm}),
       u = data.unit;
     $("hangarContent").innerHTML = `
       <div class="custom-banner"><strong>客制化</strong><span id="customTarget"></span></div>
       <div class="hangar-layout customize-workspace">
-        <div class="custom-unit-list-panel"><div class="custom-panel-title">\u5355\u4f4d\u5217\u8868 <span id="customUnitCapacity">${inventoryUnits(this.profile).length}/${Math.max(20,inventoryUnits(this.profile).length)}</span></div><div id="customUnitList"></div></div>
         <div class="custom-equipment"><div class="custom-panel-title">武器与技能 <span>装备配置</span></div><label class="custom-kit" hidden><select id="weaponKit"></select></label><div class="armament-tabs"><button data-armament="weapons">武器</button><button data-armament="skills">技能</button><button data-armament="parts">零件</button></div><div class="equipment-content"><div class="custom-armaments"><div id="armamentList"></div></div><div class="custom-weapon-details"><div id="weaponDetailsBody"></div></div></div></div>
         <div class="custom-right-column">
           <div class="unit-stage"><div class="custom-panel-title">机体预览 <span id="previewModel"></span></div><canvas id="hangarPreview" width="640" height="300"></canvas></div>
           <div class="unit-config"><div class="custom-panel-title">\u5355\u4f4d\u4fe1\u606f <span>机体参数</span></div><dl class="unit-stats"></dl><div class="custom-performance"></div></div>
         </div>
       </div>`;
-    const filters=this.unitFilters||={query:"",role:"",faction:"",era:"",sort:this.profile.unitSort||"stock"};
-    const tools=document.createElement("div");tools.className="unit-list-tools";
-    tools.innerHTML='<input id="unitSearch" type="search" placeholder="\u641c\u7d22\u5355\u4f4d\u540d\u79f0 / 编号"><select id="unitFaction" aria-label="阵营"></select><select id="unitEra" aria-label="年代"></select><select id="unitRole" aria-label="属性"></select><select id="unitSort" aria-label="排序"></select>';
-    $("customUnitList").before(tools);
     const listTitle=document.querySelector(".custom-banner");if(back){listTitle.prepend(back);back.hidden=false;back.onclick=()=>this.closeCustomize();}
-    const options=(id,values,value)=>{for(const [key,label] of values)$(id).add(new Option(label,key));$(id).value=value;};
-    const tags=inventoryUnits(this.profile).flatMap(id=>unitData(this.data,id).unit.tags||[]);
-    options("unitFaction",[["","\u5168\u90e8\u9635\u8425"],...[...new Set(tags.filter(t=>['EFSF','ZEON','PMC','OMNI','ZAFT','ORB'].includes(t)))].map(t=>[t,{EFSF:'\u5730\u7403\u8054\u90a6',ZEON:'\u5409\u7fc1',PMC:'民间军事公司',OMNI:'地球联合军',ZAFT:'扎夫特',ORB:'奥布'}[t]])],filters.faction);
-    installFactionFilter($("unitFaction"),tags);
-    options("unitEra",[["","\u5168\u90e8\u5e74\u4ee3"],...[...new Set(tags.filter(t=>/^(?:\d{4}T\d+|(?:CE|UC)_\d{4}_T\d+)$/.test(t)))].sort().map(t=>[t,tagLabel(t)])],filters.era);
-    options("unitRole",[["","\u5168\u90e8\u5c5e\u6027"],["raid","\u7a81\u51fb"],["general","\u6cdb\u7528"],["support","\u652f\u63f4"],["normal","\u4e00\u822c"]],filters.role);
-    options("unitSort",[["stock","\u5e93\u5b58\u987a\u5e8f"],["cost-up","费用 \u4f4e\u5230\u9ad8"],["cost-down","费用 \u9ad8\u5230\u4f4e"],["name","\u540d\u79f0\u6392\u5e8f"]],filters.sort);
-    $("unitSearch").value=filters.query;
-    for(const [id,key] of [["unitSearch","query"],["unitFaction","faction"],["unitEra","era"],["unitRole","role"],["unitSort","sort"]])$(id).addEventListener(id==="unitSearch"?"input":"change",()=>{filters[key]=$(id).value;if(key==="sort"){this.profile.unitSort=filters.sort;this.save();this.formation();}this.storage();});
     $("customTarget").textContent = (this.customizeSlot == null ? "" : `单位 ${String(this.customizeSlot+1).padStart(2,"0")} / `) + u.name;
     $("previewModel").textContent = u.name;
     addPreviewLabels(document.querySelector('.unit-stage'),u);
@@ -446,7 +427,7 @@ export class BaseUI {
         const replacements=document.createElement('section');replacements.className='weapon-replacement-panel';const heading=document.createElement('h3');heading.textContent='可替换武器';const list=document.createElement('div');list.className='weapon-replacement-list';replacements.append(heading,list);host.append(effect,replacements);
         const raw=unitData(this.data,u.id),spec=activeLoadoutSpec(raw,this.profile.kit,!!this.customizeForm),sub=slot.startsWith('SUB '),order=Number(slot.match(/(?:MAIN|SUB) (\d+)/)?.[1]),orders=sub?spec?.defaults.secondaryOrders:spec?.defaults.mainOrders,index=(orders||[]).indexOf(order),selectedKeys=sub?spec?.defaults.secondary:spec?.keys;
         const options=index>=0&&spec?(sub?secondaryReplacementKeys(raw,(this.customizeForm?raw.transformLoadouts:raw.weaponLoadouts)[spec.legacy].secondary[index],order,!!this.customizeForm):replacementKeys(raw,spec.defaults.main[index],index,order,!!this.customizeForm)):[];
-        for(const key of options){const entry=raw.loadoutLibrary[key],button=document.createElement('button');button.className='replacement-weapon';button.dataset.weaponKey=key;const img=new Image();if(entry.weapon.icon)img.src=assetUrl(entry.weapon.icon);const body=document.createElement('span'),name=document.createElement('strong'),cost=document.createElement('small'),state=document.createElement('b');name.textContent=entry.weapon.name;cost.textContent=`费用 +${entry.weapon.costIncrement||0}`;const proposed={...spec,keys:sub?spec.keys:spec.keys.map((k,i)=>i===index?key:k),defaults:sub?{...spec.defaults,secondary:spec.defaults.secondary.map((k,i)=>i===index?key:k)}:spec.defaults};const locked=!shieldWeaponAvailable(raw,key,spec.shield,proposed);state.textContent=locked?'缺少绑定装备':selectedKeys[index]===key?'装备中':'选择';if(locked){button.style.opacity='.4';button.title='需要：'+shieldWeaponLabel(raw,key);}body.append(name,cost);button.append(img,body,state);button.disabled=locked||spec.keys.includes(key)||spec.defaults.secondary.includes(key);button.onclick=()=>{const token=(sub?replaceSecondaryWeapon:replaceMainWeapon)(raw,this.profile.kit,index,key,!!this.customizeForm);this.setUnitKit(u.id,token,this.customizeSlot);this.customize();this.storage();};list.append(button);}
+        for(const key of options){const entry=raw.loadoutLibrary[key],button=document.createElement('button');button.className='replacement-weapon';button.dataset.weaponKey=key;const img=new Image();if(entry.weapon.icon)img.src=assetUrl(entry.weapon.icon);const body=document.createElement('span'),name=document.createElement('strong'),cost=document.createElement('small'),state=document.createElement('b');name.textContent=entry.weapon.name;cost.textContent=`费用 +${entry.weapon.costIncrement||0}`;const proposed={...spec,keys:sub?spec.keys:spec.keys.map((k,i)=>i===index?key:k),defaults:sub?{...spec.defaults,secondary:spec.defaults.secondary.map((k,i)=>i===index?key:k)}:spec.defaults};const locked=!shieldWeaponAvailable(raw,key,spec.shield,proposed);state.textContent=locked?'缺少绑定装备':selectedKeys[index]===key?'装备中':'选择';if(locked){button.style.opacity='.4';button.title='需要：'+shieldWeaponLabel(raw,key);}body.append(name,cost);button.append(img,body,state);button.disabled=locked||spec.keys.includes(key)||spec.defaults.secondary.includes(key);button.onclick=()=>{const token=(sub?replaceSecondaryWeapon:replaceMainWeapon)(raw,this.profile.kit,index,key,!!this.customizeForm);this.setUnitKit(u.id,token,this.customizeSlot);this.customize();};list.append(button);}
         if(options.length<=1){const note=document.createElement('p');note.textContent=index<0?'固定武装，不可替换':'此槽位暂无其他兼容武器';list.append(note);}
         document.querySelectorAll('#armamentList .armament-card').forEach(c=>c.classList.toggle('selected',c===card));
       };
@@ -503,11 +484,28 @@ export class BaseUI {
       .querySelectorAll("[data-armament]")
       .forEach((b) => (b.onclick = () => selectTab(b.dataset.armament)));
     selectTab(this.armamentTab || "weapons");
-    this.storage();
-    $("customUnitList").scrollTop=listScroll;
     this.draw($("hangarPreview"), 0, 1.5, this.profile.unit);
-    $("formationInventory").append(document.querySelector(".custom-unit-list-panel"));
     mountUnitEditor(this);
+  }
+  renderFormationInventory() {
+    const host = $("formationInventory");
+    const listScroll = $("customUnitList")?.scrollTop || 0;
+    host.innerHTML = `<div class="custom-unit-list-panel"><div class="custom-panel-title">\u5355\u4f4d\u5217\u8868 <span id="customUnitCapacity">${inventoryUnits(this.profile).length}/${Math.max(20,inventoryUnits(this.profile).length)}</span></div><div id="customUnitList"></div></div>`;
+    const filters=this.unitFilters||={query:"",role:"",faction:"",era:"",sort:this.profile.unitSort||"stock"};
+    const tools=document.createElement("div");tools.className="unit-list-tools";
+    tools.innerHTML='<input id="unitSearch" type="search" placeholder="\u641c\u7d22\u5355\u4f4d\u540d\u79f0 / 编号"><select id="unitFaction" aria-label="阵营"></select><select id="unitEra" aria-label="年代"></select><select id="unitRole" aria-label="属性"></select><select id="unitSort" aria-label="排序"></select>';
+    $("customUnitList").before(tools);
+    const options=(id,values,value)=>{for(const [key,label] of values)$(id).add(new Option(label,key));$(id).value=value;};
+    const tags=inventoryUnits(this.profile).flatMap(id=>unitData(this.data,id).unit.tags||[]);
+    options("unitFaction",[["","\u5168\u90e8\u9635\u8425"],...[...new Set(tags.filter(t=>['EFSF','ZEON','PMC','OMNI','ZAFT','ORB'].includes(t)))].map(t=>[t,{EFSF:'\u5730\u7403\u8054\u90a6',ZEON:'\u5409\u7fc1',PMC:'民间军事公司',OMNI:'地球联合军',ZAFT:'扎夫特',ORB:'奥布'}[t]])],filters.faction);
+    installFactionFilter($("unitFaction"),tags);
+    options("unitEra",[["","\u5168\u90e8\u5e74\u4ee3"],...[...new Set(tags.filter(t=>/^(?:\d{4}T\d+|(?:CE|UC)_\d{4}_T\d+)$/.test(t)))].sort().map(t=>[t,tagLabel(t)])],filters.era);
+    options("unitRole",[["","\u5168\u90e8\u5c5e\u6027"],["raid","\u7a81\u51fb"],["general","\u6cdb\u7528"],["support","\u652f\u63f4"],["normal","\u4e00\u822c"]],filters.role);
+    options("unitSort",[["stock","\u5e93\u5b58\u987a\u5e8f"],["cost-up","费用 \u4f4e\u5230\u9ad8"],["cost-down","费用 \u9ad8\u5230\u4f4e"],["name","\u540d\u79f0\u6392\u5e8f"]],filters.sort);
+    $("unitSearch").value=filters.query;
+    for(const [id,key] of [["unitSearch","query"],["unitFaction","faction"],["unitEra","era"],["unitRole","role"],["unitSort","sort"]])$(id).addEventListener(id==="unitSearch"?"input":"change",()=>{filters[key]=$(id).value;if(key==="sort"){this.profile.unitSort=filters.sort;this.save();this.formation();}this.storage();});
+    this.storage();
+    $("customUnitList").scrollTop = listScroll;
   }
   storage(host=$("customUnitList"),pick=null) {
     if(!host)return;

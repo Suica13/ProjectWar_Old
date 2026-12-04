@@ -56,7 +56,7 @@ const originals=new WeakMap(),attrs=new WeakMap();
 const excluded='script,style,[contenteditable="true"],[translate="no"],[data-i18n-skip="true"],#inspector,.editor-dialog';
 function skipped(node){return !!(node.nodeType===1?node:node.parentElement)?.closest(excluded);}
 function renderText(node){
- if(skipped(node)||node.parentElement?.closest('input,textarea'))return;
+ if(node.parentElement?.closest('input,textarea'))return;
  const current=node.nodeValue,previous=originals.get(node);if(!previous&&!/[\u3400-\u9fff]/.test(current))return;if(previous?.rendered===current&&previous.locale===language())return;const source=previous&&current===previous.rendered?previous.source:current;
  const compact=!!node.parentElement?.closest(compactSelector);const rendered=compact?translateCompact(source):translate(source);
  if(compact&&rendered!==translate(source)&&node.parentElement.childElementCount===0&&!node.parentElement.hasAttribute('title')){node.parentElement.setAttribute('title',source);renderAttributes(node.parentElement);}
@@ -64,19 +64,61 @@ function renderText(node){
  const option=node.parentElement;if(option?.tagName==='OPTION'&&!option.hasAttribute('value'))option.setAttribute('value',source);
  if(current!==rendered)node.nodeValue=rendered;
 }
-function renderAttributes(node){if(skipped(node))return;let saved=attrs.get(node);if(!saved){saved=new Map();attrs.set(node,saved);}for(const attr of ['title','placeholder','aria-label','alt','data-mode']){if(!node.hasAttribute(attr))continue;const current=node.getAttribute(attr),previous=saved.get(attr),source=previous&&current===previous.rendered?previous.source:current,rendered=translate(source);saved.set(attr,{source,rendered});if(current!==rendered)node.setAttribute(attr,rendered);}}
+const translatedAttributes=['title','placeholder','aria-label','alt','data-mode'];
+function renderAttributes(node, keys=translatedAttributes){
+ let saved=attrs.get(node);
+ for(const attr of keys){
+  if(!node.hasAttribute(attr))continue;
+  const current=node.getAttribute(attr),previous=saved?.get(attr);
+  if(!previous&&!/[\u3400-\u9fff]/.test(current))continue;
+  const source=previous&&current===previous.rendered?previous.source:current;
+  const rendered=translate(source);
+  if(!saved){saved=new Map();attrs.set(node,saved);}
+  saved.set(attr,{source,rendered});
+  if(current!==rendered)node.setAttribute(attr,rendered);
+ }
+}
 export function localizeTree(root){
  if(skipped(root))return;
  if(root.nodeType===3){renderText(root);return;}if(root.nodeType!==1)return;
  renderAttributes(root);
- const walker=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:n=>skipped(n)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{
+  acceptNode:n=>n.nodeType===1&&n.matches(excluded)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT
+ });
  for(let n=walker.nextNode();n;n=walker.nextNode())n.nodeType===3?renderText(n):renderAttributes(n);
 }
 let installed=false;
-export function installLocalization(){if(installed)return;installed=true;
- const update=()=>{document.documentElement.lang=language();localizeTree(document.body);};update();
- const observer=new MutationObserver(records=>{const roots=new Set();for(const record of records){if(record.type==='childList')for(const node of record.addedNodes)roots.add(node);else roots.add(record.target);}for(const root of roots){if(!root.isConnected||skipped(root))continue;let parent=root.parentNode;while(parent&&!roots.has(parent))parent=parent.parentNode;if(!parent)localizeTree(root);}});
- observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['title','placeholder','aria-label','alt','data-mode']});
+export function installLocalization(){
+ if(installed)return;
+ installed=true;
+ const observer=new MutationObserver(records=>{
+  const roots=new Set();
+  for(const record of records){
+   if(record.type==='attributes'){
+    if(record.target.isConnected&&!skipped(record.target))renderAttributes(record.target,[record.attributeName]);
+   }else if(record.type==='childList'){
+    for(const node of record.addedNodes)roots.add(node);
+   }else roots.add(record.target);
+  }
+  for(const root of roots){
+   if(!root.isConnected)continue;
+   let parent=root.parentNode;
+   while(parent&&!roots.has(parent))parent=parent.parentNode;
+   if(!parent)localizeTree(root);
+  }
+ });
+ let previous=null;
+ const update=()=>{
+  const locale=language();
+  if(previous===locale)return;
+  observer.disconnect();
+  document.documentElement.lang=locale;
+  // The authored UI is Chinese. A return from another language restores it once.
+  if(previous!==null||locale!=='zh-CN')localizeTree(document.body);
+  if(locale!=='zh-CN')observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:translatedAttributes});
+  previous=locale;
+ };
+ update();
  window.addEventListener('projectwar-language-changed',update);
  window.addEventListener('languagechange',()=>{if(preference==='auto')update();});
 }

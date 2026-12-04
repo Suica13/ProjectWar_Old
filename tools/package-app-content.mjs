@@ -1,3 +1,4 @@
+import {attachSpriteBounds} from './build-sprite-bounds.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {releaseCatalog} from '../public/editor-model.js';
@@ -8,6 +9,7 @@ fs.mkdirSync(dest,{recursive:true});
 fs.cpSync(path.join(root,'public'),dest,{recursive:true});
 const version=JSON.parse(fs.readFileSync(path.join(root,'package.json'))).version;
 const data=releaseCatalog(JSON.parse(fs.readFileSync(path.join(dest,'assets/rgm79.json'))));
+attachSpriteBounds(data,path.join(dest,'assets'));
 fs.writeFileSync(path.join(dest,'assets/rgm79.json'),JSON.stringify(data));
 const ids=[data.unit.id,...Object.keys(data.roster)];
 const catalog=fs.readFileSync(path.join(dest,'catalog.js'),'utf8').replace(/export const UNIT_IDS = \[[\s\S]*?\];/,'export const UNIT_IDS = '+JSON.stringify(ids)+';');

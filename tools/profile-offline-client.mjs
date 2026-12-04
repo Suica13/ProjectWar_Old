@@ -1,3 +1,4 @@
+import {attachSpriteBounds} from './build-sprite-bounds.mjs';
 import {summarizeSlowProfiles,installLongDrawProfiler} from './profile-long-draws.mjs';
 import {installGpuStageProfiler,insertGpuStages} from './profile-gpu-stages.mjs';
 import {releaseCatalog} from '../public/editor-model.js';
@@ -6,6 +7,7 @@ const gpuStages=process.env.BENCH_GPU_STAGES==='1';
 if(gpuStages&&process.env.BENCH_STATS==='1')throw Error('GPU stage timing and the performance overlay use the same query target');
 const baseline=process.env.BENCH_SOURCE,tag=process.argv[2]||'current',throttle=Number(process.env.BENCH_THROTTLE)||1,count=Number(process.env.BENCH_COUNT)||50,duration=Number(process.env.BENCH_DURATION)||8000,scenario=process.env.BENCH_SCENARIO||'dense',mixed=process.env.BENCH_MIXED==='1';
 const released=process.env.BENCH_RELEASE==='1'?releaseCatalog(JSON.parse(fs.readFileSync('public/assets/rgm79.json','utf8'))):null;
+if(released&&process.env.BENCH_SPRITE_BOUNDS!=='0')attachSpriteBounds(released,'public/assets');
 const child=spawn(process.execPath,['client.js'],{env:{...process.env,PORT:'0'}});const [log]=await once(child.stdout,'data'),port=String(log).match(/:(\d+)/)[1];
 const gecko=process.env.BENCH_BROWSER==='firefox';const browser=gecko?await firefox.launch({headless:true}):await chromium.launch({executablePath:process.env.BENCH_CHROMIUM || (process.platform==='win32'?'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe':undefined),args:process.env.BENCH_SOFTWARE_GPU==='1'?['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']:[],headless:true});
 const desktop=process.env.BENCH_DESKTOP==='1';

@@ -1,3 +1,4 @@
+import {setHidden,setDisabled} from './ui-state.js';
 import {formationEligibility,FORMATION_REASONS} from './formation-rules.js';
 import {resultsMarkup,resultsStyle,renderBattleResults} from './battle-results.js';
 import {allowedInFactionBattle} from './faction-rules.js';
@@ -250,12 +251,12 @@ export class SortieUI {
     const intro=(state.match.introElapsed||0)+Math.max(0,time-state.time);
     const start=document.getElementById("battleStartCutin"),fade=document.getElementById("battleFade");
     const showing = !state.match.ended && intro >= 14 && intro < 16.5;
-    start.hidden = !showing;
+    setHidden(start,!showing);
     if(showing && !this.startAnimation){
       this.startAnimation=start.animate([{opacity:0,offset:0},{opacity:1,offset:.2},{opacity:1,offset:.8},{opacity:0,offset:1}],{duration:2500,fill:"both"});
       this.startAnimation.currentTime=(intro-14)*1000;
     }
-    fade.style.opacity=String(state.match.ended?Math.min(1,((state.match.endElapsed||0)+Math.max(0,time-state.time))/3):intro<11?1:Math.max(0,1-(intro-11)/2));
+    if(!fade.hidden)fade.style.opacity=String(state.match.ended?Math.min(1,((state.match.endElapsed||0)+Math.max(0,time-state.time))/3):intro<11?1:Math.max(0,1-(intro-11)/2));
   }
   update(state, me) {
     this.lastState=state;
@@ -265,7 +266,7 @@ export class SortieUI {
     if (!this.panel.hidden && me.deploymentRoster && this.rosterKey !== JSON.stringify(me.deploymentRoster.map(c => [c.unit,c.kit]))) this.open();
     const intro=state.match.introElapsed||0,selection=this.phase==="selection",preparing=!!this.phase&&this.phase!=="active";
     const fade=document.getElementById("battleFade"),start=document.getElementById("battleStartCutin"),count=document.getElementById("selectionCountdown");
-    count.hidden=true;
+    setHidden(count,true);
     const confirm=document.getElementById("confirmDeployment");
     const choices=(me.hp<=0||selection||!this.panel.hidden)?this.available():[],available=choices.length>0;
     if(me.hp<=0&&!choices.some(c=>c.formationSlot===this.selectedIndex)&&available){this.selectedIndex=choices[0].formationSlot;this.selected=choices[0].unit;this.syncChoice();}
@@ -281,42 +282,37 @@ export class SortieUI {
     }
     }
     if(!selection&&me.hp<=0&&me.dead<=0&&available&&this.readyDeath!==me.clipStart){this.readyDeath=me.clipStart;this.syncChoice();}
-    confirm.disabled=selection||!available||me.dead>0;confirm.classList.toggle("opening",selection&&available);
-    if(!this.panel.hidden)confirm.textContent=selection?`\u5f00\u59cb\u524d${Math.max(0,Math.ceil(10-intro))}\u79d2`:`\u786e\u8ba4\u51fa\u51fb${available&&me.hp<=0&&me.dead<=0&&!state.match.training?"-"+Math.ceil(me.deployRemaining??30):""}`;
+    if(!this.panel.hidden){
+    setDisabled(confirm,selection||!available||me.dead>0);confirm.classList.toggle("opening",selection&&available);
+    confirm.textContent=selection?`\u5f00\u59cb\u524d${Math.max(0,Math.ceil(10-intro))}\u79d2`:`\u786e\u8ba4\u51fa\u51fb${available&&me.hp<=0&&me.dead<=0&&!state.match.training?"-"+Math.ceil(me.deployRemaining??30):""}`;
+    }
 
     const ended = state.match.ended;
     const elapsed = state.match.endElapsed || 0;
-    fade.hidden=!ended&&(!preparing||intro>=13);
-    fade.style.zIndex=selection?"17":"19";
-    fade.style.opacity=String(ended?Math.min(1,elapsed/3):intro<11?1:Math.max(0,1-(intro-11)/2));
-    this.results.hidden = !ended || elapsed < 5;
-    this.cutin.hidden = !ended || elapsed >= 5;
-    const winner =
-      state.match.gauge[0] === state.match.gauge[1]
-        ? null
-        : state.match.gauge[0] > state.match.gauge[1]
-          ? 0
-          : 1;
-    const verdict =
-      winner == null
-        ? "\u5e73\u5c40"
-        : winner === me.team
-          ? "\u80dc\u5229"
-          : "\u5931\u8d25";
-    this.cutin.dataset.result =
-      winner == null ? "draw" : winner === me.team ? "win" : "loss";
-    this.cutin.querySelector("strong").textContent = ended ? verdict : "";
-    document.getElementById("returnLobby").hidden =
-      !ended || elapsed < 5 || !this.actions.isHost?.();
+    setHidden(fade,!ended&&(!preparing||intro>=13));
+    if(!fade.hidden){
+      fade.style.zIndex=selection?"17":"19";
+      fade.style.opacity=String(ended?Math.min(1,elapsed/3):intro<11?1:Math.max(0,1-(intro-11)/2));
+    }
+    setHidden(this.results,!ended||elapsed<5);
+    setHidden(this.cutin,!ended||elapsed>=5);
     if (ended) {
-      this.panel.hidden = this.button.hidden = true;
-      renderBattleResults(this.results,state,me,verdict,!!this.actions.isHost?.());
+      const [a,b]=state.match.gauge;
+      const result=a===b?"draw":(a>b?0:1)===me.team?"win":"loss";
+      const verdict={draw:"平局",win:"胜利",loss:"失败"}[result];
+      if(this.cutin.dataset.result!==result){
+        this.cutin.dataset.result=result;
+        this.cutin.querySelector("strong").textContent=verdict;
+      }
+      setHidden(this.panel,true);
+      setHidden(this.button,true);
+      if(!this.results.hidden)renderBattleResults(this.results,state,me,verdict,!!this.actions.isHost?.());
     } else if(preparing){
-      this.button.hidden=true;
-      if(selection){if(this.panel.hidden)this.open();}else this.panel.hidden=true;
+      setHidden(this.button,true);
+      if(selection){if(this.panel.hidden)this.open();}else setHidden(this.panel,true);
     } else {
-      if (me.hp > 0) this.panel.hidden = true;
-      this.button.hidden = me.hp > 0 || me.dead > 0 || !this.panel.hidden;
+      if (me.hp > 0) setHidden(this.panel,true);
+      setHidden(this.button,me.hp > 0 || me.dead > 0 || !this.panel.hidden);
     }
     const toast = document.getElementById("killToast");
     for (const event of state.events || [])
@@ -333,9 +329,9 @@ export class SortieUI {
         void toast.offsetWidth;
         toast.style.animation = "killReveal 2.5s ease-out both";
       }
-    toast.hidden = ended || !(state.time < (this.killToastUntil || 0));
+    setHidden(toast,ended || !(state.time < (this.killToastUntil || 0)));
     const death = document.getElementById("death");
-    death.hidden = state.match.training || ended || me.hp > 0 || me.dead <= 0;
+    setHidden(death,state.match.training || ended || me.hp > 0 || me.dead <= 0);
     if(!death.hidden)death.textContent = `等待复活中 ${Math.ceil(me.dead)}`;
     const feed = document.getElementById("killFeed");
     const entries = (state.killFeed || []).filter(k => state.time - k.t < 10);
@@ -357,7 +353,7 @@ export class SortieUI {
       feed.append(row);
       }
     }
-    if(this.panel.hidden)this.panelInfo.hidden=true;
+    if(this.panel.hidden)setHidden(this.panelInfo,true);
     if (!this.panel.hidden) {
       const source=document.getElementById('chatLog'),log=document.getElementById('sortieChatLog');
       if(source&&this.chatKey!==source.textContent){this.chatKey=source.textContent;log.replaceChildren(...[...source.children].map(c=>c.cloneNode(true)));log.scrollTop=log.scrollHeight;}

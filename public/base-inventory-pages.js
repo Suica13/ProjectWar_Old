@@ -10,7 +10,7 @@ export class BaseInventoryPages {
  get profile(){return this.base.profile;}
  initialize(){this.profile.pilots??=[];this.profile.storageItems??=[];for(const [unit,p]of Object.entries(this.profile.unitPilots||{})){if(p.pilotId)continue;const pilot=normalizePilot({id:crypto.randomUUID(),name:p.name||'PMC',portrait:p.portrait});this.profile.pilots.push(pilot);p.pilotId=pilot.id;}}
  open(page){this.initialize();if(page==='dorm')this.dorm();else this.warehouse();}
- refresh(){this.base.save();this.base.formation();this.base.storage();if(this.base.page==='dorm')this.dorm();}
+ refresh(){this.base.save();this.base.render();}
  modal(title){const d=el('dialog','base-inventory-dialog'),h=el('div','dialog-title');h.append(el('h2','',title),btn('关闭',()=>d.close()));d.append(h);document.getElementById('viewport').append(d);d.addEventListener('close',()=>d.remove());return d;}
  assigned(p){return Object.entries(this.profile.unitPilots||{}).find(([,a])=>a.pilotId===p.id)?.[0];}
  dorm(){

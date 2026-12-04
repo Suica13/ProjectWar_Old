@@ -1,3 +1,4 @@
+import {IndexedBatch} from './indexed-batch.js';
 import {GPUParticles} from './gpu-particles.js';
 // WebGL 1 sprite batching for the battle world. DOM menus and HUD stay in Canvas 2D.
 // Text is rasterized once; sprites, geometry and gradients are drawn directly by the GPU.
@@ -19,7 +20,7 @@ class Gradient{constructor(kind,args,m){this.kind=kind;this.args=args;this.m=[..
 export class BattleGL {
  constructor(canvas,{mobile=false,onLost=()=>{},onRestored=()=>{}}={}){
   this.canvas=canvas;this.gl=canvas.getContext('webgl',{alpha:false,antialias:true,depth:false,stencil:false,preserveDrawingBuffer:false,powerPreference:mobile?'default':'high-performance'});if(!this.gl)throw Error('WebGL unavailable');
-  this.mobile=mobile;this.maxPages=mobile?4:8;this.pageSize=Math.min(2112,this.gl.getParameter(this.gl.MAX_TEXTURE_SIZE));this.state=defaults();this.stack=[];this.colors=new Map();this.textCache=new Map();this.measure=document.createElement('canvas').getContext('2d');this.vertices=new Float32Array(9*6*4096);this.frame=0;this.lost=false;
+  this.mobile=mobile;this.maxPages=mobile?4:8;this.pageSize=Math.min(2112,this.gl.getParameter(this.gl.MAX_TEXTURE_SIZE));this.state=defaults();this.stack=[];this.colors=new Map();this.textCache=new Map();this.measure=document.createElement('canvas').getContext('2d');this.vertices=new Float32Array(9*4*4096);this.frame=0;this.lost=false;
   for(const key of Object.keys(this.state).filter(k=>k!=='m'))Object.defineProperty(this,key,{get:()=>this.state[key],set:value=>this.state[key]=value});
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();this.lost=true;this.count=0;onLost();});canvas.addEventListener('webglcontextrestored',()=>{this.lost=false;try{this.init();onRestored();}catch{this.lost=true;onLost();}});this.init();
  }
@@ -37,6 +38,7 @@ export class BattleGL {
    }
    return program;
   };
+  this.indexedBatch=new IndexedBatch(gl,4096);
   this.program=link(FS);
   this.attributes=attributes.map(key=>gl.getAttribLocation(this.program,key));
   try{this.simpleProgram=link(SIMPLE_FS,this.attributes);}catch{this.simpleProgram=null;}
@@ -46,7 +48,7 @@ export class BattleGL {
   gl.useProgram(this.program);
   this.uniforms=Object.fromEntries(['resolution','image','hue','silhouette','gradient','gLine','gStart','gInv0','gInv1','stops','c0','c1','c2','c3'].map(k=>[k,gl.getUniformLocation(this.program,k)]));this.buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);gl.bufferData(gl.ARRAY_BUFFER,this.vertices.byteLength,gl.DYNAMIC_DRAW);
   this.restoreBindings();
-  gl.enable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.uniform1i(this.uniforms.image,0);this.terrainAtlas=null;this.terrainTextures=new Set();this.terrainBytes=0;this.pages=[];this.images=new WeakMap();this.halos=new WeakMap();this.count=0;this.batch=null;this.stats={drawCalls:0,quads:0,uploads:0,textureBytes:0};
+  gl.enable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.uniform1i(this.uniforms.image,0);this.terrainAtlas=null;this.terrainTextures=new Set();this.terrainBytes=0;this.pages=[];this.images=new WeakMap();this.halos=new WeakMap();this.count=0;this.batch=null;this.stats={drawCalls:0,quads:0,geometryUploadBytes:0,uploads:0,textureBytes:0};
  }
  restoreBindings(){
   const gl=this.gl, [position,uv,color,textured]=this.attributes;
@@ -114,9 +116,9 @@ export class BattleGL {
   if(this.simpleProgram){gl.useProgram(this.simpleProgram);gl.uniform2f(this.simpleResolution,w,h);}
   gl.useProgram(this.program);gl.uniform2f(this.uniforms.resolution,w,h);this.boundProgram=this.program;
  }
- beginFrame(){if(this.lost)return;this.frame++;this.count=0;this.batch=null;this.state=defaults();this.stack.length=0;this.stats={drawCalls:0,quads:0,uploads:0,textureBytes:this.pages.length*this.pageSize*this.pageSize*4+this.terrainBytes};const gl=this.gl;gl.viewport(0,0,this.canvas.width,this.canvas.height);this.updateResolution();gl.clearColor(20/255,34/255,44/255,1);gl.clear(gl.COLOR_BUFFER_BIT);}
+ beginFrame(){if(this.lost)return;this.indexedBatch.reset();this.frame++;this.count=0;this.batch=null;this.state=defaults();this.stack.length=0;this.stats={drawCalls:0,quads:0,geometryUploadBytes:0,uploads:0,textureBytes:this.pages.length*this.pageSize*this.pageSize*4+this.terrainBytes};const gl=this.gl;gl.viewport(0,0,this.canvas.width,this.canvas.height);this.updateResolution();gl.clearColor(20/255,34/255,44/255,1);gl.clear(gl.COLOR_BUFFER_BIT);}
  endFrame(waterTime=null){this.flush();if(waterTime!==null)this.waterPass(waterTime);this.stats.textureBytes=this.pages.length*this.pageSize*this.pageSize*4+this.terrainBytes;this.stats.renderTargetBytes=(this.shadowLayer?.w||0)*(this.shadowLayer?.h||0)*4+(this.waterPost?.w||0)*(this.waterPost?.h||0)*3;}
- clear(){if(this.lost)return;this.count=0;this.gl.clearColor(20/255,34/255,44/255,1);this.gl.clear(this.gl.COLOR_BUFFER_BIT);}
+ clear(){if(this.lost)return;this.indexedBatch.reset();this.count=0;this.gl.clearColor(20/255,34/255,44/255,1);this.gl.clear(this.gl.COLOR_BUFFER_BIT);}
  save(){this.stack.push({...this.state,m:[...this.state.m],dash:this.state.dash});}restore(){if(this.stack.length)this.state=this.stack.pop();}
  setTransform(a,b,c,d,e,f){this.state.m=typeof a==='object'?[a.a,a.b,a.c,a.d,a.e,a.f]:[a,b,c,d,e,f];}
  getTransform(){const[a,b,c,d,e,f]=this.state.m;return{a,b,c,d,e,f};}
@@ -181,18 +183,17 @@ export class BattleGL {
   let source=image;if(!whole||ratio!==1){const tmp=document.createElement('canvas');tmp.width=w;tmp.height=h;tmp.getContext('2d').drawImage(image,sourceX,sourceY,sourceW,sourceH,0,0,w,h);source=tmp;}
   const gl=this.gl;gl.bindTexture(gl.TEXTURE_2D,page.texture);gl.texSubImage2D(gl.TEXTURE_2D,0,page.x,page.y,gl.RGBA,gl.UNSIGNED_BYTE,source);this.stats.uploads++;r={page,generation:page.generation,version,sourceWidth:image.width,sourceHeight:image.height,x:page.x,y:page.y,w,h,sourceX,sourceY,sourceW,sourceH};page.x+=w+2;page.row=Math.max(page.row,h);page.used=this.frame;records.set(key,r);return r;
  }
- prepare(texture,gradient=null,hueOverride=null){const silhouette=this.silhouette||0,hue=hueOverride??(texture?Number(this.filter?.match(/hue-rotate\(([-\d.]+)/)?.[1]||0)*Math.PI/180:this.batch?.hue||0),blend=this.globalCompositeOperation,smooth=texture?this.imageSmoothingEnabled:this.batch?.smooth??this.imageSmoothingEnabled;texture??=this.batch?.texture||this.pages[0]||this.newPage();if(this.batch&&(this.batch.texture!==texture||this.batch.gradient!==gradient||this.batch.hue!==hue||this.batch.silhouette!==silhouette||this.batch.blend!==blend||this.batch.smooth!==smooth))this.flush();if(!this.batch)this.batch={texture,gradient,hue,silhouette,blend,smooth};if(this.count+54>this.vertices.length)this.flush();if(!this.batch)this.batch={texture,gradient,hue,silhouette,blend,smooth};}
+ prepare(texture,gradient=null,hueOverride=null){const silhouette=this.silhouette||0,hue=hueOverride??(texture?Number(this.filter?.match(/hue-rotate\(([-\d.]+)/)?.[1]||0)*Math.PI/180:this.batch?.hue||0),blend=this.globalCompositeOperation,smooth=texture?this.imageSmoothingEnabled:this.batch?.smooth??this.imageSmoothingEnabled;texture??=this.batch?.texture||this.pages[0]||this.newPage();if(this.batch&&(this.batch.texture!==texture||this.batch.gradient!==gradient||this.batch.hue!==hue||this.batch.silhouette!==silhouette||this.batch.blend!==blend||this.batch.smooth!==smooth))this.flush();if(!this.batch)this.batch={texture,gradient,hue,silhouette,blend,smooth};if(this.count+36>this.vertices.length)this.flush();if(!this.batch)this.batch={texture,gradient,hue,silhouette,blend,smooth};}
  vertex(x,y,u,v,color,textured){const m=this.state.m,a=color[3]*Math.max(0,Math.min(1,this.globalAlpha)),out=this.vertices;let i=this.count;out[i++]=m[0]*x+m[2]*y+m[4];out[i++]=m[1]*x+m[3]*y+m[5];out[i++]=u;out[i++]=v;out[i++]=color[0]*a;out[i++]=color[1]*a;out[i++]=color[2]*a;out[i++]=a;out[i++]=textured;this.count=i;}
 
- triangle(points,color,gradient=null){this.prepare(null,gradient);for(const p of points)this.vertex(p[0],p[1],0,0,color,0);}
+ triangle(points,color,gradient=null){this.prepare(null,gradient);this.indexedBatch.triangle(this.count/9);for(const p of points)this.vertex(p[0],p[1],0,0,color,0);}
  quad(x,y,w,h,uv,color,textured=0){
   const m=this.state.m,out=this.vertices,alpha=color[3]*Math.max(0,Math.min(1,this.state.globalAlpha));
   const x0=m[0]*x+m[2]*y+m[4],y0=m[1]*x+m[3]*y+m[5],wx=m[0]*w,wy=m[1]*w,hx=m[2]*h,hy=m[3]*h;
   const red=color[0]*alpha,green=color[1]*alpha,blue=color[2]*alpha;let n=this.count;
+  this.indexedBatch.quad(n/9);
   out[n++]=x0;out[n++]=y0;out[n++]=uv[0];out[n++]=uv[1];out[n++]=red;out[n++]=green;out[n++]=blue;out[n++]=alpha;out[n++]=textured;
   out[n++]=x0+wx;out[n++]=y0+wy;out[n++]=uv[2];out[n++]=uv[1];out[n++]=red;out[n++]=green;out[n++]=blue;out[n++]=alpha;out[n++]=textured;
-  out[n++]=x0+wx+hx;out[n++]=y0+wy+hy;out[n++]=uv[2];out[n++]=uv[3];out[n++]=red;out[n++]=green;out[n++]=blue;out[n++]=alpha;out[n++]=textured;
-  out[n++]=x0;out[n++]=y0;out[n++]=uv[0];out[n++]=uv[1];out[n++]=red;out[n++]=green;out[n++]=blue;out[n++]=alpha;out[n++]=textured;
   out[n++]=x0+wx+hx;out[n++]=y0+wy+hy;out[n++]=uv[2];out[n++]=uv[3];out[n++]=red;out[n++]=green;out[n++]=blue;out[n++]=alpha;out[n++]=textured;
   out[n++]=x0+hx;out[n++]=y0+hy;out[n++]=uv[0];out[n++]=uv[3];out[n++]=red;out[n++]=green;out[n++]=blue;out[n++]=alpha;out[n++]=textured;
   this.count=n;this.stats.quads++;
@@ -208,10 +209,17 @@ export class BattleGL {
   m[4]=parent[0]*t.x+parent[2]*t.y+parent[4];m[5]=parent[1]*t.x+parent[3]*t.y+parent[5];
   const ex=(Math.abs(m[0]*sw)+Math.abs(m[2]*sh))*.5,ey=(Math.abs(m[1]*sw)+Math.abs(m[3]*sh))*.5;
   if(m[4]+ex<0||m[5]+ey<0||m[4]-ex>this.canvas.width||m[5]-ey>this.canvas.height)return;
-  const r=this.texture(image,sx,0,sw,sh),u=(r.x+(sx-r.sourceX)/r.sourceW*r.w)/this.pageSize,v=(r.y-r.sourceY/r.sourceH*r.h)/this.pageSize;
-  const uv=this.layerUV||(this.layerUV=[0,0,0,0]);uv[0]=u;uv[1]=v;uv[2]=u+sw/r.sourceW*r.w/this.pageSize;uv[3]=v+sh/r.sourceH*r.h/this.pageSize;
+  let left=0,top=0,width=sw,height=sh;
+  const trimmed=image.spriteBounds?.[image.width/sw];
+  if(trimmed){
+   const index=sx/sw*4;
+   left=trimmed[index];top=trimmed[index+1];width=trimmed[index+2];height=trimmed[index+3];
+   if(!width||!height)return;
+  }
+  const r=this.texture(image,sx,0,sw,sh),u=(r.x+(sx+left-r.sourceX)/r.sourceW*r.w)/this.pageSize,v=(r.y+(top-r.sourceY)/r.sourceH*r.h)/this.pageSize;
+  const uv=this.layerUV||(this.layerUV=[0,0,0,0]);uv[0]=u;uv[1]=v;uv[2]=u+width/r.sourceW*r.w/this.pageSize;uv[3]=v+height/r.sourceH*r.h/this.pageSize;
   const oldAlpha=state.globalAlpha;state.m=m;state.globalAlpha=alpha;
-  this.prepare(r.page,null,hue? hue*Math.PI/180:state.filter==='none'?0:null);this.quad(-sw/2,-sh/2,sw,sh,uv,this.white||(this.white=[1,1,1,1]),1);
+  this.prepare(r.page,null,hue? hue*Math.PI/180:state.filter==='none'?0:null);this.quad(-sw/2+left,-sh/2+top,width,height,uv,this.white||(this.white=[1,1,1,1]),1);
   state.m=parent;state.globalAlpha=oldAlpha;
  }
 
@@ -230,7 +238,7 @@ export class BattleGL {
    gl.uniform1f(u.hue,b.hue);gl.uniform1f(u.silhouette,b.silhouette||0);gl.uniform1f(u.gradient,b.gradient?.kind||0);
   }
   if(b.gradient){const g=b.gradient,m=g.m,det=m[0]*m[3]-m[1]*m[2];gl.uniform3f(u.gInv0,m[3]/det,-m[2]/det,(m[2]*m[5]-m[3]*m[4])/det);gl.uniform3f(u.gInv1,-m[1]/det,m[0]/det,(m[1]*m[4]-m[0]*m[5])/det);const a=g.args;gl.uniform3f(u.gStart,a[0],a[1],a[2]);gl.uniform4f(u.gLine,...(g.kind===1?[a[0],a[1],a[2]-a[0],a[3]-a[1]]:[a[3],a[4],a[5],0]));const stops=g.stops.length?g.stops:[[0,'transparent']];const selected=[0,1,2,3].map(i=>stops[Math.min(i,stops.length-1)]);gl.uniform4fv(u.stops,selected.map(s=>s[0]));selected.forEach((s,i)=>gl.uniform4fv(u['c'+i],this.color(s[1])));}
-  gl.bufferSubData(gl.ARRAY_BUFFER,0,this.vertices.subarray(0,this.count));gl.drawArrays(gl.TRIANGLES,0,this.count/9);this.stats.drawCalls++;this.count=0;this.batch=null;
+  gl.bufferSubData(gl.ARRAY_BUFFER,0,this.vertices.subarray(0,this.count));this.stats.geometryUploadBytes+=this.count*4;this.indexedBatch.draw(this.stats);this.stats.drawCalls++;this.count=0;this.batch=null;
  }
  fillRect(x,y,w,h){const g=this.fillStyle instanceof Gradient?this.fillStyle:null;this.prepare(null,g);this.quad(x,y,w,h,[0,0,0,0],g?[1,1,1,1]:this.color(this.fillStyle));}
  strokeRect(x,y,w,h){this.beginPath();this.rect(x,y,w,h);this.stroke();}
@@ -254,7 +262,7 @@ export class BattleGL {
   const dx=to.x-from.x,dy=to.y-from.y,den=dx*dx+dy*dy||1;
   const vertex=(x,y,v)=>{let n=this.count;out[n++]=m[0]*x+m[2]*y+m[4];out[n++]=m[1]*x+m[3]*y+m[5];out[n++]=((x-from.x)*dx+(y-from.y)*dy)/den;out[n++]=v;out[n++]=alpha;out[n++]=alpha;out[n++]=alpha;out[n++]=alpha;out[n++]=1;this.count=n;};
   let ax=left[0].x,ay=left[0].y,bx=right[0].x,by=right[0].y;const scale=Math.hypot(m[0],m[1]),smooth=this.state.imageSmoothingEnabled;this.state.imageSmoothingEnabled=true;
-  const emit=(x,y,u,v)=>{this.prepare(texture);vertex(ax,ay,0);vertex(bx,by,1);vertex(x,y,0);vertex(bx,by,1);vertex(u,v,1);vertex(x,y,0);ax=x;ay=y;bx=u;by=v;};
+  const emit=(x,y,u,v)=>{this.prepare(texture);this.indexedBatch.quad(this.count/9);vertex(x,y,0);vertex(ax,ay,0);vertex(bx,by,1);vertex(u,v,1);ax=x;ay=y;bx=u;by=v;};
   for(let i=1;i<left.length-1;i++){const lax=ax,lay=ay,lbx=bx,lby=by,ca=left[i],cb=right[i],eax=(ca.x+left[i+1].x)/2,eay=(ca.y+left[i+1].y)/2,ebx=(cb.x+right[i+1].x)/2,eby=(cb.y+right[i+1].y)/2,bend=Math.max(Math.hypot(lax-2*ca.x+eax,lay-2*ca.y+eay),Math.hypot(lbx-2*cb.x+ebx,lby-2*cb.y+eby)),steps=Math.max(2,Math.min(12,Math.ceil(Math.sqrt(bend*scale))));
    for(let j=1;j<=steps;j++){const t=j/steps,s=1-t;emit(s*s*lax+2*s*t*ca.x+t*t*eax,s*s*lay+2*s*t*ca.y+t*t*eay,s*s*lbx+2*s*t*cb.x+t*t*ebx,s*s*lby+2*s*t*cb.y+t*t*eby);}
   }emit(left.at(-1).x,left.at(-1).y,right.at(-1).x,right.at(-1).y);this.state.imageSmoothingEnabled=smooth;
@@ -268,7 +276,7 @@ export class BattleGL {
   const gx=fade?g.args[2]-g.args[0]:0,gy=fade?g.args[3]-g.args[1]:0,den=gx*gx+gy*gy||1;
   const vertex=(x,y)=>{let a=alpha*c[3],r=c[0],b=c[2],green=c[1];if(fade){const t=Math.max(0,Math.min(1,((x-g.args[0])*gx+(y-g.args[1])*gy)/den));a=alpha*t*tint[3];r=tint[0]*t;green=tint[1]*t;b=tint[2]*t;}let n=this.count;out[n++]=m[0]*x+m[2]*y+m[4];out[n++]=m[1]*x+m[3]*y+m[5];out[n++]=0;out[n++]=0;out[n++]=r*a;out[n++]=green*a;out[n++]=b*a;out[n++]=a;out[n++]=0;this.count=n;};
   let ax=left[0].x,ay=left[0].y,bx=right[0].x,by=right[0].y;const scale=Math.hypot(m[0],m[1]);
-  const emit=(x,y,u,v)=>{this.prepare(null,fade?null:g);vertex(ax,ay);vertex(bx,by);vertex(x,y);vertex(bx,by);vertex(u,v);vertex(x,y);ax=x;ay=y;bx=u;by=v;};
+  const emit=(x,y,u,v)=>{this.prepare(null,fade?null:g);this.indexedBatch.quad(this.count/9);vertex(x,y);vertex(ax,ay);vertex(bx,by);vertex(u,v);ax=x;ay=y;bx=u;by=v;};
   for(let i=1;i<left.length-1;i++){
    const lax=ax,lay=ay,lbx=bx,lby=by,ca=left[i],cb=right[i],eax=(ca.x+left[i+1].x)/2,eay=(ca.y+left[i+1].y)/2,ebx=(cb.x+right[i+1].x)/2,eby=(cb.y+right[i+1].y)/2;
    const bend=Math.max(Math.hypot(lax-2*ca.x+eax,lay-2*ca.y+eay),Math.hypot(lbx-2*cb.x+ebx,lby-2*cb.y+eby));
@@ -279,7 +287,7 @@ export class BattleGL {
  }
 
  fill(){const g=this.fillStyle instanceof Gradient?this.fillStyle:null,c=g?[1,1,1,1]:this.color(this.fillStyle);for(const original of this.paths||[]){const p=original.slice();if(p.length>2&&Math.hypot(p[0][0]-p.at(-1)[0],p[0][1]-p.at(-1)[1])<.001)p.pop();if(p.length<3)continue;const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);let area=0;for(let i=0;i<p.length;i++)area+=p[i][0]*p[(i+1)%p.length][1]-p[(i+1)%p.length][0]*p[i][1];const sign=area>=0?1:-1;if(p.every((v,i)=>cross(v,p[(i+1)%p.length],p[(i+2)%p.length])*sign>=-1e-8)){for(let i=1;i<p.length-1;i++)this.triangle([p[0],p[i],p[i+1]],c,g);continue;}let guard=p.length*p.length;while(p.length>2&&guard-->0){let found=false;for(let i=0;i<p.length;i++){const a=p[(i+p.length-1)%p.length],b=p[i],c1=p[(i+1)%p.length];if(cross(a,b,c1)*sign<=1e-8)continue;if(p.some(v=>v!==a&&v!==b&&v!==c1&&cross(a,b,v)*sign>0&&cross(b,c1,v)*sign>0&&cross(c1,a,v)*sign>0))continue;this.triangle([a,b,c1],c,g);p.splice(i,1);found=true;break;}if(!found)break;}}}
- stroke(){const g=this.strokeStyle instanceof Gradient?this.strokeStyle:null,c=g?[1,1,1,1]:this.color(this.strokeStyle),half=this.lineWidth/2,dash=this.state.dash,total=dash.reduce((a,b)=>a+b,0);const segment=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);if(!len)return;const x=-dy/len*half,y=dx/len*half;this.prepare(null,g);this.vertex(a[0]+x,a[1]+y,0,0,c,0);this.vertex(a[0]-x,a[1]-y,0,0,c,0);this.vertex(b[0]+x,b[1]+y,0,0,c,0);this.vertex(a[0]-x,a[1]-y,0,0,c,0);this.vertex(b[0]-x,b[1]-y,0,0,c,0);this.vertex(b[0]+x,b[1]+y,0,0,c,0);};for(const p of this.paths||[]){let distance=this.lineDashOffset;for(let i=1;i<p.length+(p.closed?1:0);i++){const a=p[i-1],b=p[i%p.length],len=Math.hypot(b[0]-a[0],b[1]-a[1]);if(!total){segment(a,b);continue;}let walked=0;while(walked<len){let position=((distance+walked)%total+total)%total,index=0;while(index<dash.length-1&&position>=dash[index])position-=dash[index++];const n=Math.min(len-walked,Math.max(.001,dash[index]-position));if(index%2===0)segment([a[0]+(b[0]-a[0])*walked/len,a[1]+(b[1]-a[1])*walked/len],[a[0]+(b[0]-a[0])*(walked+n)/len,a[1]+(b[1]-a[1])*(walked+n)/len]);walked+=n;}distance+=len;}}}
+ stroke(){const g=this.strokeStyle instanceof Gradient?this.strokeStyle:null,c=g?[1,1,1,1]:this.color(this.strokeStyle),half=this.lineWidth/2,dash=this.state.dash,total=dash.reduce((a,b)=>a+b,0);const segment=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);if(!len)return;const x=-dy/len*half,y=dx/len*half;this.prepare(null,g);this.indexedBatch.quad(this.count/9);this.vertex(b[0]+x,b[1]+y,0,0,c,0);this.vertex(a[0]+x,a[1]+y,0,0,c,0);this.vertex(a[0]-x,a[1]-y,0,0,c,0);this.vertex(b[0]-x,b[1]-y,0,0,c,0);};for(const p of this.paths||[]){let distance=this.lineDashOffset;for(let i=1;i<p.length+(p.closed?1:0);i++){const a=p[i-1],b=p[i%p.length],len=Math.hypot(b[0]-a[0],b[1]-a[1]);if(!total){segment(a,b);continue;}let walked=0;while(walked<len){let position=((distance+walked)%total+total)%total,index=0;while(index<dash.length-1&&position>=dash[index])position-=dash[index++];const n=Math.min(len-walked,Math.max(.001,dash[index]-position));if(index%2===0)segment([a[0]+(b[0]-a[0])*walked/len,a[1]+(b[1]-a[1])*walked/len],[a[0]+(b[0]-a[0])*(walked+n)/len,a[1]+(b[1]-a[1])*(walked+n)/len]);walked+=n;}distance+=len;}}}
  createLinearGradient(...args){return new Gradient(1,args,this.state.m);}createRadialGradient(...args){return new Gradient(2,args,this.state.m);}
  fillText(text,x,y){const key=JSON.stringify([String(text),this.font,this.fillStyle]),c=this.measure;let tile=this.textCache.get(key);if(!tile){c.font=this.font;const metrics=c.measureText(String(text)),size=parseFloat(this.font.match(/[\d.]+px/)?.[0])||16,ascent=Math.ceil(metrics.actualBoundingBoxAscent||size),descent=Math.ceil(metrics.actualBoundingBoxDescent||size*.25);const image=document.createElement('canvas');image.width=Math.ceil(Math.max(metrics.width,(metrics.actualBoundingBoxLeft||0)+(metrics.actualBoundingBoxRight||0)))+4;image.height=ascent+descent+4;const brush=image.getContext('2d');brush.font=this.font;brush.fillStyle=this.fillStyle;brush.fillText(String(text),2,ascent+2);tile={image,width:metrics.width,ascent,descent};if(this.textCache.size>=256)this.textCache.delete(this.textCache.keys().next().value);this.textCache.set(key,tile);}const offset=this.textAlign==='center'?tile.width/2:['right','end'].includes(this.textAlign)?tile.width:0,baseline=this.textBaseline==='middle'?(tile.ascent-tile.descent)/2:this.textBaseline==='top'?tile.ascent:this.textBaseline==='bottom'?-tile.descent:0;this.drawImage(tile.image,x-offset-2,y-tile.ascent-2+baseline);}
 }

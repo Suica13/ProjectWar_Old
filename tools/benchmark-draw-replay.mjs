@@ -1,3 +1,4 @@
+import {attachSpriteBounds} from './build-sprite-bounds.mjs';
 // Draw two renderers against the same saved simulation frames, independent of wall time.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -18,12 +19,14 @@ try{
  await page.route('**/replay-view',route=>route.fulfill({contentType:'text/html',body:'<title>Battle replay benchmark</title>'}));
  await page.route('**/reference/*.js',route=>route.fulfill({path:path.join(reference,path.basename(new URL(route.request().url()).pathname)),contentType:'text/javascript'}));
  await page.goto('http://127.0.0.1:'+port+'/replay-view');
- const results=await page.evaluate(async()=>{
+ const geometry=attachSpriteBounds(JSON.parse(fs.readFileSync('public/assets/rgm79.json')),'public/assets').spriteBounds;
+ const results=await page.evaluate(async bounds=>{
   const {NEWCITY_MAP:map}=await import('/newcity-map.js'),{World}=await import('/simulation.js');
   const {loadBattleMap}=await import('/battle-map.js'),{loadImages}=await import('/skeleton.js');
   const cache=await loadBattleMap(map),data=await(await fetch('/assets/rgm79.json')).json();
   const ids=['RGM_79_G','MS_06F','MS_09','EMS_10'];
   data.roster=Object.fromEntries(ids.map(id=>[id,data.roster[id]]));data.battleMap=map;
+  data.spriteBounds=bounds;
   const images=await loadImages(data),variants=[];
   for(const prefix of ['/reference/','/']){
    const {BattleGL}=await import(prefix+'battle-gl.js'),{drawChunkedMap}=await import(prefix+'map-chunks.js');
@@ -57,15 +60,16 @@ try{
    const trials=[];
    for(const index of [0,1,1,0]){
     const v=variants[index],gl=v.ctx.gl;let draws=0;
+    let uploads=0;
     const t=performance.now();
-    for(const frame of frames){draw(v,frame);draws+=v.ctx.stats.drawCalls;}
+    for(const frame of frames){draw(v,frame);draws+=v.ctx.stats.drawCalls;uploads+=v.ctx.stats.geometryUploadBytes||0;}
     read(v); // Include GPU completion at the end of each identical 40-frame batch.
-    trials.push({variant:index?'candidate':'baseline',msPerFrame:(performance.now()-t)/frames.length,drawsPerFrame:draws/frames.length,error:gl.getError()});
+    trials.push({variant:index?'candidate':'baseline',msPerFrame:(performance.now()-t)/frames.length,geometryUploadBytes:uploads/frames.length||null,drawsPerFrame:draws/frames.length,error:gl.getError()});
    }
    rows.push({count,frames:frames.length,changed,compared,maxDiff,trials});
   }
   return rows;
- });
+ },geometry);
  console.log(JSON.stringify(results,null,2));
  assert.ok(results.every(r=>r.maxDiff===0&&r.trials.every(t=>!t.error)),'Replay differs from reference pixels or generated a GPU error');
 }finally{await browser?.close();server.kill();await once(server,'exit');}

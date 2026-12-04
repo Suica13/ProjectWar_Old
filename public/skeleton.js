@@ -616,8 +616,9 @@ export async function loadImages(data) {
     await Promise.all(
       Object.entries({...model.unit.materials.textures,...Object.assign({},...(model.unit.abilities||[]).map(a=>a.form?.textures||{}))}).map(
         async ([name, file]) => {
-          const url=assetUrl(file.startsWith("@/") ? file.slice(2) : `units/${model.unit.id}/${file}`);
-          if(!decoded.has(url))decoded.set(url,(async()=>{const image=new Image();image.src=url;await image.decode();return image;})());
+          const relative=file.startsWith("@/") ? file.slice(2) : `units/${model.unit.id}/${file}`;
+          const url=assetUrl(relative);
+          if(!decoded.has(url))decoded.set(url,(async()=>{const image=new Image();image.src=url;await image.decode();const bounds=data.spriteBounds?.[relative];if(bounds&&bounds.width===image.width&&bounds.height===image.height)image.spriteBounds=bounds.frames;return image;})());
           images[name]=await decoded.get(url);
         },
       ),

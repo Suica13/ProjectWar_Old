@@ -46,10 +46,12 @@ export class LobbyUI {
     for(const key of ['roomSubmode','roomFactionRestriction','roomUnitCost','roomFormationCost'])$(key).onchange=()=>actions.rules({submode:$('roomSubmode').value,factionRestriction:$('roomFactionRestriction').value==='on',unitCostLimit:Number($('roomUnitCost').value),formationCostLimit:Number($('roomFormationCost').value)});
     this.teamPages=[0,0];
     $("roomDetails").onclick=()=>$("roomRulesDialog").showModal();
-    const canvas=$("roomMapPreview"),ctx=canvas.getContext('2d');
-    const ratio=Math.min(canvas.width/mapCanvas.width,canvas.height/mapCanvas.height);
-    ctx.fillStyle='#0b1c25';ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.drawImage(mapCanvas,(canvas.width-mapCanvas.width*ratio)/2,(canvas.height-mapCanvas.height*ratio)/2,mapCanvas.width*ratio,mapCanvas.height*ratio);
+    if(mapCanvas){
+      const canvas=$("roomMapPreview"),ctx=canvas.getContext('2d');
+      const ratio=Math.min(canvas.width/mapCanvas.width,canvas.height/mapCanvas.height);
+      ctx.fillStyle='#0b1c25';ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(mapCanvas,(canvas.width-mapCanvas.width*ratio)/2,(canvas.height-mapCanvas.height*ratio)/2,mapCanvas.width*ratio,mapCanvas.height*ratio);
+    }
     $("roomMapName").textContent=data.battleMap?.name||'城市对战';
     $("roomFooterSummary").textContent='阵营战 / '+($("roomMapName").textContent);
     this.configReady = clientConfig().then((config) => {

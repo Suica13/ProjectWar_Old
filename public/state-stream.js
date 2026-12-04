@@ -77,6 +77,40 @@ export function createViewPatchEncoder(snapshot) {
   };
 }
 
+// Different cameras can see the same actor as full detail or as a contact.
+// Cache the four possible transitions per actor pair, including deletions on exit.
+export function createActorViewEncoder(snapshot) {
+  const fieldPrefixes=new WeakMap(), previousActors=new WeakMap(), actorPatches=new WeakMap();
+  const empty={};
+  const {actors,projectiles,...fields}=snapshot;
+  function patch(previous,current) {
+    let values=actorPatches.get(current);
+    if(!values){values=new WeakMap();actorPatches.set(current,values);}
+    let text=values.get(previous);
+    if(text===undefined){
+      text=JSON.stringify([current.id,...changes(previous,current)]);
+      values.set(previous,text);
+    }
+    return text;
+  }
+  return (before,current)=>{
+    // A numeric tick alone does not identify a match or an acknowledged sample.
+    let prefix=fieldPrefixes.get(before.match);
+    if(prefix===undefined){
+      const {actors:oldActors,projectiles:oldProjectiles,...oldFields}=before;
+      const delta=stateDelta({...oldFields,actors:[]},{...fields,actors:[]});
+      delete delta.actors;
+      prefix=JSON.stringify(delta).slice(0,-1)+',"actors":[';
+      fieldPrefixes.set(before.match,prefix);
+    }
+    let prior=previousActors.get(before.actors);
+    if(!prior){prior=new Map(before.actors.map(a=>[a.id,a]));previousActors.set(before.actors,prior);}
+    const rows=current.actors.map(a=>patch(prior.get(a.id)||empty,a));
+    const flight=projectileChanges(before.projectiles,current.projectiles,snapshot.time-before.time);
+    return prefix+rows.join(',')+'],"flight":'+JSON.stringify(flight)+'}';
+  };
+}
+
 function projectileChanges(prior,current,dt) {
   const remaining = new Map(prior.map(p => [p.id,p]));
   const born = [], corrected = [];

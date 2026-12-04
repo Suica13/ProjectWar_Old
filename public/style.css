@@ -2818,6 +2818,11 @@ header .mission {
 /* Isolate scrolling from the menu and avoid animating offscreen card layers. */
 #formationInventory #customUnitList{contain:strict;will-change:scroll-position;overscroll-behavior:contain;transform:translateZ(0);}
 #formationInventory .custom-unit-card{content-visibility:auto;contain-intrinsic-size:auto 92px;}
+/* Touch cards have two stacked buttons and a 154px minimum height. */
+@media (pointer:coarse), (hover:none){
+ #formationInventory #customUnitList{grid-auto-rows:minmax(154px,max-content);}
+ #formationInventory .custom-unit-card{contain-intrinsic-size:auto 154px;}
+}
 #formationInventory .custom-unit-card:not(.inventory-visible) .scrolling-name>span,
 #formationInventory #customUnitList.inventory-scrolling .scrolling-name>span{animation:none!important;transform:none!important;}
 

@@ -1,3 +1,6 @@
+import {MapSurfaces} from './map-surfaces.js';
+import {presentationSnapshot} from './actor-interest.js';
+import {setHidden,setDisabled} from './ui-state.js';
 import {BattlePerformance} from './battle-performance.js';
 import {threadedWorld} from './worker-world.js';
 import {paddedView,inPresentationView,circleInView,graphicsProfile,adjustedRenderQuality,PresentationCadence} from './graphics-quality.js';
@@ -110,11 +113,12 @@ let sampleStart = 0, sampleFrames = 0, slowFrames = 0;
 let W = 1920, H = 1080;
 const anchor = { x: 960, y: 640 };
 let scale = 1;
-let mapCanvas,defaultBattleMap,defaultMapCanvas;
-const roomMapCache=new Map();
+let mapCanvas=null,defaultBattleMap;
+const mapSurfaces=new MapSurfaces(loadBattleMap);
 async function applyRoomMap(mapId){const map=pvpMapById(mapId)||NEWCITY_MAP;if(!map)return;
- if(data.battleMap===map&&$('roomMapPreview').dataset.mapId===map.id)return;
- let canvas=map===defaultBattleMap?defaultMapCanvas:roomMapCache.get(map.id);if(!canvas){canvas=await loadBattleMap(map);roomMapCache.set(map.id,canvas);}setBattleMap(map,canvas);
+ if(mapCanvas&&data.battleMap===map&&$('roomMapPreview').dataset.mapId===map.id)return;
+ const canvas=await mapSurfaces.get(map);
+ setBattleMap(map,canvas);
  const preview=$('roomMapPreview');preview.dataset.mapId=map.id;const ctx=preview.getContext('2d'),ratio=Math.min(preview.width/canvas.width,preview.height/canvas.height);ctx.fillStyle='#0b1c25';ctx.fillRect(0,0,preview.width,preview.height);ctx.drawImage(canvas,(preview.width-canvas.width*ratio)/2,(preview.height-canvas.height*ratio)/2,canvas.width*ratio,canvas.height*ratio);$('roomMapName').textContent=map.name||'默认城市';$('roomFooterSummary').textContent='阵营战 / '+(map.name||'默认城市');
 }
 
@@ -468,9 +472,10 @@ function acceptState(msg) {
   state = msg;
   received = performance.now();
   if (!localWorld) {
-    timeline.push(msg, received);
+    const detail=presentationSnapshot(msg);
+    timeline.push(detail, received);
     localMotion ??= new LocalMotion(data);
-    localMotion.accept(msg, id, received);
+    localMotion.accept(detail, id, received);
   }
   if (lock && !state.actors.some((a) => a.id === lock && a.hp > 0)) lock = null;
 }
@@ -531,6 +536,7 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
   try {
     const target=new URL(endpoint);
     target.searchParams.set("stream","2");
+    target.searchParams.set("actors","contacts");
     if(retry && resumeToken)target.searchParams.set("resume",resumeToken);
     ws = new WebSocket(target);
     const peer=ws;
@@ -639,7 +645,7 @@ function connect(address = $("serverAddress").value, presetName = null, retry = 
 function leave(close = true) {
   if(lobbyUI){lobbyUI.members=null;lobbyUI.memberRoom=null;}
   trainingEditor?.close();trainingPanel?.close();
-  if(defaultBattleMap&&mapCanvas!==defaultMapCanvas)setBattleMap(defaultBattleMap,defaultMapCanvas);
+  if(defaultBattleMap&&mapCanvas)setBattleMap(defaultBattleMap,null);
   resetBattlePresentation();
   clearTimeout(reconnectTimer);reconnecting=false;resumeToken=null;reconnectPanel.hidden=true;
   if(close)transmit({type:"leave"});
@@ -816,7 +822,7 @@ function startLocal() {
   acceptState(localWorld.snapshot({local:true,borrowed:true}));
 }
 async function startTraining(map=defaultBattleMap){
- const canvas=map===defaultBattleMap?defaultMapCanvas:await loadBattleMap(map);
+ const canvas=await mapSurfaces.get(map);
  await warmBattleMap(battleGL,map,canvas);
  leave();setBattleMap(map,canvas);id='training-pilot';
  localWorld=new TrainingWorld(data,id,{unit:base.profile.unit,kit:base.profile.kit},$('pilotName').value||'驾驶员');
@@ -1055,24 +1061,24 @@ function updateHud(me) {
   const sub=me.secondarySlot??2;
   const secondaryCount=secondarySlots(model,me.kit).length;
   const hasSecondary=secondaryCount>0&&!!model.weapons[sub];
-  $('skillPad').hidden=true;
-  $('boostPad').disabled=model.unit.boostCapacity===0;
-  $('secondaryPad').hidden=!hasSecondary;
-  $('trainingPad').hidden=!localWorld?.training;
-  $('trainingControls').hidden=!localWorld?.training||!started;
-  $('boostSystemPad').hidden=!model.unit.abilities?.some(s=>['fullboost','overboost'].includes(s.type));
+  setHidden($('skillPad'), true);
+  setDisabled($('boostPad'), model.unit.boostCapacity===0);
+  setHidden($('secondaryPad'), !hasSecondary);
+  setHidden($('trainingPad'), !localWorld?.training);
+  setHidden($('trainingControls'), !localWorld?.training||!started);
+  setHidden($('boostSystemPad'), !model.unit.abilities?.some(s=>['fullboost','overboost'].includes(s.type)));
   hudText($('lockPad'), isSniper(model.weapons[me.slot])?'瞄准':'锁定');
   hudText($('cycleSecondaryPad'), '切副武器');
-  $('cycleMainPad').hidden=mainSlots(model,me.kit).length<2;
+  setHidden($('cycleMainPad'), mainSlots(model,me.kit).length<2);
 
-  $('transformPad').hidden=!transformAbility(model.unit);$('cycleSecondaryPad').hidden=secondaryCount<2;
-  $('systemPad').hidden=!systemAbility(model.unit)&&!cloakSpec(model.unit)&&model.unit.vehicleController?.type!=='ship';hudText($('systemPad'), model.unit.vehicleController?.type==='ship'?'瞄准模式':cloakSpec(model.unit)?'隐身':'系统');$('flightPad').hidden=!flightAbility(model.unit);
+  setHidden($('transformPad'), !transformAbility(model.unit));setHidden($('cycleSecondaryPad'), secondaryCount<2);
+  setHidden($('systemPad'), !systemAbility(model.unit)&&!cloakSpec(model.unit)&&model.unit.vehicleController?.type!=='ship');hudText($('systemPad'), model.unit.vehicleController?.type==='ship'?'瞄准模式':cloakSpec(model.unit)?'隐身':'系统');setHidden($('flightPad'), !flightAbility(model.unit));
   const shownPrimary=me.slot>0?me.slot:me.primarySlot??1;
   const keyIndex=weaponSlotNumber(model,me.kit,shownPrimary);
   hudText(hudElement('[data-slot="1"] kbd'), String(keyIndex));
   setWeaponName($("meleeWeaponName"), model.weapons[0].name);
-  $("secondaryButton").hidden=false;
-  $("secondaryButton").disabled=!hasSecondary;
+  setHidden($("secondaryButton"), false);
+  setDisabled($("secondaryButton"), !hasSecondary);
   $("secondaryButton").classList.toggle("empty-slot",!hasSecondary);
   hudText($("secondaryButton").querySelector('kbd'), secondaryCount>1?'Q / Tab':'Q');
   setWeaponName($("secondaryWeaponName"), hasSecondary?model.weapons[sub].name:"未装备副武器");
@@ -1082,8 +1088,8 @@ function updateHud(me) {
     hudText($(`${label}Text`), `${Math.max(0,Math.ceil(me[key]))}/${Math.round(max)}`);
     $(`${label}Bar`).style.width = `${max ? Math.max(0,Math.min(100,(100 * me[key]) / max)) : 0}%`;
   }
-  $('repairBadge').hidden=!isRepairing(me,state.time);
-  const ps=phaseSpec(model.unit);$('psTrack').hidden=!ps;$('hpText').closest('.meter').classList.toggle('has-ps',!!ps);if(ps){$('psFill').style.width=`${Math.max(0,100*me.psHp/ps.hp)}%`;hudText($('psText'), `PS ${Math.ceil(me.psHp)} / ${ps.hp}${phaseActive(model.unit,me)?'':me.opticalCloaked?' 暂停':' 关闭'}`);$('psTrack').classList.toggle('inactive',!phaseActive(model.unit,me));}
+  setHidden($('repairBadge'), !isRepairing(me,state.time));
+  const ps=phaseSpec(model.unit);setHidden($('psTrack'), !ps);$('hpText').closest('.meter').classList.toggle('has-ps',!!ps);if(ps){$('psFill').style.width=`${Math.max(0,100*me.psHp/ps.hp)}%`;hudText($('psText'), `PS ${Math.ceil(me.psHp)} / ${ps.hp}${phaseActive(model.unit,me)?'':me.opticalCloaked?' 暂停':' 关闭'}`);$('psTrack').classList.toggle('inactive',!phaseActive(model.unit,me));}
   $("hpText").closest(".meter").classList.toggle("low", me.hp / model.unit.stats.hp < 0.25);
   hudElement(".unit-energy").classList.toggle("low", me.en / model.unit.stats.en < 0.25);
   hudElement(".heat.meter.boost").classList.toggle("faded", !me.boosting && !me.overheated && me.heat <= 0);
@@ -1115,8 +1121,8 @@ function updateHud(me) {
       return `${me.ammo[slot]}/${w.tuning.magazine}`;
     return "∞";
   };
-  hudElement('[data-slot="0"]').hidden = me.slot !== 0;
-  hudElement('[data-slot="1"]').hidden = me.slot === 0;
+  setHidden(hudElement('[data-slot="0"]'), me.slot !== 0);
+  setHidden(hudElement('[data-slot="1"]'), me.slot === 0);
   hudText($("ammoBeam"), weaponPercent(shownPrimary));
   hudText($("ammoVulcan"), !hasSecondary || me.secondaryEnabled === false ? "--" : weaponPercent(sub));
   hudText($("meleeEnergy"), weaponPercent(0));
@@ -1147,7 +1153,7 @@ function updateHud(me) {
   ]) {
     const icon = iconId==="secondaryIcon"&&!hasSecondary?null:model.weapons[slotId]?.icon;
     const img = $(iconId);
-    img.hidden = !icon;
+    setHidden(img, !icon);
     if (icon && img.dataset.asset !== icon) {
       img.src = assetUrl(icon);
       img.dataset.asset = icon;
@@ -1310,7 +1316,7 @@ function drawWorld(me, actors, time) {
   effects.draw(ctx, nearActors, time, me, started && !document.hidden, visible, crowded);
   drawClashSparks(ctx,nearActors,time,visible);
 
-  if(settings.debug)for(const actor of state.actors)if(visible(actor))drawShieldBoxes(ctx,unitData(data,actor),actor,state.time);
+  if(settings.debug)for(const actor of state.actors)if(!actor.contactOnly&&visible(actor))drawShieldBoxes(ctx,unitData(data,actor),actor,state.time);
   ctx.restore();
   waterEnvironment.overlay(ctx,time,W,H,underwater);
   if(gpu){battleGL.endFrame(underwater?time:null);ctx=battleGL;ctx.save();ctx.setTransform(gpuCanvas.width/W,0,0,gpuCanvas.height/H,0,0);}else {if(underwater)waterEnvironment.distortCanvas(ctx,time);ctx=hudContext;}
@@ -1473,7 +1479,10 @@ function drawWorld(me, actors, time) {
   );
   ctx.globalAlpha = 1;
   for(const p of markers)drawMapMarker(ctx,radar.x+radarCenter+(p.x-me.x)/radar.range*radarRadius,radar.y+radarCenter+(p.y-me.y)/radar.range*radarRadius,11,p.base,p.number,p.owner==null?"#bbb":p.owner===me.team?"#65cfff":"#ff707b");
-  for (const a of actors.filter((a) => a.hp > 0)) {
+  // Detailed actors use interpolated positions. Far contacts can still appear on radar.
+  const radarActors = localWorld ? actors : actors.concat(state.actors.filter(a=>a.contactOnly));
+  for (const a of radarActors) {
+    if(a.hp<=0)continue;
     const x = radar.x + radarCenter + ((a.x - me.x) / radar.range) * radarRadius,
       y = radar.y + radarCenter + ((a.y - me.y) / radar.range) * radarRadius;
     ctx.fillStyle =
@@ -1600,7 +1609,11 @@ function frame(now) {
         lastEffectsState = state;
       }
       if(!localWorld)effects.ingest((localMotion?.drainFeedback()||[]).map(e=>({...e,t:visualTime})),visualTime,me,started&&!document.hidden);
-      cameraAnchor = spectator.view(data, me, actors, visualTime);
+      cameraAnchor = spectator.view(data, me, me.hp<=0&&!localWorld ? state.actors : actors, visualTime);
+      if(spectator.target&&!localWorld){
+        const tracked=actors.find(a=>a.id===spectator.target);
+        if(tracked)cameraAnchor={...cameraAnchor,x:tracked.x,y:tracked.y};
+      }
       if(borrowedActors)cameraAnchor={...cameraAnchor};
       const opening=state.match.phase&&state.match.phase!=="active";
       const cameraArrival=state.match.introElapsed==null?Infinity:opening?state.match.introElapsed+(sceneTime-state.time)-14:sceneTime-(state.match.actionStartedAt||state.time)+2.5;
@@ -1693,8 +1706,7 @@ try {
   const bootStage=text=>{const label=document.getElementById('bootStatus');if(label)label.textContent=text;};
   bootStage('Loading unit data...');
   data = await loadUnitData();
-  bootStage('Loading battlefield...');
-  mapCanvas = await loadBattleMap(data.battleMap);defaultBattleMap=data.battleMap;defaultMapCanvas=mapCanvas;
+  defaultBattleMap=data.battleMap;
   tacticalMap=new TacticalMap(view,data,mapCanvas,request=>{artilleryRequest=request;mouseDown=false;send();});
   bootStage('Loading unit textures...');
   images = await loadImages(data);
@@ -1727,7 +1739,6 @@ try {
   });
   mountAvatar(avatar=>{base.save();if(room?.local){room.players.find(p=>p.id===id).avatar=avatar;renderRoom(room);}else transmit({type:'avatar',avatar});});
   const roomMapPicker=trainingMapPicker(view,defaultBattleMap,async map=>{if(!room||room.host!==id||room.playing)return;if(!mapFitsPlayers(room.players,map))throw Error('\u73a9\u5bb6\u4eba\u6570\u8d85\u51fa\u4e0a\u9650\uff0c\u65e0\u6cd5\u9009\u62e9\u8be5\u5730\u56fe');if(room.local){if(!mapFitsPlayers(room.players,map))throw Error('\u73a9\u5bb6\u4eba\u6570\u8d85\u51fa\u4e0a\u9650\uff0c\u65e0\u6cd5\u9009\u62e9\u8be5\u5730\u56fe');await applyRoomMap(map.id);room.players.forEach(p=>p.ready=false);room.mapId=map.id;renderRoom(room);}else transmit({type:'room_map',mapId:map.id});},{id:'roomMapPicker',title:'更换地图',roomOnly:true});
-  const defaultPreview=document.createElement('canvas');defaultPreview.width=400;defaultPreview.height=240;defaultPreview.style.width='100%';defaultPreview.getContext('2d').drawImage(defaultMapCanvas,0,0,400,240);roomMapPicker.querySelector('[data-map]').prepend(defaultPreview);
   $('roomMapPreview').tabIndex=0;$('roomMapPreview').setAttribute('role','button');$('roomMapPreview').setAttribute('aria-label','更换地图');
   const openRoomMap=()=>{if(room?.host===id&&!room.playing)roomMapPicker.showModal();};$('roomMapPreview').onclick=openRoomMap;$('roomMapPreview').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openRoomMap();}};
   lobbyUI = new LobbyUI(data, mapCanvas, {
