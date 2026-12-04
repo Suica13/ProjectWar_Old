@@ -46,7 +46,7 @@ let tacticalMap,artilleryRequest=null;
 import {AbilityPresentation} from "./ability-presentation.js";
 import {systemAbility,flightAbility,transformAbility} from "./unit-abilities.js";
 import {drawDeathTransition} from "./death-transition.js";
-import { ENTRY_STYLES, LANDING_SETTLE, presentEntry } from "./entry-animation.js";
+import { ENTRY_STYLES, presentEntry } from "./entry-animation.js";
 import { weaponEnergyBlocked,weaponNeedsReload,hasFiniteMagazine,secondarySlots } from "./catalog.js";
 import { roomCapacity, teamCapacity, mapFitsPlayers } from "./room-limits.js";
 import { restoreState, restoreFlightState } from "./state-stream.js";
@@ -83,45 +83,34 @@ let lobbyUI,
   onlinePlayers = 0,
   serverPing = null;
 let sortieUI;
-function softwareGraphics() {
-  const probe = document.createElement("canvas").getContext("webgl");
-  if (!probe) return true;
-  try {
-    const info = probe.getExtension("WEBGL_debug_renderer_info");
-    return !!info && /swiftshader|llvmpipe|softpipe|software rasterizer|basic render/i.test(probe.getParameter(info.UNMASKED_RENDERER_WEBGL));
-  } finally {
-    probe.getExtension("WEBGL_lose_context")?.loseContext();
-  }
-}
-const softwareRenderer = softwareGraphics();
 const $ = (id) => document.getElementById(id),
   canvas = $("game"),
-  displayContext = canvas.getContext("2d",{alpha:true,willReadFrequently:softwareRenderer}),
+  displayContext = canvas.getContext("2d",{alpha:true}),
   view = $("viewport");
 const deathCanvas=document.createElement('canvas');deathCanvas.width=1920;deathCanvas.height=1080;deathCanvas.className='death-transition';deathCanvas.hidden=true;view.append(deathCanvas);const deathContext=deathCanvas.getContext('2d');
 const abilityPresentation=new AbilityPresentation(view);
 const battlePerformance=new BattlePerformance(view);
-let ctx = displayContext, rasterCanvas, rasterTried = false, rasterBaseline = 0;
+let ctx = displayContext;
 const gpuCanvas=document.createElement('canvas');gpuCanvas.id='battleGL';gpuCanvas.setAttribute('aria-hidden','true');canvas.before(gpuCanvas);
 let battleGL=null,graphicsError=null;
 let onscreenActors=0;
-const forceCanvas=new URLSearchParams(location.search).get('renderer')==='canvas';
+
 let availableGL=null;
 function selectWorldRenderer(){
-  if(!forceCanvas&&settings.worldRenderer==='webgl'&&!availableGL&&!graphicsError){
+  if(!availableGL&&!graphicsError){
     try{
       availableGL=new BattleGL(gpuCanvas,{mobile:matchMedia('(pointer:coarse)').matches,
         onLost:()=>{gpuCanvas.hidden=true;},
         onRestored:()=>{gpuCanvas.hidden=availableGL!==battleGL;}});
     }catch(error){graphicsError=error.message;}
   }
-  battleGL=!forceCanvas&&settings.worldRenderer==='webgl'?availableGL:null;
+  battleGL=availableGL;
   if(battleGL)battleGL.trimSprites=settings.trimSprites;
   gpuCanvas.hidden=!battleGL||battleGL.lost;
 }
 selectWorldRenderer();
 
-let sampleStart = 0, sampleFrames = 0, slowFrames = 0;
+
 let W = 1920, H = 1080;
 const anchor = { x: 960, y: 640 };
 let scale = 1;
@@ -159,10 +148,6 @@ function resizeSurface() {
     canvas.width = width;
     canvas.height = height;
   }
-  if (ctx !== displayContext && (rasterCanvas.width !== width || rasterCanvas.height !== height)) {
-    rasterCanvas.width = width;
-    rasterCanvas.height = height;
-  }
   // Keep the HUD and pointer mapping at the existing resolution. Only the
   // WebGL framebuffer uses the optional high-density display limit.
   const worldRatio=settings.limitWorldPixels?Math.min(ratio,scale*renderQuality):ratio;
@@ -171,18 +156,6 @@ function resizeSurface() {
     gpuCanvas.width=worldWidth;gpuCanvas.height=worldHeight;
   }
   ctx.setTransform(width / W, 0, 0, height / H, 0, 0);
-}
-function useRasterSurface(enable) {
-  if (enable && !rasterCanvas) {
-    rasterCanvas = document.createElement("canvas");
-    rasterCanvas.className = "battle-raster";
-    rasterCanvas.setAttribute("aria-hidden","true");
-    canvas.after(rasterCanvas);
-  }
-  if (rasterCanvas) rasterCanvas.hidden = !enable;
-  canvas.style.opacity = enable ? "0" : "";
-  ctx = enable ? rasterCanvas.getContext("2d",{alpha:false,willReadFrequently:true}) : displayContext;
-  resizeSurface();
 }
 function resize() {
   pointerRect=null;
@@ -336,7 +309,7 @@ $("dynamicShadows").onchange = (e) => {
 const frameCapture=organizeSettings($("battleMenu"),()=>started&&state?{
   recordedAt:new Date().toISOString(),build:document.querySelector('meta[name="application-version"]')?.content,map:data.battleMap?.id,quality:settings.graphicsQuality,
   simulation:localWorld?.training?'training':localWorld?.remote?'worker':localWorld?'main':'network',
-  backend:battleGL&&!battleGL.lost?'webgl':'canvas2d',trimSprites:settings.trimSprites,userAgent:navigator.userAgent,
+  backend:battleGL&&!battleGL.lost?'webgl':'unavailable',trimSprites:settings.trimSprites,userAgent:navigator.userAgent,
   initialSurface:battleGL&&!battleGL.lost?[gpuCanvas.width,gpuCanvas.height]:[canvas.width,canvas.height],
   hudSurface:[canvas.width,canvas.height],devicePixelRatio:window.devicePixelRatio,limitWorldPixels:settings.limitWorldPixels,
   shadows:settings.shadows,particles:settings.particles
@@ -344,7 +317,7 @@ const frameCapture=organizeSettings($("battleMenu"),()=>started&&state?{
   const previous=battleGL;
   selectWorldRenderer();
   if(previous!==battleGL){
-    useRasterSurface(false);rasterTried=false;rasterBaseline=0;sampleStart=0;
+    ctx=displayContext;resizeSurface();
   }
 },startPerformanceScenario);
 installLocalization();
@@ -448,8 +421,8 @@ function resetBattlePresentation() {
   waterEnvironment.clear();audio?.setUnderwater(false);
   tacticalMap?.close();artilleryRequest=null;abilityPresentation.clear();
   view.classList.remove("battle-hud-ready");
-  useRasterSurface(false);battleGL?.clear();
-  for (const surface of [canvas, rasterCanvas].filter(Boolean)) {
+  ctx=displayContext;battleGL?.clear();
+  for (const surface of [canvas]) {
     const brush = surface.getContext("2d");
     brush.save(); brush.setTransform(1,0,0,1,0,0);
     brush.fillStyle = "#000"; brush.fillRect(0,0,surface.width,surface.height); brush.restore();
@@ -477,8 +450,7 @@ function begin(resuming = false) {
   $("start").hidden = true;
   audio.unlock().catch(console.error);
   playMusic();
-  useRasterSurface(false);
-  rasterTried = false; rasterBaseline = 0; sampleStart = 0;
+  ctx=displayContext;
   sortieUI.selected = base.profile.unit;
   meleeTrails.clear();
   sortieUI.close();
@@ -676,7 +648,7 @@ function leave(close = true) {
   sortieUI?.close();
   resetInput();
   started = false;
-  useRasterSurface(false);
+  ctx=displayContext;
   localWorld?.terminate?.();localWorld = null;
   state = null;
   pendingFrame = null;
@@ -878,7 +850,7 @@ function returnToRoom(destination = "room") {
   resetBattlePresentation();
   resetInput();
   started = false;
-  useRasterSurface(false);
+  ctx=displayContext;
   localWorld?.terminate?.();localWorld = null;
   state = null;
   pendingFrame = null;
@@ -1256,12 +1228,13 @@ function updateHud(me) {
 }
 let radarTerrain;
 function drawWorld(me, actors, time) {
+  if(!battleGL||battleGL.lost){ctx.clearRect(0,0,W,H);ctx.fillStyle="#d9eef5";ctx.font="24px sans-serif";ctx.textAlign="center";ctx.fillText(translate(battleGL?.lost?"图形设备恢复中":"无法启动 WebGL，请检查图形驱动"),W/2,H/2);return;}
   actors=actors.map(a=>localCameraActor(a,id,cameraZoom/cameraBaseZoom));
   const underwater=isSubmerged(data.battleMap,me);
   audio.setUnderwater(underwater);
 
   const hudContext=ctx,gpu=battleGL&&!battleGL.lost;
-  if(gpu){if(rasterCanvas&&!rasterCanvas.hidden)useRasterSurface(false);ctx=displayContext;ctx.clearRect(0,0,W,H);if(settings.performanceStats||frameCapture.active)battleGL.beginGpuSample(performance.now());battleGL.beginFrame();battleGL.setTransform(gpuCanvas.width/W,0,0,gpuCanvas.height/H,0,0);ctx=battleGL;}
+  if(gpu){ctx=displayContext;ctx.clearRect(0,0,W,H);if(settings.performanceStats||frameCapture.active)battleGL.beginGpuSample(performance.now());battleGL.beginFrame();battleGL.setTransform(gpuCanvas.width/W,0,0,gpuCanvas.height/H,0,0);ctx=battleGL;}
 
   ctx.fillStyle = "#14222c";
   // WebGL already cleared the entire target to this opaque colour in beginFrame.
@@ -1336,7 +1309,7 @@ function drawWorld(me, actors, time) {
     if(inPresentationView(a,bounds))onscreenActors++;
     meleeTrails.draw(ctx,data,images,a,a.renderTime??time,TUNING.scale,me);
     drawEnvironmentActor(ctx,data,images,a,a.renderTime??time,TUNING.scale,crowded,me,settings.shadows&&!gpuShadows);
-    const actorTime=a.renderTime??time;
+    const actorTime=a.id===id&&!localWorld&&localMotion?.world?localMotion.world.time:time;
     if(a.hp>0 && a.spawnProtectedUntil>actorTime){
       ctx.save();ctx.globalAlpha=a.submerged?.64:1;
       drawSpawnProtection(ctx,data,effectImages,a,actorTime);ctx.restore();
@@ -1614,23 +1587,6 @@ function frame(now) {
   const presentationDt=lastBattlePaint?(now-lastBattlePaint)/1000:dt;lastBattlePaint=now;
   // Average frame durations before converting to FPS so long stalls count.
   fps = 1 / (.90 / fps + .10 * Math.max(.001, Math.min(1, presentationDt)));
-  if ((!battleGL||battleGL.lost) && started && !document.hidden && state?.match.phase === "active" && state.actors.length >= 16) {
-    if (!sampleStart) { sampleStart=now; sampleFrames=0; slowFrames=0; }
-    sampleFrames++;
-    if (dt > .08) slowFrames++;
-    if (now-sampleStart >= 2000) {
-      const rate = sampleFrames*1000/(now-sampleStart);
-      if (!softwareRenderer && !rasterTried && (rate < (graphicsProfile().presentationFPS?24:32) || slowFrames >= 3)) {
-        rasterTried = true;
-        rasterBaseline = rate;
-        useRasterSurface(true);
-      } else if (rasterBaseline && rate < rasterBaseline*.8) {
-        useRasterSurface(false);
-        rasterBaseline = 0;
-      }
-      sampleStart=now; sampleFrames=0; slowFrames=0;
-    }
-  }
   if (started && state && !document.hidden && now >= qualityAt) {
     qualityAt = now + 2000;
     const next = adjustedRenderQuality(renderQuality,fps);
@@ -1647,7 +1603,7 @@ function frame(now) {
     if(!state.match.ended)for(let i=0;i<actors.length;i++)actors[i]=presentEntry(actors[i],sceneTime);
     const me = actors.find(a => a.id === id);
     visualTime = state.match.ended ? state.time : localWorld ? state.time + localAccumulator : Math.max(visualTime, sampled.time + timeline.delay);
-    for (const a of actors) if(!a.entryActive&&(a.entryLandedAt==null||sceneTime-a.entryLandedAt>=LANDING_SETTLE)&&(a.id!==id||localWorld||!localMotion?.world)) a.renderTime = state.match.ended || localWorld || a.id===id ? visualTime : sampled.time;
+    for (const a of actors) if(!a.entryActive&&(a.id!==id||localWorld||!localMotion?.world)) a.renderTime = state.match.ended || localWorld || a.id===id ? visualTime : sampled.time;
     if (me) {
       syncMousePointer();
       if(me.hp<=0||me.entryActive||scopeSlot!==me.slot||!isSniper(unitData(data,me).weapons[me.slot]))scopeSlot=null;
@@ -1929,7 +1885,7 @@ try {
 }
 // Read-only diagnostics for browser verification and future development.
 window.ProjectWar = {
-  get graphics(){return {simulationThread:localWorld?.remote?'worker':'main',simulationMetrics:localWorld?.metrics,snapshotAge:localWorld?.remote?Date.now()-localWorld.wallTime:0,snapshotWallTime:localWorld?.wallTime,backend:battleGL&&!battleGL.lost?"webgl":"canvas2d",error:graphicsError,contextLost:!!battleGL?.lost,...battleGL?.stats,onscreenActors};},
+  get graphics(){return {simulationThread:localWorld?.remote?'worker':'main',simulationMetrics:localWorld?.metrics,snapshotAge:localWorld?.remote?Date.now()-localWorld.wallTime:0,snapshotWallTime:localWorld?.wallTime,backend:battleGL&&!battleGL.lost?"webgl":"unavailable",error:graphicsError,contextLost:!!battleGL?.lost,...battleGL?.stats,onscreenActors};},
   get state() {
     return state;
   },

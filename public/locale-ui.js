@@ -560,6 +560,9 @@ export const uiTerms = `
 地形训练场|Terrain training ground|地形演習場
 `.trim().split('\n').filter(line=>line.trim()).map(line=>line.split('|'));
 uiTerms.push(
+ ['战场渲染器：WebGL / TWGL','Renderer: WebGL / TWGL','描画：WebGL / TWGL'],
+ ['图形设备恢复中','Restoring graphics device','描画デバイスを復旧中'],
+ ['无法启动 WebGL，请检查图形驱动','WebGL unavailable. Check your graphics driver.','WebGL を起動できません。描画ドライバーを確認してください。'],
  ['编组不合法','Invalid formation','編成不適合'],
  ['超出单位COST','Unit COST exceeded','機体COST超過'],
  ['超出编组COST','Formation COST exceeded','編成COST超過'],

@@ -20,7 +20,7 @@ try {
   const saved = JSON.parse(localStorage.getItem("projectwar.settings"));
   for (const key of Object.keys(defaults)) {
     if(key==="graphicsQuality")settings[key]=["auto","high","balanced","performance"].includes(saved?.[key])?saved[key]:"auto";
-    else if(key==="worldRenderer")settings[key]=saved?.[key]==="canvas"?"canvas":"webgl";
+    else if(key==="worldRenderer")settings[key]="webgl";
     else if(key==="entryStyle")settings[key]="slide";
     else if (key === "trimSprites" || key === "limitWorldPixels" || key === "debug" || key === "performanceStats" || key === "shadows" || key === "particles" || key === "rotationLock") settings[key] = typeof saved?.[key] === "boolean" ? saved[key] : defaults[key];
     else if (Number.isFinite(saved?.[key]))

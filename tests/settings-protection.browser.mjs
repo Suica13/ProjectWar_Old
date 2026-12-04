@@ -1,0 +1,20 @@
+import fs from 'node:fs';
+import {spawn} from 'node:child_process';import {once} from 'node:events';import {chromium} from 'playwright';import assert from 'node:assert/strict';import {identify,startOffline} from './browser-helpers.mjs';
+const server=spawn(process.execPath,['client.js'],{env:{...process.env,PORT:'0'}});let browser;
+try{
+ const [log]=await once(server.stdout,'data');const port=String(log).match(/:(\d+)/)[1];browser=await chromium.launch({executablePath:process.env.BENCH_CHROMIUM||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
+ const p=await browser.newPage({locale:'zh-CN',viewport:{width:1440,height:900}}),errors=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.addInitScript(()=>localStorage.setItem('projectwar.settings',JSON.stringify({worldRenderer:'canvas'})));
+ if(process.env.PROTECTION_BASELINE)await p.route('**/game.js',route=>{let source=fs.readFileSync('public/game.js','utf8');source=source.replace('if(!a.entryActive&&(a.id!==id||localWorld||!localMotion?.world))','if(!a.entryActive&&(a.entryLandedAt==null||sceneTime-a.entryLandedAt>=1.4)&&(a.id!==id||localWorld||!localMotion?.world))');return route.fulfill({contentType:'text/javascript',body:source});});
+ await p.goto('http://127.0.0.1:'+port+'/?simulation=main&renderer=canvas');await identify(p);
+ await p.evaluate(()=>document.querySelector('#battleMenu').showModal());
+ assert.equal(await p.locator('#worldRenderer').count(),0);assert.equal(await p.locator('[role=tab]').count(),5);
+ for(const width of [1440,500,844]){await p.setViewportSize({width,height:width===844?390:900});for(let i=0;i<5;i++){await p.click('#settingsTab'+i);assert.equal(await p.locator('.settings-grid>.settings-section:visible').count(),1);assert.ok(await p.locator('#battleMenu').evaluate(e=>e.scrollWidth<=e.clientWidth+2));}}
+ await p.click('#settingsTab3');await p.click('#languageSettings');for(const locale of ['en','ja','zh-CN']){await p.selectOption('#languageSelect',locale);await p.click('#settingsTab0');await p.screenshot({path:'tmp/verification/settings-tabs-'+locale+'.png'});await p.click('#settingsTab3');}
+ await p.click('#resume');await p.setViewportSize({width:1440,height:900});
+ await p.evaluate(async()=>{const {World}=await import('/simulation.js');const step=World.prototype.step;World.prototype.step=function(dt){window.testWorld=this;return step.call(this,dt)};const {BattleGL}=await import('/battle-gl.js');const draw=BattleGL.prototype.drawImage;window.protectFrames=[];BattleGL.prototype.drawImage=function(image,...args){if(image.src?.includes('Protect_1'))protectFrames.push({time:ProjectWar.state.time,frame:args[0]});return draw.call(this,image,...args)}});
+ await startOffline(p,0);await p.waitForFunction(()=>window.testWorld);await p.evaluate(()=>{const w=testWorld,a=w.actors.get(ProjectWar.playerId);w.match.phase='active';w.match.actionStartedAt=w.time;w.match.introElapsed=17;w.awaitDeployment(a);w.deploy(a.id,a.deploymentRoster[0]);window.landingSamples=[];window.sampleTimer=setInterval(()=>{const a=ProjectWar.state.actors.find(a=>a.id===ProjectWar.playerId);landingSamples.push({time:ProjectWar.state.time,pose:a.renderTime,landed:a.entryLandedAt,until:a.spawnProtectedUntil,active:a.entryActive})},50)});
+ await p.waitForTimeout(6500);
+ const result=await p.evaluate(()=>{clearInterval(sampleTimer);return {samples:landingSamples,frames:protectFrames,graphics:ProjectWar.graphics}});
+ assert.equal(result.graphics.backend,'webgl');const landing=result.samples.filter(s=>s.landed!=null&&s.time>s.landed+.15&&s.time<s.landed+1.3);assert.ok(landing.length>3);assert.ok(landing.every(s=>Math.abs(s.time-s.pose)<.06),'landing clock must advance');const end=result.samples.at(-1).until;assert.ok(result.frames.length>10);assert.ok(result.frames.every(f=>f.time<end+.05),'protection must stop at expiry');assert.ok(new Set(result.frames.map(f=>f.frame)).size>=8);assert.deepEqual(errors,[]);console.log(JSON.stringify({pass:true,landingSamples:landing.length,protectionFrames:result.frames.length,backend:result.graphics.backend}));
+}finally{await browser?.close();server.kill();}
