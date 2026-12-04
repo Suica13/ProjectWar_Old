@@ -1,5 +1,5 @@
 import {releaseCatalog} from '../public/editor-model.js';
-import fs from 'node:fs';import path from 'node:path';import {spawn,spawnSync} from 'node:child_process';import {once} from 'node:events';import {chromium,firefox} from 'playwright';import assert from 'node:assert/strict';import {identify,startOffline} from './browser-helpers.mjs';
+import fs from 'node:fs';import path from 'node:path';import {spawn,spawnSync} from 'node:child_process';import {once} from 'node:events';import {chromium,firefox} from 'playwright';import assert from 'node:assert/strict';import {identify,startOffline,startTraining} from './browser-helpers.mjs';
 const root=path.resolve('tmp/android-asset-test'),java=process.env.JAVA_HOME||JSON.parse(fs.readFileSync('apps/toolchain.local.json')).javaHome;
 fs.mkdirSync(root+'/android/content/res',{recursive:true});fs.mkdirSync(root+'/io/projectwar/game',{recursive:true});
 fs.writeFileSync(root+'/android/content/res/AssetManager.java','package android.content.res;import java.io.*;public class AssetManager{public InputStream open(String p)throws IOException{return new FileInputStream(new File(System.getProperty("assets"),p));}}');
@@ -47,6 +47,37 @@ async function verifyWorldPixels(page) {
  assert.equal(restored.persisted,false);assert.deepEqual(restored.hud,restored.world);
  console.log(JSON.stringify({defaultSurface:initial.world,cappedSurface:capped.world,hud:capped.hud,restored:restored.world}));
 }
+async function verifySettingsLanguages(page) {
+ const language=page.locator('#languageSelect'),row=page.locator('label').filter({has:page.locator('#worldRenderer')});
+ await page.tap('#languageSettings');await tapSelect(page,'languageSelect');
+ for(const [locale,title] of [['en','Battlefield renderer'],['ja','戦場レンダラー'],['zh-CN','战场渲染器']]){
+  await language.selectOption(locale);
+  await page.waitForFunction(([id,text])=>document.getElementById(id).closest('label').textContent.includes(text),['worldRenderer',title]);
+  assert.ok((await row.textContent()).includes(title));
+  const original=await page.evaluate(()=>{
+   const node=document.createElement('span');node.translate=false;node.textContent='画面等级';document.body.append(node);
+   return new Promise(resolve=>setTimeout(()=>{const kept=node.textContent;node.remove();resolve(kept);},0));
+  });
+  assert.equal(original,'画面等级');
+ }
+}
+async function verifyTrainingPanel(page) {
+ await page.reload();await identify(page);await page.tap('[data-section="lobby"]');
+ await startTraining(page,'PVP_HK_01');await page.tap('#trainingControls');
+ assert.equal(await page.evaluate(()=>ProjectWar.graphics.simulationThread),'worker');
+ await tapSelect(page,'trainingEnemyUnit');await tapSelect(page,'trainingSpawnLocation');
+ await page.selectOption('#trainingEnemyUnit','MS_09');await page.tap('#trainingSpawn');
+ await page.waitForFunction(()=>ProjectWar.state.actors.some(a=>a.unitId==='MS_09'&&a.team===1));
+ const count=await page.evaluate(()=>ProjectWar.state.actors.length);assert.equal(count,5);
+ await page.tap('#trainingActivateAll');await page.waitForFunction(()=>ProjectWar.state.actors.filter(a=>a.team===1).every(a=>a.trainingActive));
+ await page.tap('#trainingStopAll');await page.waitForFunction(()=>ProjectWar.state.actors.filter(a=>a.team===1).every(a=>!a.trainingActive));
+ const row=page.locator('.training-enemies [data-actor]').last();
+ await row.getByRole('button',{name:'移除'}).tap();
+ await page.waitForFunction(()=>ProjectWar.state.actors.length===4);
+ await tapSelect(page,'trainingPlayerUnit');await page.selectOption('#trainingPlayerUnit','MS_06F');await page.tap('#trainingSwitch');
+ await page.waitForFunction(()=>ProjectWar.state.actors.find(a=>a.id===ProjectWar.playerId)?.unitId==='MS_06F');
+ console.log('PASS training worker switch, spawn, enable, stop and remove through touch controls');
+}
 let browser;
 try{
  const url='http://127.0.0.1:'+port;
@@ -87,6 +118,8 @@ try{
   await trim.uncheck();
  }
  if(process.env.TEST_WORLD_PIXELS==='1')await verifyWorldPixels(page);
+ if(process.env.TEST_LANGUAGES==='1')await verifySettingsLanguages(page);
+ if(process.env.TEST_TRAINING==='1')await verifyTrainingPanel(page);
  assert.deepEqual(errors,[]);
  console.log('PASS Android Java resource transport, HTTP validation, release catalog and touch targets for graphics and music in a mobile-emulated WebGL/Worker battle');
 }finally{if(browser)await browser.close();child.stdin.end('\n');await once(child,'exit');}
